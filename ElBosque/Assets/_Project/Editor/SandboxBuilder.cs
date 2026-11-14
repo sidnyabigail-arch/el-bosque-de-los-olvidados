@@ -1,4 +1,5 @@
 using ElBosque.Cameras;
+using ElBosque.Dialogue;
 using ElBosque.Interaction;
 using ElBosque.Player;
 using UnityEditor;
@@ -10,42 +11,46 @@ using UnityEngine.Rendering;
 namespace ElBosque.EditorTools
 {
     /// <summary>
-    /// Construye con primitivas la escena de prueba de P01 (§13.1, §15.3): suelo, recorrido con
-    /// esquinas, casa con puerta, mesa, lámpara y diario, un borde contextual y el boceto del gato.
+    /// Construye con primitivas la escena de prueba única de P01–P03 (§13.1, §15.3): suelo,
+    /// recorrido con esquinas, casa con puerta, mesa, lámpara y diario, un borde contextual,
+    /// el boceto del gato y el área de interacciones de P02 (SandboxBuilder.P02.cs).
     /// Se puede volver a ejecutar: regenera la escena desde cero.
     /// Escala de referencia: gato de 0,85 m hasta la cabeza (§10.3).
     /// </summary>
-    public static class SandboxBuilder
+    public static partial class SandboxBuilder
     {
         const string Root = "Assets/_Project";
-        const string ScenePath = Root + "/Scenes/Sandbox_P01.unity";
+        const string ScenePath = Root + "/Scenes/Sandbox.unity";
         const string MaterialFolder = Root + "/Materials/Greybox";
         const string ControlsPath = Root + "/Input/ElBosqueControls.inputactions";
         const string CatModelPath = Root + "/Art/Models/Gato_Bloqueo.fbx";
 
         static readonly Vector3 SpawnPoint = new Vector3(0f, 0f, -8f);
 
-        [MenuItem("El Bosque/Construir sandbox P01")]
+        [MenuItem("El Bosque/Construir sandbox")]
         public static void Build()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             BuildLighting();
+            GameObject cat = BuildCat();
+            Camera camera = BuildCamera(cat.transform);
+            Interactor interactor = WireCat(cat, camera.transform);
+            DialogueRunner runner = BuildSystems(cat.GetComponent<PlayerInputReader>(), interactor, camera);
+
             Transform world = new GameObject("Mundo").transform;
             BuildGround(world);
             BuildCornerPath(world);
             BuildHouse(world);
+            BuildMora(world, runner);
             BuildLedge(world);
             BuildTrees(world);
-
-            GameObject cat = BuildCat();
-            Camera camera = BuildCamera(cat.transform);
-            WireCat(cat, camera.transform);
+            BuildP02Area(world);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
-            Debug.Log($"[El Bosque] Sandbox P01 construido en {ScenePath}");
+            Debug.Log($"[El Bosque] Sandbox construido en {ScenePath}");
         }
 
         // ---------- Mundo ----------
@@ -125,11 +130,19 @@ namespace ElBosque.EditorTools
             Box("Muro norte", back, new Vector3(0f, h / 2, d / 2), new Vector3(w, h, t), wood);
             Box("Muro este", back, new Vector3(w / 2, h / 2, 0f), new Vector3(t, h, d), wood);
 
-            // Puerta abierta hacia dentro, apoyada en el muro.
-            Transform hinge = Group("Bisagra puerta", house);
-            hinge.localPosition = new Vector3(doorW / 2, 0f, -d / 2 + t / 2);
-            hinge.localRotation = Quaternion.Euler(0f, -100f, 0f);
-            Box("Hoja de puerta", hinge, new Vector3(-doorW / 2, doorH / 2, 0.03f), new Vector3(doorW, doorH, 0.05f), doorMat);
+            // Puerta interactiva (P02). El punto de interacción es el centro del vano, que no gira;
+            // la hoja abre hacia dentro.
+            Transform doorRoot = Group("Puerta", house);
+            doorRoot.localPosition = new Vector3(0f, 0f, -d / 2);
+            Transform doorway = Group("Centro del vano", doorRoot);
+            doorway.localPosition = new Vector3(0f, 0.6f, 0f);
+            Transform hinge = Group("Bisagra", doorRoot);
+            hinge.localPosition = new Vector3(doorW / 2, 0f, 0f);
+            Box("Hoja de puerta", hinge, new Vector3(-doorW / 2, doorH / 2, 0f), new Vector3(doorW - 0.02f, doorH - 0.02f, 0.06f), doorMat);
+            var door = doorRoot.gameObject.AddComponent<Door>();
+            SetRef(door, "hinge", hinge);
+            SetRef(door, "point", doorway);
+            SetString(door, "persistentId", "sandbox.casa.puerta");
 
             // Mesa, lámpara y diario: el trío de §14.2 para probar las tres distancias.
             Transform table = Group("Mesa", house);
@@ -218,7 +231,7 @@ namespace ElBosque.EditorTools
             return cat;
         }
 
-        static void WireCat(GameObject cat, Transform cameraTransform)
+        static Interactor WireCat(GameObject cat, Transform cameraTransform)
         {
             var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
             if (controls == null) Debug.LogError($"[El Bosque] No se encontró {ControlsPath}");
@@ -233,9 +246,7 @@ namespace ElBosque.EditorTools
             var interactor = cat.AddComponent<Interactor>();
             SetRef(interactor, "input", input);
             SetRef(interactor, "motor", motor);
-
-            var prompt = cat.AddComponent<InteractionPromptDebug>();
-            SetRef(prompt, "interactor", interactor);
+            return interactor;
         }
 
         static Camera BuildCamera(Transform target)
@@ -298,16 +309,41 @@ namespace ElBosque.EditorTools
             return material;
         }
 
-        static void SetRef(Object component, string field, Object value)
+        /// <summary>Pieza visual sin colisión propia (personajes provisionales, decorado fino).</summary>
+        static GameObject Part(PrimitiveType type, string name, Transform parent, Vector3 position, Vector3 scale, Material material, Quaternion? rotation = null)
         {
-            var serialized = new SerializedObject(component);
+            GameObject go = Primitive(type, name, parent, position, scale, material, rotation);
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            return go;
+        }
+
+        /// <summary>Volumen que solo bloquea el paso, sin dibujarse.</summary>
+        static BoxCollider Blocker(string name, Transform parent, Vector3 center, Vector3 size)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = center;
+            var box = go.AddComponent<BoxCollider>();
+            box.size = size;
+            return box;
+        }
+
+        static void SetRef(Object target, string field, Object value) => Set(target, field, p => p.objectReferenceValue = value);
+
+        static void SetString(Object target, string field, string value) => Set(target, field, p => p.stringValue = value);
+
+        static void SetInt(Object target, string field, int value) => Set(target, field, p => p.intValue = value);
+
+        static void Set(Object target, string field, System.Action<SerializedProperty> assign)
+        {
+            var serialized = new SerializedObject(target);
             SerializedProperty property = serialized.FindProperty(field);
             if (property == null)
             {
-                Debug.LogError($"[El Bosque] {component.GetType().Name} no tiene el campo '{field}'");
+                Debug.LogError($"[El Bosque] {target.GetType().Name} no tiene el campo '{field}'");
                 return;
             }
-            property.objectReferenceValue = value;
+            assign(property);
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
     }

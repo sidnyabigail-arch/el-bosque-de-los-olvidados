@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ElBosque.Player
@@ -32,19 +33,26 @@ namespace ElBosque.Player
         bool runToggled;
         Coroutine scriptedMove;
         readonly Collider[] overlapBuffer = new Collider[8];
+        readonly HashSet<object> locks = new HashSet<object>();
 
         /// <summary>Hay una animación de paso u otra acción guionizada en curso.</summary>
         public bool IsBusy => scriptedMove != null;
+        /// <summary>Alguna acción (reparar, empujar) ha tomado el desplazamiento; la gravedad sigue activa.</summary>
+        public bool IsLocked => locks.Count > 0;
         public bool IsRunning { get; private set; }
         public Vector3 PlanarVelocity => planarVelocity;
 
         void Awake() => controller = GetComponent<CharacterController>();
 
+        public void Lock(object owner) => locks.Add(owner);
+
+        public void Unlock(object owner) => locks.Remove(owner);
+
         void Update()
         {
             if (IsBusy) return;
 
-            Vector3 desired = WorldDirection(input.Move);
+            Vector3 desired = IsLocked ? Vector3.zero : WorldDirection(input.Move);
             IsRunning = ReadRun(desired) && desired.sqrMagnitude > 0.01f;
             Vector3 targetVelocity = desired * (IsRunning ? runSpeed : walkSpeed);
             float rate = targetVelocity.sqrMagnitude > planarVelocity.sqrMagnitude ? acceleration : deceleration;
@@ -58,6 +66,30 @@ namespace ElBosque.Player
             planarVelocity = Vector3.ProjectOnPlane(controller.velocity, Vector3.up);
 
             Face(desired);
+        }
+
+        /// <summary>Desplaza al gato respetando colisiones (empujar, acompañar un mecanismo). Devuelve lo recorrido.</summary>
+        public Vector3 MoveBy(Vector3 delta)
+        {
+            Vector3 before = transform.position;
+            controller.Move(delta);
+            return transform.position - before;
+        }
+
+        public void FaceTowards(Vector3 direction)
+        {
+            Vector3 flat = Vector3.ProjectOnPlane(direction, Vector3.up);
+            if (flat.sqrMagnitude > 1e-4f) transform.rotation = Quaternion.LookRotation(flat, Vector3.up);
+        }
+
+        /// <summary>Recolocación directa (puntos de control, pruebas). No comprueba geometría.</summary>
+        public void Teleport(Vector3 position, Quaternion rotation)
+        {
+            controller.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            planarVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+            controller.enabled = true;
         }
 
         /// <summary>

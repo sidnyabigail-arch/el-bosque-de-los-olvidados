@@ -1,0 +1,161 @@
+using ElBosque.Core;
+using ElBosque.Dialogue;
+using ElBosque.Interaction;
+using ElBosque.Player;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace ElBosque.UI
+{
+    /// <summary>
+    /// Interfaz mínima del prototipo (HUD.uxml): indicador de interacción sobre el objeto con el
+    /// glifo del dispositivo en uso (§10.1, §10.4), progreso al mantener, motivo de bloqueo,
+    /// avisos de inventario y caja de diálogo con preguntas.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public class HudView : MonoBehaviour
+    {
+        const string Hidden = "hidden";
+
+        [SerializeField] Interactor interactor;
+        [SerializeField] PlayerInputReader input;
+        [SerializeField] DialogueRunner dialogue;
+        [SerializeField] Camera worldCamera;
+        [Tooltip("Altura sobre el punto de interacción a la que flota el indicador.")]
+        [SerializeField] float promptHeight = 0.35f;
+        [SerializeField] float toastSeconds = 1.8f;
+
+        VisualElement prompt;
+        VisualElement promptHold;
+        VisualElement promptHoldFill;
+        Label promptKey;
+        Label promptText;
+        Label promptReason;
+        Label toast;
+        VisualElement dialogueBox;
+        Label speaker;
+        Label lineText;
+        VisualElement choices;
+        Label confirmKey;
+        Label confirmHint;
+        VisualElement cancelGroup;
+        Label cancelKey;
+        float toastUntil;
+
+        public VisualElement Root { get; private set; }
+
+        void OnEnable()
+        {
+            Root = GetComponent<UIDocument>().rootVisualElement;
+            prompt = Root.Q("prompt");
+            promptHold = Root.Q("promptHold");
+            promptHoldFill = Root.Q("promptHoldFill");
+            promptKey = Root.Q<Label>("promptKey");
+            promptText = Root.Q<Label>("promptText");
+            promptReason = Root.Q<Label>("promptReason");
+            toast = Root.Q<Label>("toast");
+            dialogueBox = Root.Q("dialogue");
+            speaker = Root.Q<Label>("dialogueSpeaker");
+            lineText = Root.Q<Label>("dialogueText");
+            choices = Root.Q("dialogueChoices");
+            confirmKey = Root.Q<Label>("dialogueConfirmKey");
+            confirmHint = Root.Q<Label>("dialogueConfirmHint");
+            cancelGroup = Root.Q("dialogueCancel");
+            cancelKey = Root.Q<Label>("dialogueCancelKey");
+
+            dialogue.Changed += RefreshDialogue;
+            input.DeviceChanged += OnDeviceChanged;
+            Inventory.Changed += ShowInventoryChange;
+            RefreshDialogue();
+        }
+
+        void OnDisable()
+        {
+            dialogue.Changed -= RefreshDialogue;
+            input.DeviceChanged -= OnDeviceChanged;
+            Inventory.Changed -= ShowInventoryChange;
+        }
+
+        void LateUpdate()
+        {
+            UpdatePrompt();
+            if (toastUntil > 0f && Time.time >= toastUntil)
+            {
+                toast.AddToClassList(Hidden);
+                toastUntil = 0f;
+            }
+        }
+
+        void UpdatePrompt()
+        {
+            IInteractable target = interactor.Current;
+            bool visible = target != null && !dialogue.IsRunning;
+            prompt.EnableInClassList(Hidden, !visible);
+            if (!visible) return;
+
+            bool blocked = interactor.CurrentAvailability == Availability.Blocked;
+            prompt.EnableInClassList("prompt--blocked", blocked);
+            promptKey.text = input.InteractGlyph;
+            promptText.text = target.Prompt;
+            promptReason.text = interactor.BlockedReason;
+            promptReason.EnableInClassList(Hidden, !blocked);
+
+            bool showHold = target.HoldSeconds > 0f && !blocked;
+            promptHold.EnableInClassList(Hidden, !showHold);
+            if (showHold) promptHoldFill.style.width = Length.Percent(interactor.HoldProgress * 100f);
+
+            // Posición dinámica: el indicador flota sobre el objeto, no sobre el gato.
+            Vector3 world = target.InteractionPoint + Vector3.up * promptHeight;
+            Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(prompt.panel, world, worldCamera);
+            prompt.style.left = position.x;
+            prompt.style.top = position.y;
+        }
+
+        void RefreshDialogue()
+        {
+            bool running = dialogue.IsRunning;
+            dialogueBox.EnableInClassList(Hidden, !running);
+            if (!running) return;
+
+            choices.Clear();
+            confirmKey.text = input.ConfirmGlyph;
+            cancelKey.text = input.CancelGlyph;
+            cancelGroup.EnableInClassList(Hidden, !dialogue.CanLeave);
+
+            if (dialogue.ShowingChoices)
+            {
+                speaker.AddToClassList(Hidden);
+                lineText.AddToClassList(Hidden);
+                confirmHint.text = "Elegir";
+                for (int i = 0; i < dialogue.Choices.Count; i++)
+                {
+                    DialogueChoice choice = dialogue.Choices[i];
+                    var label = new Label(choice.text) { pickingMode = PickingMode.Ignore };
+                    label.AddToClassList("choice");
+                    label.EnableInClassList("choice--seen", dialogue.IsSeen(choice));
+                    label.EnableInClassList("choice--selected", i == dialogue.Selected);
+                    choices.Add(label);
+                }
+            }
+            else
+            {
+                speaker.RemoveFromClassList(Hidden);
+                lineText.RemoveFromClassList(Hidden);
+                speaker.text = dialogue.Speaker;
+                lineText.text = dialogue.CurrentLine.text;
+                confirmHint.text = "Continuar";
+            }
+        }
+
+        void OnDeviceChanged(InputDeviceKind kind) => RefreshDialogue();
+
+        void ShowInventoryChange(ItemDefinition item, int delta)
+        {
+            toast.text = delta > 0
+                ? $"+{item.Describe(delta)}  ·  tienes {Inventory.Count(item)}"
+                : $"−{item.Describe(-delta)}";
+            toast.RemoveFromClassList(Hidden);
+            toastUntil = Time.time + toastSeconds;
+        }
+    }
+}

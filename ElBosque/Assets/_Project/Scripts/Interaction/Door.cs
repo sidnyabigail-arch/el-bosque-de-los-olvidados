@@ -1,0 +1,58 @@
+using System.Collections;
+using ElBosque.Core;
+using UnityEngine;
+
+namespace ElBosque.Interaction
+{
+    /// <summary>Puerta que se abre y cierra. El punto de interacción es el centro del vano, que no gira.</summary>
+    public class Door : PersistentInteractable
+    {
+        [SerializeField] Transform hinge;
+        [Tooltip("Ángulo de la bisagra abierta; positivo abre hacia dentro.")]
+        [SerializeField] float openAngle = 100f;
+        [SerializeField] float swingSeconds = 0.35f;
+        [Tooltip("Distancia mínima al vano para poder cerrar sin atrapar al gato.")]
+        [SerializeField] float clearance = 0.45f;
+
+        Coroutine swing;
+
+        public bool IsOpen => GameState.HasFlag(PersistentId);
+        public override string Prompt => IsOpen ? "Cerrar puerta" : "Abrir puerta";
+
+        void Start() => hinge.localRotation = TargetRotation;
+
+        Quaternion TargetRotation => Quaternion.Euler(0f, IsOpen ? openAngle : 0f, 0f);
+
+        public override Availability GetAvailability(Interactor interactor, out string blockedReason)
+        {
+            blockedReason = null;
+            float distance = Vector3.ProjectOnPlane(InteractionPoint - interactor.transform.position, Vector3.up).magnitude;
+            if (IsOpen && distance < clearance)
+            {
+                blockedReason = "Apártate del vano";
+                return Availability.Blocked;
+            }
+            return Availability.Ready;
+        }
+
+        public override IInteractionSession Interact(Interactor interactor)
+        {
+            GameState.SetFlag(PersistentId, !IsOpen);
+            if (swing != null) StopCoroutine(swing);
+            swing = StartCoroutine(Swing(TargetRotation));
+            return null;
+        }
+
+        IEnumerator Swing(Quaternion target)
+        {
+            Quaternion from = hinge.localRotation;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / swingSeconds)
+            {
+                hinge.localRotation = Quaternion.Slerp(from, target, Mathf.SmoothStep(0f, 1f, t));
+                yield return null;
+            }
+            hinge.localRotation = target;
+            swing = null;
+        }
+    }
+}

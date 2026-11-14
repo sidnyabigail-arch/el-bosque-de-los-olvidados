@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="HUD.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="prompt" class="prompt hidden" picking-mode="Ignore">
+            <ui:VisualElement class="prompt__row" picking-mode="Ignore">
+                <ui:Label name="promptKey" class="keycap" text="E" picking-mode="Ignore" />
+                <ui:Label name="promptText" class="prompt__text" text="Interactuar" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="promptHold" class="hold-bar hidden" picking-mode="Ignore">
+                <ui:VisualElement name="promptHoldFill" class="hold-bar__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="promptReason" class="prompt__reason hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="toast" class="toast hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="dialogue" class="dialogue hidden" picking-mode="Ignore">
+            <ui:Label name="dialogueSpeaker" class="dialogue__speaker" picking-mode="Ignore" />
+            <ui:Label name="dialogueText" class="dialogue__text" picking-mode="Ignore" />
+            <ui:VisualElement name="dialogueChoices" picking-mode="Ignore" />
+            <ui:VisualElement class="dialogue__footer" picking-mode="Ignore">
+                <ui:Label name="dialogueConfirmKey" class="keycap keycap--small" text="E" picking-mode="Ignore" />
+                <ui:Label name="dialogueConfirmHint" class="dialogue__hint" text="Continuar" picking-mode="Ignore" />
+                <ui:VisualElement name="dialogueCancel" class="dialogue__group hidden" picking-mode="Ignore">
+                    <ui:Label name="dialogueCancelKey" class="keycap keycap--small" text="Esc" picking-mode="Ignore" />
+                    <ui:Label class="dialogue__hint" text="Salir" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

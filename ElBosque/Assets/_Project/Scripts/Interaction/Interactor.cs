@@ -4,8 +4,9 @@ using UnityEngine;
 namespace ElBosque.Interaction
 {
     /// <summary>
-    /// Elige un único objetivo activo por alcance, línea de visión, orientación y prioridad (§10.4).
-    /// Versión mínima de P01: P02 añade acciones mantenidas, contextos de entrada e interfaz real.
+    /// Elige un único objetivo por alcance, línea de visión, orientación y prioridad (§10.4) y
+    /// ejecuta su contrato (§10.5): pulsación, mantener (reparar) o sesión continua (empujar).
+    /// Una acción iniciada pertenece a su objetivo hasta terminar o cancelarse; cancelar no gasta nada.
     /// </summary>
     public class Interactor : MonoBehaviour
     {
@@ -22,46 +23,136 @@ namespace ElBosque.Interaction
         [SerializeField] float eyeHeight = 0.6f;
         [SerializeField] LayerMask sightBlockers = ~0;
 
+        enum State { Selecting, Holding, Session }
+
+        State state;
+        float holdTime;
+        IInteractionSession session;
+
         public IInteractable Current { get; private set; }
+        public Availability CurrentAvailability { get; private set; }
+        public string BlockedReason { get; private set; }
+        /// <summary>Progreso 0–1 de una interacción mantenida; 0 si no hay ninguna.</summary>
+        public float HoldProgress => state == State.Holding ? Mathf.Clamp01(holdTime / Current.HoldSeconds) : 0f;
+        public bool IsActing => state != State.Selecting;
         public CatMotor Motor => motor;
+        public PlayerInputReader Input => input;
 
         void Update()
         {
-            Current = motor.IsBusy ? null : SelectTarget();
-            if (Current != null && input.InteractPressedThisFrame) Current.Interact(this);
+            if (!input.IsGameplay || motor.IsBusy)
+            {
+                StopAction();
+                Current = null;
+                return;
+            }
+
+            if (state == State.Holding)
+            {
+                UpdateHold();
+                return;
+            }
+            if (state == State.Session)
+            {
+                UpdateSession();
+                return;
+            }
+
+            Current = SelectTarget(out Availability availability, out string reason);
+            CurrentAvailability = availability;
+            BlockedReason = reason;
+            if (Current == null || availability != Availability.Ready || !input.InteractPressedThisFrame) return;
+
+            if (Current.HoldSeconds > 0f)
+            {
+                state = State.Holding;
+                holdTime = 0f;
+                motor.Lock(this);
+            }
+            else
+            {
+                Execute(Current);
+            }
         }
 
-        IInteractable SelectTarget()
+        void OnDisable() => StopAction();
+
+        void Execute(IInteractable target)
+        {
+            session = target.Interact(this);
+            if (session == null) return;
+            state = State.Session;
+            motor.Lock(this);
+        }
+
+        void UpdateHold()
+        {
+            bool stillValid = Current.GetAvailability(this, out _) == Availability.Ready
+                && Distance(Current) <= range + keepRangeBonus;
+            if (!input.InteractHeld || !stillValid)
+            {
+                // Soltar antes de tiempo cancela sin descontar recursos (§10.5).
+                StopAction();
+                return;
+            }
+
+            holdTime += Time.deltaTime;
+            if (holdTime < Current.HoldSeconds) return;
+            StopAction();
+            Execute(Current);
+        }
+
+        void UpdateSession()
+        {
+            if (!input.InteractHeld || !session.Tick(this, Time.deltaTime)) StopAction();
+        }
+
+        void StopAction()
+        {
+            if (state == State.Session) session.End(this);
+            session = null;
+            state = State.Selecting;
+            holdTime = 0f;
+            motor.Unlock(this);
+        }
+
+        IInteractable SelectTarget(out Availability availability, out string reason)
         {
             IInteractable best = null;
             float bestScore = float.NegativeInfinity;
-            Vector3 feet = transform.position;
+            availability = Availability.Hidden;
+            reason = null;
 
             foreach (IInteractable candidate in InteractableRegistry.All)
             {
-                if (!candidate.CanInteract(this)) continue;
-
-                Vector3 offset = candidate.InteractionPoint - feet;
+                Vector3 offset = candidate.InteractionPoint - transform.position;
                 if (Mathf.Abs(offset.y) > maxHeightDifference) continue;
-                Vector3 flat = Vector3.ProjectOnPlane(offset, Vector3.up);
-                float distance = flat.magnitude;
+                float distance = Distance(candidate);
                 bool isCurrent = candidate == Current;
                 if (distance > range + (isCurrent ? keepRangeBonus : 0f)) continue;
 
+                Vector3 flat = Vector3.ProjectOnPlane(offset, Vector3.up);
                 float facing = distance < 0.05f ? 1f : Vector3.Dot(transform.forward, flat / distance);
                 if (facing < minFacing && !isCurrent) continue;
+
+                Availability candidateAvailability = candidate.GetAvailability(this, out string candidateReason);
+                if (candidateAvailability == Availability.Hidden) continue;
                 if (IsHidden(candidate)) continue;
 
+                // La orientación pesa más que la distancia: mirar al tirador gana al NPC de al lado.
                 float score = candidate.Priority * 10f + facing * 2f - distance + (isCurrent ? 0.5f : 0f);
-                if (score > bestScore)
-                {
-                    bestScore = score;
-                    best = candidate;
-                }
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = candidate;
+                availability = candidateAvailability;
+                reason = candidateReason;
             }
 
             return best;
         }
+
+        float Distance(IInteractable candidate) =>
+            Vector3.ProjectOnPlane(candidate.InteractionPoint - transform.position, Vector3.up).magnitude;
 
         bool IsHidden(IInteractable candidate)
         {

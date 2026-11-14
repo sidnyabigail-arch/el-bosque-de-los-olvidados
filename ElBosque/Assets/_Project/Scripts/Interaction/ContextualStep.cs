@@ -6,7 +6,7 @@ namespace ElBosque.Interaction
     /// Borde marcado que se supera con la acción de interactuar (H06, §10.5).
     /// No hay salto libre: solo se sube desde el lado de aproximación y hacia una llegada libre.
     /// </summary>
-    public class ContextualStep : MonoBehaviour, IInteractable
+    public class ContextualStep : Interactable
     {
         [SerializeField] string prompt = "Subir al borde";
         [Tooltip("Arista marcada. Su eje Z (forward) apunta hacia el lado desde el que se sube.")]
@@ -15,23 +15,26 @@ namespace ElBosque.Interaction
         [SerializeField] Transform landing;
         [SerializeField] float duration = 0.45f;
 
-        public string Prompt => prompt;
-        public int Priority => 0;
-        public Vector3 InteractionPoint => edge.position;
+        public override string Prompt => prompt;
+        public override Vector3 InteractionPoint => edge.position;
 
-        void OnEnable() => InteractableRegistry.Register(this);
-
-        void OnDisable() => InteractableRegistry.Unregister(this);
-
-        public bool CanInteract(Interactor interactor)
+        public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
+            blockedReason = null;
             Vector3 feet = interactor.transform.position;
             bool below = feet.y < landing.position.y - 0.1f;
             bool onApproachSide = Vector3.Dot(feet - edge.position, edge.forward) > 0f;
-            return below && onApproachSide;
+            if (!below || !onApproachSide) return Availability.Hidden;
+            if (interactor.Motor.IsSpaceFree(landing.position)) return Availability.Ready;
+            blockedReason = "Algo ocupa el borde";
+            return Availability.Blocked;
         }
 
-        public void Interact(Interactor interactor) => interactor.Motor.TryStepUp(landing.position, duration);
+        public override IInteractionSession Interact(Interactor interactor)
+        {
+            interactor.Motor.TryStepUp(landing.position, duration);
+            return null;
+        }
 
         void OnDrawGizmos()
         {

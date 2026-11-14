@@ -1,37 +1,127 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace ElBosque.Player
 {
     /// <summary>
-    /// Único punto de lectura del mapa "Player" de ElBosqueControls (§10.1).
-    /// Los demás sistemas consultan aquí en vez de tocar el Input System, para que
-    /// los contextos de entrada de P02 se puedan conmutar en un solo sitio.
+    /// Único punto de lectura de ElBosqueControls. Filtra cada acción según el
+    /// <see cref="InputContext"/> activo, de modo que E/A avanza un diálogo sin interactuar
+    /// con el mundo y Esc/B cierra una interacción sin esquivar (§10.7).
     /// </summary>
+    [DefaultExecutionOrder(-100)]
     public class PlayerInputReader : MonoBehaviour
     {
         [SerializeField] InputActionAsset actions;
 
-        InputActionMap playerMap;
         InputAction move;
         InputAction run;
         InputAction interact;
+        InputAction confirm;
+        InputAction cancel;
+        InputAction navigate;
+        InputAction[] buttons;
+        readonly HashSet<InputAction> waitingRelease = new HashSet<InputAction>();
+        readonly Dictionary<(InputAction, InputDeviceKind), string> glyphs = new Dictionary<(InputAction, InputDeviceKind), string>();
 
-        public Vector2 Move => move.ReadValue<Vector2>();
-        public bool RunHeld => run.IsPressed();
-        public bool RunPressedThisFrame => run.WasPressedThisFrame();
-        public bool InteractPressedThisFrame => interact.WasPressedThisFrame();
+        public InputContext Context { get; private set; } = InputContext.Exploration;
+        public InputDeviceKind LastDevice { get; private set; } = InputDeviceKind.KeyboardMouse;
+        public event Action<InputContext> ContextChanged;
+        public event Action<InputDeviceKind> DeviceChanged;
+
+        public bool IsGameplay => Context == InputContext.Exploration || Context == InputContext.Combat;
+        bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection;
+
+        public Vector2 Move => IsGameplay ? move.ReadValue<Vector2>() : Vector2.zero;
+        public bool RunHeld => IsGameplay && run.IsPressed();
+        public bool RunPressedThisFrame => IsGameplay && Pressed(run);
+        public bool InteractPressedThisFrame => IsGameplay && Pressed(interact);
+        public bool InteractHeld => IsGameplay && Held(interact);
+        public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
+        public bool CancelPressedThisFrame => IsInteraction && Pressed(cancel);
+        public Vector2 Navigate => IsInteraction ? navigate.ReadValue<Vector2>() : Vector2.zero;
+
+        public string InteractGlyph => Glyph(interact);
+        public string ConfirmGlyph => Glyph(confirm);
+        public string CancelGlyph => Glyph(cancel);
 
         void Awake()
         {
-            playerMap = actions.FindActionMap("Player", throwIfNotFound: true);
-            move = playerMap.FindAction("Move", throwIfNotFound: true);
-            run = playerMap.FindAction("Run", throwIfNotFound: true);
-            interact = playerMap.FindAction("Interact", throwIfNotFound: true);
+            InputActionMap player = actions.FindActionMap("Player", throwIfNotFound: true);
+            InputActionMap interaction = actions.FindActionMap("Interaction", throwIfNotFound: true);
+            move = player.FindAction("Move", throwIfNotFound: true);
+            run = player.FindAction("Run", throwIfNotFound: true);
+            interact = player.FindAction("Interact", throwIfNotFound: true);
+            confirm = interaction.FindAction("Confirm", throwIfNotFound: true);
+            cancel = interaction.FindAction("Cancel", throwIfNotFound: true);
+            navigate = interaction.FindAction("Navigate", throwIfNotFound: true);
+
+            var list = new List<InputAction>();
+            foreach (InputActionMap map in actions.actionMaps)
+            {
+                foreach (InputAction action in map.actions)
+                {
+                    if (action.type == InputActionType.Button) list.Add(action);
+                }
+            }
+            buttons = list.ToArray();
         }
 
-        void OnEnable() => playerMap.Enable();
+        // Los dos mapas quedan siempre activos: el filtrado por contexto es lo que decide.
+        // Así una tecla mantenida durante un cambio de contexto sigue leyéndose bien.
+        void OnEnable()
+        {
+            actions.Enable();
+            foreach (InputActionMap map in actions.actionMaps) map.actionTriggered += TrackDevice;
+        }
 
-        void OnDisable() => playerMap.Disable();
+        void OnDisable()
+        {
+            foreach (InputActionMap map in actions.actionMaps) map.actionTriggered -= TrackDevice;
+            actions.Disable();
+        }
+
+        void Update() => waitingRelease.RemoveWhere(action => !action.IsPressed());
+
+        public void SetContext(InputContext context)
+        {
+            if (context == Context) return;
+            Context = context;
+            // Lo que estaba pulsado al cambiar pertenece al contexto anterior: no cuenta hasta soltarlo.
+            // Evita que el E que cierra un diálogo vuelva a abrirlo en el mismo fotograma.
+            foreach (InputAction button in buttons)
+            {
+                if (button.IsPressed()) waitingRelease.Add(button);
+            }
+            ContextChanged?.Invoke(context);
+        }
+
+        bool Pressed(InputAction action) => action.WasPressedThisFrame() && !waitingRelease.Contains(action);
+
+        bool Held(InputAction action) => action.IsPressed() && !waitingRelease.Contains(action);
+
+        void TrackDevice(InputAction.CallbackContext context)
+        {
+            InputDevice device = context.control?.device;
+            InputDeviceKind kind;
+            if (device is Gamepad) kind = InputDeviceKind.Gamepad;
+            else if (device is Keyboard || device is Mouse) kind = InputDeviceKind.KeyboardMouse;
+            else return;
+            if (kind == LastDevice) return;
+            LastDevice = kind;
+            DeviceChanged?.Invoke(kind);
+        }
+
+        string Glyph(InputAction action)
+        {
+            if (glyphs.TryGetValue((action, LastDevice), out string glyph)) return glyph;
+            string group = LastDevice == InputDeviceKind.Gamepad ? "Gamepad" : "Keyboard&Mouse";
+            glyph = action.GetBindingDisplayString(group: group);
+            int separator = glyph.IndexOf(" | ", StringComparison.Ordinal);
+            if (separator >= 0) glyph = glyph.Substring(0, separator);
+            glyphs[(action, LastDevice)] = glyph;
+            return glyph;
+        }
     }
 }
