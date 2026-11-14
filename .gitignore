@@ -1,0 +1,26 @@
+# Copia guardada de la conversación original (página web con recursos hasheados)
+/Crear juego supervivencia gatos_files/
+/Crear juego supervivencia gatos.html
+
+# Blender
+*.blend1
+*.blend2
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/
+
+# Copias locales e informes de sesión
+/docs/
+*.[mM][dD]
+*.md.meta
+/.agents/
+/.claude/
+/tools/dialogos/DIALOGOS-PARA-REVISION.html
+/Art/**/vistas/**/*.jpg
+/Art/**/vistas/**/*.png
+/Art/**/revision*/**/*.jpg
+/Art/**/revision*/**/*.png
+/Art/RevisionHumana/**/tomas/
+/Art/**/referencia/*.jpg

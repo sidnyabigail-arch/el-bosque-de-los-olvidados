@@ -1,0 +1,314 @@
+using ElBosque.Cameras;
+using ElBosque.Interaction;
+using ElBosque.Player;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+
+namespace ElBosque.EditorTools
+{
+    /// <summary>
+    /// Construye con primitivas la escena de prueba de P01 (§13.1, §15.3): suelo, recorrido con
+    /// esquinas, casa con puerta, mesa, lámpara y diario, un borde contextual y el boceto del gato.
+    /// Se puede volver a ejecutar: regenera la escena desde cero.
+    /// Escala de referencia: gato de 0,85 m hasta la cabeza (§10.3).
+    /// </summary>
+    public static class SandboxBuilder
+    {
+        const string Root = "Assets/_Project";
+        const string ScenePath = Root + "/Scenes/Sandbox_P01.unity";
+        const string MaterialFolder = Root + "/Materials/Greybox";
+        const string ControlsPath = Root + "/Input/ElBosqueControls.inputactions";
+        const string CatModelPath = Root + "/Art/Models/Gato_Bloqueo.fbx";
+
+        static readonly Vector3 SpawnPoint = new Vector3(0f, 0f, -8f);
+
+        [MenuItem("El Bosque/Construir sandbox P01")]
+        public static void Build()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            BuildLighting();
+            Transform world = new GameObject("Mundo").transform;
+            BuildGround(world);
+            BuildCornerPath(world);
+            BuildHouse(world);
+            BuildLedge(world);
+            BuildTrees(world);
+
+            GameObject cat = BuildCat();
+            Camera camera = BuildCamera(cat.transform);
+            WireCat(cat, camera.transform);
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[El Bosque] Sandbox P01 construido en {ScenePath}");
+        }
+
+        // ---------- Mundo ----------
+
+        static void BuildLighting()
+        {
+            var sun = new GameObject("Sol (tarde)").AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.color = new Color(1f, 0.88f, 0.72f);
+            sun.intensity = 1.4f;
+            sun.shadows = LightShadows.Soft;
+            sun.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
+
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.55f, 0.6f, 0.75f);
+            RenderSettings.ambientEquatorColor = new Color(0.45f, 0.45f, 0.4f);
+            RenderSettings.ambientGroundColor = new Color(0.2f, 0.22f, 0.18f);
+        }
+
+        static void BuildGround(Transform world)
+        {
+            Box("Suelo", world, new Vector3(0f, -0.1f, 0f), new Vector3(60f, 0.2f, 60f), Mat("Hierba", new Color(0.33f, 0.45f, 0.27f)));
+
+            // Piedras blancas del sendero (C01.01): solo visuales, sin colisión.
+            Material stone = Mat("PiedraBlanca", new Color(0.86f, 0.85f, 0.8f));
+            Transform path = new GameObject("Sendero de piedras").transform;
+            path.SetParent(world, false);
+            for (int i = 0; i < 9; i++)
+            {
+                float z = -10f + i * 1.2f;
+                float x = Mathf.Sin(i * 0.7f) * 0.5f;
+                GameObject flagstone = Box($"Piedra {i}", path, new Vector3(x, 0.01f, z), new Vector3(0.7f, 0.02f, 0.5f), stone, i * 17f);
+                Object.DestroyImmediate(flagstone.GetComponent<Collider>());
+            }
+        }
+
+        static void BuildCornerPath(Transform world)
+        {
+            // Pasillo en L de 2,4 m de ancho con setos bajos (0,6 m) para que no tapen al gato en ISO.
+            Material hedge = Mat("Seto", new Color(0.22f, 0.36f, 0.2f));
+            Transform corridor = new GameObject("Recorrido con esquinas").transform;
+            corridor.SetParent(world, false);
+            const float h = 0.6f, t = 0.25f;
+            Box("Seto sur", corridor, new Vector3(5.6f, h / 2, -3.2f), new Vector3(7.2f + t, h, t), hedge);
+            Box("Seto norte", corridor, new Vector3(4.4f, h / 2, -0.8f), new Vector3(4.8f, h, t), hedge);
+            Box("Seto este", corridor, new Vector3(9.2f, h / 2, 1.4f), new Vector3(t, h, 9.2f), hedge);
+            Box("Seto oeste", corridor, new Vector3(6.8f, h / 2, 2.6f), new Vector3(t, h, 6.8f), hedge);
+        }
+
+        static void BuildHouse(Transform world)
+        {
+            Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
+            Material roofMat = Mat("Tejado", new Color(0.42f, 0.2f, 0.18f));
+            Material floorMat = Mat("Suelo madera", new Color(0.62f, 0.47f, 0.3f));
+            Material doorMat = Mat("Puerta", new Color(0.36f, 0.22f, 0.13f));
+
+            Transform house = new GameObject("Casa de prueba").transform;
+            house.SetParent(world, false);
+            house.localPosition = new Vector3(-6f, 0f, 2f);
+
+            // Huella 4,5 × 3,5 m, muros de 2,2 m; puerta de 0,8 × 1,25 m a escala del gato (§14.1).
+            const float w = 4.5f, d = 3.5f, h = 2.2f, t = 0.2f, doorW = 0.8f, doorH = 1.25f;
+            Box("Suelo interior", house, new Vector3(0f, 0.02f, 0f), new Vector3(w, 0.04f, d), floorMat);
+
+            // Fachada y tejado se ocultan juntos; los muros traseros forman otro grupo (§11.9).
+            Transform front = Group("Fachada y tejado", house);
+            front.gameObject.AddComponent<IsoOccluder>();
+            float side = (w - doorW) / 2f;
+            Box("Muro sur izq.", front, new Vector3(-(doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), wood);
+            Box("Muro sur der.", front, new Vector3((doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), wood);
+            Box("Dintel", front, new Vector3(0f, (h + doorH) / 2f, -d / 2), new Vector3(doorW, h - doorH, t), wood);
+            Box("Muro oeste", front, new Vector3(-w / 2, h / 2, 0f), new Vector3(t, h, d), wood);
+            Box("Tejado", front, new Vector3(0f, h + 0.1f, 0f), new Vector3(w + 0.4f, 0.2f, d + 0.4f), roofMat);
+
+            Transform back = Group("Muros traseros", house);
+            back.gameObject.AddComponent<IsoOccluder>();
+            Box("Muro norte", back, new Vector3(0f, h / 2, d / 2), new Vector3(w, h, t), wood);
+            Box("Muro este", back, new Vector3(w / 2, h / 2, 0f), new Vector3(t, h, d), wood);
+
+            // Puerta abierta hacia dentro, apoyada en el muro.
+            Transform hinge = Group("Bisagra puerta", house);
+            hinge.localPosition = new Vector3(doorW / 2, 0f, -d / 2 + t / 2);
+            hinge.localRotation = Quaternion.Euler(0f, -100f, 0f);
+            Box("Hoja de puerta", hinge, new Vector3(-doorW / 2, doorH / 2, 0.03f), new Vector3(doorW, doorH, 0.05f), doorMat);
+
+            // Mesa, lámpara y diario: el trío de §14.2 para probar las tres distancias.
+            Transform table = Group("Mesa", house);
+            table.localPosition = new Vector3(0.9f, 0f, 0.6f);
+            Box("Tablero", table, new Vector3(0f, 0.42f, 0f), new Vector3(0.9f, 0.05f, 0.6f), wood);
+            foreach (Vector2 leg in new[] { new Vector2(-0.4f, -0.25f), new Vector2(0.4f, -0.25f), new Vector2(-0.4f, 0.25f), new Vector2(0.4f, 0.25f) })
+                Box("Pata", table, new Vector3(leg.x, 0.2f, leg.y), new Vector3(0.05f, 0.4f, 0.05f), wood);
+            Box("Diario", table, new Vector3(-0.15f, 0.46f, 0f), new Vector3(0.18f, 0.03f, 0.13f), Mat("Diario", new Color(0.3f, 0.32f, 0.5f)), 12f);
+
+            GameObject lamp = Primitive(PrimitiveType.Cylinder, "Lámpara", table, new Vector3(0.25f, 0.53f, 0.1f), new Vector3(0.09f, 0.08f, 0.09f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
+            Object.DestroyImmediate(lamp.GetComponent<Collider>());
+            var glow = new GameObject("Luz lámpara").AddComponent<Light>();
+            glow.transform.SetParent(lamp.transform, false);
+            glow.transform.localPosition = new Vector3(0f, 1.5f, 0f);
+            glow.type = LightType.Point;
+            glow.color = new Color(1f, 0.75f, 0.45f);
+            glow.range = 3.5f;
+            glow.intensity = 2.5f;
+            glow.shadows = LightShadows.Soft;
+        }
+
+        static void BuildLedge(Transform world)
+        {
+            // Plataforma de 0,5 m: más alta que el stepOffset (0,12 m), así que solo se sube con el paso contextual.
+            Transform ledge = new GameObject("Borde contextual").transform;
+            ledge.SetParent(world, false);
+            ledge.localPosition = new Vector3(0f, 0f, 7f);
+            Box("Plataforma", ledge, new Vector3(0f, 0.25f, 0f), new Vector3(3f, 0.5f, 2.5f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
+
+            GameObject mark = Box("Marca del borde", ledge, new Vector3(0f, 0.505f, -1.18f), new Vector3(1.6f, 0.02f, 0.12f), Mat("Marca borde", new Color(0.95f, 0.78f, 0.25f), emissive: true));
+            Object.DestroyImmediate(mark.GetComponent<Collider>());
+
+            Transform edge = Group("Arista", ledge);
+            edge.localPosition = new Vector3(0f, 0.5f, -1.25f);
+            edge.localRotation = Quaternion.LookRotation(Vector3.back);
+            Transform landing = Group("Llegada", ledge);
+            landing.localPosition = new Vector3(0f, 0.5f, -0.7f);
+
+            var step = ledge.gameObject.AddComponent<ContextualStep>();
+            SetRef(step, "edge", edge);
+            SetRef(step, "landing", landing);
+        }
+
+        static void BuildTrees(Transform world)
+        {
+            // Referencias altas para orientarse (§9.5); sus copas se ocultan si tapan al gato.
+            Material bark = Mat("Corteza árbol", new Color(0.35f, 0.25f, 0.18f));
+            Material leaves = Mat("Copa", new Color(0.25f, 0.42f, 0.3f));
+            Transform trees = Group("Árboles", world);
+            foreach (Vector3 p in new[] { new Vector3(-3f, 0f, -5f), new Vector3(4f, 0f, 8f), new Vector3(-9f, 0f, -4f), new Vector3(11.5f, 0f, -6f) })
+            {
+                Transform tree = Group("Árbol", trees);
+                tree.localPosition = p;
+                tree.gameObject.AddComponent<IsoOccluder>();
+                Primitive(PrimitiveType.Cylinder, "Tronco", tree, new Vector3(0f, 1.25f, 0f), new Vector3(0.45f, 1.25f, 0.45f), bark);
+                Primitive(PrimitiveType.Sphere, "Copa", tree, new Vector3(0f, 3.4f, 0f), new Vector3(2.6f, 2.2f, 2.6f), leaves);
+            }
+        }
+
+        // ---------- Gato ----------
+
+        static GameObject BuildCat()
+        {
+            var cat = new GameObject("Gato");
+            cat.transform.position = SpawnPoint;
+
+            var controller = cat.AddComponent<CharacterController>();
+            controller.height = 0.85f;
+            controller.radius = 0.18f;
+            controller.center = new Vector3(0f, 0.425f, 0f);
+            controller.stepOffset = 0.12f;
+            controller.slopeLimit = 45f;
+            controller.skinWidth = 0.02f;
+            controller.minMoveDistance = 0f;
+
+            // Boceto de Blender (Art/scripts/gato_bloqueo.py): rig Humanoid, mira hacia +Z, pies en y = 0.
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(CatModelPath);
+            if (model == null)
+            {
+                Debug.LogError($"[El Bosque] No se encontró {CatModelPath}; genera el boceto con Blender");
+                return cat;
+            }
+            var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, cat.transform);
+            visual.name = "Visual (boceto)";
+
+            return cat;
+        }
+
+        static void WireCat(GameObject cat, Transform cameraTransform)
+        {
+            var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
+            if (controls == null) Debug.LogError($"[El Bosque] No se encontró {ControlsPath}");
+
+            var input = cat.AddComponent<PlayerInputReader>();
+            SetRef(input, "actions", controls);
+
+            var motor = cat.AddComponent<CatMotor>();
+            SetRef(motor, "input", input);
+            SetRef(motor, "movementBasis", cameraTransform);
+
+            var interactor = cat.AddComponent<Interactor>();
+            SetRef(interactor, "input", input);
+            SetRef(interactor, "motor", motor);
+
+            var prompt = cat.AddComponent<InteractionPromptDebug>();
+            SetRef(prompt, "interactor", interactor);
+        }
+
+        static Camera BuildCamera(Transform target)
+        {
+            var go = new GameObject("Cámara ISO");
+            go.tag = "MainCamera";
+            var camera = go.AddComponent<Camera>();
+            camera.nearClipPlane = 0.1f;
+            camera.farClipPlane = 120f;
+            go.AddComponent<AudioListener>();
+            var rig = go.AddComponent<CameraRigISO>();
+            SetRef(rig, "target", target);
+            return camera;
+        }
+
+        // ---------- Utilidades ----------
+
+        static Transform Group(string name, Transform parent)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            return go.transform;
+        }
+
+        static GameObject Box(string name, Transform parent, Vector3 center, Vector3 size, Material material, float yaw = 0f)
+        {
+            return Primitive(PrimitiveType.Cube, name, parent, center, size, material, Quaternion.Euler(0f, yaw, 0f));
+        }
+
+        static GameObject Primitive(PrimitiveType type, string name, Transform parent, Vector3 position, Vector3 scale, Material material, Quaternion? rotation = null)
+        {
+            GameObject go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.transform.localRotation = rotation ?? Quaternion.identity;
+            go.transform.localScale = scale;
+            go.GetComponent<Renderer>().sharedMaterial = material;
+            return go;
+        }
+
+        static Material Mat(string name, Color color, bool emissive = false)
+        {
+            string path = $"{MaterialFolder}/{name}.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(material, path);
+            }
+            material.SetColor("_BaseColor", color);
+            material.SetFloat("_Smoothness", 0.15f);
+            if (emissive)
+            {
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", color * 1.5f);
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        static void SetRef(Object component, string field, Object value)
+        {
+            var serialized = new SerializedObject(component);
+            SerializedProperty property = serialized.FindProperty(field);
+            if (property == null)
+            {
+                Debug.LogError($"[El Bosque] {component.GetType().Name} no tiene el campo '{field}'");
+                return;
+            }
+            property.objectReferenceValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}
