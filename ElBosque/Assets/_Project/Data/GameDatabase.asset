@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8992e5eb80e6f6946bd57fab15d94a62, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.GameDatabase
+  evidence:
+  - {fileID: 11400000, guid: 2e6b0bd7dd2fa0dd6bab8f5929392ebd, type: 2}
+  - {fileID: 11400000, guid: ac86e551188e8c76588e637e585cdc94, type: 2}
+  - {fileID: 11400000, guid: f75f91a2c474a6c8285104489b8abc03, type: 2}
+  - {fileID: 11400000, guid: 444fefd2557e3d05eb7fe5e652b7e18f, type: 2}
+  - {fileID: 11400000, guid: 618ac3377a5977e1c8d5656d5d001230, type: 2}
+  - {fileID: 11400000, guid: 4ea6d9c25dbf533ccb8095acb93dfb80, type: 2}
+  - {fileID: 11400000, guid: 6403201de6e6a43b89f4bdaa395ae2b0, type: 2}
+  - {fileID: 11400000, guid: e0f2866c23e00d67c8ab1b075ba5b07d, type: 2}
+  - {fileID: 11400000, guid: 66341b29ee2a41ab392acc31b93db668, type: 2}
+  - {fileID: 11400000, guid: 0bbba3353d7d865f1878b4855f369cd5, type: 2}
+  - {fileID: 11400000, guid: 713f6d4a1c86c4f34b2b98fda7b72f38, type: 2}

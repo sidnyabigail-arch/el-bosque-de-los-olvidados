@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Pip_Plaza
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: "\xBFT\xFA traes la campanilla? Mora dice que vienes de fuera."
+    - speaker: "T\xFA"
+      text: Busco a mi abuela, Nara.
+    - speaker: 
+      text: "No conozco a ninguna Nara\u2026 Pero toma: una cinta violeta. As\xED me distinguir\xE1s entre los de la plaza."
+    - speaker: 
+      text: "Vivo con mi padre, Elio, en la casa del farol, al este. Y Brumo tiene una caba\xF1a para viajeros al oeste: dile que vas de mi parte."
+    choices: []
+    next: 
+    setFlag: pip_conocido
+    giveItem: {fileID: 11400000, guid: 07043da222b3eeb9694c6c19be3c3306, type: 2}
+    giveAmount: 1

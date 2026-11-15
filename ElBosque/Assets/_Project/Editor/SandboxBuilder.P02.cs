@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
@@ -66,16 +65,16 @@ namespace ElBosque.EditorTools
 
         // ---------- Mora ----------
 
-        static void BuildMora(Transform world, DialogueRunner runner)
+        static Transform BuildMora(Transform parent, DialogueRunner runner, Vector3 position, float yaw, DialogueAsset dialogue, string name = "Mora (provisional)")
         {
             Material fur = Mat("Mora pelaje", new Color(0.86f, 0.45f, 0.18f));
             Material cream = Mat("Mora crema", new Color(0.95f, 0.88f, 0.75f));
             Material dark = Mat("Mora oscuro", new Color(0.18f, 0.12f, 0.1f));
 
-            // Junto a la puerta de la casa: desde el mismo punto se alcanzan los dos objetivos.
-            Transform mora = Group("Mora (provisional)", world);
-            mora.localPosition = new Vector3(-4.9f, 0f, -0.35f);
-            mora.localRotation = Quaternion.Euler(0f, -135f, 0f);
+            // En el sandbox, junto a la puerta de la casa: desde el mismo punto se alcanzan los dos objetivos.
+            Transform mora = Group(name, parent);
+            mora.localPosition = position;
+            mora.localRotation = Quaternion.Euler(0f, yaw, 0f);
             var capsule = mora.gameObject.AddComponent<CapsuleCollider>();
             capsule.center = new Vector3(0f, 0.45f, 0f);
             capsule.height = 0.9f;
@@ -98,15 +97,16 @@ namespace ElBosque.EditorTools
             point.localPosition = new Vector3(0f, 0.5f, 0f);
             var talker = mora.gameObject.AddComponent<Talker>();
             SetString(talker, "displayName", "Mora");
-            SetRef(talker, "dialogue", MoraDialogue());
+            SetRef(talker, "dialogue", dialogue);
             SetRef(talker, "runner", runner);
             SetRef(talker, "point", point);
+            return mora;
         }
 
         /// <summary>Líneas de C01.02 y la pregunta por Nara; la línea del puente es solo de prueba.</summary>
         static DialogueAsset MoraDialogue()
         {
-            var nodes = new List<DialogueNode>
+            var nodes = new[]
             {
                 Node("inicio", next: "menu", lines: new[]
                 {
@@ -119,6 +119,7 @@ namespace ElBosque.EditorTools
                     Choice("¿Conoces a Nara?", "nara"),
                     Choice("¿Qué le pasa al puente del arroyo?", "puente"),
                     Choice("Quiero proteger un lugar.", "arraigo"),
+                    Choice("Ayer aquí vivían Pip y Elio.", "explanada", requiresFlag: "amanecer"),
                     Choice("Nada más, gracias.", ""),
                 }),
                 Node("nara", next: "menu", setFlag: "pista_lira", lines: new[]
@@ -137,9 +138,19 @@ namespace ElBosque.EditorTools
                     Line("", "Este soporte puede sostener uno de dos lugares: el atajo del puente o el depósito."),
                     Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, mira su ficha testigo."),
                 }),
+                Node("explanada", next: "menu", lines: new[]
+                {
+                    Line("Tú", "Ayer estaban aquí."),
+                    Line("", "Yo no lo recuerdo. Pero esta marca la hice yo."),
+                }),
             };
+            return Dialogue("Mora_Puente", nodes);
+        }
 
-            string path = DataFolder + "/Dialogues/Mora_Puente.asset";
+        /// <summary>Crea o actualiza el diálogo; empieza por el primer nodo.</summary>
+        static DialogueAsset Dialogue(string assetName, params DialogueNode[] nodes)
+        {
+            string path = $"{DataFolder}/Dialogues/{assetName}.asset";
             var asset = AssetDatabase.LoadAssetAtPath<DialogueAsset>(path);
             if (asset == null)
             {
@@ -162,7 +173,7 @@ namespace ElBosque.EditorTools
 
         static DialogueLine Line(string speaker, string text) => new DialogueLine { speaker = speaker, text = text };
 
-        static DialogueChoice Choice(string text, string target) => new DialogueChoice { text = text, target = target };
+        static DialogueChoice Choice(string text, string target, string requiresFlag = "") => new DialogueChoice { text = text, target = target, requiresFlag = requiresFlag };
 
         // ---------- Área de interacciones ----------
 
@@ -201,26 +212,39 @@ namespace ElBosque.EditorTools
             Part(PrimitiveType.Cube, "Agua", stream, new Vector3(-13f, 0.012f, -10f), new Vector3(8.4f, 0.02f, 1.6f), Mat("Agua", new Color(0.24f, 0.45f, 0.6f)));
             Blocker("Orilla oeste (bloqueo)", stream, new Vector3(-15.4f, 0.6f, -10f), new Vector3(3.6f, 1.2f, 1.6f));
             Blocker("Orilla este (bloqueo)", stream, new Vector3(-10.6f, 0.6f, -10f), new Vector3(3.6f, 1.2f, 1.6f));
-            BoxCollider gap = Blocker("Hueco del puente (bloqueo)", stream, new Vector3(-13f, 0.6f, -10f), new Vector3(1.2f, 1.2f, 1.6f));
+            BuildPlankBridge(area, new Vector3(-13f, 0f, -10f), 2.1f, 1.6f, Id("puente_arroyo"), plank);
+        }
 
+        /// <summary>
+        /// Puente de tablones sobre un arroyo que corre en X, con dos tablones que faltan y un bloqueo
+        /// en el hueco hasta repararlo con dos tablas (C01.02). Se cruza en Z.
+        /// </summary>
+        static RepairSpot BuildPlankBridge(Transform parent, Vector3 position, float span, float waterWidth, string id, ItemDefinition plank)
+        {
             Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
-            Transform bridge = Group("Puente", area);
-            bridge.localPosition = new Vector3(-13f, 0f, -10f);
-            Part(PrimitiveType.Cube, "Viga izq.", bridge, new Vector3(-0.5f, 0.04f, 0f), new Vector3(0.08f, 0.08f, 2.1f), wood);
-            Part(PrimitiveType.Cube, "Viga der.", bridge, new Vector3(0.5f, 0.04f, 0f), new Vector3(0.08f, 0.08f, 2.1f), wood);
-            foreach (float z in new[] { -0.8f, 0f, 0.8f })
-                Part(PrimitiveType.Cube, "Tablón", bridge, new Vector3(0f, 0.06f, z), new Vector3(1f, 0.04f, 0.3f), wood);
+            Material newWood = Mat("Madera nueva", new Color(0.72f, 0.52f, 0.32f));
+            Transform bridge = Group("Puente", parent);
+            bridge.localPosition = position;
+            Part(PrimitiveType.Cube, "Viga izq.", bridge, new Vector3(-0.5f, 0.04f, 0f), new Vector3(0.08f, 0.08f, span), wood);
+            Part(PrimitiveType.Cube, "Viga der.", bridge, new Vector3(0.5f, 0.04f, 0f), new Vector3(0.08f, 0.08f, span), wood);
 
+            // Tablones cada 0,4 m; faltan los dos que rodean el centro.
             Transform repaired = Group("Tablones nuevos", bridge);
-            foreach (float z in new[] { -0.4f, 0.4f })
-                Part(PrimitiveType.Cube, "Tablón nuevo", repaired, new Vector3(0f, 0.06f, z), new Vector3(1f, 0.04f, 0.3f), Mat("Madera nueva", new Color(0.72f, 0.52f, 0.32f)));
+            int count = Mathf.FloorToInt((span - 0.5f) / 0.4f) + 1;
+            for (int i = 0; i < count; i++)
+            {
+                float z = (i - (count - 1) / 2f) * 0.4f;
+                bool missing = i == count / 2 - 1 || i == count / 2 + 1;
+                Part(PrimitiveType.Cube, missing ? "Tablón nuevo" : "Tablón", missing ? repaired : bridge, new Vector3(0f, 0.06f, z), new Vector3(1f, 0.04f, 0.3f), missing ? newWood : wood);
+            }
             Transform broken = Group("Hueco visible", bridge);
             Part(PrimitiveType.Cube, "Tablón caído", broken, new Vector3(0.9f, 0.02f, 0.5f), new Vector3(0.7f, 0.04f, 0.25f), wood, Quaternion.Euler(0f, 35f, 8f));
+            BoxCollider gap = Blocker("Hueco del puente (bloqueo)", bridge, new Vector3(0f, 0.6f, 0f), new Vector3(1.2f, 1.2f, waterWidth));
 
             Transform point = Group("Punto de reparación", bridge);
-            point.localPosition = new Vector3(0f, 0.3f, -0.95f);
+            point.localPosition = new Vector3(0f, 0.3f, -span / 2f + 0.1f);
             var repair = bridge.gameObject.AddComponent<RepairSpot>();
-            SetString(repair, "persistentId", "sandbox.puente_arroyo");
+            SetString(repair, "persistentId", id);
             SetString(repair, "label", "puente");
             SetRef(repair, "requiredItem", plank);
             SetInt(repair, "requiredAmount", 2);
@@ -228,6 +252,7 @@ namespace ElBosque.EditorTools
             SetRef(repair, "repairedVisual", repaired.gameObject);
             SetRef(repair, "blocker", gap);
             SetRef(repair, "point", point);
+            return repair;
         }
 
         static void BuildPocket(Transform area)

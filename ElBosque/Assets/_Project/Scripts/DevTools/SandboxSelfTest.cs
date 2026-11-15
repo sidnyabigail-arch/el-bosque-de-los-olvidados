@@ -45,10 +45,9 @@ namespace ElBosque.DevTools
 
         IEnumerator Start()
         {
-            Motor = FindAnyObjectByType<CatMotor>();
-            Interactor = Motor.GetComponent<Interactor>();
-            Reader = Motor.GetComponent<PlayerInputReader>();
-            View = Camera.main;
+            // Una carga de partida recarga la escena: la prueba debe sobrevivir y volver a enlazarse.
+            DontDestroyOnLoad(gameObject);
+            Rebind();
             SilenceRealDevices();
             Pad = InputSystem.AddDevice<Gamepad>($"{Title} mando virtual");
 
@@ -83,6 +82,15 @@ namespace ElBosque.DevTools
                 if (device.added) InputSystem.EnableDevice(device);
             }
             silencedDevices.Clear();
+        }
+
+        /// <summary>Vuelve a localizar al gato y la cámara (tras cargar una partida).</summary>
+        protected void Rebind()
+        {
+            Motor = FindAnyObjectByType<CatMotor>();
+            Interactor = Motor.GetComponent<Interactor>();
+            Reader = Motor.GetComponent<PlayerInputReader>();
+            View = Camera.main;
         }
 
         // ---------- entrada simulada ----------

@@ -1,0 +1,257 @@
+using ElBosque.Cameras;
+using ElBosque.Combat;
+using ElBosque.Core;
+using ElBosque.Dialogue;
+using ElBosque.Interaction;
+using ElBosque.Player;
+using ElBosque.Resonance;
+using ElBosque.UI;
+using UnityEngine;
+
+namespace ElBosque.Mission
+{
+    /// <summary>
+    /// Primera noche (C02.04–C02.06) en el orden de §12.2: descanso con guardado previo, despertar,
+    /// cerradura de la casa de Pip (se puede repetir hasta ver la pista), diálogo, raíces y guardado
+    /// antes del combate, encuentro que espera a la cámara, desaparición breve y omitible, y amanecer
+    /// con la consecuencia del arraigo. El paso se guarda en GameState y se restaura al cargar.
+    /// </summary>
+    public class NightSequence : MonoBehaviour
+    {
+        public enum Step { Evening, Night, LockSeen, Fight, Displaced, Dawn }
+
+        const string StepKey = "noche/paso";
+
+        [SerializeField] PlayerInputReader input;
+        [SerializeField] CameraDirector director;
+        [SerializeField] CameraRigISO isoRig;
+        [SerializeField] CatMotor player;
+        [SerializeField] DialogueRunner runner;
+        [SerializeField] SaveSystem saves;
+        [SerializeField] TimeOfDay timeOfDay;
+
+        [Header("Casa de Pip")]
+        [SerializeField] InspectionPoint lockPoint;
+        [SerializeField] DialogueAsset lockDialogue;
+        [SerializeField] GameObject pip;
+        [Tooltip("Raíces blancas que aíslan la casa durante el combate (C02.05).")]
+        [SerializeField] GameObject isolatingRoots;
+        [Tooltip("Cortezas de la noche: solo existen a partir del combate.")]
+        [SerializeField] GameObject nightEnemies;
+        [SerializeField] EncounterController encounter;
+        [SerializeField] SectorVariant pipSector;
+        [Tooltip("Parte visual que se pliega en la secuencia.")]
+        [SerializeField] Transform houseVisual;
+        [Tooltip("Volumen de la casa: el gato debe estar fuera antes de sustituirla (§12.3).")]
+        [SerializeField] BoxCollider houseVolume;
+        [SerializeField] Transform safePoint;
+        [SerializeField] Transform houseFocus;
+        [Tooltip("Dónde despierta el gato.")]
+        [SerializeField] Transform wakePoint;
+        [SerializeField] float cinematicSeconds = 3.2f;
+        [SerializeField] string dawnObjective = "Encuentra una prueba de dónde está la casa de Pip.";
+
+        [Header("Marcas")]
+        [SerializeField] string nightFlag = "noche";
+        [SerializeField] string fightFlag = "noche_combate";
+        [SerializeField] string displacedFlag = "pip_desplazado";
+        [SerializeField] string dawnFlag = "amanecer";
+
+        bool dialoguePending;
+        bool dialogueRunning;
+        bool cinematic;
+        bool displacementApplied;
+        float cinematicTime;
+
+        public static Step Current => (Step)Mathf.RoundToInt(GameState.GetValue(StepKey, 0f));
+        public bool IsPlayingCinematic => cinematic;
+
+        void Awake()
+        {
+            // Antes de cualquier Start: las Cortezas deben existir si el encuentro ya empezó o terminó.
+            if (nightEnemies != null) nightEnemies.SetActive(Current >= Step.Fight);
+        }
+
+        void Start()
+        {
+            Step step = Current;
+            timeOfDay.Apply(step >= Step.Dawn ? TimeOfDay.Phase.Dawn : step >= Step.Night ? TimeOfDay.Phase.Night : TimeOfDay.Phase.Evening);
+            pip.SetActive(step >= Step.Night && step < Step.Displaced);
+            isolatingRoots.SetActive(step == Step.Fight);
+            if (step >= Step.Displaced) pipSector.Apply(true);
+            lockPoint.FirstReadClosed.AddListener(OnLockRead);
+            // En el mismo fotograma en que termina el combate, antes de que la cámara vuelva a las zonas.
+            encounter.Completed += OnEncounterCompleted;
+            // Cargar justo después de leer la cerradura: el diálogo aún no ha ocurrido.
+            dialoguePending = step == Step.LockSeen;
+        }
+
+        // ---------- descanso ----------
+
+        /// <summary>Qué se puede hacer en la cama ahora. Null = se puede dormir.</summary>
+        public string RestBlockedReason(string requiredFlag)
+        {
+            switch (Current)
+            {
+                case Step.Evening:
+                    if (!GameState.HasFlag(requiredFlag)) return "Antes: registra la cinta en la caja de testigos";
+                    if (!AnchorNetwork.HasChoice) return "Antes: elige qué proteger";
+                    return null;
+                case Step.Displaced:
+                    return null;
+                default:
+                    return "Alguien golpea una puerta: no puedes dormir ahora";
+            }
+        }
+
+        public bool RestHidden => Current == Step.Dawn;
+
+        public void Rest()
+        {
+            if (Current == Step.Evening) BeginNight();
+            else if (Current == Step.Displaced) BeginDawn();
+        }
+
+        void BeginNight()
+        {
+            // Guardado previo (§12.2): cargar aquí vuelve a la tarde con todo preparado.
+            saves.RequestSave("Antes de la noche");
+            SetStep(Step.Night);
+            GameState.SetFlag(nightFlag);
+            timeOfDay.Apply(TimeOfDay.Phase.Night);
+            pip.SetActive(true);
+            player.Teleport(wakePoint.position, wakePoint.rotation);
+            Notebook.SetObjective("Unos golpes te despiertan. Alguien llama a una puerta al este de la plaza.");
+            Messages.Show("Unos golpes te despiertan…");
+        }
+
+        void BeginDawn()
+        {
+            SetStep(Step.Dawn);
+            GameState.SetFlag(dawnFlag);
+            AnchorNetwork.ResolveDawn();
+            timeOfDay.Apply(TimeOfDay.Phase.Dawn);
+            Notebook.SetObjective(dawnObjective);
+            Messages.Show("Amanece. Comprueba qué resistió.");
+            saves.RequestSave("Amanecer");
+        }
+
+        // ---------- cerradura, diálogo y combate ----------
+
+        void OnLockRead()
+        {
+            if (Current != Step.Night) return;
+            SetStep(Step.LockSeen);
+            dialoguePending = true;
+        }
+
+        void Update()
+        {
+            // El diálogo espera a que la cámara vuelva de la inspección y haya control (§11.7).
+            if (dialoguePending && director.IsCameraSafe && input.IsGameplay && !runner.IsRunning)
+            {
+                dialoguePending = false;
+                dialogueRunning = true;
+                runner.Begin(lockDialogue, "Pip");
+            }
+            else if (dialogueRunning && !runner.IsRunning)
+            {
+                dialogueRunning = false;
+                BeginFight();
+            }
+
+            if (Current == Step.Fight && !cinematic && encounter.Current == EncounterController.State.Completed) BeginCinematic();
+            if (cinematic) UpdateCinematic();
+        }
+
+        void BeginFight()
+        {
+            SetStep(Step.Fight);
+            GameState.SetFlag(fightFlag);
+            isolatingRoots.SetActive(true);
+            nightEnemies.SetActive(true);
+            Notebook.SetObjective("Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.");
+            // Punto de control de la noche (§12.4): tras la cerradura y antes del combate.
+            saves.RequestSave("Antes del combate");
+        }
+
+        // ---------- desaparición ----------
+
+        void OnEncounterCompleted()
+        {
+            if (Current == Step.Fight && !cinematic) BeginCinematic();
+        }
+
+        void BeginCinematic()
+        {
+            cinematic = true;
+            displacementApplied = false;
+            cinematicTime = 0f;
+            Cinematics.Playing = true;
+            director.CinematicActive = true;
+            player.Lock(this);
+            input.SetContext(InputContext.Cinematic);
+            isoRig.OverrideFocus(houseFocus.position);
+        }
+
+        void UpdateCinematic()
+        {
+            // Omitir aplica el resultado una sola vez y devuelve el control en el mismo punto (§12.5).
+            if (input.ConfirmPressedThisFrame || input.CancelPressedThisFrame)
+            {
+                ApplyDisplacement();
+                EndCinematic();
+                return;
+            }
+
+            cinematicTime += Time.deltaTime;
+            float fold = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.6f, 2.2f, cinematicTime));
+            // El marco de la puerta se pliega: la casa se aplasta y se tuerce antes de desaparecer.
+            houseVisual.localScale = new Vector3(1f + fold * 0.15f, 1f - fold * 0.9f, 1f - fold * 0.5f);
+            houseVisual.localRotation = Quaternion.Euler(0f, fold * 25f, fold * 8f);
+            if (cinematicTime >= 1.4f && pip.activeSelf) pip.SetActive(false);
+            if (cinematicTime >= 2.2f) ApplyDisplacement();
+            if (cinematicTime >= cinematicSeconds) EndCinematic();
+        }
+
+        void ApplyDisplacement()
+        {
+            if (displacementApplied) return;
+            displacementApplied = true;
+            // Antes de sustituir el sector el gato debe quedar fuera de su volumen (§12.3).
+            if (houseVolume.bounds.Contains(player.transform.position + Vector3.up * 0.4f))
+                player.Teleport(safePoint.position, safePoint.rotation);
+            houseVisual.localScale = Vector3.one;
+            houseVisual.localRotation = Quaternion.identity;
+            pip.SetActive(false);
+            isolatingRoots.SetActive(false);
+            pipSector.Apply(true);
+            SetStep(Step.Displaced);
+            GameState.SetFlag(displacedFlag);
+            Notebook.NotePlace("Casa de Pip", "Anoche el marco de la puerta se plegó. Pip y Elio desaparecieron con la casa; solo queda una explanada.");
+        }
+
+        void EndCinematic()
+        {
+            cinematic = false;
+            Cinematics.Playing = false;
+            director.CinematicActive = false;
+            isoRig.OverrideFocus(null);
+            player.Unlock(this);
+            input.SetContext(InputContext.Exploration);
+            Notebook.SetObjective("Vuelve a la cabaña y descansa hasta el amanecer.");
+            saves.RequestSave("Tras la desaparición");
+        }
+
+        static void SetStep(Step step) => GameState.SetValue(StepKey, (int)step);
+
+#if UNITY_EDITOR || DEBUG
+        /// <summary>Atajo de pruebas: resuelve la noche sin jugarla (para comprobar otras partes).</summary>
+        public void DebugSkipNight()
+        {
+            if (Current < Step.Night || Current >= Step.Displaced) return;
+            ApplyDisplacement();
+        }
+#endif
+    }
+}

@@ -1,3 +1,4 @@
+using System;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Player;
@@ -17,6 +18,8 @@ namespace ElBosque.Combat
         public enum State { Idle, Preparing, Active, Completed }
 
         [SerializeField] string persistentId;
+        [Tooltip("Solo puede empezar con esta marca de GameState. Vacío = siempre.")]
+        [SerializeField] string requiredFlag;
         [SerializeField] Corteza[] enemies;
         [SerializeField] CameraDirector director;
         [SerializeField] PlayerInputReader input;
@@ -33,6 +36,9 @@ namespace ElBosque.Combat
         /// <summary>Momento en que el combate se habilitó por última vez.</summary>
         public float ActivatedAt { get; private set; } = -1f;
         public int Retries { get; private set; }
+        public string PersistentId => persistentId;
+        /// <summary>Se avisa en el mismo fotograma en que el encuentro termina.</summary>
+        public event Action Completed;
 
         void Awake()
         {
@@ -42,12 +48,19 @@ namespace ElBosque.Combat
             if (GameState.IsConsumed(persistentId)) state = State.Completed;
         }
 
+        void Start()
+        {
+            if (state != State.Completed) return;
+            foreach (Corteza enemy in enemies) enemy.ForceDisarmed();
+        }
+
         void Update()
         {
             switch (state)
             {
                 case State.Idle:
-                    if (Contains(player.transform.position)) Prepare();
+                    bool armed = string.IsNullOrEmpty(requiredFlag) || GameState.HasFlag(requiredFlag);
+                    if (armed && Contains(player.transform.position)) Prepare();
                     break;
                 case State.Preparing:
                     if (director.Target == CameraDirector.Mode.Iso && director.IsCameraSafe) Activate();
@@ -80,6 +93,7 @@ namespace ElBosque.Combat
             GameState.TryConsume(persistentId);
             director.CombatActive = false;
             input.SetContext(InputContext.Exploration);
+            Completed?.Invoke();
         }
 
         void OnPlayerDefeated()

@@ -18,7 +18,12 @@ namespace ElBosque.Core
         {
             foreach (EvidenceDefinition evidence in initialEvidence) Notebook.Record(evidence, where);
             if (string.IsNullOrEmpty(Notebook.Objective)) Notebook.SetObjective(objective);
-            for (int i = 0; i < placeNames.Length; i++) Notebook.NotePlace(placeNames[i], i < placeNotes.Length ? placeNotes[i] : "");
+            for (int i = 0; i < placeNames.Length; i++)
+            {
+                bool known = false;
+                foreach (Notebook.Place place in Notebook.Places) known |= place.Name == placeNames[i];
+                if (!known) Notebook.NotePlace(placeNames[i], i < placeNotes.Length ? placeNotes[i] : "");
+            }
         }
     }
 }

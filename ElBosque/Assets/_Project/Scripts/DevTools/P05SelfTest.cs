@@ -6,6 +6,7 @@ using ElBosque.Combat;
 using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
+using ElBosque.Mission;
 using ElBosque.Player;
 using ElBosque.Resonance;
 using ElBosque.UI;
@@ -33,7 +34,7 @@ namespace ElBosque.DevTools
         DialogueRunner runner;
         Talker mora;
         WitnessBox box;
-        DawnTrigger bed;
+        RestPoint bed;
         AnchorSite chosen;
         AnchorSite other;
         InspectionPoint chosenFicha;
@@ -55,7 +56,7 @@ namespace ElBosque.DevTools
             runner = FindAnyObjectByType<DialogueRunner>();
             mora = FindAnyObjectByType<Talker>();
             box = FindAnyObjectByType<WitnessBox>();
-            bed = FindAnyObjectByType<DawnTrigger>();
+            bed = FindAnyObjectByType<RestPoint>();
             AnchorSite[] sites = FindObjectsByType<AnchorSite>();
             chosen = sites.First(s => s.PersistentId == (choice == "puente" ? "sandbox.ancla_atajo" : "sandbox.ancla_deposito"));
             other = sites.First(s => s != chosen);
@@ -170,7 +171,12 @@ namespace ElBosque.DevTools
         {
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
             yield return Press(GamepadButton.South);
-            Expect(AnchorNetwork.DawnResolved, "Con la cinta registrada y la elección hecha se puede descansar hasta el amanecer");
+            Expect(NightSequence.Current == NightSequence.Step.Night, "Con la cinta registrada y la elección hecha se puede dormir: empieza la noche");
+            // La noche se prueba en P06; aquí se resuelve con el atajo de pruebas para llegar al amanecer.
+            FindAnyObjectByType<NightSequence>().DebugSkipNight();
+            yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
+            yield return Press(GamepadButton.South);
+            Expect(AnchorNetwork.DawnResolved, "Tras la noche se duerme hasta el amanecer y se aplica el arraigo");
 
             SectorVariant shortcut = GameObject.Find("Atajo del puente (variantes)").GetComponent<SectorVariant>();
             SectorVariant deposit = GameObject.Find("Depósito").GetComponent<SectorVariant>();
@@ -200,7 +206,7 @@ namespace ElBosque.DevTools
 
         IEnumerator CheckPulseInterruptsCorteza()
         {
-            Corteza corteza = FindAnyObjectByType<Corteza>();
+            Corteza corteza = GameObject.Find("Arena P04 (Corteza)").GetComponentInChildren<Corteza>();
             Health health = Motor.GetComponent<Health>();
             Teleport(new Vector3(15f, 0f, 12.5f), 0f);
             yield return WaitFor(() => pulse.CooldownRemaining <= 0f && corteza.Current == Corteza.State.Windup, 10f);

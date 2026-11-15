@@ -67,6 +67,34 @@ namespace ElBosque.Core
             Changed?.Invoke();
         }
 
+        public static void Export(List<string> evidenceIds, List<string> wheres, List<string> placeNames, List<string> placeNotes)
+        {
+            foreach (Entry entry in entries)
+            {
+                evidenceIds.Add(entry.Evidence.Id);
+                wheres.Add(entry.Where);
+            }
+            foreach (Place place in places)
+            {
+                placeNames.Add(place.Name);
+                placeNotes.Add(place.Note);
+            }
+        }
+
+        public static void Import(IList<string> evidenceIds, IList<string> wheres, string objective, IList<string> placeNames, IList<string> placeNotes, Func<string, EvidenceDefinition> resolve)
+        {
+            entries.Clear();
+            places.Clear();
+            for (int i = 0; i < evidenceIds.Count; i++)
+            {
+                EvidenceDefinition evidence = resolve(evidenceIds[i]);
+                if (evidence != null) entries.Add(new Entry(evidence, i < wheres.Count ? wheres[i] : ""));
+            }
+            Objective = objective ?? "";
+            for (int i = 0; i < placeNames.Count; i++) places.Add(new Place { Name = placeNames[i], Note = i < placeNotes.Count ? placeNotes[i] : "" });
+            Changed?.Invoke();
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnEnterPlayMode()
         {

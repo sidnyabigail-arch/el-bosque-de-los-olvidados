@@ -79,6 +79,15 @@
                 <ui:Label class="dialogue__hint" text="Volver" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="endCard" class="choice-panel end-card hidden" picking-mode="Ignore">
+            <ui:Label class="inspection__title" text="Fin de la vista previa" picking-mode="Ignore" />
+            <ui:VisualElement name="endLines" picking-mode="Ignore" />
+            <ui:Label name="endTime" class="notebook__meta end-card__time" picking-mode="Ignore" />
+            <ui:VisualElement class="dialogue__footer" picking-mode="Ignore">
+                <ui:Label name="endConfirmKey" class="keycap keycap--small" picking-mode="Ignore" />
+                <ui:Label class="dialogue__hint" text="Seguir explorando" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="fade" class="fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

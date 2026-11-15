@@ -20,6 +20,7 @@ namespace ElBosque.Cameras
 
         Vector3 focus;
         bool initialized;
+        Vector3? focusOverride;
 
         public Transform Target => target;
         public Quaternion Rotation => Quaternion.Euler(elevation, azimuth, 0f);
@@ -37,11 +38,14 @@ namespace ElBosque.Cameras
         /// <summary>Avanza el seguimiento. Se llama cada fotograma aunque otro modo esté activo.</summary>
         public CameraPose Evaluate(float deltaTime)
         {
-            Vector3 desired = target.position + focusOffset;
+            Vector3 desired = focusOverride ?? target.position + focusOffset;
             if (!initialized) Snap();
             else focus = Vector3.Lerp(focus, desired, 1f - Mathf.Exp(-followSharpness * deltaTime));
             return Pose;
         }
+
+        /// <summary>Encuadra otro punto (cinemáticas breves); null vuelve a seguir al gato.</summary>
+        public void OverrideFocus(Vector3? point) => focusOverride = point;
 
         public void Snap()
         {

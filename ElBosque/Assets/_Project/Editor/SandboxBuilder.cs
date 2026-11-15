@@ -31,9 +31,10 @@ namespace ElBosque.EditorTools
         public static void Build()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Ids = "sandbox";
 
             BuildLighting();
-            GameObject cat = BuildCat();
+            GameObject cat = BuildCat(SpawnPoint, 0f);
             Camera camera = BuildCamera(cat.transform);
             Interactor interactor = WireCat(cat, camera.transform);
             CameraDirector director = BuildDirector(camera, cat);
@@ -44,17 +45,18 @@ namespace ElBosque.EditorTools
             Transform world = new GameObject("Mundo").transform;
             BuildGround(world);
             BuildCornerPath(world);
-            Transform house = BuildHouse(world);
-            BuildMora(world, runner);
+            Transform house = BuildHouse(world, "Casa de prueba", new Vector3(-6f, 0f, 2f), 0f);
+            BuildMora(world, runner, new Vector3(-4.9f, 0f, -0.35f), -135f, MoraDialogue());
             BuildLedge(world);
             BuildTrees(world);
             BuildP02Area(world);
             BuildP03(world, house, director);
-            BuildP04Arena(world, cat, director);
+            BuildArena(world, cat, director, ArenaCenter);
             BuildP05(world, house, cat, director);
+            BuildP06(world, house, cat, director);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            RegisterScenes();
             AssetDatabase.SaveAssets();
             Debug.Log($"[El Bosque] Sandbox construido en {ScenePath}");
         }
@@ -106,16 +108,18 @@ namespace ElBosque.EditorTools
             Box("Seto oeste", corridor, new Vector3(6.8f, h / 2, 2.6f), new Vector3(t, h, 6.8f), hedge);
         }
 
-        static Transform BuildHouse(Transform world)
+        /// <summary>Casa de 4,5 × 3,5 m con la puerta en su lado −Z local; <paramref name="yaw"/> la orienta.</summary>
+        static Transform BuildHouse(Transform world, string name, Vector3 position, float yaw)
         {
             Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
             Material roofMat = Mat("Tejado", new Color(0.42f, 0.2f, 0.18f));
             Material floorMat = Mat("Suelo madera", new Color(0.62f, 0.47f, 0.3f));
             Material doorMat = Mat("Puerta", new Color(0.36f, 0.22f, 0.13f));
 
-            Transform house = new GameObject("Casa de prueba").transform;
+            Transform house = new GameObject(name).transform;
             house.SetParent(world, false);
-            house.localPosition = new Vector3(-6f, 0f, 2f);
+            house.localPosition = position;
+            house.localRotation = Quaternion.Euler(0f, yaw, 0f);
 
             // Huella 4,5 × 3,5 m, muros de 2,2 m; puerta de 0,8 × 1,25 m a escala del gato (§14.1).
             const float w = 4.5f, d = 3.5f, h = 2.2f, t = 0.2f, doorW = 0.8f, doorH = 1.25f;
@@ -148,7 +152,7 @@ namespace ElBosque.EditorTools
             var door = doorRoot.gameObject.AddComponent<Door>();
             SetRef(door, "hinge", hinge);
             SetRef(door, "point", doorway);
-            SetString(door, "persistentId", "sandbox.casa.puerta");
+            SetString(door, "persistentId", Id("casa.puerta"));
 
             // Mesa, lámpara y diario: el trío de §14.2 para probar las tres distancias.
             Transform table = Group("Mesa", house);
@@ -211,10 +215,10 @@ namespace ElBosque.EditorTools
 
         // ---------- Gato ----------
 
-        static GameObject BuildCat()
+        static GameObject BuildCat(Vector3 position, float yaw)
         {
             var cat = new GameObject("Gato");
-            cat.transform.position = SpawnPoint;
+            cat.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
 
             var controller = cat.AddComponent<CharacterController>();
             controller.height = 0.85f;
@@ -288,6 +292,11 @@ namespace ElBosque.EditorTools
         }
 
         // ---------- Utilidades ----------
+
+        /// <summary>Prefijo de los identificadores persistentes de la escena que se construye.</summary>
+        static string Ids = "sandbox";
+
+        static string Id(string name) => $"{Ids}.{name}";
 
         static Transform Group(string name, Transform parent)
         {

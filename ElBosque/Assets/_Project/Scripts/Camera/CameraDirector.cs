@@ -75,12 +75,14 @@ namespace ElBosque.Cameras
         public int TransitionsBegun { get; private set; }
         /// <summary>Encuadre estable: los encuentros pueden empezar (§11.7, camera_safe).</summary>
         public bool IsCameraSafe => !transitioning && aligning == null;
-        public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins && !CombatActive;
+        public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins && !CombatActive && !CinematicActive;
         /// <summary>
         /// Encuentro en curso (§11.7): no se puede iniciar una inspección y las zonas TER se ignoran,
         /// porque el combate es siempre isométrico (§11.3).
         /// </summary>
         public bool CombatActive { get; set; }
+        /// <summary>Secuencia narrativa en curso (§11.7, prioridad 2): la cámara se queda en ISO.</summary>
+        public bool CinematicActive { get; set; }
         public float ShakeScale
         {
             get => shakeScale;
@@ -199,8 +201,9 @@ namespace ElBosque.Cameras
         CameraZone ResolveZone()
         {
             Vector3 body = motor.transform.position + Vector3.up * bodyHeight;
-            if (CombatActive) return null;
-            if (zone != null && zone.Contains(body, withExitMargin: true)) return zone;
+            if (CombatActive || CinematicActive) return null;
+            // Una zona desactivada (su sector se sustituyó) deja de contar aunque el gato siga dentro.
+            if (zone != null && zone.isActiveAndEnabled && zone.Contains(body, withExitMargin: true)) return zone;
             foreach (CameraZone candidate in CameraZone.All)
             {
                 if (candidate.Contains(body, withExitMargin: false)) return candidate;

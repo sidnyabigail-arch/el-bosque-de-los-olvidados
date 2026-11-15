@@ -10,7 +10,9 @@ namespace ElBosque.Interaction
     /// </summary>
     public class RepairSpot : PersistentInteractable
     {
-        [Tooltip("Objeto en la frase del indicador: «Reparar {label}».")]
+        [Tooltip("Verbo del indicador: «Reparar», «Colgar», «Colocar»…")]
+        [SerializeField] string verb = "Reparar";
+        [Tooltip("Objeto en la frase del indicador: «{verb} {label}».")]
         [SerializeField] string label = "paso";
         [SerializeField] ItemDefinition requiredItem;
         [SerializeField, Min(0)] int requiredAmount = 1;
@@ -24,7 +26,7 @@ namespace ElBosque.Interaction
         [SerializeField] UnityEvent repaired = new UnityEvent();
 
         public bool IsRepaired => GameState.IsConsumed(PersistentId);
-        public override string Prompt => $"Reparar {label}";
+        public override string Prompt => $"{verb} {label}";
         public override float HoldSeconds => holdSeconds;
 
         void Start() => ApplyState();

@@ -95,6 +95,13 @@ namespace ElBosque.Combat
             Enter(State.Dormant);
         }
 
+        /// <summary>Restaura una Corteza ya vencida (encuentro completado en una partida cargada).</summary>
+        public void ForceDisarmed()
+        {
+            health.SetEmpty();
+            Disarm();
+        }
+
         void Update()
         {
             stateTime += Time.deltaTime;

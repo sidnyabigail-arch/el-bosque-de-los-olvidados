@@ -339,6 +339,23 @@
     opacity: 0.35;
 }
 
+/* ---------- Cierre de la vista previa ---------- */
+
+.end-card {
+    top: 18%;
+}
+
+.end-card__line {
+    margin-bottom: 10px;
+    font-size: 30px;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+.end-card__time {
+    margin-top: 8px;
+}
+
 /* ---------- Fundido de transiciones reducidas ---------- */
 
 .fade {

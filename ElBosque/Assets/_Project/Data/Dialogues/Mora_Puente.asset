@@ -38,6 +38,9 @@ MonoBehaviour:
     - text: Quiero proteger un lugar.
       target: arraigo
       requiresFlag: 
+    - text: "Ayer aqu\xED viv\xEDan Pip y Elio."
+      target: explanada
+      requiresFlag: amanecer
     - text: "Nada m\xE1s, gracias."
       target: 
       requiresFlag: 
@@ -77,4 +80,15 @@ MonoBehaviour:
     next: menu
     setFlag: mora_vinculo
     giveItem: {fileID: 11400000, guid: 4bfebdf9e24f08bb2a15e3c08afe2bc6, type: 2}
+    giveAmount: 1
+  - id: explanada
+    lines:
+    - speaker: "T\xFA"
+      text: "Ayer estaban aqu\xED."
+    - speaker: 
+      text: Yo no lo recuerdo. Pero esta marca la hice yo.
+    choices: []
+    next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
     giveAmount: 1

@@ -26,7 +26,7 @@ namespace ElBosque.EditorTools
             volume.center = new Vector3(0f, 1.1f, 0f);
             volume.size = new Vector3(4.3f, 2.2f, 3.3f);
             var cameraZone = zone.gameObject.AddComponent<CameraZone>();
-            SetString(cameraZone, "zoneId", "sandbox.casa");
+            SetString(cameraZone, "zoneId", Id("casa"));
         }
 
         static void BuildDiaryInspection(Transform house, CameraDirector director)

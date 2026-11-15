@@ -10,7 +10,7 @@ namespace ElBosque.UI
     [RequireComponent(typeof(BoxCollider))]
     public class TutorialHint : MonoBehaviour
     {
-        public enum Action { Attack, Dodge, Interact }
+        public enum Action { Attack, Dodge, Interact, Resonate, Run, Notebook }
 
         static readonly List<TutorialHint> all = new List<TutorialHint>();
 

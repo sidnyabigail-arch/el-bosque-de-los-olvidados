@@ -25,6 +25,8 @@ namespace ElBosque.Interaction
         [SerializeField] string title;
         [SerializeField, TextArea(3, 8)] string body;
         [SerializeField] CameraDirector director;
+        [Tooltip("Solo se ofrece si esta marca de GameState está activa. Vacío = siempre.")]
+        [SerializeField] string requiredFlag;
 
         [Header("Encuadre en primera persona")]
         [Tooltip("Pies del gato durante la inspección; su eje Z es hacia dónde mira.")]
@@ -61,6 +63,7 @@ namespace ElBosque.Interaction
         {
             blockedReason = null;
             if (!director.CanInspect) return Availability.Hidden;
+            if (!string.IsNullOrEmpty(requiredFlag) && !GameState.Reached(requiredFlag)) return Availability.Hidden;
             if (interactor.Motor.IsSpaceFree(actorPoint.position)) return Availability.Ready;
             blockedReason = "Algo ocupa el sitio";
             return Availability.Blocked;
@@ -101,8 +104,9 @@ namespace ElBosque.Interaction
 
         void OnValidate()
         {
-            if (actorPoint == null || subject == null) return;
-            float reach = Vector3.Distance(actorPoint.position + Vector3.up * TypicalEyeHeight, subject.position);
+            if (actorPoint == null) return;
+            // Se mide hasta lo que el gato toca (la cerradura), no hasta lo que ve a través de ella.
+            float reach = Vector3.Distance(actorPoint.position + Vector3.up * TypicalEyeHeight, InteractionPoint);
             if (reach > MaxReach)
                 Debug.LogWarning($"[El Bosque] «{label}» queda a {reach:0.00} m de los ojos del gato; acércalo (máximo {MaxReach} m, §14.1)", this);
         }

@@ -37,28 +37,34 @@ namespace ElBosque.EditorTools
             SetRef(combat, "slashVisual", slash);
         }
 
-        static void BuildP04Arena(Transform world, GameObject cat, CameraDirector director)
+        /// <summary>
+        /// Raíz de práctica, Corteza y encuentro alrededor de <paramref name="center"/>. Se llega desde −Z:
+        /// primero la raíz, después la Corteza que mira hacia el gato.
+        /// </summary>
+        static void BuildArena(Transform world, GameObject cat, CameraDirector director, Vector3 center,
+            string name = "Arena P04 (Corteza)", float width = 7f, bool dodgeWall = true)
         {
-            Transform arena = Group("Arena P04 (Corteza)", world);
+            Transform arena = Group(name, world);
             Material stone = Mat("Piedra", new Color(0.55f, 0.55f, 0.58f));
 
             Transform checkpoint = Group("Punto de control", arena);
-            checkpoint.localPosition = new Vector3(ArenaCenter.x, 0f, 7f);
+            checkpoint.localPosition = center + new Vector3(0f, 0f, -7.5f);
 
-            BuildTrainingRoot(arena);
-            Box("Muro este", arena, new Vector3(19.5f, 0.5f, 13.5f), new Vector3(0.4f, 1f, 9f), stone);
-            Box("Mojón roto", arena, new Vector3(16.2f, 0.3f, 17.2f), new Vector3(0.4f, 0.6f, 0.4f), stone, 25f)
+            BuildTrainingRoot(arena, center + new Vector3(-2.5f, 0f, -5f));
+            // Muro para comprobar que la esquiva se detiene (P04).
+            if (dodgeWall) Box("Muro este", arena, center + new Vector3(4.5f, 0.5f, -1f), new Vector3(0.4f, 1f, 9f), stone);
+            Box("Mojón roto", arena, center + new Vector3(1.2f, 0.3f, 2.7f), new Vector3(0.4f, 0.6f, 0.4f), stone, 25f)
                 .transform.localRotation = Quaternion.Euler(12f, 25f, 8f);
 
-            Corteza corteza = BuildCorteza(arena, director, new Vector3(ArenaCenter.x, 0f, 16.5f));
+            Corteza corteza = BuildCorteza(arena, director, center + new Vector3(0f, 0f, 2f), 180f, Id("fragmento_corteza"));
 
             var encounter = Group("Encuentro: Corteza", arena);
             var volume = encounter.gameObject.AddComponent<BoxCollider>();
             volume.isTrigger = true;
-            volume.center = ArenaCenter + new Vector3(0f, 0.6f, 0f);
-            volume.size = new Vector3(7f, 1.2f, 6f);
+            volume.center = center + new Vector3(0f, 0.6f, 0f);
+            volume.size = new Vector3(width, 1.2f, 6f);
             var controller = encounter.gameObject.AddComponent<EncounterController>();
-            SetString(controller, "persistentId", "sandbox.encuentro_corteza");
+            SetString(controller, "persistentId", Id("encuentro_corteza"));
             SetRefs(controller, "enemies", corteza);
             SetRef(controller, "director", director);
             SetRef(controller, "input", cat.GetComponent<PlayerInputReader>());
@@ -68,14 +74,14 @@ namespace ElBosque.EditorTools
             SetRef(controller, "checkpoint", checkpoint);
 
             Hint(arena, "Ayuda: esquivar", TutorialHint.Action.Dodge, "Cuando el suelo se marque, esquiva",
-                ArenaCenter + new Vector3(0f, 0.6f, 0f), new Vector3(7f, 1.2f, 6f));
+                center + new Vector3(0f, 0.6f, 0f), new Vector3(width, 1.2f, 6f));
         }
 
-        static void BuildTrainingRoot(Transform arena)
+        static void BuildTrainingRoot(Transform arena, Vector3 position)
         {
             // La «raíz inmóvil» de C01.03: practicar el golpe sin que nada ataque.
             Transform root = Group("Raíz de práctica", arena);
-            root.localPosition = new Vector3(12.5f, 0f, 9.5f);
+            root.localPosition = position;
             GameObject trunk = Primitive(PrimitiveType.Cylinder, "Raíz", root, new Vector3(0f, 0.35f, 0f), new Vector3(0.3f, 0.35f, 0.3f), Mat("Corteza árbol", new Color(0.35f, 0.25f, 0.18f)));
             // Protección corta: practicar golpes seguidos debe contar cada uno.
             var health = root.gameObject.AddComponent<Health>();
@@ -87,7 +93,7 @@ namespace ElBosque.EditorTools
             Hint(arena, "Ayuda: golpear", TutorialHint.Action.Attack, "Golpea la raíz", root.localPosition + new Vector3(0f, 0.6f, 0f), new Vector3(3f, 1.2f, 3f));
         }
 
-        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position)
+        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId)
         {
             Material bark = Mat("Corteza enemiga", new Color(0.42f, 0.3f, 0.2f));
             Material sealMaterial = Mat("Sello blanco", new Color(0.85f, 0.85f, 0.8f), emissive: true);
@@ -95,7 +101,7 @@ namespace ElBosque.EditorTools
 
             Transform root = Group("Corteza", arena);
             root.localPosition = position;
-            root.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            root.localRotation = Quaternion.Euler(0f, yaw, 0f);
             var controller = root.gameObject.AddComponent<CharacterController>();
             controller.height = 1f;
             controller.radius = 0.3f;
@@ -115,7 +121,7 @@ namespace ElBosque.EditorTools
             var fragment = Box("Fragmento de soporte", root, new Vector3(0.5f, 0.05f, 0.4f), new Vector3(0.25f, 0.08f, 0.18f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
             fragment.GetComponent<BoxCollider>().isTrigger = true;
             var pickup = fragment.AddComponent<Pickup>();
-            SetString(pickup, "persistentId", "sandbox.fragmento_corteza");
+            SetString(pickup, "persistentId", dropId);
             SetRef(pickup, "item", Item("Fragmento", "fragmento", "fragmento de soporte", "fragmentos de soporte"));
             fragment.SetActive(false);
 
@@ -131,7 +137,7 @@ namespace ElBosque.EditorTools
             return corteza;
         }
 
-        static void Hint(Transform parent, string name, TutorialHint.Action action, string text, Vector3 center, Vector3 size)
+        static Transform Hint(Transform parent, string name, TutorialHint.Action action, string text, Vector3 center, Vector3 size)
         {
             Transform hint = Group(name, parent);
             hint.localPosition = center;
@@ -141,6 +147,7 @@ namespace ElBosque.EditorTools
             var component = hint.gameObject.AddComponent<TutorialHint>();
             Set(component, "action", p => p.enumValueIndex = (int)action);
             SetString(component, "text", text);
+            return hint;
         }
 
         static ItemDefinition Item(string asset, string id, string singular, string plural)

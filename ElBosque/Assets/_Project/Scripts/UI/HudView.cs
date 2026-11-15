@@ -180,12 +180,22 @@ namespace ElBosque.UI
 
         void UpdateHint()
         {
+            if (Cinematics.Playing)
+            {
+                hint.RemoveFromClassList(Hidden);
+                hintText.text = "Omitir";
+                hintKey.text = input.ConfirmGlyph;
+                return;
+            }
             TutorialHint active = dialogue.IsRunning || director.ActiveInspection != null ? null : TutorialHint.At(interactor.transform.position + Vector3.up * 0.4f);
             hint.EnableInClassList(Hidden, active == null);
             if (active == null) return;
             hintText.text = active.Text;
             hintKey.text = active.Kind == TutorialHint.Action.Attack ? input.AttackGlyph
                 : active.Kind == TutorialHint.Action.Dodge ? input.DodgeGlyph
+                : active.Kind == TutorialHint.Action.Resonate ? input.ResonateGlyph
+                : active.Kind == TutorialHint.Action.Run ? input.RunGlyph
+                : active.Kind == TutorialHint.Action.Notebook ? input.NotebookGlyph
                 : input.InteractGlyph;
         }
 

@@ -13,6 +13,9 @@ namespace ElBosque.Interaction
         [SerializeField] float swingSeconds = 0.35f;
         [Tooltip("Distancia mínima al vano para poder cerrar sin atrapar al gato.")]
         [SerializeField] float clearance = 0.45f;
+        [Tooltip("Marca necesaria para abrirla; vacío = siempre se puede.")]
+        [SerializeField] string requiredFlag;
+        [SerializeField] string lockedReason = "Está atrancada";
 
         Coroutine swing;
 
@@ -26,6 +29,11 @@ namespace ElBosque.Interaction
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
+            if (!IsOpen && !string.IsNullOrEmpty(requiredFlag) && !GameState.HasFlag(requiredFlag))
+            {
+                blockedReason = lockedReason;
+                return Availability.Blocked;
+            }
             float distance = Vector3.ProjectOnPlane(InteractionPoint - interactor.transform.position, Vector3.up).magnitude;
             if (IsOpen && distance < clearance)
             {

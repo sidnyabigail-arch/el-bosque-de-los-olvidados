@@ -30,6 +30,22 @@ namespace ElBosque.Core
             return true;
         }
 
+        public static void Export(List<string> ids, List<int> amounts)
+        {
+            foreach (KeyValuePair<string, int> pair in counts)
+            {
+                ids.Add(pair.Key);
+                amounts.Add(pair.Value);
+            }
+        }
+
+        /// <summary>Restaura los recuentos sin avisos: cargar no es recoger.</summary>
+        public static void Import(IList<string> ids, IList<int> amounts)
+        {
+            counts.Clear();
+            for (int i = 0; i < ids.Count && i < amounts.Count; i++) counts[ids[i]] = amounts[i];
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnEnterPlayMode()
         {

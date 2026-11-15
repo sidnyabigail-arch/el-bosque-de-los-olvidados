@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using ElBosque.Cameras;
+using ElBosque.Player;
+using ElBosque.UI;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ElBosque.Core
+{
+    /// <summary>
+    /// Guardado y carga (§12.1, §12.5). Se guarda el estado de misión completo y un punto seguro, nunca
+    /// una cámara a medias: al cargar se recarga la escena con el estado restaurado y cada sistema
+    /// resuelve su aspecto en su arranque. Un guardado pedido durante una acción en curso se hace al
+    /// llegar al siguiente estado seguro y se avisa.
+    /// </summary>
+    public class SaveSystem : MonoBehaviour
+    {
+        [Serializable]
+        class SaveData
+        {
+            public string label;
+            public List<string> consumed = new List<string>();
+            public List<string> flags = new List<string>();
+            public List<string> valueKeys = new List<string>();
+            public List<float> values = new List<float>();
+            public List<string> itemIds = new List<string>();
+            public List<int> itemCounts = new List<int>();
+            public List<string> evidenceIds = new List<string>();
+            public List<string> evidenceWhere = new List<string>();
+            public string objective;
+            public List<string> placeNames = new List<string>();
+            public List<string> placeNotes = new List<string>();
+            public Vector3 position;
+            public float yaw;
+        }
+
+        [SerializeField] GameDatabase database;
+        [SerializeField] CatMotor player;
+        [SerializeField] CameraDirector director;
+        [SerializeField] PlayerInputReader input;
+        [SerializeField] string fileName = "sandbox_guardado.json";
+
+        // Sobrevive a la recarga de escena: el gato aparece en el punto guardado.
+        static SaveData spawnAfterLoad;
+        string pendingLabel;
+
+        public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
+        public bool HasSave => File.Exists(FilePath);
+        public bool SavePending => pendingLabel != null;
+        public int SavesWritten { get; private set; }
+        public string LastLabel { get; private set; }
+
+        bool IsSafe => director.IsCameraSafe && input.IsGameplay && !director.CombatActive && !player.IsBusy && !player.IsLocked;
+
+        void Start()
+        {
+            if (spawnAfterLoad == null) return;
+            player.Teleport(spawnAfterLoad.position, Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
+            Messages.Show($"Partida cargada: {spawnAfterLoad.label}");
+            spawnAfterLoad = null;
+        }
+
+        void Update()
+        {
+            if (pendingLabel != null && IsSafe)
+            {
+                Write(pendingLabel);
+                pendingLabel = null;
+            }
+#if UNITY_EDITOR || DEBUG
+            // Atajos de desarrollo hasta que exista un menú de pausa.
+            var keyboard = UnityEngine.InputSystem.Keyboard.current;
+            if (keyboard == null) return;
+            if (keyboard.f5Key.wasPressedThisFrame) RequestSave("Guardado manual");
+            if (keyboard.f9Key.wasPressedThisFrame) Load();
+#endif
+        }
+
+        public void RequestSave(string label)
+        {
+            if (IsSafe)
+            {
+                Write(label);
+                return;
+            }
+            pendingLabel = label;
+            Messages.Show("Se guardará al terminar la acción en curso");
+        }
+
+        public bool Load()
+        {
+            if (!HasSave) return false;
+            var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
+            GameState.Import(data.consumed, data.flags, data.valueKeys, data.values);
+            Inventory.Import(data.itemIds, data.itemCounts);
+            Notebook.Import(data.evidenceIds, data.evidenceWhere, data.objective, data.placeNames, data.placeNotes, database.FindEvidence);
+            spawnAfterLoad = data;
+            SceneManager.LoadScene(gameObject.scene.name);
+            return true;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetOnEnterPlayMode() => spawnAfterLoad = null;
+
+        public void DeleteSave()
+        {
+            if (HasSave) File.Delete(FilePath);
+        }
+
+        void Write(string label)
+        {
+            var data = new SaveData
+            {
+                label = label,
+                objective = Notebook.Objective,
+                position = player.transform.position,
+                yaw = player.transform.eulerAngles.y,
+            };
+            GameState.Export(data.consumed, data.flags, data.valueKeys, data.values);
+            Inventory.Export(data.itemIds, data.itemCounts);
+            Notebook.Export(data.evidenceIds, data.evidenceWhere, data.placeNames, data.placeNotes);
+            File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            SavesWritten++;
+            LastLabel = label;
+            Messages.Show($"Partida guardada: {label}");
+        }
+    }
+}

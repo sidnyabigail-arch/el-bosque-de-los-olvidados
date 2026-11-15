@@ -32,11 +32,11 @@ namespace ElBosque.EditorTools
 
         static void BuildP05(Transform world, Transform house, GameObject cat, CameraDirector director)
         {
-            AnchorChoiceView choiceView = AddP05Interface(cat, director);
+            AnchorChoiceView choiceView = AddP05Interface(cat, director, "Busca a Nara, tu abuela. Antes de la noche, protege lo que puedas y guarda pruebas de lo que recuerdas.");
             ItemDefinition ribbon = Item("Cinta", "cinta", "cinta violeta", "cintas violetas");
 
             BuildRibbon(world, ribbon);
-            BuildWitnessBox(house, ribbon);
+            BuildWitnessBox(house, ribbon, "Elige qué proteger con el soporte de Mora: el atajo del puente o el depósito.");
             BuildBed(house);
 
             Transform area = Group("Área P05 (arraigo)", world);
@@ -47,7 +47,7 @@ namespace ElBosque.EditorTools
             BuildConnection(area);
         }
 
-        static AnchorChoiceView AddP05Interface(GameObject cat, CameraDirector director)
+        static AnchorChoiceView AddP05Interface(GameObject cat, CameraDirector director, string objective)
         {
             GameObject systems = GameObject.Find("Sistemas");
             GameObject hud = systems.transform.Find("HUD").gameObject;
@@ -71,7 +71,7 @@ namespace ElBosque.EditorTools
                 Evidence("Fotografia", "foto_alma_nara", "Fotografía de Alma con Nara",
                     "Venía dentro del sobre. Alma, muy joven, junto a Nara delante de una torre de campanas.",
                     Provenance.Exterior));
-            SetString(seed, "objective", "Busca a Nara, tu abuela. Antes de la noche, protege lo que puedas y guarda pruebas de lo que recuerdas.");
+            SetString(seed, "objective", objective);
             Set(seed, "placeNames", p => { p.arraySize = 1; p.GetArrayElementAtIndex(0).stringValue = "Valdara"; });
             Set(seed, "placeNotes", p => { p.arraySize = 1; p.GetArrayElementAtIndex(0).stringValue = "La aldea del bosque. Aquí nadie parece recordar a Nara."; });
             return choice;
@@ -89,7 +89,7 @@ namespace ElBosque.EditorTools
             SetRef(component, "item", ribbon);
         }
 
-        static void BuildWitnessBox(Transform house, ItemDefinition ribbon)
+        static void BuildWitnessBox(Transform house, ItemDefinition ribbon, string objectiveAfter)
         {
             Material wood = Mat("Puerta", new Color(0.36f, 0.22f, 0.13f));
             Transform box = Group("Caja de testigos", house);
@@ -109,13 +109,13 @@ namespace ElBosque.EditorTools
             Transform point = Group("Punto de interacción", box);
             point.localPosition = new Vector3(0f, 0.32f, 0f);
             var witness = box.gameObject.AddComponent<WitnessBox>();
-            SetString(witness, "persistentId", "sandbox.caja_testigos.cinta");
+            SetString(witness, "persistentId", Id("caja_testigos.cinta"));
             SetRef(witness, "proofItem", ribbon);
             SetRef(witness, "evidence", Evidence("Cinta", "cinta_pip", "Cinta violeta de Pip",
                 "Pip la regaló para distinguirlo entre los de la plaza. Su firma quedó registrada en la caja de testigos junto a la campanilla.",
                 Provenance.WitnessBox));
             SetString(witness, "where", "Caja de testigos de la cabaña");
-            SetString(witness, "objectiveAfter", "Elige qué proteger con el soporte de Mora: el atajo del puente o el depósito.");
+            SetString(witness, "objectiveAfter", objectiveAfter);
             SetRef(witness, "proofVisual", proof);
             SetRef(witness, "goldenThread", thread);
             SetRef(witness, "point", point);
@@ -129,10 +129,6 @@ namespace ElBosque.EditorTools
             Part(PrimitiveType.Cube, "Almohada", bed, new Vector3(0f, 0.27f, -0.35f), new Vector3(0.45f, 0.08f, 0.2f), Mat("Papel", new Color(0.92f, 0.86f, 0.7f)));
             Transform point = Group("Punto de interacción", bed);
             point.localPosition = new Vector3(0f, 0.3f, 0f);
-            var dawn = bed.gameObject.AddComponent<DawnTrigger>();
-            SetString(dawn, "persistentId", "sandbox.cama");
-            SetString(dawn, "objectiveAfter", "Amanece: comprueba qué resistió y sigue buscando a Nara.");
-            SetRef(dawn, "point", point);
         }
 
         // ---------- Elección de arraigo ----------
@@ -187,27 +183,7 @@ namespace ElBosque.EditorTools
             Box("Pared trasera", shed, new Vector3(0f, 0.6f, 0.7f), new Vector3(2f, 1.2f, 0.15f), wood);
             Box("Pared oeste", shed, new Vector3(-1f, 0.6f, 0f), new Vector3(0.15f, 1.2f, 1.4f), wood);
             Box("Pared este", shed, new Vector3(1f, 0.6f, 0f), new Vector3(0.15f, 1.2f, 1.4f), wood);
-
-            // Antes del amanecer la caja está sellada: el lote no se puede coger sin haber elegido.
-            Transform sealedCrate = Group("Caja sellada", shed);
-            Box("Caja", sealedCrate, new Vector3(0f, 0.15f, 0.1f), new Vector3(0.45f, 0.3f, 0.35f), Mat("Caja", new Color(0.6f, 0.44f, 0.27f)));
-            Transform lot = Group("Lote de suministros", shed);
-            GameObject crate = Box("Lote", lot, new Vector3(0f, 0.15f, 0.1f), new Vector3(0.45f, 0.3f, 0.35f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
-            crate.GetComponent<BoxCollider>().isTrigger = true;
-            var pickup = crate.AddComponent<Pickup>();
-            SetString(pickup, "persistentId", "sandbox.lote_deposito");
-            SetRef(pickup, "item", Item("Provisiones", "provisiones", "provisión", "provisiones"));
-            Set(pickup, "amount", p => p.intValue = 2);
-            lot.gameObject.SetActive(false);
-            Transform overrun = Group("Raíces en el depósito", shed);
-            Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);
-            for (int i = 0; i < 3; i++)
-                Part(PrimitiveType.Capsule, "Raíz", overrun, new Vector3(-0.4f + i * 0.4f, 0.15f, 0.1f), new Vector3(0.12f, 0.45f, 0.12f), white, Quaternion.Euler(90f, 30f * (i - 1), 0f));
-            overrun.gameObject.SetActive(false);
-            var variant = shed.gameObject.AddComponent<SectorVariant>();
-            SetRef(variant, "pending", sealedCrate.gameObject);
-            SetRef(variant, "present", lot.gameObject);
-            SetRef(variant, "affected", overrun.gameObject);
+            SectorVariant variant = BuildDepositContents(shed, "sandbox.lote_deposito");
 
             InspectionPoint ficha = BuildFicha(area, director, "Ficha testigo del depósito", new Vector3(-14.6f, 0f, 6.6f),
                 "sandbox.ficha_deposito", "ficha del depósito",
@@ -224,10 +200,38 @@ namespace ElBosque.EditorTools
                 "Las raíces han entrado en el depósito y el lote se ha perdido. El camino principal sigue igual.");
         }
 
-        static InspectionPoint BuildFicha(Transform area, CameraDirector director, string name, Vector3 position, string id, string label, string body, EvidenceDefinition evidence, string where)
+        /// <summary>Caja sellada (tarde), lote de provisiones (protegido) o raíces (perdido), en el suelo de <paramref name="shed"/>.</summary>
+        static SectorVariant BuildDepositContents(Transform shed, string lotId)
         {
+            // Antes del amanecer la caja está sellada: el lote no se puede coger sin haber elegido.
+            Transform sealedCrate = Group("Caja sellada", shed);
+            Box("Caja", sealedCrate, new Vector3(0f, 0.15f, 0.1f), new Vector3(0.45f, 0.3f, 0.35f), Mat("Caja", new Color(0.6f, 0.44f, 0.27f)));
+            Transform lot = Group("Lote de suministros", shed);
+            GameObject crate = Box("Lote", lot, new Vector3(0f, 0.15f, 0.1f), new Vector3(0.45f, 0.3f, 0.35f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
+            crate.GetComponent<BoxCollider>().isTrigger = true;
+            var pickup = crate.AddComponent<Pickup>();
+            SetString(pickup, "persistentId", lotId);
+            SetRef(pickup, "item", Item("Provisiones", "provisiones", "provisión", "provisiones"));
+            Set(pickup, "amount", p => p.intValue = 2);
+            lot.gameObject.SetActive(false);
+            Transform overrun = Group("Raíces en el depósito", shed);
+            Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);
+            for (int i = 0; i < 3; i++)
+                Part(PrimitiveType.Capsule, "Raíz", overrun, new Vector3(-0.4f + i * 0.4f, 0.15f, 0.1f), new Vector3(0.12f, 0.45f, 0.12f), white, Quaternion.Euler(90f, 30f * (i - 1), 0f));
+            overrun.gameObject.SetActive(false);
+            var variant = shed.gameObject.AddComponent<SectorVariant>();
+            SetRef(variant, "pending", sealedCrate.gameObject);
+            SetRef(variant, "present", lot.gameObject);
+            SetRef(variant, "affected", overrun.gameObject);
+            return variant;
+        }
+
+        static InspectionPoint BuildFicha(Transform area, CameraDirector director, string name, Vector3 position, string id, string label, string body, EvidenceDefinition evidence, string where, float yaw = 0f)
+        {
+            // La placa mira hacia −Z local, por donde se acerca el gato.
             Transform ficha = Group(name, area);
             ficha.localPosition = position;
+            ficha.localRotation = Quaternion.Euler(0f, yaw, 0f);
             Box("Piedra", ficha, new Vector3(0f, 0.12f, 0f), new Vector3(0.35f, 0.25f, 0.2f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
             GameObject plate = Box("Placa", ficha, new Vector3(0f, 0.2f, -0.105f), new Vector3(0.25f, 0.12f, 0.01f), Mat("Papel", new Color(0.92f, 0.86f, 0.7f)));
             Transform actor = Group("Punto del gato", ficha);

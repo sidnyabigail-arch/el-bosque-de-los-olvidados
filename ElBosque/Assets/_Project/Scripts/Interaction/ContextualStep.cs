@@ -14,6 +14,8 @@ namespace ElBosque.Interaction
         [Tooltip("Posición de los pies al terminar el paso.")]
         [SerializeField] Transform landing;
         [SerializeField] float duration = 0.45f;
+        [Tooltip("Si el borde es una caja de carril, solo se sube cuando llega al final (§9.7).")]
+        [SerializeField] RailPushable platform;
 
         public override string Prompt => prompt;
         public override Vector3 InteractionPoint => edge.position;
@@ -21,6 +23,7 @@ namespace ElBosque.Interaction
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
+            if (platform != null && !platform.AtEnd) return Availability.Hidden;
             Vector3 feet = interactor.transform.position;
             bool below = feet.y < landing.position.y - 0.1f;
             bool onApproachSide = Vector3.Dot(feet - edge.position, edge.forward) > 0f;

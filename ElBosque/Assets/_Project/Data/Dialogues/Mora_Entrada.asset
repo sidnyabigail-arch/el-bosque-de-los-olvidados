@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Mora_Entrada
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: "Ayer jurar\xEDa que este puente era m\xE1s largo."
+    - speaker: "T\xFA"
+      text: "\xBFY hoy?"
+    - speaker: 
+      text: "Hoy prefiero cruzarlo antes de discutir con \xE9l. La corriente se llev\xF3 dos tablas; si las encuentras, encajan en su sitio."
+    choices: []
+    next: menu
+    setFlag: mora_entrada
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: menu
+    lines: []
+    choices:
+    - text: "\xBFConoces a Nara?"
+      target: nara
+      requiresFlag: 
+    - text: "\xBFQu\xE9 hay al otro lado?"
+      target: valdara
+      requiresFlag: 
+    - text: Voy a por las tablas.
+      target: 
+      requiresFlag: 
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara
+    lines:
+    - speaker: "T\xFA"
+      text: "Busco a Nara, mi abuela. \xBFLa conoces?"
+    - speaker: 
+      text: "Nara\u2026 No me suena. Pero ese emblema de tu carta es de los campaneros."
+    choices: []
+    next: menu
+    setFlag: pista_lira
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: valdara
+    lines:
+    - speaker: 
+      text: "Valdara. Pasado el claro est\xE1 la plaza; te espero all\xED."
+    - speaker: 
+      text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo primero."
+    choices: []
+    next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

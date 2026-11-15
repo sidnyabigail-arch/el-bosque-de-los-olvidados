@@ -36,6 +36,9 @@ namespace ElBosque.Combat
             if (current == 0) Died?.Invoke();
         }
 
+        /// <summary>Deja la salud a cero sin avisos (estado restaurado de una partida).</summary>
+        public void SetEmpty() => current = 0;
+
         public void Restore()
         {
             current = maxHits;

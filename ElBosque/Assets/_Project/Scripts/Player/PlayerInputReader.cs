@@ -37,7 +37,8 @@ namespace ElBosque.Player
         public event Action<InputDeviceKind> DeviceChanged;
 
         public bool IsGameplay => Context == InputContext.Exploration || Context == InputContext.Combat;
-        bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection || Context == InputContext.Menu;
+        bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection
+            || Context == InputContext.Menu || Context == InputContext.Cinematic;
         // En una transición de cámara se puede seguir caminando; los botones esperan (§11.4).
         bool CanMove => IsGameplay || Context == InputContext.Transition;
 
@@ -61,6 +62,7 @@ namespace ElBosque.Player
         public Vector2 Navigate => IsInteraction ? navigate.ReadValue<Vector2>() : Vector2.zero;
 
         public string InteractGlyph => Glyph(interact);
+        public string RunGlyph => Glyph(run);
         public string ConfirmGlyph => Glyph(confirm);
         public string CancelGlyph => Glyph(cancel);
         public string AttackGlyph => Glyph(attack);
@@ -163,6 +165,8 @@ namespace ElBosque.Player
                 case "\n": return "Enter";
                 case "\t": return "Tab";
                 case " ": return "Espacio";
+                case "Left Shift":
+                case "Shift": return "Mayús";
                 default: return glyph;
             }
         }

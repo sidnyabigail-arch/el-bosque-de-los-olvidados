@@ -9,6 +9,8 @@ namespace ElBosque.Player
         Inspection,
         /// <summary>Paneles a pantalla completa: cuaderno, elección de arraigo.</summary>
         Menu,
+        /// <summary>Secuencia breve sin control; E/A o Esc/B la omiten (§12.5).</summary>
+        Cinematic,
         Transition,
     }
 
