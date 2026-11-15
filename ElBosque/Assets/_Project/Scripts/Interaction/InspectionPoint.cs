@@ -41,6 +41,9 @@ namespace ElBosque.Interaction
         [Tooltip("Segundos de inspección que cuentan como lectura completa.")]
         [SerializeField] float readSeconds = 1.2f;
         [SerializeField] UnityEvent firstReadClosed = new UnityEvent();
+        [Tooltip("Prueba que se anota en el cuaderno con la primera lectura completa.")]
+        [SerializeField] EvidenceDefinition evidence;
+        [SerializeField] string evidenceWhere;
 
         public string Title => title;
         public string Body => body;
@@ -107,7 +110,9 @@ namespace ElBosque.Interaction
         /// <summary>Lo llama el director al cerrar la inspección.</summary>
         public void NotifyClosed(float secondsInspected)
         {
-            if (secondsInspected >= readSeconds && GameState.TryConsume(PersistentId)) firstReadClosed.Invoke();
+            if (secondsInspected < readSeconds || !GameState.TryConsume(PersistentId)) return;
+            if (evidence != null) Notebook.Record(evidence, evidenceWhere);
+            firstReadClosed.Invoke();
         }
     }
 }

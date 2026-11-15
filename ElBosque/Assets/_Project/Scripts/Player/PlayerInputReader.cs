@@ -20,6 +20,8 @@ namespace ElBosque.Player
         InputAction interact;
         InputAction attack;
         InputAction dodge;
+        InputAction resonate;
+        InputAction notebook;
         InputAction lookDelta;
         InputAction lookStick;
         InputAction confirm;
@@ -35,7 +37,7 @@ namespace ElBosque.Player
         public event Action<InputDeviceKind> DeviceChanged;
 
         public bool IsGameplay => Context == InputContext.Exploration || Context == InputContext.Combat;
-        bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection;
+        bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection || Context == InputContext.Menu;
         // En una transición de cámara se puede seguir caminando; los botones esperan (§11.4).
         bool CanMove => IsGameplay || Context == InputContext.Transition;
 
@@ -51,6 +53,9 @@ namespace ElBosque.Player
         public bool InteractHeld => IsGameplay && Held(interact);
         public bool AttackPressedThisFrame => IsGameplay && Pressed(attack);
         public bool DodgePressedThisFrame => IsGameplay && Pressed(dodge);
+        public bool ResonatePressedThisFrame => IsGameplay && Pressed(resonate);
+        /// <summary>Abre el cuaderno en exploración y lo cierra desde el propio panel.</summary>
+        public bool NotebookPressedThisFrame => (IsGameplay || Context == InputContext.Menu) && Pressed(notebook);
         public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
         public bool CancelPressedThisFrame => IsInteraction && Pressed(cancel);
         public Vector2 Navigate => IsInteraction ? navigate.ReadValue<Vector2>() : Vector2.zero;
@@ -60,6 +65,8 @@ namespace ElBosque.Player
         public string CancelGlyph => Glyph(cancel);
         public string AttackGlyph => Glyph(attack);
         public string DodgeGlyph => Glyph(dodge);
+        public string ResonateGlyph => Glyph(resonate);
+        public string NotebookGlyph => Glyph(notebook);
 
         void Awake()
         {
@@ -70,6 +77,8 @@ namespace ElBosque.Player
             interact = player.FindAction("Interact", throwIfNotFound: true);
             attack = player.FindAction("Attack", throwIfNotFound: true);
             dodge = player.FindAction("Dodge", throwIfNotFound: true);
+            resonate = player.FindAction("Resonate", throwIfNotFound: true);
+            notebook = player.FindAction("Notebook", throwIfNotFound: true);
             lookDelta = player.FindAction("LookDelta", throwIfNotFound: true);
             lookStick = player.FindAction("LookStick", throwIfNotFound: true);
             confirm = interaction.FindAction("Confirm", throwIfNotFound: true);

@@ -233,6 +233,112 @@
     color: var(--color-text);
 }
 
+/* ---------- Pulso de resonancia ---------- */
+
+.resonance {
+    position: absolute;
+    left: 32px;
+    bottom: 40px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.resonance__bar {
+    width: 90px;
+    margin-top: 0;
+    margin-left: 10px;
+}
+
+/* ---------- Cuaderno y elección de arraigo ---------- */
+
+.notebook {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 10%;
+    right: 10%;
+    padding: 24px 30px;
+    background-color: var(--color-panel);
+    border-width: 2px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius);
+}
+
+.notebook__tabs {
+    flex-direction: row;
+    margin-bottom: 18px;
+}
+
+.notebook__tab {
+    margin-right: 12px;
+    padding: 6px 18px;
+    font-size: 28px;
+    color: var(--color-muted);
+    border-radius: 6px;
+}
+
+.notebook__tab--active {
+    color: var(--color-keycap-text);
+    background-color: var(--color-honey);
+}
+
+.notebook__body {
+    flex-grow: 1;
+    flex-direction: row;
+}
+
+.notebook__list {
+    width: 38%;
+    margin-right: 24px;
+}
+
+.notebook__detail {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.notebook__text {
+    margin-bottom: 12px;
+    font-size: 30px;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+.notebook__meta {
+    font-size: 24px;
+    white-space: normal;
+    color: var(--color-muted);
+}
+
+.choice-panel {
+    position: absolute;
+    top: 14%;
+    left: 22%;
+    right: 22%;
+    padding: 24px 30px;
+    background-color: var(--color-panel);
+    border-width: 2px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius);
+}
+
+.choice-panel__requirements {
+    margin-top: 14px;
+}
+
+.requirement {
+    font-size: 26px;
+    color: var(--color-text);
+}
+
+.requirement--missing {
+    color: var(--color-honey);
+}
+
+.choice-panel--blocked .dialogue__group {
+    opacity: 0.35;
+}
+
 /* ---------- Fundido de transiciones reducidas ---------- */
 
 .fade {

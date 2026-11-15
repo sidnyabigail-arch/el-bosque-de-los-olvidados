@@ -38,6 +38,47 @@
                 <ui:Label class="dialogue__hint" text="Salir" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="resonance" class="resonance" picking-mode="Ignore">
+            <ui:Label name="resonanceKey" class="keycap keycap--small" picking-mode="Ignore" />
+            <ui:VisualElement class="hold-bar resonance__bar" picking-mode="Ignore">
+                <ui:VisualElement name="resonanceFill" class="hold-bar__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="notebook" class="notebook hidden" picking-mode="Ignore">
+            <ui:VisualElement class="notebook__tabs" picking-mode="Ignore">
+                <ui:Label name="tabObjective" class="notebook__tab" text="Objetivo" picking-mode="Ignore" />
+                <ui:Label name="tabEvidence" class="notebook__tab" text="Pruebas" picking-mode="Ignore" />
+                <ui:Label name="tabPlaces" class="notebook__tab" text="Lugares" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="notebook__body" picking-mode="Ignore">
+                <ui:VisualElement name="notebookList" class="notebook__list" picking-mode="Ignore" />
+                <ui:VisualElement class="notebook__detail" picking-mode="Ignore">
+                    <ui:Label name="notebookTitle" class="inspection__title" picking-mode="Ignore" />
+                    <ui:Label name="notebookText" class="notebook__text" picking-mode="Ignore" />
+                    <ui:Label name="notebookMeta" class="notebook__meta" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="dialogue__footer" picking-mode="Ignore">
+                <ui:Label class="dialogue__hint" text="Izquierda/derecha: pestaña · Arriba/abajo: elegir" picking-mode="Ignore" />
+                <ui:Label name="notebookCloseKey" class="keycap keycap--small" picking-mode="Ignore" />
+                <ui:Label class="dialogue__hint" text="Cerrar" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="anchorChoice" class="choice-panel hidden" picking-mode="Ignore">
+            <ui:Label name="anchorTitle" class="inspection__title" picking-mode="Ignore" />
+            <ui:Label name="anchorBenefit" class="notebook__text" picking-mode="Ignore" />
+            <ui:Label name="anchorOther" class="notebook__text notebook__meta" picking-mode="Ignore" />
+            <ui:Label class="notebook__meta" text="El camino principal sigue disponible en ambos casos." picking-mode="Ignore" />
+            <ui:VisualElement name="anchorRequirements" class="choice-panel__requirements" picking-mode="Ignore" />
+            <ui:VisualElement class="dialogue__footer" picking-mode="Ignore">
+                <ui:VisualElement name="anchorConfirm" class="dialogue__group" picking-mode="Ignore">
+                    <ui:Label name="anchorConfirmKey" class="keycap keycap--small" picking-mode="Ignore" />
+                    <ui:Label class="dialogue__hint" text="Proteger" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="anchorCancelKey" class="keycap keycap--small" picking-mode="Ignore" />
+                <ui:Label class="dialogue__hint" text="Volver" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="fade" class="fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

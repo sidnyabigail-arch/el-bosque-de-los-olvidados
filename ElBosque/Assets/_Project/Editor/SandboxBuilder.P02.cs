@@ -118,6 +118,7 @@ namespace ElBosque.EditorTools
                 {
                     Choice("¿Conoces a Nara?", "nara"),
                     Choice("¿Qué le pasa al puente del arroyo?", "puente"),
+                    Choice("Quiero proteger un lugar.", "arraigo"),
                     Choice("Nada más, gracias.", ""),
                 }),
                 Node("nara", next: "menu", setFlag: "pista_lira", lines: new[]
@@ -129,6 +130,12 @@ namespace ElBosque.EditorTools
                 Node("puente", next: "menu", lines: new[]
                 {
                     Line("", "La corriente se llevó dos tablas. Si las encuentras, encajan en su sitio."),
+                }),
+                // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
+                Node("arraigo", next: "menu", setFlag: "mora_vinculo", giveItem: Item("Soporte", "soporte", "soporte portátil", "soportes portátiles"), lines: new[]
+                {
+                    Line("", "Este soporte puede sostener uno de dos lugares: el atajo del puente o el depósito."),
+                    Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, mira su ficha testigo."),
                 }),
             };
 
@@ -145,9 +152,9 @@ namespace ElBosque.EditorTools
             return asset;
         }
 
-        static DialogueNode Node(string id, string next = "", string setFlag = "", DialogueLine[] lines = null, DialogueChoice[] choices = null)
+        static DialogueNode Node(string id, string next = "", string setFlag = "", DialogueLine[] lines = null, DialogueChoice[] choices = null, ItemDefinition giveItem = null)
         {
-            var node = new DialogueNode { id = id, next = next, setFlag = setFlag };
+            var node = new DialogueNode { id = id, next = next, setFlag = setFlag, giveItem = giveItem };
             if (lines != null) node.lines.AddRange(lines);
             if (choices != null) node.choices.AddRange(choices);
             return node;

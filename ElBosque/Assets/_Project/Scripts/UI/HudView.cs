@@ -4,6 +4,7 @@ using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
 using ElBosque.Player;
+using ElBosque.Resonance;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -27,6 +28,7 @@ namespace ElBosque.UI
         [SerializeField] DialogueRunner dialogue;
         [SerializeField] CameraDirector director;
         [SerializeField] Health playerHealth;
+        [SerializeField] ResonancePulse pulse;
         [SerializeField] Camera worldCamera;
         [Tooltip("Altura sobre el punto de interacción a la que flota el indicador.")]
         [SerializeField] float promptHeight = 0.35f;
@@ -57,6 +59,9 @@ namespace ElBosque.UI
         Label hintKey;
         Label hintText;
         int shownHealth = -1;
+        VisualElement resonance;
+        VisualElement resonanceFill;
+        Label resonanceKey;
         InspectionPoint shownInspection;
         float toastUntil;
 
@@ -97,6 +102,10 @@ namespace ElBosque.UI
                 health.Add(pip);
             }
             shownHealth = -1;
+            resonance = Root.Q("resonance");
+            resonanceFill = Root.Q("resonanceFill");
+            resonanceKey = Root.Q<Label>("resonanceKey");
+            Messages.Shown += ShowToast;
 
             dialogue.Changed += RefreshDialogue;
             input.DeviceChanged += OnDeviceChanged;
@@ -109,6 +118,7 @@ namespace ElBosque.UI
             dialogue.Changed -= RefreshDialogue;
             input.DeviceChanged -= OnDeviceChanged;
             Inventory.Changed -= ShowInventoryChange;
+            Messages.Shown -= ShowToast;
         }
 
         void LateUpdate()
@@ -117,6 +127,7 @@ namespace ElBosque.UI
             UpdateInspection();
             UpdateHealth();
             UpdateHint();
+            UpdateResonance();
             fade.style.opacity = director.FadeAlpha;
             if (toastUntil > 0f && Time.time >= toastUntil)
             {
@@ -156,6 +167,15 @@ namespace ElBosque.UI
             if (playerHealth.Current == shownHealth) return;
             shownHealth = playerHealth.Current;
             for (int i = 0; i < health.childCount; i++) health[i].EnableInClassList("pip--empty", i >= shownHealth);
+        }
+
+        void UpdateResonance()
+        {
+            // Solo en exploración o combate: en paneles, diálogos e inspecciones no se puede usar.
+            resonance.EnableInClassList(Hidden, !input.IsGameplay || director.Target != CameraDirector.Mode.Iso);
+            resonanceKey.text = input.ResonateGlyph;
+            float ready = 1f - pulse.CooldownRemaining / pulse.Cooldown;
+            resonanceFill.style.width = Length.Percent(ready * 100f);
         }
 
         void UpdateHint()
@@ -221,9 +241,14 @@ namespace ElBosque.UI
 
         void ShowInventoryChange(ItemDefinition item, int delta)
         {
-            toast.text = delta > 0
+            ShowToast(delta > 0
                 ? $"+{item.Describe(delta)}  ·  tienes {Inventory.Count(item)}"
-                : $"−{item.Describe(-delta)}";
+                : $"−{item.Describe(-delta)}");
+        }
+
+        void ShowToast(string message)
+        {
+            toast.text = message;
             toast.RemoveFromClassList(Hidden);
             toastUntil = Time.time + toastSeconds;
         }

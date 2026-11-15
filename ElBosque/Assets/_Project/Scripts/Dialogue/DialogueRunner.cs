@@ -69,6 +69,8 @@ namespace ElBosque.Dialogue
             lineIndex = 0;
             ShowingChoices = false;
             if (!string.IsNullOrEmpty(node.setFlag)) GameState.SetFlag(node.setFlag);
+            if (node.giveItem != null && GameState.TryConsume($"dialogo/{asset.name}/{node.id}/objeto"))
+                Inventory.Add(node.giveItem, Mathf.Max(1, node.giveAmount));
             if (node.lines.Count == 0) AfterLines();
             else Changed?.Invoke();
         }

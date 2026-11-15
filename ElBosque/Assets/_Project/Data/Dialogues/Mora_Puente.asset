@@ -24,6 +24,8 @@ MonoBehaviour:
     choices: []
     next: menu
     setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
   - id: menu
     lines: []
     choices:
@@ -33,11 +35,16 @@ MonoBehaviour:
     - text: "\xBFQu\xE9 le pasa al puente del arroyo?"
       target: puente
       requiresFlag: 
+    - text: Quiero proteger un lugar.
+      target: arraigo
+      requiresFlag: 
     - text: "Nada m\xE1s, gracias."
       target: 
       requiresFlag: 
     next: 
     setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
   - id: nara
     lines:
     - speaker: "T\xFA"
@@ -49,6 +56,8 @@ MonoBehaviour:
     choices: []
     next: menu
     setFlag: pista_lira
+    giveItem: {fileID: 0}
+    giveAmount: 1
   - id: puente
     lines:
     - speaker: 
@@ -56,3 +65,16 @@ MonoBehaviour:
     choices: []
     next: menu
     setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: arraigo
+    lines:
+    - speaker: 
+      text: "Este soporte puede sostener uno de dos lugares: el atajo del puente o el dep\xF3sito."
+    - speaker: 
+      text: "Yo uso los dos, as\xED que cuenta conmigo para confirmarlo. Antes de elegir, mira su ficha testigo."
+    choices: []
+    next: menu
+    setFlag: mora_vinculo
+    giveItem: {fileID: 11400000, guid: 4bfebdf9e24f08bb2a15e3c08afe2bc6, type: 2}
+    giveAmount: 1

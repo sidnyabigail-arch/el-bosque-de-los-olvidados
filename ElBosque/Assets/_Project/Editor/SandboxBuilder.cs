@@ -38,6 +38,7 @@ namespace ElBosque.EditorTools
             Interactor interactor = WireCat(cat, camera.transform);
             CameraDirector director = BuildDirector(camera, cat);
             AddCatCombat(cat, director);
+            AddResonance(cat, director);
             DialogueRunner runner = BuildSystems(cat.GetComponent<PlayerInputReader>(), interactor, director, camera);
 
             Transform world = new GameObject("Mundo").transform;
@@ -50,6 +51,7 @@ namespace ElBosque.EditorTools
             BuildP02Area(world);
             BuildP03(world, house, director);
             BuildP04Arena(world, cat, director);
+            BuildP05(world, house, cat, director);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

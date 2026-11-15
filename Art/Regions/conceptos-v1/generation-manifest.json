@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-15",
+  "method": "Generador integrado de imágenes",
+  "images": [
+    {
+      "id": "01",
+      "slug": "valdara",
+      "name": "Valdara y bosque de raíces",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-e246393b-7193-49c3-ac33-8c7b3e54e71b.png",
+      "filename": "01-valdara.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/01-valdara.png"
+    },
+    {
+      "id": "02",
+      "slug": "jardin-ultimo-atardecer",
+      "name": "Jardín del Último Atardecer",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-2e850402-f242-4618-b32d-2acb81863842.png",
+      "filename": "02-jardin-ultimo-atardecer.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/02-jardin-ultimo-atardecer.png"
+    },
+    {
+      "id": "03",
+      "slug": "pantano-olvido",
+      "name": "Pantano del Olvido",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-db25387f-8790-45be-b5af-9b35e4afa0f0.png",
+      "filename": "03-pantano-olvido.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/03-pantano-olvido.png"
+    },
+    {
+      "id": "04",
+      "slug": "aldea-sumergida",
+      "name": "Aldea Sumergida",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-11a0d55d-d7e4-4049-9261-1b83029bbbb5.png",
+      "filename": "04-aldea-sumergida.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/04-aldea-sumergida.png"
+    },
+    {
+      "id": "05",
+      "slug": "cumbres-eco",
+      "name": "Cumbres del Eco",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-3ae91c22-8fcc-4faa-91b7-5e9bf131cd5f.png",
+      "filename": "05-cumbres-eco.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/05-cumbres-eco.png"
+    },
+    {
+      "id": "06",
+      "slug": "subbosque",
+      "name": "Subbosque",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-0f996e54-ce24-49bf-b8df-67c8371c10b3.png",
+      "filename": "06-subbosque.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/06-subbosque.png"
+    },
+    {
+      "id": "07",
+      "slug": "corazon-blanco",
+      "name": "Corazón Blanco",
+      "source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-74d0813e-1aee-4e0c-912b-2a25d565ba28.png",
+      "previous_source_path": "/home/usuario/.codex/generated_images/01a1d5da-024e-74c2-8d98-0c41434f535e/exec-e79d913f-8535-4767-903a-f9c0e1e2e02e.png",
+      "edit_prompt": "Use case: precise-object-edit / framing correction.\nInput image 1 is the edit target: the generated complete-region in-game concept for Corazón Blanco.\nPreserve the same scene, all architecture, exact same stylized 3D pixel-textured game art, color palette, lighting, biped black cat with burgundy scarf and satchel, elderly cat Nara in her safe alcove, white-wood guardian, three root-bound anchors, central circular arena, sealed entrance arch, stairs and side routes.\nChange ONLY the framing: move the orthographic camera farther back and extend the surrounding forest naturally as needed so that the ENTIRE white tree including the highest leaves and the full width of its crown fits comfortably inside the image with a clear 5 percent margin above it. The current top of the crown is cropped and must be fully revealed. Also keep the complete arena and foreground approach in frame.\nThis should remain one cohesive 3:2 landscape game-environment overview, same elevated isometric angle, with all important landmarks visible and no cropped tree crown. Reduce the overall scene scale slightly instead of enlarging the tree. Do not add labels, borders, UI, titles, a second tree, new buildings or extra characters. No white or black padding.",
+      "filename": "07-corazon-blanco.png",
+      "path": "/home/usuario/Projects/Game/Art/Regions/conceptos-v1/07-corazon-blanco.png"
+    }
+  ]
+}

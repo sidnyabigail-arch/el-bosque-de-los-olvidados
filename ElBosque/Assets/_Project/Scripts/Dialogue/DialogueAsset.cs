@@ -28,6 +28,9 @@ namespace ElBosque.Dialogue
         public string next;
         [Tooltip("Marca de GameState que se activa al entrar (avance de misión).")]
         public string setFlag;
+        [Tooltip("Objeto que se entrega al entrar en el nodo, una sola vez.")]
+        public ElBosque.Core.ItemDefinition giveItem;
+        public int giveAmount = 1;
     }
 
     [Serializable]

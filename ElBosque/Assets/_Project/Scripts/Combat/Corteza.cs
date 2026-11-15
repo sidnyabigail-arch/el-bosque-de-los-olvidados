@@ -1,3 +1,4 @@
+using ElBosque.Resonance;
 using UnityEngine;
 
 namespace ElBosque.Combat
@@ -9,9 +10,9 @@ namespace ElBosque.Combat
     /// Mientras está preparada (antes de que el encuentro tenga la cámara estable) no hace daño.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
-    public class Corteza : MonoBehaviour
+    public class Corteza : MonoBehaviour, IResonant
     {
-        public enum State { Dormant, Approach, Windup, Strike, Recovery, Disarmed }
+        public enum State { Dormant, Approach, Windup, Strike, Recovery, Stunned, Disarmed }
 
         [SerializeField] Health health;
         [Tooltip("Parte visual que se inclina al anunciar y al recuperarse.")]
@@ -31,6 +32,8 @@ namespace ElBosque.Combat
         [SerializeField] float windupSeconds = 0.8f;
         [SerializeField] float strikeSeconds = 0.2f;
         [SerializeField] float recoverySeconds = 1.3f;
+        [Tooltip("Interrupción del pulso de resonancia si está acercándose o anunciando (§10.3).")]
+        [SerializeField] float stunSeconds = 0.8f;
         [SerializeField] float strikeReach = 1.6f;
         [SerializeField] float strikeHalfWidth = 0.45f;
         [SerializeField] Color sealIdle = new Color(0.8f, 0.8f, 0.75f);
@@ -101,7 +104,24 @@ namespace ElBosque.Combat
                 case State.Windup: UpdateWindup(); break;
                 case State.Strike: UpdateStrike(); break;
                 case State.Recovery: UpdateRecovery(); break;
+                case State.Stunned:
+                    if (stateTime >= stunSeconds) Enter(State.Approach);
+                    break;
             }
+        }
+
+        void OnEnable() => Resonants.Register(this);
+
+        void OnDisable() => Resonants.Unregister(this);
+
+        public float ResonanceDistance(Vector3 origin) => Vector3.Distance(origin, transform.position + Vector3.up * 0.5f) - controller.radius;
+
+        /// <summary>El pulso corta el aviso o el avance: la sujeción débil cede un momento.</summary>
+        public void Resonate(ResonancePulse pulse)
+        {
+            if (state != State.Approach && state != State.Windup) return;
+            if (body != null) body.localRotation = Quaternion.identity;
+            Enter(State.Stunned);
         }
 
         void Enter(State next)

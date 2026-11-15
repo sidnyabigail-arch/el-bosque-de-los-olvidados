@@ -93,7 +93,7 @@ namespace ElBosque.DevTools
             Expect((Motor.transform.position - before).magnitude < 0.01f, "Durante el diálogo el stick no mueve al gato");
 
             yield return AdvanceToChoices();
-            Expect(runner.ShowingChoices && runner.Choices.Count == 3 && runner.Selected == 0,
+            Expect(runner.ShowingChoices && runner.Choices.Count == 4 && runner.Selected == 0,
                 $"Menú con {runner.Choices.Count} preguntas, seleccionada la {runner.Selected}");
 
             yield return Press(GamepadButton.South);
@@ -108,9 +108,12 @@ namespace ElBosque.DevTools
             yield return Frames(2);
             yield return Press(GamepadButton.South);
             yield return AdvanceToChoices();
-            int presses = (2 - runner.Selected + runner.Choices.Count) % runner.Choices.Count;
+            int exit = 0;
+            for (int i = 0; i < runner.Choices.Count; i++)
+                if (string.IsNullOrEmpty(runner.Choices[i].target)) exit = i;
+            int presses = (exit - runner.Selected + runner.Choices.Count) % runner.Choices.Count;
             for (int i = 0; i < presses; i++) yield return Press(GamepadButton.DpadDown);
-            Expect(runner.Selected == 2, $"Navegar hasta «{runner.Choices[runner.Selected].text}»");
+            Expect(runner.Selected == exit, $"Navegar hasta «{runner.Choices[runner.Selected].text}»");
             yield return HoldState(new GamepadState().WithButton(GamepadButton.South), 0.4f, release: false);
             Expect(!runner.IsRunning && Reader.Context == InputContext.Exploration, "Cerrar con E/A mantenida no reabre el diálogo");
             yield return Hold(Vector2.zero, 0.1f);

@@ -7,6 +7,8 @@ namespace ElBosque.Player
         Combat,
         Dialogue,
         Inspection,
+        /// <summary>Paneles a pantalla completa: cuaderno, elección de arraigo.</summary>
+        Menu,
         Transition,
     }
 
