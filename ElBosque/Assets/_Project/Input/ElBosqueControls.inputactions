@@ -61,7 +61,16 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Look",
+                    "name": "LookDelta",
+                    "type": "Value",
+                    "id": "1f88fe1c-662e-4829-b8f6-ce386b7b319a",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "LookStick",
                     "type": "Value",
                     "id": "35ae3165-0249-4cd4-af12-2acfec1c37b6",
                     "expectedControlType": "Vector2",
@@ -327,7 +336,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Look",
+                    "action": "LookDelta",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -338,7 +347,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Look",
+                    "action": "LookStick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

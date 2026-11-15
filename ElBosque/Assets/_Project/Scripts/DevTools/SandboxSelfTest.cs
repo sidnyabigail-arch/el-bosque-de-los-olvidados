@@ -15,6 +15,7 @@ namespace ElBosque.DevTools
     /// Base de las autopruebas del sandbox: conduce al gato con un mando virtual y acumula un
     /// informe legible. Uso en Play mode: <c>P0xSelfTest.Run();</c> y leer <see cref="Report"/>
     /// cuando <see cref="Finished"/> sea true. Cada prueba espera una sesión de Play recién iniciada.
+    /// Mientras corre, los dispositivos reales quedan desactivados: solo cuenta el mando virtual.
     /// </summary>
     public abstract class SandboxSelfTest : MonoBehaviour
     {
@@ -28,6 +29,7 @@ namespace ElBosque.DevTools
         protected Camera View { get; private set; }
 
         readonly StringBuilder log = new StringBuilder();
+        readonly System.Collections.Generic.List<InputDevice> silencedDevices = new System.Collections.Generic.List<InputDevice>();
         int failures;
 
         protected abstract string Title { get; }
@@ -47,17 +49,40 @@ namespace ElBosque.DevTools
             Interactor = Motor.GetComponent<Interactor>();
             Reader = Motor.GetComponent<PlayerInputReader>();
             View = Camera.main;
+            SilenceRealDevices();
             Pad = InputSystem.AddDevice<Gamepad>($"{Title} mando virtual");
 
             yield return Hold(Vector2.zero, 0.5f);
             yield return Checks();
 
             InputSystem.RemoveDevice(Pad);
+            RestoreRealDevices();
             log.Insert(0, failures == 0 ? $"{Title} OK\n" : $"{Title} con {failures} fallo(s)\n");
             Report = log.ToString();
             Finished = true;
             Debug.Log($"[{GetType().Name}]\n{Report}");
             Destroy(gameObject);
+        }
+
+        void OnDestroy() => RestoreRealDevices();
+
+        void SilenceRealDevices()
+        {
+            foreach (InputDevice device in InputSystem.devices)
+            {
+                if (!device.enabled) continue;
+                InputSystem.DisableDevice(device);
+                silencedDevices.Add(device);
+            }
+        }
+
+        void RestoreRealDevices()
+        {
+            foreach (InputDevice device in silencedDevices)
+            {
+                if (device.added) InputSystem.EnableDevice(device);
+            }
+            silencedDevices.Clear();
         }
 
         // ---------- entrada simulada ----------

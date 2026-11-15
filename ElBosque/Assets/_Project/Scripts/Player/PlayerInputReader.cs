@@ -18,7 +18,8 @@ namespace ElBosque.Player
         InputAction move;
         InputAction run;
         InputAction interact;
-        InputAction look;
+        InputAction lookDelta;
+        InputAction lookStick;
         InputAction confirm;
         InputAction cancel;
         InputAction navigate;
@@ -39,9 +40,11 @@ namespace ElBosque.Player
         public Vector2 Move => CanMove ? move.ReadValue<Vector2>() : Vector2.zero;
         public bool RunHeld => CanMove && run.IsPressed();
         public bool RunPressedThisFrame => CanMove && Pressed(run);
-        /// <summary>Mirada en TER e INS: delta en píxeles con ratón, −1..1 con stick (ver <see cref="LookIsPointer"/>).</summary>
-        public Vector2 Look => IsGameplay || Context == InputContext.Inspection ? look.ReadValue<Vector2>() : Vector2.zero;
-        public bool LookIsPointer => LastDevice == InputDeviceKind.KeyboardMouse;
+        bool CanLook => IsGameplay || Context == InputContext.Inspection;
+        /// <summary>Mirada con ratón en TER e INS: píxeles de este fotograma.</summary>
+        public Vector2 LookDelta => CanLook ? lookDelta.ReadValue<Vector2>() : Vector2.zero;
+        /// <summary>Mirada con stick en TER e INS: −1..1, se escala por tiempo.</summary>
+        public Vector2 LookStick => CanLook ? lookStick.ReadValue<Vector2>() : Vector2.zero;
         public bool InteractPressedThisFrame => IsGameplay && Pressed(interact);
         public bool InteractHeld => IsGameplay && Held(interact);
         public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
@@ -59,7 +62,8 @@ namespace ElBosque.Player
             move = player.FindAction("Move", throwIfNotFound: true);
             run = player.FindAction("Run", throwIfNotFound: true);
             interact = player.FindAction("Interact", throwIfNotFound: true);
-            look = player.FindAction("Look", throwIfNotFound: true);
+            lookDelta = player.FindAction("LookDelta", throwIfNotFound: true);
+            lookStick = player.FindAction("LookStick", throwIfNotFound: true);
             confirm = interaction.FindAction("Confirm", throwIfNotFound: true);
             cancel = interaction.FindAction("Cancel", throwIfNotFound: true);
             navigate = interaction.FindAction("Navigate", throwIfNotFound: true);

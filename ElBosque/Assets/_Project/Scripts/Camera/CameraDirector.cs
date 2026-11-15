@@ -8,10 +8,11 @@ namespace ElBosque.Cameras
     /// Único responsable de la cámara (§11.1). Resuelve el modo por prioridad (inspección, zona TER,
     /// ISO; §11.7), ejecuta las transiciones y confirma cámara y contexto de entrada a la vez.
     ///
-    /// Mezcla ortográfica↔perspectiva (§11.5): en la fase corta inicial se interpolan las matrices
-    /// de proyección entre la ortográfica y una perspectiva casi ortográfica de igual encuadre (el
-    /// plano del foco no cambia de tamaño); después la cámara se acerca interpolando foco, rotación,
-    /// campo visual y altura visible en el foco, así el sujeto no da saltos de escala.
+    /// Mezcla ortográfica↔perspectiva (§11.5): durante toda la transición se interpolan foco,
+    /// rotación, altura visible en el foco y la fuerza de perspectiva u = tan(fov/2), que vale 0 en
+    /// ortográfica. Así la distorsión entre profundidades acelera y frena una sola vez y el sujeto no
+    /// cambia de escala. Por debajo de una perspectiva casi ortográfica se mezclan matrices, eligiendo
+    /// la proporción que produce exactamente esa fuerza (la mezcla lineal colapsaría al final).
     /// </summary>
     [RequireComponent(typeof(Camera))]
     [DefaultExecutionOrder(100)]
@@ -24,13 +25,14 @@ namespace ElBosque.Cameras
         [SerializeField] OcclusionFader occlusion;
         [SerializeField] CatMotor motor;
         [SerializeField] PlayerInputReader input;
+        [Tooltip("Ojos del gato: origen de la cámara en primera persona (INS).")]
+        [SerializeField] Transform eyes;
 
         [Header("Transiciones (§11.4–11.6)")]
         [SerializeField] float isoTerSeconds = 0.75f;
         [SerializeField] float inspectionSeconds = 0.45f;
-        [Tooltip("Duración de la mezcla de proyección ortográfica↔perspectiva.")]
-        [SerializeField] float projectionBlendSeconds = 0.12f;
-        [Tooltip("Perspectiva casi ortográfica que sustituye a ISO al empezar o terminar una transición.")]
+        [Tooltip("Campo visual por debajo del cual la perspectiva se completa mezclando matrices con la ortográfica. "
+            + "Fija la distancia máxima de la cámara en las transiciones (dentro de la distancia de sombras).")]
         [SerializeField] float isoEquivalentFov = 14f;
         [Tooltip("Velocidad del gato mientras la cámara cruza un umbral.")]
         [SerializeField] float thresholdSpeedScale = 0.4f;
@@ -67,6 +69,8 @@ namespace ElBosque.Cameras
         /// <summary>Modo mostrado, o hacia el que se transita.</summary>
         public Mode Target => target;
         public bool IsTransitioning => transitioning;
+        /// <summary>Transiciones iniciadas desde el arranque (incluidas las redirigidas).</summary>
+        public int TransitionsBegun { get; private set; }
         /// <summary>Encuadre estable: los encuentros pueden empezar (§11.7, camera_safe).</summary>
         public bool IsCameraSafe => !transitioning && aligning == null;
         public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins;
@@ -195,6 +199,7 @@ namespace ElBosque.Cameras
         void BeginTransition(Mode next, bool zoneChanged)
         {
             Mode previous = target;
+            TransitionsBegun++;
             // Una transición en curso se redirige desde la vista actual, no desde su origen (§11.8).
             fromPose = lastPose;
             fromOrthoMix = lastOrthoMix;
@@ -227,34 +232,7 @@ namespace ElBosque.Cameras
             }
 
             float t = Mathf.Clamp01(elapsed / duration);
-            float mixShare = Mathf.Min(projectionBlendSeconds / duration, 0.3f);
-            float startMix = mixShare * fromOrthoMix;
-            float endMix = mixShare * destinationOrthoMix;
-
-            CameraPose a = PerspectiveEquivalent(fromPose);
-            CameraPose b = PerspectiveEquivalent(destination);
-            float orthoMix;
-            CameraPose pose;
-            if (t < startMix)
-            {
-                // Fase 1: la ortográfica se convierte en perspectiva sin mover la cámara.
-                orthoMix = fromOrthoMix * (1f - t / startMix);
-                pose = a;
-            }
-            else if (t > 1f - endMix)
-            {
-                // Fase final: la perspectiva casi ortográfica se convierte en ortográfica.
-                orthoMix = (t - (1f - endMix)) / endMix;
-                pose = b;
-            }
-            else
-            {
-                orthoMix = 0f;
-                float span = 1f - startMix - endMix;
-                float s = span <= 0f ? 1f : Mathf.SmoothStep(0f, 1f, (t - startMix) / span);
-                pose = Orbit(a, b, s);
-            }
-
+            CameraPose pose = Blend(fromPose, fromOrthoMix, destination, destinationOrthoMix, Mathf.SmoothStep(0f, 1f, t), out float orthoMix);
             Apply(pose, orthoMix);
             if (t >= 1f) FinishTransition();
         }
@@ -280,32 +258,58 @@ namespace ElBosque.Cameras
             switch (which)
             {
                 case Mode.Ter: return ter.Evaluate(dt);
-                case Mode.Ins: return inspection.Pose(inspectionYaw, inspectionPitch);
+                // El gato ya está alineado e inmóvil: sus ojos reales son el origen de la primera persona.
+                case Mode.Ins: return inspection.Pose(eyes.position, inspectionYaw, inspectionPitch);
                 default: return isoPose;
             }
         }
 
-        CameraPose PerspectiveEquivalent(CameraPose pose)
-        {
-            if (!pose.Orthographic) return pose;
-            float distance = pose.OrthographicSize / Mathf.Tan(isoEquivalentFov * 0.5f * Mathf.Deg2Rad);
-            CameraPose equivalent = CameraPose.Perspective(pose.Focus, pose.Rotation, distance, isoEquivalentFov);
-            equivalent.OrthographicSize = pose.OrthographicSize;
-            return equivalent;
-        }
-
-        /// <summary>Interpola alrededor del foco; la altura visible se mezcla en escala logarítmica.</summary>
-        static CameraPose Orbit(CameraPose a, CameraPose b, float s)
+        /// <summary>
+        /// Interpola dos encuadres alrededor del foco. La altura visible se mezcla en escala
+        /// logarítmica (el sujeto crece o mengua a ritmo constante) y la fuerza de perspectiva de forma
+        /// lineal, de modo que la ortográfica es solo el extremo de un único movimiento.
+        /// </summary>
+        CameraPose Blend(CameraPose a, float aOrthoMix, CameraPose b, float bOrthoMix, float s, out float orthoMix)
         {
             Vector3 focus = Vector3.Lerp(a.Focus, b.Focus, s);
             Quaternion rotation = Quaternion.Slerp(a.Rotation, b.Rotation, s);
-            float fov = Mathf.Lerp(a.FieldOfView, b.FieldOfView, s);
-            float height = Mathf.Exp(Mathf.Lerp(Mathf.Log(a.VisibleHeight), Mathf.Log(b.VisibleHeight), s));
-            float distance = height / (2f * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad));
-            CameraPose pose = CameraPose.Perspective(focus, rotation, distance, fov);
-            pose.OrthographicSize = Mathf.Lerp(a.OrthographicSize, b.OrthographicSize, s);
+            float height = Mathf.Exp(Mathf.Lerp(Mathf.Log(VisibleHeight(a)), Mathf.Log(VisibleHeight(b)), s));
+            float strength = Mathf.Lerp(Strength(a, aOrthoMix), Strength(b, bOrthoMix), s);
+            float equivalentStrength = Mathf.Tan(isoEquivalentFov * 0.5f * Mathf.Deg2Rad);
+
+            float fov;
+            orthoMix = 0f;
+            if (strength >= equivalentStrength)
+            {
+                fov = 2f * Mathf.Atan(strength) * Mathf.Rad2Deg;
+            }
+            else
+            {
+                // Con matrices mezcladas en proporción m, la fuerza real es u·(1−m)/((1−m) + m/d), muy
+                // poco lineal en m: casi no cambia y luego cae de golpe. Se despeja m para obtener r = u/u₀.
+                fov = isoEquivalentFov;
+                float distance = height / (2f * equivalentStrength);
+                float r = strength / equivalentStrength;
+                orthoMix = (1f - r) / ((1f - r) + r / distance);
+            }
+
+            CameraPose pose = CameraPose.Perspective(focus, rotation, height / (2f * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad)), fov);
+            pose.OrthographicSize = height * 0.5f;
             return pose;
         }
+
+        /// <summary>Fuerza de perspectiva u = tan(fov/2) de un encuadre, incluida una mezcla con la ortográfica.</summary>
+        static float Strength(CameraPose pose, float orthoMix)
+        {
+            if (pose.Orthographic || orthoMix >= 1f) return 0f;
+            float strength = Mathf.Tan(pose.FieldOfView * 0.5f * Mathf.Deg2Rad);
+            if (orthoMix <= 0f) return strength;
+            float distance = Vector3.Distance(pose.Position, pose.Focus);
+            return strength * (1f - orthoMix) / ((1f - orthoMix) + orthoMix / distance);
+        }
+
+        /// <summary>Altura visible en el foco; con matrices mezcladas es la del tamaño ortográfico equivalente.</summary>
+        static float VisibleHeight(CameraPose pose) => pose.OrthographicSize > 0f ? pose.OrthographicSize * 2f : pose.VisibleHeight;
 
         /// <summary>Coloca la cámara. orthoMix: 1 = ortográfica pura, 0 = perspectiva pura.</summary>
         void Apply(CameraPose pose, float orthoMix)
@@ -331,7 +335,8 @@ namespace ElBosque.Cameras
                 return;
             }
 
-            float size = iso.OrthographicSize;
+            // Ortográfica del mismo encuadre en el foco: el plano del foco no cambia al mezclar.
+            float size = pose.OrthographicSize;
             Matrix4x4 ortho = Matrix4x4.Ortho(-size * cam.aspect, size * cam.aspect, -size, size, cam.nearClipPlane, cam.farClipPlane);
             Matrix4x4 perspective = Matrix4x4.Perspective(pose.FieldOfView, cam.aspect, cam.nearClipPlane, cam.farClipPlane);
             Matrix4x4 mixed = new Matrix4x4();
@@ -344,8 +349,8 @@ namespace ElBosque.Cameras
 
         Vector2 LookDegrees(float dt)
         {
-            Vector2 raw = input.Look;
-            Vector2 degrees = input.LookIsPointer ? raw * mouseSensitivity : raw * (stickDegreesPerSecond * dt);
+            // Ratón y stick se suman con su propia escala: usar los dos a la vez no cambia la sensibilidad.
+            Vector2 degrees = input.LookDelta * mouseSensitivity + input.LookStick * (stickDegreesPerSecond * dt);
             if (invertY) degrees.y = -degrees.y;
             return degrees;
         }

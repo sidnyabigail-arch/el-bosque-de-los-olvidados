@@ -221,6 +221,10 @@ namespace ElBosque.EditorTools
             controller.skinWidth = 0.02f;
             controller.minMoveDistance = 0f;
 
+            // Ojos del boceto (Art/scripts/gato_bloqueo.py): origen de la primera persona (INS).
+            Transform eyes = Group("Ojos", cat.transform);
+            eyes.localPosition = new Vector3(0f, 0.735f, 0.11f);
+
             // Boceto de Blender (Art/scripts/gato_bloqueo.py): rig Humanoid, mira hacia +Z, pies en y = 0.
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(CatModelPath);
             if (model == null)
@@ -275,6 +279,7 @@ namespace ElBosque.EditorTools
             SetRef(director, "occlusion", camera.GetComponent<OcclusionFader>());
             SetRef(director, "motor", cat.GetComponent<CatMotor>());
             SetRef(director, "input", cat.GetComponent<PlayerInputReader>());
+            SetRef(director, "eyes", cat.transform.Find("Ojos"));
             return director;
         }
 
@@ -349,6 +354,8 @@ namespace ElBosque.EditorTools
         static void SetString(Object target, string field, string value) => Set(target, field, p => p.stringValue = value);
 
         static void SetInt(Object target, string field, int value) => Set(target, field, p => p.intValue = value);
+
+        static void SetFloat(Object target, string field, float value) => Set(target, field, p => p.floatValue = value);
 
         static void Set(Object target, string field, System.Action<SerializedProperty> assign)
         {

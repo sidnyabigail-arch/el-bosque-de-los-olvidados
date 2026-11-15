@@ -16,13 +16,15 @@ namespace ElBosque.DevTools
     /// Aceptación de P03 (§13.1, §13.2): diez entradas y salidas de una zona TER con retrocesos en
     /// la puerta, diez inspecciones con cancelaciones, sin cámara bloqueada, sin saltos de tamaño
     /// y sin inversión del movimiento mantenido; además límites de mirada, colisión de cámara,
-    /// INS desde ISO y transiciones reducidas.
+    /// INS en primera persona desde los ojos del gato (también desde ISO) y transiciones reducidas.
     /// Uso en Play mode: <c>ElBosque.DevTools.P03SelfTest.Run();</c>
     /// </summary>
     public class P03SelfTest : SandboxSelfTest
     {
         static readonly Vector3 OutsideDoor = new Vector3(-6f, 0f, -0.9f);
-        const float MaxSizeRatio = 1.25f;
+        // Ritmo máximo de cambio de tamaño en pantalla, en escala logarítmica por segundo. Una
+        // transición suave ronda 2–4/s; un corte o un reajuste supera con creces este límite.
+        const float MaxSizeRate = 8f;
 
         CameraDirector director;
         Camera cam;
@@ -74,26 +76,32 @@ namespace ElBosque.DevTools
             // Si la dirección mundial no se conservara, el gato giraría 45° al cambiar de cámara.
             Vector2 stick = StickFor(Vector3.forward);
             float maxDeviation = 0f;
-            float maxRatio = 1f;
-            float previousHeight = -1f;
+            var size = new SizeRate();
             bool sawTransition = false;
+            int transitionsBefore = director.TransitionsBegun;
+            var perspective = new PerspectiveProfile();
             for (float t = 0f; t < 2.2f; t += Time.deltaTime)
             {
                 InputSystem.QueueStateEvent(Pad, new GamepadState { leftStick = stick });
                 yield return null;
                 sawTransition |= director.IsTransitioning;
+                perspective.Sample(PerspectiveStrength(), director.IsTransitioning, Time.deltaTime);
                 Vector3 velocity = Motor.PlanarVelocity;
                 if (velocity.magnitude > 0.3f) maxDeviation = Mathf.Max(maxDeviation, Vector3.Angle(velocity, Vector3.forward));
-                TrackSize(CatHeightOnScreen(), ref previousHeight, ref maxRatio);
+                size.Sample(CatHeightOnScreen(), Time.deltaTime);
             }
             InputSystem.QueueStateEvent(Pad, new GamepadState());
             yield return WaitFor(Settled, 1f);
 
-            Expect(sawTransition && director.Target == CameraDirector.Mode.Ter, $"Al cruzar la puerta se pasa a TER ({director.Target})");
+            int transitions = director.TransitionsBegun - transitionsBefore;
+            Expect(sawTransition && director.Target == CameraDirector.Mode.Ter && transitions == 1,
+                $"Al cruzar la puerta se pasa a TER en una sola transición ({director.Target}, {transitions} transición(es))");
             Expect(maxDeviation < 15f, $"La entrada mantenida conserva su dirección mundial (desvío máximo {maxDeviation:0.0}°)");
-            Expect(maxRatio < MaxSizeRatio, $"Sin saltos de tamaño del gato en pantalla (máximo ×{maxRatio:0.00} entre fotogramas)");
+            Expect(size.Max < MaxSizeRate, $"Sin saltos de tamaño del gato en pantalla (ritmo máximo {size.Max:0.0}/s, límite {MaxSizeRate:0}/s)");
+            ExpectSmooth(perspective, "ISO→TER");
             Expect(!cam.orthographic && Mathf.Abs(cam.fieldOfView - 55f) < 0.5f, $"Perspectiva TER de 55° ({cam.fieldOfView:0.0}°)");
-            Expect(director.Zone.Contains(cam.transform.position, withExitMargin: false), "La cámara TER queda dentro de la casa");
+            Expect(director.Zone != null && director.Zone.Contains(cam.transform.position, withExitMargin: false),
+                $"La cámara TER queda dentro de la casa (cámara {cam.transform.position}, gato {Motor.transform.position})");
             Vector3 viewport = cam.WorldToViewportPoint(Motor.transform.position + Vector3.up * 0.5f);
             Expect(viewport.z > 0f && viewport.x > 0.1f && viewport.x < 0.9f && viewport.y > 0.1f && viewport.y < 0.9f,
                 $"Gato visible en TER (viewport {viewport.x:0.00},{viewport.y:0.00})");
@@ -103,9 +111,11 @@ namespace ElBosque.DevTools
         IEnumerator CheckTerLookLimits()
         {
             CameraRigTER ter = director.Ter;
+            int transitionsBefore = director.TransitionsBegun;
             yield return HoldState(new GamepadState { rightStick = Vector2.right }, 1.5f);
             yield return Wait(0.5f);
-            Expect(Mathf.Abs(ter.YawOffset - ter.YawLimit) < 1.5f, $"Mirada a la derecha limitada a +{ter.YawLimit:0}° ({ter.YawOffset:0.0}°)");
+            Expect(Mathf.Abs(ter.YawOffset - ter.YawLimit) < 1.5f,
+                $"Mirada a la derecha limitada a +{ter.YawLimit:0}° ({ter.YawOffset:0.0}°; transiciones durante la prueba: {director.TransitionsBegun - transitionsBefore}, modo {director.Target})");
             yield return HoldState(new GamepadState { rightStick = Vector2.left }, 2f);
             yield return Wait(0.5f);
             Expect(Mathf.Abs(ter.YawOffset + ter.YawLimit) < 1.5f, $"Mirada a la izquierda limitada a −{ter.YawLimit:0}° ({ter.YawOffset:0.0}°)");
@@ -134,7 +144,9 @@ namespace ElBosque.DevTools
         {
             Teleport(new Vector3(-6f, 0f, 1.2f), 180f);
             yield return WaitFor(Settled, 1.5f);
-            yield return Walk(Vector3.back, 3f, () => director.Target == CameraDirector.Mode.Iso && Settled());
+            var perspective = new PerspectiveProfile();
+            yield return Walk(Vector3.back, 3f, () => director.Target == CameraDirector.Mode.Iso && Settled(), perspective);
+            ExpectSmooth(perspective, "TER→ISO");
             Expect(cam.orthographic && Mathf.Abs(cam.orthographicSize - 4.75f) < 0.01f, $"Al salir vuelve ISO con el mismo encuadre (tamaño {cam.orthographicSize:0.00})");
             Expect(Reader.Context == InputContext.Exploration && !Motor.IsLocked, "Al salir se recupera el control");
         }
@@ -150,7 +162,10 @@ namespace ElBosque.DevTools
             int redirected = 0;
             for (int i = 0; i < 10; i++)
             {
+                // Se parte siempre del mismo punto: lo que se prueba es la cámara, no esquivar el marco.
                 bool turnBack = i % 2 == 1;
+                Teleport(OutsideDoor, 0f);
+                yield return WaitFor(() => director.Target == CameraDirector.Mode.Iso && Settled(), 2f);
                 yield return Walk(Vector3.forward, 3f, () => turnBack ? director.IsTransitioning : director.Target == CameraDirector.Mode.Ter && Settled());
                 if (turnBack && director.IsTransitioning) redirected++;
                 else if (!turnBack && director.Target == CameraDirector.Mode.Ter) completed++;
@@ -215,6 +230,8 @@ namespace ElBosque.DevTools
             if (Reader.Context != InputContext.Inspection) return $"contexto {Reader.Context}";
             if (cam.orthographic || Mathf.Abs(cam.fieldOfView - diary.FieldOfView) > 0.5f) return $"proyección INS incorrecta ({cam.fieldOfView:0.0}°)";
             if (!Motor.GetComponentInChildren<Renderer>().forceRenderingOff) return "el cuerpo del gato sigue visible";
+            float fromEyes = DistanceFromEyes();
+            if (Mathf.Abs(fromEyes - diary.LeanDistance) > 0.01f) return $"la cámara no sale de los ojos del gato ({fromEyes:0.00} m; inclinación {diary.LeanDistance:0.00} m)";
             var root = FindAnyObjectByType<HudView>().Root;
             if (root.Q("inspection").ClassListContains("hidden")) return "no se muestra el texto legible";
             return null;
@@ -236,21 +253,30 @@ namespace ElBosque.DevTools
             yield return Frames(3);
             Expect(Same(Interactor.Current, sign) && PromptText() == "Examinar cartel", $"Frente al cartel: {Describe(Interactor.Current)}");
 
-            float maxRatio = 1f;
-            float previousHeight = -1f;
+            var size = new SizeRate();
             Transform board = sign.transform.Find("Tablero");
             InputSystem.QueueStateEvent(Pad, new GamepadState().WithButton(GamepadButton.South));
             for (float t = 0f; t < 1.5f && !(director.Target == CameraDirector.Mode.Ins && Settled()); t += Time.deltaTime)
             {
                 yield return null;
                 InputSystem.QueueStateEvent(Pad, new GamepadState());
-                TrackSize(HeightOnScreen(board.position + Vector3.down * 0.2f, board.position + Vector3.up * 0.2f), ref previousHeight, ref maxRatio);
+                size.Sample(HeightOnScreen(board.position + Vector3.down * 0.2f, board.position + Vector3.up * 0.2f), Time.deltaTime);
             }
             Expect(director.ActiveInspection == sign && !cam.orthographic, "Desde ISO se entra en INS");
-            Expect(maxRatio < MaxSizeRatio, $"ISO→INS sin saltos de tamaño del cartel (máximo ×{maxRatio:0.00})");
+            float fromEyes = DistanceFromEyes();
+            Expect(Mathf.Abs(fromEyes - sign.LeanDistance) <= 0.01f, $"INS desde ISO en primera persona: la cámara está a {fromEyes:0.00} m de los ojos del gato");
+            Expect(size.Max < MaxSizeRate, $"ISO→INS sin saltos de tamaño del cartel (ritmo máximo {size.Max:0.0}/s)");
 
-            yield return Press(GamepadButton.East);
-            yield return WaitFor(() => director.Target == CameraDirector.Mode.Iso && Settled(), 2f);
+            var perspective = new PerspectiveProfile();
+            InputSystem.QueueStateEvent(Pad, new GamepadState().WithButton(GamepadButton.East));
+            for (float t = 0f; t < 2f && !(director.Target == CameraDirector.Mode.Iso && Settled()); t += Time.deltaTime)
+            {
+                yield return null;
+                InputSystem.QueueStateEvent(Pad, new GamepadState());
+                perspective.Sample(PerspectiveStrength(), director.IsTransitioning, Time.deltaTime);
+            }
+            yield return Frames(2);
+            ExpectSmooth(perspective, "INS→ISO");
             Expect(cam.orthographic && Mathf.Abs(cam.orthographicSize - 4.75f) < 0.01f && Reader.Context == InputContext.Exploration,
                 "Al salir vuelve ISO ortográfica con control");
         }
@@ -281,18 +307,109 @@ namespace ElBosque.DevTools
 
         bool Settled() => director.IsCameraSafe;
 
+        /// <summary>Distancia entre la cámara y los ojos reales del gato ya alineado.</summary>
+        float DistanceFromEyes() => Vector3.Distance(cam.transform.position, Motor.transform.Find("Ojos").position);
+
         /// <summary>Camina hacia una dirección del mundo recalculando el stick con la cámara de cada fotograma.</summary>
-        IEnumerator Walk(Vector3 worldDirection, float seconds, System.Func<bool> until = null)
+        IEnumerator Walk(Vector3 worldDirection, float seconds, System.Func<bool> until = null, PerspectiveProfile perspective = null)
         {
             for (float t = 0f; t < seconds && (until == null || !until()); t += Time.deltaTime)
             {
                 InputSystem.QueueStateEvent(Pad, new GamepadState { leftStick = StickFor(worldDirection) });
                 yield return null;
+                perspective?.Sample(PerspectiveStrength(), director.IsTransitioning, Time.deltaTime);
                 currentTransition = director.IsTransitioning ? currentTransition + Time.deltaTime : 0f;
                 longestTransition = Mathf.Max(longestTransition, currentTransition);
             }
             InputSystem.QueueStateEvent(Pad, new GamepadState());
             yield return null;
+        }
+
+        /// <summary>
+        /// Distorsión entre profundidades de la proyección actual, leída de la matriz: 2·tan(fov/2) en
+        /// perspectiva, 0 en ortográfica y su valor real con matrices mezcladas. Un objeto a Δ metros
+        /// por detrás del foco se ve escalado por 1/(1 + fuerza·Δ/altura visible).
+        /// </summary>
+        float PerspectiveStrength()
+        {
+            Matrix4x4 projection = cam.projectionMatrix;
+            return -2f * projection[3, 2] / projection[1, 1];
+        }
+
+        void ExpectSmooth(PerspectiveProfile profile, string transition)
+        {
+            string problem = profile.Problem();
+            Expect(problem == null, problem == null
+                ? $"{transition}: la perspectiva cambia en un solo movimiento suave ({profile.Describe()})"
+                : $"{transition}: {problem}");
+        }
+
+        /// <summary>
+        /// Registra la fuerza de perspectiva por fotograma durante una transición. Un cambio natural
+        /// acelera y frena una sola vez; un reajuste al final se ve como una segunda aceleración.
+        /// </summary>
+        sealed class PerspectiveProfile
+        {
+            readonly System.Collections.Generic.List<float> strength = new System.Collections.Generic.List<float>();
+            readonly System.Collections.Generic.List<float> deltaTimes = new System.Collections.Generic.List<float>();
+            readonly System.Collections.Generic.List<bool> transitioning = new System.Collections.Generic.List<bool>();
+            float peakSpeed;
+            int frames;
+
+            public void Sample(float value, bool inTransition, float deltaTime)
+            {
+                strength.Add(value);
+                deltaTimes.Add(deltaTime);
+                transitioning.Add(inTransition);
+            }
+
+            public string Describe() => $"{frames} fotogramas, pico {peakSpeed:0.00}/s";
+
+            public string Problem()
+            {
+                int first = transitioning.IndexOf(true);
+                int last = transitioning.LastIndexOf(true);
+                if (first < 0) return "no se registró ninguna transición";
+                int start = Mathf.Max(0, first - 1);
+                int end = Mathf.Min(strength.Count - 1, last + 1);
+
+                var speed = new System.Collections.Generic.List<float>();
+                // Cada muestra refleja la cámara del fotograma anterior: el cambio entre dos muestras
+                // ocurrió durante el fotograma de la muestra previa, así que se divide por su duración.
+                for (int i = start + 1; i <= end; i++)
+                    speed.Add(Mathf.Abs(strength[i] - strength[i - 1]) / Mathf.Max(deltaTimes[i - 1], 1e-4f));
+                frames = speed.Count;
+                if (frames < 4) return $"muy pocos fotogramas ({frames})";
+
+                int peak = 0;
+                for (int i = 1; i < frames; i++) if (speed[i] > speed[peak]) peak = i;
+                peakSpeed = speed[peak];
+                float tolerance = 0.15f * peakSpeed;
+
+                // Un ritmo natural (aceleración y frenada suaves) tiene un pico ≈1,5 veces la media;
+                // un reajuste concentra el cambio en uno o dos fotogramas.
+                float seconds = 0f;
+                for (int i = start; i < end; i++) seconds += deltaTimes[i];
+                float average = Mathf.Abs(strength[end] - strength[start]) / Mathf.Max(seconds, 1e-4f);
+                if (peakSpeed > 2.5f * average)
+                    return $"cambio brusco de perspectiva en el fotograma {peak + 1} de {frames}: {peakSpeed:0.00}/s frente a una media de {average:0.00}/s";
+
+                float floor = peakSpeed;
+                for (int i = peak + 1; i < frames; i++)
+                {
+                    if (speed[i] > floor + tolerance)
+                        return $"reajuste de perspectiva al final: tras frenar a {floor:0.00}/s vuelve a {speed[i]:0.00}/s en el fotograma {i + 1} de {frames} (pico {peakSpeed:0.00}/s)";
+                    floor = Mathf.Min(floor, speed[i]);
+                }
+                floor = peakSpeed;
+                for (int i = peak - 1; i >= 0; i--)
+                {
+                    if (speed[i] > floor + tolerance)
+                        return $"reajuste de perspectiva al principio: fotograma {i + 1} a {speed[i]:0.00}/s antes de acelerar (pico {peakSpeed:0.00}/s)";
+                    floor = Mathf.Min(floor, speed[i]);
+                }
+                return null;
+            }
         }
 
         float CatHeightOnScreen() => HeightOnScreen(Motor.transform.position, Motor.transform.position + Vector3.up * 0.85f);
@@ -305,14 +422,25 @@ namespace ElBosque.DevTools
             return Mathf.Abs(b.y - a.y);
         }
 
-        static void TrackSize(float height, ref float previous, ref float maxRatio)
+        /// <summary>
+        /// Ritmo de cambio del tamaño en pantalla (|Δ ln altura| por segundo). Como en el perfil de
+        /// perspectiva, cada cambio se divide por la duración del fotograma en que ocurrió, así que un
+        /// tirón del Editor no parece un salto.
+        /// </summary>
+        sealed class SizeRate
         {
-            if (height > 0f && previous > 0f)
+            float previousHeight = -1f;
+            float previousDelta;
+
+            public float Max { get; private set; }
+
+            public void Sample(float height, float deltaTime)
             {
-                float ratio = height / previous;
-                maxRatio = Mathf.Max(maxRatio, ratio, 1f / ratio);
+                if (height > 0f && previousHeight > 0f && previousDelta > 0f)
+                    Max = Mathf.Max(Max, Mathf.Abs(Mathf.Log(height / previousHeight)) / previousDelta);
+                previousHeight = height;
+                previousDelta = deltaTime;
             }
-            previous = height;
         }
     }
 }

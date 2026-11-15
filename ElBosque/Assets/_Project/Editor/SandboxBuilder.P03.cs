@@ -33,12 +33,9 @@ namespace ElBosque.EditorTools
         {
             Transform diary = house.Find("Mesa/Diario");
 
-            // El gato se coloca delante de la mesa y mira al norte; la cámara queda «sobre el diario».
+            // El gato se coloca delante de la mesa, mira al norte y se inclina sobre el diario (§11.11).
             Transform actor = Group("Punto del gato (diario)", house);
             actor.localPosition = new Vector3(0.75f, 0f, 0f);
-            Transform socket = Group("Cámara INS (diario)", house);
-            socket.position = diary.position + new Vector3(0f, 0.33f, -0.28f);
-            socket.rotation = Quaternion.LookRotation(diary.position - socket.position);
 
             var inspection = diary.gameObject.AddComponent<InspectionPoint>();
             SetString(inspection, "persistentId", "sandbox.diario");
@@ -47,8 +44,8 @@ namespace ElBosque.EditorTools
             SetString(inspection, "body", "«El mecanismo sigue la casa que recuerda, no la que está delante. He marcado la conexión del este para no volver a perderla».");
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", actor);
-            SetRef(inspection, "cameraSocket", socket);
             SetRef(inspection, "subject", diary);
+            SetFloat(inspection, "lean", 0.2f);
         }
 
         static void BuildTrailSign(Transform world, CameraDirector director)
@@ -61,11 +58,9 @@ namespace ElBosque.EditorTools
             GameObject board = Box("Tablero", sign, new Vector3(0f, 0.85f, -0.05f), new Vector3(0.7f, 0.4f, 0.05f), wood);
             Part(PrimitiveType.Cube, "Papel", sign, new Vector3(0f, 0.85f, -0.08f), new Vector3(0.6f, 0.3f, 0.01f), paper);
 
+            // De pie frente al cartel, sin inclinarse: lo lee a la altura de sus ojos.
             Transform actor = Group("Punto del gato (cartel)", sign);
             actor.localPosition = new Vector3(0f, 0f, -0.75f);
-            Transform socket = Group("Cámara INS (cartel)", sign);
-            socket.localPosition = new Vector3(0f, 0.8f, -0.68f);
-            socket.rotation = Quaternion.LookRotation(board.transform.position - socket.position);
 
             var inspection = sign.gameObject.AddComponent<InspectionPoint>();
             SetString(inspection, "persistentId", "sandbox.cartel");
@@ -74,7 +69,6 @@ namespace ElBosque.EditorTools
             SetString(inspection, "body", "Valdara, al norte.\nSigue las piedras blancas y no te fíes de las curvas.");
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", actor);
-            SetRef(inspection, "cameraSocket", socket);
             SetRef(inspection, "subject", board.transform);
             SetRef(inspection, "point", board.transform);
         }

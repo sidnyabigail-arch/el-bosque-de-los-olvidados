@@ -6,25 +6,33 @@ using UnityEngine.Events;
 namespace ElBosque.Interaction
 {
     /// <summary>
-    /// Inspección en primera persona (INS, §11.6): punto donde se coloca el gato, cámara definida
-    /// por el objeto, mirada limitada, texto legible en la interfaz y salida siempre disponible.
+    /// Inspección en primera persona (INS, §11.6): punto donde se coloca el gato, cámara que sale
+    /// de sus ojos (con una inclinación opcional y acotada hacia el objeto), mirada limitada, texto
+    /// legible en la interfaz y salida siempre disponible.
     /// La primera lectura completa dispara su evento una sola vez al salir (§11.11); cancelar
     /// antes de leer no consume nada.
     /// </summary>
     public class InspectionPoint : PersistentInteractable
     {
+        const float MaxLean = 0.3f;
+        // Al inclinarse la cabeza también baja, en proporción a lo que avanza.
+        const float LeanDrop = 0.4f;
+        // §14.1: la primera persona alcanza sus objetos desde la altura del gato.
+        const float MaxReach = 1.2f;
+        const float TypicalEyeHeight = 0.74f;
+
         [SerializeField] string label = "diario";
         [SerializeField] string title;
         [SerializeField, TextArea(3, 8)] string body;
         [SerializeField] CameraDirector director;
 
-        [Header("Encuadre")]
+        [Header("Encuadre en primera persona")]
         [Tooltip("Pies del gato durante la inspección; su eje Z es hacia dónde mira.")]
         [SerializeField] Transform actorPoint;
-        [Tooltip("Posición y orientación de la cámara INS, dentro del espacio físico.")]
-        [SerializeField] Transform cameraSocket;
-        [Tooltip("Objeto observado: mantiene su tamaño durante la transición.")]
+        [Tooltip("Objeto observado: la cámara lo mira desde los ojos del gato.")]
         [SerializeField] Transform subject;
+        [Tooltip("Metros que el gato se inclina hacia el objeto (0 = desde su sitio).")]
+        [SerializeField, Range(0f, MaxLean)] float lean;
         [SerializeField] float fieldOfView = 45f;
         [SerializeField] float yawLimit = 25f;
         [SerializeField] Vector2 pitchLimits = new Vector2(-15f, 20f);
@@ -39,6 +47,7 @@ namespace ElBosque.Interaction
         public Vector3 ActorPosition => actorPoint.position;
         public Vector3 ActorForward => actorPoint.forward;
         public float FieldOfView => fieldOfView;
+        public float Lean => lean;
         public float YawLimit => yawLimit;
         public Vector2 PitchLimits => pitchLimits;
         public bool WasRead => GameState.IsConsumed(PersistentId);
@@ -60,18 +69,39 @@ namespace ElBosque.Interaction
             return null;
         }
 
-        /// <summary>Encuadre INS con la mirada aplicada (grados respecto a la cámara definida).</summary>
-        public CameraPose Pose(float yaw, float pitch)
+        /// <summary>Distancia total que se desplaza la cámara al inclinarse (avance y descenso).</summary>
+        public float LeanDistance => lean * Mathf.Sqrt(1f + LeanDrop * LeanDrop);
+
+        /// <summary>Posición de la cámara: los ojos reales del gato más la inclinación hacia el objeto.</summary>
+        public Vector3 EyePosition(Vector3 eyes)
         {
-            Quaternion rotation = Quaternion.AngleAxis(yaw, Vector3.up) * cameraSocket.rotation * Quaternion.AngleAxis(pitch, Vector3.right);
-            float distance = Vector3.Distance(cameraSocket.position, subject.position);
+            Vector3 toward = Vector3.ProjectOnPlane(subject.position - eyes, Vector3.up);
+            if (toward.sqrMagnitude < 1e-4f) return eyes;
+            return eyes + toward.normalized * lean + Vector3.down * (lean * LeanDrop);
+        }
+
+        /// <summary>Encuadre INS con la mirada aplicada (grados respecto a mirar el objeto).</summary>
+        public CameraPose Pose(Vector3 eyes, float yaw, float pitch)
+        {
+            Vector3 position = EyePosition(eyes);
+            Quaternion look = Quaternion.LookRotation(subject.position - position, Vector3.up);
+            Quaternion rotation = Quaternion.AngleAxis(yaw, Vector3.up) * look * Quaternion.AngleAxis(pitch, Vector3.right);
+            float distance = Vector3.Distance(position, subject.position);
             return new CameraPose
             {
-                Position = cameraSocket.position,
+                Position = position,
                 Rotation = rotation,
-                Focus = cameraSocket.position + rotation * Vector3.forward * distance,
+                Focus = position + rotation * Vector3.forward * distance,
                 FieldOfView = fieldOfView,
             };
+        }
+
+        void OnValidate()
+        {
+            if (actorPoint == null || subject == null) return;
+            float reach = Vector3.Distance(actorPoint.position + Vector3.up * TypicalEyeHeight, subject.position);
+            if (reach > MaxReach)
+                Debug.LogWarning($"[El Bosque] «{label}» queda a {reach:0.00} m de los ojos del gato; acércalo (máximo {MaxReach} m, §14.1)", this);
         }
 
         /// <summary>Lo llama el director al cerrar la inspección.</summary>
