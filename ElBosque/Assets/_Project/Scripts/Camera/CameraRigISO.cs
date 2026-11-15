@@ -1,18 +1,14 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace ElBosque.Cameras
 {
     /// <summary>
-    /// Cámara principal ortográfica (§11.3): azimut 45°, elevación 35°, unos 9,5 m de altura visible.
-    /// Sigue al protagonista y oculta los grupos <see cref="IsoOccluder"/> que lo tapan (§11.9).
+    /// Encuadre principal ortográfico (§11.3): azimut 45°, elevación 35°, unos 9,5 m de altura visible.
+    /// Solo propone la pose; <see cref="CameraDirector"/> decide cuándo se usa.
     /// </summary>
-    [RequireComponent(typeof(Camera))]
     public class CameraRigISO : MonoBehaviour
     {
         [SerializeField] Transform target;
-
-        [Header("Encuadre")]
         [SerializeField] float azimuth = 45f;
         [SerializeField] float elevation = 35f;
         [Tooltip("Altura del mundo visible en pantalla, en metros.")]
@@ -22,77 +18,35 @@ namespace ElBosque.Cameras
         [SerializeField] Vector3 focusOffset = new Vector3(0f, 0.45f, 0f);
         [SerializeField] float followSharpness = 10f;
 
-        [Header("Oclusión")]
-        [SerializeField] float occlusionRadius = 0.35f;
-        [Tooltip("Segundos que un grupo sigue oculto tras dejar de tapar, para evitar parpadeos.")]
-        [SerializeField] float revealDelay = 0.2f;
-        [SerializeField] LayerMask occlusionMask = ~0;
-
-        Camera cam;
         Vector3 focus;
-        readonly RaycastHit[] hits = new RaycastHit[16];
-        readonly Dictionary<IsoOccluder, float> hiddenUntil = new Dictionary<IsoOccluder, float>();
-        readonly List<IsoOccluder> toReveal = new List<IsoOccluder>();
+        bool initialized;
 
         public Transform Target => target;
+        public Quaternion Rotation => Quaternion.Euler(elevation, azimuth, 0f);
+        public float OrthographicSize => visibleHeight * 0.5f;
 
-        void Awake()
+        public CameraPose Pose => new CameraPose
         {
-            cam = GetComponent<Camera>();
-            if (target != null) focus = target.position + focusOffset;
-            Apply();
-        }
+            Focus = focus,
+            Rotation = Rotation,
+            Position = focus - Rotation * Vector3.forward * distance,
+            Orthographic = true,
+            OrthographicSize = OrthographicSize,
+        };
 
-        void LateUpdate()
+        /// <summary>Avanza el seguimiento. Se llama cada fotograma aunque otro modo esté activo.</summary>
+        public CameraPose Evaluate(float deltaTime)
         {
-            if (target == null) return;
             Vector3 desired = target.position + focusOffset;
-            focus = Vector3.Lerp(focus, desired, 1f - Mathf.Exp(-followSharpness * Time.deltaTime));
-            Apply();
-            UpdateOcclusion();
+            if (!initialized) Snap();
+            else focus = Vector3.Lerp(focus, desired, 1f - Mathf.Exp(-followSharpness * deltaTime));
+            return Pose;
         }
 
-        void OnValidate()
+        public void Snap()
         {
-            if (cam == null) cam = GetComponent<Camera>();
-            if (!Application.isPlaying && target != null) focus = target.position + focusOffset;
-            Apply();
-        }
-
-        void Apply()
-        {
-            Quaternion rotation = Quaternion.Euler(elevation, azimuth, 0f);
-            transform.SetPositionAndRotation(focus - rotation * Vector3.forward * distance, rotation);
-            cam.orthographic = true;
-            cam.orthographicSize = visibleHeight * 0.5f;
-        }
-
-        void UpdateOcclusion()
-        {
-            // En ortográfica los rayos de vista son paralelos: se prueba desde el gato hacia atrás.
-            Vector3 origin = target.position + focusOffset;
-            int count = Physics.SphereCastNonAlloc(origin, occlusionRadius, -transform.forward, hits, distance,
-                occlusionMask, QueryTriggerInteraction.Ignore);
-
-            float now = Time.time;
-            for (int i = 0; i < count; i++)
-            {
-                IsoOccluder occluder = hits[i].collider.GetComponentInParent<IsoOccluder>();
-                if (occluder == null) continue;
-                occluder.SetHidden(true);
-                hiddenUntil[occluder] = now + revealDelay;
-            }
-
-            toReveal.Clear();
-            foreach (KeyValuePair<IsoOccluder, float> pair in hiddenUntil)
-            {
-                if (pair.Value < now) toReveal.Add(pair.Key);
-            }
-            foreach (IsoOccluder occluder in toReveal)
-            {
-                hiddenUntil.Remove(occluder);
-                if (occluder != null) occluder.SetHidden(false);
-            }
+            focus = target.position + focusOffset;
+            initialized = true;
         }
     }
 }

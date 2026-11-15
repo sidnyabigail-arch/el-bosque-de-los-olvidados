@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
@@ -24,7 +25,7 @@ namespace ElBosque.EditorTools
 
         // ---------- Sistemas ----------
 
-        static DialogueRunner BuildSystems(PlayerInputReader input, Interactor interactor, Camera camera)
+        static DialogueRunner BuildSystems(PlayerInputReader input, Interactor interactor, CameraDirector director, Camera camera)
         {
             var systems = new GameObject("Sistemas");
             var runner = systems.AddComponent<DialogueRunner>();
@@ -39,6 +40,7 @@ namespace ElBosque.EditorTools
             SetRef(view, "interactor", interactor);
             SetRef(view, "input", input);
             SetRef(view, "dialogue", runner);
+            SetRef(view, "director", director);
             SetRef(view, "worldCamera", camera);
             return runner;
         }

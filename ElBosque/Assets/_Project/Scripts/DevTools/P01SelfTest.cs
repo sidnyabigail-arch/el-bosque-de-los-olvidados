@@ -92,16 +92,17 @@ namespace ElBosque.DevTools
 
         IEnumerator CheckOcclusion()
         {
-            IsoOccluder facade = GameObject.Find("Fachada y tejado").GetComponent<IsoOccluder>();
+            // El interior de la casa es zona TER desde P03; la oclusión ISO se prueba desde detrás.
+            IsoOccluder backWalls = GameObject.Find("Muros traseros").GetComponent<IsoOccluder>();
             IsoOccluder tree = NearestOccluder(new Vector3(-3f, 0f, -5f));
 
-            Teleport(new Vector3(-5.5f, 0f, 2.5f), 0f);
+            Teleport(new Vector3(-6f, 0f, 4.4f), 0f);
             yield return Hold(Vector2.zero, 0.4f);
-            Expect(IsHidden(facade), "Dentro de la casa se ocultan fachada y tejado");
+            Expect(IsHidden(backWalls), "Detrás de la casa se ocultan sus muros traseros");
 
             Teleport(new Vector3(-2.2f, 0f, -4.2f), 0f);
             yield return Hold(Vector2.zero, 0.6f);
-            Expect(!IsHidden(facade), "Al salir la fachada vuelve a verse");
+            Expect(!IsHidden(backWalls), "Al alejarse los muros vuelven a verse");
             Expect(IsHidden(tree), "Detrás del árbol se oculta su copa");
         }
 

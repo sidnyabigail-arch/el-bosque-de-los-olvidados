@@ -18,6 +18,7 @@ namespace ElBosque.Player
         InputAction move;
         InputAction run;
         InputAction interact;
+        InputAction look;
         InputAction confirm;
         InputAction cancel;
         InputAction navigate;
@@ -32,10 +33,15 @@ namespace ElBosque.Player
 
         public bool IsGameplay => Context == InputContext.Exploration || Context == InputContext.Combat;
         bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection;
+        // En una transición de cámara se puede seguir caminando; los botones esperan (§11.4).
+        bool CanMove => IsGameplay || Context == InputContext.Transition;
 
-        public Vector2 Move => IsGameplay ? move.ReadValue<Vector2>() : Vector2.zero;
-        public bool RunHeld => IsGameplay && run.IsPressed();
-        public bool RunPressedThisFrame => IsGameplay && Pressed(run);
+        public Vector2 Move => CanMove ? move.ReadValue<Vector2>() : Vector2.zero;
+        public bool RunHeld => CanMove && run.IsPressed();
+        public bool RunPressedThisFrame => CanMove && Pressed(run);
+        /// <summary>Mirada en TER e INS: delta en píxeles con ratón, −1..1 con stick (ver <see cref="LookIsPointer"/>).</summary>
+        public Vector2 Look => IsGameplay || Context == InputContext.Inspection ? look.ReadValue<Vector2>() : Vector2.zero;
+        public bool LookIsPointer => LastDevice == InputDeviceKind.KeyboardMouse;
         public bool InteractPressedThisFrame => IsGameplay && Pressed(interact);
         public bool InteractHeld => IsGameplay && Held(interact);
         public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
@@ -53,6 +59,7 @@ namespace ElBosque.Player
             move = player.FindAction("Move", throwIfNotFound: true);
             run = player.FindAction("Run", throwIfNotFound: true);
             interact = player.FindAction("Interact", throwIfNotFound: true);
+            look = player.FindAction("Look", throwIfNotFound: true);
             confirm = interaction.FindAction("Confirm", throwIfNotFound: true);
             cancel = interaction.FindAction("Cancel", throwIfNotFound: true);
             navigate = interaction.FindAction("Navigate", throwIfNotFound: true);
@@ -120,8 +127,23 @@ namespace ElBosque.Player
             glyph = action.GetBindingDisplayString(group: group);
             int separator = glyph.IndexOf(" | ", StringComparison.Ordinal);
             if (separator >= 0) glyph = glyph.Substring(0, separator);
+            glyph = Readable(glyph);
             glyphs[(action, LastDevice)] = glyph;
             return glyph;
+        }
+
+        /// <summary>Algunas teclas se nombran con su carácter (Escape es 0x1B), que la fuente no dibuja.</summary>
+        static string Readable(string glyph)
+        {
+            switch (glyph)
+            {
+                case "\u001b": return "Esc";
+                case "\r":
+                case "\n": return "Enter";
+                case "\t": return "Tab";
+                case " ": return "Espacio";
+                default: return glyph;
+            }
         }
     }
 }

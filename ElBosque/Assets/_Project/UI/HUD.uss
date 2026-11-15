@@ -164,3 +164,42 @@
     font-size: 24px;
     color: var(--color-muted);
 }
+
+/* ---------- Inspección ---------- */
+
+.inspection {
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 36%;
+    padding: 24px 30px;
+    background-color: var(--color-panel);
+    border-width: 2px;
+    border-color: var(--color-panel-border);
+    border-radius: var(--radius);
+}
+
+.inspection__title {
+    margin-bottom: 12px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: var(--color-honey);
+}
+
+.inspection__body {
+    font-size: 32px;
+    white-space: normal;
+    color: var(--color-text);
+}
+
+/* ---------- Fundido de transiciones reducidas ---------- */
+
+.fade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: black;
+    opacity: 0;
+}

@@ -1,3 +1,4 @@
+using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
@@ -10,9 +11,12 @@ namespace ElBosque.UI
     /// <summary>
     /// Interfaz mínima del prototipo (HUD.uxml): indicador de interacción sobre el objeto con el
     /// glifo del dispositivo en uso (§10.1, §10.4), progreso al mantener, motivo de bloqueo,
-    /// avisos de inventario y caja de diálogo con preguntas.
+    /// avisos de inventario, caja de diálogo con preguntas, texto legible de las inspecciones
+    /// (§11.9) y el fundido de las transiciones reducidas (§11.10).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
+    // Después del director de cámaras: el indicador se coloca con la cámara de este mismo fotograma.
+    [DefaultExecutionOrder(200)]
     public class HudView : MonoBehaviour
     {
         const string Hidden = "hidden";
@@ -20,6 +24,7 @@ namespace ElBosque.UI
         [SerializeField] Interactor interactor;
         [SerializeField] PlayerInputReader input;
         [SerializeField] DialogueRunner dialogue;
+        [SerializeField] CameraDirector director;
         [SerializeField] Camera worldCamera;
         [Tooltip("Altura sobre el punto de interacción a la que flota el indicador.")]
         [SerializeField] float promptHeight = 0.35f;
@@ -40,6 +45,12 @@ namespace ElBosque.UI
         Label confirmHint;
         VisualElement cancelGroup;
         Label cancelKey;
+        VisualElement inspectionPanel;
+        Label inspectionTitle;
+        Label inspectionBody;
+        Label inspectionCancelKey;
+        VisualElement fade;
+        InspectionPoint shownInspection;
         float toastUntil;
 
         public VisualElement Root { get; private set; }
@@ -62,6 +73,11 @@ namespace ElBosque.UI
             confirmHint = Root.Q<Label>("dialogueConfirmHint");
             cancelGroup = Root.Q("dialogueCancel");
             cancelKey = Root.Q<Label>("dialogueCancelKey");
+            inspectionPanel = Root.Q("inspection");
+            inspectionTitle = Root.Q<Label>("inspectionTitle");
+            inspectionBody = Root.Q<Label>("inspectionBody");
+            inspectionCancelKey = Root.Q<Label>("inspectionCancelKey");
+            fade = Root.Q("fade");
 
             dialogue.Changed += RefreshDialogue;
             input.DeviceChanged += OnDeviceChanged;
@@ -79,6 +95,8 @@ namespace ElBosque.UI
         void LateUpdate()
         {
             UpdatePrompt();
+            UpdateInspection();
+            fade.style.opacity = director.FadeAlpha;
             if (toastUntil > 0f && Time.time >= toastUntil)
             {
                 toast.AddToClassList(Hidden);
@@ -109,6 +127,18 @@ namespace ElBosque.UI
             Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(prompt.panel, world, worldCamera);
             prompt.style.left = position.x;
             prompt.style.top = position.y;
+        }
+
+        void UpdateInspection()
+        {
+            InspectionPoint active = director.ActiveInspection;
+            if (active == shownInspection) return;
+            shownInspection = active;
+            inspectionPanel.EnableInClassList(Hidden, active == null);
+            if (active == null) return;
+            inspectionTitle.text = active.Title;
+            inspectionBody.text = active.Body;
+            inspectionCancelKey.text = input.CancelGlyph;
         }
 
         void RefreshDialogue()

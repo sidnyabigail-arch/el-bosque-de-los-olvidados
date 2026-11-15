@@ -36,16 +36,18 @@ namespace ElBosque.EditorTools
             GameObject cat = BuildCat();
             Camera camera = BuildCamera(cat.transform);
             Interactor interactor = WireCat(cat, camera.transform);
-            DialogueRunner runner = BuildSystems(cat.GetComponent<PlayerInputReader>(), interactor, camera);
+            CameraDirector director = BuildDirector(camera, cat);
+            DialogueRunner runner = BuildSystems(cat.GetComponent<PlayerInputReader>(), interactor, director, camera);
 
             Transform world = new GameObject("Mundo").transform;
             BuildGround(world);
             BuildCornerPath(world);
-            BuildHouse(world);
+            Transform house = BuildHouse(world);
             BuildMora(world, runner);
             BuildLedge(world);
             BuildTrees(world);
             BuildP02Area(world);
+            BuildP03(world, house, director);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -100,7 +102,7 @@ namespace ElBosque.EditorTools
             Box("Seto oeste", corridor, new Vector3(6.8f, h / 2, 2.6f), new Vector3(t, h, 6.8f), hedge);
         }
 
-        static void BuildHouse(Transform world)
+        static Transform BuildHouse(Transform world)
         {
             Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
             Material roofMat = Mat("Tejado", new Color(0.42f, 0.2f, 0.18f));
@@ -162,6 +164,7 @@ namespace ElBosque.EditorTools
             glow.range = 3.5f;
             glow.intensity = 2.5f;
             glow.shadows = LightShadows.Soft;
+            return house;
         }
 
         static void BuildLedge(Transform world)
@@ -251,15 +254,28 @@ namespace ElBosque.EditorTools
 
         static Camera BuildCamera(Transform target)
         {
-            var go = new GameObject("Cámara ISO");
+            // Una sola cámara; los rigs solo proponen encuadres y el director decide (§11.1).
+            var go = new GameObject("Cámara");
             go.tag = "MainCamera";
             var camera = go.AddComponent<Camera>();
-            camera.nearClipPlane = 0.1f;
+            camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 120f;
             go.AddComponent<AudioListener>();
-            var rig = go.AddComponent<CameraRigISO>();
-            SetRef(rig, "target", target);
+            SetRef(go.AddComponent<CameraRigISO>(), "target", target);
+            SetRef(go.AddComponent<CameraRigTER>(), "target", target);
+            SetRef(go.AddComponent<OcclusionFader>(), "target", target);
             return camera;
+        }
+
+        static CameraDirector BuildDirector(Camera camera, GameObject cat)
+        {
+            var director = camera.gameObject.AddComponent<CameraDirector>();
+            SetRef(director, "iso", camera.GetComponent<CameraRigISO>());
+            SetRef(director, "ter", camera.GetComponent<CameraRigTER>());
+            SetRef(director, "occlusion", camera.GetComponent<OcclusionFader>());
+            SetRef(director, "motor", cat.GetComponent<CatMotor>());
+            SetRef(director, "input", cat.GetComponent<PlayerInputReader>());
+            return director;
         }
 
         // ---------- Utilidades ----------

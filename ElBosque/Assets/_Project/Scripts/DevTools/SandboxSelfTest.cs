@@ -100,6 +100,12 @@ namespace ElBosque.DevTools
             for (float t = 0f; t < seconds; t += Time.deltaTime) yield return null;
         }
 
+        /// <summary>Espera hasta que se cumpla la condición o se agote el tiempo; no falla por sí sola.</summary>
+        protected static IEnumerator WaitFor(System.Func<bool> condition, float timeout)
+        {
+            for (float t = 0f; t < timeout && !condition(); t += Time.deltaTime) yield return null;
+        }
+
         // ---------- utilidades ----------
 
         /// <summary>Stick que mueve al gato en la dirección de mundo indicada, según la cámara actual.</summary>

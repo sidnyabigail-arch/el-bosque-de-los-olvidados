@@ -34,6 +34,10 @@ namespace ElBosque.Player
         Coroutine scriptedMove;
         readonly Collider[] overlapBuffer = new Collider[8];
         readonly HashSet<object> locks = new HashSet<object>();
+        bool basisLatched;
+        Vector3 latchedForward;
+        Vector3 latchedRight;
+        Vector2 latchedStick;
 
         /// <summary>Hay una animación de paso u otra acción guionizada en curso.</summary>
         public bool IsBusy => scriptedMove != null;
@@ -41,6 +45,9 @@ namespace ElBosque.Player
         public bool IsLocked => locks.Count > 0;
         public bool IsRunning { get; private set; }
         public Vector3 PlanarVelocity => planarVelocity;
+        /// <summary>Multiplicador de velocidad (umbrales de transición, §11.4).</summary>
+        public float SpeedScale { get; set; } = 1f;
+        public bool IsBasisLatched => basisLatched;
 
         void Awake() => controller = GetComponent<CharacterController>();
 
@@ -48,13 +55,30 @@ namespace ElBosque.Player
 
         public void Unlock(object owner) => locks.Remove(owner);
 
+        /// <summary>
+        /// Conserva los ejes de movimiento actuales mientras el jugador mantenga la misma entrada,
+        /// para que un cambio de cámara no gire de golpe un avance mantenido (§11.4, puntos 1 y 4).
+        /// Los ejes nuevos se aplican al soltar el stick o al cambiarlo de forma deliberada.
+        /// </summary>
+        public void LatchMovementBasis()
+        {
+            Vector2 stick = input.Move;
+            if (stick.sqrMagnitude < 0.04f) return;
+            (latchedForward, latchedRight) = BasisAxes();
+            latchedStick = stick.normalized;
+            basisLatched = true;
+        }
+
         void Update()
         {
             if (IsBusy) return;
 
-            Vector3 desired = IsLocked ? Vector3.zero : WorldDirection(input.Move);
+            Vector2 stick = input.Move;
+            if (basisLatched && (stick.sqrMagnitude < 0.04f || Vector2.Angle(stick, latchedStick) > 25f)) basisLatched = false;
+
+            Vector3 desired = IsLocked ? Vector3.zero : WorldDirection(stick);
             IsRunning = ReadRun(desired) && desired.sqrMagnitude > 0.01f;
-            Vector3 targetVelocity = desired * (IsRunning ? runSpeed : walkSpeed);
+            Vector3 targetVelocity = desired * ((IsRunning ? runSpeed : walkSpeed) * SpeedScale);
             float rate = targetVelocity.sqrMagnitude > planarVelocity.sqrMagnitude ? acceleration : deceleration;
             planarVelocity = Vector3.MoveTowards(planarVelocity, targetVelocity, rate * Time.deltaTime);
 
@@ -98,11 +122,16 @@ namespace ElBosque.Player
         /// </summary>
         public Vector3 WorldDirection(Vector2 stick)
         {
+            (Vector3 forward, Vector3 right) = basisLatched ? (latchedForward, latchedRight) : BasisAxes();
+            return Vector3.ClampMagnitude(forward * stick.y + right * stick.x, 1f);
+        }
+
+        (Vector3 forward, Vector3 right) BasisAxes()
+        {
             Vector3 forward = Vector3.ProjectOnPlane(movementBasis.forward, Vector3.up);
             if (forward.sqrMagnitude < 1e-4f) forward = Vector3.ProjectOnPlane(movementBasis.up, Vector3.up);
             forward.Normalize();
-            Vector3 right = Vector3.Cross(Vector3.up, forward);
-            return Vector3.ClampMagnitude(forward * stick.y + right * stick.x, 1f);
+            return (forward, Vector3.Cross(Vector3.up, forward));
         }
 
         /// <summary>
@@ -119,8 +148,9 @@ namespace ElBosque.Player
         /// <summary>Comprueba que la cápsula del gato cabe con los pies en <paramref name="feet"/>.</summary>
         public bool IsSpaceFree(Vector3 feet)
         {
+            // Se deja libre la altura de un escalón: suelos y umbrales bajos no cuentan como obstáculo.
             float radius = controller.radius;
-            Vector3 bottom = feet + Vector3.up * (radius + controller.skinWidth + 0.02f);
+            Vector3 bottom = feet + Vector3.up * (radius + controller.stepOffset);
             Vector3 top = feet + Vector3.up * (controller.height - radius);
             int count = Physics.OverlapCapsuleNonAlloc(bottom, top, radius, overlapBuffer, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
