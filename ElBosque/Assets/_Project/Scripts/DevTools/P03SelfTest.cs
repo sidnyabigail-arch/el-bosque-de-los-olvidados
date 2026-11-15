@@ -23,8 +23,9 @@ namespace ElBosque.DevTools
     {
         static readonly Vector3 OutsideDoor = new Vector3(-6f, 0f, -0.9f);
         // Ritmo máximo de cambio de tamaño en pantalla, en escala logarítmica por segundo. Una
-        // transición suave ronda 2–4/s; un corte o un reajuste supera con creces este límite.
-        const float MaxSizeRate = 8f;
+        // transición suave ronda 2–4/s (TER) y hasta ~10/s al acercarse a un objeto en INS;
+        // un corte supera los 300/s.
+        const float MaxSizeRate = 15f;
 
         CameraDirector director;
         Camera cam;

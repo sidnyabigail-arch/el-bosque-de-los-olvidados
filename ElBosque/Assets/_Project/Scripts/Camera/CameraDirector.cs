@@ -47,6 +47,8 @@ namespace ElBosque.Cameras
         [SerializeField] float mouseSensitivity = 0.12f;
         [SerializeField] float stickDegreesPerSecond = 120f;
         [SerializeField] bool invertY;
+        [Tooltip("Intensidad de las sacudidas de cámara: 0 las desactiva (§10.7).")]
+        [SerializeField, Range(0f, 1f)] float shakeScale = 1f;
 
         Camera cam;
         Mode target = Mode.Iso;
@@ -73,7 +75,17 @@ namespace ElBosque.Cameras
         public int TransitionsBegun { get; private set; }
         /// <summary>Encuadre estable: los encuentros pueden empezar (§11.7, camera_safe).</summary>
         public bool IsCameraSafe => !transitioning && aligning == null;
-        public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins;
+        public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins && !CombatActive;
+        /// <summary>
+        /// Encuentro en curso (§11.7): no se puede iniciar una inspección y las zonas TER se ignoran,
+        /// porque el combate es siempre isométrico (§11.3).
+        /// </summary>
+        public bool CombatActive { get; set; }
+        public float ShakeScale
+        {
+            get => shakeScale;
+            set => shakeScale = Mathf.Clamp01(value);
+        }
         public InspectionPoint ActiveInspection => target == Mode.Ins && !transitioning ? inspection : null;
         public CameraZone Zone => zone;
         public CameraRigTER Ter => ter;
@@ -121,6 +133,7 @@ namespace ElBosque.Cameras
             CameraPose destination = PoseFor(target, isoPose, dt);
             if (transitioning) AdvanceTransition(destination, dt);
             else Apply(destination, target == Mode.Iso ? 1f : 0f);
+            ApplyShake(dt);
 
             occlusion.Tick(target != Mode.Ins);
         }
@@ -186,6 +199,7 @@ namespace ElBosque.Cameras
         CameraZone ResolveZone()
         {
             Vector3 body = motor.transform.position + Vector3.up * bodyHeight;
+            if (CombatActive) return null;
             if (zone != null && zone.Contains(body, withExitMargin: true)) return zone;
             foreach (CameraZone candidate in CameraZone.All)
             {
@@ -346,6 +360,26 @@ namespace ElBosque.Cameras
         }
 
         // ---------- utilidades ----------
+
+        float shakeAmplitude;
+        float shakeRemaining;
+        float shakeDuration;
+
+        /// <summary>Sacudida breve (impactos). Se escala con la opción de accesibilidad.</summary>
+        public void Shake(float amplitude, float seconds)
+        {
+            shakeAmplitude = Mathf.Max(shakeAmplitude * (shakeRemaining / Mathf.Max(shakeDuration, 1e-4f)), amplitude);
+            shakeDuration = shakeRemaining = seconds;
+        }
+
+        void ApplyShake(float dt)
+        {
+            if (shakeRemaining <= 0f) return;
+            shakeRemaining -= dt;
+            float strength = shakeAmplitude * shakeScale * Mathf.Clamp01(shakeRemaining / shakeDuration);
+            Vector2 offset = Random.insideUnitCircle * strength;
+            transform.position += transform.right * offset.x + transform.up * offset.y;
+        }
 
         Vector2 LookDegrees(float dt)
         {

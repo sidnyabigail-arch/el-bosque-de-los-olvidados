@@ -18,6 +18,8 @@ namespace ElBosque.Player
         InputAction move;
         InputAction run;
         InputAction interact;
+        InputAction attack;
+        InputAction dodge;
         InputAction lookDelta;
         InputAction lookStick;
         InputAction confirm;
@@ -47,6 +49,8 @@ namespace ElBosque.Player
         public Vector2 LookStick => CanLook ? lookStick.ReadValue<Vector2>() : Vector2.zero;
         public bool InteractPressedThisFrame => IsGameplay && Pressed(interact);
         public bool InteractHeld => IsGameplay && Held(interact);
+        public bool AttackPressedThisFrame => IsGameplay && Pressed(attack);
+        public bool DodgePressedThisFrame => IsGameplay && Pressed(dodge);
         public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
         public bool CancelPressedThisFrame => IsInteraction && Pressed(cancel);
         public Vector2 Navigate => IsInteraction ? navigate.ReadValue<Vector2>() : Vector2.zero;
@@ -54,6 +58,8 @@ namespace ElBosque.Player
         public string InteractGlyph => Glyph(interact);
         public string ConfirmGlyph => Glyph(confirm);
         public string CancelGlyph => Glyph(cancel);
+        public string AttackGlyph => Glyph(attack);
+        public string DodgeGlyph => Glyph(dodge);
 
         void Awake()
         {
@@ -62,6 +68,8 @@ namespace ElBosque.Player
             move = player.FindAction("Move", throwIfNotFound: true);
             run = player.FindAction("Run", throwIfNotFound: true);
             interact = player.FindAction("Interact", throwIfNotFound: true);
+            attack = player.FindAction("Attack", throwIfNotFound: true);
+            dodge = player.FindAction("Dodge", throwIfNotFound: true);
             lookDelta = player.FindAction("LookDelta", throwIfNotFound: true);
             lookStick = player.FindAction("LookStick", throwIfNotFound: true);
             confirm = interaction.FindAction("Confirm", throwIfNotFound: true);

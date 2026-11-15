@@ -55,6 +55,9 @@ namespace ElBosque.Player
 
         public void Unlock(object owner) => locks.Remove(owner);
 
+        /// <summary>Hay un bloqueo de alguien distinto de <paramref name="owner"/>.</summary>
+        public bool IsLockedByOther(object owner) => locks.Count > (locks.Contains(owner) ? 1 : 0);
+
         /// <summary>
         /// Conserva los ejes de movimiento actuales mientras el jugador mantenga la misma entrada,
         /// para que un cambio de cámara no gire de golpe un avance mantenido (§11.4, puntos 1 y 4).

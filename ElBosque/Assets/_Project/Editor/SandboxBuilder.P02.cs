@@ -41,6 +41,7 @@ namespace ElBosque.EditorTools
             SetRef(view, "input", input);
             SetRef(view, "dialogue", runner);
             SetRef(view, "director", director);
+            SetRef(view, "playerHealth", input.GetComponent<ElBosque.Combat.Health>());
             SetRef(view, "worldCamera", camera);
             return runner;
         }

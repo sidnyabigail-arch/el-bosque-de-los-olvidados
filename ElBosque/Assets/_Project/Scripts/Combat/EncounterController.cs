@@ -1,0 +1,115 @@
+using ElBosque.Cameras;
+using ElBosque.Core;
+using ElBosque.Player;
+using UnityEngine;
+
+namespace ElBosque.Combat
+{
+    /// <summary>
+    /// Activa un encuentro solo cuando puede empezar (§11.7): al entrar el gato en su volumen, las
+    /// Cortezas quedan preparadas sin hacer daño; si hay una inspección se cierra; se espera a que
+    /// la cámara esté en ISO y estable (camera_safe) y solo entonces se entra en contexto de combate.
+    /// Si el gato cae, se reintenta desde el punto de control con todo restaurado (§12.4).
+    /// </summary>
+    [RequireComponent(typeof(BoxCollider))]
+    public class EncounterController : MonoBehaviour
+    {
+        public enum State { Idle, Preparing, Active, Completed }
+
+        [SerializeField] string persistentId;
+        [SerializeField] Corteza[] enemies;
+        [SerializeField] CameraDirector director;
+        [SerializeField] PlayerInputReader input;
+        [SerializeField] CatMotor player;
+        [SerializeField] Health playerHealth;
+        [SerializeField] CatCombat playerCombat;
+        [Tooltip("Punto seguro para reintentar tras una derrota.")]
+        [SerializeField] Transform checkpoint;
+
+        BoxCollider volume;
+        State state;
+
+        public State Current => state;
+        /// <summary>Momento en que el combate se habilitó por última vez.</summary>
+        public float ActivatedAt { get; private set; } = -1f;
+        public int Retries { get; private set; }
+
+        void Awake()
+        {
+            volume = GetComponent<BoxCollider>();
+            volume.isTrigger = true;
+            playerHealth.Died += OnPlayerDefeated;
+            if (GameState.IsConsumed(persistentId)) state = State.Completed;
+        }
+
+        void Update()
+        {
+            switch (state)
+            {
+                case State.Idle:
+                    if (Contains(player.transform.position)) Prepare();
+                    break;
+                case State.Preparing:
+                    if (director.Target == CameraDirector.Mode.Iso && director.IsCameraSafe) Activate();
+                    break;
+                case State.Active:
+                    if (AllDisarmed()) Complete();
+                    break;
+            }
+        }
+
+        void Prepare()
+        {
+            state = State.Preparing;
+            director.CombatActive = true;
+            director.CloseInspection();
+            foreach (Corteza enemy in enemies) enemy.Prepare(player.transform);
+        }
+
+        void Activate()
+        {
+            state = State.Active;
+            ActivatedAt = Time.time;
+            input.SetContext(InputContext.Combat);
+            foreach (Corteza enemy in enemies) enemy.Activate();
+        }
+
+        void Complete()
+        {
+            state = State.Completed;
+            GameState.TryConsume(persistentId);
+            director.CombatActive = false;
+            input.SetContext(InputContext.Exploration);
+        }
+
+        void OnPlayerDefeated()
+        {
+            if (state != State.Active) return;
+            // Derrota jugable, no una muerte del argumento: se vuelve al punto seguro con todo restaurado.
+            Retries++;
+            playerCombat.Cancel();
+            player.Teleport(checkpoint.position, checkpoint.rotation);
+            playerHealth.Restore();
+            foreach (Corteza enemy in enemies) enemy.ResetToStart();
+            input.SetContext(InputContext.Exploration);
+            director.CombatActive = false;
+            state = State.Idle;
+        }
+
+        bool AllDisarmed()
+        {
+            foreach (Corteza enemy in enemies)
+            {
+                if (!enemy.IsDisarmed) return false;
+            }
+            return true;
+        }
+
+        bool Contains(Vector3 point)
+        {
+            Vector3 local = transform.InverseTransformPoint(point + Vector3.up * 0.4f) - volume.center;
+            Vector3 half = volume.size * 0.5f;
+            return Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z;
+        }
+    }
+}

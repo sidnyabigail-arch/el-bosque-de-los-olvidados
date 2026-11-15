@@ -165,6 +165,47 @@
     color: var(--color-muted);
 }
 
+/* ---------- Salud y ayudas de combate ---------- */
+
+.health {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    flex-direction: row;
+}
+
+.pip {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    border-width: 3px;
+    border-color: var(--color-panel);
+    border-radius: 15px;
+    background-color: var(--color-honey);
+}
+
+.pip--empty {
+    border-color: var(--color-honey);
+    background-color: var(--color-panel);
+}
+
+.hint {
+    position: absolute;
+    bottom: 48px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 18px;
+    background-color: var(--color-panel);
+    border-radius: var(--radius);
+}
+
+.hint__text {
+    margin-left: 10px;
+    font-size: 28px;
+    color: var(--color-text);
+}
+
 /* ---------- Inspección ---------- */
 
 .inspection {

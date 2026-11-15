@@ -25,6 +25,11 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="health" class="health hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="hint" class="hint hidden" picking-mode="Ignore">
+            <ui:Label name="hintKey" class="keycap" picking-mode="Ignore" />
+            <ui:Label name="hintText" class="hint__text" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="inspection" class="inspection hidden" picking-mode="Ignore">
             <ui:Label name="inspectionTitle" class="inspection__title" picking-mode="Ignore" />
             <ui:Label name="inspectionBody" class="inspection__body" picking-mode="Ignore" />

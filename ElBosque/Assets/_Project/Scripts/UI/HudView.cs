@@ -1,4 +1,5 @@
 using ElBosque.Cameras;
+using ElBosque.Combat;
 using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
@@ -25,6 +26,7 @@ namespace ElBosque.UI
         [SerializeField] PlayerInputReader input;
         [SerializeField] DialogueRunner dialogue;
         [SerializeField] CameraDirector director;
+        [SerializeField] Health playerHealth;
         [SerializeField] Camera worldCamera;
         [Tooltip("Altura sobre el punto de interacción a la que flota el indicador.")]
         [SerializeField] float promptHeight = 0.35f;
@@ -50,6 +52,11 @@ namespace ElBosque.UI
         Label inspectionBody;
         Label inspectionCancelKey;
         VisualElement fade;
+        VisualElement health;
+        VisualElement hint;
+        Label hintKey;
+        Label hintText;
+        int shownHealth = -1;
         InspectionPoint shownInspection;
         float toastUntil;
 
@@ -78,6 +85,18 @@ namespace ElBosque.UI
             inspectionBody = Root.Q<Label>("inspectionBody");
             inspectionCancelKey = Root.Q<Label>("inspectionCancelKey");
             fade = Root.Q("fade");
+            health = Root.Q("health");
+            hint = Root.Q("hint");
+            hintKey = Root.Q<Label>("hintKey");
+            hintText = Root.Q<Label>("hintText");
+            health.Clear();
+            for (int i = 0; i < playerHealth.Max; i++)
+            {
+                var pip = new VisualElement { pickingMode = PickingMode.Ignore };
+                pip.AddToClassList("pip");
+                health.Add(pip);
+            }
+            shownHealth = -1;
 
             dialogue.Changed += RefreshDialogue;
             input.DeviceChanged += OnDeviceChanged;
@@ -96,6 +115,8 @@ namespace ElBosque.UI
         {
             UpdatePrompt();
             UpdateInspection();
+            UpdateHealth();
+            UpdateHint();
             fade.style.opacity = director.FadeAlpha;
             if (toastUntil > 0f && Time.time >= toastUntil)
             {
@@ -127,6 +148,25 @@ namespace ElBosque.UI
             Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(prompt.panel, world, worldCamera);
             prompt.style.left = position.x;
             prompt.style.top = position.y;
+        }
+
+        void UpdateHealth()
+        {
+            health.EnableInClassList(Hidden, !director.CombatActive && playerHealth.Current == playerHealth.Max);
+            if (playerHealth.Current == shownHealth) return;
+            shownHealth = playerHealth.Current;
+            for (int i = 0; i < health.childCount; i++) health[i].EnableInClassList("pip--empty", i >= shownHealth);
+        }
+
+        void UpdateHint()
+        {
+            TutorialHint active = dialogue.IsRunning || director.ActiveInspection != null ? null : TutorialHint.At(interactor.transform.position + Vector3.up * 0.4f);
+            hint.EnableInClassList(Hidden, active == null);
+            if (active == null) return;
+            hintText.text = active.Text;
+            hintKey.text = active.Kind == TutorialHint.Action.Attack ? input.AttackGlyph
+                : active.Kind == TutorialHint.Action.Dodge ? input.DodgeGlyph
+                : input.InteractGlyph;
         }
 
         void UpdateInspection()
