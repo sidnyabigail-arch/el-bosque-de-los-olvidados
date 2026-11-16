@@ -12,9 +12,10 @@ namespace ElBosque.Cameras
         [SerializeField] Transform target;
         [SerializeField] float fieldOfView = 55f;
         [SerializeField] float distance = 2f;
-        [SerializeField] float pivotHeight = 0.6f;
+        [Tooltip("Por encima de la cabeza del gato chibi (0,85 m): la cámara mira por encima, no a través.")]
+        [SerializeField] float pivotHeight = 1f;
         [Tooltip("Inclinación inicial; positivo mira hacia abajo.")]
-        [SerializeField] float defaultPitch = 12f;
+        [SerializeField] float defaultPitch = 18f;
         [SerializeField] Vector2 pitchLimits = new Vector2(-15f, 25f);
         [SerializeField] float yawLimit = 60f;
         [Tooltip("Suavizado hacia el ángulo pedido: los límites se sienten blandos, no como un tope seco.")]

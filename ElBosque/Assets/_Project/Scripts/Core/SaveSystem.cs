@@ -34,6 +34,15 @@ namespace ElBosque.Core
             public List<string> placeNotes = new List<string>();
             public Vector3 position;
             public float yaw;
+            public string layout;
+        }
+
+        /// <summary>Punto seguro para una partida guardada con otro plano: vale si se alcanzó su hito.</summary>
+        [Serializable]
+        public class Fallback
+        {
+            public string flag;
+            public Transform point;
         }
 
         [SerializeField] GameDatabase database;
@@ -41,6 +50,9 @@ namespace ElBosque.Core
         [SerializeField] CameraDirector director;
         [SerializeField] PlayerInputReader input;
         [SerializeField] string fileName = "sandbox_guardado.json";
+        [Tooltip("Versión del plano de la escena. Si una partida se guardó con otro, el gato reaparece en el último punto seguro cuyo hito se alcanzó.")]
+        [SerializeField] string layout;
+        [SerializeField] Fallback[] fallbacks = Array.Empty<Fallback>();
 
         // Sobrevive a la recarga de escena: el gato aparece en el punto guardado.
         static SaveData spawnAfterLoad;
@@ -57,8 +69,17 @@ namespace ElBosque.Core
         void Start()
         {
             if (spawnAfterLoad == null) return;
-            player.Teleport(spawnAfterLoad.position, Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
-            Messages.Show($"Partida cargada: {spawnAfterLoad.label}");
+            Transform fallback = (spawnAfterLoad.layout ?? "") == (layout ?? "") ? null : FallbackPoint();
+            if (fallback != null)
+            {
+                player.Teleport(fallback.position, fallback.rotation);
+                Messages.Show($"Partida cargada: {spawnAfterLoad.label}. El lugar cambió desde que guardaste: sigues en un punto seguro");
+            }
+            else
+            {
+                player.Teleport(spawnAfterLoad.position, Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
+                Messages.Show($"Partida cargada: {spawnAfterLoad.label}");
+            }
             spawnAfterLoad = null;
         }
 
@@ -101,6 +122,14 @@ namespace ElBosque.Core
             return true;
         }
 
+        Transform FallbackPoint()
+        {
+            Transform best = null;
+            foreach (Fallback entry in fallbacks)
+                if (entry.point != null && (string.IsNullOrEmpty(entry.flag) || GameState.Reached(entry.flag))) best = entry.point;
+            return best;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnEnterPlayMode() => spawnAfterLoad = null;
 
@@ -117,6 +146,7 @@ namespace ElBosque.Core
                 objective = Notebook.Objective,
                 position = player.transform.position,
                 yaw = player.transform.eulerAngles.y,
+                layout = layout,
             };
             GameState.Export(data.consumed, data.flags, data.valueKeys, data.values);
             Inventory.Export(data.itemIds, data.itemCounts);

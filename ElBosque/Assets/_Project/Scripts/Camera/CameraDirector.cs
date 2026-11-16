@@ -1,6 +1,8 @@
 using ElBosque.Interaction;
 using ElBosque.Player;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace ElBosque.Cameras
 {
@@ -50,7 +52,28 @@ namespace ElBosque.Cameras
         [Tooltip("Intensidad de las sacudidas de cámara: 0 las desactiva (§10.7).")]
         [SerializeField, Range(0f, 1f)] float shakeScale = 1f;
 
+        // En perspectiva el plano lejano de ISO (220 m en Valdara) mete en la vista todo el bosque, con sus
+        // sombras: TER e INS costaban cuatro veces más que ISO. Las distancias se cuentan desde el foco, así
+        // que al empezar una transición, con la cámara aún a ~40 m, se ve lo mismo que en ISO.
+        [Header("Rendimiento en perspectiva (TER, INS y transiciones)")]
+        [Tooltip("Metros que se dibujan más allá del foco. En ISO se usa el plano lejano de la cámara. 0 = sin límite propio.")]
+        [SerializeField] float perspectiveFarClip = 60f;
+        [Tooltip("Metros con sombra más allá del foco, sin pasar de la distancia de sombras de URP. 0 = la de URP.")]
+        [SerializeField] float perspectiveShadowDistance = 30f;
+        [Tooltip("Metros más allá del foco a los que deja de dibujarse la capa «Decorado» (matas, flores, setas, matorrales sueltos). 0 = plano lejano.")]
+        [SerializeField] float perspectiveDecorDistance = 30f;
+
+        const string DecorLayer = "Decorado";
+
         Camera cam;
+        float isoFarClip;
+        float[] isoLayerDistances;
+        readonly float[] layerDistances = new float[32];
+        int decorLayer = -1;
+        bool perspectiveCulling;
+        float shadowLimit = float.PositiveInfinity;
+        UniversalRenderPipelineAsset shadowAsset;
+        float savedShadowDistance;
         Mode target = Mode.Iso;
         CameraZone zone;
         InspectionPoint inspection;
@@ -103,10 +126,27 @@ namespace ElBosque.Cameras
         void Awake()
         {
             cam = GetComponent<Camera>();
+            // Lo que trae la cámara es lo de ISO; la perspectiva parte de ahí y vuelve a ello.
+            isoFarClip = cam.farClipPlane;
+            isoLayerDistances = cam.layerCullDistances;
+            decorLayer = LayerMask.NameToLayer(DecorLayer);
             catRenderers = motor.GetComponentsInChildren<Renderer>();
             iso.Snap();
             lastPose = iso.Pose;
             Apply(lastPose, 1f);
+        }
+
+        void OnEnable()
+        {
+            RenderPipelineManager.beginCameraRendering += LimitShadows;
+            RenderPipelineManager.endCameraRendering += RestoreShadows;
+        }
+
+        void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= LimitShadows;
+            RenderPipelineManager.endCameraRendering -= RestoreShadows;
+            RestoreShadowDistance();
         }
 
         void OnValidate()
@@ -123,7 +163,8 @@ namespace ElBosque.Cameras
             CameraPose isoPose = iso.Evaluate(dt);
             // Primero la entrada (puede cerrar la inspección); después se resuelve el modo.
             if (aligning != null) UpdateAlignment(dt);
-            if (!transitioning && target == Mode.Ins) UpdateInspection(dt);
+            // CloseInspection también llega desde fuera (un encuentro que empieza): sin inspección no hay vista que mover.
+            if (!transitioning && target == Mode.Ins && inspection != null) UpdateInspection(dt);
             else if (!transitioning && target == Mode.Ter) ter.AddLook(LookDegrees(dt));
 
             CameraZone desiredZone = ResolveZone();
@@ -334,6 +375,8 @@ namespace ElBosque.Cameras
             transform.SetPositionAndRotation(pose.Position, pose.Rotation);
             lastPose = pose;
             lastOrthoMix = orthoMix;
+            // Antes de las matrices: la mezcla de proyecciones usa el plano lejano.
+            ApplyDepthBudget(orthoMix < 1f, Vector3.Distance(pose.Position, pose.Focus));
 
             if (orthoMix >= 1f)
             {
@@ -360,6 +403,65 @@ namespace ElBosque.Cameras
             for (int i = 0; i < 16; i++) mixed[i] = Mathf.Lerp(perspective[i], ortho[i], orthoMix);
             cam.projectionMatrix = mixed;
             lastPose.Orthographic = false;
+        }
+
+        // ---------- rendimiento en perspectiva ----------
+
+        /// <summary>
+        /// En perspectiva solo se dibuja y se sombrea lo cercano al foco: plano lejano, distancia de
+        /// sombras y capa «Decorado». En ISO la cámara vuelve exactamente a como venía.
+        /// </summary>
+        void ApplyDepthBudget(bool perspective, float focusDistance)
+        {
+            // En el editor (OnValidate) no ha corrido Awake: la cámara no se toca.
+            if (isoFarClip <= 0f) return;
+            if (!perspective)
+            {
+                cam.farClipPlane = isoFarClip;
+                shadowLimit = float.PositiveInfinity;
+                if (perspectiveCulling)
+                {
+                    cam.layerCullDistances = isoLayerDistances;
+                    perspectiveCulling = false;
+                }
+                return;
+            }
+
+            cam.farClipPlane = perspectiveFarClip > 0f ? Mathf.Min(isoFarClip, focusDistance + perspectiveFarClip) : isoFarClip;
+            shadowLimit = perspectiveShadowDistance > 0f ? focusDistance + perspectiveShadowDistance : float.PositiveInfinity;
+            if (decorLayer < 0 || perspectiveDecorDistance <= 0f) return;
+            // Corte plano, como el plano lejano (la cámara no usa el esférico); las capas a 0 siguen con el plano lejano.
+            System.Array.Copy(isoLayerDistances, layerDistances, layerDistances.Length);
+            layerDistances[decorLayer] = focusDistance + perspectiveDecorDistance;
+            cam.layerCullDistances = layerDistances;
+            perspectiveCulling = true;
+        }
+
+        /// <summary>
+        /// La distancia de sombras es del recurso de URP, compartido con la vista de escena: se acorta solo
+        /// mientras se dibuja esta cámara y se restaura al terminar, así el archivo nunca cambia. URP la
+        /// lee al preparar la cámara, después de beginCameraRendering.
+        /// </summary>
+        void LimitShadows(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera != cam || float.IsInfinity(shadowLimit)) return;
+            var asset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if (asset == null || asset.shadowDistance <= shadowLimit) return;
+            shadowAsset = asset;
+            savedShadowDistance = asset.shadowDistance;
+            asset.shadowDistance = shadowLimit;
+        }
+
+        void RestoreShadows(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == cam) RestoreShadowDistance();
+        }
+
+        void RestoreShadowDistance()
+        {
+            if (shadowAsset == null) return;
+            shadowAsset.shadowDistance = savedShadowDistance;
+            shadowAsset = null;
         }
 
         // ---------- utilidades ----------

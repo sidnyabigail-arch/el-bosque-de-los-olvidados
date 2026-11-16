@@ -209,7 +209,7 @@ namespace ElBosque.EditorTools
             // Arroyo de 1,6 m en z = -10. Solo es visual: lo que impide cruzar son volúmenes
             // invisibles, así nunca se cae a un hueco del que no se pueda salir sin salto.
             Transform stream = Group("Arroyo", area);
-            Part(PrimitiveType.Cube, "Agua", stream, new Vector3(-13f, 0.012f, -10f), new Vector3(8.4f, 0.02f, 1.6f), Mat("Agua", new Color(0.24f, 0.45f, 0.6f)));
+            Part(PrimitiveType.Cube, "Agua", stream, new Vector3(-13f, 0.012f, -10f), new Vector3(8.4f, 0.02f, 1.6f), AguaMaterial.Get());
             Blocker("Orilla oeste (bloqueo)", stream, new Vector3(-15.4f, 0.6f, -10f), new Vector3(3.6f, 1.2f, 1.6f));
             Blocker("Orilla este (bloqueo)", stream, new Vector3(-10.6f, 0.6f, -10f), new Vector3(3.6f, 1.2f, 1.6f));
             BuildPlankBridge(area, new Vector3(-13f, 0f, -10f), 2.1f, 1.6f, Id("puente_arroyo"), plank);

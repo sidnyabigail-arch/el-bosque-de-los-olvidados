@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
   id: ficha_deposito_valdara
   title: "Ficha testigo del dep\xF3sito"
-  description: "Placa grabada en el dep\xF3sito del camino del molino: Mora guarda aqu\xED las provisiones de las expediciones."
+  description: "Placa grabada en el dep\xF3sito del puente de piedra: Mora guarda aqu\xED las provisiones de las expediciones."
   provenance: 2

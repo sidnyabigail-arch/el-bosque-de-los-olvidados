@@ -21,20 +21,21 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Pulso
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: fb569e58eae498f6eadb6cc04d093d84, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _EMISSION
-  m_InvalidKeywords: []
+  - _OUTLINEFROMCENTER_ON
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
+  - SRPDEFAULTUNLIT
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -115,19 +116,34 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _HighlightBoost: 0.1
+    - _LightWrap: 0.45
+    - _MapObjectSpace: 0
+    - _MapScale: 1
     - _Metallic: 0
     - _OcclusionStrength: 1
+    - _OutlineFromCenter: 1
+    - _OutlineWidth: 0
     - _Parallax: 0.005
+    - _PatchStrength: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _ShadeSoftness: 0.015
+    - _ShadeThreshold: 0.05
     - _Smoothness: 0.15
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _TileShuffle: 0
+    - _WindCeiling: 1000
+    - _WindHeight: 1
+    - _WindRadius: 1000
+    - _WindStart: 0
+    - _WindStrength: 0
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
@@ -135,6 +151,10 @@ Material:
     - _BaseColor: {r: 1, g: 0.95, b: 0.8, a: 1}
     - _Color: {r: 1, g: 0.95, b: 0.8, a: 1}
     - _EmissionColor: {r: 1.5, g: 1.425, b: 1.2, a: 1.5}
+    - _OutlineColor: {r: 0.06999998, g: 0.049999982, b: 0.059999965, a: 1}
+    - _PatchDark: {r: 0.9, g: 0.95, b: 0.93, a: 1}
+    - _PatchLight: {r: 1.05, g: 1.03, b: 0.97, a: 1}
+    - _ShadeColor: {r: 0.6, g: 0.5, b: 0.62, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -7,6 +7,10 @@ namespace ElBosque.Core
     /// <summary>
     /// Fases horarias visibles del prototipo (§9.2, §14.3), dirigidas por la misión y no por un reloj:
     /// tarde cálida, noche azul y violeta con señales cálidas, y amanecer.
+    /// Los preajustes cuentan con el posprocesado del ambiente (SandboxBuilder.Ambiente.cs), que es el
+    /// mismo en las tres fases: este calienta y desatura los tonos medios y lleva las sombras al verde
+    /// azulado. Por eso el cielo de la tarde es frío (sombras verde azulado) y la noche lleva algo más de
+    /// rojo y de luz que sin él: de noche casi todo cae en la zona de sombra de la corrección.
     /// </summary>
     public class TimeOfDay : MonoBehaviour
     {
@@ -24,20 +28,28 @@ namespace ElBosque.Core
         }
 
         [SerializeField] Light sun;
+        [Tooltip("Faroles de la aldea: solo se encienden de noche, cuando orientan (§14.3).")]
+        [SerializeField] Light[] lamps = new Light[0];
+        // Tarde dorada: sol miel algo más fuerte, cielo frío para las sombras y horizonte rosado. Iguales que
+        // SandboxBuilder.BuildLighting, que construye la escena ya en la tarde.
         [SerializeField] Preset evening = new Preset
         {
-            sunColor = new Color(1f, 0.88f, 0.72f), sunIntensity = 1.4f, sunEuler = new Vector3(42f, -35f, 0f),
-            sky = new Color(0.55f, 0.6f, 0.75f), equator = new Color(0.45f, 0.45f, 0.4f), ground = new Color(0.2f, 0.22f, 0.18f),
+            sunColor = new Color(1f, 0.84f, 0.66f), sunIntensity = 1.3f, sunEuler = new Vector3(42f, -35f, 0f),
+            sky = new Color(0.42f, 0.54f, 0.68f), equator = new Color(0.56f, 0.47f, 0.42f), ground = new Color(0.24f, 0.22f, 0.2f),
         };
+        // Luna lavanda por debajo de 0,5 (P06SelfTest) y cielo violeta: se lee el camino sin perder la noche;
+        // las ventanas y los faroles siguen siendo lo más claro.
         [SerializeField] Preset night = new Preset
         {
-            sunColor = new Color(0.45f, 0.52f, 0.9f), sunIntensity = 0.3f, sunEuler = new Vector3(55f, 20f, 0f),
-            sky = new Color(0.17f, 0.18f, 0.36f), equator = new Color(0.12f, 0.11f, 0.22f), ground = new Color(0.05f, 0.05f, 0.08f),
+            sunColor = new Color(0.56f, 0.56f, 0.9f), sunIntensity = 0.4f, sunEuler = new Vector3(55f, 20f, 0f),
+            sky = new Color(0.26f, 0.24f, 0.44f), equator = new Color(0.18f, 0.15f, 0.28f), ground = new Color(0.06f, 0.06f, 0.09f),
         };
+        // Amanecer rosado y más fresco que la tarde; el sol algo más alto para que las sombras largas no
+        // cubran la aldea entera.
         [SerializeField] Preset dawn = new Preset
         {
-            sunColor = new Color(1f, 0.72f, 0.6f), sunIntensity = 1f, sunEuler = new Vector3(14f, -60f, 0f),
-            sky = new Color(0.62f, 0.56f, 0.72f), equator = new Color(0.5f, 0.42f, 0.4f), ground = new Color(0.2f, 0.18f, 0.16f),
+            sunColor = new Color(1f, 0.76f, 0.7f), sunIntensity = 1.1f, sunEuler = new Vector3(18f, -60f, 0f),
+            sky = new Color(0.5f, 0.52f, 0.72f), equator = new Color(0.54f, 0.45f, 0.46f), ground = new Color(0.2f, 0.18f, 0.18f),
         };
 
         public Phase Current { get; private set; }
@@ -54,6 +66,7 @@ namespace ElBosque.Core
             RenderSettings.ambientSkyColor = preset.sky;
             RenderSettings.ambientEquatorColor = preset.equator;
             RenderSettings.ambientGroundColor = preset.ground;
+            foreach (Light lamp in lamps) lamp.enabled = phase == Phase.Night;
         }
     }
 }

@@ -232,8 +232,7 @@ namespace ElBosque.EditorTools
             Transform ficha = Group(name, area);
             ficha.localPosition = position;
             ficha.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            Box("Piedra", ficha, new Vector3(0f, 0.12f, 0f), new Vector3(0.35f, 0.25f, 0.2f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
-            GameObject plate = Box("Placa", ficha, new Vector3(0f, 0.2f, -0.105f), new Vector3(0.25f, 0.12f, 0.01f), Mat("Papel", new Color(0.92f, 0.86f, 0.7f)));
+            GameObject plate = WitnessStone(ficha);
             Transform actor = Group("Punto del gato", ficha);
             actor.localPosition = new Vector3(0f, 0f, -0.65f);
 
@@ -250,6 +249,19 @@ namespace ElBosque.EditorTools
             SetRef(inspection, "evidence", evidence);
             SetString(inspection, "evidenceWhere", where);
             return inspection;
+        }
+
+        /// <summary>
+        /// Losa baja inclinada hacia atrás con la placa en la cara −Z: desde los ojos del gato
+        /// (0,60 m, a 0,65 m) se lee casi de frente en vez de rozando una placa vertical.
+        /// </summary>
+        static GameObject WitnessStone(Transform parent)
+        {
+            Quaternion tilt = Quaternion.Euler(40f, 0f, 0f);
+            Vector3 center = new Vector3(0f, 0.075f, 0f);
+            Primitive(PrimitiveType.Cube, "Piedra", parent, center, new Vector3(0.35f, 0.3f, 0.12f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)), tilt);
+            return Primitive(PrimitiveType.Cube, "Placa", parent, center + tilt * new Vector3(0f, 0.01f, -0.065f), new Vector3(0.25f, 0.18f, 0.01f),
+                Mat("Papel", new Color(0.92f, 0.86f, 0.7f)), tilt);
         }
 
         static void BuildSite(Transform area, AnchorChoiceView view, ItemDefinition support, InspectionPoint ficha, SectorVariant variant,

@@ -22,7 +22,7 @@ MonoBehaviour:
     - speaker: 
       text: "No conozco a ninguna Nara\u2026 Pero toma: una cinta violeta. As\xED me distinguir\xE1s entre los de la plaza."
     - speaker: 
-      text: "Vivo con mi padre, Elio, en la casa del farol, al este. Y Brumo tiene una caba\xF1a para viajeros al oeste: dile que vas de mi parte."
+      text: "Vivo con mi padre, Elio, en la casa de las flores, al este. Y Brumo tiene una caba\xF1a para viajeros al oeste: dile que vas de mi parte."
     choices: []
     next: 
     setFlag: pip_conocido

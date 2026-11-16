@@ -19,7 +19,7 @@ namespace ElBosque.Interaction
         const float LeanDrop = 0.4f;
         // §14.1: la primera persona alcanza sus objetos desde la altura del gato.
         const float MaxReach = 1.2f;
-        const float TypicalEyeHeight = 0.74f;
+        const float TypicalEyeHeight = 0.6f;
 
         [SerializeField] string label = "diario";
         [SerializeField] string title;

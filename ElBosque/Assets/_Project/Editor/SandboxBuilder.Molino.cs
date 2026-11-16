@@ -19,7 +19,10 @@ namespace ElBosque.EditorTools
     /// se lee en INS y al cerrarlo suena un golpe único; placa testigo, pieza, soporte y tres símbolos;
     /// la resonancia restaura el circuito (rueda, conexión del este, voces y copia de la placa) y
     /// Mora espera en el patio. El cuarto queda en ISO porque el pulso solo se usa en ISO (§11).
-    /// Origen local: el umbral de la puerta, mirando al norte (hacia dentro).
+    /// Origen local: el umbral de la puerta, mirando hacia dentro (+z local). En Valdara la puerta da al
+    /// oeste, al patio, y la rueda queda en el muro sur sobre el río; el canal elevado le trae el agua
+    /// del noreste (BuildMillRace). Hasta restaurar el circuito la rueda gira sin agua: la contradicción
+    /// de C03.01. Después la compuerta se abre y gira solo con el agua que le llega (C03.04).
     /// </summary>
     public static partial class SandboxBuilder
     {
@@ -27,48 +30,60 @@ namespace ElBosque.EditorTools
         {
             var input = cat.GetComponent<PlayerInputReader>();
             Transform mill = Group("Molino", world);
-            mill.localPosition = MillDoor;
+            mill.SetLocalPositionAndRotation(MillDoor, Quaternion.Euler(0f, MillYaw, 0f));
 
             BuildMillShell(mill);
             BuildMillDoor(mill);
             BuildPatio(mill, runner);
             BuildVestibule(mill);
             BuildMaintenanceRoom(mill, director, input, runner);
+            BuildMillRace(world, mill);
         }
 
         // ---------- Edificio ----------
 
         static void BuildMillShell(Transform mill)
         {
-            // Interior de 7,6 × 14 m y 3,2 m de alto; el muro divisorio (z = 7,6) separa el vestíbulo
-            // del cuarto de mantenimiento. Cada muro se oculta por separado si tapa al gato (§11.9).
+            // Interior de 7,6 × 14 m; el muro divisorio (z = 7,6) separa el vestíbulo, en el anexo bajo (3,2 m),
+            // del cuarto de mantenimiento, en la casa alta de dos plantas (4,8 m) que lleva la rueda, como el
+            // molino de la referencia. Los muros se dibujan con el kit (entramado); las cajas quedan como
+            // colisión. Cada muro se oculta por separado si tapa al gato (§11.9).
             Material stone = Mat("Piedra del molino", new Color(0.62f, 0.58f, 0.5f));
-            Material roof = Mat("Tejado", new Color(0.42f, 0.2f, 0.18f));
-            const float h = 3.2f, t = 0.25f, doorW = 1.1f, doorH = 1.9f;
+            const float h = 3.2f, high = 4.8f, t = 0.25f, doorW = 1.1f, doorH = 1.9f, split = 7.6f;
             Box("Suelo", mill, new Vector3(0f, 0.02f, 7f), new Vector3(7.6f, 0.04f, 14f), Mat("Suelo madera", new Color(0.62f, 0.47f, 0.3f)));
 
             Transform south = Occluder("Fachada sur", mill);
             float side = (8.1f - doorW) / 2f;
-            Box("Muro sur izq.", south, new Vector3(-(doorW + side) / 2f, h / 2, 0f), new Vector3(side, h, t), stone);
-            Box("Muro sur der.", south, new Vector3((doorW + side) / 2f, h / 2, 0f), new Vector3(side, h, t), stone);
-            Box("Dintel", south, new Vector3(0f, (h + doorH) / 2f, 0f), new Vector3(doorW, h - doorH, t), stone);
-            Box("Muro oeste", Occluder("Muro oeste", mill), new Vector3(-3.925f, h / 2, 7f), new Vector3(t, h, 14.25f), stone);
-            Box("Muro este", Occluder("Muro este", mill), new Vector3(3.925f, h / 2, 7f), new Vector3(t, h, 14.25f), stone);
-            Box("Muro norte", Occluder("Muro norte", mill), new Vector3(0f, h / 2, 14f), new Vector3(8.1f, h, t), stone);
+            Solid(Box("Muro sur izq.", south, new Vector3(-(doorW + side) / 2f, h / 2, 0f), new Vector3(side, h, t), null));
+            Solid(Box("Muro sur der.", south, new Vector3((doorW + side) / 2f, h / 2, 0f), new Vector3(side, h, t), null));
+            Solid(Box("Dintel", south, new Vector3(0f, (h + doorH) / 2f, 0f), new Vector3(doorW, h - doorH, t), null));
+            Kit("Molino_Fachada", south, Vector3.zero);
+            Transform west = Occluder("Muro oeste", mill);
+            Solid(Box("Muro oeste", west, new Vector3(-3.925f, high / 2, 7f), new Vector3(t, high, 14.25f), null));
+            Kit("Molino_Muro_Norte", west, Vector3.zero);
+            Transform east = Occluder("Muro este", mill);
+            Solid(Box("Muro este", east, new Vector3(3.925f, high / 2, 7f), new Vector3(t, high, 14.25f), null));
+            Kit("Molino_Muro_Rio", east, Vector3.zero);
+            Transform north = Occluder("Muro norte", mill);
+            Solid(Box("Muro norte", north, new Vector3(0f, high / 2, 14f), new Vector3(8.1f, high, t), null));
+            Kit("Molino_Muro_Fondo", north, Vector3.zero);
 
             // Muro divisorio con el vano del cuarto (x −2,7 … −1,3), que cierra una compuerta.
             Transform divider = Occluder("Muro divisorio", mill);
-            Box("Tramo oeste", divider, new Vector3(-3.25f, h / 2, 7.6f), new Vector3(1.1f, h, t), stone);
-            Box("Tramo este", divider, new Vector3(1.25f, h / 2, 7.6f), new Vector3(5.1f, h, t), stone);
-            Box("Dintel del cuarto", divider, new Vector3(-2f, 2.6f, 7.6f), new Vector3(1.4f, 1.2f, t), stone);
+            Box("Tramo oeste", divider, new Vector3(-3.25f, h / 2, split), new Vector3(1.1f, h, t), stone);
+            Box("Tramo este", divider, new Vector3(1.25f, h / 2, split), new Vector3(5.1f, h, t), stone);
+            Box("Dintel del cuarto", divider, new Vector3(-2f, 2.6f, split), new Vector3(1.4f, 1.2f, t), stone);
 
-            // El tejado y la torre se ven desde la plaza: referencia alta hacia el norte (§9.5).
-            Transform top = Occluder("Tejado y torre", mill);
-            Box("Tejado", top, new Vector3(0f, h + 0.12f, 7f), new Vector3(8.6f, 0.25f, 14.8f), roof);
-            Box("Torre", top, new Vector3(0f, h + 1.7f, 10.5f), new Vector3(4f, 3f, 4f), stone);
-            Box("Remate", top, new Vector3(0f, h + 3.6f, 10.5f), new Vector3(3f, 1.2f, 3f), roof, 45f);
+            // Tejados: el del anexo y el de la casa alta con su chimenea (sin torre: el molino de la referencia).
+            Transform top = Occluder("Tejados", mill);
+            Solid(Box("Tejado del anexo", top, new Vector3(0f, h + 0.12f, 3.74f), new Vector3(8.6f, 0.25f, 8.3f), null));
+            Solid(Box("Tejado de la casa", top, new Vector3(0f, high + 0.12f, 10.86f), new Vector3(8.6f, 0.25f, 7.2f), null));
+            GableColliders(top, new Vector3(0f, h + 2.1f, 3.74f), 8.3f, 4.05f, 2.1f, alongX: false);
+            GableColliders(top, new Vector3(0f, high + 2.8f, 10.86f), 7.2f, 4.05f, 2.8f, alongX: false);
+            Kit("Molino_Tejado", top, Vector3.zero);
+            Smoke(top, new Vector3(-2f, high + 3.7f, 12.6f), 0.3f);
 
-            foreach (Vector3 p in new[] { new Vector3(0f, 2.6f, 3.6f), new Vector3(0f, 2.6f, 11f) })
+            foreach (Vector3 p in new[] { new Vector3(0f, 2.6f, 3.6f), new Vector3(0f, 3.4f, 11f) })
             {
                 var light = new GameObject("Luz interior").AddComponent<Light>();
                 light.transform.SetParent(mill, false);
@@ -79,21 +94,30 @@ namespace ElBosque.EditorTools
                 light.intensity = 1.8f;
             }
 
-            // La rueda, en el muro oeste sobre el arroyo: quieta hasta restaurar el circuito.
-            // También se oculta si tapa al gato: en ISO queda entre la cámara y el cuarto.
+            // La rueda, grande, en el muro del río de la casa alta (+x local, al sur): gira sin agua hasta
+            // restaurar el circuito (C03.01) y después con el agua del acueducto, que cae por su lado de aguas
+            // abajo. También se oculta si tapa al gato: en ISO queda entre la cámara y el cuarto.
             Transform wheel = Occluder("Rueda", mill);
-            wheel.localPosition = new Vector3(-4.55f, 1.7f, 9f);
-            Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
-            Part(PrimitiveType.Cylinder, "Disco", wheel, Vector3.zero, new Vector3(3.2f, 0.06f, 3.2f), Mat("Puerta", new Color(0.36f, 0.22f, 0.13f)), Quaternion.Euler(0f, 0f, 90f));
-            for (int i = 0; i < 8; i++)
-            {
-                float a = i * 45f * Mathf.Deg2Rad;
-                Part(PrimitiveType.Cube, "Pala", wheel, new Vector3(0f, Mathf.Sin(a) * 1.5f, Mathf.Cos(a) * 1.5f), new Vector3(0.4f, 0.1f, 0.55f), wood, Quaternion.Euler(-i * 45f, 0f, 0f));
-            }
+            // Baja hasta mojarse en el foso: el agua corre por debajo de las orillas (Terreno).
+            wheel.localPosition = MillWheelLocal;
+            // La pieza tiene el eje hacia +x; girada, el eje entra en el muro.
+            wheel.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            wheel.localScale = Vector3.one * MillWheelScale;
+            Kit("Molino_Rueda", wheel, Vector3.zero);
             var spinner = wheel.gameObject.AddComponent<Spinner>();
             SetString(spinner, "requiredFlag", "molino_restaurado");
-            Set(spinner, "degreesPerSecond", p => p.vector3Value = new Vector3(-50f, 0f, 0f));
-            Blocker("Rueda (bloqueo)", mill, new Vector3(-4.55f, 1.5f, 9f), new Vector3(0.6f, 3f, 3.4f));
+            Set(spinner, "degreesPerSecond", p => p.vector3Value = new Vector3(MillWheelSpin, 0f, 0f));
+            Set(spinner, "degreesBeforeFlag", p => p.vector3Value = new Vector3(MillWheelSpin * 0.45f, 0f, 0f));
+            // La «magia»: raíces blancas en los radios mientras gira sin agua.
+            Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);
+            Transform magic = Group("Raíces en la rueda", wheel);
+            for (int i = 0; i < 4; i++)
+                Part(PrimitiveType.Capsule, "Raíz", magic, Quaternion.Euler(i * 90f + 20f, 0f, 0f) * new Vector3(0f, 0.75f, 0f) + new Vector3(0.28f, 0f, 0f),
+                    new Vector3(0.07f, 0.55f, 0.07f), white, Quaternion.Euler(i * 90f + 20f, 0f, 0f));
+            Gate(mill, magic.gameObject, hiddenFrom: "molino_restaurado");
+            Blocker("Rueda (bloqueo)", mill, MillWheelLocal + new Vector3(0f, 0.2f, 0f), new Vector3(0.8f, 3.8f, 4.7f));
+            // Zócalo de piedra bajo el muro del río: el foso de la rueda baja por debajo del suelo.
+            Box("Muro del foso", mill, new Vector3(4.12f, -0.5f, 7.05f), new Vector3(0.38f, 1f, 14.35f), stone);
         }
 
         static void BuildMillDoor(Transform mill)
@@ -118,7 +142,8 @@ namespace ElBosque.EditorTools
         static void BuildPatio(Transform mill, DialogueRunner runner)
         {
             Transform patio = Group("Patio", mill);
-            Part(PrimitiveType.Cube, "Losas del patio", patio, new Vector3(0f, 0.008f, -7f), new Vector3(16f, 0.006f, 12f), Mat("Losas", new Color(0.62f, 0.6f, 0.55f)));
+            // Entre la orilla del río (+x local) y el linde del bosque; la pasarela C llega a su esquina.
+            Part(PrimitiveType.Cube, "Losas del patio", patio, new Vector3(-1.8f, 0.008f, -5.75f), new Vector3(12.4f, 0.006f, 10.5f), Mat("Losas", new Color(0.62f, 0.6f, 0.55f)));
 
             // Paso 1: el pulso revela una raíz que entra bajo la puerta. Es una pista, no una ruta.
             Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);
@@ -139,7 +164,7 @@ namespace ElBosque.EditorTools
 
             // Paso 14: Mora espera en el patio cuando el molino vuelve a girar.
             Transform mora = Group("Mora (patio)", patio);
-            BuildMora(mora, runner, new Vector3(4.2f, 0f, -6.5f), -120f, Dialogue("Mora_Patio",
+            BuildMora(mora, runner, new Vector3(-3.5f, 0f, -6f), 30f, Dialogue("Mora_Patio",
                 Node("inicio", setFlag: "fin_vista_previa", lines: new[]
                 {
                     Line("", "He oído la rueda desde aquí. Hacía años que no giraba."),
@@ -148,6 +173,20 @@ namespace ElBosque.EditorTools
                     Line("", "Pero antes, descansa. Valdara te debe una noche tranquila."),
                 })), "Mora");
             Gate(patio, mora.gameObject, shownFrom: "molino_restaurado");
+
+            // C03.01: la rueda gira, pero el canal que la alimenta está seco. Se ve desde la esquina del patio.
+            Transform corner = Group("Rueda sin agua", patio);
+            corner.localPosition = new Vector3(3.3f, 0f, -0.9f);
+            Transform point = Group("Punto de interacción", corner);
+            point.localPosition = new Vector3(0.3f, 0.55f, 0.6f);
+            var examine = corner.gameObject.AddComponent<Examinable>();
+            SetString(examine, "persistentId", Id("molino.rueda_sin_agua"));
+            SetString(examine, "label", "la rueda");
+            SetString(examine, "observation", "La rueda gira, pero por el acueducto apenas baja un hilo de agua. Con eso no debería moverse.");
+            SetString(examine, "placeName", "Molino");
+            SetString(examine, "note", "La rueda gira sin recibir agua suficiente: la compuerta de la toma está casi cerrada.");
+            SetString(examine, "hiddenFrom", "molino_restaurado");
+            SetRef(examine, "point", point);
         }
 
         // ---------- Vestíbulo (pasos 2–6) ----------
@@ -245,12 +284,12 @@ namespace ElBosque.EditorTools
 
             Transform desk = Group("Mesa", room);
             desk.localPosition = new Vector3(2.6f, 0f, 13.2f);
-            Box("Tablero", desk, new Vector3(0f, 0.42f, 0f), new Vector3(1f, 0.05f, 0.6f), wood);
+            Box("Tablero", desk, new Vector3(0f, DeskHeight - 0.025f, 0f), new Vector3(1f, 0.05f, 0.6f), wood);
             foreach (Vector2 leg in new[] { new Vector2(-0.45f, -0.25f), new Vector2(0.45f, -0.25f), new Vector2(-0.45f, 0.25f), new Vector2(0.45f, 0.25f) })
-                Box("Pata", desk, new Vector3(leg.x, 0.2f, leg.y), new Vector3(0.05f, 0.4f, 0.05f), wood);
-            GameObject diary = Box("Diario de la molinera", desk, new Vector3(-0.1f, 0.46f, 0f), new Vector3(0.2f, 0.03f, 0.15f), Mat("Diario", new Color(0.3f, 0.32f, 0.5f)), 10f);
+                Box("Pata", desk, new Vector3(leg.x, (DeskHeight - 0.05f) / 2f, leg.y), new Vector3(0.05f, DeskHeight - 0.05f, 0.05f), wood);
+            GameObject diary = Lectern(desk, wood, "Diario de la molinera", new Vector3(-0.1f, DeskHeight, 0f), new Vector3(0.2f, 0.03f, 0.15f), 10f);
             Transform reader = Group("Punto del gato (diario)", room);
-            reader.localPosition = new Vector3(2.5f, 0f, 12.45f);
+            reader.localPosition = new Vector3(2.5f, 0f, 12.6f);
             var inspection = diary.AddComponent<InspectionPoint>();
             SetString(inspection, "persistentId", Id("molino.diario"));
             SetString(inspection, "label", "diario");
@@ -259,7 +298,7 @@ namespace ElBosque.EditorTools
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", reader);
             SetRef(inspection, "subject", diary.transform);
-            SetFloat(inspection, "lean", 0.2f);
+            SetFloat(inspection, "lean", 0.1f);
             SetRef(inspection, "evidence", Evidence("DiagramaMolino", "diagrama_molino", "Diagrama del soporte del molino",
                 "Del diario de la molinera: el soporte ordena tres símbolos, primero la gota, después la rueda y al final la casa. Con la placa testigo colocada, la campanilla restaura el circuito.",
                 Provenance.ProtectedAnchor));
@@ -316,8 +355,12 @@ namespace ElBosque.EditorTools
             var east = new GameObject("Conexión del este").AddComponent<LineRenderer>();
             east.transform.SetParent(room, false);
             east.useWorldSpace = true;
-            Vector3[] eastPoints = { new Vector3(-1.2f, 0.06f, 11.4f), new Vector3(4.5f, 0.06f, 11.4f), new Vector3(14f, 0.06f, 2f), new Vector3(30f, 0.06f, -12f) };
-            for (int i = 0; i < eastPoints.Length; i++) eastPoints[i] = mill.TransformPoint(eastPoints[i]);
+            // Del soporte, por el muro del fondo, hacia el sector de Pip al sureste.
+            Vector3[] eastPoints =
+            {
+                mill.TransformPoint(new Vector3(-1.2f, 0.06f, 11.4f)), mill.TransformPoint(new Vector3(-1.2f, 0.06f, 14.6f)),
+                new Vector3(12f, 0.06f, 48f), new Vector3(24.6f, 0.06f, 31f), PipSectorCenter + new Vector3(-1f, 0.06f, -3f),
+            };
             east.positionCount = eastPoints.Length;
             east.SetPositions(eastPoints);
             east.widthMultiplier = 0.08f;
@@ -412,11 +455,12 @@ namespace ElBosque.EditorTools
             // Opcional (§9.6): el lote del depósito repara un soporte auxiliar y revela una anotación.
             Transform aux = Group("Soporte auxiliar", room);
             aux.localPosition = new Vector3(3f, 0f, 10.6f);
-            Primitive(PrimitiveType.Cylinder, "Poste", aux, new Vector3(0f, 0.3f, 0f), new Vector3(0.14f, 0.3f, 0.14f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
+            // A la altura del pecho del gato: la anotación queda por debajo de sus ojos (0,60 m).
+            Primitive(PrimitiveType.Cylinder, "Poste", aux, new Vector3(0f, 0.15f, 0f), new Vector3(0.14f, 0.15f, 0.14f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
             Material paper = Mat("Papel", new Color(0.92f, 0.86f, 0.7f));
-            MillRepair(aux, "Reparación", Vector3.zero, new Vector3(0f, 0.45f, -0.45f), "Reparar", "soporte auxiliar", Item("Provisiones", "provisiones", "provisión", "provisiones"), Id("molino.auxiliar"),
-                broken => Part(PrimitiveType.Cube, "Grieta", broken, new Vector3(0f, 0.62f, 0f), new Vector3(0.12f, 0.04f, 0.12f), Mat("Tierra oscura", new Color(0.25f, 0.2f, 0.15f))),
-                fixedPart => Part(PrimitiveType.Cube, "Anotación", fixedPart, new Vector3(0f, 0.63f, 0f), new Vector3(0.18f, 0.02f, 0.13f), paper, Quaternion.Euler(0f, 15f, 0f)));
+            MillRepair(aux, "Reparación", Vector3.zero, new Vector3(0f, 0.35f, -0.45f), "Reparar", "soporte auxiliar", Item("Provisiones", "provisiones", "provisión", "provisiones"), Id("molino.auxiliar"),
+                broken => Part(PrimitiveType.Cube, "Grieta", broken, new Vector3(0f, 0.32f, 0f), new Vector3(0.12f, 0.04f, 0.12f), Mat("Tierra oscura", new Color(0.25f, 0.2f, 0.15f))),
+                fixedPart => Part(PrimitiveType.Cube, "Anotación", fixedPart, new Vector3(0f, 0.34f, 0f), new Vector3(0.18f, 0.02f, 0.13f), paper, Quaternion.Euler(-35f, 15f, 0f)));
 
             Transform note = aux.Find("Reparación/Reparado/Anotación");
             Transform reader = Group("Punto del gato (anotación)", aux);
@@ -438,6 +482,115 @@ namespace ElBosque.EditorTools
         }
 
         // ---------- Utilidades ----------
+
+        // ---------- Canal elevado y compuerta ----------
+
+        /// <summary>Grados por segundo de la rueda con agua (en x de la pieza girada): la cima va hacia el oeste, aguas abajo.</summary>
+        const float MillWheelSpin = 50f;
+        /// <summary>La rueda del kit (3,7 m con las paletas) a la escala de la casa alta, como en la referencia.</summary>
+        const float MillWheelScale = 1.25f;
+
+        /// <summary>
+        /// Recorrido del agua del molino (v4): en la loma, encima de la cascada del puente de piedra, una toma de
+        /// piedra con compuerta desvía agua a un acueducto de tablas sobre caballetes con zapatas de piedra. El
+        /// acueducto baja recto y apenas inclinado hasta la cima de la rueda; el agua cae por el lado de aguas
+        /// abajo al foso y sigue por el río hacia el oeste. Antes de restaurar el circuito la compuerta está casi
+        /// cerrada y por la artesa solo corre un hilo de agua que no llega a mover la rueda (C03.01); después se
+        /// abre y el agua llena la artesa y cae sobre la rueda (FlagGate de «molino_restaurado»).
+        /// </summary>
+        static void BuildMillRace(Transform world, Transform mill)
+        {
+            Transform race = Group("Acueducto del molino", world);
+            float radius = 1.84f * MillWheelScale;
+            Vector3 hub = WheelCenter + Vector3.up * MillWheelLocal.y;
+            // Fondo de la artesa sobre la cima de la rueda, un poco aguas arriba del eje.
+            var end = new Vector3(hub.x + 0.45f, hub.y + radius + 0.18f, hub.z);
+            // Toma en la orilla oeste del arroyo, en lo alto de la loma; el acueducto sale hacia la rueda.
+            var dam = new Vector3(21.9f, 0f, 54.4f);
+            var bank = new Vector3(-0.72f, 0f, 0.7f);
+            Vector3 gate = dam + bank * 2.55f;
+            Vector3 direction = new Vector3(end.x - gate.x, 0f, end.z - gate.z).normalized;
+            Vector3 start = gate + direction * 1.1f;
+            start.y = BaseHeight(dam) + WaterLevel - 0.22f;
+
+            Transform head = Group("Toma", race);
+            head.SetLocalPositionAndRotation(OnGround(dam) + Vector3.down * 0.05f, Quaternion.LookRotation(-bank));
+            Kit("Canal_Toma", head, Vector3.zero);
+            Material board = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
+            GameObject closed = Part(PrimitiveType.Cube, "Tablilla cerrada", head, new Vector3(-1.25f, 1.05f, -2.55f), new Vector3(0.06f, 1.4f, 0.55f), board);
+            GameObject open = Part(PrimitiveType.Cube, "Tablilla abierta", head, new Vector3(-1.25f, 2.05f, -2.55f), new Vector3(0.06f, 1.4f, 0.55f), board);
+            Gate(race, closed, hiddenFrom: "molino_restaurado");
+            Gate(race, open, shownFrom: "molino_restaurado");
+
+            Material water = AguaMaterial.Get();
+            Transform flow = Group("Agua del canal", race);
+            Transform trickle = Group("Hilo de agua", race);
+            // Caminos que pasan por debajo: ahí no hay caballetes.
+            Vector3[] path = { new Vector3(14f, 0f, 45.6f), new Vector3(11f, 0f, 48.3f), new Vector3(6f, 0f, 52.4f), new Vector3(3f, 0f, 53.6f) };
+            float length = Vector3.Distance(start, end);
+            int n = Mathf.Max(1, Mathf.RoundToInt(length / 3f));
+            // La artesa del kit va a lo largo de x: se gira para que siga el tramo, con su leve pendiente.
+            Quaternion rotation = Quaternion.LookRotation(end - start) * Quaternion.Euler(0f, -90f, 0f);
+            Quaternion yaw = Quaternion.LookRotation(new Vector3(end.x - start.x, 0f, end.z - start.z)) * Quaternion.Euler(0f, -90f, 0f);
+            for (int k = 0; k < n; k++)
+            {
+                float t0 = (float)k / n, t1 = (float)(k + 1) / n;
+                Vector3 p = Vector3.Lerp(start, end, (t0 + t1) / 2f);
+                GameObject trough = Kit("Canal_Tramo", race, p);
+                trough.transform.localRotation = rotation;
+                trough.transform.localScale = new Vector3(length / n / 3.04f, 1f, 1f);
+                Vector3 a = Vector3.Lerp(start, end, t0), b = Vector3.Lerp(start, end, t1);
+                Strip("Agua", flow, a, b, 0.78f, water, p.y + 0.36f);
+                Strip("Hilo", trickle, a, b, 0.24f, water, p.y + 0.04f);
+
+                // Caballetes con zapata de piedra, salvo sobre el camino de la ribera y donde la artesa toca la loma.
+                bool overPath = false;
+                for (int j = 1; j < path.Length; j++)
+                    if (DistanceToSegment(p, path[j - 1], path[j]) < 2.2f) overPath = true;
+                float ground = GroundHeight(p);
+                if (overPath || p.y - ground < 0.8f) continue;
+                float footing = Mathf.Max(ground, WaterLevel - 0.3f);
+                GameObject trestle = Kit("Canal_Caballete", race, p);
+                trestle.transform.localRotation = yaw;
+                trestle.transform.localScale = new Vector3(1f, (p.y - footing - 0.2f) / 4.36f, 1f);
+                GameObject stone = Kit("Canal_Zapata", race, new Vector3(p.x, footing, p.z));
+                stone.transform.localRotation = yaw;
+                if (ground > -0.1f && BaseHeight(p) < 0.05f)
+                    Blocker("Caballete (bloqueo)", race, new Vector3(p.x, ground + 0.9f, p.z), new Vector3(0.7f, 1.8f, 2.3f)).transform.localRotation = yaw;
+            }
+
+            // Caída sobre la rueda: el agua sale por el extremo de la artesa y baja pegada al lado oeste
+            // (aguas abajo) hasta el foso, donde hace espuma.
+            Transform fall = Group("Caída sobre la rueda", flow);
+            Material foam = Mat("Espuma", new Color(0.86f, 0.9f, 0.92f));
+            float arc = radius + 0.12f;
+            for (int i = 0; i < 8; i++)
+            {
+                float a0 = Mathf.Lerp(86f, 210f, i / 8f) * Mathf.Deg2Rad, a1 = Mathf.Lerp(86f, 210f, (i + 1) / 8f) * Mathf.Deg2Rad;
+                Vector3 p0 = hub + new Vector3(Mathf.Cos(a0), Mathf.Sin(a0), 0f) * arc;
+                Vector3 p1 = hub + new Vector3(Mathf.Cos(a1), Mathf.Sin(a1), 0f) * arc;
+                Vector3 mid = (p0 + p1) / 2f, d = p1 - p0;
+                Part(PrimitiveType.Cube, "Lámina de agua", fall, mid, new Vector3(0.62f, 0.06f, d.magnitude + 0.06f), water,
+                    Quaternion.LookRotation(d, (mid - hub).normalized));
+            }
+            Part(PrimitiveType.Cube, "Chorro", fall, new Vector3(end.x - 0.05f, end.y + 0.12f, end.z), new Vector3(0.4f, 0.2f, 0.62f), water);
+            // Espuma en láminas planas a ras del agua (sin relieve, el contorno no las dibuja como discos).
+            for (int i = 0; i < 9; i++)
+                Part(PrimitiveType.Cube, "Espuma", fall, WheelCenter + new Vector3(-3f + i * 0.42f, WaterLevel + 0.012f, -0.45f + (i % 3) * 0.35f),
+                    new Vector3(0.5f, 0.01f, 0.2f), foam, Quaternion.Euler(0f, i * 41f, 0f));
+            Gate(race, flow.gameObject, shownFrom: "molino_restaurado");
+            Gate(race, trickle.gameObject, hiddenFrom: "molino_restaurado");
+            foreach (Renderer renderer in race.GetComponentsInChildren<Renderer>(true))
+                if (renderer.transform.IsChildOf(flow) || renderer.transform.IsChildOf(trickle)) renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
+        static float DistanceToSegment(Vector3 p, Vector3 a, Vector3 b)
+        {
+            Vector3 d = b - a;
+            float t = Mathf.Clamp01(Vector3.Dot(p - a, d) / d.sqrMagnitude);
+            Vector3 q = a + d * t;
+            return new Vector2(p.x - q.x, p.z - q.z).magnitude;
+        }
 
         static Transform Occluder(string name, Transform parent)
         {

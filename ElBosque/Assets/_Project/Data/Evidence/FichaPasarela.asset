@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
   id: ficha_pasarela
   title: Ficha testigo de la pasarela
-  description: "Placa grabada junto a la pasarela del barranco: el paso corto al molino que usan Mora y los vecinos cada d\xEDa."
+  description: "Placa grabada junto a la pasarela del molino: el paso corto sobre el r\xEDo que usan Mora y los vecinos cada d\xEDa."
   provenance: 2

@@ -1,3 +1,4 @@
+using System;
 using ElBosque.Player;
 using UnityEngine;
 
@@ -35,6 +36,11 @@ namespace ElBosque.Interaction
         /// <summary>Progreso 0–1 de una interacción mantenida; 0 si no hay ninguna.</summary>
         public float HoldProgress => state == State.Holding ? Mathf.Clamp01(holdTime / Current.HoldSeconds) : 0f;
         public bool IsActing => state != State.Selecting;
+        public bool IsHolding => state == State.Holding;
+        /// <summary>Acción mantenida en curso (empujar la caja), o null.</summary>
+        public IInteractionSession ActiveSession => state == State.Session ? session : null;
+        /// <summary>Se ejecutó una interacción (al pulsar, o al completar la pulsación mantenida).</summary>
+        public event Action<IInteractable> Interacted;
         public CatMotor Motor => motor;
         public PlayerInputReader Input => input;
 
@@ -80,6 +86,7 @@ namespace ElBosque.Interaction
         void Execute(IInteractable target)
         {
             session = target.Interact(this);
+            Interacted?.Invoke(target);
             if (session == null) return;
             state = State.Session;
             motor.Lock(this);

@@ -45,7 +45,7 @@ namespace ElBosque.EditorTools
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", actor);
             SetRef(inspection, "subject", diary);
-            SetFloat(inspection, "lean", 0.2f);
+            SetFloat(inspection, "lean", 0.1f);
         }
 
         static void BuildTrailSign(Transform world, CameraDirector director)
@@ -54,9 +54,10 @@ namespace ElBosque.EditorTools
             Material paper = Mat("Papel", new Color(0.92f, 0.86f, 0.7f));
             Transform sign = Group("Cartel del sendero", world);
             sign.localPosition = new Vector3(-2.6f, 0f, -10f);
-            Primitive(PrimitiveType.Cylinder, "Poste", sign, new Vector3(0f, 0.5f, 0f), new Vector3(0.08f, 0.5f, 0.08f), wood);
-            GameObject board = Box("Tablero", sign, new Vector3(0f, 0.85f, -0.05f), new Vector3(0.7f, 0.4f, 0.05f), wood);
-            Part(PrimitiveType.Cube, "Papel", sign, new Vector3(0f, 0.85f, -0.08f), new Vector3(0.6f, 0.3f, 0.01f), paper);
+            // Tablero centrado un poco por encima de los ojos del gato (0,60 m).
+            Primitive(PrimitiveType.Cylinder, "Poste", sign, new Vector3(0f, 0.45f, 0f), new Vector3(0.08f, 0.45f, 0.08f), wood);
+            GameObject board = Box("Tablero", sign, new Vector3(0f, 0.7f, -0.05f), new Vector3(0.7f, 0.4f, 0.05f), wood);
+            Part(PrimitiveType.Cube, "Papel", sign, new Vector3(0f, 0.7f, -0.08f), new Vector3(0.6f, 0.3f, 0.01f), paper);
 
             // De pie frente al cartel, sin inclinarse: lo lee a la altura de sus ojos.
             Transform actor = Group("Punto del gato (cartel)", sign);

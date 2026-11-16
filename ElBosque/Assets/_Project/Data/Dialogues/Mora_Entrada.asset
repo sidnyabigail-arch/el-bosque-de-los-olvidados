@@ -56,7 +56,7 @@ MonoBehaviour:
   - id: valdara
     lines:
     - speaker: 
-      text: "Valdara. Pasado el claro est\xE1 la plaza; te espero all\xED."
+      text: "Valdara. Pasado el arco de ra\xEDces y el claro est\xE1 la plaza; te espero all\xED."
     - speaker: 
       text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo primero."
     choices: []

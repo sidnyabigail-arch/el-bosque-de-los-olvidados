@@ -112,24 +112,27 @@ namespace ElBosque.EditorTools
         static Transform BuildPipHouse(Transform present)
         {
             Material wood = Mat("Madera de Pip", new Color(0.62f, 0.45f, 0.3f));
-            Material roofMat = Mat("Tejado de Pip", new Color(0.3f, 0.35f, 0.42f));
             Transform visual = Group("Casa (visual)", present);
 
             // Huella 3,2 × 2,8 m; la puerta da al sur (z = −1,4 local), hacia el porche y el pasillo.
             const float w = 3.2f, d = 2.8f, h = 1.8f, t = 0.18f, doorW = 0.8f, doorH = 1.25f;
             Box("Suelo", visual, new Vector3(0f, 0.02f, 0f), new Vector3(w, 0.04f, d), Mat("Suelo madera", new Color(0.62f, 0.47f, 0.3f)));
+            // Casa de tablas claras con jardineras (kit); las cajas quedan como colisión.
             Transform front = Group("Fachada y tejado", visual);
             front.gameObject.AddComponent<IsoOccluder>();
             float side = (w - doorW) / 2f;
-            Box("Muro sur izq.", front, new Vector3(-(doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), wood);
-            Box("Muro sur der.", front, new Vector3((doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), wood);
-            Box("Dintel", front, new Vector3(0f, (h + doorH) / 2f, -d / 2), new Vector3(doorW, h - doorH, t), wood);
-            Box("Muro oeste", front, new Vector3(-w / 2, h / 2, 0f), new Vector3(t, h, d), wood);
-            Box("Tejado", front, new Vector3(0f, h + 0.1f, 0f), new Vector3(w + 0.3f, 0.2f, d + 0.3f), roofMat);
+            Solid(Box("Muro sur izq.", front, new Vector3(-(doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), null));
+            Solid(Box("Muro sur der.", front, new Vector3((doorW + side) / 2f, h / 2, -d / 2), new Vector3(side, h, t), null));
+            Solid(Box("Dintel", front, new Vector3(0f, (h + doorH) / 2f, -d / 2), new Vector3(doorW, h - doorH, t), null));
+            Solid(Box("Muro oeste", front, new Vector3(-w / 2, h / 2, 0f), new Vector3(t, h, d), null));
+            Solid(Box("Tejado", front, new Vector3(0f, h + 0.1f, 0f), new Vector3(w + 0.3f, 0.2f, d + 0.3f), null));
+            GableColliders(front, new Vector3(0f, h + 1.3f, 0f), w + t, (d + t) / 2f, 1.3f, alongX: true);
+            Kit("CasaPip_Fachada", front, Vector3.zero);
             Transform back = Group("Muros traseros", visual);
             back.gameObject.AddComponent<IsoOccluder>();
-            Box("Muro norte", back, new Vector3(0f, h / 2, d / 2), new Vector3(w, h, t), wood);
-            Box("Muro este", back, new Vector3(w / 2, h / 2, 0f), new Vector3(t, h, d), wood);
+            Solid(Box("Muro norte", back, new Vector3(0f, h / 2, d / 2), new Vector3(w, h, t), null));
+            Solid(Box("Muro este", back, new Vector3(w / 2, h / 2, 0f), new Vector3(t, h, d), null));
+            Kit("CasaPip_Trasera", back, Vector3.zero);
 
             // Comedor que no es el de Pip (C02.04): una vela inmóvil y una copia antigua de Pip.
             Box("Mesa", visual, new Vector3(0f, 0.4f, 0.4f), new Vector3(0.8f, 0.05f, 0.5f), wood);
@@ -147,17 +150,19 @@ namespace ElBosque.EditorTools
 
         static InspectionPoint BuildDoorAndLock(Transform visual, CameraDirector director)
         {
-            // Puerta cerrada con una ventanita a la altura de los ojos del gato (0,55–0,95 m).
+            // Puerta cerrada con una ventanita centrada en la cámara INS: ojos a 0,60 m que bajan a
+            // 0,50 m al inclinarse (0,32–0,72 m).
             Material doorMat = Mat("Puerta", new Color(0.36f, 0.22f, 0.13f));
             Transform door = Group("Puerta de Pip", visual);
             door.localPosition = new Vector3(0f, 0f, -1.4f);
-            Box("Panel bajo", door, new Vector3(0f, 0.275f, 0f), new Vector3(0.8f, 0.55f, 0.06f), doorMat);
-            Box("Panel alto", door, new Vector3(0f, 1.1f, 0f), new Vector3(0.8f, 0.3f, 0.06f), doorMat);
-            Box("Larguero izq.", door, new Vector3(-0.275f, 0.75f, 0f), new Vector3(0.25f, 0.4f, 0.06f), doorMat);
-            Box("Larguero der.", door, new Vector3(0.275f, 0.75f, 0f), new Vector3(0.25f, 0.4f, 0.06f), doorMat);
-            GameObject plate = Box("Cerradura", door, new Vector3(0.3f, 0.6f, -0.04f), new Vector3(0.08f, 0.12f, 0.02f), Mat("Hierro", new Color(0.3f, 0.3f, 0.33f)));
+            Box("Panel bajo", door, new Vector3(0f, 0.16f, 0f), new Vector3(0.8f, 0.32f, 0.06f), doorMat);
+            Box("Panel alto", door, new Vector3(0f, 0.985f, 0f), new Vector3(0.8f, 0.53f, 0.06f), doorMat);
+            Box("Larguero izq.", door, new Vector3(-0.275f, 0.52f, 0f), new Vector3(0.25f, 0.4f, 0.06f), doorMat);
+            Box("Larguero der.", door, new Vector3(0.275f, 0.52f, 0f), new Vector3(0.25f, 0.4f, 0.06f), doorMat);
+            GameObject plate = Box("Cerradura", door, new Vector3(0.3f, 0.42f, -0.04f), new Vector3(0.08f, 0.12f, 0.02f), Mat("Hierro", new Color(0.3f, 0.3f, 0.33f)));
+            // A 0,8 m: al inclinarse la cámara queda a unos 35 cm de la puerta y se ve el marco de la ventanita.
             Transform actor = Group("Punto del gato (cerradura)", door);
-            actor.localPosition = new Vector3(0f, 0f, -0.6f);
+            actor.localPosition = new Vector3(0f, 0f, -0.8f);
 
             var inspection = door.gameObject.AddComponent<InspectionPoint>();
             SetString(inspection, "persistentId", Id("cerradura_pip"));
@@ -178,8 +183,8 @@ namespace ElBosque.EditorTools
             // Señal cálida que orienta de noche (§14.3).
             Transform lantern = Group("Farol de Pip", present);
             lantern.localPosition = new Vector3(1.4f, 0f, -1.75f);
-            Primitive(PrimitiveType.Cylinder, "Poste", lantern, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 0.5f, 0.07f), Mat("Hierro", new Color(0.3f, 0.3f, 0.33f)));
-            Part(PrimitiveType.Cube, "Farol", lantern, new Vector3(0f, 1.05f, 0f), new Vector3(0.14f, 0.18f, 0.14f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
+            Solid(Primitive(PrimitiveType.Cylinder, "Poste", lantern, new Vector3(0f, 0.5f, 0f), new Vector3(0.07f, 0.5f, 0.07f), null));
+            Kit("Farol", lantern, Vector3.zero, 0f, 0.62f);
             var glow = new GameObject("Luz del farol").AddComponent<Light>();
             glow.transform.SetParent(lantern, false);
             glow.transform.localPosition = new Vector3(0f, 1.05f, 0f);
@@ -261,8 +266,7 @@ namespace ElBosque.EditorTools
             // Marca investigable que conecta con el molino (§12.3, C02.06).
             Transform mark = Group("Marca del mapa", explanade);
             mark.localPosition = new Vector3(0f, 0f, -0.4f);
-            Box("Piedra", mark, new Vector3(0f, 0.12f, 0f), new Vector3(0.35f, 0.25f, 0.2f), Mat("Piedra", new Color(0.55f, 0.55f, 0.58f)));
-            GameObject plate = Box("Placa", mark, new Vector3(0f, 0.2f, -0.105f), new Vector3(0.25f, 0.12f, 0.01f), Mat("Papel", new Color(0.92f, 0.86f, 0.7f)));
+            GameObject plate = WitnessStone(mark);
             Transform actor = Group("Punto del gato", mark);
             actor.localPosition = new Vector3(0f, 0f, -0.65f);
             var inspection = mark.gameObject.AddComponent<InspectionPoint>();
