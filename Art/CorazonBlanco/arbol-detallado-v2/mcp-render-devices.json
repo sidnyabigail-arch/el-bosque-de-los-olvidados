@@ -1,0 +1,31 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"devices\": [\n    {\n      \"name\": \"NVIDIA GeForce GTX 1080 Ti\",\n      \"type\": \"CUDA\",\n      \"id\": \"CUDA_NVIDIA GeForce GTX 1080 Ti_0000:01:00\"\n    },\n    {\n      \"name\": \"Intel Core i7-9700K CPU @ 3.60GHz\",\n      \"type\": \"CPU\",\n      \"id\": \"CPU\"\n    },\n    {\n      \"name\": \"NVIDIA GeForce GTX 1080 Ti\",\n      \"type\": \"OPTIX\",\n      \"id\": \"CUDA_NVIDIA GeForce GTX 1080 Ti_0000:01:00_OptiX\"\n    }\n  ]\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "type": "CUDA",
+        "id": "CUDA_NVIDIA GeForce GTX 1080 Ti_0000:01:00"
+      },
+      {
+        "name": "Intel Core i7-9700K CPU @ 3.60GHz",
+        "type": "CPU",
+        "id": "CPU"
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1080 Ti",
+        "type": "OPTIX",
+        "id": "CUDA_NVIDIA GeForce GTX 1080 Ti_0000:01:00_OptiX"
+      }
+    ]
+  },
+  "isError": false
+}

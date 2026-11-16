@@ -1,0 +1,45 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend\",\n  \"scene\": \"CorazonBlanco_Concepto_v1\",\n  \"tree_objects\": [\n    {\n      \"name\": \"Copa_hojas_individuales\",\n      \"type\": \"MESH\",\n      \"vertices\": 355212\n    },\n    {\n      \"name\": \"Copa_racimos_principales\",\n      \"type\": \"MESH\",\n      \"vertices\": 49896\n    },\n    {\n      \"name\": \"Arbol_y_raices\",\n      \"type\": \"MESH\",\n      \"vertices\": 4422\n    }\n  ],\n  \"camera\": {\n    \"name\": \"Camara_isometrica\",\n    \"location\": [\n      13.601378440856934,\n      -57.65606689453125,\n      48.754642486572266\n    ],\n    \"scale\": 48.884490966796875\n  },\n  \"reference_images\": [\n    \"referencia.png\"\n  ]\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+    "scene": "CorazonBlanco_Concepto_v1",
+    "tree_objects": [
+      {
+        "name": "Copa_hojas_individuales",
+        "type": "MESH",
+        "vertices": 355212
+      },
+      {
+        "name": "Copa_racimos_principales",
+        "type": "MESH",
+        "vertices": 49896
+      },
+      {
+        "name": "Arbol_y_raices",
+        "type": "MESH",
+        "vertices": 4422
+      }
+    ],
+    "camera": {
+      "name": "Camara_isometrica",
+      "location": [
+        13.601378440856934,
+        -57.65606689453125,
+        48.754642486572266
+      ],
+      "scale": 48.884490966796875
+    },
+    "reference_images": [
+      "referencia.png"
+    ]
+  },
+  "isError": false
+}

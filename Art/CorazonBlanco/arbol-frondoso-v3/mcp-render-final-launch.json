@@ -1,0 +1,17 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"pid\": 323706,\n  \"log\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/render-final.log\",\n  \"status\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/render-final-status.json\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "pid": 323706,
+    "log": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/render-final.log",
+    "status": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/render-final-status.json"
+  },
+  "isError": false
+}

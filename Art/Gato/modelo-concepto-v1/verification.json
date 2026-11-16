@@ -1,0 +1,113 @@
+{
+  "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+  "file_sha256": "c13a056f09a0f4bb3d4e1e26f54b3f6fdf03fc9ceb4a814ec7a88fc7e779be4f",
+  "source_report": {
+    "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+    "reference": "/home/usuario/Projects/Game/Art/Gato/conceptos/gato-protagonista-chibi-v3.png",
+    "character_objects": 126,
+    "meshes": 124,
+    "source_faces": 66117,
+    "source_vertices": 66755,
+    "bones": 26,
+    "rigged_meshes": 124,
+    "textures": [
+      "Bufanda_rojo_bordado_32px",
+      "Cuero_castaño_32px",
+      "Interior_orejas_32px",
+      "Pelaje_carbon_violeta_32px",
+      "Pelaje_crema_32px"
+    ],
+    "bell_center": [
+      0.0,
+      -0.14499999582767487,
+      0.4970000088214874
+    ],
+    "neck_height": 0.535,
+    "collection": "GATO_Personaje_completo",
+    "camera": "CAM_Personaje_completo",
+    "scene": "Gato_Concepto_Detallado_v1"
+  },
+  "audit": {
+    "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+    "meshes": 124,
+    "source_faces": 66117,
+    "bones": 26,
+    "weighted_vertices": 66755,
+    "packed_32px_textures": 5,
+    "packed_reference": true,
+    "bell_at_neck": true,
+    "head_pose_movement": 0.04413350147604911,
+    "ear_pose_movement": 0.06376115014588403,
+    "pose_restored": true,
+    "solid_startup": true,
+    "previous_sources_preserved": true
+  },
+  "graphical_opening": {
+    "state": "ready",
+    "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+    "background": false,
+    "seconds": 5.01,
+    "capture": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/visor-blender.png"
+  },
+  "renders_complete_and_reviewed": true,
+  "renders": [
+    {
+      "name": "gato-completo",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-completo.png",
+      "resolution": [
+        1280,
+        1600
+      ],
+      "seconds": 23.67,
+      "bytes": 2507561
+    },
+    {
+      "name": "cara-y-campanita",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/cara-y-campanita.png",
+      "resolution": [
+        1600,
+        1600
+      ],
+      "seconds": 28.26,
+      "bytes": 3017881
+    },
+    {
+      "name": "espalda-y-bolso",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/espalda-y-bolso.png",
+      "resolution": [
+        1280,
+        1600
+      ],
+      "seconds": 22.69,
+      "bytes": 2367154
+    },
+    {
+      "name": "vista-pixel-nativa",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/vista-pixel-nativa.png",
+      "resolution": [
+        320,
+        400
+      ],
+      "seconds": 3.65,
+      "bytes": 200489
+    }
+  ],
+  "previous_sources_preserved": [
+    {
+      "file": "/home/usuario/Projects/Game/Art/Gato/gato_chibi.blend",
+      "sha256": "8b07b0d8cdee1253198cd6e70a505dcd5dafb56e0d4305d7a05dbdef30d9d3a9"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/Gato/gato_animaciones.blend",
+      "sha256": "0bbe3c389ece274fb7a99176aa00892c3431c171d1cf70b9f2e38902ea69b2f0"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/Gato/conceptos/gato-protagonista-chibi-v3.png",
+      "sha256": "454500f7b7cb3cdfbd68973b9c27f18fdab333d1ea2d74a6768226c8f375da28"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/ElBosque/Assets/_Project/Art/Models/Gato.fbx",
+      "sha256": "29ff2ef9f915e4502b22417d112f396c4b8925e03c7d444b95dfd9f96f98a28c"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend\",\n  \"meshes\": 124,\n  \"source_faces\": 66117,\n  \"bones\": 26,\n  \"weighted_vertices\": 66755,\n  \"packed_32px_textures\": 5,\n  \"packed_reference\": true,\n  \"bell_at_neck\": true,\n  \"head_pose_movement\": 0.04413350147604911,\n  \"ear_pose_movement\": 0.06376115014588403,\n  \"pose_restored\": true,\n  \"solid_startup\": true,\n  \"previous_sources_preserved\": true\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+    "meshes": 124,
+    "source_faces": 66117,
+    "bones": 26,
+    "weighted_vertices": 66755,
+    "packed_32px_textures": 5,
+    "packed_reference": true,
+    "bell_at_neck": true,
+    "head_pose_movement": 0.04413350147604911,
+    "ear_pose_movement": 0.06376115014588403,
+    "pose_restored": true,
+    "solid_startup": true,
+    "previous_sources_preserved": true
+  },
+  "isError": false
+}

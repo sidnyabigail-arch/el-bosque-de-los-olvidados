@@ -1,0 +1,42 @@
+{
+  "state": "complete",
+  "device": "GPU",
+  "completed": [
+    {
+      "name": "gato-completo",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-completo.png",
+      "resolution": [
+        1280,
+        1600
+      ],
+      "seconds": 23.67
+    },
+    {
+      "name": "cara-y-campanita",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/cara-y-campanita.png",
+      "resolution": [
+        1600,
+        1600
+      ],
+      "seconds": 28.26
+    },
+    {
+      "name": "espalda-y-bolso",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/espalda-y-bolso.png",
+      "resolution": [
+        1280,
+        1600
+      ],
+      "seconds": 22.69
+    },
+    {
+      "name": "vista-pixel-nativa",
+      "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/vista-pixel-nativa.png",
+      "resolution": [
+        320,
+        400
+      ],
+      "seconds": 3.65
+    }
+  ]
+}

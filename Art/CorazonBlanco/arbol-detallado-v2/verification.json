@@ -1,0 +1,71 @@
+{
+  "source_sha256_preserved": true,
+  "leaves": 120600,
+  "tree_faces": 1424803,
+  "renders_complete_and_reviewed": true,
+  "images": [
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-completo.png",
+      "resolution": [
+        2000,
+        2000
+      ],
+      "bytes": 5328988,
+      "samples": 64,
+      "device": "GPU"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/tronco-y-raices.png",
+      "resolution": [
+        2000,
+        1600
+      ],
+      "bytes": 4350886,
+      "samples": 64,
+      "device": "GPU"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/santuario-solo-arbol-modificado.png",
+      "resolution": [
+        1536,
+        1024
+      ],
+      "bytes": 2858721,
+      "samples": 48,
+      "device": "GPU"
+    }
+  ],
+  "audits": {
+    "sanctuary": {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend",
+      "scenes": [
+        "Arbol_Central_Detalle_v2",
+        "CorazonBlanco_Concepto_v1",
+        "Scene"
+      ],
+      "tree_objects": 10,
+      "leaves_verified": 120600,
+      "tree_faces": 1424803,
+      "asset_scene_objects": 6,
+      "materials_present": true,
+      "non_tree_objects_verified": 42,
+      "portal_preserved": true,
+      "external_glow_preserved": true,
+      "main_camera": "Camara_isometrica",
+      "main_world": "Noche_azul_del_santuario"
+    },
+    "tree_asset": {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-central-asset-v2.blend",
+      "scenes": [
+        "Arbol_Central_Detalle_v2"
+      ],
+      "tree_objects": 10,
+      "leaves_verified": 120600,
+      "tree_faces": 1424803,
+      "asset_scene_objects": 15,
+      "materials_present": true,
+      "independent_asset_verified": true,
+      "directly_editable": true
+    }
+  }
+}

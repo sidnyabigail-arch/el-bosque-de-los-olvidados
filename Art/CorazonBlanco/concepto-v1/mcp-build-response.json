@@ -1,0 +1,34 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend\",\n  \"scene\": \"CorazonBlanco_Concepto_v1\",\n  \"objects\": 46,\n  \"meshes\": 35,\n  \"polygons\": 1587736,\n  \"collections\": [\n    \"01_Terreno_y_agua\",\n    \"02_Arena_caminos_y_ruinas\",\n    \"03_Arbol_blanco_y_raices\",\n    \"04_Tres_arraigos\",\n    \"05_Faroles_y_refugios\",\n    \"06_Vegetacion\",\n    \"07_Bosque_perimetral\",\n    \"08_Figuras_provisionales\",\n    \"09_Camara_y_luces\",\n    \"00_Referencia\"\n  ],\n  \"camera_scale\": 48.884490966796875,\n  \"render\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-render.png\",\n  \"blender\": \"5.2.1 LTS\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+    "scene": "CorazonBlanco_Concepto_v1",
+    "objects": 46,
+    "meshes": 35,
+    "polygons": 1587736,
+    "collections": [
+      "01_Terreno_y_agua",
+      "02_Arena_caminos_y_ruinas",
+      "03_Arbol_blanco_y_raices",
+      "04_Tres_arraigos",
+      "05_Faroles_y_refugios",
+      "06_Vegetacion",
+      "07_Bosque_perimetral",
+      "08_Figuras_provisionales",
+      "09_Camara_y_luces",
+      "00_Referencia"
+    ],
+    "camera_scale": 48.884490966796875,
+    "render": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-render.png",
+    "blender": "5.2.1 LTS"
+  },
+  "isError": false
+}

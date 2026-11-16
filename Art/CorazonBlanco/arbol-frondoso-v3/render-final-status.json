@@ -1,0 +1,38 @@
+{
+  "state": "complete",
+  "completed": [
+    {
+      "name": "arbol-completo",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/arbol-completo.png",
+      "seconds": 76.15,
+      "resolution": [
+        2000,
+        2000
+      ],
+      "samples": 64,
+      "device": "GPU"
+    },
+    {
+      "name": "tronco-y-raices",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/tronco-y-raices.png",
+      "seconds": 68.24,
+      "resolution": [
+        2000,
+        1600
+      ],
+      "samples": 64,
+      "device": "GPU"
+    },
+    {
+      "name": "santuario-solo-arbol-modificado",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/santuario-solo-arbol-modificado.png",
+      "seconds": 43.3,
+      "resolution": [
+        1536,
+        1024
+      ],
+      "samples": 48,
+      "device": "GPU"
+    }
+  ]
+}

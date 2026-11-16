@@ -1,0 +1,72 @@
+{
+  "original_zstd_integrity": "all four v2/v3 original files passed zstd --test",
+  "crash_core_available": false,
+  "exact_original_crash_cause_confirmed": false,
+  "source_files_preserved": true,
+  "results": {
+    "asset": {
+      "audit": {
+        "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/arbol-central-v3-ABRIR.blend",
+        "source_preserved": true,
+        "original_meshes_verified": 9,
+        "transforms_preserved": true,
+        "render_flags_preserved": true,
+        "full_render_leaves": 259340,
+        "viewport_leaves": 43224,
+        "preview_excluded_from_render": true,
+        "solid_viewports": true,
+        "render_subdivision_preserved": true
+      },
+      "graphical_opening": {
+        "state": "ready",
+        "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/arbol-central-v3-ABRIR.blend",
+        "background": false,
+        "seconds": 5.01,
+        "visible_meshes": 8,
+        "visible_faces": 683263,
+        "capture": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/asset-visor.png",
+        "workspace": "Layout"
+      }
+    },
+    "sanctuary": {
+      "audit": {
+        "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/santuario-v3-ABRIR.blend",
+        "source_preserved": true,
+        "original_meshes_verified": 43,
+        "transforms_preserved": true,
+        "render_flags_preserved": true,
+        "full_render_leaves": 259340,
+        "viewport_leaves": 43224,
+        "preview_excluded_from_render": true,
+        "solid_viewports": true,
+        "render_subdivision_preserved": true
+      },
+      "graphical_opening": {
+        "state": "ready",
+        "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/santuario-v3-ABRIR.blend",
+        "background": false,
+        "seconds": 5.01,
+        "visible_meshes": 41,
+        "visible_faces": 1599857,
+        "capture": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/santuario-visor.png",
+        "workspace": "Layout"
+      }
+    },
+    "arbol-v2": {
+      "reopened": true,
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-central-asset-v2.blend"
+    },
+    "santuario-v2": {
+      "reopened": true,
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend"
+    },
+    "arbol-v3": {
+      "reopened": true,
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/arbol-central-asset-v3.blend"
+    },
+    "santuario-v3": {
+      "reopened": true,
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/corazon-blanco-arbol-v3.blend"
+    }
+  }
+}

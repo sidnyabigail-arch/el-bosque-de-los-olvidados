@@ -1,0 +1,51 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend\",\n  \"scene\": \"CorazonBlanco_Concepto_v1\",\n  \"objects\": 46,\n  \"anchors\": {\n    \"1\": [\n      \"Arraigo_1_Plataforma\",\n      \"Arraigo_1_Ruina\",\n      \"Arraigo_1_Sujeciones\",\n      \"Arraigo_1_Laton\",\n      \"Arraigo_1_Cristales\"\n    ],\n    \"2\": [\n      \"Arraigo_2_Plataforma\",\n      \"Arraigo_2_Ruina\",\n      \"Arraigo_2_Sujeciones\",\n      \"Arraigo_2_Laton\",\n      \"Arraigo_2_Cristales\"\n    ],\n    \"3\": [\n      \"Arraigo_3_Plataforma\",\n      \"Arraigo_3_Ruina\",\n      \"Arraigo_3_Sujeciones\",\n      \"Arraigo_3_Laton\",\n      \"Arraigo_3_Cristales\"\n    ]\n  },\n  \"cat_height\": 0.8299,\n  \"packed_images\": [\n    \"referencia.png\"\n  ],\n  \"camera\": \"Camara_isometrica\",\n  \"resolution\": [\n    1536,\n    1024\n  ],\n  \"samples\": 48,\n  \"render_exists\": true\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+    "scene": "CorazonBlanco_Concepto_v1",
+    "objects": 46,
+    "anchors": {
+      "1": [
+        "Arraigo_1_Plataforma",
+        "Arraigo_1_Ruina",
+        "Arraigo_1_Sujeciones",
+        "Arraigo_1_Laton",
+        "Arraigo_1_Cristales"
+      ],
+      "2": [
+        "Arraigo_2_Plataforma",
+        "Arraigo_2_Ruina",
+        "Arraigo_2_Sujeciones",
+        "Arraigo_2_Laton",
+        "Arraigo_2_Cristales"
+      ],
+      "3": [
+        "Arraigo_3_Plataforma",
+        "Arraigo_3_Ruina",
+        "Arraigo_3_Sujeciones",
+        "Arraigo_3_Laton",
+        "Arraigo_3_Cristales"
+      ]
+    },
+    "cat_height": 0.8299,
+    "packed_images": [
+      "referencia.png"
+    ],
+    "camera": "Camara_isometrica",
+    "resolution": [
+      1536,
+      1024
+    ],
+    "samples": 48,
+    "render_exists": true
+  },
+  "isError": false
+}

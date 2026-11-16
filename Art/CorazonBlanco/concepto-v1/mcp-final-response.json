@@ -1,0 +1,23 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend\",\n  \"render\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-render.png\",\n  \"exists\": true,\n  \"resolution\": [\n    1536,\n    1024\n  ],\n  \"samples\": 48,\n  \"seconds\": 58.33\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+    "render": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-render.png",
+    "exists": true,
+    "resolution": [
+      1536,
+      1024
+    ],
+    "samples": 48,
+    "seconds": 58.33
+  },
+  "isError": false
+}

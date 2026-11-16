@@ -1,0 +1,4 @@
+Herramienta: generador de imágenes integrado
+Referencia: gato-protagonista-chibi-v1.png
+
+Use case: precise-object-edit. Edit the supplied illustration of the chibi cat protagonist. Move the ONE small golden bell from the satchel strap on the chest to the cat's NECK, securely attached at the front of the red scarf immediately beneath the chin, clearly visible at the throat like a little collar bell. Remove the original bell and its leather holder from the chest strap; retain the leather crossbody strap and satchel. Keep all other aspects the same: the exact cat design, two-legged pose, face, eyes, fur markings, scarf shape and pattern, tail, bag, forest background, composition, lighting, and detailed illustrated pixel-art style. No second bell, no new accessories, no text or watermark.

@@ -1,0 +1,17 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"pid\": 185172,\n  \"kind\": \"preview\",\n  \"status\": \"/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/render-preview-status.json\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "pid": 185172,
+    "kind": "preview",
+    "status": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/render-preview-status.json"
+  },
+  "isError": false
+}

@@ -1,0 +1,17 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"pid\": 190520,\n  \"kind\": \"final\",\n  \"status\": \"/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/render-final-status.json\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "pid": 190520,
+    "kind": "final",
+    "status": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/render-final-status.json"
+  },
+  "isError": false
+}

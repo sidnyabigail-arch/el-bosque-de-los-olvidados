@@ -1,0 +1,16 @@
+{
+  "preserved_sources": [
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+      "sha256": "3b638551942b6897fa15f4b27ee6578f376b36da7ce0bb1c25142ded06e3d019"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend",
+      "sha256": "c4c6e07d544aae86cb54a6a1a4d91ebd485f52782a0a409ee1b9b79b9d99c504"
+    },
+    {
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-central-asset-v2.blend",
+      "sha256": "959f08a8405fae00a7aa1d3e6a14a7c2231713872a03315db2994b5f9b89ee52"
+    }
+  ]
+}

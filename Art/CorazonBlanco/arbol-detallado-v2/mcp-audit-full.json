@@ -1,0 +1,30 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend\",\n  \"scenes\": [\n    \"Arbol_Central_Detalle_v2\",\n    \"CorazonBlanco_Concepto_v1\",\n    \"Scene\"\n  ],\n  \"tree_objects\": 10,\n  \"leaves_verified\": 120600,\n  \"tree_faces\": 1424803,\n  \"asset_scene_objects\": 6,\n  \"materials_present\": true,\n  \"non_tree_objects_verified\": 42,\n  \"portal_preserved\": true,\n  \"external_glow_preserved\": true,\n  \"main_camera\": \"Camara_isometrica\",\n  \"main_world\": \"Noche_azul_del_santuario\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend",
+    "scenes": [
+      "Arbol_Central_Detalle_v2",
+      "CorazonBlanco_Concepto_v1",
+      "Scene"
+    ],
+    "tree_objects": 10,
+    "leaves_verified": 120600,
+    "tree_faces": 1424803,
+    "asset_scene_objects": 6,
+    "materials_present": true,
+    "non_tree_objects_verified": 42,
+    "portal_preserved": true,
+    "external_glow_preserved": true,
+    "main_camera": "Camara_isometrica",
+    "main_world": "Noche_azul_del_santuario"
+  },
+  "isError": false
+}

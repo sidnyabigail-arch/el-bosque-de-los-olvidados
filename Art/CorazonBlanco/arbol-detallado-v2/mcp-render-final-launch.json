@@ -1,0 +1,17 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"pid\": 281463,\n  \"log\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/render-final.log\",\n  \"status\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/render-final-status.json\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "pid": 281463,
+    "log": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/render-final.log",
+    "status": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/render-final-status.json"
+  },
+  "isError": false
+}

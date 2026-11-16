@@ -1,0 +1,23 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/arbol-central-asset-v3.blend\",\n  \"directly_editable\": true,\n  \"root_at_origin\": [\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"scene_objects\": 15,\n  \"tree_objects\": 10\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-frondoso-v3/arbol-central-asset-v3.blend",
+    "directly_editable": true,
+    "root_at_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scene_objects": 15,
+    "tree_objects": 10
+  },
+  "isError": false
+}

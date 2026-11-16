@@ -1,0 +1,57 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"source\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend\",\n  \"main_scene\": \"CorazonBlanco_Concepto_v1\",\n  \"tree_collection\": \"AR_Arbol_Central_Detallado_v2\",\n  \"tree_objects\": [\n    \"AR_Origen_y_control\",\n    \"AR_Tronco_ramas_y_raices\",\n    \"AR_Ramificacion_fina\",\n    \"AR_Relieves_longitudinales\",\n    \"AR_Fisuras_savia\",\n    \"AR_Hojas_Capa_1\",\n    \"AR_Hojas_Capa_2\",\n    \"AR_Hojas_Capa_3\",\n    \"AR_Floracion_delicada\",\n    \"AR_Nudos_cicatrices\"\n  ],\n  \"leaves\": 120600,\n  \"blossoms\": 1080,\n  \"old_glow_components_removed\": 9,\n  \"unchanged_non_tree_objects\": 42,\n  \"portal_hash\": \"bda0a1b782b1d406bb2a08ca0a1a99e92c410d10f5f35267f1ccd248e5082414\",\n  \"external_glow_hash\": \"a153115874bddf6c972381e3b00ce8ec530c68c15af76dfa93d0c1fb7761affa\",\n  \"root_origin\": [\n    0.0,\n    6.650000095367432,\n    0.8799999952316284\n  ],\n  \"version\": 2,\n  \"detail_scene\": \"Arbol_Central_Detalle_v2\",\n  \"tree_mesh_faces\": 1424803,\n  \"tree_bounds\": [\n    [\n      -9.572515487670898,\n      -5.971342086791992,\n      -0.9099307060241699\n    ],\n    [\n      9.142030715942383,\n      6.790154457092285,\n      14.71359634399414\n    ]\n  ],\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend\",\n  \"asset\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-central-asset-v2.blend\"\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "source": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-v1.blend",
+    "main_scene": "CorazonBlanco_Concepto_v1",
+    "tree_collection": "AR_Arbol_Central_Detallado_v2",
+    "tree_objects": [
+      "AR_Origen_y_control",
+      "AR_Tronco_ramas_y_raices",
+      "AR_Ramificacion_fina",
+      "AR_Relieves_longitudinales",
+      "AR_Fisuras_savia",
+      "AR_Hojas_Capa_1",
+      "AR_Hojas_Capa_2",
+      "AR_Hojas_Capa_3",
+      "AR_Floracion_delicada",
+      "AR_Nudos_cicatrices"
+    ],
+    "leaves": 120600,
+    "blossoms": 1080,
+    "old_glow_components_removed": 9,
+    "unchanged_non_tree_objects": 42,
+    "portal_hash": "bda0a1b782b1d406bb2a08ca0a1a99e92c410d10f5f35267f1ccd248e5082414",
+    "external_glow_hash": "a153115874bddf6c972381e3b00ce8ec530c68c15af76dfa93d0c1fb7761affa",
+    "root_origin": [
+      0.0,
+      6.650000095367432,
+      0.8799999952316284
+    ],
+    "version": 2,
+    "detail_scene": "Arbol_Central_Detalle_v2",
+    "tree_mesh_faces": 1424803,
+    "tree_bounds": [
+      [
+        -9.572515487670898,
+        -5.971342086791992,
+        -0.9099307060241699
+      ],
+      [
+        9.142030715942383,
+        6.790154457092285,
+        14.71359634399414
+      ]
+    ],
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/corazon-blanco-arbol-v2.blend",
+    "asset": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-central-asset-v2.blend"
+  },
+  "isError": false
+}

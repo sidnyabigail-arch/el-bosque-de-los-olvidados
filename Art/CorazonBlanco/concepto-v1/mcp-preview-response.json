@@ -1,0 +1,17 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"render\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-preview.png\",\n  \"exists\": true,\n  \"samples\": 20\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "render": "/home/usuario/Projects/Game/Art/CorazonBlanco/concepto-v1/corazon-blanco-preview.png",
+    "exists": true,
+    "samples": 20
+  },
+  "isError": false
+}

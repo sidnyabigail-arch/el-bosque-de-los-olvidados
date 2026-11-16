@@ -1,0 +1,26 @@
+{
+  "file": "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1-final.blend",
+  "reference": "/home/usuario/Projects/Game/Art/Gato/conceptos/gato-protagonista-chibi-v3.png",
+  "character_objects": 126,
+  "meshes": 124,
+  "source_faces": 66117,
+  "source_vertices": 66755,
+  "bones": 26,
+  "rigged_meshes": 124,
+  "textures": [
+    "Bufanda_rojo_bordado_32px",
+    "Cuero_castaño_32px",
+    "Interior_orejas_32px",
+    "Pelaje_carbon_violeta_32px",
+    "Pelaje_crema_32px"
+  ],
+  "bell_center": [
+    0.0,
+    -0.14499999582767487,
+    0.4970000088214874
+  ],
+  "neck_height": 0.535,
+  "collection": "GATO_Personaje_completo",
+  "camera": "CAM_Personaje_completo",
+  "scene": "Gato_Concepto_Detallado_v1"
+}

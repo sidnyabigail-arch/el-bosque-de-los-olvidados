@@ -1,0 +1,24 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"file\": \"/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/arbol-central-v3-ABRIR.blend\",\n  \"source_preserved\": true,\n  \"original_meshes_verified\": 9,\n  \"transforms_preserved\": true,\n  \"render_flags_preserved\": true,\n  \"full_render_leaves\": 259340,\n  \"viewport_leaves\": 43224,\n  \"preview_excluded_from_render\": true,\n  \"solid_viewports\": true,\n  \"render_subdivision_preserved\": true\n}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structuredContent": {
+    "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/apertura-segura-v3/arbol-central-v3-ABRIR.blend",
+    "source_preserved": true,
+    "original_meshes_verified": 9,
+    "transforms_preserved": true,
+    "render_flags_preserved": true,
+    "full_render_leaves": 259340,
+    "viewport_leaves": 43224,
+    "preview_excluded_from_render": true,
+    "solid_viewports": true,
+    "render_subdivision_preserved": true
+  },
+  "isError": false
+}

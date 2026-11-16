@@ -1,0 +1,35 @@
+{
+  "state": "complete",
+  "completed": [
+    {
+      "name": "arbol-completo",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/arbol-completo-preview.png",
+      "seconds": 28.73,
+      "resolution": [
+        1100,
+        1100
+      ],
+      "samples": 20
+    },
+    {
+      "name": "tronco-y-raices",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/tronco-y-raices-preview.png",
+      "seconds": 37.72,
+      "resolution": [
+        1200,
+        1000
+      ],
+      "samples": 24
+    },
+    {
+      "name": "santuario-solo-arbol-modificado",
+      "file": "/home/usuario/Projects/Game/Art/CorazonBlanco/arbol-detallado-v2/santuario-solo-arbol-modificado-preview.png",
+      "seconds": 25.78,
+      "resolution": [
+        960,
+        640
+      ],
+      "samples": 20
+    }
+  ]
+}

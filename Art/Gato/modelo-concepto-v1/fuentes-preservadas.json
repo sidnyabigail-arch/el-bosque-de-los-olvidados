@@ -1,0 +1,18 @@
+[
+  {
+    "file": "/home/usuario/Projects/Game/Art/Gato/gato_chibi.blend",
+    "sha256": "8b07b0d8cdee1253198cd6e70a505dcd5dafb56e0d4305d7a05dbdef30d9d3a9"
+  },
+  {
+    "file": "/home/usuario/Projects/Game/Art/Gato/gato_animaciones.blend",
+    "sha256": "0bbe3c389ece274fb7a99176aa00892c3431c171d1cf70b9f2e38902ea69b2f0"
+  },
+  {
+    "file": "/home/usuario/Projects/Game/Art/Gato/conceptos/gato-protagonista-chibi-v3.png",
+    "sha256": "454500f7b7cb3cdfbd68973b9c27f18fdab333d1ea2d74a6768226c8f375da28"
+  },
+  {
+    "file": "/home/usuario/Projects/Game/ElBosque/Assets/_Project/Art/Models/Gato.fbx",
+    "sha256": "29ff2ef9f915e4502b22417d112f396c4b8925e03c7d444b95dfd9f96f98a28c"
+  }
+]
