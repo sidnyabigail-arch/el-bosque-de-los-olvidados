@@ -28,6 +28,8 @@ Shader "ElBosque/Dibujo"
         _WindHeight ("Viento: altura del balanceo pleno (objeto)", Float) = 1
         _WindCeiling ("Viento: altura donde deja de mover (objeto)", Float) = 1000
         _WindRadius ("Viento: radio desde el pie (objeto)", Float) = 1000
+        // Hojas, pétalos y telas del Jardín Último: láminas de una cara que se ven por los dos lados.
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Caras que se descartan", Float) = 2
     }
 
     SubShader
@@ -102,6 +104,7 @@ Shader "ElBosque/Dibujo"
         {
             Name "Dibujo"
             Tags { "LightMode" = "UniversalForward" }
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex Vert
@@ -257,6 +260,7 @@ Shader "ElBosque/Dibujo"
             ZWrite On
             ZTest LEqual
             ColorMask 0
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex Vert
@@ -301,6 +305,7 @@ Shader "ElBosque/Dibujo"
             Tags { "LightMode" = "DepthOnly" }
             ZWrite On
             ColorMask R
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex Vert
@@ -316,6 +321,7 @@ Shader "ElBosque/Dibujo"
             Name "DepthNormals"
             Tags { "LightMode" = "DepthNormals" }
             ZWrite On
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex Vert

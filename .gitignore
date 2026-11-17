@@ -11,6 +11,9 @@
 .idea/
 .vscode/
 
+# Python
+__pycache__/
+
 # Copias locales e informes de sesión
 /docs/
 *.[mM][dD]
