@@ -280,6 +280,7 @@ namespace ElBosque.EditorTools
             var motor = cat.AddComponent<CatMotor>();
             SetRef(motor, "input", input);
             SetRef(motor, "movementBasis", cameraTransform);
+            cat.AddComponent<ElBosque.World.VegetationInteraction>();
 
             var interactor = cat.AddComponent<Interactor>();
             SetRef(interactor, "input", input);

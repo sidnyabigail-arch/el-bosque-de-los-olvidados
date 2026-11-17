@@ -26,7 +26,7 @@ namespace ElBosque.EditorTools
     {
         const string ValdaraPath = Root + "/Scenes/Valdara.unity";
         /// <summary>Versión del plano: una partida guardada con otro plano reaparece en un punto seguro.</summary>
-        const string ValdaraLayout = "valdara-v4";
+        const string ValdaraLayout = "valdara-v5";
 
         static readonly Vector3 ValdaraSpawn = new Vector3(17.5f, 0f, -88f);
         static readonly Vector3 ClearingCenter = new Vector3(-3.2f, 0f, -17.5f);
@@ -127,7 +127,7 @@ namespace ElBosque.EditorTools
         static void RegisterScenes()
         {
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
-            foreach (string path in new[] { ValdaraPath, ScenePath })
+            foreach (string path in new[] { ValdaraPath, ScenePath, JardinUltimoPath })
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null) scenes.Add(new EditorBuildSettingsScene(path, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
@@ -436,11 +436,14 @@ namespace ElBosque.EditorTools
         {
             Transform plaza = Group("Plaza", world);
             // Anillos de losas en torno al pozo (textura «Losas de plaza», centrada en el origen del disco).
-            Part(PrimitiveType.Cylinder, "Losas", plaza, new Vector3(0f, 0.007f, 0f), new Vector3(19f, 0.006f, 19f), Mat("Losas de plaza", new Color(0.62f, 0.6f, 0.55f)));
+            // La referencia deja un anillo central compacto; 17 m conserva los accesos y deja más peso visual
+            // a las casas y jardines que rodean la plaza.
+            const float plazaDiameter = 17f;
+            Part(PrimitiveType.Cylinder, "Losas", plaza, new Vector3(0f, 0.007f, 0f), new Vector3(plazaDiameter, 0.006f, plazaDiameter), Mat("Losas de plaza", new Color(0.62f, 0.6f, 0.55f)));
             // Cenefa más oscura en el borde y alrededor del pozo.
             Material border = Mat("Borde de plaza", new Color(0.47f, 0.45f, 0.42f));
-            Part(PrimitiveType.Cylinder, "Borde de la plaza", plaza, new Vector3(0f, 0.0055f, 0f), new Vector3(19.9f, 0.006f, 19.9f), border);
-            Part(PrimitiveType.Cylinder, "Anillo del pozo", plaza, new Vector3(0f, 0.009f, 0f), new Vector3(5.2f, 0.006f, 5.2f), border);
+            Part(PrimitiveType.Cylinder, "Borde de la plaza", plaza, new Vector3(0f, 0.0055f, 0f), new Vector3(plazaDiameter + 0.9f, 0.006f, plazaDiameter + 0.9f), border);
+            Part(PrimitiveType.Cylinder, "Anillo del pozo", plaza, new Vector3(0f, 0.009f, 0f), new Vector3(4.8f, 0.006f, 4.8f), border);
 
             // El soporte comunitario: dos raíces blancas señalan los dos lugares que se pueden proteger.
             Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);

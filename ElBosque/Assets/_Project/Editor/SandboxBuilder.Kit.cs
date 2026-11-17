@@ -163,7 +163,7 @@ namespace ElBosque.EditorTools
             Vector3 millInside = MillDoor + Quaternion.Euler(0f, MillYaw, 0f) * new Vector3(0f, 0f, 7f);
             var areas = new[]
             {
-                (Vector3.zero, 10.6f), (CabinCenter, 4f), (CabinGarden, 4.4f), (PipSectorCenter + new Vector3(1.6f, 0f, 0f), 6.2f),
+                (Vector3.zero, 9.5f), (CabinCenter, 4f), (CabinGarden, 4.4f), (PipSectorCenter + new Vector3(1.6f, 0f, 0f), 6.2f),
                 (DepositCenter, 3.4f), (Footbridge, 4.4f), (BridgeB, 4f), (BridgeD, 4.6f), (BridgeA, 3.6f), (EntranceArch, 3.2f),
                 (millInside, 8.6f), (MillDoor + new Vector3(-6f, 0f, 2f), 6.8f), (LibraryCenter, 7f), (HallCenter + new Vector3(0f, 0f, -1.2f), 6.8f),
                 (CarpentryCenter, 5.4f), (TinkererCenter, 4.6f), (NaraHouse, 3.6f), (NorthEastHouse, 3.6f), (MillRoadHouse, 3f),

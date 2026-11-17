@@ -28,6 +28,7 @@ Shader "ElBosque/Dibujo"
         _WindHeight ("Viento: altura del balanceo pleno (objeto)", Float) = 1
         _WindCeiling ("Viento: altura donde deja de mover (objeto)", Float) = 1000
         _WindRadius ("Viento: radio desde el pie (objeto)", Float) = 1000
+        _ReactiveStrength ("Vegetación: reacción al paso", Range(0, 1.2)) = 0
     }
 
     SubShader
@@ -56,7 +57,18 @@ Shader "ElBosque/Dibujo"
             float _WindHeight;
             float _WindCeiling;
             float _WindRadius;
+            half _ReactiveStrength;
         CBUFFER_END
+
+        // Estado de interacción publicado una vez por frame por VegetationInteraction. Es global para que
+        // miles de flores compartan el mismo cálculo y no necesiten colliders ni MonoBehaviours propios.
+        float4 _VegetationPlayer;
+        float4 _VegetationMotion;
+        float4 _VegetationParams;
+        float4 _VegetationTrail0;
+        float4 _VegetationTrail1;
+        float4 _VegetationTrail2;
+        float4 _VegetationTrail3;
 
         // El viento sopla del suroeste al noreste.
         static const float2 WindDirection = float2(0.8, 0.6);
@@ -90,11 +102,46 @@ Shader "ElBosque/Dibujo"
             return offset * (_WindStrength * weight);
         }
 
-        // Posición en el mundo ya mecida por el viento.
+        float2 ReactivePush(float3 positionWS, float4 sample, float2 motion)
+        {
+            if (sample.w <= 0.001) return 0;
+            float2 delta = positionWS.xz - sample.xz;
+            float distance = length(delta);
+            float influence = (1.0 - smoothstep(0.12, max(_VegetationParams.x, 0.13), distance)) * sample.w;
+            if (influence <= 0.001) return 0;
+
+            float2 direction = distance > 0.001 ? delta / distance : -normalize(motion + float2(0.001, 0.001));
+            float motionLength = length(motion);
+            if (motionLength > 0.05) direction = normalize(direction + motion / motionLength * 0.18);
+            return direction * influence;
+        }
+
+        float3 ReactiveOffset(float3 positionOS, float3 positionWS)
+        {
+            // Materiales guardados antes de introducir la propiedad no tienen _ReactiveStrength serializado.
+            // Sus parámetros de viento distinguen a matas, flores y juncos: tienen un techo bajo y viento
+            // activo. Eso mantiene la reacción al actualizar una escena antigua sin tocar todos sus .mat.
+            half reactiveStrength = _ReactiveStrength;
+            if (reactiveStrength <= 0.001 && _WindStrength > 0.01 && _WindCeiling <= 1.25) reactiveStrength = 1.0;
+            if (reactiveStrength <= 0.0 || _VegetationPlayer.w <= 0.001) return 0;
+            float rise = saturate((positionOS.y - _WindStart) / max(_VegetationParams.z - _WindStart, 0.001));
+            rise = rise * rise * (3.0 - 2.0 * rise);
+            if (rise <= 0.001) return 0;
+
+            float2 motion = _VegetationMotion.xz;
+            float2 push = ReactivePush(positionWS, _VegetationPlayer, motion);
+            push += ReactivePush(positionWS, _VegetationTrail0, motion);
+            push += ReactivePush(positionWS, _VegetationTrail1, motion);
+            push += ReactivePush(positionWS, _VegetationTrail2, motion);
+            push += ReactivePush(positionWS, _VegetationTrail3, motion);
+            return float3(push.x, 0.0, push.y) * (_VegetationParams.y * reactiveStrength * rise);
+        }
+
+        // Posición en el mundo ya mecida por el viento y por el paso del gato.
         float3 WindyWorld(float3 positionOS)
         {
             float3 positionWS = TransformObjectToWorld(positionOS);
-            return positionWS + WindOffset(positionOS, positionWS);
+            return positionWS + WindOffset(positionOS, positionWS) + ReactiveOffset(positionOS, positionWS);
         }
         ENDHLSL
 
@@ -139,7 +186,7 @@ Shader "ElBosque/Dibujo"
             {
                 Varyings output;
                 output.restWS = TransformObjectToWorld(input.positionOS.xyz);
-                output.positionWS = output.restWS + WindOffset(input.positionOS.xyz, output.restWS);
+                output.positionWS = output.restWS + WindOffset(input.positionOS.xyz, output.restWS) + ReactiveOffset(input.positionOS.xyz, output.restWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.fog = ComputeFogFactor(output.positionCS.z);
