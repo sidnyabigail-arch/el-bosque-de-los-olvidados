@@ -45,8 +45,8 @@ namespace ElBosque.EditorTools
         static Material JardinPondMaterial() => JardinSpecialMaterial("Agua quieta", "ElBosque/Estanque", m =>
         {
             // El agua del concepto es oscura y parda, con el atardecer encima: (139, 97, 87) de media.
-            m.SetColor("_BaseColor", new Color(0.3f, 0.34f, 0.34f));
-            m.SetColor("_DeepColor", new Color(0.15f, 0.16f, 0.19f));
+            m.SetColor("_BaseColor", new Color(0.36f, 0.5f, 0.5f));
+            m.SetColor("_DeepColor", new Color(0.18f, 0.27f, 0.3f));
             m.SetColor("_RippleColor", new Color(0.92f, 0.8f, 0.72f));
             m.SetColor("_SkyColor", new Color(1f, 0.62f, 0.46f));
             m.SetFloat("_Fall", 0f);
@@ -54,7 +54,7 @@ namespace ElBosque.EditorTools
             m.SetFloat("_Scale", 1f);
             m.SetFloat("_Sparkle", 0.5f);
             m.SetColor("_ShadeColor", new Color(0.6f, 0.5f, 0.62f));
-            m.SetFloat("_LightAmount", 0.6f);
+            m.SetFloat("_LightAmount", 0.9f);
         });
 
         /// <summary>Agua que cae: chorros de la fuente y cascada.</summary>
@@ -72,11 +72,11 @@ namespace ElBosque.EditorTools
         static Material JardinGlassMaterial() => JardinSpecialMaterial("Vidrio del invernadero", "ElBosque/Cristal", m =>
         {
             // Vidrio encendido por dentro: en el concepto los paños son ámbar, no azulados.
-            m.SetColor("_BaseColor", new Color(1f, 0.84f, 0.62f));
-            m.SetFloat("_Alpha", 0.42f);
+            m.SetColor("_BaseColor", new Color(1f, 0.66f, 0.4f));
+            m.SetFloat("_Alpha", 0.36f);
             m.SetFloat("_EdgeAlpha", 0.6f);
             m.SetColor("_GlowColor", new Color(1f, 0.52f, 0.16f));
-            m.SetFloat("_Glow", 1.05f);
+            m.SetFloat("_Glow", 1.25f);
             m.SetFloat("_Streaks", 0.35f);
             m.renderQueue = (int)RenderQueue.Transparent;
         });
@@ -86,6 +86,14 @@ namespace ElBosque.EditorTools
             m.SetColor("_Color", Color.white);
             m.SetFloat("_Power", 2f);
             m.renderQueue = (int)RenderQueue.Transparent + 10;
+        });
+
+        /// <summary>Halo grande y suave. El color de una partícula no pasa de 1: el brillo de más lo pone el tinte.</summary>
+        static Material JardinHaloMaterial() => JardinSpecialMaterial("Halo", "ElBosque/Resplandor", m =>
+        {
+            m.SetColor("_Color", new Color(2.6f, 2.6f, 2.6f, 1f));
+            m.SetFloat("_Power", 2.2f);
+            m.renderQueue = (int)RenderQueue.Transparent + 9;
         });
 
         static ParticleSystem JardinParticles(Transform parent, string name, Vector3 position, uint seed)
@@ -145,7 +153,7 @@ namespace ElBosque.EditorTools
             shape.enabled = false;
             var renderer = ps.GetComponent<ParticleSystemRenderer>();
             renderer.renderMode = ParticleSystemRenderMode.Billboard;
-            renderer.sharedMaterial = JardinGlowMaterial();
+            renderer.sharedMaterial = JardinHaloMaterial();
             renderer.maxParticleSize = 2f;
         }
 
@@ -187,7 +195,7 @@ namespace ElBosque.EditorTools
         /// <summary>Halo dorado, chispas y los pétalos rosas que dan vueltas alrededor de la cervatilla.</summary>
         static void BuildFawnEffects(Transform fawn)
         {
-            BuildHalo(fawn, "Halo", new Vector3(0f, 0.85f, 0f), 4.6f, new Color(0.62f, 0.38f, 0.16f, 1f));
+            BuildHalo(fawn, "Halo", new Vector3(0f, 0.85f, 0f), 3.8f, new Color(0.62f, 0.4f, 0.17f, 1f));
             BuildSparkles(fawn, "Chispas", new Vector3(0f, 0.9f, 0f), 1.1f, 1f, 22, new Color(1f, 0.8f, 0.4f), 211);
 
             ParticleSystem ps = JardinParticles(fawn, "Pétalos", new Vector3(0f, 0.95f, 0f), 977);

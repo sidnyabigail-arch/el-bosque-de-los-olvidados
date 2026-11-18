@@ -59,6 +59,7 @@ namespace ElBosque.EditorTools
             JKit("Pilar_Farol", lantern, Vector3.zero);
             JKit("Farol", lantern, new Vector3(0f, JLanternPillar, 0f));
             JardinLight(lantern, "Luz", new Vector3(0f, JLanternPillar + 0.32f, 0f), JLanternColor, 1.3f, 4.5f);
+            BuildHalo(lantern, "Halo", new Vector3(0f, JLanternPillar + 0.34f, 0f), 1.7f, new Color(0.8f, 0.5f, 0.2f, 1f));
             Blocker("Pilar (colisión)", lantern, new Vector3(0f, 0.9f, 0f), new Vector3(0.55f, 1.8f, 0.55f));
             jardinFootprints.Add((new Vector2(ground.x, ground.z), 0.45f));
             return lantern;
@@ -441,7 +442,7 @@ namespace ElBosque.EditorTools
             Light crystalLight = JardinLight(shrine, "Luz de los cristales", new Vector3(0f, 1.1f, -0.5f), new Color(1f, 0.74f, 0.34f), 2.2f, 5.5f);
             AddHover(crystalLight.gameObject, 0f, 3.2f, 0.3f, crystalLight, 0.22f);
             BuildSparkles(shrine, "Chispas del santuario", new Vector3(0f, 1.3f, 0f), 0.8f, 1.4f, 18, new Color(1f, 0.8f, 0.36f), 311);
-            BuildHalo(shrine, "Halo", new Vector3(0f, 1.3f, 0f), 3.6f, new Color(0.5f, 0.32f, 0.1f, 1f));
+            BuildHalo(shrine, "Halo", new Vector3(0f, 1.3f, 0f), 3f, new Color(0.56f, 0.36f, 0.13f, 1f));
             // Dos peldaños de 0,12: algo menos en la colisión, para que el gato los suba sin tropezar.
             PrismCollider(shrine, "Tarima baja (colisión)", Vector3.zero, 1.35f, 1.35f, 0.11f, 24);
             PrismCollider(shrine, "Tarima alta (colisión)", Vector3.zero, 1f, 1f, 0.22f, 24);

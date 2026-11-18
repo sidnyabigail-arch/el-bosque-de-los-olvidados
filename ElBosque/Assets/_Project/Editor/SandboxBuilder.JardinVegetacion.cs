@@ -103,7 +103,7 @@ namespace ElBosque.EditorTools
             Transform trees = Group("Árboles", world);
 
             // Arces altos del norte y de las esquinas de atrás.
-            JardinTree(trees, "Arce_Alto_Naranja", -12.4f, 2.4f, 20f, 1f, 1.1f);
+            JardinTree(trees, "Arce_Alto_Naranja", -14.4f, 3.4f, 20f, 0.92f, 1.1f);
             JardinTree(trees, "Arce_Alto_Rojo", -6.9f, 13.9f, 140f, 0.95f, 1.1f);
             JardinTree(trees, "Arce_Alto_Rojo", 10.7f, 14.4f, 250f, 1.05f, 1.1f);
             JardinTree(trees, "Arce_Alto_Rojo", -11.2f, 10.6f, 300f, 0.9f, 0.8f);
@@ -114,8 +114,8 @@ namespace ElBosque.EditorTools
             JardinTree(trees, "Arce_Alto_Rojo", -14.6f, -2.4f, 80f, 0.9f, 0.6f);
 
             // Arces bajos y anchos que enmarcan el jardín por el sur y los lados.
-            JardinTree(trees, "Arce_Bajo_Rojo", -8.3f, -11.9f, 10f, 0.9f, 0.9f);
-            JardinTree(trees, "Arce_Bajo_Rojo_Espejo", 7.3f, -12.1f, -12f, 0.9f, 0.9f);
+            JardinTree(trees, "Arce_Bajo_Rojo", -9.8f, -12.9f, 10f, 0.9f, 0.9f);
+            JardinTree(trees, "Arce_Bajo_Rojo_Espejo", 9.4f, -12.9f, -12f, 0.9f, 0.9f);
             JardinTree(trees, "Arce_Bajo_Naranja", 4.2f, -16.2f, 20f, 0.85f, 0.7f);
             JardinTree(trees, "Arce_Bajo_Rojo_Espejo", 13f, 0.2f, 25f, 1f, 0.8f);
             JardinTree(trees, "Arce_Bajo_Naranja_Espejo", 11.9f, -4.9f, -20f, 0.95f, 0.8f);
@@ -219,7 +219,8 @@ namespace ElBosque.EditorTools
 
             // Parterre de la fuente: lupinos en los cuatro cuartos y flores claras entre ellos.
             string[] lupins = { "Lupinos_Rosa", "Lupinos_Magenta", "Lupinos_Rosa" };
-            string[] pale = { "Flores_Crema", "Flores_Naranja", "Flores_Crema", "Flores_Coral", "Flores_Amarillas", "Flores_Crema" };
+            // Entre los lupinos, el concepto lleva macizos cálidos: naranjas, amarillos y coral, con algo de crema.
+            string[] pale = { "Flores_Naranja", "Flores_Amarillas", "Flores_Crema", "Flores_Coral", "Flores_Naranja", "Mata_Hojas_Doradas", "Flores_Amarillas" };
             for (int i = 0; i < 120; i++)
             {
                 float angle = Range(0f, 360f), a = angle * Mathf.Deg2Rad;
@@ -227,7 +228,7 @@ namespace ElBosque.EditorTools
                 var p = new Vector2(Mathf.Cos(a) * Mathf.Lerp(3.3f, 4.55f, r), Mathf.Sin(a) * Mathf.Lerp(2.75f, 4.55f, r));
                 if (!Clear(p, 0.25f) || (Mathf.Abs(p.x) < 1.1f && p.y < -2.4f)) continue;
                 float quarter = Mathf.Abs(Mathf.DeltaAngle(angle, Mathf.Round((angle - 45f) / 90f) * 90f + 45f));
-                if (quarter < 19f) Plant(lupins[i % lupins.Length], p, 0.85f, 1.15f);
+                if (quarter < 15f) Plant(lupins[i % lupins.Length], p, 0.85f, 1.15f);
                 else Plant(pale[i % pale.Length], p);
             }
             foreach (int side in new[] { -1, 1 })
@@ -239,7 +240,7 @@ namespace ElBosque.EditorTools
                 float a = Range(200f, 340f) * Mathf.Deg2Rad;
                 var p = new Vector2(JTerrace.x + Mathf.Cos(a) * (JTerraceX + Range(0.35f, 1f)), JTerrace.z + Mathf.Sin(a) * (JTerraceZ + Range(0.35f, 1f)));
                 if (Mathf.Abs(p.x - JTerraceStairs.x) < 2.1f || !Clear(p)) continue;
-                Plant(i % 3 == 0 ? "Flores_Crema" : i % 3 == 1 ? "Lupinos_Rosa" : "Lupinos_Magenta", p);
+                Plant(i % 5 == 0 ? "Flores_Crema" : i % 5 == 1 ? "Lupinos_Rosa" : i % 5 == 2 ? "Flores_Naranja" : i % 5 == 3 ? "Lupinos_Magenta" : "Flores_Amarillas", p);
             }
 
             // Delante del invernadero y por su costado oeste.

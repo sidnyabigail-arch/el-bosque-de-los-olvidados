@@ -5,6 +5,8 @@
 # Imprime los errores y avisos de C# y, al final, cuántas DLL salieron: 4 = todo compila.
 # Ejecutarlo después de escribir o editar cualquier .cs y ANTES de dejar que Unity lo vea: un error de
 # compilación en disco deja el Editor del usuario en «Safe Mode» si lo abre en ese momento.
+# Los archivos nuevos se escriben primero fuera de Assets y se comprueban con EXTRA_CS="ruta1 ruta2 ...";
+# solo cuando compilan se copian al proyecto.
 source "$(dirname "$0")/comun.sh"
 V=$(awk '/m_EditorVersion:/{print $2}' "$PROYECTO/ProjectSettings/ProjectVersion.txt")
 U=${UNITY_DATA:-$HOME/Unity/Hub/Editor/$V/Editor/Data}
@@ -23,5 +25,15 @@ sed -e "s#-out:\"$D/ElBosque.Editor.dll\"#-out:\"$C/ElBosque.Editor.dll\"#" -e "
     -e "s#-r:\"$D/ElBosque.Runtime.ref.dll\"#-r:\"$C/ElBosque.Runtime.ref.dll\"#" "$D/ElBosque.Editor.rsp" > "$C/editor.rsp"
 prune "$C/editor.rsp"
 find Assets/_Project/Editor -name '*.cs' | while IFS= read -r f; do grep -qF "\"$f\"" "$C/editor.rsp" || printf '\n"%s"\n' "$f" >> "$C/editor.rsp"; done
+# Archivos de Editor todavía fuera del proyecto (EXTRA_CS="ruta1 ruta2"): se compilan con el resto para
+# comprobarlos ANTES de copiarlos a Assets. Un .cs a medias dentro de Assets rompe la compilación de todos.
+# Si uno se llama igual que otro ya instalado, lo sustituye en la compilación de prueba (no hace falta apartarlo).
+for f in $EXTRA_CS; do
+  grep -vF "/$(basename "$f")\"" "$C/editor.rsp" > "$C/editor.rsp.tmp"; mv "$C/editor.rsp.tmp" "$C/editor.rsp"
+  printf '\n"%s"\n' "$f" >> "$C/editor.rsp"
+done
 "$U/DotNetSdk/dotnet" "$CSC" -nologo @"$C/editor.rsp" 2>&1 | grep -E "error CS|warning CS" | head -40
-ls "$C"/*.dll 2>/dev/null | wc -l
+n=$(ls "$C"/*.dll 2>/dev/null | wc -l)
+echo "$n"
+# Sale con error si no compiló todo: así una cadena «compila.sh && cp ...» no instala nada roto.
+[ "$n" -eq 4 ]

@@ -88,20 +88,21 @@ namespace ElBosque.EditorTools
         static readonly Dictionary<string, JardinMaterial> JardinMaterials = new Dictionary<string, JardinMaterial>
         {
             // Piedra y suelos.
-            ["PiedraJardin"] = Tiled("Piedra", "Piedra", 2f),
+            // La piedra del concepto es parda y más oscura que su textura: se tiñe aquí.
+            ["PiedraJardin"] = new JardinMaterial { Name = "Piedra", Color = Seen(176, 103, 80), Tile = "Piedra", Meters = 2f, Tint = new Color(0.6f, 0.66f, 0.58f) },
             // Sillares modelados uno a uno (dovelas, basas, dados): piedra sin juntas pintadas.
-            ["PiedraBloque"] = new JardinMaterial { Name = "Piedra de sillar", Color = Seen(182, 106, 82), Tile = "Piedra clara", Meters = 2f, Tint = new Color(0.84f, 0.74f, 0.78f) },
-            ["PiedraClara"] = Tiled("Piedra clara", "Piedra clara", 2f),
-            ["LosaJardin"] = Tiled("Losa", "Losa", 2f),
+            ["PiedraBloque"] = new JardinMaterial { Name = "Piedra de sillar", Color = Seen(182, 106, 82), Tile = "Piedra clara", Meters = 2f, Tint = new Color(0.56f, 0.56f, 0.5f) },
+            ["PiedraClara"] = new JardinMaterial { Name = "Piedra clara", Color = Seen(176, 103, 80), Tile = "Piedra clara", Meters = 2f, Tint = new Color(0.68f, 0.72f, 0.62f) },
+            ["LosaJardin"] = new JardinMaterial { Name = "Losa", Color = Seen(176, 103, 80), Tile = "Losa", Meters = 2f, Tint = new Color(0.74f, 0.78f, 0.7f) },
             // La textura se calibró en sombra con una roca oscura; las del concepto reciben luz rosada de frente.
-            ["Roca"] = new JardinMaterial { Name = "Roca", Color = Seen(146, 90, 81), Tile = "Roca", Meters = 3f, Tint = new Color(1.3f, 1.2f, 1.4f) },
+            ["Roca"] = new JardinMaterial { Name = "Roca", Color = Seen(146, 90, 81), Tile = "Roca", Meters = 3f, Tint = new Color(0.9f, 0.95f, 0.72f) },
             ["Musgo"] = Tiled("Musgo", "Musgo", 2f),
             ["Tierra"] = Tiled("Tierra", "Tierra", 2f),
             ["RelieveFlor"] = JM("Relieve de flor", Seen(200, 110, 60)),
             // Madera y metal.
-            ["MaderaBanco"] = Tiled("Madera de banco", "Madera", 1f),
-            ["MarcoInvernadero"] = new JardinMaterial { Name = "Marco del invernadero", Color = Seen(132, 62, 36), Tile = "Marco", Meters = 1f, Tint = new Color(0.72f, 0.62f, 0.62f) },
-            ["PuertaInvernadero"] = Tiled("Puerta del invernadero", "Madera", 1f),
+            ["MaderaBanco"] = new JardinMaterial { Name = "Madera de banco", Color = Seen(140, 80, 50), Tile = "Madera", Meters = 1f, Tint = new Color(0.5f, 0.36f, 0.32f) },
+            ["MarcoInvernadero"] = new JardinMaterial { Name = "Marco del invernadero", Color = Seen(132, 62, 36), Tile = "Marco", Meters = 1f, Tint = new Color(0.46f, 0.36f, 0.36f) },
+            ["PuertaInvernadero"] = new JardinMaterial { Name = "Puerta del invernadero", Color = Seen(140, 80, 50), Tile = "Madera", Meters = 1f, Tint = new Color(0.5f, 0.34f, 0.3f) },
             ["Hierro"] = JM("Hierro", Seen(84, 44, 38)),
             ["Laton"] = JM("Latón", Seen(200, 130, 60)),
             ["Oro"] = Glow("Oro", 0.9f, 0.46f, 0.12f, 0.7f),
@@ -110,11 +111,11 @@ namespace ElBosque.EditorTools
             ["Cera"] = Glow("Cera", 0.9f, 0.6f, 0.34f, 0.5f),
             ["TrazoOscuro"] = JM("Trazo oscuro", Seen(70, 35, 30)),
             // Luz y cristal (emisión en lineal: por encima de 1,1 alimenta el resplandor).
-            ["LuzFarol"] = Glow("Luz de farol", 1.08f, 0.5f, 0.12f),
-            ["Llama"] = Glow("Llama", 1.25f, 0.84f, 0.32f),
-            ["CristalLuz"] = Glow("Cristal de luz", 1.12f, 0.74f, 0.2f),
+            ["LuzFarol"] = Glow("Luz de farol", 0.95f, 0.38f, 0.07f),
+            ["Llama"] = Glow("Llama", 1.1f, 0.6f, 0.16f),
+            ["CristalLuz"] = Glow("Cristal de luz", 0.95f, 0.44f, 0.07f),
             ["CristalRosa"] = Glow("Cristal rosa", 1.06f, 0.5f, 0.42f),
-            ["Ventana"] = Glow("Ventana", 0.96f, 0.5f, 0.14f),
+            ["Ventana"] = Glow("Ventana", 0.9f, 0.42f, 0.1f),
             ["Vidriera"] = Glow("Vidriera", 0.92f, 0.42f, 0.22f),
             // Follaje de otoño: tono del lado en sombra; la cara al sol sale naranja o amarilla por la luz.
             ["HojaRoja"] = Leaf("Hoja roja", Seen(152, 46, 36)),
@@ -145,24 +146,24 @@ namespace ElBosque.EditorTools
             // Estatuas, raíces y espíritus.
             ["EstatuaCrema"] = Tiled("Estatua", "Estatua", 2f),
             // Blancos: al sol dan (242, 178, 132) y en sombra (184, 110, 92), como la cierva y las raíces pintadas.
-            ["CiervaBlanca"] = JM("Cierva blanca", new Color(0.8f, 0.72f, 0.66f)),
+            ["CiervaBlanca"] = JM("Cierva blanca", new Color(0.96f, 0.87f, 0.82f)),
             ["CiervaRosa"] = JM("Cierva rosa", Seen(226, 126, 116)),
-            ["RaizBlanca"] = JM("Raíz blanca", new Color(0.8f, 0.74f, 0.72f)),
+            ["RaizBlanca"] = JM("Raíz blanca", new Color(0.97f, 0.92f, 0.94f)),
             ["AstaLuz"] = Glow("Asta de luz", 1.1f, 0.74f, 0.36f),
-            ["EspirituDorado"] = Glow("Espíritu dorado", 1.12f, 0.6f, 0.27f),
+            ["EspirituDorado"] = Glow("Espíritu dorado", 0.95f, 0.44f, 0.1f),
             // Varios.
             ["Estandarte"] = new JardinMaterial { Name = "Estandarte", Color = Seen(134, 40, 44), TwoSided = true },
             ["Nenufar"] = new JardinMaterial { Name = "Nenúfar", Color = Seen(92, 96, 50, sun: true), TwoSided = true },
             ["Loto"] = new JardinMaterial { Name = "Loto", Color = Seen(245, 140, 160, sun: true), TwoSided = true },
             ["Naranja"] = JM("Naranja", Seen(235, 125, 35)),
             // Suelos que dibuja el constructor (no vienen de Blender).
-            ["Hierba"] = new JardinMaterial { Name = "Hierba", Color = Seen(165, 104, 40, sun: true), Tile = "Hierba", Meters = 8f, ObjectSpace = false, Shuffle = true, Patches = true, Tint = new Color(0.7f, 0.68f, 1f) },
+            ["Hierba"] = new JardinMaterial { Name = "Hierba", Color = Seen(165, 104, 40, sun: true), Tile = "Hierba", Meters = 8f, ObjectSpace = false, Shuffle = true, Patches = true, Tint = new Color(0.66f, 0.72f, 0.9f) },
             // Fuera del jardín, bajo los arces: el mismo césped, más oscuro y rojizo, sin ráfagas.
             ["SueloBosque"] = new JardinMaterial { Name = "Suelo del bosque", Color = Seen(110, 60, 40, sun: true), Tile = "Hierba", Meters = 8f, ObjectSpace = false, Shuffle = true, Tint = new Color(0.5f, 0.36f, 0.42f) },
-            ["Sendero"] = new JardinMaterial { Name = "Sendero", Color = Seen(237, 157, 108, sun: true), Tile = "Sendero", Meters = 4f, ObjectSpace = false, Tint = new Color(1.06f, 1.02f, 1.3f) },
-            ["Anillo"] = new JardinMaterial { Name = "Anillo de la fuente", Color = Seen(231, 148, 103, sun: true), Tile = "Anillo", Meters = 16f, Tint = new Color(1.06f, 1.02f, 1.3f) },
-            ["Mosaico"] = Tiled("Mosaico de la terraza", "Mosaico", 16f),
-            ["Bordillo"] = Tiled("Bordillo", "Piedra clara", 2f, objectSpace: false),
+            ["Sendero"] = new JardinMaterial { Name = "Sendero", Color = Seen(237, 157, 108, sun: true), Tile = "Sendero", Meters = 4f, ObjectSpace = false, Tint = new Color(1.12f, 1.02f, 1.06f) },
+            ["Anillo"] = new JardinMaterial { Name = "Anillo de la fuente", Color = Seen(231, 148, 103, sun: true), Tile = "Anillo", Meters = 16f, Tint = new Color(1.12f, 1.02f, 1.06f) },
+            ["Mosaico"] = new JardinMaterial { Name = "Mosaico de la terraza", Color = Seen(176, 103, 80), Tile = "Mosaico", Meters = 16f, Tint = new Color(0.94f, 0.9f, 0.8f) },
+            ["Bordillo"] = new JardinMaterial { Name = "Bordillo", Color = Seen(176, 103, 80), Tile = "Piedra clara", Meters = 2f, ObjectSpace = false, Tint = new Color(0.74f, 0.76f, 0.66f) },
         };
 
         // Cambios de material según la pieza: en el kit las luces de los arces rojos son «HojaNaranja» y las

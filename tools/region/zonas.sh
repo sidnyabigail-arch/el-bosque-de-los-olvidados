@@ -6,7 +6,9 @@
 # ven los fallos de una pieza.
 source "$(dirname "$0")/comun.sh"
 carga_region "${1:?Uso: zonas.sh <región> \"nombre|x|y|ancho|alto\" ...}"; shift
+turno_unity
 unity_libre || { echo "Unity no está libre (cerrado o en Play): no capturo"; exit 1; }
+abre_escena || exit 1
 Z="$TMP/zonas"; mkdir -p "$Z"
 for z in "$@"; do
   IFS='|' read -r nombre x y w h <<< "$z"

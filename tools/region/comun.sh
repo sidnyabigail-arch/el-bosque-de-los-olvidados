@@ -21,3 +21,22 @@ carga_region(){
   # shellcheck disable=SC1090
   source "$f"
 }
+
+# --- Un solo Editor para varios agentes ---
+# Dos agentes pueden estar trabajando a la vez en regiones distintas con el mismo Editor de Unity. Cada guion
+# que toca el Editor llama a `turno_unity` al empezar: espera a que termine el guion del otro (hasta 30 min) y
+# se queda el turno hasta salir. El cerrojo está en Library/, que no va a git.
+turno_unity(){
+  exec 9>"$PROYECTO/Library/region-unity.lock" || return 0
+  flock -n 9 && return 0
+  echo "Otro guion está usando Unity: espero mi turno..." >&2
+  flock -w 1800 9 || { echo "Sigue ocupado después de 30 min: no hago nada" >&2; exit 1; }
+}
+
+# Deja abierta la escena de la región cargada (el otro agente pudo dejar la suya). No cambia de escena si la
+# abierta tiene cambios sin guardar. Devuelve 0 si la escena de la región queda abierta.
+abre_escena(){
+  local r
+  r=$(ev "var s = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); if (s.path.EndsWith(\"/$REGION_ESCENA\")) return \"ok\"; if (s.isDirty) return \"ESCENA SIN GUARDAR: \" + s.path; UnityEditor.SceneManagement.EditorSceneManager.OpenScene(\"Assets/_Project/Scenes/$REGION_ESCENA\"); return \"ok\";" 180)
+  [ "$r" = "ok" ] || { echo "No puedo abrir $REGION_ESCENA: $r"; return 1; }
+}
