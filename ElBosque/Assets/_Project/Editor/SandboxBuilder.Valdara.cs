@@ -123,11 +123,11 @@ namespace ElBosque.EditorTools
             Debug.Log($"[El Bosque] Valdara construida en {ValdaraPath}");
         }
 
-        /// <summary>Valdara primero (la vista previa), después el sandbox y el Jardín Último. Cargar una partida necesita las dos primeras.</summary>
+        /// <summary>Escenas jugables que Unity incluye en el build. Las regiones se regeneran desde sus builders.</summary>
         static void RegisterScenes()
         {
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
-            foreach (string path in new[] { ValdaraPath, ScenePath, JardinPath })
+            foreach (string path in new[] { ValdaraPath, ScenePath, JardinPath, PantanoPath, SumergidaPath })
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null) scenes.Add(new EditorBuildSettingsScene(path, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }

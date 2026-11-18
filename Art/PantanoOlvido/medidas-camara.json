@@ -1,0 +1,27 @@
+{
+  "imagen": [1536, 1024],
+  "circulos": [
+    {"nombre": "rueda de bronce del Coro", "fila": 169, "ancho": 141.8, "alto": 33.0},
+    {"nombre": "nenufar superior", "fila": 430, "ancho": 26.7, "alto": 7.9},
+    {"nombre": "nenufar inferior", "fila": 741, "ancho": 33.5, "alto": 12.1}
+  ],
+  "tamanos": [
+    {"nombre": "gato de referencia", "fila_base": 862, "pixeles": 107, "metros": 0.85}
+  ],
+  "muestras": [
+    {"nombre": "segundo nenufar superior", "fila_base": 430, "pixeles": 22.8},
+    {"nombre": "segundo nenufar inferior", "fila_base": 741, "pixeles": 35.4}
+  ],
+  "escala": 1.0,
+  "origen": "tocón del islote",
+  "hitos": [
+    {"nombre": "gato y portal de entrada", "px": 395, "py": 862},
+    {"nombre": "caseta del té", "px": 455, "py": 520},
+    {"nombre": "tocón del islote", "px": 800, "py": 520},
+    {"nombre": "centro del Coro", "px": 600, "py": 169},
+    {"nombre": "puerta del laboratorio", "px": 1190, "py": 270},
+    {"nombre": "embarcadero de la grúa", "px": 1000, "py": 660},
+    {"nombre": "cascada sureste", "px": 1400, "py": 880},
+    {"nombre": "ciprés grande izquierdo", "px": 90, "py": 250}
+  ]
+}

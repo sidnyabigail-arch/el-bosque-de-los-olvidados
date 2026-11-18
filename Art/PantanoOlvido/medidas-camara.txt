@@ -1,0 +1,36 @@
+Círculos del suelo (alto / ancho medido y el que da la cámara ajustada):
+  rueda de bronce del Coro     fila    169   medido 0.233   cámara 0.234   +0.7 %
+  nenufar superior             fila    430   medido 0.296   cámara 0.293   -1.0 %
+  nenufar inferior             fila    741   medido 0.361   cámara 0.363   +0.4 %
+
+Objetos de tamaño conocido (altura de cámara que da cada uno, a escala literal):
+  gato de referencia           fila    862    125.9 px/m   H = 13.81 m
+
+Cámara de la pintura:  f = 4461 px    h0 = -877 px    H = 13.81 m (literal)
+  d = 61619 / (py + 877)        metros al norte de la cámara
+  x = (px − 768) · d / 4461       metros a la derecha de su eje
+  para un punto a la altura h:  d = 4461 · (13.81 − h) / (py + 877)
+  Lo que abarca la pintura:
+    borde de arriba  d =   70.3 m   ancho =  24.2 m    63.5 px/m
+    centro           d =   44.4 m   ancho =  15.3 m   100.5 px/m
+    borde de abajo   d =   32.4 m   ancho =  11.2 m   137.6 px/m
+
+Objetos que deberían medir lo mismo (tamaño real que les da la cámara, a escala literal):
+  segundo nenufar superior     fila    430   0.24 m
+  segundo nenufar inferior     fila    741   0.30 m
+
+Hitos en el plano (x = derecha de la pantalla, z = fondo; origen en «tocón del islote»):
+  gato y portal de entrada     píxel ( 395,  862)   x =   -3.3   z =   -8.7
+  caseta del té                píxel ( 455,  520)   x =   -3.4   z =   +0.0
+  tocón del islote             píxel ( 800,  520)   x =   +0.0   z =   +0.0
+  centro del Coro              píxel ( 600,  169)   x =   -2.5   z =  +14.8
+  puerta del laboratorio       píxel (1190,  270)   x =   +4.8   z =   +9.6
+  embarcadero de la grúa       píxel (1000,  660)   x =   +1.8   z =   -4.0
+  cascada sureste              píxel (1400,  880)   x =   +4.7   z =   -9.0
+  ciprés grande izquierdo      píxel (  90,  250)   x =   -8.6   z =  +10.6
+
+Para la clase de revisión de Unity (copia de JardinReview.cs):
+  const float Focal = 4461f, Horizon = -877f, ConceptWidth = 1536f, ConceptHeight = 1024f;
+  posición de la cámara = new Vector3(-0.32f, 13.81f, -44.12f)   // mira al norte en horizontal
+
+Es una estimación: compruébala construyendo una caja en cada hito y superponiendo la captura a la pintura.
