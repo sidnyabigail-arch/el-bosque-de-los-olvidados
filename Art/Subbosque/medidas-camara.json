@@ -1,0 +1,15 @@
+{
+  "imagen": [1536, 1024], "cx": 768,
+  "circulos": [
+    {"nombre":"cenefa exterior del mosaico","fila":459,"ancho":125.0,"alto":47.0,"cota_m":1.40,"recorte":"138x65+859+424"},
+    {"nombre":"cara superior del brocal","fila":655,"ancho":218.0,"alto":89.0,"nota":"Tomar los bordes de la cara superior; el costado frontal aumenta falsamente la altura."}
+  ],
+  "tamanos": [{"nombre":"gato de orejas a pies","fila_base":943,"pixeles":98,"metros":0.85}],
+  "escala": 2.20,
+  "contrastes": [
+    {"nombre":"alfombra del mercado","fila":819,"tipo":"aristas ortogonales","pendientes":[0.263,-0.59],"escorzo":0.394,"nota":"Medir en la mitad descubierta. El eje horizontal está 60 px al oeste del centro óptico."},
+    {"nombre":"cerco del lector","fila":536,"tipo":"anillo parcialmente oculto","ancho":218,"alto_estimado":58,"nota":"El fondo está oculto por los pedestales y su límite exterior es decorativo. No entra en el ajuste."},
+    {"nombre":"estanque del manantial","fila":755,"tipo":"media luna irregular","nota":"Canal y fondo contra el muro; no es una elipse completa."}
+  ],
+  "camara_adoptada": {"focal_px":6400,"horizonte_px":-1950,"altura_m":55.2,"x_m":-3.4839352428,"z_m":-142.9306766293,"origen":{"nombre":"mosaico","px":924,"py":459,"cota_m":1.4},"nota":"Cámara débilmente perspectiva, eje +Z y desplazamiento vertical. Las cotas de terrazas se aplican explícitamente al invertir; la herramienta de ajuste genérica no traslada su origen a una terraza elevada."}
+}
