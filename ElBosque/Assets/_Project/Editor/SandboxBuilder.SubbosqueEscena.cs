@@ -318,7 +318,7 @@ namespace ElBosque.EditorTools
                 rock.transform.position-=Vector3.up*b.max.y;
             }
             foreach(var crest in new (int x,int y,float h)[]{(81,162,3.6f),(40,283,2.2f),(48,783,-.1f),
-                (1530,607,.5f),(1511,967,-1.6f),(965,206,2.2f),(1117,73,3.6f),(727,37,3.8f)})
+                (1530,607,.5f),(1511,967,-1.6f),(1010,206,2.2f),(1117,73,3.6f),(727,37,3.8f)})
                 SubPlace(group,"RocaCavernosa_A",crest.x,crest.y,crest.h,rng.Next(360));
             SubPlace(group,"SetaBioluminiscente_A",162,994,0);
             SubPlace(group,"SetaBioluminiscente_B",1438,793,-.8f);
