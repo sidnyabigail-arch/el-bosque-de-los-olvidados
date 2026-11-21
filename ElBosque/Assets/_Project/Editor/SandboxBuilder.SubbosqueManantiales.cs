@@ -1,54 +1,99 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
-        // Secciones izquierda/derecha tomadas en los huecos de las arcadas.
-        // Los huecos comparten una lámina continua con la poza de cada salto.
-        struct SubChannelSection
+        // Un perfil de agua alimenta tanto la superficie como el lecho de roca que la sostiene.
+        // La altura se conserva en el espacio del nivel incluso bajo una calle o un puente.
+        readonly struct SubRiverPoint
         {
-            public Vector3 left,right;
-            public SubChannelSection(int lx,int ly,int rx,int ry,float height)
+            public readonly Vector3 center;
+            public readonly float radius;
+            public SubRiverPoint(Vector3 p,float halfWidth){center=p;radius=halfWidth;}
+        }
+        static SubRiverPoint SubCrossSection(int x,int y,float height,float width)=>
+            new SubRiverPoint(SubPixel(x,y,height),width);
+        static SubRiverPoint SubRiverWorld(float x,float y,float z,float width)=>
+            new SubRiverPoint(new Vector3(x,y,z),width);
+        static SubRiverPoint[] SubFallsProfile(Vector3 pivot,float size)
+        {
+            var outlet=SubPixel(1320,839,-2.1f);
+            var list=new List<SubRiverPoint>();
+            foreach(var p in new (int x,int y,float h,int w)[]{
+                (1292,657,.66f,21),(1291,666,.65f,22),(1289,687,.20f,23),(1288,705,-.20f,31),
+                (1290,717,-.22f,46),(1298,733,-.24f,43),(1312,755,-.27f,45),(1329,767,-.29f,34),
+                (1329,784,-.60f,33),(1329,804,-1.03f,33),(1329,810,-1.07f,40),(1334,823,-1.10f,42),
+                (1338,830,-1.11f,32),(1338,841,-1.37f,32),(1337,854,-1.72f,31),(1335,868,-2.09f,39),(1332,875,-2.11f,41)})
             {
-                left=SubPixel(lx,ly,height);right=SubPixel(rx,ry,height);
+                var point=SubPixel(p.x,p.y,p.h);
+                float width=Vector3.Distance(point,SubPixel(p.x+p.w*.5f,p.y,p.h));
+                list.Add(new SubRiverPoint(pivot+size*(point-outlet),size*width));
             }
+            return list.ToArray();
+        }
+        static List<SubRiverPoint[]> SubStreams(bool bedsOfFalls)
+        {
+            var north=SubFallsProfile(SubPixel(802,310,-.02f),.53f);
+            var east=SubFallsProfile(SubPixel(1320,839,-2.1f),1);
+            var head=north[north.Length-1];var outlet=east[east.Length-1];
+            var upper=new[]{head,SubCrossSection(790,331,-.04f,.44f),SubCrossSection(768,343,-.06f,.50f),
+                SubRiverWorld(-4.55f,-.35f,10.6f,.47f),SubRiverWorld(-5.83f,-.74f,10,.49f),
+                SubRiverWorld(-7.52f,-1.37f,9.19f,.34f),SubCrossSection(620,438,-1.38f,.35f),
+                SubCrossSection(633,448,-1.40f,.39f),SubCrossSection(650,458,-1.41f,.43f),
+                SubCrossSection(666,467,-1.42f,.48f),SubCrossSection(690,480,-1.43f,.50f),
+                SubRiverWorld(-4.2f,-1.60f,5.7f,.54f),SubRiverWorld(-3.4f,-2.4f,5.35f,.50f),
+                SubRiverWorld(-2.15f,-3.42f,5.28f,.55f),SubRiverWorld(-.86f,-3.83f,5.70f,.63f)};
+            var lower=new[]{SubRiverWorld(2.30f,-2.18f,-12.40f,.42f),SubCrossSection(1074,887,-2.22f,.43f),
+                SubCrossSection(1067,900,-2.23f,.48f),SubCrossSection(1079,915,-2.24f,.54f),
+                SubCrossSection(1125,931,-2.25f,.63f),SubCrossSection(1189,949,-2.26f,.70f),
+                SubCrossSection(1238,972,-2.28f,.72f),SubCrossSection(1302,999,-2.31f,.70f),
+                SubCrossSection(1345,1026,-2.33f,.62f),SubRiverWorld(7.75f,-2.60f,-20,.64f),
+                SubRiverWorld(6.92f,-3.24f,-20.5f,.67f),SubRiverWorld(4.8f,-3.83f,-19.15f,.73f)};
+            var join=new[]{outlet,SubRiverWorld(7.6f,-2.15f,-13.94f,.48f),
+                SubRiverWorld(6.67f,-2.20f,-15.1f,.49f),SubRiverWorld(6.1f,-2.30f,-16.6f,.54f)};
+            var result=new List<SubRiverPoint[]>{upper,lower,join};
+            if(bedsOfFalls){result.Add(north);result.Add(east);}
+            return result;
         }
         static void SubStreamShelves(Transform root)
         {
-            var stream=new SubGeometry();
-            void Reach(SubChannelSection[] sections)
+            var water=new SubGeometry();
+            foreach(var reach in SubStreams(false))
             {
-                for(int i=1;i<sections.Length;i++)
+                Vector3 lastLeft=default,lastRight=default;
+                for(int i=0;i<reach.Length;i++)
                 {
-                    var a=sections[i-1];var b=sections[i];
-                    stream.TopQuad(a.left,a.right,b.right,b.left);
+                    var tangent=reach[Mathf.Min(i+1,reach.Length-1)].center-reach[Mathf.Max(i-1,0)].center;
+                    var across=Vector3.Cross(Vector3.up,tangent).normalized*reach[i].radius;
+                    var left=reach[i].center-across;var right=reach[i].center+across;
+                    if(i>0)water.TopQuad(lastLeft,lastRight,right,left);
+                    lastLeft=left;lastRight=right;
                 }
             }
-            Reach(new[]{
-                new SubChannelSection(597,433,618,421,-1.37f),
-                new SubChannelSection(609,445,631,431,-1.38f),
-                new SubChannelSection(617,452,649,443,-1.40f),
-                new SubChannelSection(620,465,660,451,-1.41f),
-                new SubChannelSection(642,476,687,460,-1.42f),
-                new SubChannelSection(669,489,710,469,-1.43f)
-            });
-            Reach(new[]{
-                new SubChannelSection(771,319,817,310,-.01f),
-                new SubChannelSection(761,333,822,321,-.03f),
-                new SubChannelSection(743,344,789,339,-.04f)
-            });
-            Reach(new[]{
-                new SubChannelSection(1057,886,1091,887,-2.22f),
-                new SubChannelSection(1043,905,1092,896,-2.23f),
-                new SubChannelSection(1048,925,1111,906,-2.24f),
-                new SubChannelSection(1095,943,1155,920,-2.25f),
-                new SubChannelSection(1150,962,1229,936,-2.26f),
-                new SubChannelSection(1200,988,1275,955,-2.28f),
-                new SubChannelSection(1269,1024,1334,973,-2.31f),
-                new SubChannelSection(1319,1050,1372,1005,-2.33f)
-            });
-            stream.Save("Remansos bajo las arcadas",root,SubWater(false));
+            water.Save("Remansos bajo las arcadas",root,SubWater(false));
+        }
+        static float SubStreamBed(Vector2 p,float original,List<SubRiverPoint[]> reaches,float noise)
+        {
+            float best=float.PositiveInfinity,bed=original,blend=0;
+            foreach(var reach in reaches)for(int i=1;i<reach.Length;i++)
+            {
+                var a=reach[i-1];var b=reach[i];
+                Vector2 pa=new Vector2(a.center.x,a.center.z),pb=new Vector2(b.center.x,b.center.z);
+                Vector2 span=pb-pa;
+                float t=Mathf.Clamp01(Vector2.Dot(p-pa,span)/Mathf.Max(.0001f,span.sqrMagnitude));
+                float width=Mathf.Lerp(a.radius,b.radius,t);
+                float dist=Vector2.Distance(p,pa+span*t);
+                float edge=dist-width;
+                if(edge>=best || edge>1.3f)continue;
+                best=edge;
+                float water=Mathf.Lerp(a.center.y,b.center.y,t);
+                float bank=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.28f,.11f,edge));
+                bed=water-.20f+bank*(.47f+.15f*noise);
+                blend=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.20f,1.3f,edge));
+            }
+            return Mathf.Lerp(original,bed,blend);
         }
     }
 }

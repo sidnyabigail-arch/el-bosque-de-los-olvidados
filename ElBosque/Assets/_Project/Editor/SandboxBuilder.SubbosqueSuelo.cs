@@ -4,7 +4,6 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Object=UnityEngine.Object;
 
 namespace ElBosque.EditorTools
 {
@@ -27,6 +26,14 @@ namespace ElBosque.EditorTools
                 if(Vector3.Cross(b-a,c-a).y<0)Triangle(a,c,b);else Triangle(a,b,c);
             }
             public void TopQuad(Vector3 a,Vector3 b,Vector3 c,Vector3 d){Top(a,b,c);Top(a,c,d);}
+            public SubGeometry Soffit(float depth)
+            {
+                var mesh=new SubGeometry();
+                var drop=Vector3.down*depth;
+                for(int i=0;i<triangles.Count;i+=3)
+                    mesh.Triangle(vertices[triangles[i]]+drop,vertices[triangles[i+2]]+drop,vertices[triangles[i+1]]+drop);
+                return mesh;
+            }
             public void Beam(Vector3 p,Vector3 q,float width,float depth)
             {
                 Vector3 dir=(q-p).normalized;
@@ -40,12 +47,15 @@ namespace ElBosque.EditorTools
             public GameObject Save(string name,Transform parent,Material mat,bool collision=false)
             {
                 if(vertices.Count==0)return null;
-                var mesh=new Mesh{name=name,indexFormat=vertices.Count>65000?IndexFormat.UInt32:IndexFormat.UInt16};
-                mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
                 string path=SubMeshes+"/"+name+".asset";
                 var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
-                if(saved==null){saved=mesh;AssetDatabase.CreateAsset(mesh,path);}
-                else{EditorUtility.CopySerialized(mesh,saved);EditorUtility.SetDirty(saved);Object.DestroyImmediate(mesh);}
+                bool create=saved==null;
+                if(create)saved=new Mesh{name=name};else saved.Clear();
+                saved.indexFormat=vertices.Count>65000?IndexFormat.UInt32:IndexFormat.UInt16;
+                saved.SetVertices(vertices);saved.SetUVs(0,uv);saved.SetTriangles(triangles,0);
+                saved.RecalculateNormals();saved.RecalculateBounds();
+                if(create)AssetDatabase.CreateAsset(saved,path);
+                else EditorUtility.SetDirty(saved);
                 var go=Group(name,parent).gameObject;
                 if(mat){go.AddComponent<MeshFilter>().sharedMesh=saved;go.AddComponent<MeshRenderer>().sharedMaterial=mat;}
                 if(collision)go.AddComponent<MeshCollider>().sharedMesh=saved;
@@ -125,13 +135,13 @@ namespace ElBosque.EditorTools
                 {
                     var a=pts[i]; var b=pts[i+1]; float rise=b.y-a.y;
                     if(Mathf.Abs(rise)<.001f)continue;
-                    float t0=(deckY-.03f-a.y)/rise, t1=(deckY-1.14f-a.y)/rise;
+                    float t0=(deckY+.015f-a.y)/rise, t1=(deckY-1.14f-a.y)/rise;
                     float lo=Mathf.Max(0,Mathf.Min(t0,t1)),hi=Mathf.Min(1,Mathf.Max(t0,t1));
                     if(hi<=lo)continue;
                     Vector3 Width(int j)
                     {
                         var dir=pts[Mathf.Min(j+1,pts.Length-1)]-pts[Mathf.Max(0,j-1)];dir.y=0;
-                        return Vector3.Cross(dir.normalized,Vector3.up)*(route.ancho*.5f-.04f);
+                        return Vector3.Cross(dir.normalized,Vector3.up)*(route.ancho*.5f+.05f);
                     }
                     var u=Width(i);var v=Width(i+1);
                     var clip=new[]{Vector3.Lerp(a-u,b-v,lo),Vector3.Lerp(a+u,b+v,lo),
@@ -222,6 +232,7 @@ namespace ElBosque.EditorTools
             var group=Group(deck.nombre,root);var pts=deck.puntos.Select(p=>p.World).ToArray();
             var openings=SubOpenings(deck.cota,routes??Array.Empty<SubWalk>());
             var cap=new SubGeometry();SubPolygon(cap,pts,openings);cap.Save(deck.nombre+" - suelo",group,SubFloor,true);
+            cap.Soffit(.24f).Save(deck.nombre+" - intradós del forjado",group,SubWall);
             var walls=new SubGeometry();var edges=new SubGeometry();
             var center=pts.Aggregate(Vector3.zero,(sum,v)=>sum+v)/pts.Length;
             for(int i=0;i<pts.Length;i++)
@@ -264,35 +275,68 @@ namespace ElBosque.EditorTools
         static void SubBuildWalk(Transform root,SubWalk walk)
         {
             var group=Group(walk.nombre,root);
-            var pts=walk.puntos.Select(p=>p.World).ToArray();var sides=new Vector3[pts.Length];
-            for(int i=0;i<pts.Length;i++)
-            {
-                Vector3 prev=pts[Mathf.Max(0,i-1)],next=pts[Mathf.Min(pts.Length-1,i+1)];
-                Vector3 dir=next-prev;dir.y=0;sides[i]=Vector3.Cross(dir.normalized,Vector3.up)*walk.ancho*.5f;
-            }
-            var paved=new SubGeometry();var ramp=new SubGeometry();var front=new SubGeometry();var arches=new SubGeometry();
+            var pts=walk.puntos.Select(p=>p.World).ToArray();
+            var sides=SubWalkSides(pts,walk.ancho);
+            var paved=new SubGeometry();var ramp=new SubGeometry();var front=new SubGeometry();
+            var arches=new SubGeometry();var structure=new SubGeometry();
+            var stoneTreads=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
+            int course=0;
+            float lastHeight=pts[0].y+.015f;
+            bool onFoundation=walk.nombre=="Escalera del brocal del pozo";
             for(int i=0;i<pts.Length-1;i++)
             {
                 Vector3 a=pts[i],b=pts[i+1],u=sides[i],v=sides[i+1];
                 ramp.TopQuad(a-u,a+u,b+v,b-v);
-                int steps=Mathf.Max(1,Mathf.CeilToInt(Mathf.Abs(b.y-a.y)/.105f));
+                int steps=Mathf.Max(1,Mathf.CeilToInt(Mathf.Abs(b.y-a.y)/.12f));
                 for(int k=0;k<steps;k++)
                 {
-                    float x=(float)k/steps,y=(float)(k+1)/steps;
-                    var l=Vector3.Lerp(a-u,b-v,x);var r=Vector3.Lerp(a+u,b+v,x);
-                    var ll=Vector3.Lerp(a-u,b-v,y);var rr=Vector3.Lerp(a+u,b+v,y);
-                    float height=Mathf.Max((l.y+ll.y)*.5f,Mathf.Min(a.y,b.y))+.018f;
-                    l.y=r.y=ll.y=rr.y=height;
-                    paved.TopQuad(l,r,rr,ll);
-                    if(steps>1)
+                    float t0=(float)k/steps,t1=(k+1f)/steps;
+                    var l=Vector3.Lerp(a-u,b-v,t0);var r=Vector3.Lerp(a+u,b+v,t0);
+                    var ll=Vector3.Lerp(a-u,b-v,t1);var rr=Vector3.Lerp(a+u,b+v,t1);
+                    var bottomL=l-Vector3.up*.27f;var bottomR=r-Vector3.up*.27f;
+                    var bottomLL=ll-Vector3.up*.27f;var bottomRR=rr-Vector3.up*.27f;
+                    if(onFoundation)
                     {
-                        var toe=b.y>a.y?l:ll;var end=b.y>a.y?r:rr;
-                        front.Quad(toe-Vector3.up*.108f,toe,end,end-Vector3.up*.108f);
+                        bottomL.y=bottomR.y=Mathf.Min(bottomL.y,-.09f);
+                        bottomLL.y=bottomRR.y=Mathf.Min(bottomLL.y,-.09f);
                     }
+                    float top=(l.y+ll.y)*.5f+.015f;
+                    l.y=r.y=ll.y=rr.y=top;
+                    if(Mathf.Abs(b.y-a.y)>.001f)
+                    {
+                        // Cada huella es una hilada de bloques completos. La junta y la
+                        // caliza son coplanares; desde arriba no flotan cintas sobre la grada.
+                        int blocks=Mathf.Max(2,Mathf.RoundToInt(walk.ancho/.53f));
+                        float previous=0;
+                        for(int stone=0;stone<blocks;stone++)
+                        {
+                            float end=stone==blocks-1?1f:(stone+1f+(course%2==0?.18f:-.18f))/blocks;
+                            float shoulder=stone==blocks-1?end:end-.010f/walk.ancho;
+                            var block=stoneTreads[(course+stone*2)%stoneTreads.Length];
+                            block.TopQuad(Vector3.Lerp(l,r,previous),Vector3.Lerp(l,r,shoulder),
+                                          Vector3.Lerp(ll,rr,shoulder),Vector3.Lerp(ll,rr,previous));
+                            if(shoulder<end)front.TopQuad(Vector3.Lerp(l,r,shoulder),Vector3.Lerp(l,r,end),
+                                                         Vector3.Lerp(ll,rr,end),Vector3.Lerp(ll,rr,shoulder));
+                            previous=end;
+                        }
+                        course++;
+                    }
+                    else paved.TopQuad(l,r,rr,ll);
+                    if(Mathf.Abs(top-lastHeight)>.0005f)
+                    {
+                        Vector3 rise=Vector3.up*(top-lastHeight);
+                        front.Quad(l-rise,l,r,r-rise);
+                    }
+                    structure.Quad(bottomL,l,ll,bottomLL);
+                    structure.Quad(bottomRR,rr,r,bottomR);
+                    // Canto y intradós continuos en las gradas sobre los canales.
+                    structure.Quad(bottomL,bottomLL,bottomRR,bottomR);
+                    if(i==0 && k==0)structure.Quad(bottomR,r,l,bottomL);
+                    if(i==pts.Length-2 && k==steps-1)structure.Quad(bottomLL,ll,rr,bottomRR);
+                    lastHeight=top;
                 }
                 if(walk.nombre.Contains("Puente"))
                 {
-                    // La doble arcada de Blender cubre hasta el 41 % del cuarto tramo.
                     float cut=0f;
                     if(walk.nombre=="Puente de los estandartes" && subPieces.ContainsKey("Puente_De_Dos_Ojos"))
                         cut=i<3?1f:i==3?.41f:0f;
@@ -306,7 +350,28 @@ namespace ElBosque.EditorTools
             paved.Save(walk.nombre+" - losas",group,SubFloor);
             front.Save(walk.nombre+" - alzados",group,SubWall);
             arches.Save(walk.nombre+" - roscas",group,SubCap);
+            string[] colors={"e7dbe7","dfd0e1","eddfed"};
+            for(int i=0;i<stoneTreads.Length;i++)
+                stoneTreads[i].Save(walk.nombre+" - huellas de caliza "+i,group,
+                    SubMat("Bloques de la escalera "+i,colors[i],"Sillería de las galerías",.46f));
+            structure.Save(walk.nombre+" - bóveda y zancas",group,SubWall);
             ramp.Save(walk.nombre+" - firme",group,null,true);
+        }
+
+        static Vector3[] SubWalkSides(Vector3[] pts,float width)
+        {
+            var sides=new Vector3[pts.Length];
+            for(int i=0;i<pts.Length;i++)
+            {
+                Vector3 incoming=pts[i]-pts[Mathf.Max(0,i-1)],outgoing=pts[Mathf.Min(pts.Length-1,i+1)]-pts[i];
+                incoming.y=outgoing.y=0;
+                if(i==0)incoming=outgoing;
+                if(i==pts.Length-1)outgoing=incoming;
+                var dir=(incoming.normalized+outgoing.normalized).normalized;
+                float half=width*.5f/Mathf.Max(.70f,Vector3.Dot(dir,incoming.normalized));
+                sides[i]=Vector3.Cross(dir,Vector3.up)*half;
+            }
+            return sides;
         }
     }
 }

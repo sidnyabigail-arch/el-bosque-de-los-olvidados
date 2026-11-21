@@ -20,6 +20,7 @@ namespace ElBosque.EditorTools
                          new Vector3(40,-3.81f,55),new Vector3(40,-3.81f,-31));
             pool.Save("Aguas subterráneas",group,water);
             SubCave(world);
+            SubVaultEnvelope(world);
             SubBedrock(world);
             SubMosaic(world);
             if(art)SubStreamShelves(group);
@@ -56,14 +57,14 @@ namespace ElBosque.EditorTools
                ("Pedestal_De_Lectura_C",1410,541,2.4f),("Mesa_De_Pergaminos",1119,551,2.4f),
                ("Porton_De_Raices",1379,154,3.6f),("Pozo_De_Acceso",145,715,0),
                ("Casa_De_Teja",428,294,1.4f),("Farol_Colgante",240,706,2.38f),("Casa_De_La_Fotografia",296,361,1.4f),("Casa_Eco_A",450,508,.55f),("Casa_Eco_B",885,180,2.7f),
-               ("Mesa_De_La_Emulsion",322,372,1.4f),("Relieve_Evacuacion",573,231,2.7f),
-               ("Relieve_Reparacion",624,227,2.7f),("Relieve_Despedida",673,218,2.7f),
+               ("Mesa_De_La_Emulsion",322,372,1.4f),("Relieve_Evacuacion",549,235,2.7f),
+               ("Relieve_Reparacion",636,225,2.7f),("Relieve_Despedida",673,218,2.7f),
                ("Orden_De_Retencion",719,219,2.7f),("Mordaza_De_Nara",726,163,3.6f),("Taller_De_Nara",748,162,3.6f),("Archivo_De_Piedra",622,211,2.7f)
             };
             foreach(var q in objects)
             {
                 var go=SubPlace(town,q.id,q.x,q.y,q.h);
-                if(q.id.StartsWith("Casa_Eco") || q.id=="Farol_Colgante" || q.id=="Armilar_Del_Lector" || q.id=="Alfombra_Del_Mercado" || q.id=="Pozo_De_Acceso")continue;
+                if(q.id.StartsWith("Casa_Eco") || q.id=="Farol_Colgante" || q.id=="Armilar_Del_Lector" || q.id=="Alfombra_Del_Mercado")continue;
                 go.AddComponent<MeshCollider>().sharedMesh=go.GetComponent<MeshFilter>().sharedMesh;
             }
             foreach(var site in new (int x,int y,float h,float rotation)[]{(703,363,2.55f,0),(529,352,2.5f,-22),(1215,640,3.00f,-15),(853,569,1.65f,-10)})
@@ -92,8 +93,8 @@ namespace ElBosque.EditorTools
             SubInspect(town,"soporte de la cinta",1004,324,1.4f,"Una ranura junto a la puerta conserva fibras violetas. Desde aquí se puede reparar la conexión del refugio.");
             SubInspect(town,"placa del retorno",411,899,0,"El signo de este pozo coincide con el de la plaza de Valdara. El camino de regreso está marcado.");
             SubInspect(town,"fotografía del archivo",322,388,1.4f,"La superficie de esta copia pulsa al mismo ritmo que la raíz. El retrato exterior de Alma y Nara sirve de referencia.");
-            SubInspect(town,"placa de evacuación",573,247,2.7f,"La inscripción registra a las familias que el guardián condujo a un refugio durante la Noche Sin Cielo.");
-            SubInspect(town,"placa de reparación",624,245,2.7f,"El guardián sostuvo el arco mientras los refugiados reconstruían el camino. El registro antiguo conserva sus nombres.");
+            SubInspect(town,"placa de evacuación",549,251,2.7f,"La inscripción registra a las familias que el guardián condujo a un refugio durante la Noche Sin Cielo.");
+            SubInspect(town,"placa de reparación",636,243,2.7f,"El guardián sostuvo el arco mientras los refugiados reconstruían el camino. El registro antiguo conserva sus nombres.");
             SubInspect(town,"placa de despedida",673,235,2.7f,"El relieve muestra a una familia cruzando la frontera. La orden antigua permitía su partida.");
             SubInspect(town,"orden reciente de retención",719,233,2.7f,"El sello todavía conserva su brillo. La orden nueva dice «retención» y «corrección». Las tres placas antiguas cuentan lo que el guardián hacía antes de esa orden.");
             SubInspect(town,"herramienta de Nara",726,175,3.6f,"Una mordaza rota interrumpe el registro del taller. La otra mitad conserva la marca de la campanera.");
@@ -298,7 +299,7 @@ namespace ElBosque.EditorTools
                 (201,264,3.6f,"RaizBlanca_A",0),(335,728,0,"RaizBlanca_B",0),
                 (654,1115,-3.65f,"RaizBlanca_B",24),(1075,137,3.2f,"RaizBlanca_A",12),
                 (1482,209,3.6f,"RaizBlanca_C",0),(1474,710,-.8f,"RaizBlanca_B",-25),
-                (802,341,1.4f,"CascadaEscalonada_A",0),(1320,839,-2.1f,"CascadaEscalonada_A",0)})
+                (802,310,-.02f,"CascadaEscalonada_A",0),(1320,839,-2.1f,"CascadaEscalonada_A",0)})
             {
                 var item=SubPlace(group,p.piece,p.x,p.y,p.h,p.angle);
                 if(p.piece=="CascadaEscalonada_A" && p.x==802)
@@ -318,7 +319,7 @@ namespace ElBosque.EditorTools
                 rock.transform.position-=Vector3.up*b.max.y;
             }
             foreach(var crest in new (int x,int y,float h)[]{(81,162,3.6f),(40,283,2.2f),(48,783,-.1f),
-                (1530,607,.5f),(1511,967,-1.6f),(1010,206,2.2f),(1117,73,3.6f),(727,37,3.8f)})
+                (1710,607,.5f),(1511,967,-1.6f),(1010,206,2.2f),(1117,73,3.6f),(727,37,3.8f)})
                 SubPlace(group,"RocaCavernosa_A",crest.x,crest.y,crest.h,rng.Next(360));
             SubPlace(group,"SetaBioluminiscente_A",162,994,0);
             SubPlace(group,"SetaBioluminiscente_B",1438,793,-.8f);

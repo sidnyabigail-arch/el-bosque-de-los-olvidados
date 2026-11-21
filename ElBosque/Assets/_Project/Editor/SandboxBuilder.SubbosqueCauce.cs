@@ -1,10 +1,24 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
+        // El borde lejano de la cueva necesita menos muestras. En las márgenes
+        // transitadas la rejilla fina conserva el contacto entre agua y orilla.
+        static List<float> SubBedAxis(float min,float max,float startDetail,float endDetail)
+        {
+            var positions=new List<float>{min};
+            while(positions[positions.Count-1]<max)
+            {
+                float last=positions[positions.Count-1];
+                float outside=Mathf.Max(startDetail-last,last-endDetail,0);
+                float step=Mathf.Lerp(.32f,.90f,Mathf.SmoothStep(0,1,outside/3));
+                positions.Add(Mathf.Min(max,last+step));
+            }
+            return positions;
+        }
         static void SubBedrock(Transform root)
         {
             // Se hunde el lecho solamente bajo las tres arterias azules medidas.
@@ -16,13 +30,16 @@ namespace ElBosque.EditorTools
                 new[]{Point(182,448),Point(279,473),Point(412,491),Point(522,468),Point(595,463),Point(649,482)},
                 new[]{Point(901,591),Point(830,665),Point(881,737),Point(1032,787),Point(1197,823),Point(1325,842)}
             };
-            const int nx=95,nz=120;const float unit=.61f;
+            var xs=SubBedAxis(-29,29,-9,10);
+            var zs=SubBedAxis(-32,41,-22,18);
+            int nx=xs.Count,nz=zs.Count;
+            var beds=SubStreams(true);
             var grid=new Vector3[nx,nz];
             var rng=new System.Random(11185);
             Vector2 XZ(Vector3 v)=>new Vector2(v.x,v.z);
             for(int j=0;j<nz;j++)for(int i=0;i<nx;i++)
             {
-                var p=new Vector2(-29+i*unit+((float)rng.NextDouble()-.5f)*.29f,-32+j*unit+((float)rng.NextDouble()-.5f)*.29f);
+                var p=new Vector2(xs[i]+((float)rng.NextDouble()-.5f)*.15f,zs[j]+((float)rng.NextDouble()-.5f)*.15f);
                 float dist=999;
                 foreach(var channel in streams)for(int k=1;k<channel.Length;k++)
                 {
@@ -34,7 +51,8 @@ namespace ElBosque.EditorTools
                 float layer=Mathf.PerlinNoise(p.x*.20f+11,p.y*.21f+93);
                 float outer=Mathf.SmoothStep(0,1,Mathf.InverseLerp(17,25,Mathf.Abs(p.x+2)))+
                             Mathf.SmoothStep(0,1,Mathf.InverseLerp(21,36,p.y));
-                grid[i,j]=new Vector3(p.x,waterHeight-.68f+shelf*(1.8f+1.34f*layer)+outer*(5+3.8f*layer),p.y);
+                float bank=waterHeight-.68f+shelf*(1.8f+1.34f*layer)+outer*(5+3.8f*layer);
+                grid[i,j]=new Vector3(p.x,SubStreamBed(p,bank,beds,layer),p.y);
             }
             var surfaces=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
             for(int j=0;j<nz-1;j++)for(int i=0;i<nx-1;i++)

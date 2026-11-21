@@ -20,7 +20,7 @@ namespace ElBosque.EditorTools
             public int x,z;
         }
         static readonly (string name,int px,int py,float level)[] Goals={
-            ("Escalera interior del pozo",145,790,1.18f),("Mercado",589,816,0),("Pilón",853,790,0),
+            ("Umbral interior del pozo",102,757,1.18f),("Balcón del archivo",645,155,4.32f),("Escalera del pozo",145,790,1.18f),("Mercado",589,816,0),("Pilón",853,790,0),
             ("Mosaico de la calle media",924,459,1.4f),("Refugio oriental",1040,328,1.4f),
             ("Lector de los tres testimonios",1345,558,2.4f),("Casa de la fotografía",310,384,1.4f),
             ("Calle de las copias",434,494,.55f),("Archivo histórico",629,221,2.7f),
@@ -30,12 +30,89 @@ namespace ElBosque.EditorTools
         {
             if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="Subbosque")throw new InvalidOperationException("Abre la escena Subbosque");
             Physics.SyncTransforms();
+            string traversals=WalkStairs(out var walked);
             var cat=UnityEngine.Object.FindAnyObjectByType<CharacterController>();
             bool was=cat.enabled;cat.enabled=false;
-            try{return Measure(path,cat.transform.position);}
+            string grid;
+            try{grid=Measure(path,cat.transform.position,walked);}
             finally{cat.enabled=was;}
+            return grid+"\n"+traversals;
         }
-        static string Measure(string path,Vector3 spawn)
+        // Prueba la línea central en ambos sentidos. Un camino alternativo nunca
+        // puede hacer aprobar unas escaleras cortadas o encerradas por un peto.
+        public static string WalkStairs()=>WalkStairs(out _);
+        static string WalkStairs(out List<(Vector3 a,Vector3 b,float length)> walked)
+        {
+            walked=new List<(Vector3 a,Vector3 b,float length)>();
+            var cat=UnityEngine.Object.FindAnyObjectByType<CharacterController>();
+            var report=new StringBuilder();
+            int passed=0, attempts=0;
+            bool enabled=cat.enabled;
+            var runner=new GameObject("Prueba temporal de escaleras");
+            var control=runner.AddComponent<CharacterController>();
+            control.height=cat.height;control.radius=cat.radius;control.center=cat.center;
+            control.stepOffset=cat.stepOffset;control.slopeLimit=cat.slopeLimit;
+            control.skinWidth=cat.skinWidth;control.minMoveDistance=cat.minMoveDistance;
+            cat.enabled=false;
+            try
+            {
+                foreach(var line in SandboxBuilder.SubWalkLines())
+                {
+                    string Pass(Vector3[] points)
+                    {
+                        attempts++;
+                        control.enabled=false;
+                        runner.transform.position=points[0]+Vector3.up*.06f;
+                        control.enabled=true;
+                        Physics.SyncTransforms();
+                        for(int j=0;j<12;j++)control.Move(Vector3.down*.027f);
+                        for(int seg=1;seg<points.Length;seg++)
+                        {
+                            Vector3 a=points[seg-1],b=points[seg],dir=b-a;dir.y=0;
+                            int steps=Mathf.Max(1,Mathf.CeilToInt(dir.magnitude/.035f));
+                            for(int i=1;i<=steps;i++)
+                            {
+                                var want=Vector3.Lerp(a,b,(float)i/steps);
+                                Vector3 delta=want-runner.transform.position;delta.y=0;
+                                var before=runner.transform.position;
+                                // El motor reduce la velocidad efectiva al subir. Dale tiempo a alcanzar
+                                // cada punto, pero nunca teletransportes la cápsula al siguiente escalón.
+                                for(int tick=0;tick<8;tick++)
+                                {
+                                    control.Move(Vector3.ClampMagnitude(delta,.060f)+Vector3.down*.028f);
+                                    delta=want-runner.transform.position;delta.y=0;
+                                    if(delta.sqrMagnitude<.012f*.012f)break;
+                                }
+                                var pos=runner.transform.position;
+                                float horizontal=Vector2.Distance(new Vector2(pos.x,pos.z),new Vector2(want.x,want.z));
+                                if(horizontal>.19f||Mathf.Abs(pos.y-want.y)>.26f)
+                                {
+                                    var obstacle=Physics.SphereCastAll(before+Vector3.up*.29f,.16f,dir.normalized,.31f,~0,QueryTriggerInteraction.Ignore)
+                                        .Where(hit=>hit.collider!=control).Select(h=>h.collider.name).Distinct();
+                                    var around=Physics.OverlapCapsule(want+Vector3.up*.24f,want+Vector3.up*.72f,.225f,~0,QueryTriggerInteraction.Ignore).Where(c=>c!=control).Select(c=>c.name+"@"+c.transform.position.ToString("F2"));
+                                    return $"corte en tramo {seg}, {i}/{steps}, pies {pos:F2}, destino {want:F2}, contacto {string.Join("/",obstacle)} / cerca {string.Join(" ",around)}";
+                                }
+                            }
+                        }
+                        if(!control.isGrounded)return "sin apoyo al llegar a "+runner.transform.position.ToString("F2");
+                        passed++;return "sí";
+                    }
+                    var forward=Pass(line.points);var reverse=Pass(line.points.Reverse().ToArray());
+                    report.AppendLine($"{line.name}: ida {forward}; vuelta {reverse}.");
+                    if(forward=="sí" && reverse=="sí")
+                    {
+                        float length=0;
+                        for(int i=1;i<line.points.Length;i++)length+=Vector3.Distance(line.points[i-1],line.points[i]);
+                        walked.Add((line.points.First(),line.points.Last(),length));
+                    }
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(runner);cat.enabled=enabled;Physics.SyncTransforms();}
+            report.Append($"Recorridos directos con CharacterController: {passed}/{attempts}");
+            return report.ToString();
+        }
+
+        static string Measure(string path,Vector3 spawn,List<(Vector3 a,Vector3 b,float length)> walked)
         {
             var cells=new List<Node>[CountX,CountZ];var all=new List<Node>();var hits=new RaycastHit[32];
             for(int z=0;z<CountZ;z++)for(int x=0;x<CountX;x++)
@@ -54,11 +131,27 @@ namespace ElBosque.EditorTools
             }
             if(all.Count==0)throw new InvalidOperationException("No se encontró suelo");
             var entryPoint=all.OrderBy(n=>(n.position-spawn).sqrMagnitude).First();
+            // La celda de 22 cm no siempre cabe en el giro de un pasillo de 48 cm.
+            // Unir los extremos sólo cuando la cápsula real completó todo el recorrido
+            // de ida y de vuelta. Los dos extremos aún deben pisar la malla de suelo.
+            var corridors=new Dictionary<Node,List<(Node end,float length)>>();
+            Node Snap(Vector3 p)=>all.Where(n=>Mathf.Abs(n.position.y-p.y)<.15f && (n.position-p).sqrMagnitude<.23f*.23f)
+                .OrderBy(n=>(n.position-p).sqrMagnitude).FirstOrDefault();
+            foreach(var edge in walked)
+            {
+                var a=Snap(edge.a);var b=Snap(edge.b);if(a==null || b==null)continue;
+                if(!corridors.ContainsKey(a))corridors[a]=new List<(Node,float)>();
+                if(!corridors.ContainsKey(b))corridors[b]=new List<(Node,float)>();
+                corridors[a].Add((b,edge.length));corridors[b].Add((a,edge.length));
+            }
             var queue=new Queue<Node>();entryPoint.distance=0;queue.Enqueue(entryPoint);
             var directions=new[]{new Vector2Int(-1,0),new Vector2Int(1,0),new Vector2Int(0,-1),new Vector2Int(0,1)};
             while(queue.Count>0)
             {
                 var from=queue.Dequeue();
+                if(corridors.TryGetValue(from,out var links))
+                    foreach(var link in links)if(link.end.distance<0)
+                    {link.end.distance=from.distance+link.length;queue.Enqueue(link.end);}
                 foreach(var d in directions)
                 {
                     int x=from.x+d.x,z=from.z+d.y;if(x<0||z<0||x>=CountX||z>=CountZ||cells[x,z]==null)continue;

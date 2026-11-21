@@ -1,15 +1,33 @@
 Subbosque. Recorrido físico desde el pozo
-Escalera interior del pozo — 9.7 m
-Mercado — 9.5 m
-Pilón — 14.7 m
-Mosaico de la calle media — 41.1 m
-Refugio oriental — 49.4 m
-Lector de los tres testimonios — 34.7 m
-Casa de la fotografía — 66.8 m
-Calle de las copias — 72.9 m
-Archivo histórico — 64.6 m
-Escalera del taller — 69.6 m
-Portón del núcleo — 62.5 m
+Umbral interior del pozo — 9.2 m
+Balcón del archivo — 72.8 m
+Escalera del pozo — 11.9 m
+Mercado — 7.4 m
+Pilón — 13.5 m
+Mosaico de la calle media — 38.7 m
+Refugio oriental — 48.2 m
+Lector de los tres testimonios — 33.2 m
+Casa de la fotografía — 60.3 m
+Calle de las copias — 67.6 m
+Archivo histórico — 61.0 m
+Escalera del taller — 66.8 m
+Portón del núcleo — 59.0 m
 Celdas con salida al vacío: 0
 Portón cerrado: 3/3 recorridos frontales frenados; acceso por detrás: cerrado.
-Destinos alcanzables 11/11
+Destinos alcanzables 13/13
+Camino del desembarco al mercado: ida sí; vuelta sí.
+Grada del canal de la biblioteca: ida sí; vuelta sí.
+Ramal del mosaico al lector: ida sí; vuelta sí.
+Puente oriental del refugio: ida sí; vuelta sí.
+Puente de los estandartes: ida sí; vuelta sí.
+Grada de las casas repetidas: ida sí; vuelta sí.
+Subida al taller aislado: ida sí; vuelta sí.
+Puente alto del archivo: ida sí; vuelta sí.
+Última escalera de las raíces: ida sí; vuelta sí.
+Peldaños del campanario: ida sí; vuelta sí.
+Escalera del brocal del pozo: ida sí; vuelta sí.
+Escalera interior del archivo: ida sí; vuelta sí.
+Puerta de la biblioteca oeste: ida sí; vuelta sí.
+Galería y puerta oriental de la biblioteca: ida sí; vuelta sí.
+Puerta lateral del mercado: ida sí; vuelta sí.
+Recorridos directos con CharacterController: 30/30

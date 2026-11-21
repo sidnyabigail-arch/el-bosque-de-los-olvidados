@@ -112,7 +112,13 @@ def cubierta(p,base,alero,alto,quiebre,eco=False,variacion=0):
             for j in range(1,4):
                 u=lo+(hi-lo)*j/4;tramo(perfil(u,-.072),perfil(u,1.08),.017,'SB_EcoTrama')
             continue
-        p.hull(corners+[(x,h-.11,z) for x,h,z in corners],'SB_PizarraTeja')
+        # La tablazón acompaña el pequeño asiento longitudinal de la cubierta.
+        # Una cara única y plana enterraba las tejas en el centro del faldón.
+        for tramo_v in range(7):
+            a=-.075+1.155*tramo_v/7;z=-.075+1.155*(tramo_v+1)/7
+            paño=[perfil(lo,a),perfil(hi,a),perfil(hi,z),perfil(lo,z)]
+            p.hull([(x,h-.013,y) for x,h,y in paño]+[(x,h-.112,y) for x,h,y in paño],
+                   'SB_PizarraTeja')
         # Tejas con ancho variable y arranque desplazado media pieza en cada hilada.
         tejas=7
         for i in range(9):

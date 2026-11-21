@@ -17,7 +17,8 @@ namespace ElBosque.EditorTools
                     var ab=new Vector2(b.x-a.x,b.z-a.z);
                     var ap=new Vector2(p.x-a.x,p.z-a.z);
                     float t=Vector2.Dot(ap,ab)/Mathf.Max(.00001f,ab.sqrMagnitude);
-                    if(t<0 || t>1)continue;
+                    if((t<0 && i==1) || (t>1 && i==walk.puntos.Length-1))continue;
+                    t=Mathf.Clamp01(t);
                     float y=Mathf.Lerp(a.y,b.y,t);
                     if(Mathf.Abs(p.y-y)>.92f)continue;
                     if((ap-t*ab).sqrMagnitude<Mathf.Pow(walk.ancho*.5f+.035f,2))return true;
@@ -33,20 +34,16 @@ namespace ElBosque.EditorTools
             foreach(var terrace in plan.terrazas)
             {
                 var pts=terrace.puntos.Select(p=>p.World).ToArray();
-                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null);
+                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null,terrace.nombre);
             }
             foreach(var walk in plan.pasos)
             {
+                if(walk.nombre=="Escalera interior del archivo")continue; // Los muros y la balaustrada de la sala ya contienen la escalera.
                 var pts=walk.puntos.Select(p=>p.World).ToArray();
-                Vector3[] side=new Vector3[pts.Length];
-                for(int i=0;i<pts.Length;i++)
-                {
-                    var dir=pts[Mathf.Min(pts.Length-1,i+1)]-pts[Mathf.Max(0,i-1)];
-                    dir.y=0;side[i]=Vector3.Cross(dir.normalized,Vector3.up)*walk.ancho*.5f;
-                }
+                var side=SubWalkSides(pts,walk.ancho);
                 for(int i=0;i<pts.Length-1;i++)
                     foreach(float sign in new[]{-1f,1f})
-                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk);
+                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk,walk.nombre);
             }
             var sill=plan.terrazas.First(t=>t.nombre=="Umbral del Corazón Blanco");
             SubGateReturns(rails,stone,sill);
@@ -93,7 +90,7 @@ namespace ElBosque.EditorTools
             return Physics.RaycastAll(p+Vector3.up*.45f,Vector3.down,.9f,~0,QueryTriggerInteraction.Ignore)
                 .Any(hit=>hit.collider is MeshCollider && hit.normal.y>.58f && Mathf.Abs(hit.point.y-p.y)<.42f);
         }
-        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner)
+        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner,string nombre)
         {
             var dir=b-a;dir.y=0;
             var perp=Vector3.Cross(dir.normalized,Vector3.up);
@@ -104,7 +101,7 @@ namespace ElBosque.EditorTools
                 Vector3 p=Vector3.Lerp(a,b,(j+.5f)/n);
                 // Conservar el paso donde otra terraza o rampa llega a la misma altura.
                 Vector3 left=p+perp*.28f,right=p-perp*.28f;
-                bool crossing=SubCrossedByWalk(p,routes,owner) && SubFloorBesideRamp(left) && SubFloorBesideRamp(right);
+                bool crossing=SubCrossedByWalk(p,routes,owner) && (SubFloorBesideRamp(left) && SubFloorBesideRamp(right));
                 bool limit=j<n && !crossing && (!SubHasFloor(left) || !SubHasFloor(right));
                 if(limit && first<0)first=j;
                 if(limit || first<0)continue;
@@ -112,7 +109,7 @@ namespace ElBosque.EditorTools
                 float length=Vector3.Distance(l,r);
                 if(length<.14f)continue;
                 var mid=(l+r)*.5f;
-                var fence=Group("Límite de galería",parent).gameObject;
+                var fence=Group("Pretil · "+nombre,parent).gameObject;
                 Vector3 horizontal=r-l;horizontal.y=0;
                 fence.transform.SetPositionAndRotation(mid,Quaternion.LookRotation((r-l).normalized,Vector3.up));
                 var collider=fence.AddComponent<BoxCollider>();
