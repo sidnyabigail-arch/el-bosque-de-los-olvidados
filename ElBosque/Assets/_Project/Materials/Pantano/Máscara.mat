@@ -32,10 +32,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
-    - _HighlightBoost: 0.08
+    - _HighlightBoost: 0.015
     - _LightWrap: 0.54
     - _MapObjectSpace: 1
-    - _MapScale: 0.5
+    - _MapScale: 0.625
     - _PatchStrength: 0
     - _ShadeSoftness: 0.015
     - _ShadeThreshold: 0.04

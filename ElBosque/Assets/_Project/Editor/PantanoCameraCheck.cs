@@ -29,10 +29,10 @@ namespace ElBosque.EditorTools
             foreach (var marker in Markers)
             {
                 GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                box.name = "Caja 1m " + marker.name;
+                box.name = "Caja de escala " + marker.name;
                 box.transform.SetParent(markerRoot, false);
-                box.transform.localPosition = marker.point + Vector3.up * 0.5f;
-                box.transform.localScale = Vector3.one;
+                box.transform.localPosition = marker.point + Vector3.up * (0.5f / SandboxBuilder.PantanoMetersPerUnit);
+                box.transform.localScale = Vector3.one / SandboxBuilder.PantanoMetersPerUnit;
                 box.GetComponent<Renderer>().sharedMaterial = material;
             }
             string path = PantanoReview.Capture("../Art/PantanoOlvido/camara-cajas.png", 1536, 1024, true);

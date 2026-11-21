@@ -13,6 +13,8 @@ namespace ElBosque.EditorTools
         const string IsoOutput = "../Art/PantanoOlvido/unity-vista-iso.png";
         const float Focal = 4461f, Horizon = -877f, ConceptWidth = 1536f, ConceptHeight = 1024f;
 
+        static bool renderInicialPendiente = true;
+
         [MenuItem("El Bosque/Pantano: capturar vista del concepto")]
         public static void CaptureConcept() => Capture(ConceptOutput, 1536, 1024, concept: true);
 
@@ -24,8 +26,8 @@ namespace ElBosque.EditorTools
         {
             SceneView view = SceneView.lastActiveSceneView;
             if (view == null) return;
-            view.orthographic = false;
-            view.LookAt(SandboxBuilder.PantanoReviewFocus, Quaternion.identity, 42f);
+            view.orthographic = true;
+            view.LookAt(SandboxBuilder.PantanoReviewFocus, Quaternion.Euler(30f, 0f, 0f), 13f * SandboxBuilder.PantanoMetersPerUnit);
             view.Repaint();
         }
 
@@ -37,8 +39,8 @@ namespace ElBosque.EditorTools
             Vector3 savedPosition = go.transform.position;
             Quaternion savedRotation = go.transform.rotation;
             bool savedOrtho = camera.orthographic;
+            float savedSize = camera.orthographicSize;
             float savedFov = camera.fieldOfView;
-            Vector3 savedFocus = SandboxBuilder.PantanoReviewFocus;
             go.transform.SetPositionAndRotation(SandboxBuilder.PantanoReviewPosition, Quaternion.identity);
             camera.orthographic = false;
             camera.fieldOfView = 36f;
@@ -48,6 +50,15 @@ namespace ElBosque.EditorTools
             float top = -(area.yMin - Horizon) / Focal * n, bottom = -(area.yMax - Horizon) / Focal * n;
             camera.projectionMatrix = Matrix4x4.Frustum(left, right, bottom, top, n, f);
 
+            if (!concept)
+            {
+                camera.ResetProjectionMatrix();
+                camera.orthographic = true;
+                camera.orthographicSize = 11f * SandboxBuilder.PantanoMetersPerUnit;
+                Quaternion rotation = Quaternion.Euler(35f, 0f, 0f);
+                go.transform.SetPositionAndRotation((new Vector3(0f, .75f, 4.1f) - rotation * Vector3.forward * 46f) * SandboxBuilder.PantanoMetersPerUnit, rotation);
+            }
+            float previousInkWidth = Shader.GetGlobalFloat("_ElBosqueOutlinePixels");
             Shader.SetGlobalFloat("_ElBosqueOutlinePixels", Mathf.Max(1f, 1.5f * height / 1080f));
             var pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             float savedShadows = pipeline != null ? pipeline.shadowDistance : 0f;
@@ -57,6 +68,12 @@ namespace ElBosque.EditorTools
 
             var target = new RenderTexture(width, height, 24) { antiAliasing = 1 };
             camera.targetTexture = target;
+            // URP prepara las sombras y la iluminación en el primer render tras la recarga.
+            if (renderInicialPendiente)
+            {
+                camera.Render();
+                renderInicialPendiente = false;
+            }
             camera.Render();
             camera.targetTexture = null;
             RenderTexture.active = target;
@@ -65,10 +82,13 @@ namespace ElBosque.EditorTools
             image.Apply();
             RenderTexture.active = null;
             target.Release();
+            Object.DestroyImmediate(target);
 
+            Shader.SetGlobalFloat("_ElBosqueOutlinePixels", previousInkWidth);
             if (pipeline != null) pipeline.shadowDistance = savedShadows;
             camera.ResetProjectionMatrix();
             camera.orthographic = savedOrtho;
+            camera.orthographicSize = savedSize;
             camera.fieldOfView = savedFov;
             go.transform.SetPositionAndRotation(savedPosition, savedRotation);
             string full = Path.GetFullPath(Path.Combine(Application.dataPath, "..", path));

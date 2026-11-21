@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: "L\xE1mina del pantano"
+  m_Shader: {fileID: 4800000, guid: 5605f30d50111f67482a808f5575e1c7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BanksMap:
+        m_Texture: {fileID: 2800000, guid: 2c1b81d23a048c7e98cdf54b9b4bf2cb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushMap:
+        m_Texture: {fileID: 2800000, guid: 26c2a0b2c2e8b66979cf6246d7eeb075, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Clarity: 0.46
+    - _Foam: 0.18
+    - _LightAmount: 0.5
+    - _MetersPerUnit: 1.85
+    - _Scale: 1.55
+    - _ShallowAlpha: 0.83
+    - _Sparkle: 0.2
+    - _Speed: 0.3
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _DeepColor: {r: 0.14, g: 0.365, b: 0.415, a: 1}
+    - _LampInk: {r: 0.78, g: 0.54999995, b: 0.28999996, a: 1}
+    - _RippleColor: {r: 0.36, g: 0.69, b: 0.7, a: 1}
+    - _ShadeColor: {r: 0.2, g: 0.3, b: 0.38, a: 1}
+    - _ShadowInk: {r: 0.10499997, g: 0.18999997, b: 0.21499997, a: 1}
+    - _SkyColor: {r: 0.2, g: 0.44, b: 0.54, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

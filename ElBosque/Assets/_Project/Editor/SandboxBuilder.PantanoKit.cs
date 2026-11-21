@@ -39,17 +39,48 @@ namespace ElBosque.EditorTools
 
         static readonly Dictionary<string, PantanoMaterial> PantanoMaterials = new Dictionary<string, PantanoMaterial>
         {
-            ["MaderaPantano"] = PT("Madera húmeda", new Color(0.42f, 0.24f, 0.16f), "Madera"),
-            ["MaderaHumeda"] = PT("Madera oscura", new Color(0.28f, 0.16f, 0.13f), "Madera"),
-            ["MaderaClara"] = PT("Madera clara", new Color(0.58f, 0.34f, 0.19f), "MaderaClara"),
+            ["PizarraUmbria"] = PT("PizarraUmbria", new Color(0.278f, 0.271f, 0.325f), "PizarraUmbria", 1.25f),
+            ["PizarraMalva"] = PT("PizarraMalva", new Color(0.400f, 0.380f, 0.463f), "PizarraMalva", 1.25f),
+            ["PizarraLiquen"] = PT("PizarraLiquen", new Color(0.451f, 0.451f, 0.306f), "PizarraLiquen", 1.25f),
+            ["PenaSol"] = PT("PenaSol", new Color(.52f,.46f,.57f), "PizarraMalva", 0.88f),
+            ["PenaLateral"] = PT("PenaLateral", new Color(.36f,.34f,.46f), "Piedra", 1.13f),
+            ["PenaGrieta"] = PT("PenaGrieta", new Color(.23f,.21f,.30f)),
+            ["SedaMusgo"] = PT("SedaMusgo", new Color(.40f,.42f,.18f), "Musgo", 0.37f),
+            ["SedaLuz"] = PT("SedaLuz", new Color(.54f,.51f,.22f)),
+            ["EspumaVelada"] = PT("EspumaVelada", new Color(.38f,.63f,.67f)),
+            ["VerdeEnea"] = PT("VerdeEnea", new Color(.30f,.53f,.49f)),
+            ["FiloDeEnea"] = PT("FiloDeEnea", new Color(.59f,.64f,.39f)),
+            ["MascaraEsquisto"] = PT("Esquisto tallado", new Color(.44f, .39f, .47f)),
+            ["MascaraOcre"] = PT("Ocre tallado", new Color(.68f, .53f, .44f)),
+            ["IrisAzul"] = PT("IrisAzul", new Color(0.408f, 0.490f, 0.769f)),
+            ["IrisClaro"] = PT("IrisClaro", new Color(0.647f, 0.686f, 0.945f)),
+            ["LiquenDorado"] = PT("LiquenDorado", new Color(0.671f, 0.580f, 0.298f)),
+            ["TimoOliva"] = PT("TimoOliva", new Color(0.459f, 0.502f, 0.278f)),
+            ["TimoSombra"] = PT("TimoSombra", new Color(0.294f, 0.322f, 0.216f)),
+            ["TimoMarfil"] = PT("TimoMarfil", new Color(0.824f, 0.749f, 0.647f)),
+            ["TimoCuero"] = PT("TimoCuero", new Color(0.471f, 0.329f, 0.251f)),
+            ["TimoLente"] = PT("TimoLente", new Color(0.549f, 0.682f, 0.725f)),
+            ["TimoOjo"] = PT("TimoOjo", new Color(0.153f, 0.129f, 0.165f)),
+            ["LosaCoro"] = PT("LosaCoro", new Color(0.596f, 0.510f, 0.529f), "LosaCoro", 1.6f),
+            ["SillarCoro"] = PT("SillarCoro", new Color(0.471f, 0.443f, 0.510f), "SillarCoro", 1.6f),
+            ["ArgamasaHito"] = PT("ArgamasaHito", new Color(0.267f, 0.243f, 0.286f)),
+            ["PiedraCalida"] = PT("PiedraCalida", new Color(0.655f, 0.525f, 0.447f), "PiedraCalida", 1.6f),
+            ["TelaCiruela"] = PT("TelaCiruela", new Color(0.400f, 0.259f, 0.322f), "TelaCiruela", 1.6f),
+            ["TelaBrezo"] = PT("TelaBrezo", new Color(0.569f, 0.353f, 0.412f), "TelaBrezo", 1.6f),
+            ["LozaTe"] = PT("LozaTe", new Color(0.792f, 0.714f, 0.584f)),
+            ["EspumaPantano"] = PT("EspumaPantano", new Color(0.639f, 0.824f, 0.816f)),
+            ["Cuerda"] = PT("Cuerda", new Color(0.561f, 0.459f, 0.376f)),
+            ["Musgo"] = PT("Musgo", new Color(0.451f, 0.451f, 0.282f), "Musgo", 1.2f),
+            ["MaderaPantano"] = PT("Madera húmeda", new Color(0.42f, 0.24f, 0.16f), "Madera", 1.6f),
+            ["MaderaHumeda"] = PT("Madera oscura", new Color(0.28f, 0.16f, 0.13f), "MaderaOscura", 1.6f),
+            ["MaderaClara"] = PT("Madera clara", new Color(0.58f, 0.34f, 0.19f), "MaderaClara", 1.6f),
             ["CuerdaPantano"] = PT("Cuerda", new Color(0.40f, 0.29f, 0.20f)),
             ["MetalPantano"] = PT("Metal gris", new Color(0.22f, 0.27f, 0.30f)),
             ["MetalOxido"] = PT("Metal oxidado", new Color(0.45f, 0.25f, 0.16f)),
-            ["PiedraPantano"] = PT("Piedra azul", new Color(0.36f, 0.40f, 0.48f), "Piedra"),
-            ["PiedraMusgo"] = PT("Piedra con musgo", new Color(0.38f, 0.47f, 0.39f), "Musgo"),
-            ["PiedraMusgo"] = PT("Piedra con musgo", new Color(0.38f, 0.47f, 0.39f), "Musgo"),
-            ["MusgoPantano"] = PT("Musgo", new Color(0.35f, 0.46f, 0.28f), "Musgo"),
-            ["RaizVoz"] = PT("Raíz blanca", new Color(0.74f, 0.71f, 0.65f), "Raiz"),
+            ["PiedraPantano"] = PT("Piedra azul", new Color(0.36f, 0.40f, 0.48f), "Piedra", 1.6f),
+            ["PiedraMusgo"] = PT("Piedra con musgo", new Color(0.38f, 0.47f, 0.39f), "Musgo", 1.2f),
+            ["MusgoPantano"] = PT("Musgo", new Color(0.35f, 0.46f, 0.28f), "Musgo", 1.2f),
+            ["RaizVoz"] = PT("Raíz blanca", new Color(0.74f, 0.71f, 0.65f), "Raiz", 1.6f),
             ["CortezaPantano"] = PLeaf("Corteza oscura", new Color(0.25f, 0.16f, 0.15f), "Corteza", PantanoWind.Tree),
             ["HojaVioleta"] = PLeaf("Hojas violetas", new Color(0.42f, 0.34f, 0.56f), null, PantanoWind.Tree),
             ["HojaVioletaLuz"] = PLeaf("Hojas violetas claras", new Color(0.64f, 0.52f, 0.78f), null, PantanoWind.Tree),
@@ -58,20 +89,24 @@ namespace ElBosque.EditorTools
             ["HojaAzul"] = PLeaf("Hojas azules", new Color(0.29f, 0.42f, 0.49f), null, PantanoWind.Tree),
             ["JuncoPantano"] = PLeaf("Juncos", new Color(0.34f, 0.50f, 0.50f), "Juncos", PantanoWind.Plant),
             ["CabezaJunco"] = PT("Cabezas de junco", new Color(0.48f, 0.27f, 0.16f), "Madera"),
-            ["NenufarPantano"] = PLeaf("Nenúfar", new Color(0.32f, 0.53f, 0.42f), null, PantanoWind.Plant),
+            ["NenufarSumergido"] = PT("Hoja vieja sumergida", new Color(.408f,.404f,.267f)),
+            ["NenufarMostaza"] = PT("Nenúfar moteado", new Color(.561f,.545f,.329f)),
+            ["NenufarNervio"] = PT("Nervio del nenúfar", new Color(.725f,.682f,.467f)),
+            ["NenufarMalva"] = PT("Envés del nenúfar", new Color(.471f,.400f,.455f)),
+            ["NenufarPantano"] = PLeaf("Nenúfar", new Color(.545f,.584f,.424f), null, PantanoWind.Plant),
             ["LotoPantano"] = PLeaf("Loto", new Color(0.78f, 0.52f, 0.76f), null, PantanoWind.Plant),
             ["LotoClaro"] = PLeaf("Loto claro", new Color(0.95f, 0.78f, 0.82f), null, PantanoWind.Plant),
-            ["LotoCentro"] = PGlow("Centro de loto", new Color(0.95f, 0.70f, 0.22f), 0.20f),
+            ["LotoCentro"] = PGlow("Centro de loto", new Color(.957f,.741f,.498f), .07f),
             ["CajaPantano"] = PT("Cajas", new Color(0.46f, 0.28f, 0.17f), "Madera"),
-            ["PinturaRoja"] = PT("Tela granate", new Color(0.48f, 0.18f, 0.20f)),
+            ["PinturaRoja"] = PT("Tela granate", new Color(0.48f, 0.18f, 0.20f), "TelaCiruela", 1.6f),
             ["FangoPantano"] = PT("Fango", new Color(0.16f, 0.24f, 0.24f), "Fango"),
             ["TierraIsla"] = PT("Tierra de isla", new Color(0.32f, 0.29f, 0.22f), "TierraIsla", 4f, false),
-            ["MascaraPantano"] = PT("Máscara", new Color(0.52f, 0.48f, 0.56f), "Mascara"),
+            ["MascaraPantano"] = PT("Máscara", new Color(0.52f, 0.48f, 0.56f), "Mascara", 1.6f),
             ["MascaraTrazo"] = PT("Trazo de máscara", new Color(0.20f, 0.14f, 0.16f)),
             ["OroPantano"] = PGlow("Oro del pantano", new Color(0.78f, 0.50f, 0.18f), 0.35f),
             ["MascaraLuz"] = PGlow("Relieve de máscara", new Color(0.54f, 0.70f, 0.76f), 0.25f),
             ["VidrioPantano"] = PT("Vidrio del laboratorio", new Color(0.34f, 0.64f, 0.72f)),
-            ["LuzPantano"] = PGlow("Farol ámbar", new Color(1.15f, 0.43f, 0.08f), 1.1f),
+            ["LuzPantano"] = PGlow("Farol ámbar", new Color(1.14f, .47f, .12f), 1.53f),
             ["LuzFriaPantano"] = PGlow("Bobina fría", new Color(0.32f, 0.75f, 1.05f), 1.1f),
             ["AguaPantano"] = PT("Agua", new Color(0.10f, 0.37f, 0.45f)),
         };
@@ -85,16 +120,20 @@ namespace ElBosque.EditorTools
             pantanoPieces = new Dictionary<string, (Mesh, Material[])>();
             pantanoMaterialCache.Clear();
             pantanoMissing.Clear();
-            if (!AssetDatabase.IsValidFolder(PantanoModelFolder)) return;
-            foreach (string guid in AssetDatabase.FindAssets("t:Model", new[] { PantanoModelFolder }))
+            foreach (string kit in new[] { "Embarcadero", "Hitos", "Ribera", "Estribos", "Timo", "Bajios", "Lotera", "Tocones", "Cauce" })
             {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string path = $"{PantanoModelFolder}/Pantano_{kit}.fbx";
+                if (!File.Exists(path)) throw new FileNotFoundException("Falta integrar un kit del Pantano", path);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
                 GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (model == null) continue;
+                if (model == null) throw new InvalidDataException("Unity no pudo importar " + path);
                 foreach (MeshFilter filter in model.GetComponentsInChildren<MeshFilter>(true))
                 {
-                    if (filter.sharedMesh == null || pantanoPieces.ContainsKey(filter.name)) continue;
-                    pantanoPieces[filter.name] = (filter.sharedMesh, filter.GetComponent<MeshRenderer>().sharedMaterials);
+                    if (!filter.sharedMesh) continue;
+                    // Unity llama al objeto raíz como al FBX cuando contiene una sola malla (Timo).
+                    string key = filter.transform == model.transform ? filter.sharedMesh.name : filter.name;
+                    if (pantanoPieces.ContainsKey(key)) throw new InvalidDataException("Pieza repetida: " + key);
+                    pantanoPieces[key] = (filter.sharedMesh, filter.GetComponent<MeshRenderer>().sharedMaterials);
                 }
             }
         }
@@ -121,33 +160,32 @@ namespace ElBosque.EditorTools
         static Material PMat(string key)
         {
             if (pantanoMaterialCache.TryGetValue(key, out Material cached) && cached != null) return cached;
-            if (key == "VidrioPantano")
+            if (key == "VidrioPantano" || key == "CristalPincelada")
             {
-                Material glass = new Material(Shader.Find("ElBosque/Cristal"));
-                glass.SetColor("_BaseColor", new Color(0.28f, 0.58f, 0.68f, 1f));
-                glass.SetFloat("_Alpha", 0.08f);
-                glass.SetFloat("_EdgeAlpha", 0.30f);
-                glass.SetColor("_GlowColor", new Color(0.18f, 0.64f, 0.84f, 1f));
-                glass.SetFloat("_Glow", 0.35f);
+                bool brush = key == "CristalPincelada";
+                Material glass = PantanoSpecial(brush ? "Luz sobre el vidrio" : "Cristal del humedal", "ElBosque/Cristal");
+                glass.SetColor("_BaseColor", brush ? new Color(.55f,.64f,.68f) : new Color(.29f,.33f,.42f));
+                glass.SetFloat("_Alpha", brush ? .32f : .12f);
+                glass.SetFloat("_EdgeAlpha", brush ? .32f : .24f);
+                glass.SetColor("_GlowColor", new Color(.8f, .55f, .32f));
+                glass.SetFloat("_Glow", .055f);
+                glass.SetFloat("_Streaks", .04f);
                 pantanoMaterialCache[key] = glass;
                 return glass;
             }
             if (key == "AguaPantano")
             {
-                Material water = new Material(Shader.Find("ElBosque/Estanque"));
-                water.SetColor("_BaseColor", new Color(0.08f, 0.39f, 0.46f));
-                water.SetColor("_DeepColor", new Color(0.025f, 0.13f, 0.18f));
-                water.SetColor("_RippleColor", new Color(0.36f, 0.69f, 0.70f));
-                water.SetColor("_SkyColor", new Color(0.20f, 0.44f, 0.54f));
-                water.SetColor("_ShadeColor", new Color(0.20f, 0.30f, 0.38f));
-                water.SetFloat("_Speed", 0.30f);
-                water.SetFloat("_Scale", 0.65f);
-                water.SetFloat("_Sparkle", 0.20f);
+                AssetDatabase.ImportAsset(Root + "/Shaders/AguaPantano.shader", ImportAssetOptions.ForceSynchronousImport);
+                Material water = PantanoSpecial("Lámina del pantano", "ElBosque/Pantano/AguaPintada");
+                water.SetTexture("_BrushMap", PantanoTexture("PinceladasAgua"));
+                water.SetTexture("_BanksMap", PantanoTexture("VeladurasAgua"));
+                water.SetColor("_BaseColor", Color.white);
+                water.SetFloat("_MetersPerUnit", PantanoMetersPerUnit);
                 pantanoMaterialCache[key] = water;
                 return water;
             }
             if (!PantanoMaterials.TryGetValue(key, out PantanoMaterial spec))
-                spec = PT(key, Color.magenta);
+                throw new System.ArgumentException($"Material de Pantano sin traducir: {key}");
             if (!AssetDatabase.IsValidFolder(PantanoMaterialFolder)) AssetDatabase.CreateFolder(Root + "/Materials", "Pantano");
             string path = $"{PantanoMaterialFolder}/{spec.Name}.mat";
             Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -163,7 +201,7 @@ namespace ElBosque.EditorTools
             material.SetFloat("_MapObjectSpace", spec.ObjectSpace ? 1f : 0f);
             material.SetFloat("_TileShuffle", spec.Shuffle ? 1f : 0f);
             material.SetColor("_ShadeColor", spec.Shade);
-            material.SetFloat("_HighlightBoost", 0.08f);
+            material.SetFloat("_HighlightBoost", .015f);
             material.SetFloat("_ShadeThreshold", 0.04f);
             material.SetFloat("_LightWrap", 0.54f);
             material.SetColor("_EmissionColor", spec.Emission > 0f ? spec.Color * spec.Emission : Color.black);
@@ -179,17 +217,34 @@ namespace ElBosque.EditorTools
             return material;
         }
 
+        static Material PantanoSpecial(string name, string shaderName)
+        {
+            if (!AssetDatabase.IsValidFolder(PantanoMaterialFolder)) AssetDatabase.CreateFolder(Root + "/Materials", "Pantano");
+            string path = $"{PantanoMaterialFolder}/{name}.mat";
+            Material result = AssetDatabase.LoadAssetAtPath<Material>(path);
+            Shader shader = Shader.Find(shaderName);
+            if (!shader) throw new System.Exception($"Falta el shader {shaderName}");
+            if (!result) { result = new Material(shader); AssetDatabase.CreateAsset(result, path); }
+            result.shader = shader;
+            EditorUtility.SetDirty(result);
+            return result;
+        }
+
         static Texture2D PantanoTexture(string file)
         {
             string path = $"{PantanoTextureFolder}/{file}.png";
-            if (!File.Exists(path)) return null;
-            if (AssetImporter.GetAtPath(path) == null) AssetDatabase.ImportAsset(path);
+            if (!File.Exists(path)) throw new FileNotFoundException("Falta una textura del Pantano", path);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer != null && importer.filterMode != FilterMode.Trilinear)
+            bool masks = file == "VeladurasAgua";
+            TextureWrapMode wrap = masks ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+            if (importer != null && (importer.filterMode != FilterMode.Trilinear || !importer.mipmapEnabled ||
+                    importer.wrapMode != wrap || importer.sRGBTexture == masks))
             {
                 importer.filterMode = FilterMode.Trilinear;
                 importer.mipmapEnabled = true;
-                importer.wrapMode = TextureWrapMode.Repeat;
+                importer.wrapMode = wrap;
+                importer.sRGBTexture = !masks;
                 importer.SaveAndReimport();
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);

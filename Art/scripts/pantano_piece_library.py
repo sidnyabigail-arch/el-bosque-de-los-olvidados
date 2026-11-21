@@ -256,9 +256,9 @@ def barba(p, arriba, largo, semilla, tiras=5, ancho=0.3):
         lamina(p, verts, caras, "BarbaMusgo", tuple(top + Vector((0.0, -0.4 * cae, 1.0))), normal_up=0.3)
 
 
-def rodillas(nombre, semilla):
+def rodillas(nombre, semilla, destino=None):
     """Rodillas de ciprés: conos acanalados que asoman del agua, de tres alturas."""
-    p = piece(nombre)
+    p = destino if destino is not None else piece(nombre)
     rng = random.Random(semilla)
     for (x, z, alto) in ((0.0, 0.0, 1.25), (0.62, -0.25, 0.85), (-0.5, -0.35, 0.55)):
         vence = Vector((rng.uniform(-0.1, 0.1), 0.0, rng.uniform(-0.1, 0.1)))
@@ -274,9 +274,9 @@ def rodillas(nombre, semilla):
     return p
 
 
-def juncos(nombre, semilla, tallos=11, radio=0.55):
+def juncos(nombre, semilla, tallos=11, radio=0.55, destino=None):
     """Mata de espadañas: tallos finos con su cabeza parda en forma de puro y hojas largas que se abren."""
-    p = piece(nombre)
+    p = destino if destino is not None else piece(nombre)
     rng = random.Random(semilla)
     luz = (0.0, 0.4, 0.0)
     for i in range(tallos):
@@ -303,9 +303,9 @@ def juncos(nombre, semilla, tallos=11, radio=0.55):
 PETALO = [(0.0, 0.0), (0.26, 0.28), (0.30, 0.6), (0.0, 1.0), (-0.30, 0.6), (-0.26, 0.28)]
 
 
-def nenufares(nombre, semilla):
+def nenufares(nombre, semilla, destino=None):
     """Hojas de nenúfar con su muesca y un loto de dos coronas de pétalos. Origen en la lámina de agua."""
-    p = piece(nombre)
+    p = destino if destino is not None else piece(nombre)
     rng = random.Random(semilla)
     for (x, z, r) in ((0.0, 0.0, 0.34), (0.62, 0.18, 0.27), (-0.5, 0.36, 0.3), (0.25, -0.52, 0.24), (-0.38, -0.3, 0.2)):
         giro = rng.uniform(0.0, 2.0 * math.pi)
