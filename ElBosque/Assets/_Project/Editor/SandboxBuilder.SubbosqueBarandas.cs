@@ -1,0 +1,138 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace ElBosque.EditorTools
+{
+    public static partial class SandboxBuilder
+    {
+        static bool SubCrossedByWalk(Vector3 p,SubWalk[] routes,SubWalk owner)
+        {
+            foreach(var walk in routes)
+            {
+                if(walk==owner)continue;
+                for(int i=1;i<walk.puntos.Length;i++)
+                {
+                    var a=walk.puntos[i-1].World;var b=walk.puntos[i].World;
+                    var ab=new Vector2(b.x-a.x,b.z-a.z);
+                    var ap=new Vector2(p.x-a.x,p.z-a.z);
+                    float t=Vector2.Dot(ap,ab)/Mathf.Max(.00001f,ab.sqrMagnitude);
+                    if(t<0 || t>1)continue;
+                    float y=Mathf.Lerp(a.y,b.y,t);
+                    if(Mathf.Abs(p.y-y)>.92f)continue;
+                    if((ap-t*ab).sqrMagnitude<Mathf.Pow(walk.ancho*.5f+.035f,2))return true;
+                }
+            }
+            return false;
+        }
+        static void SubParapets(Transform parent, SubPlan plan)
+        {
+            var rails=Group("Pretiles y balaustres",parent);
+            var stone=new SubGeometry();var iron=new SubGeometry();
+            Physics.SyncTransforms();
+            foreach(var terrace in plan.terrazas)
+            {
+                var pts=terrace.puntos.Select(p=>p.World).ToArray();
+                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null);
+            }
+            foreach(var walk in plan.pasos)
+            {
+                var pts=walk.puntos.Select(p=>p.World).ToArray();
+                Vector3[] side=new Vector3[pts.Length];
+                for(int i=0;i<pts.Length;i++)
+                {
+                    var dir=pts[Mathf.Min(pts.Length-1,i+1)]-pts[Mathf.Max(0,i-1)];
+                    dir.y=0;side[i]=Vector3.Cross(dir.normalized,Vector3.up)*walk.ancho*.5f;
+                }
+                for(int i=0;i<pts.Length-1;i++)
+                    foreach(float sign in new[]{-1f,1f})
+                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk);
+            }
+            var sill=plan.terrazas.First(t=>t.nombre=="Umbral del Corazón Blanco");
+            SubGateReturns(rails,stone,sill);
+            stone.Save("Pretiles de cantería",rails,SubCap);iron.Save("Pasamanos y barrotes",rails,SubMat("Hierro del puente","514256"));
+        }
+        static void SubGateReturns(Transform parent,SubGeometry stone,SubTerrace terrace)
+        {
+            // La reja ya bloquea sus hojas. Estos paramentos enlazan las dos jambas con
+            // el cantil que muestra la pintura y dejan libre la abertura si las hojas se abren.
+            Vector3 center=SubPixel(1379,154,3.6f);
+            var boundary=terrace.puntos.Select(p=>p.World).ToArray();
+            var ends=new List<float>();
+            for(int i=0;i<boundary.Length;i++)
+            {
+                var a=boundary[i];var b=boundary[(i+1)%boundary.Length];
+                if((a.z>center.z)==(b.z>center.z))continue;
+                ends.Add(Mathf.Lerp(a.x,b.x,(center.z-a.z)/(b.z-a.z)));
+            }
+            foreach(var end in ends)
+            {
+                float direction=Mathf.Sign(end-center.x);
+                float jamb=center.x+direction*1.24f;
+                float cliff=end+direction*.40f;
+                int blocks=Mathf.Max(1,Mathf.CeilToInt(Mathf.Abs(cliff-jamb)/.48f));
+                for(int i=0;i<blocks;i++)
+                {
+                    var a=center;var b=center;
+                    a.x=Mathf.Lerp(jamb,cliff,(i+.01f)/blocks);b.x=Mathf.Lerp(jamb,cliff,(i+.99f)/blocks);
+                    stone.Beam(a+Vector3.up*.27f,b+Vector3.up*.27f,.25f,.54f);
+                    stone.Beam(a+Vector3.up*.57f,b+Vector3.up*.57f,.32f,.07f);
+                }
+                var wall=Group("Murete contra la jamba del portón",parent).gameObject;
+                wall.transform.position=new Vector3((jamb+cliff)*.5f,center.y+.30f,center.z);
+                wall.AddComponent<BoxCollider>().size=new Vector3(Mathf.Abs(cliff-jamb),.64f,.31f);
+            }
+        }
+        static bool SubFloorBesideRamp(Vector3 p)
+        {
+            return Physics.RaycastAll(p+Vector3.up*1.04f,Vector3.down,2.08f,~0,QueryTriggerInteraction.Ignore)
+                .Any(hit=>hit.collider is MeshCollider && hit.normal.y>.62f);
+        }
+        static bool SubHasFloor(Vector3 p)
+        {
+            return Physics.RaycastAll(p+Vector3.up*.45f,Vector3.down,.9f,~0,QueryTriggerInteraction.Ignore)
+                .Any(hit=>hit.collider is MeshCollider && hit.normal.y>.58f && Mathf.Abs(hit.point.y-p.y)<.42f);
+        }
+        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner)
+        {
+            var dir=b-a;dir.y=0;
+            var perp=Vector3.Cross(dir.normalized,Vector3.up);
+            int n=Mathf.CeilToInt(dir.magnitude/.20f);
+            int first=-1;
+            for(int j=0;j<=n;j++)
+            {
+                Vector3 p=Vector3.Lerp(a,b,(j+.5f)/n);
+                // Conservar el paso donde otra terraza o rampa llega a la misma altura.
+                Vector3 left=p+perp*.28f,right=p-perp*.28f;
+                bool crossing=SubCrossedByWalk(p,routes,owner) && SubFloorBesideRamp(left) && SubFloorBesideRamp(right);
+                bool limit=j<n && !crossing && (!SubHasFloor(left) || !SubHasFloor(right));
+                if(limit && first<0)first=j;
+                if(limit || first<0)continue;
+                Vector3 l=Vector3.Lerp(a,b,(float)first/n),r=Vector3.Lerp(a,b,(float)j/n);first=-1;
+                float length=Vector3.Distance(l,r);
+                if(length<.14f)continue;
+                var mid=(l+r)*.5f;
+                var fence=Group("Límite de galería",parent).gameObject;
+                Vector3 horizontal=r-l;horizontal.y=0;
+                fence.transform.SetPositionAndRotation(mid,Quaternion.LookRotation((r-l).normalized,Vector3.up));
+                var collider=fence.AddComponent<BoxCollider>();
+                collider.center=Vector3.up*.37f;collider.size=new Vector3(.12f,.86f,length+.012f);
+                stone.Beam(l+Vector3.up*.075f,r+Vector3.up*.075f,.17f,.15f);
+                iron.Beam(l+Vector3.up*.47f,r+Vector3.up*.47f,.07f,.07f);
+                iron.Beam(l+Vector3.up*.28f,r+Vector3.up*.28f,.035f,.035f);
+                int columns=Mathf.Max(1,Mathf.RoundToInt(length/1.65f));
+                for(int c=0;c<=columns;c++)
+                {
+                    var post=Vector3.Lerp(l,r,(float)c/columns);
+                    stone.Beam(post,post+Vector3.up*.54f,.19f,.21f);
+                    stone.Beam(post+Vector3.up*.53f,post+Vector3.up*.59f,.24f,.25f);
+                    if(c<columns)for(int inset=1;inset<=3;inset++)
+                    {
+                        var bal=Vector3.Lerp(l,r,(c+inset*.25f)/columns);
+                        iron.Beam(bal+Vector3.up*.13f,bal+Vector3.up*.48f,.035f,.045f);
+                    }
+                }
+            }
+        }
+    }
+}

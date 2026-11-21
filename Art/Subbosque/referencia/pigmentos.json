@@ -1,0 +1,1192 @@
+{
+  "pigmentos": [
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PizarraNoche",
+      "rgb": "534769",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PizarraAzul",
+      "rgb": "655a82",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PizarraPolvo",
+      "rgb": "786b89",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PizarraSombra",
+      "rgb": "3c354c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "TroncoArchivo",
+      "rgb": "4a343b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "MaderaTallada",
+      "rgb": "694b48",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "MaderaAvellana",
+      "rgb": "936951",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "CantoMadera",
+      "rgb": "ad805f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "CalRosa",
+      "rgb": "c39388",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "CalSombra",
+      "rgb": "a47977",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PiedraCeniza",
+      "rgb": "8e8194",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PiedraMalva",
+      "rgb": "71657f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PiedraClaraArchivo",
+      "rgb": "b3a1ad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "MorteroArchivo",
+      "rgb": "564c64",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "HierroForja",
+      "rgb": "47394b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LatonArchivo",
+      "rgb": "bc8f53",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LatonLuz",
+      "rgb": "e7bc71",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "CristalMiel",
+      "rgb": "ffdb89",
+      "brillo": 0.87
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "CristalAmbar",
+      "rgb": "f0a346",
+      "brillo": 0.65
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "TelaGranate",
+      "rgb": "88465d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "FlorEstandarte",
+      "rgb": "e6b19a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "TejidoCrudo",
+      "rgb": "cdad86",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "HojasDeParra",
+      "rgb": "717956",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "HojaSalvia",
+      "rgb": "919a69",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "HojaSepia",
+      "rgb": "a78a52",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "RojoManzana",
+      "rgb": "c55354",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "ManzanaOro",
+      "rgb": "dfae56",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PeraVerde",
+      "rgb": "a8b66a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LomoOliva",
+      "rgb": "767654",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LomoBorgona",
+      "rgb": "914f5e",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LomoIndigo",
+      "rgb": "595572",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "PapelArchivo",
+      "rgb": "d1b681",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "MarfilArchivo",
+      "rgb": "efdaad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "RaizMalva",
+      "rgb": "a89bc1",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "RaizClara",
+      "rgb": "d8cde0",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "LuzDelUmbral",
+      "rgb": "f5dfeb",
+      "brillo": 0.85
+    },
+    {
+      "kit": "Subbosque_Arquitectura",
+      "material": "EmulsionSepia",
+      "rgb": "58464a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "PizarraVioleta",
+      "rgb": "493b60",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "PizarraHendida",
+      "rgb": "302843",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "PizarraLuz",
+      "rgb": "61507c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "LiquenOlivina",
+      "rgb": "666c56",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "RaizPerla",
+      "rgb": "b0a2c0",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "RaizMalva",
+      "rgb": "8d7ea2",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "VetaRaiz",
+      "rgb": "6f658b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "RaizArista",
+      "rgb": "ccbfd1",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "SetaVioleta",
+      "rgb": "ae88e8",
+      "brillo": 0.22
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "SetaLamela",
+      "rgb": "cdb2f3",
+      "brillo": 0.4
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "SetaLuminosa",
+      "rgb": "ead7ff",
+      "brillo": 0.78
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "AguaUmbria",
+      "rgb": "2f4a81",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "AguaCobalto",
+      "rgb": "436da9",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "AguaCresta",
+      "rgb": "75b2e3",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "EspumaCascada",
+      "rgb": "c1dff6",
+      "brillo": 0.13
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "PiedraFarol",
+      "rgb": "846f89",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "SombraFarol",
+      "rgb": "60536b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "MolduraFarol",
+      "rgb": "a28d9d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "BronceFarol",
+      "rgb": "604242",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "LatonFarol",
+      "rgb": "b78651",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "VidrioFarol",
+      "rgb": "ffbe5d",
+      "brillo": 0.65
+    },
+    {
+      "kit": "Subbosque_Caverna",
+      "material": "LlamaFarol",
+      "rgb": "ffe6a4",
+      "brillo": 1.1
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Piedra",
+      "rgb": "7e6e92",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_CalizaDeCanto",
+      "rgb": "9f8ca3",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Junta",
+      "rgb": "50425c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_LajaClara",
+      "rgb": "8f7b9b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_LajaMedia",
+      "rgb": "7c6c8f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_LajaOscura",
+      "rgb": "625677",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Grada",
+      "rgb": "c5a699",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_GradaClara",
+      "rgb": "debca4",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_SombraAljibe",
+      "rgb": "413249",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Enlucido",
+      "rgb": "a98f94",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_EnlucidoSombra",
+      "rgb": "88768f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Roble",
+      "rgb": "5f494c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_RobleLuz",
+      "rgb": "916751",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Duela",
+      "rgb": "644c4b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_PizarraTeja",
+      "rgb": "645771",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_TejaVioleta",
+      "rgb": "78657a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_TejaMusgosa",
+      "rgb": "72714c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_MusgoOliva",
+      "rgb": "919158",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_MusgoSeco",
+      "rgb": "ab9766",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Hiedra",
+      "rgb": "646f44",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_VentanaLuz",
+      "rgb": "ffca76",
+      "brillo": 0.85
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_VentanaPenumbra",
+      "rgb": "4f4d62",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Laton",
+      "rgb": "b98951",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_TejaVino",
+      "rgb": "89545e",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_TejaArcilla",
+      "rgb": "a36360",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_TejaApagada",
+      "rgb": "744c5b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_Forja",
+      "rgb": "564851",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_LuzAceite",
+      "rgb": "ffd37e",
+      "brillo": 0.75
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_EcoEmision",
+      "rgb": "c7a6ff",
+      "brillo": 0.92
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_EcoTrama",
+      "rgb": "8f75d7",
+      "brillo": 0.35
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_EcoBorde",
+      "rgb": "dec7ff",
+      "brillo": 0.72
+    },
+    {
+      "kit": "Subbosque_Memorias",
+      "material": "SB_EcoVelo",
+      "rgb": "a58ce5",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "HiedraSombra",
+      "rgb": "404d4b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "HiedraVerde",
+      "rgb": "65765a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "HiedraLuz",
+      "rgb": "999b6b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "HojaFria",
+      "rgb": "5d827a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "TalloUmbria",
+      "rgb": "556352",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "MusgoFrio",
+      "rgb": "6e7957",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "MusgoViejo",
+      "rgb": "80805d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "PetaloDeCueva",
+      "rgb": "d9dbe4",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "NervioLila",
+      "rgb": "ab9fbf",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Ribazos",
+      "material": "PolenMemoria",
+      "rgb": "e5cd8e",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PizarraNoche",
+      "rgb": "534769",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PizarraAzul",
+      "rgb": "655a82",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PizarraPolvo",
+      "rgb": "786b89",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PizarraSombra",
+      "rgb": "3c354c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "TroncoArchivo",
+      "rgb": "4a343b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "MaderaTallada",
+      "rgb": "694b48",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "MaderaAvellana",
+      "rgb": "936951",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "CantoMadera",
+      "rgb": "ad805f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "CalRosa",
+      "rgb": "c39388",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "CalSombra",
+      "rgb": "a47977",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PiedraCeniza",
+      "rgb": "8e8194",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PiedraMalva",
+      "rgb": "71657f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PiedraClaraArchivo",
+      "rgb": "b3a1ad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "MorteroArchivo",
+      "rgb": "564c64",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "HierroForja",
+      "rgb": "47394b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LatonArchivo",
+      "rgb": "bc8f53",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LatonLuz",
+      "rgb": "e7bc71",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "CristalMiel",
+      "rgb": "ffdb89",
+      "brillo": 0.87
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "CristalAmbar",
+      "rgb": "f0a346",
+      "brillo": 0.65
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "TelaGranate",
+      "rgb": "88465d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "FlorEstandarte",
+      "rgb": "e6b19a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "TejidoCrudo",
+      "rgb": "cdad86",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "HojasDeParra",
+      "rgb": "717956",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "HojaSalvia",
+      "rgb": "919a69",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "HojaSepia",
+      "rgb": "a78a52",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "RojoManzana",
+      "rgb": "c55354",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "ManzanaOro",
+      "rgb": "dfae56",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PeraVerde",
+      "rgb": "a8b66a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LomoOliva",
+      "rgb": "767654",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LomoBorgona",
+      "rgb": "914f5e",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LomoIndigo",
+      "rgb": "595572",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "PapelArchivo",
+      "rgb": "d1b681",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "MarfilArchivo",
+      "rgb": "efdaad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "RaizMalva",
+      "rgb": "a89bc1",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "RaizClara",
+      "rgb": "d8cde0",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "LuzDelUmbral",
+      "rgb": "f5dfeb",
+      "brillo": 0.85
+    },
+    {
+      "kit": "Subbosque_Testimonios",
+      "material": "EmulsionSepia",
+      "rgb": "58464a",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Roble",
+      "rgb": "764e42",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Tabla",
+      "rgb": "a06b4b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Borde",
+      "rgb": "ba875b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_DuelaMiel",
+      "rgb": "aa734f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_DuelaOcre",
+      "rgb": "915944",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_DuelaOscura",
+      "rgb": "785143",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Hierro",
+      "rgb": "5f5761",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Remache",
+      "rgb": "a58e83",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Forja",
+      "rgb": "464044",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_VidrioLuz",
+      "rgb": "ffda90",
+      "brillo": 0.72
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Cera",
+      "rgb": "e9c189",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Lino",
+      "rgb": "c4aa92",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Estofado",
+      "rgb": "9f5353",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Urdimbre",
+      "rgb": "7a3f50",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Cenefa",
+      "rgb": "d28e5d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Sillar",
+      "rgb": "846f97",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_SillarPardo",
+      "rgb": "756786",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Dovela",
+      "rgb": "937f9e",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Liquen",
+      "rgb": "808b56",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_LiquenSeco",
+      "rgb": "99955c",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Abasto",
+      "material": "SBAb_Junta",
+      "rgb": "534861",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "SB_Piedra",
+      "rgb": "7e6e92",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "SB_CalizaDeCanto",
+      "rgb": "9f8ca3",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "PizarraAzul",
+      "rgb": "655a82",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "PiedraMalva",
+      "rgb": "71657f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "PizarraNoche",
+      "rgb": "534769",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "MorteroArchivo",
+      "rgb": "564c64",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "MusgoFrio",
+      "rgb": "6e7957",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "MusgoViejo",
+      "rgb": "80805d",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "SB_MusgoSeco",
+      "rgb": "ab9766",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "PetaloDeCueva",
+      "rgb": "d9dbe4",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "CristalMiel",
+      "rgb": "ffdb89",
+      "brillo": 0.87
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "MaderaTallada",
+      "rgb": "694b48",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "AguaUmbria",
+      "rgb": "2f4a81",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "AguaCobalto",
+      "rgb": "436da9",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "AguaCresta",
+      "rgb": "75b2e3",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "EspumaCascada",
+      "rgb": "c1dff6",
+      "brillo": 0.13
+    },
+    {
+      "kit": "Subbosque_Canteria",
+      "material": "HojasDeParra",
+      "rgb": "717956",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "PiedraMalva",
+      "rgb": "71657f",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "PiedraCeniza",
+      "rgb": "8e8194",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "PiedraClaraArchivo",
+      "rgb": "b3a1ad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "MorteroArchivo",
+      "rgb": "564c64",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "HierroForja",
+      "rgb": "47394b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "LatonArchivo",
+      "rgb": "bc8f53",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "LatonLuz",
+      "rgb": "e7bc71",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "FibrasVioleta",
+      "rgb": "ab7eb5",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "FibrasSombra",
+      "rgb": "724c88",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "TintaDeOrden",
+      "rgb": "483640",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "LacreArchivo",
+      "rgb": "713d50",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "SelloDeLacre",
+      "rgb": "995262",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "MaderaTallada",
+      "rgb": "694b48",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "PapelArchivo",
+      "rgb": "d1b681",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Rescate",
+      "material": "MarfilArchivo",
+      "rgb": "efdaad",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "ForjaDeAplique",
+      "rgb": "412e40",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "CantoDeChapa",
+      "rgb": "815c57",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "BronceAntiguo",
+      "rgb": "946650",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "LatonBunido",
+      "rgb": "d99c60",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "VidrioDeAceite",
+      "rgb": "ef9541",
+      "brillo": 0.56
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "MielTraslucida",
+      "rgb": "ffdb8a",
+      "brillo": 0.9
+    },
+    {
+      "kit": "Subbosque_Luminarias",
+      "material": "AscuaDeMarfil",
+      "rgb": "fffacb",
+      "brillo": 1.2
+    }
+  ]
+}

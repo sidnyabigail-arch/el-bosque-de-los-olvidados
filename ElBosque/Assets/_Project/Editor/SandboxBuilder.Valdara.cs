@@ -132,7 +132,7 @@ namespace ElBosque.EditorTools
         {
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             // La de inicio va primera: es la que arranca el juego compilado.
-            foreach (string path in new[] { InicioPath, ValdaraPath, ScenePath, JardinPath, PantanoPath, SumergidaPath })
+            foreach (string path in new[] { InicioPath, ValdaraPath, ScenePath, JardinPath, PantanoPath, SumergidaPath, SubScene })
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null) scenes.Add(new EditorBuildSettingsScene(path, true));
             EditorBuildSettings.scenes = scenes.ToArray();
         }
