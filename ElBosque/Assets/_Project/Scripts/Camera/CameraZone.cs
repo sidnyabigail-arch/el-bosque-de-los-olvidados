@@ -17,11 +17,14 @@ namespace ElBosque.Cameras
         [SerializeField] Transform baseForward;
         [Tooltip("Metros que hay que alejarse del volumen para volver a ISO.")]
         [SerializeField] float exitMargin = 0.6f;
+        [Tooltip("Zona al aire libre (un bosque, un camino): la cámara gira sin tope, sigue el rumbo del gato y se aleja más.")]
+        [SerializeField] bool openAir;
 
         BoxCollider volume;
 
         public static IReadOnlyList<CameraZone> All => all;
         public string ZoneId => zoneId;
+        public bool OpenAir => openAir;
         public float BaseYaw => (baseForward != null ? baseForward : transform).eulerAngles.y;
 
         void Awake()

@@ -176,7 +176,7 @@ namespace ElBosque.EditorTools
                 if (!banks && ChannelClearance(p) < margin + 0.35f) return false;
                 foreach (var (center, radius) in areas)
                     if ((p - center).sqrMagnitude < (radius + margin) * (radius + margin)) return false;
-                // Nada que estorbe en el claro de la Corteza; las matas y flores sí.
+                // Nada que estorbe en el tramo de entrada (ahí queda el gato tras la bienvenida); las matas y flores sí.
                 if (margin >= 1f && (p - ClearingCenter).sqrMagnitude < 8f * 8f) return false;
                 foreach (Transform strip in strips)
                 {
@@ -186,6 +186,8 @@ namespace ElBosque.EditorTools
                 }
                 // Solo dentro de la zona de juego y en el llano: la loma tiene su propio sotobosque.
                 if (!InsidePlayArea(p) || BaseHeight(p) > 0.01f) return false;
+                // El sendero de llegada tiene su propia vegetación (BuildSenderoForest).
+                if (InSenderoZone(p)) return false;
                 if (!solids) return true;
                 float r = 0.45f + margin;
                 return !Physics.CheckCapsule(p + Vector3.up * (r + 0.05f), p + Vector3.up * (r + 1.5f), r, ~0, QueryTriggerInteraction.Ignore);

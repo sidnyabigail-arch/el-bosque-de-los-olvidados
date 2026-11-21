@@ -38,31 +38,42 @@ namespace ElBosque.EditorTools
         }
 
         /// <summary>
-        /// Raíz de práctica, Corteza y encuentro alrededor de <paramref name="center"/>. Se llega desde −Z:
-        /// primero la raíz, después la Corteza que mira hacia el gato.
+        /// Raíz de práctica, Corteza y encuentro alrededor de <paramref name="center"/>. Se llega desde −Z local
+        /// (<paramref name="yaw"/> gira todo el conjunto): primero la raíz, después la Corteza que mira hacia el gato.
+        /// Con <paramref name="fromMilestone"/> la Corteza sale de un mojón que ya está en la escena (una pieza
+        /// modelada): no se pone el de primitivas y la Corteza espera dentro hasta que el encuentro empieza.
+        /// <paramref name="rootAt"/> y <paramref name="retryAt"/> colocan la raíz y el punto de control en otro sitio.
+        /// Devuelve el grupo del encuentro.
         /// </summary>
-        static void BuildArena(Transform world, GameObject cat, CameraDirector director, Vector3 center,
-            string name = "Arena P04 (Corteza)", float width = 7f, bool dodgeWall = true)
+        static Transform BuildArena(Transform world, GameObject cat, CameraDirector director, Vector3 center,
+            string name = "Arena P04 (Corteza)", float width = 7f, bool dodgeWall = true, float yaw = 0f, float depth = 6f,
+            bool fromMilestone = false, Vector3? rootAt = null, Vector3? retryAt = null, float retryYaw = 0f)
         {
             Transform arena = Group(name, world);
             Material stone = Mat("Piedra", new Color(0.55f, 0.55f, 0.58f));
+            Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
+            Vector3 At(float x, float z) => center + turn * new Vector3(x, 0f, z);
 
             Transform checkpoint = Group("Punto de control", arena);
-            checkpoint.localPosition = center + new Vector3(0f, 0f, -7.5f);
+            checkpoint.localPosition = retryAt ?? At(0f, -7.5f);
+            checkpoint.localRotation = Quaternion.Euler(0f, retryAt.HasValue ? retryYaw : yaw, 0f);
 
-            BuildTrainingRoot(arena, center + new Vector3(-2.5f, 0f, -5f));
+            BuildTrainingRoot(arena, rootAt ?? At(-2.5f, -5f));
             // Muro para comprobar que la esquiva se detiene (P04).
-            if (dodgeWall) Box("Muro este", arena, center + new Vector3(4.5f, 0.5f, -1f), new Vector3(0.4f, 1f, 9f), stone);
-            Box("Mojón roto", arena, center + new Vector3(1.2f, 0.3f, 2.7f), new Vector3(0.4f, 0.6f, 0.4f), stone, 25f)
-                .transform.localRotation = Quaternion.Euler(12f, 25f, 8f);
+            if (dodgeWall) Box("Muro este", arena, At(4.5f, -1f) + Vector3.up * 0.5f, new Vector3(0.4f, 1f, 9f), stone, yaw);
+            if (!fromMilestone)
+                Box("Mojón roto", arena, At(1.2f, 2.7f) + Vector3.up * 0.3f, new Vector3(0.4f, 0.6f, 0.4f), stone, 25f)
+                    .transform.localRotation = Quaternion.Euler(12f, 25f + yaw, 8f);
 
-            Corteza corteza = BuildCorteza(arena, director, center + new Vector3(0f, 0f, 2f), 180f, Id("fragmento_corteza"));
+            Corteza corteza = BuildCorteza(arena, director, At(0f, 2f), 180f + yaw, Id("fragmento_corteza"));
+            if (fromMilestone) Set(corteza, "emerges", p => p.boolValue = true);
 
             var encounter = Group("Encuentro: Corteza", arena);
+            encounter.SetLocalPositionAndRotation(center, turn);
             var volume = encounter.gameObject.AddComponent<BoxCollider>();
             volume.isTrigger = true;
-            volume.center = center + new Vector3(0f, 0.6f, 0f);
-            volume.size = new Vector3(width, 1.2f, 6f);
+            volume.center = new Vector3(0f, 0.6f, 0f);
+            volume.size = new Vector3(width, 1.2f, depth);
             var controller = encounter.gameObject.AddComponent<EncounterController>();
             SetString(controller, "persistentId", Id("encuentro_corteza"));
             SetRefs(controller, "enemies", corteza);
@@ -74,7 +85,8 @@ namespace ElBosque.EditorTools
             SetRef(controller, "checkpoint", checkpoint);
 
             Hint(arena, "Ayuda: esquivar", TutorialHint.Action.Dodge, "Cuando el suelo se marque, esquiva",
-                center + new Vector3(0f, 0.6f, 0f), new Vector3(width, 1.2f, 6f));
+                center + new Vector3(0f, 0.6f, 0f), new Vector3(width, 1.2f, depth)).localRotation = turn;
+            return arena;
         }
 
         static void BuildTrainingRoot(Transform arena, Vector3 position)

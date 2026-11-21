@@ -108,11 +108,16 @@ namespace ElBosque.DevTools
             yield return Walk(Vector3.forward, 2.5f);
             Expect(Motor.transform.position.z < -30f, $"Con el puente A roto no se cruza (z = {Motor.transform.position.z:0.0})");
 
+            // La segunda tabla aparece después de hablar con Mora y está dentro del encuentro de la Corteza del claro
+            // del mojón: al llegar, la cámara pasa a isométrica y hasta que acaba la transición no se puede recoger.
+            GameState.SetFlag("mora_entrada");
+            yield return Frames(2);
             foreach (string id in new[] { "valdara.tabla_1", "valdara.tabla_2" })
             {
                 Pickup plank = FindObjectsByType<Pickup>().First(p => p.PersistentId == id);
                 Teleport(plank.transform.position + Vector3.back * 0.6f, 0f);
                 yield return Frames(4);
+                yield return WaitFor(() => director.IsCameraSafe && Reader.IsGameplay, 3f);
                 yield return Press(GamepadButton.South);
                 yield return Frames(2);
             }

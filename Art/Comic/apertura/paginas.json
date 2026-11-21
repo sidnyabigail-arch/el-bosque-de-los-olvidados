@@ -1,0 +1,1808 @@
+{
+ "nota": "Cómic de apertura en formato historieta. Página de 1000 × 1500 unidades, origen arriba a la izquierda. Cada viñeta: imagen en paneles/<id>.png, ajustada para CUBRIR su rect (foco 0–1 dentro de la imagen, zoom ≥ 1) y recortada a su forma (polígono) si la tiene. capa = orden de dibujo; giro en grados alrededor del centro del rect; sangre = llega al borde de la página; recorte = personaje con transparencia que aparece con la viñeta 'con'; camara = lo que encuadra la cámara al llegar. El orden de la lista es el de lectura. Los textos los pone el juego: nunca van dibujados. Un recorte sin 'con' es una parada más de la lectura (aparece solo, la cámara encuadra su rect y sus textos se anclan a él). Textos: sin 'tipo' = caja del narrador; 'carta' = papel e itálica; 'globo' = globo de diálogo cuya cola apunta a 'cola' (0–1 dentro de la viñeta).",
+ "pagina": [
+  1000,
+  1500
+ ],
+ "paginas": [
+  {
+   "titulo": "La Noche Sin Cielo",
+   "tiempo": "pasado",
+   "ambiente": "viento",
+   "fondo": "#06060a",
+   "vinetas": [
+    {
+     "id": "p1_1",
+     "rect": [
+      0,
+      0,
+      1000,
+      400
+     ],
+     "foco": [
+      0.5,
+      0.34
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "forma": [
+      [
+       0,
+       0
+      ],
+      [
+       1000,
+       0
+      ],
+      [
+       1000,
+       400
+      ],
+      [
+       0,
+       300
+      ]
+     ],
+     "sangre": true,
+     "marco": 0,
+     "capa": 1,
+     "particulas": "ascuas",
+     "sonido": "crujido",
+     "se_ve": "El pueblo bajo un cielo sin estrellas que empieza a resquebrajarse.",
+     "textos": [
+      {
+       "texto": "Hace 120 años, una noche, el cielo se apagó.",
+       "ancla": [
+        0.04,
+        0.12
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n_plaza",
+     "rect": [
+      30,
+      335,
+      940,
+      600
+     ],
+     "foco": [
+      0.45,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "temblor",
+     "forma": [
+      [
+       30,
+       335
+      ],
+      [
+       970,
+       429
+      ],
+      [
+       970,
+       935
+      ],
+      [
+       30,
+       840
+      ]
+     ],
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "particulas": "ascuas",
+     "sonido": "crujido",
+     "se_ve": "En la plaza, los vecinos miran al cielo paralizados de terror mientras se raja y caen esquirlas.",
+     "textos": [
+      {
+       "texto": "La llamaron la Noche Sin Cielo.",
+       "ancla": [
+        0.06,
+        0.8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n_ojos",
+     "rect": [
+      540,
+      292,
+      420,
+      150
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "acercar",
+     "forma": [
+      [
+       540,
+       300
+      ],
+      [
+       960,
+       292
+      ],
+      [
+       960,
+       434
+      ],
+      [
+       540,
+       442
+      ]
+     ],
+     "capa": 3,
+     "marco": 6,
+     "color_marco": "#e9e2d0",
+     "se_ve": "Los ojos de un tejón viejo; en las pupilas, el cielo rompiéndose.",
+     "textos": [],
+     "giro": -3,
+     "sombra": true
+    },
+    {
+     "id": "c_zorro",
+     "rect": [
+      590,
+      560,
+      430,
+      430
+     ],
+     "recorte": true,
+     "capa": 4,
+     "sombra": true,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "temblor",
+     "se_ve": "Personaje recortado: el cachorro de zorro con su farol, mirando al cielo con miedo, por delante de los marcos.",
+     "textos": []
+    },
+    {
+     "id": "n_casa",
+     "rect": [
+      0,
+      862,
+      1000,
+      638
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "deriva",
+     "forma": [
+      [
+       0,
+       862
+      ],
+      [
+       1000,
+       958
+      ],
+      [
+       1000,
+       1500
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "sangre": true,
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "sonido": "piedras",
+     "se_ve": "Una casa cortada por la mitad: media sigue en pie; la otra media ya no existe. Alguien alarga el brazo hacia el vacío.",
+     "textos": [
+      {
+       "texto": "El mundo no se rompió de golpe.\nSe fue partiendo en pedazos, y de un pedazo a otro ya no se podía pasar.",
+       "ancla": [
+        0.05,
+        0.14
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lo que se rompió",
+   "tiempo": "pasado",
+   "ambiente": "viento",
+   "fondo": "#06060a",
+   "vinetas": [
+    {
+     "id": "n_puerta",
+     "rect": [
+      30,
+      30,
+      440,
+      770
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_izquierda",
+     "efecto": "acercar",
+     "forma": [
+      [
+       30,
+       30
+      ],
+      [
+       430,
+       30
+      ],
+      [
+       470,
+       800
+      ],
+      [
+       30,
+       760
+      ]
+     ],
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "sonido": "puerta",
+     "se_ve": "Una puerta que ya no da a su habitación, sino a la nada. Un padre aparta a su cría.",
+     "textos": [
+      {
+       "texto": "Alguien abría una puerta y al otro lado ya no había habitación.",
+       "ancla": [
+        0.06,
+        0.04
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n_camino",
+     "rect": [
+      455,
+      30,
+      515,
+      440
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "temblor",
+     "forma": [
+      [
+       455,
+       30
+      ],
+      [
+       970,
+       30
+      ],
+      [
+       970,
+       470
+      ],
+      [
+       476,
+       430
+      ]
+     ],
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "sonido": "piedras",
+     "se_ve": "Un camino partido en dos: una madre y su cría se alargan la mano por encima del vacío.",
+     "textos": [
+      {
+       "texto": "De pronto, un camino se acababa en mitad de la nada.",
+       "ancla": [
+        0.42,
+        0.82
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n_huida",
+     "rect": [
+      478,
+      452,
+      492,
+      400
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "deriva",
+     "forma": [
+      [
+       478,
+       452
+      ],
+      [
+       970,
+       492
+      ],
+      [
+       970,
+       852
+      ],
+      [
+       497,
+       810
+      ]
+     ],
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "sonido": "pasos",
+     "se_ve": "La huida de noche por el bosque; al fondo, el pueblo se deshace.",
+     "textos": []
+    },
+    {
+     "id": "n_familias",
+     "rect": [
+      0,
+      780,
+      1000,
+      720
+     ],
+     "foco": [
+      0.5,
+      0.52
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "forma": [
+      [
+       0,
+       780
+      ],
+      [
+       1000,
+       885
+      ],
+      [
+       1000,
+       1500
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "sangre": true,
+     "capa": 1,
+     "marco": 4,
+     "color_marco": "#e9e2d0",
+     "sonido": "pasos",
+     "se_ve": "Al borde del camino, refugiados agotados: un tejón viejo mira una llave que ya no abre nada; una cría abraza un dibujo roto de su casa.",
+     "textos": [
+      {
+       "texto": "Muchas familias se quedaron sin casa.\nY sin nada que demostrara que alguna vez la tuvieron.",
+       "ancla": [
+        0.24,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n_juguete",
+     "rect": [
+      730,
+      765,
+      230,
+      230
+     ],
+     "foco": [
+      0.38,
+      0.84
+     ],
+     "zoom": 2.1,
+     "entrada": "golpe",
+     "efecto": "ninguno",
+     "capa": 3,
+     "giro": 6,
+     "marco": 7,
+     "color_marco": "#e9e2d0",
+     "sombra": true,
+     "se_ve": "El borde roto de un camino: un farol volcado y un muñeco de trapo. Nadie.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "titulo": "El árbol blanco",
+   "tiempo": "pasado",
+   "ambiente": "bosque_noche",
+   "fondo": "#06060a",
+   "vinetas": [
+    {
+     "id": "p2_0",
+     "rect": [
+      0,
+      0,
+      1000,
+      1500
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "sangre": true,
+     "marco": 0,
+     "capa": 0,
+     "camara": [
+      0,
+      0,
+      1000,
+      980
+     ],
+     "particulas": "motas",
+     "sonido": "resplandor",
+     "se_ve": "Página entera: el gran árbol blanco luminoso; a su pie llegan los refugiados.",
+     "textos": [
+      {
+       "texto": "Los que huían llegaron a un bosque.\nAllí dentro nada se rompía: cada camino seguía llevando a su sitio.",
+       "ancla": [
+        0.05,
+        0.04
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2_2",
+     "rect": [
+      60,
+      1010,
+      250,
+      270
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": -5,
+     "marco": 6,
+     "color_marco": "#e9e2d0",
+     "sombra": true,
+     "se_ve": "Manos de animales distintos, juntas sobre una raíz que brilla.",
+     "textos": [
+      {
+       "texto": "Bajo un gran árbol blanco hicieron un pacto con el bosque.",
+       "ancla": [
+        0.05,
+        0.05
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2_3",
+     "rect": [
+      375,
+      1070,
+      250,
+      270
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": 4,
+     "marco": 6,
+     "color_marco": "#e9e2d0",
+     "sombra": true,
+     "se_ve": "Un conejito duerme contra una raíz, junto a un farol.",
+     "textos": [
+      {
+       "texto": "Y se quedaron a vivir allí.",
+       "ancla": [
+        0.3,
+        0.8
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2_4",
+     "rect": [
+      690,
+      1000,
+      255,
+      285
+     ],
+     "foco": [
+      0.6,
+      0.5
+     ],
+     "zoom": 1.1,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": -3,
+     "marco": 6,
+     "color_marco": "#e9e2d0",
+     "sombra": true,
+     "sonido": "campanilla",
+     "se_ve": "Una gata mayor enseña a una joven a sujetar una campanilla, junto a una torre de campanas.",
+     "textos": [
+      {
+       "texto": "Una de aquellas familias, los campaneros, guarda desde entonces en su torre la historia de todas las demás.",
+       "ancla": [
+        0.05,
+        0.05
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p2_5",
+     "rect": [
+      0,
+      1265,
+      1000,
+      235
+     ],
+     "foco": [
+      0.5,
+      0.52
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "deriva",
+     "forma": [
+      [
+       0,
+       1310
+      ],
+      [
+       1000,
+       1265
+      ],
+      [
+       1000,
+       1500
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "sangre": true,
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#e9e2d0",
+     "sonido": "viento",
+     "se_ve": "El borde del bosque visto desde fuera, de día: un sendero entra; ninguno sale.",
+     "textos": [
+      {
+       "texto": "Fuera del bosque, aquella noche terminó hace mucho.\nPero los que vivían dentro ya no pudieron salir.",
+       "ancla": [
+        0.03,
+        0.16
+       ]
+      },
+      {
+       "texto": "Hoy cualquiera puede entrar.\nCasi nadie ha conseguido salir.",
+       "ancla": [
+        0.64,
+        0.6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Una casa que conocemos",
+   "tiempo": "presente",
+   "ambiente": "lluvia",
+   "fondo": "#e6dcc6",
+   "vinetas": [
+    {
+     "id": "p3_1",
+     "rect": [
+      0,
+      0,
+      1000,
+      400
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "deriva",
+     "forma": [
+      [
+       0,
+       0
+      ],
+      [
+       1000,
+       0
+      ],
+      [
+       1000,
+       330
+      ],
+      [
+       0,
+       400
+      ]
+     ],
+     "sangre": true,
+     "marco": 0,
+     "capa": 1,
+     "particulas": "lluvia",
+     "se_ve": "Una casa junto a un río, bajo la lluvia, con una ventana encendida.",
+     "textos": [
+      {
+       "texto": "Tú creciste lejos de allí, en una casa junto al río, con Alma, tu madre.",
+       "ancla": [
+        0.04,
+        0.12
+       ]
+      }
+     ]
+    },
+    {
+     "id": "h_cocina",
+     "rect": [
+      30,
+      354,
+      940,
+      446
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_izquierda",
+     "efecto": "deriva",
+     "forma": [
+      [
+       30,
+       420
+      ],
+      [
+       970,
+       354
+      ],
+      [
+       970,
+       800
+      ],
+      [
+       30,
+       800
+      ]
+     ],
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Interior de la casa, plano ancho. A la IZQUIERDA, el protagonista junto a una ventana abierta por la que entra la lluvia, con la mano en la hoja para cerrarla. A la DERECHA, Alma coloca una olla junto al fuego de la chimenea y gira la cabeza hacia él con media sonrisa. Entre los dos, la mesa. Tercio superior tranquilo (vigas en penumbra) para los globos. Todo lo importante en la franja central.",
+     "textos": [
+      {
+       "texto": "Siempre dejas la ventana abierta.",
+       "ancla": [
+        0.42,
+        0.36
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.75,
+        0.475
+       ]
+      },
+      {
+       "texto": "Así escucho cuándo deja de llover.",
+       "ancla": [
+        0.04,
+        0.74
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.325,
+        0.51
+       ]
+      }
+     ]
+    },
+    {
+     "id": "h_taza",
+     "rect": [
+      50,
+      830,
+      290,
+      290
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": -4,
+     "marco": 6,
+     "color_marco": "#241a26",
+     "sombra": true,
+     "se_ve": "Primer plano: las manos del protagonista (pelaje carbón, patas crema) dejan una taza humeante sobre la mesa de madera; en la pared del fondo, clavado, un dibujo infantil de una familia de gatos.",
+     "textos": [
+      {
+       "texto": "Entonces avísame cuando el río vuelva a estar tranquilo.",
+       "ancla": [
+        0.5,
+        0.8
+       ],
+       "tipo": "globo",
+       "cola": [
+        1.0,
+        0.86
+       ]
+      }
+     ]
+    },
+    {
+     "id": "h_cofre_suena",
+     "rect": [
+      370,
+      850,
+      270,
+      270
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "temblor",
+     "capa": 3,
+     "giro": 4,
+     "marco": 8,
+     "color_marco": "#241a26",
+     "sombra": true,
+     "sonido": "campanilla",
+     "se_ve": "Un cofre viejo de madera con herrajes de latón, CERRADO, en un rincón en penumbra de la casa; por la rendija de la tapa sale un resplandor ámbar tenue y alrededor hay arcos de vibración dibujados (sin letras): algo suena dentro.",
+     "textos": []
+    },
+    {
+     "id": "p3_4",
+     "rect": [
+      680,
+      825,
+      290,
+      320
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "ninguno",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Alma se queda inmóvil, con los ojos muy abiertos.",
+     "textos": []
+    },
+    {
+     "id": "h_miradas",
+     "rect": [
+      0,
+      1150,
+      1000,
+      350
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "forma": [
+      [
+       0,
+       1185
+      ],
+      [
+       1000,
+       1150
+      ],
+      [
+       1000,
+       1500
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "sangre": true,
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Plano muy ancho de la habitación: a la izquierda el protagonista, de pie y de espaldas, vuelto hacia el fondo; a la derecha Alma, inmóvil, con el cucharón en la mano; los dos miran al cofre, que queda al fondo en el centro, en su rincón, con un resplandor ámbar saliendo de la tapa. Lluvia en las ventanas. Todo en la franja central.",
+     "textos": [
+      {
+       "texto": "En ese momento, dentro del viejo cofre, sonó una campanilla.",
+       "ancla": [
+        0.04,
+        0.2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "La carta",
+   "tiempo": "presente",
+   "ambiente": "lluvia",
+   "fondo": "#e6dcc6",
+   "vinetas": [
+    {
+     "id": "p3_2",
+     "rect": [
+      30,
+      30,
+      580,
+      660
+     ],
+     "formato": "L",
+     "foco": [
+      0.42,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_izquierda",
+     "efecto": "acercar",
+     "forma": [
+      [
+       30,
+       30
+      ],
+      [
+       610,
+       30
+      ],
+      [
+       610,
+       640
+      ],
+      [
+       30,
+       690
+      ]
+     ],
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "El protagonista abre el cofre: dentro, una campanilla y un sobre manchado de tierra.",
+     "textos": [
+      {
+       "texto": "Dentro había una campanilla y un sobre manchado de tierra.",
+       "ancla": [
+        0.06,
+        0.86
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3_3",
+     "rect": [
+      570,
+      45,
+      400,
+      300
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "temblor",
+     "capa": 3,
+     "giro": 5,
+     "marco": 8,
+     "color_marco": "#241a26",
+     "sombra": true,
+     "sonido": "campanilla",
+     "se_ve": "La campanilla vibra sola dentro del cofre.",
+     "textos": []
+    },
+    {
+     "id": "c_ranura",
+     "rect": [
+      640,
+      385,
+      330,
+      285
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "ninguno",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Primerísimo plano del FONDO del cofre vacío, forrado de madera oscura: grabada en la madera, una ranura con forma de raíz ramificada que brilla en ámbar y se está apagando, como una brasa que muere; en una esquina, la punta del sobre manchado de tierra.",
+     "textos": [
+      {
+       "texto": "En el fondo del cofre había una marca con forma de raíz.\nBrillaba y se fue apagando.",
+       "ancla": [
+        0.05,
+        0.05
+       ]
+      },
+      {
+       "texto": "Como si el sobre hubiera llegado por ahí.",
+       "ancla": [
+        0.2,
+        0.78
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p3_5",
+     "rect": [
+      45,
+      720,
+      480,
+      450
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": -5,
+     "marco": 10,
+     "color_marco": "#f6f1e4",
+     "sombra": true,
+     "sonido": "papel",
+     "se_ve": "La carta abierta en unas manos de gato; el sobre con un sello de lacre.",
+     "textos": [
+      {
+       "texto": "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre.",
+       "ancla": [
+        0.05,
+        0.03
+       ],
+       "tipo": "carta"
+      },
+      {
+       "texto": "He intentado volver. No quiero olvidarte antes de que sepas por qué me quedé. Mamá».",
+       "ancla": [
+        0.2,
+        0.64
+       ],
+       "tipo": "carta"
+      }
+     ]
+    },
+    {
+     "id": "p3_6",
+     "rect": [
+      570,
+      715,
+      390,
+      370
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": 6,
+     "marco": 10,
+     "color_marco": "#f6f1e4",
+     "sombra": true,
+     "se_ve": "Una fotografía antigua: Alma de joven junto a Nara, delante de una torre de campanas.",
+     "textos": [
+      {
+       "texto": "Con la carta venía una fotografía antigua: tu madre, de niña, junto a Nara, tu abuela.",
+       "ancla": [
+        0.04,
+        0.78
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c_alma_sobre",
+     "rect": [
+      0,
+      1165,
+      1000,
+      335
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.49
+     ],
+     "zoom": 1.35,
+     "entrada": "fundido",
+     "efecto": "ninguno",
+     "forma": [
+      [
+       0,
+       1205
+      ],
+      [
+       1000,
+       1165
+      ],
+      [
+       1000,
+       1500
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "sangre": true,
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Plano medio ancho, luz de fuego. A la IZQUIERDA, Alma aprieta el sobre contra el pecho con las dos manos, los ojos húmedos, mirando hacia abajo. A la DERECHA, el protagonista la mira desde abajo, con la campanilla del cofre visible sobre la mesa entre los dos. Fondo oscuro y tranquilo. Las cabezas y las manos, dentro de la franja central.",
+     "textos": [
+      {
+       "texto": "Mi madre me dio esa campanilla el día que salí del bosque.",
+       "ancla": [
+        0.02,
+        0.36
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.415,
+        0.5
+       ]
+      },
+      {
+       "texto": "Entonces está viva.",
+       "ancla": [
+        0.52,
+        0.68
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.58,
+        0.565
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Lo que Alma no contó",
+   "tiempo": "pasado",
+   "ambiente": "bosque_noche",
+   "fondo": "#08080d",
+   "vinetas": [
+    {
+     "id": "f_pregunta",
+     "rect": [
+      30,
+      30,
+      320,
+      320
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "ninguno",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#e9e2d0",
+     "se_ve": "Presente, junto al fuego: primer plano del protagonista, serio, mirando hacia arriba a alguien fuera de cuadro; la carta en su mano. Luz cálida.",
+     "textos": [
+      {
+       "texto": "¿Por qué nunca volviste?",
+       "ancla": [
+        0.58,
+        0.36
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.485,
+        0.41
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_tunel_b",
+     "rect": [
+      375,
+      30,
+      595,
+      365
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "deriva",
+     "forma": [
+      [
+       375,
+       30
+      ],
+      [
+       970,
+       30
+      ],
+      [
+       970,
+       395
+      ],
+      [
+       375,
+       355
+      ]
+     ],
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#c9b48f",
+     "sonido": "pasos",
+     "se_ve": "RECUERDO de hace 22 años (colores apagados, violeta y verde frío). Alma de joven (misma gata de pelaje oscuro, pero con veintidós años, delgada, el pelo en una trenza larga en vez de moño, capa de viaje verde oscuro, sin chal) corre por un túnel antiguo de piedra y raíces, un paso de servicio abandonado, con un hatillo; mira atrás por encima del hombro, asustada. Al fondo del túnel, a lo lejos, faroles del bosque.",
+     "textos": [
+      {
+       "texto": "«Yo nací en ese bosque.\nHace 22 años quise marcharme, pero el bosque ya no dejaba salir a nadie».",
+       "ancla": [
+        0.04,
+        0.06
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_sello_b",
+     "rect": [
+      30,
+      375,
+      940,
+      485
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "temblor",
+     "forma": [
+      [
+       30,
+       375
+      ],
+      [
+       970,
+       418
+      ],
+      [
+       970,
+       860
+      ],
+      [
+       30,
+       820
+      ]
+     ],
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#c9b48f",
+     "particulas": "ascuas",
+     "sonido": "resplandor",
+     "se_ve": "RECUERDO, el momento más dramático. Nara, hace 22 años (gata de mediana edad, pelaje gris plata, chal oscuro cerrado con un broche en forma de campana), planta los pies y alza en una mano un sello de metal que arde y se resquebraja con luz ámbar: con él mantiene abierto un hueco en un muro de raíces vivas que intentan cerrarse. Por el hueco entra la luz fría del exterior; en el umbral, Alma joven, a medio cruzar, se vuelve hacia su madre alargando la mano. Chispas, viento, raíces tensas. Contraste duro.",
+     "textos": [
+      {
+       "texto": "«Tu abuela conocía un paso viejo que ya nadie usaba».",
+       "ancla": [
+        0.04,
+        0.06
+       ]
+      },
+      {
+       "texto": "«Lo abrió con su sello de campanera.\nEl sello se consumió mientras yo cruzaba».",
+       "ancla": [
+        0.04,
+        0.74
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_manos_b",
+     "rect": [
+      55,
+      850,
+      290,
+      290
+     ],
+     "formato": "S",
+     "foco": [
+      0.54,
+      0.48
+     ],
+     "zoom": 1.2,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 3,
+     "giro": -5,
+     "marco": 7,
+     "color_marco": "#c9b48f",
+     "sombra": true,
+     "sonido": "campanilla",
+     "se_ve": "RECUERDO, primer plano: las manos de Nara (pelaje gris plata) cierran las manos de Alma joven (pelaje oscuro) alrededor de una campanilla de latón. Luz ámbar del sello al fondo.",
+     "textos": [
+      {
+       "texto": "«Antes de separarnos me puso su campanilla en las manos».",
+       "ancla": [
+        0.12,
+        0.82
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_cierre_b",
+     "rect": [
+      375,
+      885,
+      290,
+      310
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 3,
+     "giro": 3,
+     "marco": 7,
+     "color_marco": "#c9b48f",
+     "sombra": true,
+     "sonido": "piedras",
+     "se_ve": "RECUERDO: el hueco en el muro de raíces se cierra; por la última rendija se ve la cara de Nara, serena y triste, iluminada en ámbar, mientras las raíces se entrelazan delante de ella. En primer término, de espaldas, la mano de Alma joven alargada hacia la rendija.",
+     "textos": [
+      {
+       "texto": "«Ella se quedó dentro.\nAlguien tenía que seguir cuidando de Valdara, nuestra aldea».",
+       "ancla": [
+        0.05,
+        0.04
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_fuera",
+     "rect": [
+      700,
+      885,
+      270,
+      585
+     ],
+     "formato": "P",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#c9b48f",
+     "se_ve": "RECUERDO, vertical: Alma joven, pequeña y sola, de espaldas, fuera del bosque al amanecer frío, ante un muro altísimo y sin fisuras de árboles y raíces; aprieta la campanilla contra el pecho. Sin camino de vuelta.",
+     "textos": [
+      {
+       "texto": "«El paso se cerró detrás de mí.\nNo he vuelto a verla».",
+       "ancla": [
+        0.08,
+        0.04
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f_respuesta",
+     "rect": [
+      30,
+      1215,
+      645,
+      255
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.42
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "ninguno",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#e9e2d0",
+     "se_ve": "Presente, luz de fuego: plano medio de Alma (adulta: moño, chal crema con hojas bordadas) a la IZQUIERDA, mirando las llamas con los ojos brillantes, una mano sobre el chal; a la DERECHA, de perfil y más bajo, el protagonista escuchándola. Cabezas dentro de la franja central.",
+     "textos": [
+      {
+       "texto": "Porque allí todavía saben cómo retenerme.\nY porque tuve miedo de no poder regresar contigo.",
+       "ancla": [
+        0.02,
+        0.04
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.32,
+        0.545
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Partir",
+   "tiempo": "presente",
+   "ambiente": "amanecer",
+   "fondo": "#e6dcc6",
+   "vinetas": [
+    {
+     "id": "p4_1b",
+     "rect": [
+      30,
+      30,
+      400,
+      420
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": -2,
+     "marco": 6,
+     "color_marco": "#241a26",
+     "sombra": true,
+     "se_ve": "Alma, de espaldas, mira por la ventana hacia el bosque; detrás, el protagonista con la carta.",
+     "textos": [
+      {
+       "texto": "El bosque recuerda a todos los que vivieron en él, y así los retiene.\nA ti nunca te ha visto.",
+       "ancla": [
+        0.02,
+        0.02
+       ]
+      },
+      {
+       "texto": "Yo no estoy en sus recuerdos.",
+       "ancla": [
+        0.02,
+        0.5
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.35,
+        0.44
+       ]
+      },
+      {
+       "texto": "Por eso no podrá hacerte olvidar.\nPero tampoco te abrirá los caminos.",
+       "ancla": [
+        0.48,
+        0.62
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.68,
+        0.3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d_mochila",
+     "rect": [
+      455,
+      45,
+      240,
+      240
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_arriba",
+     "efecto": "ninguno",
+     "capa": 2,
+     "giro": 4,
+     "marco": 6,
+     "color_marco": "#241a26",
+     "sombra": true,
+     "sonido": "papel",
+     "se_ve": "Primer plano sobre la mesa: el bolso cruzado marrón abierto; las manos del protagonista guardan un pan envuelto en un paño, la carta doblada y la fotografía antigua. Luz de vela.",
+     "textos": [
+      {
+       "texto": "Esa misma noche preparaste el bolso: comida, la carta y la fotografía.",
+       "ancla": [
+        0.05,
+        0.76
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d_detener_b",
+     "rect": [
+      720,
+      40,
+      250,
+      410
+     ],
+     "formato": "P",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "ninguno",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Vertical, de noche todavía, en el umbral: Alma sujeta al protagonista por los hombros con las dos manos, inclinada hacia él, la cara llena de miedo, intentando detenerlo; él sostiene su mirada, firme. La puerta abierta detrás, oscuridad azul.",
+     "textos": [
+      {
+       "texto": "Tu madre intentó detenerte.\nCuando entendió que te irías de todos modos, dejó de discutir y te ayudó.",
+       "ancla": [
+        0.05,
+        0.03
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p4_3b",
+     "rect": [
+      30,
+      475,
+      640,
+      435
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "ninguno",
+     "capa": 1,
+     "giro": 0,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "sombra": false,
+     "sonido": "campanilla",
+     "se_ve": "Al amanecer, Alma pone la campanilla en las manos del protagonista y le cierra los dedos.",
+     "textos": [
+      {
+       "texto": "Al amanecer te entregó la campanilla y te enseñó a sujetarla para que no sonara sin querer.",
+       "ancla": [
+        0.01,
+        0.02
+       ]
+      },
+      {
+       "texto": "Si algo cambia y tú lo recuerdas distinto, apúntalo y guárdalo junto a la campanilla.",
+       "ancla": [
+        0.6,
+        0.58
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.635,
+        0.465
+       ]
+      }
+     ],
+     "forma": [
+      [
+       30,
+       490
+      ],
+      [
+       670,
+       475
+      ],
+      [
+       670,
+       895
+      ],
+      [
+       30,
+       910
+      ]
+     ]
+    },
+    {
+     "id": "c_gato",
+     "rect": [
+      590,
+      430,
+      430,
+      430
+     ],
+     "recorte": true,
+     "capa": 4,
+     "sombra": true,
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "golpe",
+     "efecto": "ninguno",
+     "se_ve": "Personaje recortado: el protagonista de busto, decidido, con la bufanda al viento, por delante de las viñetas.",
+     "textos": [
+      {
+       "texto": "Voy a encontrarla.\nY volveremos.",
+       "ancla": [
+        0.58,
+        0.52
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.7,
+        0.44
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d_promesa",
+     "rect": [
+      30,
+      935,
+      520,
+      535
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "se_ve": "Primer plano emotivo, luz dorada de amanecer: Alma, con lágrimas y una sonrisa pequeña, apoya la palma en la mejilla del protagonista, que tiene la campanilla sujeta contra el pecho. Alma a la DERECHA, él a la IZQUIERDA, las dos caras de tres cuartos. Arriba, espacio tranquilo para un globo.",
+     "textos": [
+      {
+       "texto": "No prometas que podrás arreglarlo todo.\nPromete que pedirás ayuda.",
+       "ancla": [
+        0.46,
+        0.62
+       ],
+       "tipo": "globo",
+       "cola": [
+        0.66,
+        0.55
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d_puerta",
+     "rect": [
+      575,
+      935,
+      395,
+      535
+     ],
+     "formato": "P",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "deslizar_derecha",
+     "efecto": "acercar",
+     "capa": 1,
+     "marco": 5,
+     "color_marco": "#241a26",
+     "sonido": "pasos",
+     "se_ve": "Vertical, desde DENTRO de la casa en penumbra: la silueta de Alma, de espaldas, en el vano de la puerta abierta, una mano en el marco; fuera, a plena luz dorada del amanecer, el protagonista ya pequeño se aleja por un sendero hacia una línea oscura de bosque en el horizonte. No se vuelve.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "titulo": "El sendero",
+   "tiempo": "presente",
+   "ambiente": "amanecer",
+   "fondo": "#0b0d0c",
+   "vinetas": [
+    {
+     "id": "s_bosque",
+     "rect": [
+      30,
+      30,
+      940,
+      300
+     ],
+     "formato": "L",
+     "foco": [
+      0.5,
+      0.64
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "deriva",
+     "forma": [
+      [
+       30,
+       45
+      ],
+      [
+       970,
+       30
+      ],
+      [
+       970,
+       330
+      ],
+      [
+       30,
+       315
+      ]
+     ],
+     "capa": 2,
+     "marco": 6,
+     "color_marco": "#e9e2d0",
+     "sombra": true,
+     "sonido": "viento",
+     "se_ve": "Panorámica: desde lo alto de una loma, de día, un bosque inmenso y oscuro llena el horizonte de lado a lado, como un mar de copas; un sendero estrecho baja por la hierba hasta perderse en él; en el sendero, diminuto, el protagonista con su bufanda granate. En el centro del bosque, muy lejos, asoma apenas una copa clara. Todo en la franja central.",
+     "textos": [
+      {
+       "texto": "El bosque deja entrar a los viajeros.\nLo difícil es salir.",
+       "ancla": [
+        0.04,
+        0.12
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p4_0",
+     "rect": [
+      0,
+      0,
+      1000,
+      1500
+     ],
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "acercar",
+     "sangre": true,
+     "marco": 0,
+     "capa": 0,
+     "camara": [
+      0,
+      560,
+      1000,
+      940
+     ],
+     "particulas": "motas",
+     "sonido": "bosque",
+     "se_ve": "Página entera: el protagonista, pequeño y de espaldas, entra por un sendero de piedras blancas bajo un arco de árboles enormes.",
+     "textos": [
+      {
+       "texto": "Has venido a Valdara para buscar a Nara, tu abuela.",
+       "ancla": [
+        0.08,
+        0.6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cierre": {
+  "titulo": "EL BOSQUE DE LOS OLVIDADOS"
+ }
+}

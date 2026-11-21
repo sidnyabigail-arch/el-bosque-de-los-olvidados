@@ -1,0 +1,90 @@
+{
+  "nota": "Cómic de apertura en formato historieta. Página de 1000 × 1500 unidades, margen 30, calle 20. Cada viñeta: rect [x, y, ancho, alto] con el origen arriba a la izquierda; imagen en paneles/<id>.png, recortada a la viñeta cubriéndola (foco 0–1 dentro de la imagen, zoom ≥ 1). formato: L = apaisada 3:2, P = vertical 2:3, S = cuadrada. Los textos los pone el juego, nunca van dibujados.",
+  "pagina": [1000, 1500],
+  "paginas": [
+    {
+      "titulo": "La Noche Sin Cielo", "tiempo": "pasado", "ambiente": "viento",
+      "vinetas": [
+        {"id": "p1_1", "rect": [30, 30, 940, 380], "formato": "L", "foco": [0.5, 0.34], "zoom": 1.0, "entrada": "fundido", "efecto": "acercar", "particulas": "ascuas", "sonido": "crujido",
+         "se_ve": "Plano general: un pueblo de animales visto desde un camino, de noche. El cielo no tiene estrellas: se resquebraja como un cristal oscuro y tras las grietas no hay nada. Todo lo importante en la franja central.",
+         "textos": [{"texto": "Hace ciento veinte años, el cielo se apagó sobre los caminos.", "ancla": [0.04, 0.1]}, {"texto": "La llamaron la Noche Sin Cielo.", "ancla": [0.62, 0.8]}]},
+        {"id": "p1_2", "rect": [30, 430, 460, 560], "formato": "L", "foco": [0.3, 0.5], "zoom": 1.0, "entrada": "deslizar_izquierda", "efecto": "ninguno", "sonido": "puerta",
+         "se_ve": "Una casita con la puerta abierta: dentro no hay habitación, solo un vacío negro.",
+         "textos": [{"texto": "No lo rompió todo de golpe. Cortó lo que unía un lugar con otro.", "ancla": [0.06, 0.06]}]},
+        {"id": "p1_3", "rect": [510, 430, 460, 270], "formato": "L", "foco": [0.5, 0.57], "zoom": 1.45, "entrada": "golpe", "efecto": "temblor",
+         "se_ve": "Primer plano: un cachorro de zorro con un farol en la mano mira hacia arriba con los ojos muy abiertos, asustado; el farol le ilumina la cara desde abajo. Fondo oscuro.",
+         "textos": []},
+        {"id": "p1_4", "rect": [510, 720, 460, 270], "formato": "L", "foco": [0.8, 0.55], "zoom": 1.7, "entrada": "deslizar_derecha", "efecto": "ninguno", "sonido": "piedras",
+         "se_ve": "Un camino empedrado que se corta en seco en el aire; las últimas piedras caen a la nada.",
+         "textos": [{"texto": "Un camino terminaba en nada.", "ancla": [0.5, 0.78]}]},
+        {"id": "p1_5", "rect": [30, 1010, 940, 460], "formato": "L", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "deriva", "particulas": "motas", "sonido": "pasos",
+         "se_ve": "Plano muy abierto: una fila larga de familias de animales (zorros, tejones, conejos, gatos, con niños) camina con faroles y fardos por un camino roto. Siluetas pequeñas contra una noche enorme sin estrellas. Todo en la franja central.",
+         "textos": [{"texto": "Muchas familias perdieron su casa, y hasta las pruebas de haberla tenido.", "ancla": [0.05, 0.1]}]}
+      ]
+    },
+    {
+      "titulo": "El árbol blanco", "tiempo": "pasado", "ambiente": "bosque_noche",
+      "vinetas": [
+        {"id": "p2_1", "rect": [30, 30, 940, 640], "formato": "L", "foco": [0.5, 0.42], "zoom": 1.0, "entrada": "fundido", "efecto": "acercar", "particulas": "motas", "sonido": "resplandor",
+         "se_ve": "Los refugiados llegan a un claro bajo un árbol blanco enorme y luminoso, de copa rosada. Su luz cálida es lo único con color.",
+         "textos": [{"texto": "Los que huían encontraron un bosque donde los caminos aún recordaban adónde iban.", "ancla": [0.04, 0.84]}]},
+        {"id": "p2_2", "rect": [30, 690, 300, 360], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "deslizar_arriba", "efecto": "ninguno",
+         "se_ve": "Primer plano: varias manos de animales distintos (zorro, tejón, conejo, gato) se posan juntas sobre una raíz blanca que brilla con luz cálida.",
+         "textos": [{"texto": "Bajo un gran árbol blanco hicieron una promesa.", "ancla": [0.06, 0.06]}]},
+        {"id": "p2_3", "rect": [350, 690, 300, 360], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "deslizar_arriba", "efecto": "ninguno",
+         "se_ve": "Un conejito pequeño duerme acurrucado contra una raíz blanca, tapado con una manta, con un farol encendido al lado. Paz.",
+         "textos": [{"texto": "Y se quedaron.", "ancla": [0.3, 0.82]}]},
+        {"id": "p2_4", "rect": [670, 690, 300, 360], "formato": "L", "foco": [0.6, 0.5], "zoom": 1.1, "entrada": "deslizar_arriba", "efecto": "ninguno", "sonido": "campanilla",
+         "se_ve": "Junto a una torre de campanas de piedra, una gata mayor enseña a una gata joven a sujetar una campanilla de latón.",
+         "textos": [{"texto": "Desde entonces, las campaneras cuidaron de esos caminos, de madres a hijas.", "ancla": [0.06, 0.06]}]},
+        {"id": "p2_5", "rect": [30, 1070, 940, 400], "formato": "L", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "deriva", "sonido": "viento",
+         "se_ve": "El borde de un bosque inmenso visto desde fuera, de día: un arco de árboles y un sendero que entra en la sombra. Hierba alta alrededor. Ningún camino sale. Color a medio camino entre el pasado (añil) y el presente. Todo en la franja central.",
+         "textos": [{"texto": "Fuera, la noche terminó hace mucho. Pero del bosque dejó de volver la gente.", "ancla": [0.04, 0.1]}, {"texto": "Quien entra encuentra el camino. Quien quiere salir, no.", "ancla": [0.52, 0.8]}]}
+      ]
+    },
+    {
+      "titulo": "La carta", "tiempo": "presente", "ambiente": "lluvia",
+      "vinetas": [
+        {"id": "p3_1", "rect": [30, 30, 940, 370], "formato": "L", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "deriva", "particulas": "lluvia",
+         "se_ve": "Exterior: una casa pequeña de piedra y madera junto a un río, bajo la lluvia, al atardecer; una ventana con luz cálida. Todo en la franja central.",
+         "textos": [{"texto": "Tú creciste lejos de allí, en una casa junto al río, con Alma, tu madre.", "ancla": [0.04, 0.1]}]},
+        {"id": "p3_2", "rect": [30, 420, 560, 620], "formato": "L", "foco": [0.42, 0.5], "zoom": 1.0, "entrada": "deslizar_izquierda", "efecto": "acercar", "sonido": "campanilla",
+         "se_ve": "Interior cálido. El protagonista abre un cofre sobre una mesa: dentro, una campanilla de latón y un sobre manchado de tierra.",
+         "textos": [{"texto": "Una tarde de lluvia sonó una campana dentro del cofre.", "ancla": [0.06, 0.05]}]},
+        {"id": "p3_3", "rect": [610, 420, 360, 300], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "golpe", "efecto": "temblor",
+         "se_ve": "Primerísimo plano de la campanilla de latón dentro del cofre forrado de terciopelo, vibrando sola (arcos de vibración dibujados, sin letras); al lado, la esquina del sobre manchado de tierra.",
+         "textos": []},
+        {"id": "p3_4", "rect": [610, 740, 360, 300], "formato": "S", "foco": [0.5, 0.42], "zoom": 1.0, "entrada": "deslizar_derecha", "efecto": "ninguno",
+         "se_ve": "Primer plano de Alma (gata adulta de pelaje oscuro, moño, chal crema con hojas bordadas): se queda inmóvil, ojos muy abiertos, una mano en el pecho; la luz del fuego a un lado.",
+         "textos": []},
+        {"id": "p3_5", "rect": [30, 1060, 460, 410], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "deslizar_arriba", "efecto": "ninguno", "sonido": "papel",
+         "se_ve": "Primer plano de unas manos de gato de pelaje carbón sosteniendo una carta abierta: renglones de tinta ilegibles, sin letras reconocibles, y manchas de tierra. Sobre la mesa, el sobre con un sello de lacre con una campana.",
+         "textos": [{"texto": "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre».", "ancla": [0.05, 0.05], "tipo": "carta"}]},
+        {"id": "p3_6", "rect": [510, 1060, 460, 410], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "deslizar_arriba", "efecto": "ninguno",
+         "se_ve": "Una fotografía antigua en tonos sepia sostenida por una mano de gato: Alma muy joven junto a su madre Nara (gata mayor de pelaje gris plata, chal oscuro), delante de una torre de campanas.",
+         "textos": [{"texto": "La firmaba Nara. Tu abuela.", "ancla": [0.3, 0.82]}]}
+      ]
+    },
+    {
+      "titulo": "Partir", "tiempo": "presente", "ambiente": "amanecer",
+      "vinetas": [
+        {"id": "p4_1", "rect": [30, 30, 460, 520], "formato": "S", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "ninguno",
+         "se_ve": "De noche, Alma de espaldas mirando por la ventana hacia un bosque oscuro en el horizonte, abrazándose los brazos; detrás, el protagonista con la carta en la mano. Luz del fuego.",
+         "textos": [{"texto": "Tu madre salió de ese bosque hace veintidós años. No puede volver: allí todavía saben cómo retenerla.", "ancla": [0.05, 0.05]}]},
+        {"id": "p4_2", "rect": [510, 30, 460, 520], "formato": "S", "foco": [0.5, 0.45], "zoom": 1.0, "entrada": "golpe", "efecto": "acercar",
+         "se_ve": "Primer plano del protagonista: mirada decidida, ojos ámbar, bufanda granate. Sin campanilla.",
+         "textos": [{"texto": "A ti no te conocen.", "ancla": [0.3, 0.84]}]},
+        {"id": "p4_3", "rect": [30, 570, 940, 380], "formato": "L", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "deriva", "particulas": "motas", "sonido": "campanilla",
+         "se_ve": "Amanecer en la puerta de la casa. Alma pone la campanilla de latón en las manos del protagonista y le cierra los dedos alrededor para que no suene. Luz dorada baja. Todo en la franja central.",
+         "textos": [{"texto": "Al amanecer te dio la campanilla y una advertencia: conserva pruebas de lo que recuerdas.", "ancla": [0.04, 0.1]}]},
+        {"id": "p4_4", "rect": [30, 970, 300, 500], "formato": "P", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "deslizar_arriba", "efecto": "ninguno", "sonido": "pasos",
+         "se_ve": "Detalle vertical: los pies del protagonista pisando la primera de una hilera de piedras blancas planas que se aleja por un sendero de tierra entre hierba y flores lilas.",
+         "textos": []},
+        {"id": "p4_5", "rect": [350, 970, 620, 500], "formato": "L", "foco": [0.5, 0.5], "zoom": 1.0, "entrada": "fundido", "efecto": "acercar", "particulas": "motas", "sonido": "bosque",
+         "se_ve": "El protagonista, pequeño y de espaldas, con la campanilla colgada del bolso, en un sendero de piedras blancas que entra bajo un arco de árboles enormes. Luz de miel entre los troncos. Encuadre a la altura del suelo, no isométrico.",
+         "textos": [{"texto": "Has venido a Valdara para buscar a Nara.", "ancla": [0.05, 0.08]}]}
+      ]
+    }
+  ],
+  "cierre": {"titulo": "EL BOSQUE DE LOS OLVIDADOS"}
+}

@@ -16,7 +16,8 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "Pip ha ido a la plaza con flores. Si lo ves, recu\xE9rdale que vuelva antes de que oscurezca."
+      text: "Pip ha ido a la plaza con flores. Si lo ves, recu\xE9rdale que vuelva
+        antes de que oscurezca."
     choices: []
     next: 
     setFlag: 

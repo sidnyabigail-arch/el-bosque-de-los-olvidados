@@ -504,18 +504,10 @@ namespace ElBosque.EditorTools
         {
             Transform wayside = Group("Caminos y río", village);
 
-            // La piedra del pacto en el claro de la Corteza; hitos de piedras blancas en el camino de llegada.
+            // La piedra del pacto en el tramo del arco a la plaza; hitos de piedras blancas en el camino de llegada.
             Prop(wayside, "Piedra_Runa", new Vector3(1.4f, 0f, -20.6f), -20f, new Vector3(0.9f, 1.3f, 0.5f));
             Kit("Roca_A", wayside, new Vector3(2.4f, 0f, -24.6f), 40f, 1.1f);
             Kit("Tocon", wayside, new Vector3(-8.6f, 0f, -14.2f), 0f, 1.1f);
-            int cairns = 0;
-            for (int i = 1; i < EntranceRoad.Length; i++)
-            {
-                Vector3 d = EntranceRoad[i] - EntranceRoad[i - 1];
-                Vector3 side = Vector3.Cross(Vector3.up, d.normalized);
-                for (float t = 5f; t < d.magnitude; t += 11f, cairns++)
-                    Kit("Hito", wayside, EntranceRoad[i - 1] + d.normalized * t + side * (cairns % 2 == 0 ? 2.5f : -2.5f), cairns * 47f, 1.1f);
-            }
             foreach (Vector3 p in new[] { new Vector3(-24f, 0f, 24.6f), new Vector3(-20.2f, 0f, 37.4f), new Vector3(23.4f, 0f, 42f), new Vector3(-8f, 0f, 52.8f) })
                 Kit("Hito", wayside, p, p.x * 31f, 1.1f);
             Pole(wayside, "Senal", new Vector3(-13.2f, 0f, 22.4f), 60f);

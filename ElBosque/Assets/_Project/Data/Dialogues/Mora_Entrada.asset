@@ -20,7 +20,8 @@ MonoBehaviour:
     - speaker: "T\xFA"
       text: "\xBFY hoy?"
     - speaker: 
-      text: "Hoy prefiero cruzarlo antes de discutir con \xE9l. La corriente se llev\xF3 dos tablas; si las encuentras, encajan en su sitio."
+      text: "Hoy prefiero cruzarlo antes de discutir con \xE9l. La corriente se llev\xF3
+        dos tablas; si las encuentras, encajan en su sitio."
     choices: []
     next: menu
     setFlag: mora_entrada
@@ -56,9 +57,11 @@ MonoBehaviour:
   - id: valdara
     lines:
     - speaker: 
-      text: "Valdara. Pasado el arco de ra\xEDces y el claro est\xE1 la plaza; te espero all\xED."
+      text: "Valdara. Pasado el arco de ra\xEDces y el claro est\xE1 la plaza; te
+        espero all\xED."
     - speaker: 
-      text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo primero."
+      text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo
+        primero."
     choices: []
     next: menu
     setFlag: 

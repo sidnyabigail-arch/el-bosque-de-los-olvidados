@@ -112,6 +112,8 @@ namespace ElBosque.Cameras
             set => shakeScale = Mathf.Clamp01(value);
         }
         public InspectionPoint ActiveInspection => target == Mode.Ins && !transitioning ? inspection : null;
+        /// <summary>Encuadre isométrico que propone el rig ahora (el del primer fotograma de juego al volver a ISO).</summary>
+        public CameraPose IsoPose => iso.Pose;
         public CameraZone Zone => zone;
         public CameraRigTER Ter => ter;
         public float InspectionYaw => inspectionYaw;
@@ -326,8 +328,9 @@ namespace ElBosque.Cameras
         /// Interpola dos encuadres alrededor del foco. La altura visible se mezcla en escala
         /// logarítmica (el sujeto crece o mengua a ritmo constante) y la fuerza de perspectiva de forma
         /// lineal, de modo que la ortográfica es solo el extremo de un único movimiento.
+        /// Pública para las cinemáticas que devuelven la cámara a ISO sin corte (VillageFlyover).
         /// </summary>
-        CameraPose Blend(CameraPose a, float aOrthoMix, CameraPose b, float bOrthoMix, float s, out float orthoMix)
+        public CameraPose Blend(CameraPose a, float aOrthoMix, CameraPose b, float bOrthoMix, float s, out float orthoMix)
         {
             Vector3 focus = Vector3.Lerp(a.Focus, b.Focus, s);
             Quaternion rotation = Quaternion.Slerp(a.Rotation, b.Rotation, s);

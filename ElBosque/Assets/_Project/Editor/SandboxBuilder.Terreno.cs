@@ -127,7 +127,7 @@ namespace ElBosque.EditorTools
         // con el río dentro. Fuera de ella crece el bosque de fondo.
         static readonly Vector3[] PlayArea =
         {
-            new Vector3(-24f, 0f, -96f), new Vector3(30f, 0f, -96f), new Vector3(30f, 0f, -45f), new Vector3(42f, 0f, -47.5f),
+            new Vector3(-42f, 0f, -60f), new Vector3(-42f, 0f, -156f), new Vector3(52f, 0f, -156f), new Vector3(52f, 0f, -60f), new Vector3(30f, 0f, -45f), new Vector3(42f, 0f, -47.5f),
             new Vector3(42f, 0f, 30f), new Vector3(36.5f, 0f, 40.5f), new Vector3(32.5f, 0f, 48.8f), new Vector3(22f, 0f, 51f),
             new Vector3(15f, 0f, 55.5f), new Vector3(12f, 0f, 58.6f), new Vector3(-26f, 0f, 58.6f), new Vector3(-27f, 0f, 47.5f), new Vector3(-31.5f, 0f, 52.5f),
             new Vector3(-44f, 0f, 51f), new Vector3(-53.5f, 0f, 44f), new Vector3(-54f, 0f, 26f), new Vector3(-44f, 0f, 12f), new Vector3(-44f, 0f, -12f),
@@ -299,7 +299,7 @@ namespace ElBosque.EditorTools
             ground.AddComponent<MeshFilter>().sharedMesh = mesh;
             ground.AddComponent<MeshRenderer>().sharedMaterials = new[]
             {
-                Mat("Hierba", new Color(0.42f, 0.51f, 0.24f)), Mat("Talud", new Color(0.4f, 0.33f, 0.25f)),
+                NMat("SenderoSuelo"), Mat("Talud", new Color(0.4f, 0.33f, 0.25f)),
             };
             ground.AddComponent<MeshCollider>().sharedMesh = mesh;
 
@@ -449,6 +449,8 @@ namespace ElBosque.EditorTools
                     // Bosque irregular: unos pocos claros con matorral en vez de árbol.
                     bool glade = Mathf.PerlinNoise(p.x * 0.07f + 3f, p.z * 0.07f + 7f) > 0.7f;
                     if (InsidePlayArea(p)) continue;
+                    // El bosque del sendero de llegada lo planta BuildSenderoForest.
+                    if (InSenderoZone(p)) continue;
                     float outside = PlayAreaDistance(p);
                     if (outside > depth || ChannelClearance(p) < 1.2f) continue;
                     // El camino de la entrada sale del bosque: se deja libre.

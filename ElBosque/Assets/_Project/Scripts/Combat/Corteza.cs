@@ -40,6 +40,13 @@ namespace ElBosque.Combat
         [SerializeField] Color sealIdle = new Color(0.8f, 0.8f, 0.75f);
         [SerializeField] Color sealCharged = new Color(1f, 0.95f, 0.8f);
 
+        [Header("Salida del mojón")]
+        [Tooltip("Espera dentro de su mojón, sin verse ni chocar, hasta que el encuentro la prepara; entonces sale de él (C01.03).")]
+        [SerializeField] bool emerges;
+        [SerializeField] float emergeSeconds = 0.9f;
+        [Tooltip("Metros que sube el cuerpo al salir.")]
+        [SerializeField] float emergeDepth = 1.2f;
+
         State state = State.Dormant;
         float stateTime;
         bool struckThisSwing;
@@ -51,12 +58,16 @@ namespace ElBosque.Combat
         Quaternion homeRotation;
         float returnLimit;
         MaterialPropertyBlock sealBlock;
+        /// <summary>0 = dentro del mojón, 1 = fuera del todo. Sin salida del mojón, siempre 1.</summary>
+        float emerged = 1f;
 
         public State Current => state;
         public bool IsDisarmed => state == State.Disarmed;
         public Health Health => health;
         /// <summary>Momento del primer golpe desde la última activación (para comprobar camera_safe).</summary>
         public float FirstStrikeTime { get; private set; } = -1f;
+        /// <summary>Todavía dentro del mojón o saliendo de él: no se mueve ni golpea.</summary>
+        public bool Emerging => emerged < 1f;
 
         void Awake()
         {
@@ -66,6 +77,7 @@ namespace ElBosque.Combat
             sealBlock = new MaterialPropertyBlock();
             health.Died += Disarm;
             SetTelegraph(false);
+            if (emerges) Hide();
         }
 
         /// <summary>Queda visible y quieta, sin hacer daño, hasta <see cref="Activate"/>.</summary>
@@ -75,6 +87,8 @@ namespace ElBosque.Combat
             targetHealth = player.GetComponent<IDamageable>();
             targetCollider = player.GetComponent<Collider>();
             if (state != State.Disarmed) Enter(State.Dormant);
+            // Sale del mojón mientras la cámara pasa a la isométrica.
+            if (emerges && state != State.Disarmed && emerged <= 0f) Show(0f);
         }
 
         public void Activate()
@@ -95,6 +109,8 @@ namespace ElBosque.Combat
             if (body != null) body.localScale = Vector3.one;
             if (dropOnDisarm != null) dropOnDisarm.SetActive(false);
             Enter(State.Dormant);
+            // Vuelve a meterse en su mojón: saldrá otra vez cuando el encuentro empiece de nuevo.
+            if (emerges) Hide();
         }
 
         /// <summary>El encuentro se ha suspendido: deja de perseguir y vuelve a su sitio.</summary>
@@ -117,6 +133,7 @@ namespace ElBosque.Combat
         void Update()
         {
             stateTime += Time.deltaTime;
+            if (emerged > 0f && emerged < 1f) Rise(Time.deltaTime);
             switch (state)
             {
                 case State.Approach: UpdateApproach(); break;
@@ -154,6 +171,8 @@ namespace ElBosque.Combat
 
         void UpdateApproach()
         {
+            // No avanza hasta haber salido del todo del mojón.
+            if (Emerging) return;
             Vector3 toTarget = Vector3.ProjectOnPlane(target.position - transform.position, Vector3.up);
             Face(toTarget);
             if (toTarget.magnitude <= engageDistance && FacingTarget(toTarget))
@@ -211,6 +230,8 @@ namespace ElBosque.Combat
 
         void Disarm()
         {
+            // Una Corteza vencida queda a la vista aunque se cargue la partida con ella aún dentro del mojón.
+            if (Emerging) Show(1f);
             Enter(State.Disarmed);
             if (body != null)
             {
@@ -218,6 +239,38 @@ namespace ElBosque.Combat
                 body.localScale = new Vector3(1f, 0.55f, 1f);
             }
             if (dropOnDisarm != null) dropOnDisarm.SetActive(true);
+        }
+
+        /// <summary>Dentro del mojón: sin cuerpo visible ni colisión (el gato no choca con nada invisible).</summary>
+        void Hide()
+        {
+            emerged = 0f;
+            if (body != null)
+            {
+                body.localPosition = Vector3.down * emergeDepth;
+                body.gameObject.SetActive(false);
+            }
+            controller.enabled = false;
+        }
+
+        void Show(float progress)
+        {
+            emerged = Mathf.Max(progress, 1e-4f);
+            controller.enabled = true;
+            if (body != null) body.gameObject.SetActive(true);
+            Rise(0f);
+        }
+
+        /// <summary>Sube del suelo con un frenado al final y un leve vaivén, como algo que se desencaja.</summary>
+        void Rise(float deltaTime)
+        {
+            emerged = Mathf.Min(1f, emerged + deltaTime / Mathf.Max(emergeSeconds, 0.01f));
+            float k = 1f - (1f - emerged) * (1f - emerged) * (1f - emerged);
+            if (body == null) return;
+            body.localPosition = Vector3.down * (emergeDepth * (1f - k));
+            float sway = Mathf.Sin(emerged * Mathf.PI * 3f) * (1f - emerged) * 9f;
+            body.localRotation = Quaternion.Euler(sway, 0f, -sway * 0.6f);
+            if (emerged >= 1f) body.localRotation = Quaternion.identity;
         }
 
         bool TargetInStrikeArea()

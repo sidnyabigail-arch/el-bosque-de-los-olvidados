@@ -1,0 +1,1788 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dc3928dd6addee3da73454f3dd60c09, type: 3}
+  m_Name: Apertura
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.ComicAsset
+  pageSize: {x: 1000, y: 1500}
+  pages:
+  - title: La Noche Sin Cielo
+    time: 0
+    background: {r: 0.023529412, g: 0.023529412, b: 0.039215688, a: 1}
+    ambience: {fileID: 8300000, guid: 94ac6da8e7a6af96fa8d95f84f2cb612, type: 3}
+    panels:
+    - id: p1_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 400
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1000, y: 0}
+      - {x: 1000, y: 400}
+      - {x: 0, y: 300}
+      layer: 1
+      frameWidth: 0
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 56c91cca56d5ff0a6988b91a0ecf3ed9, type: 3}
+      note: El pueblo bajo un cielo sin estrellas que empieza a resquebrajarse.
+      focus: {x: 0.5, y: 0.34}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 2
+      sound: {fileID: 8300000, guid: df63ca59d9f360b69b9188a3e0211761, type: 3}
+      captions:
+      - text: "Hace 120 a\xF1os, una noche, el cielo se apag\xF3."
+        anchor: {x: 0.04, y: 0.12}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: n_plaza
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 335
+        width: 940
+        height: 600
+      shape:
+      - {x: 30, y: 335}
+      - {x: 970, y: 429}
+      - {x: 970, y: 935}
+      - {x: 30, y: 840}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 36f3d85eefc89867f85d0b8b7c55961c, type: 3}
+      note: En la plaza, los vecinos miran al cielo paralizados de terror mientras
+        se raja y caen esquirlas.
+      focus: {x: 0.45, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 3
+      particles: 2
+      sound: {fileID: 8300000, guid: df63ca59d9f360b69b9188a3e0211761, type: 3}
+      captions:
+      - text: La llamaron la Noche Sin Cielo.
+        anchor: {x: 0.06, y: 0.8}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: n_ojos
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 292
+        width: 420
+        height: 150
+      shape:
+      - {x: 540, y: 300}
+      - {x: 960, y: 292}
+      - {x: 960, y: 434}
+      - {x: 540, y: 442}
+      layer: 3
+      frameWidth: 6
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: -3
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: e7edd08fa808ca54c98ee469375e7a33, type: 3}
+      note: "Los ojos de un tej\xF3n viejo; en las pupilas, el cielo rompi\xE9ndose."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 1
+      particles: 0
+      sound: {fileID: 0}
+      captions: []
+    - id: c_zorro
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 560
+        width: 430
+        height: 430
+      shape: []
+      layer: 4
+      frameWidth: 4
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 1
+      bleed: 0
+      cutout: 1
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 18893cff83a6d7cbeb8f261842abcce0, type: 3}
+      note: 'Personaje recortado: el cachorro de zorro con su farol, mirando al cielo
+        con miedo, por delante de los marcos.'
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 3
+      particles: 0
+      sound: {fileID: 0}
+      captions: []
+    - id: n_casa
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 862
+        width: 1000
+        height: 638
+      shape:
+      - {x: 0, y: 862}
+      - {x: 1000, y: 958}
+      - {x: 1000, y: 1500}
+      - {x: 0, y: 1500}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 80453bba69c5d3a5393fe50a5672712d, type: 3}
+      note: "Una casa cortada por la mitad: media sigue en pie; la otra media ya
+        no existe. Alguien alarga el brazo hacia el vac\xEDo."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 2
+      particles: 0
+      sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
+      captions:
+      - text: "El mundo no se rompi\xF3 de golpe.\nSe fue partiendo en pedazos, y
+          de un pedazo a otro ya no se pod\xEDa pasar."
+        anchor: {x: 0.05, y: 0.14}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+  - title: "Lo que se rompi\xF3"
+    time: 0
+    background: {r: 0.023529412, g: 0.023529412, b: 0.039215688, a: 1}
+    ambience: {fileID: 8300000, guid: 94ac6da8e7a6af96fa8d95f84f2cb612, type: 3}
+    panels:
+    - id: n_puerta
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 440
+        height: 770
+      shape:
+      - {x: 30, y: 30}
+      - {x: 430, y: 30}
+      - {x: 470, y: 800}
+      - {x: 30, y: 760}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 388fe0aa3688214f58f12b6b62a43133, type: 3}
+      note: "Una puerta que ya no da a su habitaci\xF3n, sino a la nada. Un padre
+        aparta a su cr\xEDa."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 1
+      motion: 1
+      particles: 0
+      sound: {fileID: 8300000, guid: 52ad9e5884dc2263b9d4d8608f3468a7, type: 3}
+      captions:
+      - text: "Alguien abr\xEDa una puerta y al otro lado ya no hab\xEDa habitaci\xF3n."
+        anchor: {x: 0.06, y: 0.04}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: n_camino
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 30
+        width: 515
+        height: 440
+      shape:
+      - {x: 455, y: 30}
+      - {x: 970, y: 30}
+      - {x: 970, y: 470}
+      - {x: 476, y: 430}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 6145b743cd3d9c5a890bbead09612292, type: 3}
+      note: "Un camino partido en dos: una madre y su cr\xEDa se alargan la mano
+        por encima del vac\xEDo."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 3
+      particles: 0
+      sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
+      captions:
+      - text: De pronto, un camino se acababa en mitad de la nada.
+        anchor: {x: 0.42, y: 0.82}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: n_huida
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 452
+        width: 492
+        height: 400
+      shape:
+      - {x: 478, y: 452}
+      - {x: 970, y: 492}
+      - {x: 970, y: 852}
+      - {x: 497, y: 810}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: fbef194f99f713cb49f21a3f1b3e50c8, type: 3}
+      note: La huida de noche por el bosque; al fondo, el pueblo se deshace.
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 2
+      particles: 0
+      sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
+      captions: []
+    - id: n_familias
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 780
+        width: 1000
+        height: 720
+      shape:
+      - {x: 0, y: 780}
+      - {x: 1000, y: 885}
+      - {x: 1000, y: 1500}
+      - {x: 0, y: 1500}
+      layer: 1
+      frameWidth: 4
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 6ab19bcfeb1e8ef8fb7f90a76cdd7d9b, type: 3}
+      note: "Al borde del camino, refugiados agotados: un tej\xF3n viejo mira una
+        llave que ya no abre nada; una cr\xEDa abraza un dibujo roto de su casa."
+      focus: {x: 0.5, y: 0.52}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 0
+      sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
+      captions:
+      - text: 'Muchas familias se quedaron sin casa.
+
+          Y sin nada que demostrara
+          que alguna vez la tuvieron.'
+        anchor: {x: 0.24, y: 0.1}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: n_juguete
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 765
+        width: 230
+        height: 230
+      shape: []
+      layer: 3
+      frameWidth: 7
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 6
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 84935ee4e21185a6397313e16e945339, type: 3}
+      note: "El borde roto de un camino: un farol volcado y un mu\xF1eco de trapo.
+        Nadie."
+      focus: {x: 0.38, y: 0.84}
+      zoom: 2.1
+      entrance: 4
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions: []
+  - title: "El \xE1rbol blanco"
+    time: 0
+    background: {r: 0.023529412, g: 0.023529412, b: 0.039215688, a: 1}
+    ambience: {fileID: 8300000, guid: ab1f546c8c2c1f7b9b9635be6e7700cc, type: 3}
+    panels:
+    - id: p2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 1500
+      shape: []
+      layer: 0
+      frameWidth: 0
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 980
+      image: {fileID: 2800000, guid: cea22f580f8213789b329465f847dafb, type: 3}
+      note: "P\xE1gina entera: el gran \xE1rbol blanco luminoso; a su pie llegan
+        los refugiados."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 1
+      sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
+      captions:
+      - text: "Los que hu\xEDan llegaron a un bosque.\nAll\xED dentro nada se romp\xEDa:
+          cada camino segu\xEDa llevando a su sitio."
+        anchor: {x: 0.05, y: 0.04}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p2_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1010
+        width: 250
+        height: 270
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: -5
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 9c2039ff6133ba63aabbfad7619bc058, type: 3}
+      note: "Manos de animales distintos, juntas sobre una ra\xEDz que brilla."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Bajo un gran \xE1rbol blanco hicieron un pacto con el bosque."
+        anchor: {x: 0.05, y: 0.05}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p2_3
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1070
+        width: 250
+        height: 270
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 4
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: e2e99aa7d4c4cc778a072f6af0280d52, type: 3}
+      note: "Un conejito duerme contra una ra\xEDz, junto a un farol."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Y se quedaron a vivir all\xED."
+        anchor: {x: 0.3, y: 0.8}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p2_4
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 1000
+        width: 255
+        height: 285
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: -3
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 10fbf4f0f8cf743298df965cd880cde3, type: 3}
+      note: "Una gata mayor ense\xF1a a una joven a sujetar una campanilla, junto
+        a una torre de campanas."
+      focus: {x: 0.6, y: 0.5}
+      zoom: 1.1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
+      captions:
+      - text: "Una de aquellas familias, los campaneros, guarda desde entonces en
+          su torre la historia de todas las dem\xE1s."
+        anchor: {x: 0.05, y: 0.05}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p2_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1265
+        width: 1000
+        height: 235
+      shape:
+      - {x: 0, y: 1310}
+      - {x: 1000, y: 1265}
+      - {x: 1000, y: 1500}
+      - {x: 0, y: 1500}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 7aaef638ca4bc0ef0ac2626072e23ce8, type: 3}
+      note: "El borde del bosque visto desde fuera, de d\xEDa: un sendero entra;
+        ninguno sale."
+      focus: {x: 0.5, y: 0.52}
+      zoom: 1
+      entrance: 0
+      motion: 2
+      particles: 0
+      sound: {fileID: 8300000, guid: 99a1818abfb42d3d185b3afb1f4fde31, type: 3}
+      captions:
+      - text: "Fuera del bosque, aquella noche termin\xF3 hace mucho.\nPero los que
+          viv\xEDan dentro ya no pudieron salir."
+        anchor: {x: 0.03, y: 0.16}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: 'Hoy cualquiera puede entrar.
+
+          Casi nadie ha conseguido salir.'
+        anchor: {x: 0.64, y: 0.6}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+  - title: Una casa que conocemos
+    time: 1
+    background: {r: 0.9019608, g: 0.8627451, b: 0.7764706, a: 1}
+    ambience: {fileID: 8300000, guid: df781252316effc149a519c67afa1e3a, type: 3}
+    panels:
+    - id: p3_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 400
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1000, y: 0}
+      - {x: 1000, y: 330}
+      - {x: 0, y: 400}
+      layer: 1
+      frameWidth: 0
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: ff35af2a05480717a8bd277b010afca9, type: 3}
+      note: "Una casa junto a un r\xEDo, bajo la lluvia, con una ventana encendida."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 2
+      particles: 3
+      sound: {fileID: 0}
+      captions:
+      - text: "T\xFA creciste lejos de all\xED, en una casa junto al r\xEDo, con
+          Alma, tu madre."
+        anchor: {x: 0.04, y: 0.12}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: h_cocina
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 354
+        width: 940
+        height: 446
+      shape:
+      - {x: 30, y: 420}
+      - {x: 970, y: 354}
+      - {x: 970, y: 800}
+      - {x: 30, y: 800}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 8f153a23b9bd876bd81d83db76e5ef15, type: 3}
+      note: "Interior de la casa, plano ancho. A la IZQUIERDA, el protagonista junto
+        a una ventana abierta por la que entra la lluvia, con la mano en la hoja
+        para cerrarla. A la DERECHA, Alma coloca una olla junto al fuego de la chimenea
+        y gira la cabeza hacia \xE9l con media sonrisa. Entre los dos, la mesa. Tercio
+        superior tranquilo (vigas en penumbra) para los globos. Todo lo importante
+        en la franja central."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 1
+      motion: 2
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: Siempre dejas la ventana abierta.
+        anchor: {x: 0.42, y: 0.36}
+        kind: 2
+        tail: {x: 0.75, y: 0.475}
+        hasTail: 1
+      - text: "As\xED escucho cu\xE1ndo deja de llover."
+        anchor: {x: 0.04, y: 0.74}
+        kind: 2
+        tail: {x: 0.325, y: 0.51}
+        hasTail: 1
+    - id: h_taza
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 830
+        width: 290
+        height: 290
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: -4
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 5ab0c7192ce9297d99b29fb425db7f63, type: 3}
+      note: "Primer plano: las manos del protagonista (pelaje carb\xF3n, patas crema)
+        dejan una taza humeante sobre la mesa de madera; en la pared del fondo, clavado,
+        un dibujo infantil de una familia de gatos."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Entonces av\xEDsame cuando el r\xEDo vuelva a estar tranquilo."
+        anchor: {x: 0.5, y: 0.8}
+        kind: 2
+        tail: {x: 1, y: 0.86}
+        hasTail: 1
+    - id: h_cofre_suena
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 850
+        width: 270
+        height: 270
+      shape: []
+      layer: 3
+      frameWidth: 8
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 4
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 0f700912512d071a8b982c15b7618722, type: 3}
+      note: "Un cofre viejo de madera con herrajes de lat\xF3n, CERRADO, en un rinc\xF3n
+        en penumbra de la casa; por la rendija de la tapa sale un resplandor \xE1mbar
+        tenue y alrededor hay arcos de vibraci\xF3n dibujados (sin letras): algo
+        suena dentro."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 3
+      particles: 0
+      sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
+      captions: []
+    - id: p3_4
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 825
+        width: 290
+        height: 320
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: fa62361bb1364115a9740b323ddcb1af, type: 3}
+      note: "Alma se queda inm\xF3vil, con los ojos muy abiertos."
+      focus: {x: 0.5, y: 0.42}
+      zoom: 1
+      entrance: 2
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions: []
+    - id: h_miradas
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1150
+        width: 1000
+        height: 350
+      shape:
+      - {x: 0, y: 1185}
+      - {x: 1000, y: 1150}
+      - {x: 1000, y: 1500}
+      - {x: 0, y: 1500}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 9085acf270790ff6e85115f67b9594f6, type: 3}
+      note: "Plano muy ancho de la habitaci\xF3n: a la izquierda el protagonista,
+        de pie y de espaldas, vuelto hacia el fondo; a la derecha Alma, inm\xF3vil,
+        con el cuchar\xF3n en la mano; los dos miran al cofre, que queda al fondo
+        en el centro, en su rinc\xF3n, con un resplandor \xE1mbar saliendo de la
+        tapa. Lluvia en las ventanas. Todo en la franja central."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "En ese momento, dentro del viejo cofre, son\xF3 una campanilla."
+        anchor: {x: 0.04, y: 0.2}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+  - title: La carta
+    time: 1
+    background: {r: 0.9019608, g: 0.8627451, b: 0.7764706, a: 1}
+    ambience: {fileID: 8300000, guid: df781252316effc149a519c67afa1e3a, type: 3}
+    panels:
+    - id: p3_2
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 580
+        height: 660
+      shape:
+      - {x: 30, y: 30}
+      - {x: 610, y: 30}
+      - {x: 610, y: 640}
+      - {x: 30, y: 690}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 40c766f9b1cc2f5fc80dcdffd7599061, type: 3}
+      note: 'El protagonista abre el cofre: dentro, una campanilla y un sobre manchado
+        de tierra.'
+      focus: {x: 0.42, y: 0.5}
+      zoom: 1
+      entrance: 1
+      motion: 1
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Dentro hab\xEDa una campanilla y un sobre manchado de tierra."
+        anchor: {x: 0.06, y: 0.86}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p3_3
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 45
+        width: 400
+        height: 300
+      shape: []
+      layer: 3
+      frameWidth: 8
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 5
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 943af61b52e946b69966902005fc29b5, type: 3}
+      note: La campanilla vibra sola dentro del cofre.
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 3
+      particles: 0
+      sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
+      captions: []
+    - id: c_ranura
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 385
+        width: 330
+        height: 285
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 32bf86c2c8ef3e3db9d3850378e8a069, type: 3}
+      note: "Primer\xEDsimo plano del FONDO del cofre vac\xEDo, forrado de madera
+        oscura: grabada en la madera, una ranura con forma de ra\xEDz ramificada
+        que brilla en \xE1mbar y se est\xE1 apagando, como una brasa que muere; en
+        una esquina, la punta del sobre manchado de tierra."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "En el fondo del cofre hab\xEDa una marca con forma de ra\xEDz.\nBrillaba
+          y se fue apagando."
+        anchor: {x: 0.05, y: 0.05}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: "Como si el sobre hubiera llegado por ah\xED."
+        anchor: {x: 0.2, y: 0.78}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p3_5
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 720
+        width: 480
+        height: 450
+      shape: []
+      layer: 2
+      frameWidth: 10
+      frameColor: {r: 0.9647059, g: 0.94509804, b: 0.89411765, a: 1}
+      rotation: -5
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 80f86049f14714f78a8cf7d6a1c7923c, type: 3}
+      note: La carta abierta en unas manos de gato; el sobre con un sello de lacre.
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: 3e5de92eaf4ee38b5956302c9fefc7c5, type: 3}
+      captions:
+      - text: "\xABAlma: los caminos est\xE1n perdiendo sus nombres. Pronto no podr\xE9
+          sostenerlos. Si a\xFAn tienes mi campanilla, conserva su sonido y busca
+          la torre."
+        anchor: {x: 0.05, y: 0.03}
+        kind: 1
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: "He intentado volver. No quiero olvidarte antes de que sepas por qu\xE9
+          me qued\xE9. Mam\xE1\xBB."
+        anchor: {x: 0.2, y: 0.64}
+        kind: 1
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p3_6
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 715
+        width: 390
+        height: 370
+      shape: []
+      layer: 2
+      frameWidth: 10
+      frameColor: {r: 0.9647059, g: 0.94509804, b: 0.89411765, a: 1}
+      rotation: 6
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 542394779d0c92559b86547f8e0c16ae, type: 3}
+      note: "Una fotograf\xEDa antigua: Alma de joven junto a Nara, delante de una
+        torre de campanas."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Con la carta ven\xEDa una fotograf\xEDa antigua: tu madre, de ni\xF1a,
+          junto a Nara, tu abuela."
+        anchor: {x: 0.04, y: 0.78}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: c_alma_sobre
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1165
+        width: 1000
+        height: 335
+      shape:
+      - {x: 0, y: 1205}
+      - {x: 1000, y: 1165}
+      - {x: 1000, y: 1500}
+      - {x: 0, y: 1500}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 4d30b55e5ef4c25f9814b65edc1932b6, type: 3}
+      note: "Plano medio ancho, luz de fuego. A la IZQUIERDA, Alma aprieta el sobre
+        contra el pecho con las dos manos, los ojos h\xFAmedos, mirando hacia abajo.
+        A la DERECHA, el protagonista la mira desde abajo, con la campanilla del
+        cofre visible sobre la mesa entre los dos. Fondo oscuro y tranquilo. Las
+        cabezas y las manos, dentro de la franja central."
+      focus: {x: 0.5, y: 0.49}
+      zoom: 1.35
+      entrance: 0
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Mi madre me dio esa campanilla el d\xEDa que sal\xED del bosque."
+        anchor: {x: 0.02, y: 0.36}
+        kind: 2
+        tail: {x: 0.415, y: 0.5}
+        hasTail: 1
+      - text: "Entonces est\xE1 viva."
+        anchor: {x: 0.52, y: 0.68}
+        kind: 2
+        tail: {x: 0.58, y: 0.565}
+        hasTail: 1
+  - title: "Lo que Alma no cont\xF3"
+    time: 0
+    background: {r: 0.03137255, g: 0.03137255, b: 0.050980393, a: 1}
+    ambience: {fileID: 8300000, guid: ab1f546c8c2c1f7b9b9635be6e7700cc, type: 3}
+    panels:
+    - id: f_pregunta
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 320
+        height: 320
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 5868ec95ff27eeacda25074393996b50, type: 3}
+      note: "Presente, junto al fuego: primer plano del protagonista, serio, mirando
+        hacia arriba a alguien fuera de cuadro; la carta en su mano. Luz c\xE1lida."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "\xBFPor qu\xE9 nunca volviste?"
+        anchor: {x: 0.58, y: 0.36}
+        kind: 2
+        tail: {x: 0.485, y: 0.41}
+        hasTail: 1
+    - id: f_tunel_b
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 30
+        width: 595
+        height: 365
+      shape:
+      - {x: 375, y: 30}
+      - {x: 970, y: 30}
+      - {x: 970, y: 395}
+      - {x: 375, y: 355}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.7882353, g: 0.7058824, b: 0.56078434, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: e2dbb2cb9645b735495776fc81807c0d, type: 3}
+      note: "RECUERDO de hace 22 a\xF1os (colores apagados, violeta y verde fr\xEDo).
+        Alma de joven (misma gata de pelaje oscuro, pero con veintid\xF3s a\xF1os,
+        delgada, el pelo en una trenza larga en vez de mo\xF1o, capa de viaje verde
+        oscuro, sin chal) corre por un t\xFAnel antiguo de piedra y ra\xEDces, un
+        paso de servicio abandonado, con un hatillo; mira atr\xE1s por encima del
+        hombro, asustada. Al fondo del t\xFAnel, a lo lejos, faroles del bosque."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 2
+      particles: 0
+      sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
+      captions:
+      - text: "\xABYo nac\xED en ese bosque.\nHace 22 a\xF1os quise marcharme, pero
+          el bosque ya no dejaba salir a nadie\xBB."
+        anchor: {x: 0.04, y: 0.06}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: f_sello_b
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 375
+        width: 940
+        height: 485
+      shape:
+      - {x: 30, y: 375}
+      - {x: 970, y: 418}
+      - {x: 970, y: 860}
+      - {x: 30, y: 820}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.7882353, g: 0.7058824, b: 0.56078434, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 00987af933c875b63bc383c194070bad, type: 3}
+      note: "RECUERDO, el momento m\xE1s dram\xE1tico. Nara, hace 22 a\xF1os (gata
+        de mediana edad, pelaje gris plata, chal oscuro cerrado con un broche en
+        forma de campana), planta los pies y alza en una mano un sello de metal que
+        arde y se resquebraja con luz \xE1mbar: con \xE9l mantiene abierto un hueco
+        en un muro de ra\xEDces vivas que intentan cerrarse. Por el hueco entra la
+        luz fr\xEDa del exterior; en el umbral, Alma joven, a medio cruzar, se vuelve
+        hacia su madre alargando la mano. Chispas, viento, ra\xEDces tensas. Contraste
+        duro."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 3
+      particles: 2
+      sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
+      captions:
+      - text: "\xABTu abuela conoc\xEDa un paso viejo que ya nadie usaba\xBB."
+        anchor: {x: 0.04, y: 0.06}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: "\xABLo abri\xF3 con su sello de campanera.\nEl sello se consumi\xF3
+          mientras yo cruzaba\xBB."
+        anchor: {x: 0.04, y: 0.74}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: f_manos_b
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 850
+        width: 290
+        height: 290
+      shape: []
+      layer: 3
+      frameWidth: 7
+      frameColor: {r: 0.7882353, g: 0.7058824, b: 0.56078434, a: 1}
+      rotation: -5
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 700636b4f5e4b21b79ade4f8b4e0f817, type: 3}
+      note: "RECUERDO, primer plano: las manos de Nara (pelaje gris plata) cierran
+        las manos de Alma joven (pelaje oscuro) alrededor de una campanilla de lat\xF3n.
+        Luz \xE1mbar del sello al fondo."
+      focus: {x: 0.54, y: 0.48}
+      zoom: 1.2
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
+      captions:
+      - text: "\xABAntes de separarnos me puso su campanilla en las manos\xBB."
+        anchor: {x: 0.12, y: 0.82}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: f_cierre_b
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 885
+        width: 290
+        height: 310
+      shape: []
+      layer: 3
+      frameWidth: 7
+      frameColor: {r: 0.7882353, g: 0.7058824, b: 0.56078434, a: 1}
+      rotation: 3
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: dee938d9a9da14e65bc4ab14b56c206a, type: 3}
+      note: "RECUERDO: el hueco en el muro de ra\xEDces se cierra; por la \xFAltima
+        rendija se ve la cara de Nara, serena y triste, iluminada en \xE1mbar, mientras
+        las ra\xEDces se entrelazan delante de ella. En primer t\xE9rmino, de espaldas,
+        la mano de Alma joven alargada hacia la rendija."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
+      captions:
+      - text: "\xABElla se qued\xF3 dentro.\nAlguien ten\xEDa que seguir cuidando
+          de Valdara, nuestra aldea\xBB."
+        anchor: {x: 0.05, y: 0.04}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: f_fuera
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 885
+        width: 270
+        height: 585
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.7882353, g: 0.7058824, b: 0.56078434, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 5334b34c14036035998c56656bbad7dc, type: 3}
+      note: "RECUERDO, vertical: Alma joven, peque\xF1a y sola, de espaldas, fuera
+        del bosque al amanecer fr\xEDo, ante un muro alt\xEDsimo y sin fisuras de
+        \xE1rboles y ra\xEDces; aprieta la campanilla contra el pecho. Sin camino
+        de vuelta."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "\xABEl paso se cerr\xF3 detr\xE1s de m\xED.\nNo he vuelto a verla\xBB."
+        anchor: {x: 0.08, y: 0.04}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: f_respuesta
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1215
+        width: 645
+        height: 255
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: a2f065a10931d6b889315fbda2c37a5d, type: 3}
+      note: "Presente, luz de fuego: plano medio de Alma (adulta: mo\xF1o, chal crema
+        con hojas bordadas) a la IZQUIERDA, mirando las llamas con los ojos brillantes,
+        una mano sobre el chal; a la DERECHA, de perfil y m\xE1s bajo, el protagonista
+        escuch\xE1ndola. Cabezas dentro de la franja central."
+      focus: {x: 0.5, y: 0.42}
+      zoom: 1
+      entrance: 0
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Porque all\xED todav\xEDa saben c\xF3mo retenerme.\nY porque tuve
+          miedo de no poder regresar contigo."
+        anchor: {x: 0.02, y: 0.04}
+        kind: 2
+        tail: {x: 0.32, y: 0.545}
+        hasTail: 1
+  - title: Partir
+    time: 1
+    background: {r: 0.9019608, g: 0.8627451, b: 0.7764706, a: 1}
+    ambience: {fileID: 8300000, guid: 475a2b7045e47bbcc8320ed52476e445, type: 3}
+    panels:
+    - id: p4_1b
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 400
+        height: 420
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: -2
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 9bb9416655c71e937b7411530f64344f, type: 3}
+      note: "Alma, de espaldas, mira por la ventana hacia el bosque; detr\xE1s, el
+        protagonista con la carta."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "El bosque recuerda a todos los que vivieron en \xE9l, y as\xED los
+          retiene.\nA ti nunca te ha visto."
+        anchor: {x: 0.02, y: 0.02}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: Yo no estoy en sus recuerdos.
+        anchor: {x: 0.02, y: 0.5}
+        kind: 2
+        tail: {x: 0.35, y: 0.44}
+        hasTail: 1
+      - text: "Por eso no podr\xE1 hacerte olvidar.\nPero tampoco te abrir\xE1 los
+          caminos."
+        anchor: {x: 0.48, y: 0.62}
+        kind: 2
+        tail: {x: 0.68, y: 0.3}
+        hasTail: 1
+    - id: d_mochila
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 45
+        width: 240
+        height: 240
+      shape: []
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 4
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 74b4b51e6577583d3802d3ebc2001f87, type: 3}
+      note: "Primer plano sobre la mesa: el bolso cruzado marr\xF3n abierto; las
+        manos del protagonista guardan un pan envuelto en un pa\xF1o, la carta doblada
+        y la fotograf\xEDa antigua. Luz de vela."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 3
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: 3e5de92eaf4ee38b5956302c9fefc7c5, type: 3}
+      captions:
+      - text: "Esa misma noche preparaste el bolso: comida, la carta y la fotograf\xEDa."
+        anchor: {x: 0.05, y: 0.76}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: d_detener_b
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 40
+        width: 250
+        height: 410
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: d2cb2035e4d7be3ecb086a73a1f05d6f, type: 3}
+      note: "Vertical, de noche todav\xEDa, en el umbral: Alma sujeta al protagonista
+        por los hombros con las dos manos, inclinada hacia \xE9l, la cara llena de
+        miedo, intentando detenerlo; \xE9l sostiene su mirada, firme. La puerta abierta
+        detr\xE1s, oscuridad azul."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "Tu madre intent\xF3 detenerte.\nCuando entendi\xF3 que te ir\xEDas
+          de todos modos, dej\xF3 de discutir y te ayud\xF3."
+        anchor: {x: 0.05, y: 0.03}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p4_3b
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 475
+        width: 640
+        height: 435
+      shape:
+      - {x: 30, y: 490}
+      - {x: 670, y: 475}
+      - {x: 670, y: 895}
+      - {x: 30, y: 910}
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: d2ac0374cbfac35209086c063651ba0c, type: 3}
+      note: Al amanecer, Alma pone la campanilla en las manos del protagonista y
+        le cierra los dedos.
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 0
+      particles: 0
+      sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
+      captions:
+      - text: "Al amanecer te entreg\xF3 la campanilla y te ense\xF1\xF3 a sujetarla
+          para que no sonara sin querer."
+        anchor: {x: 0.01, y: 0.02}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: "Si algo cambia y t\xFA lo recuerdas distinto, ap\xFAntalo y gu\xE1rdalo
+          junto a la campanilla."
+        anchor: {x: 0.6, y: 0.58}
+        kind: 2
+        tail: {x: 0.635, y: 0.465}
+        hasTail: 1
+    - id: c_gato
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 430
+        width: 430
+        height: 430
+      shape: []
+      layer: 4
+      frameWidth: 4
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 1
+      bleed: 0
+      cutout: 1
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: c1de45eb18d5590218ac04a15fa62e08, type: 3}
+      note: "Personaje recortado: el protagonista de busto, decidido, con la bufanda
+        al viento, por delante de las vi\xF1etas."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 4
+      motion: 0
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: 'Voy a encontrarla.
+
+          Y volveremos.'
+        anchor: {x: 0.58, y: 0.52}
+        kind: 2
+        tail: {x: 0.7, y: 0.44}
+        hasTail: 1
+    - id: d_promesa
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 935
+        width: 520
+        height: 535
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 3bb2d2bb743acdb2b92abb3bbb177d57, type: 3}
+      note: "Primer plano emotivo, luz dorada de amanecer: Alma, con l\xE1grimas
+        y una sonrisa peque\xF1a, apoya la palma en la mejilla del protagonista,
+        que tiene la campanilla sujeta contra el pecho. Alma a la DERECHA, \xE9l
+        a la IZQUIERDA, las dos caras de tres cuartos. Arriba, espacio tranquilo
+        para un globo."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 0
+      sound: {fileID: 0}
+      captions:
+      - text: "No prometas que podr\xE1s arreglarlo todo.\nPromete que pedir\xE1s
+          ayuda."
+        anchor: {x: 0.46, y: 0.62}
+        kind: 2
+        tail: {x: 0.66, y: 0.55}
+        hasTail: 1
+    - id: d_puerta
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 935
+        width: 395
+        height: 535
+      shape: []
+      layer: 1
+      frameWidth: 5
+      frameColor: {r: 0.14117648, g: 0.101960786, b: 0.14901961, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: f2293155b16442aa0928d4fe897b0425, type: 3}
+      note: "Vertical, desde DENTRO de la casa en penumbra: la silueta de Alma, de
+        espaldas, en el vano de la puerta abierta, una mano en el marco; fuera, a
+        plena luz dorada del amanecer, el protagonista ya peque\xF1o se aleja por
+        un sendero hacia una l\xEDnea oscura de bosque en el horizonte. No se vuelve."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 2
+      motion: 1
+      particles: 0
+      sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
+      captions: []
+  - title: El sendero
+    time: 1
+    background: {r: 0.043137256, g: 0.050980393, b: 0.047058824, a: 1}
+    ambience: {fileID: 8300000, guid: 475a2b7045e47bbcc8320ed52476e445, type: 3}
+    panels:
+    - id: s_bosque
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 940
+        height: 300
+      shape:
+      - {x: 30, y: 45}
+      - {x: 970, y: 30}
+      - {x: 970, y: 330}
+      - {x: 30, y: 315}
+      layer: 2
+      frameWidth: 6
+      frameColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
+      rotation: 0
+      shadow: 1
+      bleed: 0
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 0
+        height: 0
+      image: {fileID: 2800000, guid: 35937b17b94c4c706a53b979d59a85c8, type: 3}
+      note: "Panor\xE1mica: desde lo alto de una loma, de d\xEDa, un bosque inmenso
+        y oscuro llena el horizonte de lado a lado, como un mar de copas; un sendero
+        estrecho baja por la hierba hasta perderse en \xE9l; en el sendero, diminuto,
+        el protagonista con su bufanda granate. En el centro del bosque, muy lejos,
+        asoma apenas una copa clara. Todo en la franja central."
+      focus: {x: 0.5, y: 0.64}
+      zoom: 1
+      entrance: 0
+      motion: 2
+      particles: 0
+      sound: {fileID: 8300000, guid: 99a1818abfb42d3d185b3afb1f4fde31, type: 3}
+      captions:
+      - text: "El bosque deja entrar a los viajeros.\nLo dif\xEDcil es salir."
+        anchor: {x: 0.04, y: 0.12}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+    - id: p4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 1500
+      shape: []
+      layer: 0
+      frameWidth: 0
+      frameColor: {r: 0.914, g: 0.886, b: 0.816, a: 1}
+      rotation: 0
+      shadow: 0
+      bleed: 1
+      cutout: 0
+      with: 
+      camera:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 1000
+        height: 940
+      image: {fileID: 2800000, guid: 4e6f6749dd1b98ec4ad16dcdfbd4d034, type: 3}
+      note: "P\xE1gina entera: el protagonista, peque\xF1o y de espaldas, entra por
+        un sendero de piedras blancas bajo un arco de \xE1rboles enormes."
+      focus: {x: 0.5, y: 0.5}
+      zoom: 1
+      entrance: 0
+      motion: 1
+      particles: 1
+      sound: {fileID: 8300000, guid: 210c3dd1c40f0c7abbcd916ee6eda199, type: 3}
+      captions:
+      - text: Has venido a Valdara para buscar a Nara, tu abuela.
+        anchor: {x: 0.08, y: 0.6}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+  closingTitle: EL BOSQUE DE LOS OLVIDADOS
+  travelSound: {fileID: 8300000, guid: bbd3125f87713d9edb06e959a4828eff, type: 3}
+  pageSound: {fileID: 8300000, guid: 6baa520ddb23b75c4ab7cef12065ca80, type: 3}

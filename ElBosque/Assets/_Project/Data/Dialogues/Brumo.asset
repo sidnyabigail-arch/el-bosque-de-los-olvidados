@@ -16,7 +16,8 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "As\xED que t\xFA traes la campanilla. Pasa: la cama ya sirve y el techo aguanta."
+      text: "As\xED que t\xFA traes la campanilla. Pasa: la cama ya sirve y el techo
+        aguanta."
     - speaker: 
       text: "Cuelga este farol junto a la puerta. De noche te traer\xE1 de vuelta."
     choices: []
@@ -43,7 +44,8 @@ MonoBehaviour:
   - id: caja
     lines:
     - speaker: 
-      text: "Una caja de testigos. El recuerdo de alguien puede fallar. Por eso guardamos tambi\xE9n una prueba."
+      text: "Una caja de testigos. El recuerdo de alguien puede fallar. Por eso guardamos
+        tambi\xE9n una prueba."
     - speaker: 
       text: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
     choices: []
@@ -58,9 +60,11 @@ MonoBehaviour:
     - speaker: "T\xFA"
       text: "Mira la cinta. Est\xE1 registrada en tu caja."
     - speaker: 
-      text: "La firma es real. Lo que protegiste resisti\xF3. La ra\xEDz del este fall\xF3 m\xE1s all\xE1 de este soporte."
+      text: "La firma es real. Lo que protegiste resisti\xF3. La ra\xEDz del este
+        fall\xF3 m\xE1s all\xE1 de este soporte."
     - speaker: 
-      text: "Si alguien lo sac\xF3 de su sitio, el molino lo sabr\xE1: guarda los caminos de la aldea. Te lo marco en el mapa, al norte."
+      text: "Si alguien lo sac\xF3 de su sitio, el molino lo sabr\xE1: guarda los
+        caminos de la aldea. Te lo marco en el mapa, al norte."
     choices: []
     next: menu
     setFlag: brumo_mapa

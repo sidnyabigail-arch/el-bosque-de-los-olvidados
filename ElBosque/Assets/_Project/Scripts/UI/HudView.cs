@@ -182,7 +182,8 @@ namespace ElBosque.UI
         {
             if (Cinematics.Playing)
             {
-                hint.RemoveFromClassList(Hidden);
+                // Al final de una secuencia que ya no se puede omitir no se ofrece «Omitir».
+                hint.EnableInClassList(Hidden, Cinematics.SkipUnavailable);
                 hintText.text = "Omitir";
                 hintKey.text = input.ConfirmGlyph;
                 return;

@@ -16,7 +16,8 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "Esto es Valdara. La caba\xF1a de Brumo est\xE1 al oeste; el molino, al norte, en la otra orilla del r\xEDo."
+      text: "Esto es Valdara. La caba\xF1a de Brumo est\xE1 al oeste; el molino,
+        al norte, en la otra orilla del r\xEDo."
     choices: []
     next: menu
     setFlag: 
@@ -50,11 +51,14 @@ MonoBehaviour:
   - id: arraigo
     lines:
     - speaker: 
-      text: "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el dep\xF3sito."
+      text: "Este soporte puede sostener uno de dos lugares esta noche: la pasarela
+        del molino o el dep\xF3sito."
     - speaker: 
-      text: "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta por el puente de piedra. En el dep\xF3sito guardo provisiones para las expediciones."
+      text: "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta
+        por el puente de piedra. En el dep\xF3sito guardo provisiones para las expediciones."
     - speaker: 
-      text: "Yo uso los dos, as\xED que cuenta conmigo para confirmarlo. Antes de elegir, lee su ficha testigo."
+      text: "Yo uso los dos, as\xED que cuenta conmigo para confirmarlo. Antes de
+        elegir, lee su ficha testigo."
     choices: []
     next: menu
     setFlag: mora_vinculo
@@ -63,7 +67,8 @@ MonoBehaviour:
   - id: nara
     lines:
     - speaker: 
-      text: "Nara\u2026 No me suena. Pero el emblema de tu carta es de los campaneros. Lira, en la biblioteca, sabr\xE1 m\xE1s."
+      text: "Nara\u2026 No me suena. Pero el emblema de tu carta es de los campaneros.
+        Lira, en la biblioteca, sabr\xE1 m\xE1s."
     choices: []
     next: menu
     setFlag: pista_lira
@@ -72,7 +77,8 @@ MonoBehaviour:
   - id: atajo
     lines:
     - speaker: 
-      text: "La pasarela sigue en pie. Esta ma\xF1ana la he cruzado sin pensarlo, como siempre."
+      text: "La pasarela sigue en pie. Esta ma\xF1ana la he cruzado sin pensarlo,
+        como siempre."
     choices: []
     next: menu
     setFlag: 
@@ -81,7 +87,8 @@ MonoBehaviour:
   - id: deposito
     lines:
     - speaker: 
-      text: "El dep\xF3sito aguant\xF3. Hay un lote de provisiones esper\xE1ndote dentro: \xFAsalo bien."
+      text: "El dep\xF3sito aguant\xF3. Hay un lote de provisiones esper\xE1ndote
+        dentro: \xFAsalo bien."
     choices: []
     next: menu
     setFlag: 
@@ -92,7 +99,8 @@ MonoBehaviour:
     - speaker: "T\xFA"
       text: "Ayer, al este de la plaza, hab\xEDa una casa."
     - speaker: 
-      text: "Yo no lo recuerdo. Pero en mi mapa hay una marca que no s\xE9 de qui\xE9n es."
+      text: "Yo no lo recuerdo. Pero en mi mapa hay una marca que no s\xE9 de qui\xE9n
+        es."
     choices: []
     next: menu
     setFlag: 
