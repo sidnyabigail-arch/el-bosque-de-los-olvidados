@@ -147,6 +147,95 @@ def bloque_pano(f,left,right,y0,y1,o,material):
     f.slab(coords,.18,material,f.rng.uniform(.012,.026))
 
 
+def cuerpo_del_puente(f, xmin, xmax, ojos, grosor):
+    """La portada tallada y el muro opuesto comparten una bóveda.
+    La solera de cada pila baja al basamento del canal; por los ojos se ve
+    el siguiente tramo de agua. El revestimiento frontal se modela aparte.
+    """
+    tramos = {xmin, xmax}
+    for ojo in ojos:
+        for j in range(25):
+            x, _ = ojo.point(math.pi*j/24)
+            if xmin<x<xmax:
+                tramos.add(x)
+    tramos = sorted(tramos)
+    piso = -3.96 - f.org.y
+
+    def base(x):
+        v = f.at(x, f.top(x), .075)
+        v.y = piso
+        return v
+
+    def limite(x, ojo):
+        if ojo is None:
+            return base(x)
+        u = max(-1, min(1, (x-ojo.x)/ojo.r))
+        y = ojo.spring(x)-ojo.h*math.sqrt(max(0, 1-u*u))
+        return f.at(x,y,.075)
+
+    def tras(p):
+        return p+f.ins*grosor
+
+    def cierre_entre(p,q,normal,mat):
+        front_face(f.p,[p,q,tras(q),tras(p)],mat,normal)
+
+    for l,r in zip(tramos,tramos[1:]):
+        mid = .5*(l+r)
+        o = next((o for o in ojos if abs(mid-o.x)<o.r),None)
+        a,b = limite(l,o),limite(r,o)
+        tl,tr=f.at(l,f.top(l),.075),f.at(r,f.top(r),.075)
+        # El remate del tablero lo aporta el constructor. Se retranquea el
+        # techo cuatro centímetros para que no parpadee a ras de calzada.
+        tl-=UP*.04
+        tr-=UP*.04
+        front_face(f.p,[tras(a),tras(b),tras(tr),tras(tl)],'PiedraMalva',f.ins)
+        cierre_entre(tl,tr,UP,'PizarraAzul')
+        if o:
+            grado = (mid-o.x)/o.r
+            hacia = -UP*math.sqrt(max(0,1-grado*grado))-(f.r-f.l).normalized()*grado
+            cierre_entre(a,b,hacia,'PizarraNoche')
+        else:
+            front_face(f.p,[a,tl,tr,b],'MorteroArchivo',-f.ins)
+            cierre_entre(a,b,-UP,'PizarraNoche')
+    eje=(f.r-f.l).normalized()
+    for ojo in ojos:
+        for lado in (-1,1):
+            x=ojo.x+lado*ojo.r
+            if xmin<x<xmax:
+                cierre_entre(base(x),limite(x,ojo),-lado*eje,'PizarraAzul')
+        # Segunda rosca: una hilada real de dovelas en la embocadura posterior.
+        for j in range(ojo.stones):
+            a=(j+.022)*math.pi/ojo.stones
+            b=(j+.978)*math.pi/ojo.stones
+            perfil=[ojo.point(a),ojo.point(a,ojo.ring*.83),ojo.point(b,ojo.ring*.83),ojo.point(b)]
+            verts=[tras(f.at(x,y,.075))+f.ins*.014 for x,y in perfil]
+            material='SB_CalizaDeCanto' if j==ojo.stones//2 else ROSCAS[j%len(ROSCAS)]
+            prism(f.p,verts,f.ins*.068,material)
+    for x,normal in [(xmin,-eje),(xmax,eje)]:
+        ojo=next((o for o in ojos if abs(x-o.x)<=o.r),None)
+        cierre_entre(limite(x,ojo),f.at(x,f.top(x),.075),normal,'SB_Piedra')
+
+    # Hiladas traseras sobre los macizos. Cada sillar termina en el extradós
+    # cuando una hilada cruza el hueco; deja legible la rosca del otro extremo.
+    y=min(f.top(xmin),f.top(xmax))+4
+    while y < max(o.bottom for o in ojos)+12:
+        x=xmin
+        while x < xmax-.6:
+            right=min(xmax,x+f.rng.uniform(11,21))
+            coords=[(x+.3,y+.3),(right-.32,y+.3),(right-.32,y+7.4),(x+.3,y+7.4)]
+            def piedra(px,py):
+                if py<=f.top(px)+1:return False
+                for o in ojos:
+                    u=(px-o.x)/(o.r+o.ring)
+                    if abs(u)<=1 and py>=o.spring(px)-(o.h+o.ring)*math.sqrt(1-u*u):
+                        return False
+                return True
+            if all(piedra(px,py) for px,py in coords):
+                front_face(f.p,[tras(f.at(px,py,.086)) for px,py in coords],f.rng.choice(MUR),f.ins)
+            x=right
+        y+=7.9
+
+
 def arcade(f,xmin,xmax,arches,bottom):
     rng=f.rng
     # Paramento por hiladas desfasadas con dos profundidades de junta.
@@ -206,6 +295,7 @@ def arcade(f,xmin,xmax,arches,bottom):
         f.slab([(x+.25,f.top(x)-.2),(r-.28,f.top(r)-.2),(r-.3,f.top(r)+5.45),(x+.26,f.top(x)+5.45)],
                .21,rng.choice(ROSCAS),-.041,.018)
         x=r
+    cuerpo_del_puente(f,xmin,xmax,arches,1.50 if f.h<2 else 1.83)
 
 
 def two_eyes():
@@ -331,26 +421,15 @@ def fountain():
             cap=[site((a+b)*.5+(angle-(a+b)*.5)*.985,rr+(inner+.13-rr)*.10,h) for angle,rr in paths]
             color=rng.choice(('SB_Piedra','PiedraMalva','SB_CalizaDeCanto','SB_CalizaDeCanto'))
             k=len(low)
-            if course==0:
-                # La corona tapa la hilada inferior. Sus cantos externos
-                # llegan al pie del vaso.
-                for j in (0,1,2,3,4):
-                    jj=(j+1)%k
-                    vv=[low[j],low[jj],shoulder[jj],shoulder[j]]
-                    front_face(p,vv,color,vv[0]-site(0,0,height))
-            else:
-                # La sillería se ve desde arriba y en el exterior del vaso.
-                # Las testas interiores quedan sumergidas y las de junta,
-                # enfrentadas al bloque vecino. Mantener la cara expuesta.
-                front_face(p,cap,color,UP)
-                for j in range(k):
-                    jj=(j+1)%k
-                    normal=shoulder[j]-center
-                    if j>=5:normal=-normal
-                    normal.y=0.4
-                    front_face(p,[shoulder[j],shoulder[jj],cap[jj],cap[j]],color,UP)
-                    if j in (1,2,3,6):
-                        front_face(p,[low[j],low[jj],shoulder[jj],shoulder[j]],color,normal)
+            # Las testas quedan a la vista desde la puerta, el nivel inferior y el
+            # pasillo que bordea el pilón. Cada bloque lleva base, cara interna,
+            # testas, chaflán y coronación aunque el agua baje de la mitad.
+            anillo=low+shoulder+cap
+            caras=[tuple(reversed(range(k))),tuple(range(2*k,3*k))]
+            for j in range(k):
+                n=(j+1)%k
+                caras.extend([(j,n,n+k,j+k),(j+k,n+k,n+2*k,j+2*k)])
+            p.mesh(anillo,caras,color)
     # Superficie fría del agua y medias ondas discontinuas pintadas (el chorro es animado en Unity).
     water=.346
     surface=[site(i*math.tau/50,1.30,water)for i in range(50)]
