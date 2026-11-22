@@ -1,0 +1,13 @@
+mueble,pie,x,y,z,collider,distancia_vertical_colision_m,malla_visible,distancia_vertical_malla_m,angulo_planta_grados
+Arcon_De_Viveres,1,-0.0425,1.4000,10.0356,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Arcon_De_Viveres,2,0.9641,1.4000,10.4485,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Arcon_De_Viveres,3,0.7440,1.4000,10.9851,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Arcon_De_Viveres,4,-0.2626,1.4000,10.5723,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Mesa_De_Registros,1,5.0062,1.4000,10.0377,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Mesa_De_Registros,2,6.9995,1.4000,10.4724,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Mesa_De_Registros,3,6.9012,1.4000,10.9233,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Mesa_De_Registros,4,4.9079,1.4000,10.4887,Patio del refugio oriental - suelo,0.0000,Patio del refugio oriental - suelo,0.0000,90.0000
+Mesa_De_Pergaminos,1,3.4928,2.4000,-7.9256,Andén de los registros - suelo,0.0000,Andén de los registros - suelo,0.0000,90.0000
+Mesa_De_Pergaminos,2,5.4764,2.4000,-8.2700,Andén de los registros - suelo,0.0000,Andén de los registros - suelo,0.0000,90.0000
+Mesa_De_Pergaminos,3,5.5954,2.4000,-7.5843,Andén de los registros - suelo,0.0000,Andén de los registros - suelo,0.0000,90.0000
+Mesa_De_Pergaminos,4,3.6118,2.4000,-7.2399,Andén de los registros - suelo,0.0000,Andén de los registros - suelo,0.0000,90.0000

@@ -1,0 +1,14 @@
+Pieza,"Ancho (m, caja local)","Fondo (m, caja local)",Altura total (m),Construcción,Medidas,Comprobación
+Casa_Del_Mercado,5.125,5.173,5.268,Cuatro muros en escuadra,"3,535 × 3,553 m; vano de servicio 1,00 × 1,73 m",Hoja a 82°; espesor normal a la hoja
+Toldo_De_Verduras,4.761,4.757,2.207,Cuatro postes en escuadra,"3,166 × 3,109 m entre ejes","Cuatro postes plomados, vigas en ambos sentidos y faldón de tablillas"
+Puesto_De_Frutas,2.179,1.803,0.818,Escuadra de ambos cajones,"1,947 × 1,003 m","Bandejas a 0,544 m bajo las hileras de fruta"
+Refugio_Oriental,4.035,3.215,3.949,Cuatro muros en escuadra,"3,467 × 2,320 m",Malla idéntica a la v7
+Mesa_De_Registros,2.330,0.885,1.915,Planta ortogonal en la malla,"2,040 × 0,626 m entre patas; diagonal idéntica; apoyo a y = 0","Ángulo anterior 76,01°; en v8 cuatro ángulos medidos de 90°; tablero a 0,81 m"
+Arcon_De_Viveres,1.472,0.883,0.765,Planta ortogonal en la malla,"1,088 × 0,580 m entre patas; diagonal idéntica; apoyo a y = 0","Ángulo anterior 68,85°; en v8 cuatro ángulos medidos de 90°"
+Lector_Del_Archivo,11.697,8.329,4.969,"Dos alas a escuadra, unidas a inglete","87,37° entre calles; 7,180 y 6,515 m de largo",Malla idéntica a la v7; vanos comprobados por ambos lados
+Armilar_Del_Lector,1.931,3.640,2.371,Tres círculos en planos distintos,"Radios 0,740 / 0,835 / 0,960 m",Soporte trasero anclado en dos puntos de la buhardilla
+Mesa_De_Pergaminos,2.303,0.955,1.042,Planta ortogonal en la malla,"2,013 × 0,696 m entre patas; diagonal idéntica; apoyo a y = 0","Ángulo anterior 90,51°; en v8 cuatro ángulos medidos de 90°; tablero a 0,76 m"
+Pedestal_De_Lectura_A,1.043,0.961,1.200,Base rectangular girada en bloque,"0,87 × 0,75 m",Malla idéntica a la v7
+Pedestal_De_Lectura_B,0.908,0.795,1.200,Base rectangular girada en bloque,"0,87 × 0,75 m",Malla idéntica a la v7
+Pedestal_De_Lectura_C,1.067,0.992,1.200,Base rectangular girada en bloque,"0,87 × 0,75 m",Malla idéntica a la v7
+Porton_De_Raices,4.255,1.039,3.616,"Dos marcos paralelos, espesor real",18 impactos en ambas caras,Malla idéntica a la v7

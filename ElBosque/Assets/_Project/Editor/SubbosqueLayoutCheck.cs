@@ -20,7 +20,9 @@ namespace ElBosque.EditorTools
             public int x,z;
         }
         static readonly (string name,int px,int py,float level)[] Goals={
-            ("Umbral interior del pozo",102,757,1.18f),("Balcón del archivo",645,155,4.32f),("Escalera del pozo",145,790,1.18f),("Mercado",589,816,0),("Pilón",853,790,0),
+            ("Umbral interior del pozo",102,757,1.18f),("Balcón del archivo",645,155,4.32f),("Escalera del pozo",145,790,1.18f),("Mercado",589,816,0),
+            // Lado del mercado, a 45 cm de la pared exterior del brocal.
+            ("Pilón",824,809,0),
             ("Mosaico de la calle media",924,459,1.4f),("Refugio oriental",1040,328,1.4f),
             ("Lector de los tres testimonios",1345,558,2.4f),("Casa de la fotografía",310,384,1.4f),
             ("Calle de las copias",434,494,.55f),("Archivo histórico",629,221,2.7f),

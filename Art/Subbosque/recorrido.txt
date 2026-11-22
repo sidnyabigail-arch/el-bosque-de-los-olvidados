@@ -1,17 +1,17 @@
 Subbosque. Recorrido físico desde el pozo
 Umbral interior del pozo — 9.2 m
-Balcón del archivo — 72.8 m
+Balcón del archivo — 72.6 m
 Escalera del pozo — 11.9 m
 Mercado — 7.4 m
-Pilón — 13.5 m
-Mosaico de la calle media — 38.7 m
-Refugio oriental — 48.2 m
+Pilón — 13.1 m
+Mosaico de la calle media — 38.5 m
+Refugio oriental — 47.9 m
 Lector de los tres testimonios — 33.2 m
-Casa de la fotografía — 60.3 m
-Calle de las copias — 67.6 m
-Archivo histórico — 61.0 m
+Casa de la fotografía — 60.1 m
+Calle de las copias — 67.4 m
+Archivo histórico — 60.8 m
 Escalera del taller — 66.8 m
-Portón del núcleo — 59.0 m
+Portón del núcleo — 58.8 m
 Celdas con salida al vacío: 0
 Portón cerrado: 3/3 recorridos frontales frenados; acceso por detrás: cerrado.
 Destinos alcanzables 13/13
