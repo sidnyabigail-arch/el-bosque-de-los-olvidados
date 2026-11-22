@@ -30,7 +30,15 @@ def cart(px,py,h):
 class Marco:
     def __init__(self,sitio,izq,der,fondo):
         px,py,h=sitio;a=cart(*izq,h);b=cart(*der,h);c=cart(*fondo,h);o=cart(px,py,h)
-        self.a=(a[0]-o[0],a[2]-o[2]); self.u=(b[0]-a[0],b[2]-a[2]);self.v=(c[0]-b[0],c[2]-b[2])
+        self.u=(b[0]-a[0],b[2]-a[2])
+        profundidad=(c[0]-b[0],c[2]-b[2])
+        mano=1 if self.u[0]*profundidad[1]-self.u[1]*profundidad[0]>0 else -1
+        factor=mano*math.hypot(*profundidad)/math.hypot(*self.u)
+        self.v=(-self.u[1]*factor,self.u[0]*factor)
+        # El escorzo proporciona el centro, el largo, el fondo y el giro. La
+        # trama del tapete, las cuatro patas y la sillería se construyen a escuadra.
+        self.a=(a[0]-o[0]+.5*(profundidad[0]-self.v[0]),
+                a[2]-o[2]+.5*(profundidad[1]-self.v[1]))
     def pos(self,u,h,v):return (self.a[0]+u*self.u[0]+v*self.v[0],h,self.a[1]+u*self.u[1]+v*self.v[1])
     def cajon(self,p,u0,u1,h0,h1,v0,v1,mat):
         pts=[self.pos(u,h,v) for h in [h0,h1] for u,v in [(u0,v0),(u1,v0),(u1,v1),(u0,v1)]]

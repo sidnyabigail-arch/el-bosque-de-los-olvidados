@@ -43,7 +43,7 @@ def front_face(p,pts,mat,normal):
 
 
 class Fachada:
-    """Rayos de la pintura contra el plano vertical real de un alzado."""
+    """Alzado métrico: eje horizontal entre apoyos y eje vertical a plomo."""
     def __init__(self, name, p, izquierda, derecha, cota, seed):
         self.p=p
         self.org=mundo(*PIVOTES[name])
@@ -51,17 +51,18 @@ class Fachada:
         self.l=mundo(*izquierda,cota)
         self.r=mundo(*derecha,cota)
         self.a,self.b=izquierda,derecha
+        self.rise=(derecha[1]-izquierda[1])/(derecha[0]-izquierda[0])
+        self.vertical_mpp=((self.l.z+self.r.z)*.5+142.930677)/6400
         self.rng=random.Random(seed)
         axis=(self.r-self.l).normalized()
         self.ins=V(-axis.z,0,axis.x).normalized()
         if self.ins.z<0: self.ins=-self.ins
 
     def at(self,x,y,prof=0):
-        dx=self.r.x-self.l.x; dz=self.r.z-self.l.z
-        slope=dz/dx
-        distance=(self.l.z+142.930677+(-3.483935-self.l.x)*slope)/(1-slope*(x-768)/6400)
-        return V(-3.483935+(x-768)*distance/6400,55.2-(y+1950)*distance/6400,
-                 -142.930677+distance)-self.org+self.ins*prof
+        t=(x-self.a[0])/(self.b[0]-self.a[0])
+        base=self.l.lerp(self.r,t)-self.org
+        base.y+=(self.a[1]+self.rise*(x-self.a[0])-y)*self.vertical_mpp
+        return base+self.ins*prof
 
     def top(self,x):
         (u,v),(r,s)=self.a,self.b
@@ -238,6 +239,7 @@ def cuerpo_del_puente(f, xmin, xmax, ojos, grosor):
 
 def arcade(f,xmin,xmax,arches,bottom):
     rng=f.rng
+    for ojo in arches: ojo.tilt=f.rise
     # Paramento por hiladas desfasadas con dos profundidades de junta.
     split=[xmin,xmax]
     for o in arches:split.extend((max(xmin,o.x-o.r-o.ring),min(xmax,o.x+o.r+o.ring)))
@@ -346,7 +348,7 @@ def piedra_arco_pilon(f):
             if x<=c:return b+(d-b)*(x-a)/(c-a)
         return coronacion[-1][1]
     f.top=crest
-    eye=Ojo(884,691,12,11.5,7.7,7,701,.10)
+    eye=Ojo(884,691,12,11.5,7.7,7,701,f.rise)
     # Telón de piedra continuo, con el conducto oscuro retirado bajo la rosca.
     # Las hiladas del contrafuerte son horizontales aun donde la silueta se rompe.
     outlines=coronacion+[(935,740),(824,740)]
@@ -407,7 +409,7 @@ def fountain():
     # Dos anillos de bloques con los cantos desconchados alrededor del zócalo.
     rng=random.Random(460)
     def site(a,r,h):
-        return V(center.x+math.cos(a)*r,h,center.z+math.sin(a)*r*.93)
+        return V(center.x+math.cos(a)*r,h,center.z+math.sin(a)*r)
     r=1.51
     for course,(height,hb,tiles) in enumerate(((.015,.235,16),(.24,.48,19))):
         for i in range(tiles):
@@ -430,23 +432,11 @@ def fountain():
                 n=(j+1)%k
                 caras.extend([(j,n,n+k,j+k),(j+k,n+k,n+2*k,j+2*k)])
             p.mesh(anillo,caras,color)
-    # Superficie fría del agua y medias ondas discontinuas pintadas (el chorro es animado en Unity).
+    # La superficie es circular en planta. Unity anima las ondas a partir del punto de impacto.
     water=.346
     surface=[site(i*math.tau/50,1.30,water)for i in range(50)]
     front_face(p,surface,'AguaCobalto',UP)
     splash=mundo(875,746,water)-org
-    for i in range(13):
-        rad=(.14,.25,.39,.58,.94,1.13)[i%6]
-        a=rng.uniform(-math.pi,math.pi);arc=rng.uniform(.47,1.9);count=max(4,round(rad*arc*11))
-        rr=splash if i%6<4 else center
-        vs=[]
-        for j in range(count+1):
-            d=a+arc*j/count;size=.018+.042*math.sin(math.pi*j/count)
-            for gain in (0,size):
-                vs.append(V(rr.x+math.cos(d)*(rad+gain),water+.006,rr.z+math.sin(d)*(rad+gain)*.94))
-        col='EspumaCascada' if rad<.4 else 'AguaCresta'
-        for j in range(count):
-            front_face(p,[vs[2*j],vs[2*j+1],vs[2*j+3],vs[2*j+2]],col,UP)
     # Flores blancas de la mampostería en ambos hombros, plantadas fuera del vaso.
     for sign in (-1,1):
         for i in range(4):

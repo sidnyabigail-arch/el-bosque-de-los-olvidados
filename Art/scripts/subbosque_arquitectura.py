@@ -1,7 +1,7 @@
 """Arquitectura del Subbosque, medida sobre 06-subbosque.png (1536 × 1024).
 
 Lanzar con Blender en segundo plano: --python Art/scripts/subbosque_arquitectura.py
--- Art/Subbosque/arquitectura_v7.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
+-- Art/Subbosque/arquitectura_v8.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
 Con SUBBOSQUE_KIT=Testimonios genera el pendón de los puentes y la mesa de la emulsión.
 Vistas aisladas: --python Art/scripts/subbosque_arquitectura.py -- --vistas archivo.blend Art/Subbosque/vistas.
 Las anclas son puntos del suelo. Los piñones y esquinas usan sus ejes medidos.
@@ -340,7 +340,9 @@ def market():
         timber(p,east,u,.17,u,eave-.04,-.072,.14)
     # Hoja de almacén abierta hacia dentro, con pasadores y bisagras sobre la jamba.
     hinge=opening[0]+.038
-    door=lambda u,y,sep:east(hinge+.13*u-sep,y,.12+.98*u)
+    open_angle=math.radians(82)
+    door=lambda u,y,sep:east(hinge+u*math.cos(open_angle)-sep*math.sin(open_angle),
+                              y,.12+u*math.sin(open_angle)+sep*math.cos(open_angle))
     panel(p,door,0,.90,.07,1.62,0,.059,'TroncoArchivo')
     for i in range(5):
         panel(p,door,i*.18+.007,(i+1)*.18-.005,.10,1.59,-.023,.029,'MaderaAvellana')
@@ -421,29 +423,34 @@ def canopy():
     f=Marco('Toldo_De_Verduras',(435,752),(572,720),(466,690),ortogonal=True);p=f.p;q=f.q;w=f.w;d=f.d
     rng=random.Random(1193)
     def h(x,z):
-        return 1.82+.24*z/d-.072*math.sin(math.pi*x/w)+.035*math.cos(4*x/w+z)
+        return 1.88+.23*z/d
     for xx in (0,w):
         for zz in (0,d):
-            beam(p,q(xx,0,zz),q(xx+.04,h(xx,zz),zz),.10,.11)
-            beam(p,q(xx,.73*h(xx,zz),zz),q(xx+(.3 if xx==0 else -.3),h(xx,zz),zz),.07,.07,'MaderaAvellana')
-    for zz in (0,d):
-        beam(p,q(-.12,h(0,zz),zz),q(w+.12,h(w,zz),zz),.09,.11,'CantoMadera')
-    # Lona cedida con dobladillo roto e islas de parra sobre el paño.
-    for i in range(10):
-        x0=-.18+(w+.36)*i/10;x1=x0+(w+.36)/10
-        for j in range(5):
-            z0=-.18+(d+.36)*j/5;z1=z0+(d+.36)/5
-            pts=[q(x,h(x,z),z)for x,z in ((x0,z0),(x1,z0),(x1,z1),(x0,z1))]
-            prism(p,pts,-UP*.04,rng.choice(['HojaSepia','MaderaAvellana','HojasDeParra','HojaSepia']))
-        drop=rng.uniform(.11,.30)
-        pts=[q(x0,h(x0,-.16),-.16),q(x1,h(x1,-.16),-.16),q(x1-.06,h(x1,-.16)-drop*.5,-.19),q(x0+.07,h(x0,-.16)-drop,-.19)]
-        prism(p,pts,f.ez*.027,'HojaSepia')
+            top=h(xx,zz)
+            joinery_block(f,xx,top*.5,zz,.113,top,.124,'MaderaTallada',.008)
+            beam(p,q(xx,.74*top,zz),q(xx+(.32 if xx==0 else -.32),top-.08,zz),.074,.078,'MaderaAvellana')
+            beam(p,q(xx,.78*top,zz),q(xx,top-.082,zz+(.34 if zz==0 else -.34)),.072,.068,'MaderaAvellana')
+        beam(p,q(xx,h(xx,-.07)-.078,-.07),q(xx,h(xx,d+.07)-.078,d+.07),.091,.105,'MaderaTallada')
+    for zz in (0,.48*d,d):
+        beam(p,q(-.115,h(0,zz)-.073,zz),q(w+.115,h(w,zz)-.073,zz),.10,.13,'CantoMadera')
+    # Trece tablillas reales del alero. El frente desconchado y las juntas se ven también por debajo.
+    for i in range(13):
+        x0=-.18+(w+.36)*i/13+.003; x1=-.18+(w+.36)*(i+1)/13-.003
+        z0=-.14-rng.uniform(.008,.095);z1=d+.15+rng.uniform(.008,.07)
+        grain=('MaderaAvellana','MaderaTallada','HojaSepia','MaderaAvellana','HojaSalvia')[i%5]
+        edge=[(x0,z0+.034),(x0+.044,z0),(x1-.021,z0+.007),(x1,z0+.053),(x1,z1),(x0,z1)]
+        prism(p,[q(x,h(x,z),z)for x,z in edge],-UP*.055,grain)
+    # Dos sarmientos se apoyan sobre las tablas y se derraman por el canto delantero.
+    for i,xx in enumerate((.19*w,.64*w)):
+        route=[q(xx+off,h(xx,z)+dy,z) for off,z,dy in
+               ((-.16,.64*d,.027),(.10,.44*d,.028),(.08,.14*d,.026),(-.06,-.14,.018),(-.075,-.23,-.11),(-.18,-.24,-.21))]
+        tubo(p,route,[.032,.033,.026,.025,.015,.006],'HojasDeParra',pasos=2,segmentos=5)
     for k in range(115):
         x,z=rng.uniform(-.2,w+.18),rng.uniform(-.20,d+.17)
         if math.sin(x*2.5+z*2.1)<-.42 and k%3:continue
         y=h(x,z)+.03+rng.uniform(.004,.042);r=rng.uniform(.055,.13)
         points=[q(x-r,y,z),q(x-.22*r,y+.024,z+.82*r),q(x+.44*r,y,z+1.07*r),q(x+r,y-.014,z),q(x+.14*r,y,z-.78*r)]
-        p.mesh(points,[(0,1,2,3,4)],rng.choice(['HojasDeParra','HojaSalvia','HojaSepia']),double=False)
+        p.mesh(points,[(0,1,2,3,4)],rng.choice(['HojasDeParra','HojaSalvia','HojaSepia']),double=True)
     # Ristras de ajos, cebollas y hierbas secas, con hilo y tallos separados.
     for i in range(6):
         x=w*(.27+i*.12)
@@ -452,6 +459,8 @@ def canopy():
         for j in range(4):
             rad=.045+.019*(j%2)
             elipsoide(p,q(x+math.sin(j*2.3)*.058,top-.25-j*.048,-.13+math.cos(j*2.3)*.044),(rad,.079,rad*.84),('MarfilArchivo','ManzanaOro','HojaSepia')[i%3],semilla=i*71+j,subdiv=1)
+    hanger=q(.15*w,1.02+.53*1.21,-.16)
+    p.sweep([hanger,q(.15*w,h(.15*w,-.16)-.047,-.16)],[.013,.013],'HierroForja',segments=5)
     lantern(p,q(.15*w,1.02,-.16),.53)
 
 def fruit_stall():
@@ -460,14 +469,25 @@ def fruit_stall():
     for i in range(2):
         x0=i*w/2;wd=w/2-.032
         crate(p,q,x0,0,wd,d,.61)
-        for zrow in range(3):
-            for c in range(4):
-                x=x0+wd*(c+.5)/4+rng.uniform(-.025,.025)
-                z=d*(zrow+.5)/3+rng.uniform(-.013,.022)
-                y=.62+rng.uniform(.012,.081);r=rng.uniform(.07,.103)
+        # El cajón tiene una bandeja maciza que sostiene cada fruta, incluso al verlo desde abajo.
+        volume(p,q,x0+.028,x0+wd-.028,.501,.544,.024,d-.024,'MaderaAvellana')
+        for zz in (.035,d-.035):
+            joinery_block(f,x0+.5*wd,.604,zz,wd,.052,.058,'CantoMadera')
+        for zrow in range(4):
+            for c in range(5):
+                r=rng.uniform(.090,.102)
+                x=x0+wd*(c+.56)/5+rng.uniform(-.012,.009)
+                z=d*(zrow+.54)/4+rng.uniform(-.014,.014)
+                ry=r*(1.08 if not i else .94);y=.538+ry
                 mat=rng.choice(['ManzanaOro','PeraVerde']) if not i else 'RojoManzana'
-                elipsoide(p,q(x,y,z),(r,r*(1.12 if not i else .89),r),mat,subdiv=1)
-                beam(p,q(x,y+r*.77,z),q(x+.012,y+r+.025,z),.012,.012,'TroncoArchivo')
+                elipsoide(p,q(x,y,z),(r,ry,r),mat,subdiv=1,semilla=88*c+zrow)
+                if (zrow+c)%2==0:beam(p,q(x,y+ry*.79,z),q(x+.009,y+ry+.015,z),.012,.012,'TroncoArchivo')
+        for zrow in (1,2):
+            for c in (1,2,3):
+                x=x0+wd*(c+.09)/5;z=d*(zrow+.02)/4; r=.100
+                y=.538+.09+.107
+                mat=('PeraVerde','ManzanaOro')[(c+zrow)%2] if not i else 'RojoManzana'
+                elipsoide(p,q(x,y,z),(r,.097,r),mat,subdiv=1,semilla=17*c+zrow)
     # Paño colgado sobre el primer cajón; pliegues en el faldón.
     for i in range(7):
         x0=.04*w+i*.057*w;x1=x0+.057*w
@@ -566,38 +586,156 @@ def paper(p,q,cx,y,z,w,d,seed):
         line=[q(cx+w*u,y+.019,z+d*(-.25+j*.17)) for u in (-.32,rng.uniform(.03,.31))]
         p.sweep(line,[.005,.005],'MaderaAvellana',segments=4)
 
+def furniture(name,left,right,back,depth):
+    """La diagonal dibujada localiza el centro. Las piezas se cortan a escuadra."""
+    f=Marco(name,left,right,back,ortogonal=True)
+    # El constructor coloca y rota el mueble desde el centro de los cuatro pies.
+    f.d=depth
+    f.ex=V(1,0,0);f.ez=V(0,0,1)
+    f.base=-(f.ex*f.w+f.ez*f.d)*.5
+    return f
+
+def joinery_block(f,x,y,z,w,h,d,mat,bevel=0):
+    """Prisma definido por el centro de sus seis caras en los ejes del mueble."""
+    if bevel:
+        yaw=-math.degrees(math.atan2(f.ex.z,f.ex.x))
+        bloque(f.p,f.q(x,y,z),(w,h,d),mat,bevel,giro=yaw)
+    else:
+        volume(f.p,f.q,x-w/2,x+w/2,y-h/2,y+h/2,z-d/2,z+d/2,mat)
+
+def writing_desk(f,h):
+    """Patas cuadradas, faldones de caja y espiga y tablero biselado a la misma cota."""
+    p=f.p;q=f.q;w=f.w;d=f.d
+    for x in (.095,w-.095):
+        for z in (.082,d-.082):
+            joinery_block(f,x,.5*(h-.06),z,.128,h-.06,.128,'MaderaTallada',.009)
+            joinery_block(f,x,.056,z,.152,.112,.152,'TroncoArchivo',.013)
+        joinery_block(f,x,h-.112,d*.5,.071,.11,d-.16,'MaderaAvellana')
+        joinery_block(f,x,.226,d*.5,.069,.078,d-.12,'MaderaTallada')
+    for z in (.08,d-.08):
+        joinery_block(f,.5*w,h-.118,z,w-.15,.116,.074,'MaderaTallada')
+        for x in (.098,w-.098):
+            p.frustum(q(x,h-.116,z-.069),f.ez,.017,.017,.023,6,'CantoMadera')
+    joinery_block(f,w*.50,.23,d*.53,w-.16,.063,.062,'TroncoArchivo')
+    # Encaje oscuro bajo las juntas y listones macizos con bordes enrasados.
+    joinery_block(f,w*.5,h-.048,d*.5,w+.035,.041,d+.052,'MaderaTallada')
+    width=(d+.098)/4
+    for row in range(4):
+        z=-.049+(row+.5)*width
+        joinery_block(f,w*.50,h-.038,z,w+.10,.076,width-.003,
+                      ('MaderaAvellana','CantoMadera','MaderaAvellana','MaderaAvellana')[row],.010)
+
+def bound_book(f,x,y,z,w,d,h,cloth):
+    joinery_block(f,x,y+.5*h,z,w-.026,h-.015,d-.022,'PapelArchivo')
+    for level in (y+.006,y+h-.006):
+        joinery_block(f,x,level,z,w,.012,d,cloth)
+    joinery_block(f,x-w*.5+.009,y+.5*h,z,.021,h,d,cloth)
+    for zz in (-.25,.25):
+        joinery_block(f,x-w*.5-.002,y+h*.5,z+d*zz,.01,h*.76,.016,'LatonArchivo')
+
 def supply_table():
-    f=Marco('Mesa_De_Registros',(1118,306),(1208,299),(1117,292));p=f.p;q=f.q;w,d=f.w,f.d
-    h=.81; table(p,q,w,d,h)
-    panel(p,q,.20*w,.92*w,h+.18,h+1.12,.9*d,.11,'MaderaAvellana')
-    panel(p,q,.235*w,.89*w,h+.225,h+1.075,.9*d-.018,.035,'TroncoArchivo')
-    for xx in (.22*w,.90*w):
-        beam(p,q(xx,h,.9*d),q(xx,h+1.16,.9*d),.066,.068,'MaderaTallada')
-    for i in range(4):
-        xx=w*(.30+i*.14);yy=h+.56+(i%2)*.13
-        panel(p,q,xx,xx+w*.155,yy-.14,yy+.24,.9*d-.041-i*.007,.012,'MarfilArchivo' if i!=1 else 'PapelArchivo')
-        for j in (0,1,2):timber(p,q,xx+.034,yy+.09-j*.057,xx+w*.113,yy+.09-j*.057,.9*d-.069-i*.007,.01,'MaderaAvellana')
-    for xx in (.16*w,.81*w):
-        for i in range(5):
-            paper(p,q,xx,h+.024+i*.035,.35*d,.27+.012*(i%3),.23,70+i)
-    dark_basket(p,q(.06*w,h+.02,.63*d),.105,.17,'MaderaAvellana')
+    f=furniture('Mesa_De_Registros',(1118,306),(1208,299),(1117,292),.79)
+    p=f.p;q=f.q;w=f.w;d=f.d;h=.81
+    writing_desk(f,h)
+    # Bastidor de doble cara fijado al borde de la mesa con dos escuadras.
+    board_z=d-.105;left=.18*w;right=.83*w;bottom=h+.12;top=h+1.07
+    for x in (left,right):
+        joinery_block(f,x,(h+top)/2,board_z,.081,top-h,.084,'MaderaTallada',.006)
+        beam(p,q(x,h+.008,board_z-.21),q(x,h+.254,board_z),.043,.044,'HierroForja')
+    for y in (bottom,top):
+        joinery_block(f,(left+right)*.5,y,board_z,right-left+.093,.070,.10,'MaderaAvellana',.009)
+    for i in range(5):
+        span=(right-left-.052)/5
+        joinery_block(f,left+.026+(i+.5)*span,(top+bottom)/2,board_z,span-.003,top-bottom-.034,.048,
+                      'TroncoArchivo' if i%3 else 'MaderaTallada')
+    beam(p,q(left+.028,bottom+.055,board_z+.040),q(right-.027,top-.056,board_z+.040),.037,.048,'MaderaAvellana')
+    notices=[(.13,.48,.190,.315,-5),(.36,.64,.235,.315,4),(.60,.42,.210,.335,-4),(.81,.57,.183,.30,5)]
+    for i,(frac,elev,page_width,page_height,tilt) in enumerate(notices):
+        cx=left+(right-left)*frac;cy=bottom+(top-bottom)*elev
+        angle=math.radians(tilt)
+        def sheet(u,v,s):
+            return q(cx+u*math.cos(angle)-v*math.sin(angle),cy+u*math.sin(angle)+v*math.cos(angle),board_z-.035-s)
+        pts=[sheet(page_width*a,page_height*b,.005) for a,b in ((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))]
+        prism(p,pts,f.ez*.008,'MarfilArchivo' if i in (0,3) else 'PapelArchivo')
+        for row in range(3):
+            beam(p,sheet(-page_width*.33,.01-row*.033,.012),sheet(page_width*(.31 if row!=2 else .10),.01-row*.033,.012),.008,.006,'MaderaAvellana')
+        p.frustum(sheet(0,.37*page_height,.016),-f.ez,.014,.011,.012,7,'LatonArchivo')
+    for side in (0,1):
+        for j in range(3+(side==0)):
+            x=w*(.17 if side==0 else .86)+.013*math.sin(j*3)
+            z=d*(.43 if side==0 else .50)+.014*math.cos(j*3)
+            bound_book(f,x,h+.062*j,z,.32+.020*(j%2),.255,.062,
+                       ('LomoOliva','LomoBorgona','MaderaTallada','CantoMadera')[(j+side)%4])
+    paper(p,q,w*.48,h+.014,d*.30,.42,.264,931)
+    p.frustum(q(w*.65,h+.003,d*.43),UP,.047,.052,.086,8,'HierroForja')
+    p.frustum(q(w*.65,h+.083,d*.43),UP,.036,.036,.023,8,'LatonArchivo')
 
 def chest():
-    f=Marco('Arcon_De_Viveres',(905,306),(953,299),(903,289));p=f.p;q=f.q;w,d=f.w,f.d
-    h=.55
-    crate(p,q,0,0,w,d,h)
-    for i in range(8):
-        x0=i*w/8+.005;x1=(i+1)*w/8-.006
-        for j in range(4):
-            za=j*d/4;zb=(j+1)*d/4
-            yy=lambda zz:h+.13*math.sin(math.pi*zz/d)
-            prism(p,[q(x0,yy(za),za),q(x1,yy(za),za),q(x1,yy(zb),zb),q(x0,yy(zb),zb)],-UP*.037,'MaderaTallada' if i%3 else 'MaderaAvellana')
-    for x in (.20*w,.81*w):
-        pts=[q(x,h+.015+.13*math.sin(math.pi*j/8),d*j/8) for j in range(9)]
-        for a,b in zip(pts,pts[1:]):beam(p,a,b,.055,.029,'HierroForja')
-        timber(p,q,x,.07,x,h,-.042,.048,'HierroForja')
-    panel(p,q,w*.45,w*.56,.29,.54,-.058,.035,'LatonArchivo')
-    elipsoide(p,q(w*.51,.39,-.09),(.023,.033,.012),'TroncoArchivo',subdiv=1)
+    f=furniture('Arcon_De_Viveres',(905,306),(953,299),(903,289),.72)
+    p=f.p;q=f.q;w=f.w;d=f.d;bottom=.087;rim=.568
+    # Cuerpo de tablas y fondo cerrado. Las cuatro zapatas apoyan en y=0.
+    joinery_block(f,.5*w,.5*(bottom+rim),.5*d,w-.039,rim-bottom,d-.034,'TroncoArchivo')
+    for x in (.082,w-.082):
+        for z in (.070,d-.070):
+            joinery_block(f,x,.062,z,.154,.124,.135,'MaderaTallada',.012)
+    for side,z in enumerate((0,d)):
+        for i in range(6):
+            dx=(w-.086)/6
+            joinery_block(f,.043+(i+.5)*dx,.5*(bottom+rim),z,dx-.007,rim-bottom,.044,
+                          ('MaderaTallada','MaderaAvellana','MaderaTallada','MaderaAvellana','MaderaAvellana','MaderaTallada')[(i+side)%6])
+        for y in (bottom+.029,rim-.035):
+            joinery_block(f,.5*w,y,z,w+.026,.074,.063,'MaderaAvellana',.008)
+    for x in (0,w):
+        for i in range(4):
+            dz=(d-.043)/4
+            joinery_block(f,x,.5*(bottom+rim),.022+(i+.5)*dz,.053,rim-bottom,dz-.006,
+                          'MaderaAvellana' if i in (1,3) else 'MaderaTallada')
+        for y in (bottom+.029,rim-.035):
+            joinery_block(f,x,y,.5*d,.073,.074,d+.052,'CantoMadera',.007)
+        for z in (.018,d-.018):
+            joinery_block(f,x,.5*(bottom+rim),z,.082,rim-bottom,.075,'MaderaTallada',.006)
+    # En los testeros, dos diagonales amarran los montantes a las traviesas del fondo.
+    for x,sign in ((0,-1),(w,1)):
+        for z_a,z_b in ((.060,d*.42),(d-.060,d*.58)):
+            beam(p,q(x+sign*.029,bottom+.083,z_a),q(x+sign*.029,rim-.088,z_b),.032,.048,'CantoMadera')
+    for z,sign in ((0,-1),(d,1)):
+        for xx in (.05,w-.05):
+            joinery_block(f,xx,bottom+.084,z+sign*.037,.068,.085,.019,'HierroForja',.005)
+            p.frustum(q(xx,bottom+.085,z+sign*.046),sign*f.ez,.013,.010,.011,6,'LatonArchivo')
+    # Tapa de duelas longitudinales sobre testeros curvos de madera maciza.
+    lo=-.035;hi=d+.035
+    lid=lambda t:rim+.051+.123*(1-(2*t-1)**2)
+    profile=[(lo,rim+.008),(hi,rim+.008)]+[(lo+(hi-lo)*i/8,lid(i/8)) for i in range(8,-1,-1)]
+    prism(p,[q(-.033,y,z)for z,y in profile],f.ex*(w+.066),'MaderaTallada')
+    for i in range(6):
+        a=i/6+.002;b=(i+1)/6-.002
+        pts=[q(x,lid(t)+.009,lo+t*(hi-lo))for x,t in ((-.048,a),(w+.048,a),(w+.048,b),(-.048,b))]
+        prism(p,pts,-UP*.018,'CantoMadera' if i in (1,4) else 'MaderaAvellana')
+    # Los flejes siguen toda la sección de la tapa y terminan en las bisagras de atrás.
+    for x in (w*.195,w*.805):
+        width=.057
+        for j in range(8):
+            a=j/8;b=(j+1)/8
+            face=[q(xx,lid(t)+.023,lo+t*(hi-lo))for xx,t in ((x-width/2,a),(x+width/2,a),(x+width/2,b),(x-width/2,b))]
+            prism(p,face,-UP*.017,'HierroForja')
+        for z,sign in ((lo,-1),(hi,1)):
+            top=lid(0)+.023
+            joinery_block(f,x,(rim-.16+top)/2,z,.057,top-(rim-.16),.030,'HierroForja')
+            for yy in (rim-.104,rim+.027):
+                p.frustum(q(x,yy,z+sign*.014),sign*f.ez,.014,.011,.010,6,'LatonArchivo')
+        p.frustum(q(x-.053,rim+.010,hi+.022),f.ex,.023,.023,.106,9,'HierroForja')
+    # Cerradura y tiradores abatibles. Las asas tienen espacio real para la mano.
+    mid=w*.5
+    plate=[(-.060,.555),(-.060,.465),(-.034,.432),(.034,.432),(.060,.465),(.060,.555)]
+    prism(p,[q(mid+x,y,lo-.015) for x,y in plate],-f.ez*.018,'LatonArchivo')
+    joinery_block(f,mid,.575,lo-.005,.047,.132,.043,'HierroForja',.004)
+    p.frustum(q(mid,.488,lo-.036),-f.ez,.022,.018,.012,8,'TroncoArchivo')
+    for x,sign in ((0,-1),(w,1)):
+        for z in (.5*d-.110,.5*d+.110):
+            p.frustum(q(x+sign*.038,.38,z),f.ex*sign,.035,.027,.020,7,'HierroForja')
+        path=[q(x+sign*off,y,.5*d+offset)for off,y,offset in
+              ((.050,.38,-.110),(.085,.365,-.113),(.096,.312,-.093),(.096,.306,.093),(.085,.365,.113),(.050,.38,.110))]
+        p.sweep(path,[.014]*len(path),'HierroForja',segments=6,smooth=True)
 
 def scroll(p,at,direction,length,radius):
     direction=Vector(direction).normalized()
@@ -608,14 +746,24 @@ def scroll(p,at,direction,length,radius):
         p.frustum(at+direction*(length*k),direction,radius*1.014,radius*1.014,.022,10,'TelaGranate')
 
 def scroll_table():
-    f=Marco('Mesa_De_Pergaminos',(1070,552),(1174,559),(1076,532));p=f.p;q=f.q;w,d=f.w,f.d
-    h=.76;table(p,q,w,d,h)
-    for i in range(4):
-        x=.13*w+(i%2)*.24;z=.14*d+(i//2)*.13
-        scroll(p,q(x,h+.095+(i%3)*.035,z),f.ex*.9+f.ez*.16,.55-.047*(i%3),.077)
-    for i in range(3):
-        paper(p,q,.72*w,h+.025+i*.012,.46*d,.50,.34,14+i)
-    crate(p,q,.19*w,.22*d,w*.30,d*.50,.41)
+    f=furniture('Mesa_De_Pergaminos',(1070,552),(1174,559),(1076,532),.86)
+    p=f.p;q=f.q;w=f.w;d=f.d;h=.76
+    writing_desk(f,h)
+    # Dos paquetes de legajos descansan en un estante inferior corrido.
+    joinery_block(f,w*.5,.209,d*.5,w-.15,.052,.65*d,'MaderaAvellana',.007)
+    for idx in range(2):
+        x0=(.16+.42*idx)*w;z0=.29*d;cw=.50;cd=.325;ch=.323
+        elevated=lambda u,y,v:q(u,.235+y,v)
+        crate(p,elevated,x0,z0,cw,cd,ch)
+        joinery_block(f,x0+cw*.5,.235+ch-.022,z0+cd*.5,cw-.051,.037,cd-.018,'MaderaAvellana')
+    # Los dos rollos inferiores tocan la mesa; el tercero apoya sobre ambos.
+    for z in (.18,.327):
+        scroll(p,q(.09*w,h+.076,z),f.ex,.54,.076)
+    scroll(p,q(.09*w+.025,h+.076+.131,.2535),f.ex,.49,.075)
+    paper(p,q,.65*w,h+.013,d*.28,.50,.32,14)
+    bound_book(f,.46*w,h,d*.75,.37,.24,.057,'LomoIndigo')
+    bound_book(f,.465*w,h+.057,d*.74,.34,.235,.054,'MaderaAvellana')
+    # La esquina trasera derecha aloja la candela independiente del constructor.
 
 def wall(f,a,b):
     a=f.img(*a,0);b=f.img(*b,0)
@@ -961,20 +1109,28 @@ def armillary():
     orb=V(0,3.04,0)
     elipsoide(p,orb,(.166,.171,.166),'LatonLuz',relieve=.015,subdiv=2)
     # Los planos se cortan por el mismo centro. El anillo ecuatorial queda oblicuo.
-    axes=[(V(1,.22,.20),V(-.12,.76,-.58),1.00,.70,.047),
-          (V(.36,.25,.86),V(-.26,.97,0),.80,.88,.034),
-          (V(.85,.40,-.36),V(-.30,.16,-.89),.92,.62,.032)]
-    for n,(h,v,rx,ry,g) in enumerate(axes):
+    axes=[(V(1,.22,.20),V(-.12,.76,-.58),.96,.047),
+          (V(.36,.25,.86),V(-.26,.97,0),.835,.034),
+          (V(.85,.40,-.36),V(-.30,.16,-.89),.74,.032)]
+    for n,(h,v,radius,g) in enumerate(axes):
         h=h.normalized();v=(v-h*h.dot(v)).normalized(); pts=[]
         for i in range(46):
             a=i*math.tau/45
-            pts.append(orb+h*(rx*math.cos(a))+v*(ry*math.sin(a)))
+            pts.append(orb+radius*(h*math.cos(a)+v*math.sin(a)))
         p.sweep(pts,[g]*len(pts),'LatonLuz' if n==0 else 'LatonArchivo',segments=6,smooth=True)
         for i in (0,13,27):elipsoide(p,pts[i],(.040,.049,.043),'LatonLuz',subdiv=1)
     p.frustum(orb-UP*.92,UP,.063,.030,1.88,8,'LatonArchivo')
     for yy,rad in ((2.04,.071),(2.14,.123),(3.92,.066)):
         p.frustum(V(0,yy,0),UP,rad,rad*.7,.075,8,'LatonLuz')
     p.frustum(V(0,1.88,0),UP,.01,.061,.17,6,'LatonArchivo')
+    # Pescante sujeto al entramado real de la buhardilla. La horquilla triangular
+    # descarga sobre dos montantes: a la altura de los ojos se ve el apoyo posterior.
+    nose=V(0,4.19,0);mid=V(-.09,4.21,.87)
+    for bolted in (V(-.64,3.86,2.84),V(0,3.76,2.72)):
+        beam(p,bolted,mid,.058,.074,'HierroForja')
+        p.frustum(bolted-V(0,0,.105),V(0,0,1),.08,.077,.105,6,'HierroForja')
+    beam(p,mid,nose,.059,.082,'HierroForja')
+    p.frustum(V(0,3.97,0),UP,.014,.014,.22,8,'LatonArchivo')
 
 def pedestal(name,variant):
     f=Marco(name,(0,0),(1,0),(0,1));p=f.p
@@ -1134,10 +1290,27 @@ def bridge_banner():
                 points=[tip+V(0,-.023,0),tip+V(.018,.001,0),tip+V(.007,.034,0),tip-V(.014,.001,0)]
                 p.mesh(points,[(0,1,2,3)],'FlorEstandarte',double=True)
 
+def banco_de_testimonio(nombre,izquierda,derecha,fondo,h):
+    """Banco con largueros y patas a escuadra alrededor del centro observado."""
+    f=Marco(nombre,izquierda,derecha,fondo,ortogonal=True)
+    f.base+=(f.img(*fondo,0)-f.base-f.ez*f.d)*.5
+    p=f.p;q=f.q;w=f.w;d=f.d
+    for x in (0,w):
+        for z in (0,d):
+            volume(p,q,x-.055,x+.055,.015,h-.042,z-.062,z+.062,'MaderaTallada')
+        volume(p,q,x-.040,x+.040,h-.193,h-.071,.046,d-.046,'MaderaTallada')
+    for z in (0,d):
+        volume(p,q,.049,w-.049,h-.195,h-.068,z-.042,z+.042,'TroncoArchivo')
+        volume(p,q,.045,w-.045,.179,.261,z-.035,z+.035,'MaderaAvellana')
+    for j in range(4):
+        z=-.09+(d+.18)*j/4
+        volume(p,q,-.10,w+.10,h-.07,h,z,z+(d+.18)/4-.010,
+               'MaderaAvellana' if j%3==0 else 'CantoMadera')
+    return f
+
 def photo_table():
-    f=Marco('Mesa_De_La_Emulsion',(302,375),(342,368),(312,355))
+    f=banco_de_testimonio('Mesa_De_La_Emulsion',(302,375),(342,368),(312,355),.74)
     p=f.p;q=f.q;w=f.w;d=f.d;h=.74
-    table(p,q,w,d,h)
     volume(p,q,.09*w,.90*w,.47,.66,.013,.32*d,'MaderaTallada')
     beam(p,q(.42*w,.55,-.025),q(.62*w,.55,-.025),.036,.035,'LatonArchivo')
     for xx in (.11*w,.91*w):
@@ -1278,9 +1451,8 @@ def stone_plate(nombre,motivo):
             relief([(xx,.288+row*.021),(xx+.045+(i%3)*.009,.289+row*.021)],.007,'MorteroArchivo',-.041)
 
 def nara_tool():
-    f=Marco('Mordaza_De_Nara',(712,166),(741,161),(711,156));p=f.p;q=f.q
+    f=banco_de_testimonio('Mordaza_De_Nara',(712,166),(741,161),(711,156),.65);p=f.p;q=f.q
     w=f.w;d=f.d;h=.65
-    table(p,q,w,d,h)
     # La mordaza lleva un canal calibrado. La mandíbula derecha conserva el corte,
     # con su fragmento desplazado y un espacio visible entre piezas.
     jaw=lambda u,v,z:q(w*(.07+.84*u),h+.080+v,d*(.35+.52*z))
@@ -1321,6 +1493,30 @@ def nara_tool():
 SITIOS.update(TESTIMONIOS)
 SITIOS.update(PLACAS)
 
+def vista_de_carpinteria(_):
+    """Al abrir la fuente aparecen el arcón y el tablón desde tres cuartos."""
+    import bpy
+    chest=bpy.data.objects.get('Arcon_De_Viveres')
+    desk=bpy.data.objects.get('Mesa_De_Registros')
+    if not chest or not desk:return
+    bpy.context.view_layer.update()
+    pts=[ob.matrix_world@Vector(v)for ob in (desk,chest) for v in ob.bound_box]
+    center=Vector([(max(v[i]for v in pts)+min(v[i]for v in pts))*.5 for i in range(3)])
+    for ob in bpy.context.selected_objects:ob.select_set(False)
+    chest.select_set(True)
+    bpy.context.view_layer.objects.active=chest
+    screen=bpy.context.screen
+    if screen:
+        for area in screen.areas:
+            if area.type!='VIEW_3D':continue
+            space=area.spaces.active
+            space.shading.type='SOLID';space.shading.color_type='MATERIAL'
+            space.shading.light='STUDIO';space.shading.show_cavity=True
+            orbit=space.region_3d
+            orbit.view_perspective='ORTHO';orbit.view_location=center;orbit.view_distance=6.35
+            orbit.view_rotation=Vector((-.43,-1,-.67)).to_track_quat('-Z','Y')
+
+
 def build():
     if os.environ.get('SUBBOSQUE_KIT')=='Testimonios':
         bridge_banner();photo_table()
@@ -1332,7 +1528,12 @@ def build():
     library();armillary();scroll_table()
     for v,suffix in enumerate('ABC'):pedestal('Pedestal_De_Lectura_'+suffix,v)
     gate()
-    termina(collection_name='SubbosqueArquitectura',view='sur',fondo=(.14,.11,.19))
+    import bpy
+    bpy.app.handlers.save_pre.append(vista_de_carpinteria)
+    try:
+        termina(collection_name='SubbosqueArquitectura',view='iso',fondo=(.14,.11,.19))
+    finally:
+        bpy.app.handlers.save_pre.remove(vista_de_carpinteria)
 
 def vistas_aisladas(blend, destino):
     """Guarda frente y tres cuartos de cada malla desde el blend ya exportado."""
