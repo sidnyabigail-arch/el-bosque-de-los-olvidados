@@ -94,12 +94,15 @@ class Fachada:
         p.sweep([self.q(*a),self.q(*b)],[r,r],mat,segments=4,smooth=False)
 
 
+def altura_del_faldon(alero,alto,quiebre,u,v):
+    cresta=alero+(alto-alero)*(1-abs(u-quiebre)/(quiebre if u<quiebre else 1-quiebre))
+    return cresta-.07*math.sin(math.pi*max(0,min(1,v)))
+
+
 def cubierta(p,base,alero,alto,quiebre,eco=False,variacion=0):
     rng=random.Random(330+variacion)
     def perfil(u,v):
-        cresta=alero+(alto-alero)*(1-abs(u-quiebre)/(quiebre if u<quiebre else 1-quiebre))
-        hundimiento=.07*math.sin(math.pi*max(0,min(1,v)))
-        return base.q(u,cresta-hundimiento,v)
+        return base.q(u,altura_del_faldon(alero,alto,quiebre,u,v),v)
     def tramo(a,b,r,mat):
         p.sweep([a,b],[r,r],mat,segments=5,smooth=False)
     for lo,hi in [(-.065,quiebre),(quiebre,1.065)]:
@@ -302,6 +305,29 @@ def casa_fotografia():
     cubierta(p,b,alero,alto,quiebre)
     # Chimenea de sillares con cara abierta y cerco hollinado.
     x,_,z=b.q(.58,0,.64)
+    # Las primeras hiladas se recortan contra el faldón bajo el propio cañón.
+    # El mortero interior cierra las juntas también por el costado descendente.
+    def asiento(px,pz):
+        dx,dz=px-b.base[0],pz-b.base[2]
+        u=(dx*b.du[0]+dz*b.du[2])/(b.ancho*b.ancho)
+        v=(dx*b.dv[0]+dz*b.dv[2])/(b.fondo*b.fondo)
+        return altura_del_faldon(alero,alto,quiebre,u,v)-.045
+    def zocalo(x0,x1,z0,z1,low,high,material):
+        esquinas=[(px,asiento(px,pz),pz) for px,pz in ((x0,z0),(x1,z0),(x1,z1),(x0,z1))]
+        perfil=[]
+        for a,c in zip(esquinas,esquinas[1:]+esquinas[:1]):
+            if a[1]<high:perfil.append(a)
+            if (a[1]<high)!=(c[1]<high):perfil.append(interp(a,c,(high-a[1])/(c[1]-a[1])))
+        if len(perfil)>=3:
+            p.hull([(px,min(high-.001,max(low,y)),pz) for px,y,pz in perfil]+
+                   [(px,high,pz) for px,_,pz in perfil],material)
+    minimo=min(asiento(x+dx,z+dz) for dx in [-.24,.24] for dz in [-.215,.215])
+    zocalo(x-.232,x+.232,z-.210,z+.210,minimo-.02,3.855,'SB_Junta')
+    for row in range(math.floor((minimo-3.85)/.17),0):
+        mid=3.85+row*.17
+        for j in range(3):
+            bx=x+(j-1)*.16
+            zocalo(bx-.076,bx+.076,z-.215,z+.215,mid-.0825,mid+.0825,PIEDRAS[(j+row)%4])
     for row in range(7):
         for j in range(3):
             bx=x+(j-1)*.16
@@ -560,7 +586,8 @@ def archivo():
     b.solido(p,.44,1.052,1.586,1.62,-.60,.035,'SB_CalizaDeCanto')
     for u in (.48,.73,1.012):
         b.solido(p,u-.028,u+.028,.10,1.46,-.546,-.467,'SB_LajaClara')
-        for h in (.05,1.31):b.solido(p,u-.047,u+.047,h,h+.12,-.557,-.452,'SB_CalizaDeCanto')
+        b.solido(p,u-.047,u+.047,-.018,.17,-.557,-.452,'SB_CalizaDeCanto')
+        b.solido(p,u-.047,u+.047,1.31,1.43,-.557,-.452,'SB_CalizaDeCanto')
     for u in [.457,.555,.648,.744,.842,.932,1.025]:
         b.solido(p,u-.014,u+.014,1.62,1.993,-.587,-.552,'SB_LajaClara')
     b.solido(p,.437,1.049,1.985,2.057,-.604,-.537,'SB_CalizaDeCanto')

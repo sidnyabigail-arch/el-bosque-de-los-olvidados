@@ -45,24 +45,32 @@ namespace ElBosque.EditorTools
         {
             var rails=Group("Pretiles y balaustres",parent);
             var wings=SubReaderWings();
-            var stone=new SubGeometry();var iron=new SubGeometry();
+            var ground=new SubRailGround(parent.Find("Terrazas y calles"));
+            var stone=new SubGeometry();var iron=new SubGeometry();var pillars=new SubGeometry();
             Physics.SyncTransforms();
             foreach(var terrace in plan.terrazas)
             {
                 var pts=terrace.puntos.Select(p=>p.World).ToArray();
-                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null,terrace.nombre,wings);
+                var seats=SubTerraceRailSeats(pts,.181f);
+                for(int i=0;i<pts.Length;i++)
+                {
+                    int next=(i+1)%pts.Length;
+                    SubEdge(rails,stone,iron,pillars,pts[i],pts[next],seats[i],seats[next],plan.pasos,null,terrace.nombre,wings,ground);
+                }
             }
             foreach(var walk in plan.pasos)
             {
                 if(walk.nombre=="Escalera interior del archivo")continue; // Los muros y la balaustrada de la sala ya contienen la escalera.
                 var pts=walk.puntos.Select(p=>p.World).ToArray();
                 var side=SubWalkSides(pts,walk.ancho);
+                var seats=SubWalkSides(pts,walk.ancho-.362f);
                 for(int i=0;i<pts.Length-1;i++)
                     foreach(float sign in new[]{-1f,1f})
-                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk,walk.nombre,wings);
+                        SubEdge(rails,stone,iron,pillars,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],pts[i]+sign*seats[i],pts[i+1]+sign*seats[i+1],plan.pasos,walk,walk.nombre,wings,ground);
             }
             var sill=plan.terrazas.First(t=>t.nombre=="Umbral del Corazón Blanco");
             SubGateReturns(rails,stone,sill);
+            pillars.Save("Pilares de los pretiles",rails,SubCap);
             stone.Save("Pretiles de cantería",rails,SubCap);iron.Save("Pasamanos y barrotes",rails,SubMat("Hierro del puente","514256"));
         }
         static void SubGateReturns(Transform parent,SubGeometry stone,SubTerrace terrace)
@@ -106,11 +114,11 @@ namespace ElBosque.EditorTools
             return Physics.RaycastAll(p+Vector3.up*.45f,Vector3.down,.9f,~0,QueryTriggerInteraction.Ignore)
                 .Any(hit=>hit.collider is MeshCollider && hit.normal.y>.58f && Mathf.Abs(hit.point.y-p.y)<.42f);
         }
-        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner,string nombre,Vector3[][] readerWings)
+        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,SubGeometry pillars,Vector3 a,Vector3 b,Vector3 seatA,Vector3 seatB,SubWalk[] routes,SubWalk owner,string nombre,Vector3[][] readerWings,SubRailGround ground)
         {
             var dir=b-a;dir.y=0;
             var perp=Vector3.Cross(dir.normalized,Vector3.up);
-            int n=Mathf.CeilToInt(dir.magnitude/.20f);
+            int n=Mathf.Max(1,Mathf.CeilToInt(dir.magnitude/.10f));
             int first=-1;
             for(int j=0;j<=n;j++)
             {
@@ -119,10 +127,18 @@ namespace ElBosque.EditorTools
                 Vector3 left=p+perp*.28f,right=p-perp*.28f;
                 bool crossing=SubCrossedByWalk(p,routes,owner) && (SubFloorBesideRamp(left) && SubFloorBesideRamp(right));
                 bool insideLibrary=Mathf.Abs(p.y-2.4f)<.18f && readerWings.Any(wing=>SubInsideOpening(p,wing));
-                bool limit=j<n && !insideLibrary && !crossing && (!SubHasFloor(left) || !SubHasFloor(right));
+                var seat=Vector3.Lerp(seatA,seatB,(j+.5f)/n);
+                bool limit=j<n && !insideLibrary && !crossing && (!SubHasFloor(left) || !SubHasFloor(right))
+                    && ground.Foot(seat,out _);
                 if(limit && first<0)first=j;
                 if(limit || first<0)continue;
-                Vector3 l=Vector3.Lerp(a,b,(float)first/n),r=Vector3.Lerp(a,b,(float)j/n);first=-1;
+                Vector3 l=Vector3.Lerp(seatA,seatB,(float)first/n),r=Vector3.Lerp(seatA,seatB,(float)j/n);first=-1;
+                // Un pilar terminal tiene cuerpo también a lo largo del tramo.
+                // Si cruza el último peldaño, replegarlo hasta sentar toda su planta.
+                var shift=(r-l).normalized*.016f;
+                for(int k=0;k<13 && !ground.Foot(l,out _);k++)l+=shift;
+                for(int k=0;k<13 && !ground.Foot(r,out _);k++)r-=shift;
+                if(Vector3.Dot(r-l,shift)<=0 || !ground.Foot(l,out _) || !ground.Foot(r,out _))continue;
                 float length=Vector3.Distance(l,r);
                 if(length<.14f)continue;
                 var mid=(l+r)*.5f;
@@ -131,19 +147,23 @@ namespace ElBosque.EditorTools
                 fence.transform.SetPositionAndRotation(mid,Quaternion.LookRotation((r-l).normalized,Vector3.up));
                 var collider=fence.AddComponent<BoxCollider>();
                 collider.center=Vector3.up*.37f;collider.size=new Vector3(.12f,.86f,length+.012f);
-                stone.Beam(l+Vector3.up*.075f,r+Vector3.up*.075f,.17f,.15f);
+                SubRailPlinth(stone,ground,l,r);
                 iron.Beam(l+Vector3.up*.47f,r+Vector3.up*.47f,.07f,.07f);
                 iron.Beam(l+Vector3.up*.28f,r+Vector3.up*.28f,.035f,.035f);
                 int columns=Mathf.Max(1,Mathf.RoundToInt(length/1.65f));
                 for(int c=0;c<=columns;c++)
                 {
                     var post=Vector3.Lerp(l,r,(float)c/columns);
-                    stone.Beam(post,post+Vector3.up*.54f,.19f,.21f);
-                    stone.Beam(post+Vector3.up*.53f,post+Vector3.up*.59f,.24f,.25f);
+                    if(ground.Foot(post,out var lowest) && ground.NewPillar(post))
+                    {
+                        var foot=post;foot.y=lowest-.018f;
+                        pillars.Beam(foot,post+Vector3.up*.54f,.19f,.21f);
+                        pillars.Beam(post+Vector3.up*.53f,post+Vector3.up*.59f,.24f,.25f);
+                    }
                     if(c<columns)for(int inset=1;inset<=3;inset++)
                     {
                         var bal=Vector3.Lerp(l,r,(c+inset*.25f)/columns);
-                        iron.Beam(bal+Vector3.up*.13f,bal+Vector3.up*.48f,.035f,.045f);
+                        iron.Beam(bal+Vector3.up*.12f,bal+Vector3.up*.48f,.035f,.045f);
                     }
                 }
             }

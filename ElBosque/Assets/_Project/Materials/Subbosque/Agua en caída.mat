@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: "Agua en ca\xEDda"
-  m_Shader: {fileID: 4800000, guid: 810a9284dbae69fc0b31ee639c267a2e, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0c3786e59a5d434d94e8b281d51f2ec4, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,13 +27,20 @@ Material:
     m_Floats:
     - _Fall: 1
     - _LightAmount: 0.6
+    - _Modo: 2
     - _Scale: 1.58
     - _Sparkle: 0.36
     - _Speed: 0.35
+    - _Velocidad: 0.75
     m_Colors:
+    - _Agua: {r: 0.2784314, g: 0.45882353, b: 0.6, a: 1}
     - _BaseColor: {r: 0.5294118, g: 0.6745098, b: 0.8039216, a: 1}
     - _DeepColor: {r: 0.19215687, g: 0.27058825, b: 0.39607844, a: 1}
+    - _Espuma: {r: 0.85882354, g: 0.95686275, b: 0.9843137, a: 1}
     - _FoamColor: {r: 0.78039217, g: 0.8745098, b: 0.91764706, a: 1}
+    - _Fondo: {r: 0.16078432, g: 0.23529412, b: 0.35686275, a: 1}
+    - _Impacto: {r: -1.3069, g: 0.346, b: -12.7135, a: 0}
+    - _Luz: {r: 0.5803922, g: 0.8039216, b: 0.8901961, a: 1}
     - _RippleColor: {r: 0.654902, g: 0.78039217, b: 0.87058824, a: 1}
     - _ShadeColor: {r: 0.6, g: 0.5, b: 0.62, a: 1}
     - _SkyColor: {r: 0.6745098, g: 0.63529414, b: 0.7607843, a: 1}

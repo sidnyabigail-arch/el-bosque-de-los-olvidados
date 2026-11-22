@@ -326,23 +326,50 @@ def cauce():
             py=v+math.sin(i*.65+j*.3)*1.1
             row.append(mundo(px,py,altura)-pie)
         rows.append(row)
-    vertices=[q for row in rows for q in row]
-    faces=[]; colors=[]
-    saltos={1,2,7,8,12,13,14}
-    for j in range(len(rows)-1):
-        for i in range(n-1):
-            a=j*n+i
-            faces.append((a,a+1,a+1+n,a+n))
-            if j in saltos:
-                tone="AguaCresta" if i%5==2 else "AguaCobalto"
-            else:
-                tone="AguaCobalto" if rng.random()<.17 else "AguaUmbria"
-            colors.append(tone)
-    for f,c in zip(p.mesh(vertices,faces,"AguaCobalto",recalc=False),colors):
-        f.normal_update()
-        if f.normal.dot(U(0, .55, -1)) < 0:
-            f.normal_flip()
-        f.material_index=p.slot(c)
+    def cuerpo_de_agua(cortes,saltos,secundario=False):
+        # La reproyección conserva el eje pintado de cada poza. En las caídas
+        # puede situar el labio por delante de su pie; se le devuelve el vuelo
+        # hacia delante partiendo del punto real de desagüe.
+        cols=len(cortes[0]);mid=cols//2
+        for j in range(len(cortes)-2,-1,-1):
+            remanso=cortes[j+1][mid]
+            margen=.115 if cortes[j][mid].y-remanso.y>.12 else .045
+            desplaza=max(0,remanso.z+margen-cortes[j][mid].z)
+            for punto in cortes[j]:punto.z+=desplaza
+        vs=[pt.copy() for fila in cortes for pt in fila]
+        faces=[];colors=[];base=len(vs)
+        for j,fila in enumerate(cortes):
+            tangente=cortes[min(j+1,len(cortes)-1)][mid]-cortes[max(j-1,0)][mid]
+            normal=Vector((0,-tangente.z,tangente.y)).normalized()
+            for i in (0,mid,cols-1):
+                es_borde=i!=mid
+                grosor=(.075 if secundario else .145)*(.77 if es_borde else 1.15)
+                vs.append(fila[i]-normal*grosor)
+        def quad(indices,color):
+            faces.append(indices);colors.append(color)
+        for j in range(len(cortes)-1):
+            for i in range(cols-1):
+                a=j*cols+i
+                if j in saltos:
+                    color="AguaCresta" if i%5==2 else "AguaCobalto"
+                else:
+                    color="AguaCobalto" if rng.random()<.17 else "AguaUmbria"
+                quad((a,a+1,a+1+cols,a+cols),color)
+            lo=base+j*3
+            for i in (0,1):quad((lo+i,lo+i+3,lo+i+4,lo+i+1),"AguaUmbria")
+            for i,k in ((0,0),(cols-1,2)):
+                a=j*cols+i
+                quad((a,a+cols,lo+k+3,lo+k),"AguaCobalto")
+        # Los dos extremos comparten índices con superficie, reverso y cantos.
+        # Dos n-gons por extremo se separan en el centro del cauce para que la
+        # ligera convexidad de la lámina no produzca triángulos degenerados.
+        for j in (0,len(cortes)-1):
+            for k,(i0,i1) in enumerate(((0,mid),(mid,cols-1))):
+                indices=tuple(j*cols+i for i in range(i0,i1+1))+(base+j*3+k+1,base+j*3+k)
+                faces.append(indices);colors.append("AguaCobalto")
+        for cara,color in zip(p.mesh(vs,faces,"AguaCobalto"),colors):
+            cara.material_index=p.slot(color)
+    cuerpo_de_agua(rows,{1,2,7,8,12,13,14})
     # Los finos chorros de la caída permanecen legibles con la cámara cerca y en el plano general.
     for inicio,fin in ((1,3),(7,9),(12,15)):
         for i in (1,3,5,7,8,10,11):
@@ -361,10 +388,7 @@ def cauce():
     cinta=[]
     for j,(u,v,h,w) in enumerate(afluente):
         cinta.append([mundo(u+(i/4-.5)*w+.8*math.sin(i+j),v+.7*math.sin(i*.8),h)-pie for i in range(5)])
-    for j in range(len(cinta)-1):
-        for i in range(4):
-            p.mesh([cinta[j][i],cinta[j][i+1],cinta[j+1][i+1],cinta[j+1][i]],[(3,2,1,0)],
-                   "AguaCresta" if i==2 else "AguaCobalto",double=True)
+    cuerpo_de_agua(cinta,{1,2,3,4},True)
     for i in (1,3):
         tubo(p,[tuple(row[i]+Vector((.001,.005,-.01))) for row in cinta],
              [.004,.009,.013,.011,.016,.015,.001],"EspumaCascada",3,4)

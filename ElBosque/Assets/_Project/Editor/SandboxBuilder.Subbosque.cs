@@ -80,6 +80,7 @@ namespace ElBosque.EditorTools
             foreach(var route in plan.pasos) SubBuildWalk(floors,route);
             SubParapets(world,plan);
             SubScenery(world,finishedArt,plan);
+            foreach(var light in Object.FindObjectsByType<Light>())light.GetUniversalAdditionalLightData();
             EditorSceneManager.SaveScene(scene,SubScene);
             if(finishedArt) RegisterScenes();
             AssetDatabase.SaveAssets();
@@ -168,11 +169,13 @@ namespace ElBosque.EditorTools
             if(kit=="Subbosque_Memorias" && p.material=="SB_EcoVelo")
                 return SubMemoryVeil();
             if(kit=="Subbosque_Canteria" && p.material=="AguaCobalto")
-                return SubWater(false);
+                return SubWater(SubSurface.Pilon);
             if(kit=="Subbosque_Caverna" && (p.material=="AguaCresta" || p.material=="AguaCobalto"))
-                return SubWater(true);
+                return SubWater(SubSurface.Cascada);
             if(kit=="Subbosque_Caverna" && p.material=="AguaUmbria")
-                return SubWater(false);
+                return SubWater(SubSurface.Lago);
+            if(kit=="Subbosque_Caverna" && p.material=="EspumaCascada")
+                return SubWater(SubSurface.Espuma);
             string brushed=null;
             float repeat=.54f;
             string key=p.material;

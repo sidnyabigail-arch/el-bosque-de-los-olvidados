@@ -15,7 +15,7 @@ namespace ElBosque.EditorTools
             Set(seed,"placeNames",p=>{p.arraySize=1;p.GetArrayElementAtIndex(0).stringValue="Subbosque";});
             Set(seed,"placeNotes",p=>{p.arraySize=1;p.GetArrayElementAtIndex(0).stringValue="El pozo de Valdara desemboca en el mercado. Hay una luz encendida en el refugio oriental.";});
             var group=Group("Canales del archivo",world);
-            var water=SubWater(false);var pool=new SubGeometry();
+            var water=SubWater(SubSurface.Lago);var pool=new SubGeometry();
             pool.TopQuad(new Vector3(-40,-3.81f,-31),new Vector3(-40,-3.81f,55),
                          new Vector3(40,-3.81f,55),new Vector3(40,-3.81f,-31));
             pool.Save("Aguas subterráneas",group,water);
@@ -28,7 +28,7 @@ namespace ElBosque.EditorTools
             {
                 var fountain=SubPlace(group,"Fuente_Del_Manantial",870,795,0);
                 fountain.AddComponent<MeshCollider>().sharedMesh=fountain.GetComponent<MeshFilter>().sharedMesh;
-                SubFountainJet(group,new Vector3(-1.0437f,1.1042f,-11.6898f),new Vector3(-1.3069f,.3460f,-12.7135f));
+                SubFountainJet(group,new Vector3(-1.0423f,1.1043f,-11.6896f),SubJetImpact);
                 SubPlace(group,"Puente_De_Dos_Ojos",649,342,1.4f);
                 SubPlace(group,"Puente_De_La_Cascada",1288,619,2.4f);
             }
@@ -39,9 +39,11 @@ namespace ElBosque.EditorTools
                 (591,205,2.7f),(802,150,3.6f),(1314,170,3.6f),(1426,166,3.6f)})
             {
                 var pos=SubPixel(q.x,q.y,q.h);
-                if(art)SubPlace(lamps,"FarolPiedra_A",q.x,q.y,q.h);
+                bool farolDelMercado=q.x==699 && q.y==559;
+                if(farolDelMercado)pos.y=.002f;
+                if(art)SubPlace(lamps,"FarolPiedra_A",q.x,q.y,q.h).transform.position=pos;
                 var light=Group("Luz sobre el pretil",lamps).gameObject.AddComponent<Light>();
-                light.transform.position=pos+Vector3.up*1.25f;light.type=LightType.Point;
+                light.transform.position=pos+Vector3.up*(farolDelMercado?1.076f:1.25f);light.type=LightType.Point;
                 light.color=SubColor("ffb969");light.range=3.1f;light.intensity=2.5f;
             }
             if(!art)return;
@@ -64,6 +66,23 @@ namespace ElBosque.EditorTools
             foreach(var q in objects)
             {
                 var go=SubPlace(town,q.id,q.x,q.y,q.h);
+                // Pivotes métricos del mobiliario, con los ajustes guardados en el Editor.
+                switch(q.id)
+                {
+                    case "Arcon_De_Viveres":
+                        go.transform.SetPositionAndRotation(new Vector3(.35076f,1.4f,10.51037f),Quaternion.Euler(0,-22.30f,0));
+                        break;
+                    case "Mesa_De_Registros":
+                        go.transform.SetPositionAndRotation(new Vector3(5.95370f,1.4f,10.48053f),Quaternion.Euler(0,-12.30f,0));
+                        go.transform.localScale=new Vector3(1,.74149406f,.73732f);
+                        break;
+                    case "Mesa_De_Pergaminos":
+                        go.transform.SetPositionAndRotation(new Vector3(4.54411f,2.4f,-7.75497f),Quaternion.Euler(0,9.85f,0));
+                        break;
+                    case "Arco_Roto_A":
+                        go.transform.SetPositionAndRotation(new Vector3(-13.360329f,.55f,-2.4235191f),Quaternion.Euler(0,42.697f,0));
+                        break;
+                }
                 if(q.id.StartsWith("Casa_Eco") || q.id=="Farol_Colgante" || q.id=="Armilar_Del_Lector" || q.id=="Alfombra_Del_Mercado")continue;
                 go.AddComponent<MeshCollider>().sharedMesh=go.GetComponent<MeshFilter>().sharedMesh;
             }
@@ -75,6 +94,7 @@ namespace ElBosque.EditorTools
                 SubWick(fitting.transform,new Vector3(.266f,.37f,-.34f),2.45f,3.2f);
             }
             var candle=SubPlace(town,"Candela_De_Escritorio",1164,507,3.16f);
+            candle.transform.position+=new Vector3(.48f,0,-.24f);
             SubWick(candle.transform,new Vector3(0,.28f,0),1.48f,1.8f);
             SubPlace(town,"Casa_Eco_B",51,303,.55f,-13);
             SubPlace(town,"Casa_Eco_A",115,384,.55f,12);
@@ -120,19 +140,31 @@ namespace ElBosque.EditorTools
             SetString(inspect,"persistentId",Id(name));SetString(inspect,"label",name);
             SetString(inspect,"observation",text);SetString(inspect,"placeName","Subbosque · "+name);SetString(inspect,"note",text);
         }
-        static Material SubWater(bool falls)
+        enum SubSurface { Lago, Cauce, Cascada, Pilon, Espuma }
+        static readonly Vector3 SubJetImpact = new Vector3(-1.3069f,.3460f,-12.7135f);
+
+        static Material SubWater(SubSurface surface)
         {
-            string id=falls?"Agua en caída":"Cauce de la caverna";
-            string path=SubMaterials+"/"+id+".mat";
+            string[] names={"Cauce de la caverna","Corriente de las arcadas","Agua en caída","Ondas del pilón","Espuma de los saltos"};
+            string path=SubMaterials+"/"+names[(int)surface]+".mat";
+            if(subMaterials.TryGetValue(path,out var cached))return cached;
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>(Root+"/Shaders/AguaSubbosque.shader");
+            if(!shader)throw new InvalidOperationException("Falta el shader de los manantiales del Subbosque");
             var material=AssetDatabase.LoadAssetAtPath<Material>(path);
-            if(!material){material=new Material(Shader.Find("ElBosque/Estanque"));AssetDatabase.CreateAsset(material,path);}
-            material.SetColor("_BaseColor",SubColor(falls?"87accd":"557c9c"));
-            material.SetColor("_DeepColor",SubColor("314565"));
-            material.SetColor("_RippleColor",SubColor("a7c7de"));material.SetColor("_SkyColor",SubColor("aca2c2"));
-            material.SetColor("_FoamColor",SubColor("c7dfea"));material.SetFloat("_Fall",falls?1:0);
-            material.SetFloat("_Scale",1.58f);material.SetFloat("_Speed",.35f);material.SetFloat("_Sparkle",.36f);
-            EditorUtility.SetDirty(material);return material;
+            if(!material){material=new Material(shader);AssetDatabase.CreateAsset(material,path);}
+            else material.shader=shader;
+            material.SetFloat("_Modo",(int)surface);
+            material.SetFloat("_Velocidad",.75f);
+            material.SetVector("_Impacto",SubJetImpact);
+            material.SetColor("_Fondo",SubColor("293c5b"));
+            material.SetColor("_Agua",SubColor("477599"));
+            material.SetColor("_Luz",SubColor("94cde3"));
+            material.SetColor("_Espuma",SubColor("dbf4fb"));
+            EditorUtility.SetDirty(material);
+            subMaterials.Add(path,material);
+            return material;
         }
+
         static void SubMosaic(Transform root)
         {
             var center=SubPixel(924,459,1.4f)+Vector3.up*.024f;
@@ -171,7 +203,7 @@ namespace ElBosque.EditorTools
             }
             stone.Save("Bloques del brocal del mercado",parent,SubCap);
             joint.Save("Brocal de la fuente",parent,SubWall,true);
-            water.Save("Agua del pilón",parent,SubWater(false));
+            water.Save("Agua del pilón",parent,SubWater(SubSurface.Pilon));
             SubFountainJet(parent,center+new Vector3(.13f,1.02f,.92f),center+new Vector3(.13f,.18f,.12f));
         }
         static void SubFountainJet(Transform parent,Vector3 source,Vector3 impact)
@@ -184,15 +216,22 @@ namespace ElBosque.EditorTools
                 v.y=Mathf.Lerp(source.y,impact.y,t*t);
                 return v;
             }
-            for(int i=0;i<16;i++)
+            // Sección oval cerrada, perpendicular a la tangente en todo el arco.
+            Vector3 Rim(float t,int index)
             {
-                float t=i/16f,n=(i+1)/16f;
-                var a=Line(t);var b=Line(n);
-                var at=side*Mathf.Lerp(.052f,.116f,t);
-                var bt=side*Mathf.Lerp(.052f,.116f,n);
-                jet.TopQuad(a-at,b-bt,b+bt,a+at);
+                var tangent=Line(Mathf.Min(1,t+.008f))-Line(Mathf.Max(0,t-.008f));
+                var normal=Vector3.Cross(tangent,side).normalized;
+                float angle=index*Mathf.PI*.25f;
+                return Line(t)+side*(Mathf.Lerp(.048f,.102f,t)*Mathf.Cos(angle))
+                    +normal*(Mathf.Lerp(.038f,.051f,t)*Mathf.Sin(angle));
             }
-            jet.Save("Caño del pilón",parent,SubWater(true));
+            for(int i=0;i<16;i++)
+            for(int j=0;j<8;j++)
+            {
+                float t=i/16f,next=(i+1)/16f;
+                jet.Quad(Rim(t,j),Rim(next,j),Rim(next,j+1),Rim(t,j+1));
+            }
+            jet.Save("Caño del pilón",parent,SubWater(SubSurface.Cascada));
         }
         static void SubCave(Transform parent)
         {
@@ -302,8 +341,15 @@ namespace ElBosque.EditorTools
                 (802,310,-.02f,"CascadaEscalonada_A",0),(1320,839,-2.1f,"CascadaEscalonada_A",0)})
             {
                 var item=SubPlace(group,p.piece,p.x,p.y,p.h,p.angle);
-                if(p.piece=="CascadaEscalonada_A" && p.x==802)
-                    item.transform.localScale=Vector3.one*.53f;
+                if(p.piece=="CascadaEscalonada_A")
+                {
+                    if(p.x==802)item.transform.localScale=Vector3.one*.53f;
+                    else
+                    {
+                        var pose=SubEasternFallsPose();
+                        item.transform.SetPositionAndRotation(pose.position,pose.rotation);
+                    }
+                }
             }
             var rng=new System.Random(11043);
             (int x,int y,float h)[] ledges={(64,542,.55f),(87,943,0),(228,637,0),(793,710,0),(965,680,0),(1107,402,1.4f),
@@ -320,7 +366,10 @@ namespace ElBosque.EditorTools
             }
             foreach(var crest in new (int x,int y,float h)[]{(81,162,3.6f),(40,283,2.2f),(48,783,-.1f),
                 (1710,607,.5f),(1511,967,-1.6f),(1010,206,2.2f),(1117,73,3.6f),(727,37,3.8f)})
-                SubPlace(group,"RocaCavernosa_A",crest.x,crest.y,crest.h,rng.Next(360));
+            {
+                var rock=SubPlace(group,"RocaCavernosa_A",crest.x,crest.y,crest.h,rng.Next(360));
+                if(crest.x==1117)rock.name="RocaCavernosa_A (1)";
+            }
             SubPlace(group,"SetaBioluminiscente_A",162,994,0);
             SubPlace(group,"SetaBioluminiscente_B",1438,793,-.8f);
             foreach(var p in ledges)
