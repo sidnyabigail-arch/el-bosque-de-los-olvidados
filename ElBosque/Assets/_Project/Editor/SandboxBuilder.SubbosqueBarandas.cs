@@ -26,15 +26,31 @@ namespace ElBosque.EditorTools
             }
             return false;
         }
+        // Planta de las dos alas del Lector. Su suelo y las paredes traseras están
+        // en el FBX: un borde de terraza que pase por este pasillo no es un cantil.
+        static Vector3[][] SubReaderWings()
+        {
+            var a=SubPixel(1055,538,2.4f);var b=SubPixel(1316,465,2.4f);var c=SubPixel(1504,564,2.4f);
+            var left=(b-a).normalized;var right=(c-b).normalized;
+            var n=Vector3.Cross(left,Vector3.up);var m=Vector3.Cross(right,Vector3.up);
+            var bisector=(n+m)/(1+Vector3.Dot(n,m));
+            a-=left*.13f;c+=right*.13f;
+            const float front=-.14f,back=1.44f;
+            return new[]{
+                new[]{a+n*front,b+bisector*front,b+bisector*back,a+n*back},
+                new[]{b+bisector*front,c+m*front,c+m*back,b+bisector*back}
+            };
+        }
         static void SubParapets(Transform parent, SubPlan plan)
         {
             var rails=Group("Pretiles y balaustres",parent);
+            var wings=SubReaderWings();
             var stone=new SubGeometry();var iron=new SubGeometry();
             Physics.SyncTransforms();
             foreach(var terrace in plan.terrazas)
             {
                 var pts=terrace.puntos.Select(p=>p.World).ToArray();
-                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null,terrace.nombre);
+                for(int i=0;i<pts.Length;i++)SubEdge(rails,stone,iron,pts[i],pts[(i+1)%pts.Length],plan.pasos,null,terrace.nombre,wings);
             }
             foreach(var walk in plan.pasos)
             {
@@ -43,7 +59,7 @@ namespace ElBosque.EditorTools
                 var side=SubWalkSides(pts,walk.ancho);
                 for(int i=0;i<pts.Length-1;i++)
                     foreach(float sign in new[]{-1f,1f})
-                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk,walk.nombre);
+                        SubEdge(rails,stone,iron,pts[i]+sign*side[i],pts[i+1]+sign*side[i+1],plan.pasos,walk,walk.nombre,wings);
             }
             var sill=plan.terrazas.First(t=>t.nombre=="Umbral del Corazón Blanco");
             SubGateReturns(rails,stone,sill);
@@ -90,7 +106,7 @@ namespace ElBosque.EditorTools
             return Physics.RaycastAll(p+Vector3.up*.45f,Vector3.down,.9f,~0,QueryTriggerInteraction.Ignore)
                 .Any(hit=>hit.collider is MeshCollider && hit.normal.y>.58f && Mathf.Abs(hit.point.y-p.y)<.42f);
         }
-        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner,string nombre)
+        static void SubEdge(Transform parent,SubGeometry stone,SubGeometry iron,Vector3 a,Vector3 b,SubWalk[] routes,SubWalk owner,string nombre,Vector3[][] readerWings)
         {
             var dir=b-a;dir.y=0;
             var perp=Vector3.Cross(dir.normalized,Vector3.up);
@@ -102,7 +118,8 @@ namespace ElBosque.EditorTools
                 // Conservar el paso donde otra terraza o rampa llega a la misma altura.
                 Vector3 left=p+perp*.28f,right=p-perp*.28f;
                 bool crossing=SubCrossedByWalk(p,routes,owner) && (SubFloorBesideRamp(left) && SubFloorBesideRamp(right));
-                bool limit=j<n && !crossing && (!SubHasFloor(left) || !SubHasFloor(right));
+                bool insideLibrary=Mathf.Abs(p.y-2.4f)<.18f && readerWings.Any(wing=>SubInsideOpening(p,wing));
+                bool limit=j<n && !insideLibrary && !crossing && (!SubHasFloor(left) || !SubHasFloor(right));
                 if(limit && first<0)first=j;
                 if(limit || first<0)continue;
                 Vector3 l=Vector3.Lerp(a,b,(float)first/n),r=Vector3.Lerp(a,b,(float)j/n);first=-1;

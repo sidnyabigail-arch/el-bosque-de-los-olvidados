@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: "Estr\xEDas de la b\xF3veda 0"
-  m_Shader: {fileID: 4800000, guid: fb569e58eae498f6eadb6cc04d093d84, type: 3}
+  m_Shader: {fileID: 4800000, guid: 7a6c419c42f74d4e8407d2eaee18e7c7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,6 +25,10 @@ Material:
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 0130fb7c25c4089b39094a3f028598cd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VaultProfile:
+        m_Texture: {fileID: 2800000, guid: 5f204c5389724b29af6cc920c2545b20, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []

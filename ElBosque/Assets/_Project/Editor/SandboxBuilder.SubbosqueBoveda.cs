@@ -60,7 +60,7 @@ namespace ElBosque.EditorTools
             for(int i=0;i<surfaces.Length;i++)
             {
                 var mat=SubMat("Estrías de la bóveda "+i,tints[i],Root+"/Art/Textures/Sumergida/Risco.png",.30f);
-                mat.SetFloat("_Cull",(float)CullMode.Back);
+                SubVaultSurface(mat);
                 var go=surfaces[i].Save("Bóveda de esquisto "+i,cave,mat,true);
                 // La luz cenital de lectura es iluminación artística de la gruta;
                 // una nueva sombra global oscurecería todas las estaciones del nivel.
@@ -133,10 +133,23 @@ namespace ElBosque.EditorTools
             for(int i=0;i<channels.Length;i++)
             {
                 var mat=SubMat("Madera fósil de la bóveda "+i,tint[i],"Fibras de raíz perla",.26f);
-                mat.SetFloat("_Cull",(float)CullMode.Back);
+                SubVaultSurface(mat);
                 var bark=channels[i].Save("Raíces en el techo "+i,root,mat);
                 bark.GetComponent<MeshRenderer>().shadowCastingMode=ShadowCastingMode.Off;
             }
+        }
+        static void SubVaultSurface(Material material)
+        {
+            // Las cámaras de recorrido están dentro de la gruta. Una cámara de
+            // plano general puede mirar desde fuera a través de su pared próxima.
+            var shader=UnityEditor.AssetDatabase.LoadAssetAtPath<Shader>(Root+"/Shaders/BovedaSubbosque.shader");
+            if(shader==null)throw new System.InvalidOperationException("Falta el shader de la bóveda del Subbosque.");
+            material.shader=shader;
+            var profile=UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(SubTextures+"/Perfil de la gruta.png");
+            if(!profile)throw new System.IO.FileNotFoundException("Falta el perfil de la bóveda del Subbosque.");
+            material.SetTexture("_VaultProfile",profile);
+            material.SetFloat("_Cull",(float)CullMode.Back);
+            UnityEditor.EditorUtility.SetDirty(material);
         }
         static void SubRockTriangle(SubGeometry rock,Vector3 a,Vector3 b,Vector3 c)
         {

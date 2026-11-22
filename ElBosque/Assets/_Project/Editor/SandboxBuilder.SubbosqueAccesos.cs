@@ -37,6 +37,7 @@ namespace ElBosque.EditorTools
             }
             yield return ("Puerta de la biblioteca oeste",new[]{SubPixel(1013,534,2.4f),SubPixel(1035,528,2.4f),SubPixel(1057,522,2.4f)});
             yield return ("Galería y puerta oriental de la biblioteca",new[]{SubPixel(1452,594,2.4f),SubPixel(1527,586,2.4f),SubPixel(1548,566,2.4f),SubPixel(1530,557,2.4f),SubPixel(1513,548,2.4f)});
+            yield return ("Biblioteca de una puerta a la otra",new[]{SubPixel(1013,534,2.4f),SubPixel(1035,528,2.4f),SubPixel(1321,448,2.4f),SubPixel(1530,557,2.4f),SubPixel(1548,566,2.4f)});
             yield return ("Puerta lateral del mercado",new[]{SubPixel(786,698,0),SubPixel(763,702,0),SubPixel(740,705,0)});
         }
     }

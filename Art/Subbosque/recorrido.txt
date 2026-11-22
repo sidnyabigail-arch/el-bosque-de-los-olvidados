@@ -29,5 +29,6 @@ Escalera del brocal del pozo: ida sí; vuelta sí.
 Escalera interior del archivo: ida sí; vuelta sí.
 Puerta de la biblioteca oeste: ida sí; vuelta sí.
 Galería y puerta oriental de la biblioteca: ida sí; vuelta sí.
+Biblioteca de una puerta a la otra: ida sí; vuelta sí.
 Puerta lateral del mercado: ida sí; vuelta sí.
-Recorridos directos con CharacterController: 30/30
+Recorridos directos con CharacterController: 32/32

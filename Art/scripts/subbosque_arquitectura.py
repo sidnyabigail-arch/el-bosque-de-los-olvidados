@@ -1,7 +1,7 @@
 """Arquitectura del Subbosque, medida sobre 06-subbosque.png (1536 × 1024).
 
 Lanzar con Blender en segundo plano: --python Art/scripts/subbosque_arquitectura.py
--- Art/Subbosque/arquitectura_v5.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
+-- Art/Subbosque/arquitectura_v7.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
 Con SUBBOSQUE_KIT=Testimonios genera el pendón de los puentes y la mesa de la emulsión.
 Vistas aisladas: --python Art/scripts/subbosque_arquitectura.py -- --vistas archivo.blend Art/Subbosque/vistas.
 Las anclas son puntos del suelo. Los piñones y esquinas usan sus ejes medidos.
@@ -267,7 +267,16 @@ def roof(p,q,w,d,eave,ridge,seed,over=.20,ridge_at=.52):
         z0=-over+(d+over*2)*i/n;z1=-over+(d+over*2)*(i+1)/n-.012
         g=[roofpoint(apex-.12,z0,.055),roofpoint(apex,z0,.116),roofpoint(apex+.12,z0,.055),
            roofpoint(apex+.12,z1,.055),roofpoint(apex,z1,.116),roofpoint(apex-.12,z1,.055)]
-        prism(p,g,-UP*.06,'PizarraPolvo' if i%4==1 else 'PizarraAzul')
+        # La pieza dobla sobre la cumbrera. Cada ala tiene su propia cara
+        # superior e inferior para que el FBX conserve la arista del doblez.
+        verts=g+[point-UP*.06 for point in g]
+        faces=[]
+        for v0,v1,v2,v3 in ((0,1,4,5),(1,2,3,4)):
+            faces.extend(((v2,v1,v0),(v3,v2,v0),(v0+6,v1+6,v2+6),(v0+6,v2+6,v3+6)))
+        for j in range(6):
+            k=(j+1)%6
+            faces.append((j,k,k+6,j+6))
+        p.mesh(verts,faces,'PizarraPolvo' if i%4==1 else 'PizarraAzul')
 
 def gallery_wall(p,q,w,h,opening,top,mat):
     """Pared con grosor; jambas, dintel y umbral libres de colisión transversal."""
@@ -676,6 +685,102 @@ def library_wall(p,q,w,h0,h1,seed):
             timber(p,q,a,h(a)-.12,b,2.25,-.09,.089)
     shelf(p,q,.18,w-.36,seed)
 
+def library_gallery(p,joined,wall_end,w,rear,corner_at_end):
+    """Revestimiento interior. Cada cara de relieve apoya sobre un muro con grosor."""
+    # El tabique llega a z=.14 y el paramento trasero arranca en z=rear-.135.
+    # Ambos revestimientos sobresalen hasta 4,6 cm. El centro conserva más de 1 m.
+    partitions=(lambda x,y,d:joined(x,y,.14+d),
+                lambda x,y,d:joined(x,y,rear-.135-d))
+    def trim(q,x0,x1,y0,y1,z,depth,mat):
+        # La contracara del relieve queda contra un muro continuo. Sólo la
+        # tapa y los cuatro cantos expuestos contribuyen a la geometría.
+        front=z+depth
+        outline=[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+        corners=[q(x,y,h) for h in (z,front) for x,y in outline]
+        normal=q(0,0,1)-q(0,0,0)
+        backed_face(p,corners[4:],normal,mat)
+        for i in range(4):
+            j=(i+1)%4
+            direction=(corners[i]+corners[j]-corners[(i+2)%4]-corners[(i+3)%4])*.5
+            backed_face(p,[corners[i],corners[j],corners[j+4],corners[i+4]],direction,mat)
+    def inset(q,shape,s,mat):
+        backed_face(p,[q(x,y,s) for x,y in shape],q(0,0,1)-q(0,0,0),mat)
+    def rect(q,x0,x1,y0,y1,s,mat):
+        inset(q,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],s,mat)
+    start=.20;end=w-.20;bays=4 if corner_at_end else 3
+    for side,q in enumerate(partitions):
+        for lo,hi,offset,mat in ((.033,.205,.034,'TroncoArchivo'),(.205,.222,.044,'CantoMadera'),
+                                (.222,.53,.016,'MaderaTallada'),(.53,.567,.042,'MaderaAvellana'),
+                                (1.57,1.62,.032,'MaderaAvellana')):
+            trim(q,start,end,lo,hi,.001,offset-.001,mat)
+        for i in range(bays+1):
+            x=start+(end-start)*i/bays
+            trim(q,x-.036,x+.036,.19,1.96,.014,.030,'TroncoArchivo')
+            trim(q,x-.057,x+.057,1.57,1.65,.027,.019,'CantoMadera')
+            if i==bays:continue
+            j=i+side+int(corner_at_end)
+            center=x+(end-start)/bays*.5
+            # Cuarterón bajo de roble con junta rebajada y moldura clara.
+            rect(q,x+.075,x+(end-start)/bays-.075,.255,.495,.018,'TroncoArchivo')
+            rect(q,x+.091,x+(end-start)/bays-.091,.277,.473,.0195,'MaderaAvellana')
+            if j%3==0:
+                # Avisos del archivo, copiadas a mano sobre un tablón de marco biselado.
+                trim(q,center-.28,center+.28,.73,1.35,.003,.024,'TroncoArchivo')
+                rect(q,center-.254,center+.254,.751,1.328,.029,'LomoIndigo')
+                for k in (0,1):
+                    xx=center-.208+k*.207;y=.824+.095*k
+                    inset(q,[(xx-.018,y),(xx+.141,y+.014),(xx+.164,y+.316),(xx+.002,y+.313)],
+                          .032,'MarfilArchivo' if k else 'PapelArchivo')
+                    for n in range(3):
+                        rect(q,xx+.018,xx+.113-.012*(n%2),y+.208-n*.04,y+.217-n*.04,.034,'EmulsionSepia')
+                    inset(q,[(xx+.083,y+.07),(xx+.100,y+.05),(xx+.119,y+.073),(xx+.101,y+.09)],
+                          .034,'LomoBorgona')
+            elif j%3==1:
+                # Pendón de sala. La bisagra de latón queda por debajo de la carrera.
+                cx=center;top=1.46;bottom=.75
+                trim(q,cx-.225,cx+.225,top,top+.03,.013,.027,'LatonArchivo')
+                inset(q,[(cx-.148,top),(cx+.148,top),(cx+.148,bottom+.10),(cx,bottom),(cx-.148,bottom+.10)],
+                      .024,'TelaGranate' if corner_at_end else 'LomoIndigo')
+                for sign in (-1,1):
+                    inset(q,[(cx,bottom+.25),(cx+sign*.092,bottom+.38),
+                             (cx+sign*.083,bottom+.405),(cx,bottom+.30)],.026,'FlorEstandarte')
+                rect(q,cx-.012,cx+.012,bottom+.15,top-.10,.027,'LatonArchivo')
+            else:
+                # Armario empotrado de legajos. El marco, los cajones y los rótulos
+                # quedan debajo de las molduras salientes y despejan la vuelta.
+                trim(q,center-.26,center+.26,.65,1.27,.001,.023,'TroncoArchivo')
+                for k in range(3):
+                    yy=.679+k*.185
+                    rect(q,center-.237,center+.237,yy,yy+.154,.026,'MaderaAvellana')
+                    rect(q,center-.090,center+.090,yy+.071,yy+.121,.029,'LatonArchivo')
+                    rect(q,center-.067,center+.067,yy+.079,yy+.112,.031,'PapelArchivo')
+                    rect(q,center-.05,center+.05,yy+.038,yy+.050,.032,'HierroForja')
+    for j in range(1,bays+1):
+        x=start+(end-start)*(j-.5)/bays
+        # Filete de latón y flor de cuatro puntas en la piedra. El motivo
+        # sobresale 6 mm y comparte la misma rasante del piso transitable.
+        floor=lambda a,d:joined(a,.006,d)
+        for sign in (-1,1):
+            depth=.685+sign*.28
+            backed_face(p,[floor(x+dx,depth+dz) for dx,dz in ((-.32,0),(0,-.017),(.32,0),(0,.017))],
+                        UP,'LatonArchivo')
+        for dx,dz in ((.09,0),(0,.085),(-.09,0),(0,-.085)):
+            backed_face(p,[floor(x,.685),floor(x+.50*dx-.25*dz,.685+.50*dz+.25*dx),
+                           floor(x+dx,.685+dz),floor(x+.50*dx+.25*dz,.685+.50*dz-.25*dx)],
+                        UP,'PiedraClaraArchivo')
+    # Contracara del portal. Las dos jambas conservan el hueco original de 84 cm.
+    for u in (.230,1.171):
+        trim(wall_end,u-.044,u+.044,.015,1.239,.145,.035,'MaderaTallada')
+        trim(wall_end,u-.052,u+.052,1.194,1.24,.15,.042,'LatonArchivo')
+    center=.70;spring=1.23
+    for i in range(11):
+        a=math.pi*i/11+.004;b=math.pi*(i+1)/11-.004
+        outline=[wall_end(center+r*math.cos(t),spring+r*math.sin(t),.152)
+                 for t,r in ((a,.429),(a,.509),(b,.509),(b,.429))]
+        prism(p,outline,wall_end(0,0,.181)-wall_end(0,0,.152),
+              'CantoMadera' if i in (2,5,8) else 'MaderaTallada')
+
+
 def library_wing(p,q,w,corner_at_end,other_normal,seed):
     """Ala de lectura. Un tabique con el estante separa la galería exterior y el pasillo posterior."""
     rng=random.Random(seed)
@@ -720,6 +825,7 @@ def library_wing(p,q,w,corner_at_end,other_normal,seed):
     # por el atrio. El hueco comunica las calles con el pasillo tras los estantes.
     opening=(.28,1.12)
     gallery_wall(p,wall_end,rear,2.75,opening,1.65,'CalSombra')
+    library_gallery(p,joined,wall_end,w,rear,corner_at_end)
     for sz in (.08,rear-.035):
         timber(p,wall_end,sz,.05,sz,2.72,-.047,.119)
     arch_stones(p,wall_end,.70,0,.90,1.65,-.060,.091)
@@ -727,7 +833,7 @@ def library_wing(p,q,w,corner_at_end,other_normal,seed):
     radius=.42; spring=1.65-radius
     for sign in (-1,1):
         arc=[(.70+sign*radius,spring),(.70+sign*radius,1.65),(.70,1.65)]
-        arc.extend([(.70+sign*radius*math.cos(t*math.pi/14),spring+radius*math.sin(t*math.pi/14))for t in range(6,-1,-1)])
+        arc.extend([(.70+sign*radius*math.cos(t*math.pi/14),spring+radius*math.sin(t*math.pi/14))for t in range(6,0,-1)])
         prism(p,[wall_end(u,h,0)for u,h in arc],wall_end(0,0,.14)-wall_end(0,0,0),'CalSombra')
     shape=[joined(xx,2.75,front),joined(xx,2.75,rear+.17),roof_at(xx,.17,-.03)]
     prism(p,shape,forward*(.115 if corner_at_end else -.115),'CalSombra')
