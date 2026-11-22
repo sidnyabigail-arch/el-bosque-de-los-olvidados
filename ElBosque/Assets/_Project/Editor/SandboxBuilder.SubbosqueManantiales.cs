@@ -78,34 +78,52 @@ namespace ElBosque.EditorTools
             if(bedsOfFalls){result.Add(north);result.Add(east);}
             return result;
         }
+        const float SubCurrentAcceleration=1.5f;
+
         static void SubStreamShelves(Transform root)
         {
             var water=new SubGeometry();
-            var flow=new Dictionary<Vector3,Vector2>();
+            var sections=new Dictionary<Vector3,(float bank,float distance,float flow,float width,float slope)>();
             foreach(var reach in SubStreams(false))
             {
                 Vector3 lastLeft=default,lastRight=default;
-                float distance=0;
+                float distance=0,flow=0,previousSpeed=1;
                 for(int i=0;i<reach.Length;i++)
                 {
-                    var tangent=reach[Mathf.Min(i+1,reach.Length-1)].center-reach[Mathf.Max(i-1,0)].center;
+                    var tangent=(reach[Mathf.Min(i+1,reach.Length-1)].center-reach[Mathf.Max(i-1,0)].center).normalized;
+                    float slope=Mathf.Clamp01(-tangent.y);
+                    float speed=Mathf.Lerp(1,SubCurrentAcceleration,slope);
                     var across=Vector3.Cross(Vector3.up,tangent).normalized*reach[i].radius;
                     var left=reach[i].center-across;var right=reach[i].center+across;
                     if(i>0)
                     {
-                        distance+=Vector3.Distance(reach[i-1].center,reach[i].center);
+                        float length=Vector3.Distance(reach[i-1].center,reach[i].center);
+                        distance+=length;
+                        flow+=length*.5f*(1f/previousSpeed+1f/speed);
                         water.TopQuad(lastLeft,lastRight,right,left);
                     }
-                    flow[left]=new Vector2(-reach[i].radius,distance);
-                    flow[right]=new Vector2(reach[i].radius,distance);
-                    lastLeft=left;lastRight=right;
+                    float width=2*reach[i].radius;
+                    sections[left]=(0,distance,flow,width,slope);
+                    sections[right]=(1,distance,flow,width,slope);
+                    lastLeft=left;lastRight=right;previousSpeed=speed;
                 }
             }
             var channel=water.Save("Remansos bajo las arcadas",root,SubWater(SubSurface.Cauce));
             var mesh=channel.GetComponent<MeshFilter>().sharedMesh;
-            var coordinates=new List<Vector2>(mesh.vertexCount);
-            foreach(var vertex in mesh.vertices)coordinates.Add(flow[vertex]);
-            mesh.SetUVs(0,coordinates);
+            // Mismo contrato que el río de Valdara en SandboxBuilder.BuildWater.
+            var banks=new List<Vector3>(mesh.vertexCount);
+            var downstream=new List<Vector2>(mesh.vertexCount);
+            var channelSize=new List<Vector3>(mesh.vertexCount);
+            foreach(var vertex in mesh.vertices)
+            {
+                var s=sections[vertex];
+                banks.Add(new Vector3(s.bank,s.distance,1));
+                downstream.Add(new Vector2(s.flow,0));
+                channelSize.Add(new Vector3(s.width,s.width,s.slope));
+            }
+            mesh.SetUVs(0,banks);
+            mesh.SetUVs(1,downstream);
+            mesh.SetUVs(2,channelSize);
             UnityEditor.EditorUtility.SetDirty(mesh);
         }
         static float SubStreamBed(Vector2 p,float original,List<SubRiverPoint[]> reaches,float noise)

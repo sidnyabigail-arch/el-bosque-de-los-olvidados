@@ -148,18 +148,39 @@ namespace ElBosque.EditorTools
             string[] names={"Cauce de la caverna","Corriente de las arcadas","Agua en caída","Ondas del pilón","Espuma de los saltos"};
             string path=SubMaterials+"/"+names[(int)surface]+".mat";
             if(subMaterials.TryGetValue(path,out var cached))return cached;
-            var shader=AssetDatabase.LoadAssetAtPath<Shader>(Root+"/Shaders/AguaSubbosque.shader");
-            if(!shader)throw new InvalidOperationException("Falta el shader de los manantiales del Subbosque");
+            string shaderName=surface==SubSurface.Cauce ? "Agua" : "AguaSubbosque";
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>(Root+"/Shaders/"+shaderName+".shader");
+            if(!shader)throw new InvalidOperationException("Falta el shader de agua "+shaderName);
             var material=AssetDatabase.LoadAssetAtPath<Material>(path);
             if(!material){material=new Material(shader);AssetDatabase.CreateAsset(material,path);}
             else material.shader=shader;
-            material.SetFloat("_Modo",(int)surface);
-            material.SetFloat("_Velocidad",.75f);
-            material.SetVector("_Impacto",SubJetImpact);
-            material.SetColor("_Fondo",SubColor("293c5b"));
-            material.SetColor("_Agua",SubColor("477599"));
-            material.SetColor("_Luz",SubColor("94cde3"));
-            material.SetColor("_Espuma",SubColor("dbf4fb"));
+            if(surface==SubSurface.Cauce)
+            {
+                // El río de Valdara comparte el shader. La paleta y el caudal pertenecen a esta cueva.
+                material.SetColor("_BaseColor",SubColor("386274"));
+                material.SetColor("_DeepColor",SubColor("1c374b"));
+                material.SetColor("_DarkColor",SubColor("132d43"));
+                material.SetColor("_CrestColor",SubColor("598494"));
+                material.SetColor("_FoamColor",SubColor("99bec6"));
+                material.SetColor("_SkyColor",SubColor("476075"));
+                material.SetColor("_ShadeColor",SubColor("9492a7"));
+                material.SetFloat("_FlowSpeed",.27f);
+                material.SetFloat("_CascadeSpeed",SubCurrentAcceleration);
+                material.SetFloat("_BankFoam",.075f);
+                material.SetFloat("_StreakAmount",.46f);
+                material.SetFloat("_LightAmount",.65f);
+                material.SetFloat("_Sparkle",0);
+            }
+            else
+            {
+                material.SetFloat("_Modo",(int)surface);
+                material.SetFloat("_Velocidad",.42f);
+                material.SetVector("_Impacto",SubJetImpact);
+                material.SetColor("_Fondo",SubColor("203348"));
+                material.SetColor("_Agua",SubColor("386475"));
+                material.SetColor("_Luz",SubColor("79abb8"));
+                material.SetColor("_Espuma",SubColor("bbd8dc"));
+            }
             EditorUtility.SetDirty(material);
             subMaterials.Add(path,material);
             return material;

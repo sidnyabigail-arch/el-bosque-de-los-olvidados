@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Corriente de las arcadas
-  m_Shader: {fileID: 4800000, guid: 0c3786e59a5d434d94e8b281d51f2ec4, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6ff4e4c278eba125baa1a525f436f4ea, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,13 +25,26 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
+    - _BankFoam: 0.075
+    - _CascadeSpeed: 1.5
+    - _FlowSpeed: 0.27
+    - _LightAmount: 0.65
     - _Modo: 1
+    - _Sparkle: 0
+    - _StreakAmount: 0.46
     - _Velocidad: 0.75
     m_Colors:
     - _Agua: {r: 0.2784314, g: 0.45882353, b: 0.6, a: 1}
+    - _BaseColor: {r: 0.21960784, g: 0.38431373, b: 0.45490196, a: 1}
+    - _CrestColor: {r: 0.34901962, g: 0.5176471, b: 0.5803922, a: 1}
+    - _DarkColor: {r: 0.07450981, g: 0.1764706, b: 0.2627451, a: 1}
+    - _DeepColor: {r: 0.10980392, g: 0.21568628, b: 0.29411766, a: 1}
     - _Espuma: {r: 0.85882354, g: 0.95686275, b: 0.9843137, a: 1}
+    - _FoamColor: {r: 0.6, g: 0.74509805, b: 0.7764706, a: 1}
     - _Fondo: {r: 0.16078432, g: 0.23529412, b: 0.35686275, a: 1}
     - _Impacto: {r: -1.3069, g: 0.346, b: -12.7135, a: 0}
     - _Luz: {r: 0.5803922, g: 0.8039216, b: 0.8901961, a: 1}
+    - _ShadeColor: {r: 0.5803922, g: 0.57254905, b: 0.654902, a: 1}
+    - _SkyColor: {r: 0.2784314, g: 0.3764706, b: 0.45882353, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
