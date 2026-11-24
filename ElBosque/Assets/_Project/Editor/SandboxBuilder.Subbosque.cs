@@ -116,7 +116,7 @@ namespace ElBosque.EditorTools
             if(!profile){profile=ScriptableObject.CreateInstance<VolumeProfile>();AssetDatabase.CreateAsset(profile,path);}
             Effect<Tonemapping>(profile).mode.Override(TonemappingMode.Neutral);
             var contrast=Effect<ColorAdjustments>(profile);
-            contrast.contrast.Override(18);contrast.saturation.Override(5);contrast.postExposure.Override(-.10f);
+            contrast.contrast.Override(18);contrast.saturation.Override(5);contrast.postExposure.Override(0f);
             var bloom=Effect<Bloom>(profile);bloom.threshold.Override(.88f);bloom.intensity.Override(.35f);bloom.scatter.Override(.66f);
             var volume=new GameObject("Aire de las galerías").AddComponent<Volume>();
             volume.isGlobal=true;volume.sharedProfile=profile;

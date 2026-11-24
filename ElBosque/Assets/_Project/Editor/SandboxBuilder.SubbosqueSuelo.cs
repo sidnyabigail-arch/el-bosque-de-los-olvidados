@@ -399,7 +399,7 @@ namespace ElBosque.EditorTools
             }
             walls.Save(deck.nombre+" - fábrica",group,SubWall);
             edges.Save(deck.nombre+" - dovelas y albardillas",group,SubCap);
-                if(deck.nombre=="Descansillo de los dos archivos")SubWaterPortal(group);
+            if(deck.nombre=="Descansillo de los dos archivos")SubWaterPortal(group);
         }
 
         static void SubBuildWalk(Transform root,SubWalk walk)
@@ -411,7 +411,11 @@ namespace ElBosque.EditorTools
             var arches=new SubGeometry();var structure=new SubGeometry();
             var stoneTreads=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
             int course=0;
-            float lastHeight=pts[0].y+.015f;
+            // El mercado y el desembarco cubren íntegramente este paso a la misma cota.
+            // Su firme sigue bajo los pies del gato. La piedra visible pertenece a las dos plazas.
+            bool cubiertoPorPlaza=walk.nombre=="Camino del desembarco al mercado";
+            float resalto=cubiertoPorPlaza ? -.025f : .015f;
+            float lastHeight=pts[0].y+resalto;
             bool onFoundation=walk.nombre=="Escalera del brocal del pozo";
             for(int i=0;i<pts.Length-1;i++)
             {
@@ -430,7 +434,7 @@ namespace ElBosque.EditorTools
                         bottomL.y=bottomR.y=Mathf.Min(bottomL.y,-.09f);
                         bottomLL.y=bottomRR.y=Mathf.Min(bottomLL.y,-.09f);
                     }
-                    float top=(l.y+ll.y)*.5f+.015f;
+                    float top=(l.y+ll.y)*.5f+resalto;
                     l.y=r.y=ll.y=rr.y=top;
                     if(Mathf.Abs(b.y-a.y)>.001f)
                     {
@@ -451,7 +455,7 @@ namespace ElBosque.EditorTools
                         }
                         course++;
                     }
-                    else paved.TopQuad(l,r,rr,ll);
+                    else if(!cubiertoPorPlaza)paved.TopQuad(l,r,rr,ll);
                     if(Mathf.Abs(top-lastHeight)>.0005f)
                     {
                         Vector3 rise=Vector3.up*(top-lastHeight);
