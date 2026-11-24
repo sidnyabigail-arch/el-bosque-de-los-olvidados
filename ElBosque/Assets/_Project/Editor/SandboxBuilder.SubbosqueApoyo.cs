@@ -89,30 +89,5 @@ namespace ElBosque.EditorTools
             }
             return result;
         }
-        static void SubRailPlinth(SubGeometry stone,SubRailGround ground,Vector3 a,Vector3 b)
-        {
-            var side=Vector3.Cross((b-a).normalized,Vector3.up).normalized*.073f;
-            int count=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(a,b)/.09f));
-            int first=-1;float bed=0;
-            // Une tramos coplanares de un mismo peldaño; los quiebros quedan
-            // sólo en las contrahuellas, sin costuras ni polígonos redundantes.
-            for(int i=0;i<=count;i++)
-            {
-                var p=Vector3.Lerp(a,b,(float)i/count);var q=Vector3.Lerp(a,b,(i+1f)/count);
-                float bottom=Mathf.Min(ground.SillBed(p,side),ground.SillBed(q,side))-.012f;
-                if(first>=0 && (i==count || Mathf.Abs(bed-bottom)>.001f))
-                {
-                    var start=Vector3.Lerp(a,b,(float)first/count);
-                    var l=start-side;var r=start+side;var ll=p-side;var rr=p+side;
-                    l.y=r.y=ll.y=rr.y=bed;
-                    var highP=start+Vector3.up*.14f;var highQ=p+Vector3.up*.14f;
-                    var lt=highP-side;var rt=highP+side;var llt=highQ-side;var rrt=highQ+side;
-                    stone.TopQuad(lt,rt,rrt,llt);stone.Quad(l,lt,llt,ll);stone.Quad(rr,rrt,rt,r);
-                    stone.Quad(r,rt,lt,l);stone.Quad(ll,llt,rrt,rr);
-                    first=-1;
-                }
-                if(i<count && first<0){first=i;bed=bottom;}
-            }
-        }
     }
 }

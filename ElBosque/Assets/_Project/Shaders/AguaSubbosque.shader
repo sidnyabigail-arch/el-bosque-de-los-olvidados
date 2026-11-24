@@ -2,7 +2,7 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
 {
     Properties
     {
-        [Enum(Lago,0,Cauce,1,Cascada,2,Pilon,3,Espuma,4)] _Modo ("Superficie", Float) = 0
+        [Enum(Lago,0,Cauce,1,Cascada,2,Pilon,3,Espuma,4,Chorro,5)] _Modo ("Superficie", Float) = 0
         _Velocidad ("Ritmo del agua", Range(0,2)) = 0.42
         _Fondo ("Sombra del agua", Color) = (0.08,0.19,0.23,1)
         _Agua ("Cuerpo", Color) = (0.16,0.35,0.40,1)
@@ -45,6 +45,17 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
             {
                 Varyings o;
                 VertexPositionInputs p=GetVertexPositionInputs(v.positionOS.xyz);
+                if(_Modo>4.5)
+                {
+                    float2 delta=p.positionWS.xz-_Impacto.xz;
+                    float radius=length(delta);
+                    // Movimiento local de las gotas. La boca y el punto de caída permanecen fijos.
+                    float splash=smoothstep(.115,.165,radius)*(1-smoothstep(.20,.26,radius))
+                        *(1-smoothstep(.17,.23,p.positionWS.y-_Impacto.y));
+                    float phase=dot(delta,float2(28,-19))+_Time.y*_Velocidad*6.1;
+                    p.positionWS.y+=splash*(.011*sin(phase)+.004*cos(phase*1.5));
+                    p.positionCS=TransformWorldToHClip(p.positionWS);
+                }
                 o.world=p.positionWS;
                 o.positionCS=p.positionCS;
                 o.normal=TransformObjectToWorldNormal(v.normalOS);
@@ -100,7 +111,12 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
                 float arcs=ring*fade*smoothstep(.29,.70,breakup);
                 color=lerp(color,_Luz.rgb,.74*arcs);
                 float spray=waterNoise(offset*18-float2(t*.80,t*.45));
-                float foam=(1-smoothstep(.028,.142,radius))*(.46+.46*spray);
+                // Sólo el punto de impacto. Un núcleo claro y pequeños arcos que se abren y rompen.
+                float core=1-smoothstep(.018,.077,radius);
+                float lip=1-smoothstep(.014,.041+fwidth(radius),
+                    abs(radius-(.080+.020*sin(t*2.5+direction.x*3.2))));
+                float spots=smoothstep(.42,.66,spray)*(.72+.28*breakup);
+                float foam=saturate(.74*core+.83*lip*spots);
                 return lerp(color,_Espuma.rgb,foam);
             }
 
@@ -129,15 +145,33 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
                 }
                 else if(_Modo<2.5)color=falls(i.world,t);
                 else if(_Modo<3.5)color=basin(i.world.xz,t);
-                else
+                else if(_Modo<4.5)
                 {
                     float beads=waterNoise(float2(i.world.x*13,(-i.world.y-.44*i.world.z-t*.91)*4.6));
                     color=lerp(_Agua.rgb,_Espuma.rgb,.25+.72*smoothstep(.19,.76,beads));
                 }
+                else
+                {
+                    // Espuma a trozos y reflejos longitudinales de la vena corta del pilón.
+                    float2 course=normalize(float2(-.2646,-1.0239));
+                    float2 at=i.world.xz-_Impacto.xz;
+                    float along=dot(at,course)-t*.56;
+                    float across=dot(at,float2(-course.y,course.x));
+                    float warp=waterNoise(float2(across*9.7,along*2.7))-.5;
+                    float thread=waterNoise(float2(across*56.0+warp*.9,along*4.1));
+                    float flashes=waterNoise(float2(across*16.2,along*7.3)+6.8);
+                    half3 view=GetWorldSpaceNormalizeViewDir(i.world);
+                    half edge=1-abs(dot(normalize(i.normal),view));
+                    color=lerp(_Agua.rgb,_Luz.rgb,.27h+.40h*thread+.21h*edge*edge);
+                    color=lerp(color,_Espuma.rgb,.84h*smoothstep(.38,.70,thread)*smoothstep(.43,.74,flashes));
+                    float nearSplash=(1-smoothstep(.065,.145,i.world.y-_Impacto.y))
+                        *(1-smoothstep(.20,.26,length(at)));
+                    color=lerp(color,_Espuma.rgb,.84h*nearSplash);
+                }
                 Light light=GetMainLight(i.shadowCoord);
                 half incidence=abs(dot(normalize(i.normal),light.direction));
                 half3 lit=SampleSH(half3(0,1,0)) + light.color*(.15h+.32h*incidence)*light.shadowAttenuation;
-                color*=lerp(half3(1,1,1),clamp(lit,.40h,1.14h),.49h);
+                color*=lerp(half3(1,1,1),clamp(lit,.40h,1.14h),_Modo>4.5?.18h:.49h);
                 return half4(MixFog(color,i.fog),1);
             }
             ENDHLSL

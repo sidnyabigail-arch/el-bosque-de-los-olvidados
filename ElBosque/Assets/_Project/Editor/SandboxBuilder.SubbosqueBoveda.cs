@@ -71,7 +71,13 @@ namespace ElBosque.EditorTools
         // hunde en la roca y el lomo sobresale hacia el interior de la cámara.
         static void SubVaultRoots(Transform root,Vector3[,] ring)
         {
-            var channels=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
+            string[] tint={"554459","776078","9b859c"};
+            var materials=new Material[tint.Length];
+            for(int i=0;i<materials.Length;i++)
+            {
+                materials[i]=SubMat("Madera fósil de la bóveda "+i,tint[i],"Fibras de raíz perla",.26f);
+                SubVaultSurface(materials[i]);
+            }
             int columns=ring.GetLength(1),levels=ring.GetLength(0);
             Vector3 Wall(float azimuth,float tier)
             {
@@ -82,9 +88,11 @@ namespace ElBosque.EditorTools
                 return Vector3.Lerp(Vector3.Lerp(ring[a,c],ring[a,d],col-c),
                                     Vector3.Lerp(ring[b,c],ring[b,d],col-c),row-a);
             }
-            void Tendril(float start,float level,float run,float rise,float curve,float size,int salt)
+            void Tendril(float start,float level,float run,float rise,float curve,float size,int salt,string name,params int[] knots)
             {
                 const int steps=34,edges=6;
+                var channels=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
+                int section=1;
                 var previous=new Vector3[edges];
                 Vector2 Track(float t)=>new Vector2(start+t*run+curve*Mathf.Sin(t*5.4f+salt*.18f)*Mathf.Sin(t*Mathf.PI),
                       level+t*rise+1.2f*Mathf.Sin(Mathf.PI*t)*Mathf.Sin(t*5.5f+salt*.39f));
@@ -112,6 +120,11 @@ namespace ElBosque.EditorTools
                             SubRockTriangle(channels[color],previous[e-1],current[e],current[e-1]);
                         }
                     }
+                    if(j==steps || System.Array.IndexOf(knots,j)>=0)
+                    {
+                        SubSaveRootSection(name+" · sección "+section++,root,channels,materials);
+                        channels=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
+                    }
                     previous=current;
                 }
             }
@@ -122,20 +135,26 @@ namespace ElBosque.EditorTools
                 float level=2+rng.Next(4);
                 float run=rng.Next(7,19)*(k%3==1?-1:1),rise=rng.Next(9,16);
                 int salt=rng.Next(100);
-                Tendril(start,level,run,rise,1.8f,.95f,salt);
+                string name="Raíz fósil "+(k+1).ToString("00");
+                Tendril(start,level,run,rise,1.8f,.95f,salt,name+" · tronco",
+                        k==18?new[]{14,24}:new[]{14});
                 const float knot=.41f;
                 float fork=start+knot*run+1.8f*Mathf.Sin(knot*5.4f+salt*.18f)*Mathf.Sin(knot*Mathf.PI);
                 float forkH=level+knot*rise+1.2f*Mathf.Sin(Mathf.PI*knot)*Mathf.Sin(knot*5.5f+salt*.39f);
-                Tendril(fork,forkH,-.6f*run,.58f*rise,1.15f,.36f,salt+3);
-                Tendril(fork+1.6f,forkH+.4f,.68f*run,.30f*rise,.8f,.21f,salt+7);
-            }
-            string[] tint={"554459","776078","9b859c"};
-            for(int i=0;i<channels.Length;i++)
-            {
-                var mat=SubMat("Madera fósil de la bóveda "+i,tint[i],"Fibras de raíz perla",.26f);
-                SubVaultSurface(mat);
-                var bark=channels[i].Save("Raíces en el techo "+i,root,mat);
-                bark.GetComponent<MeshRenderer>().shadowCastingMode=ShadowCastingMode.Off;
+                Tendril(fork,forkH,-.6f*run,.58f*rise,1.15f,.36f,salt+3,name+" · horquilla inferior");
+                Tendril(fork+1.6f,forkH+.4f,.68f*run,.30f*rise,.8f,.21f,salt+7,name+" · horquilla superior",k==18?new[]{18}:new int[0]);
+                if(k==18)
+                {
+                    // En el hombro largo de la gruta, otras dos ramificaciones anclan el tronco a la bóveda.
+                    void Ramificar(float t,float x,float y,float recorrido,float subida,float curva,int fase,string rama)
+                    {
+                        float cx=x+t*recorrido+curva*Mathf.Sin(t*5.4f+fase*.18f)*Mathf.Sin(t*Mathf.PI);
+                        float cy=y+t*subida+1.2f*Mathf.Sin(Mathf.PI*t)*Mathf.Sin(t*5.5f+fase*.39f);
+                        Tendril(cx,cy,-3.2f,2.6f,.34f,.10f,fase+13,name+rama);
+                    }
+                    Ramificar(24f/34,start,level,run,rise,1.8f,salt," · bifurcación alta");
+                    Ramificar(18f/34,fork+1.6f,forkH+.4f,.68f*run,.30f*rise,.8f,salt+7," · bifurcación exterior");
+                }
             }
         }
         static void SubVaultSurface(Material material)
