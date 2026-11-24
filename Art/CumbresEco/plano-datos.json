@@ -916,6 +916,39 @@
           }
         },
         {
+          "mundo": {
+            "x": 36.34,
+            "y": 3.98,
+            "z": 44.69
+          },
+          "pintura": {
+            "x": 1437.065,
+            "y": 231.884
+          }
+        },
+        {
+          "mundo": {
+            "x": 36.68,
+            "y": 3.98,
+            "z": 43.63
+          },
+          "pintura": {
+            "x": 1450.133,
+            "y": 237.587
+          }
+        },
+        {
+          "mundo": {
+            "x": 36.65,
+            "y": 3.98,
+            "z": 42.26
+          },
+          "pintura": {
+            "x": 1456.582,
+            "y": 245.094
+          }
+        },
+        {
           "pintura": {
             "x": 1445.0,
             "y": 247.0
@@ -2219,8 +2252,8 @@
       "id": "r12",
       "nombre": "Puente bajo al pie de la reja",
       "ancho": 1.75,
-      "longitud": 12.687,
-      "pendienteMax": 0.0,
+      "longitud": 15.0564,
+      "pendienteMax": 0,
       "puntos": [
         {
           "pintura": {
@@ -2311,36 +2344,69 @@
           }
         },
         {
-          "pintura": {
-            "x": 969.999,
-            "y": 531.0
-          },
           "mundo": {
-            "x": 13.3623,
+            "x": 12.13,
             "y": 1.75,
-            "z": 11.8445
+            "z": 10.1
+          },
+          "pintura": {
+            "x": 936.146,
+            "y": 548.852
           }
         },
         {
-          "pintura": {
-            "x": 983,
-            "y": 538
-          },
           "mundo": {
-            "x": 13.7484,
+            "x": 12.42,
             "y": 1.75,
-            "z": 11.1531
+            "z": 9.36
+          },
+          "pintura": {
+            "x": 946.288,
+            "y": 556.617
           }
         },
         {
-          "pintura": {
-            "x": 1006,
-            "y": 539
-          },
           "mundo": {
-            "x": 14.5061,
+            "x": 13.51,
             "y": 1.75,
-            "z": 11.0552
+            "z": 9.29
+          },
+          "pintura": {
+            "x": 979.789,
+            "y": 557.358
+          }
+        },
+        {
+          "mundo": {
+            "x": 14.5,
+            "y": 1.75,
+            "z": 9.4
+          },
+          "pintura": {
+            "x": 1009.829,
+            "y": 556.194
+          }
+        },
+        {
+          "mundo": {
+            "x": 14.5,
+            "y": 1.75,
+            "z": 9.84
+          },
+          "pintura": {
+            "x": 1008.749,
+            "y": 551.567
+          }
+        },
+        {
+          "mundo": {
+            "x": 14.5,
+            "y": 1.75,
+            "z": 10.626
+          },
+          "pintura": {
+            "x": 1006.843,
+            "y": 543.403
           }
         }
       ]
@@ -2349,106 +2415,106 @@
       "id": "r13",
       "nombre": "Retorno largo tras la reja",
       "ancho": 1.75,
-      "longitud": 19.815,
-      "pendienteMax": 9.7,
+      "longitud": 20.1588,
+      "pendienteMax": 9.49,
       "puntos": [
         {
-          "pintura": {
-            "x": 1006,
-            "y": 539
-          },
           "mundo": {
-            "x": 14.5061,
+            "x": 14.5,
             "y": 1.75,
-            "z": 11.0552
+            "z": 10.626
+          },
+          "pintura": {
+            "x": 1006.843,
+            "y": 543.403
           }
         },
         {
-          "pintura": {
-            "x": 1002,
-            "y": 515
-          },
           "mundo": {
-            "x": 14.5349,
+            "x": 14.6367,
             "y": 1.86,
             "z": 13.1295
+          },
+          "pintura": {
+            "x": 1004.999,
+            "y": 515.0
           }
         },
         {
-          "pintura": {
-            "x": 1004,
-            "y": 493
-          },
           "mundo": {
-            "x": 14.7306,
+            "x": 15.0754,
             "y": 2.08,
             "z": 14.7534
+          },
+          "pintura": {
+            "x": 1014.001,
+            "y": 493.0
           }
         },
         {
-          "pintura": {
-            "x": 1017,
-            "y": 465
-          },
           "mundo": {
-            "x": 15.341,
+            "x": 15.9031,
             "y": 2.43,
             "z": 16.7074
+          },
+          "pintura": {
+            "x": 1032.999,
+            "y": 465.0
           }
         },
         {
-          "pintura": {
-            "x": 1034,
-            "y": 440
-          },
           "mundo": {
-            "x": 16.0968,
+            "x": 16.7399,
             "y": 2.76,
             "z": 18.4954
+          },
+          "pintura": {
+            "x": 1051.999,
+            "y": 440.0
           }
         },
         {
-          "pintura": {
-            "x": 1052,
-            "y": 415
-          },
           "mundo": {
-            "x": 16.9187,
+            "x": 17.5731,
             "y": 3.09,
-            "z": 20.3833
+            "z": 20.3834
+          },
+          "pintura": {
+            "x": 1070.0,
+            "y": 415.0
           }
         },
         {
-          "pintura": {
-            "x": 1071,
-            "y": 393
-          },
           "mundo": {
-            "x": 17.783,
+            "x": 18.4108,
             "y": 3.39,
             "z": 22.1012
+          },
+          "pintura": {
+            "x": 1088.0,
+            "y": 393.0
           }
         },
         {
-          "pintura": {
-            "x": 1093,
-            "y": 370
-          },
           "mundo": {
-            "x": 18.8094,
+            "x": 19.298,
             "y": 3.68,
             "z": 24.0756
+          },
+          "pintura": {
+            "x": 1106.0,
+            "y": 370.0
           }
         },
         {
-          "pintura": {
-            "x": 1110,
-            "y": 353
-          },
           "mundo": {
-            "x": 19.6369,
+            "x": 19.942,
             "y": 3.86,
-            "z": 25.7287
+            "z": 25.7288
+          },
+          "pintura": {
+            "x": 1118.001,
+            "y": 353.0
           }
         },
         {
@@ -2479,8 +2545,8 @@
       "id": "r14",
       "nombre": "Camino bajo a la gruta sellada",
       "ancho": 1.8,
-      "longitud": 30.337,
-      "pendienteMax": 3.32,
+      "longitud": 31.0163,
+      "pendienteMax": 4.5659,
       "puntos": [
         {
           "pintura": {
@@ -2604,14 +2670,25 @@
           }
         },
         {
-          "pintura": {
-            "x": 1283,
-            "y": 800
-          },
           "mundo": {
-            "x": 20.6954,
-            "y": 0.58,
-            "z": -6.5419
+            "x": 21.97,
+            "y": 0.55,
+            "z": -7.19
+          },
+          "pintura": {
+            "x": 1334.014,
+            "y": 811.284
+          }
+        },
+        {
+          "mundo": {
+            "x": 22.09,
+            "y": 0.602,
+            "z": -6.55
+          },
+          "pintura": {
+            "x": 1333.986,
+            "y": 799.324
           }
         },
         {
@@ -2681,7 +2758,7 @@
         "Bronce",
         "Hierro"
       ],
-      "montaje": "Vaciado interior, labio moldeado en torno y badajo con horquilla vistos por debajo. Va en el centro del espesor del arco menor.",
+      "montaje": "Vaciado interior, doble labio de fundición y badajo. El asa se sujeta al yugo adelantado, apoyado por dos tirantes en las mejillas del arco.",
       "pintura": {
         "archivo": "det-Campana_Baja.jpg",
         "x": 457,
@@ -2929,12 +3006,16 @@
         "z": 0
       },
       "vano": {
-        "centroLocalX": 0.948,
+        "centroLocalX": 1.6571,
         "anchoVano": 4.072,
-        "claveLocalY": -0.773,
+        "claveLocalY": -0.3721,
         "anchoTablero": 2.78,
         "extradosLocalY": 0,
-        "tipologia": "Arco asimétrico en el puente bajo: el relleno largo queda del lado de la primera campana."
+        "tipologia": "Arco asimétrico en el puente bajo: el relleno largo queda del lado de la primera campana.",
+        "marcaIntradósFrontal": {
+          "x": 895,
+          "y": 568
+        }
       }
     },
     {
@@ -3535,12 +3616,16 @@
         "z": 0
       },
       "vano": {
-        "centroLocalX": 0.05,
+        "centroLocalX": -0.8418,
         "anchoVano": 4.236,
-        "claveLocalY": -1.737,
+        "claveLocalY": -0.8476,
         "anchoTablero": 2.82,
         "extradosLocalY": 0,
-        "tipologia": "Arco circular centrado entre estribos, con hojas y estandartes independientes."
+        "tipologia": "Arco circular centrado entre estribos, con hojas y estandartes independientes.",
+        "marcaIntradósFrontal": {
+          "x": 805,
+          "y": 311
+        }
       }
     },
     {
@@ -3589,7 +3674,7 @@
         "y": 11.26,
         "z": 5.68
       },
-      "giroY": 10.0,
+      "giroY": 30.0,
       "triangulosMax": 7600,
       "materiales": [
         "CanteriaClara",
@@ -3628,7 +3713,7 @@
         "y": 1.21,
         "z": 0.5
       },
-      "giroY": 0.0,
+      "giroY": 20.0,
       "triangulosMax": 800,
       "materiales": [
         "Bronce",
@@ -3743,7 +3828,7 @@
         "y": 5.7,
         "z": 4.29
       },
-      "giroY": 16.0,
+      "giroY": 40,
       "triangulosMax": 4800,
       "materiales": [
         "CanteriaClara",
@@ -3934,7 +4019,7 @@
         "y": 2.65,
         "z": 0.45
       },
-      "giroY": 4.0,
+      "giroY": 36.85,
       "triangulosMax": 1100,
       "materiales": [
         "MaderaOcre",
@@ -3942,7 +4027,7 @@
         "Lino",
         "TextilRojo"
       ],
-      "montaje": "Dos paños contiguos de colores diferentes, cuerda combada, pinzas y dos postes con apoyo tras el invernadero. Se coloca por su suelo reconstruido.",
+      "montaje": "Dos paños de lino bajo la cuerda combada. Ambos postes normales a la meseta apoyan en tierra a 3,98 m en el saliente posterior. Los extremos de la cuerda se acercan al espectador hacia la derecha.",
       "pintura": {
         "archivo": "det-Tendedero_De_Dos_Paños.jpg",
         "x": 1352,
@@ -4566,17 +4651,17 @@
       "id": "Pared_De_Escalada",
       "kit": "Terreno",
       "tamano": {
-        "x": 7.1,
-        "y": 6.47,
+        "x": 8.8046,
+        "y": 10.0244,
         "z": 4.5
       },
-      "giroY": 0.0,
+      "giroY": 0,
       "triangulosMax": 3500,
       "materiales": [
         "Esquisto",
         "Musgo"
       ],
-      "montaje": "Farallón occidental con grietas, suelo en coronación y talud trasero, cinco apoyos como modelos independientes.",
+      "montaje": "Fachada de roca con perfil escalonado en X. El canto posterior de cada tablón entra en la pared bajo su ménsula. El alzado y las zonas sólidas de fijación se encuentran en fachada.",
       "pintura": {
         "archivo": "det-Pared_De_Escalada.jpg",
         "x": 295,
@@ -4590,30 +4675,193 @@
       },
       "rasgos": "Superficie vertical de esquisto que recibe las cinco plataformas del reto; frontera de terreno con grietas y mechones.",
       "sector": "pared_oeste",
-      "pivote": "centro_de_geometria",
-      "tipoMarca": "referencia_de_superficie",
-      "origen": "Objeto de terreno con pivote en el centro de los vértices. El punto del dibujo sirve para escoger el sector, no sustituye a la geometría.",
+      "pivote": "centro_caja_de_la_pared",
+      "tipoMarca": "pie_visible_de_la_cara_frontal",
+      "origen": "El origen local está centrado entre extremos, sobre el semialto y a medio fondo detrás de la cara de anclaje. La fachada de las tablas corresponde al plano local Z=−fondo/2.",
       "centroCajaLocal": {
         "x": 0,
         "y": 0,
         "z": 0
+      },
+      "fachada": {
+        "serie": "oeste",
+        "zFrente": 25.6534,
+        "zLocal": -2.25,
+        "cotaPie": -0.0831,
+        "cotaMax": 9.9413,
+        "pieOcultoTrasVegetacion": true,
+        "apoyos": [
+          {
+            "tabla": "tabla_oeste_1",
+            "centroLocalX": -0.4179,
+            "alturaTableroLocal": -2.4769,
+            "mensulasLocal": [
+              {
+                "x": -1.0579,
+                "y": -2.7569,
+                "z": -2.25
+              },
+              {
+                "x": 0.2221,
+                "y": -2.7569,
+                "z": -2.25
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_oeste_2",
+            "centroLocalX": -2.6576,
+            "alturaTableroLocal": -1.338,
+            "mensulasLocal": [
+              {
+                "x": -3.3422,
+                "y": -1.618,
+                "z": -2.25
+              },
+              {
+                "x": -2.0692,
+                "y": -1.618,
+                "z": -2.25
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_oeste_3",
+            "centroLocalX": -1.0632,
+            "alturaTableroLocal": 0.1805,
+            "mensulasLocal": [
+              {
+                "x": -1.7032,
+                "y": -0.0995,
+                "z": -2.25
+              },
+              {
+                "x": -0.4232,
+                "y": -0.0995,
+                "z": -2.25
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_oeste_4",
+            "centroLocalX": 1.2525,
+            "alturaTableroLocal": 1.3953,
+            "mensulasLocal": [
+              {
+                "x": 0.5679,
+                "y": 1.1153,
+                "z": -2.25
+              },
+              {
+                "x": 1.8409,
+                "y": 1.1153,
+                "z": -2.25
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_oeste_5",
+            "centroLocalX": 3.0747,
+            "alturaTableroLocal": 2.686,
+            "mensulasLocal": [
+              {
+                "x": 2.4347,
+                "y": 2.406,
+                "z": -2.25
+              },
+              {
+                "x": 3.7147,
+                "y": 2.406,
+                "z": -2.25
+              }
+            ]
+          }
+        ],
+        "coronacion": [
+          {
+            "u": 283,
+            "v": 194,
+            "xLocal": -4.4023,
+            "yLocal": 5.0122,
+            "yMundo": 9.9413
+          },
+          {
+            "u": 307,
+            "v": 194,
+            "xLocal": -3.4876,
+            "yLocal": 5.0122,
+            "yMundo": 9.9413
+          },
+          {
+            "u": 337,
+            "v": 213,
+            "xLocal": -2.3441,
+            "yLocal": 4.288,
+            "yMundo": 9.2171
+          },
+          {
+            "u": 367,
+            "v": 225,
+            "xLocal": -1.2006,
+            "yLocal": 3.8306,
+            "yMundo": 8.7597
+          },
+          {
+            "u": 400,
+            "v": 234,
+            "xLocal": 0.0572,
+            "yLocal": 3.4876,
+            "yMundo": 8.4167
+          },
+          {
+            "u": 431,
+            "v": 245,
+            "xLocal": 1.2387,
+            "yLocal": 3.0683,
+            "yMundo": 7.9974
+          },
+          {
+            "u": 458,
+            "v": 239,
+            "xLocal": 2.2678,
+            "yLocal": 3.297,
+            "yMundo": 8.2261
+          },
+          {
+            "u": 480,
+            "v": 239,
+            "xLocal": 3.1064,
+            "yLocal": 3.297,
+            "yMundo": 8.2261
+          },
+          {
+            "u": 514,
+            "v": 229,
+            "xLocal": 4.4023,
+            "yLocal": 3.6781,
+            "yMundo": 8.6072
+          }
+        ],
+        "margenUnion": 0.05,
+        "planoDeApoyo": "En ambas fajas de ménsula, una placa de roca firme llega a la cara frontal con tolerancia máximo 0,03 m. La roca fuera de estas fajas admite relieve.",
+        "profundidad": "estimada a partir de los flancos, porción enterrada al fondo"
       }
     },
     {
       "id": "Pared_Del_Taller",
       "kit": "Terreno",
       "tamano": {
-        "x": 5.63,
-        "y": 5.13,
+        "x": 6.6612,
+        "y": 5.8898,
         "z": 4.7
       },
-      "giroY": 7.0,
+      "giroY": 0,
       "triangulosMax": 3000,
       "materiales": [
         "Esquisto",
         "Musgo"
       ],
-      "montaje": "Flanco externo del huerto que lleva tres ménsulas sólidas. Pared de profundidad completa.",
+      "montaje": "Fachada de roca con perfil escalonado en X. El canto posterior de cada tablón entra en la pared bajo su ménsula. El alzado y las zonas sólidas de fijación se encuentran en fachada.",
       "pintura": {
         "archivo": "det-Pared_Del_Taller.jpg",
         "x": 1145,
@@ -4627,13 +4875,149 @@
       },
       "rasgos": "Segunda pared escalable debajo de la palanca, tres peldaños sólidos en zigzag y dibujo blanco de árbol.",
       "sector": "pared_taller",
-      "pivote": "centro_de_geometria",
-      "tipoMarca": "referencia_de_superficie",
-      "origen": "Objeto de terreno con pivote en el centro de los vértices. El punto del dibujo sirve para escoger el sector, no sustituye a la geometría.",
+      "pivote": "centro_caja_de_la_pared",
+      "tipoMarca": "pie_visible_de_la_cara_frontal",
+      "origen": "El origen local está centrado entre extremos, sobre el semialto y a medio fondo detrás de la cara de anclaje. La fachada de las tablas corresponde al plano local Z=−fondo/2.",
       "centroCajaLocal": {
         "x": 0,
         "y": 0,
         "z": 0
+      },
+      "fachada": {
+        "serie": "taller",
+        "zFrente": 16.4839,
+        "zLocal": -2.35,
+        "cotaPie": -1.4612,
+        "cotaMax": 4.4286,
+        "pieOcultoTrasVegetacion": true,
+        "apoyos": [
+          {
+            "tabla": "tabla_taller_1",
+            "centroLocalX": -0.5942,
+            "alturaTableroLocal": -0.5488,
+            "mensulasLocal": [
+              {
+                "x": -1.2342,
+                "y": -0.8288,
+                "z": -2.35
+              },
+              {
+                "x": 0.0458,
+                "y": -0.8288,
+                "z": -2.35
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_taller_2",
+            "centroLocalX": 0.802,
+            "alturaTableroLocal": 0.3937,
+            "mensulasLocal": [
+              {
+                "x": 0.162,
+                "y": 0.1137,
+                "z": -2.35
+              },
+              {
+                "x": 1.442,
+                "y": 0.1137,
+                "z": -2.35
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_taller_3",
+            "centroLocalX": -0.8037,
+            "alturaTableroLocal": 2.488,
+            "mensulasLocal": [
+              {
+                "x": -1.4437,
+                "y": 2.208,
+                "z": -2.35
+              },
+              {
+                "x": -0.1637,
+                "y": 2.208,
+                "z": -2.35
+              }
+            ]
+          }
+        ],
+        "coronacion": [
+          {
+            "u": 1134,
+            "v": 410,
+            "xLocal": -3.3306,
+            "yLocal": 2.9449,
+            "yMundo": 4.4286
+          },
+          {
+            "u": 1156,
+            "v": 414,
+            "xLocal": -2.5593,
+            "yLocal": 2.8047,
+            "yMundo": 4.2884
+          },
+          {
+            "u": 1178,
+            "v": 417,
+            "xLocal": -1.788,
+            "yLocal": 2.6995,
+            "yMundo": 4.1832
+          },
+          {
+            "u": 1196,
+            "v": 418,
+            "xLocal": -1.1569,
+            "yLocal": 2.6645,
+            "yMundo": 4.1482
+          },
+          {
+            "u": 1212,
+            "v": 422,
+            "xLocal": -0.596,
+            "yLocal": 2.5242,
+            "yMundo": 4.0079
+          },
+          {
+            "u": 1232,
+            "v": 431,
+            "xLocal": 0.1052,
+            "yLocal": 2.2087,
+            "yMundo": 3.6924
+          },
+          {
+            "u": 1252,
+            "v": 436,
+            "xLocal": 0.8064,
+            "yLocal": 2.0334,
+            "yMundo": 3.5171
+          },
+          {
+            "u": 1280,
+            "v": 444,
+            "xLocal": 1.788,
+            "yLocal": 1.7529,
+            "yMundo": 3.2366
+          },
+          {
+            "u": 1300,
+            "v": 449,
+            "xLocal": 2.4892,
+            "yLocal": 1.5776,
+            "yMundo": 3.0613
+          },
+          {
+            "u": 1324,
+            "v": 456,
+            "xLocal": 3.3306,
+            "yLocal": 1.3322,
+            "yMundo": 2.8159
+          }
+        ],
+        "margenUnion": 0.05,
+        "planoDeApoyo": "En ambas fajas de ménsula, una placa de roca firme llega a la cara frontal con tolerancia máximo 0,03 m. La roca fuera de estas fajas admite relieve.",
+        "profundidad": "estimada a partir de los flancos, porción enterrada al fondo"
       }
     },
     {
@@ -4755,13 +5139,13 @@
         "y": 1.55,
         "z": 1.66
       },
-      "giroY": 10.0,
+      "giroY": 30.0,
       "triangulosMax": 2200,
       "materiales": [
         "Bronce",
         "Hierro"
       ],
-      "montaje": "Cuelga a 10,37 m por el badajo. La boca se ve desde el frente del campanario y las paredes laterales quedan libres.",
+      "montaje": "Pivote en el badajo a 9,81 m. La boca se ve por la arcada frontal; campana, cubierta y veleta conservan su montaje local al girar la torre.",
       "pintura": {
         "archivo": "det-Campana_De_La_Torre.jpg",
         "x": 1192,
@@ -5195,6 +5579,362 @@
         "y": 1.05,
         "z": 0
       }
+    },
+    {
+      "id": "Pared_Del_Glifo",
+      "kit": "Terreno",
+      "tamano": {
+        "x": 7.3959,
+        "y": 7.2622,
+        "z": 4.3
+      },
+      "giroY": 0,
+      "triangulosMax": 3500,
+      "materiales": [
+        "Esquisto",
+        "Musgo"
+      ],
+      "montaje": "Fachada de roca con perfil escalonado en X. El canto posterior de cada tablón entra en la pared bajo su ménsula. El alzado y las zonas sólidas de fijación se encuentran en fachada.",
+      "pintura": {
+        "archivo": "det-Pared_Del_Glifo.jpg",
+        "x": 632,
+        "y": 79,
+        "ancho": 188,
+        "alto": 171,
+        "marca": {
+          "x": 723,
+          "y": 245
+        }
+      },
+      "rasgos": "Pared de esquisto con una cornisa irregular con hierba, cresta ascendente al este y tres apoyos sólidos. Grabado marfil de ramas en el frente, claramente por debajo del borde.",
+      "sector": "pared_alta",
+      "pivote": "centro_caja_de_la_pared",
+      "tipoMarca": "pie_visible_de_la_cara_frontal",
+      "origen": "El origen local está centrado entre extremos, sobre el semialto y a medio fondo detrás de la cara de anclaje. La fachada de las tablas corresponde al plano local Z=−fondo/2.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "fachada": {
+        "serie": "alta",
+        "zFrente": 44.9682,
+        "zLocal": -2.15,
+        "cotaPie": 3.196,
+        "cotaMax": 10.4582,
+        "pieOcultoTrasVegetacion": true,
+        "apoyos": [
+          {
+            "tabla": "tabla_alta_1",
+            "centroLocalX": -0.5267,
+            "alturaTableroLocal": -1.3883,
+            "mensulasLocal": [
+              {
+                "x": -1.1667,
+                "y": -1.6683,
+                "z": -2.15
+              },
+              {
+                "x": 0.1133,
+                "y": -1.6683,
+                "z": -2.15
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_alta_2",
+            "centroLocalX": 0.7165,
+            "alturaTableroLocal": 0.7429,
+            "mensulasLocal": [
+              {
+                "x": 0.0766,
+                "y": 0.4629,
+                "z": -2.15
+              },
+              {
+                "x": 1.3565,
+                "y": 0.4629,
+                "z": -2.15
+              }
+            ]
+          },
+          {
+            "tabla": "tabla_alta_3",
+            "centroLocalX": 1.2493,
+            "alturaTableroLocal": 2.2969,
+            "mensulasLocal": [
+              {
+                "x": 0.6094,
+                "y": 2.0169,
+                "z": -2.15
+              },
+              {
+                "x": 1.8893,
+                "y": 2.0169,
+                "z": -2.15
+              }
+            ]
+          }
+        ],
+        "coronacion": [
+          {
+            "u": 645,
+            "v": 106,
+            "xLocal": -3.6979,
+            "yLocal": 2.6955,
+            "yMundo": 9.5226
+          },
+          {
+            "u": 667,
+            "v": 108,
+            "xLocal": -2.7177,
+            "yLocal": 2.6064,
+            "yMundo": 9.4335
+          },
+          {
+            "u": 686,
+            "v": 111,
+            "xLocal": -1.8712,
+            "yLocal": 2.4727,
+            "yMundo": 9.2998
+          },
+          {
+            "u": 706,
+            "v": 111,
+            "xLocal": -0.9802,
+            "yLocal": 2.4727,
+            "yMundo": 9.2998
+          },
+          {
+            "u": 722,
+            "v": 107,
+            "xLocal": -0.2673,
+            "yLocal": 2.6509,
+            "yMundo": 9.478
+          },
+          {
+            "u": 747,
+            "v": 103,
+            "xLocal": 0.8465,
+            "yLocal": 2.8292,
+            "yMundo": 9.6563
+          },
+          {
+            "u": 770,
+            "v": 99,
+            "xLocal": 1.8712,
+            "yLocal": 3.0074,
+            "yMundo": 9.8345
+          },
+          {
+            "u": 790,
+            "v": 91,
+            "xLocal": 2.7624,
+            "yLocal": 3.3638,
+            "yMundo": 10.1909
+          },
+          {
+            "u": 811,
+            "v": 85,
+            "xLocal": 3.6979,
+            "yLocal": 3.6311,
+            "yMundo": 10.4582
+          }
+        ],
+        "margenUnion": 0.05,
+        "planoDeApoyo": "En ambas fajas de ménsula, una placa de roca firme llega a la cara frontal con tolerancia máximo 0,03 m. La roca fuera de estas fajas admite relieve.",
+        "profundidad": "estimada a partir de los flancos, porción enterrada al fondo"
+      }
+    },
+    {
+      "id": "Cornisa_De_Granito",
+      "kit": "Cornisas",
+      "tamano": {
+        "x": 3.38,
+        "y": 2.28,
+        "z": 2.3
+      },
+      "giroY": 8,
+      "triangulosMax": 3200,
+      "materiales": [
+        "GranitoAzul",
+        "Cuarzo",
+        "Liquen"
+      ],
+      "montaje": "Unidad suelta sobre terreno. Apoyar cada copia en las rocas vecinas y mantener libre la pista.",
+      "pintura": {
+        "archivo": "det-Cornisa_De_Granito.jpg",
+        "x": 667,
+        "y": 855,
+        "ancho": 140,
+        "alto": 112,
+        "marca": {
+          "x": 739,
+          "y": 956
+        }
+      },
+      "rasgos": "Una cornisa, casquete de varios planos fisurados, fondo de roca violáceo y sombras de esquisto, veta en el labio, cara exterior inclinada, fragmentos de liquen en el plano superior.",
+      "sector": "baja",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible",
+      "origen": "Centro de la cara inferior, en suelo natural, eje local +Y hacia arriba.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 1.14,
+        "z": 0
+      }
+    },
+    {
+      "id": "Bloque_Rodado",
+      "kit": "Cornisas",
+      "tamano": {
+        "x": 1.49,
+        "y": 0.88,
+        "z": 1.17
+      },
+      "giroY": -24,
+      "triangulosMax": 1150,
+      "materiales": [
+        "GranitoAzul",
+        "Cuarzo",
+        "Liquen"
+      ],
+      "montaje": "Unidad suelta sobre terreno. Apoyar cada copia en las rocas vecinas y mantener libre la pista.",
+      "pintura": {
+        "archivo": "det-Bloque_Rodado.jpg",
+        "x": 217,
+        "y": 965,
+        "ancho": 74,
+        "alto": 49,
+        "marca": {
+          "x": 258,
+          "y": 1008
+        }
+      },
+      "rasgos": "Bloque bajo de esquinas erosionadas, cuatro caras irregulares, corona grande expuesta con costra verde y brecha corta en la testa.",
+      "sector": "baja",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible",
+      "origen": "Centro de la cara inferior, en suelo natural, eje local +Y hacia arriba.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 0.44,
+        "z": 0
+      }
+    },
+    {
+      "id": "Aulaga_Florida",
+      "kit": "Cornisas",
+      "tamano": {
+        "x": 1.74,
+        "y": 1.47,
+        "z": 1.05
+      },
+      "giroY": 14,
+      "triangulosMax": 2900,
+      "materiales": [
+        "HojaOliva",
+        "BroteSol",
+        "TalloDeAltura"
+      ],
+      "montaje": "Unidad suelta sobre terreno. Apoyar cada copia en las rocas vecinas y mantener libre la pista.",
+      "pintura": {
+        "archivo": "det-Aulaga_Florida.jpg",
+        "x": 726,
+        "y": 783,
+        "ancho": 75,
+        "alto": 65,
+        "marca": {
+          "x": 759,
+          "y": 842
+        }
+      },
+      "rasgos": "Matojo de tallos ramificados dorados, corolas lobuladas en racimos terminales y pequeñas hojas apareadas junto al tallo.",
+      "sector": "baja",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible",
+      "origen": "Centro de la cara inferior, en suelo natural, eje local +Y hacia arriba.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 0.735,
+        "z": 0
+      }
+    },
+    {
+      "id": "Cesped_De_Altura",
+      "kit": "Cornisas",
+      "tamano": {
+        "x": 0.78,
+        "y": 0.46,
+        "z": 0.54
+      },
+      "giroY": -14,
+      "triangulosMax": 590,
+      "materiales": [
+        "HojaOliva",
+        "BroteSol",
+        "TalloDeAltura"
+      ],
+      "montaje": "Unidad suelta sobre terreno. Apoyar cada copia en las rocas vecinas y mantener libre la pista.",
+      "pintura": {
+        "archivo": "det-Cesped_De_Altura.jpg",
+        "x": 514,
+        "y": 840,
+        "ancho": 35,
+        "alto": 24,
+        "marca": {
+          "x": 531,
+          "y": 862
+        }
+      },
+      "rasgos": "Abanico bajo tumbado a la derecha, hojas de tres espesores que nacen del mismo cojín verde oliva, puntas amarillas entre la hierba del camino.",
+      "sector": "baja",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible",
+      "origen": "Centro de la cara inferior, en suelo natural, eje local +Y hacia arriba.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 0.23,
+        "z": 0
+      }
+    },
+    {
+      "id": "Cortina_De_Liquen",
+      "kit": "Cornisas",
+      "tamano": {
+        "x": 1.48,
+        "y": 1.78,
+        "z": 0.54
+      },
+      "giroY": 0,
+      "triangulosMax": 1900,
+      "materiales": [
+        "HojaOliva",
+        "BroteSol",
+        "TalloDeAltura"
+      ],
+      "montaje": "Apoyar el labio en el borde de la roca. El faldón cae en −Y y mira hacia −Z. Evitar superficies sin relieve o cortinas enterradas.",
+      "pintura": {
+        "archivo": "det-Cortina_De_Liquen.jpg",
+        "x": 415,
+        "y": 715,
+        "ancho": 64,
+        "alto": 84,
+        "marca": {
+          "x": 444,
+          "y": 736
+        }
+      },
+      "rasgos": "Alfombra fina sobre el borde pétreo con racimos de puntas desiguales; hojas ocre oliva en parejas y cordones que cuelgan de la ceja.",
+      "sector": "baja",
+      "pivote": "labio_superior",
+      "tipoMarca": "centro_del_canto_superior",
+      "origen": "Centro del labio superior, entre ceja y faldón.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": -0.89,
+        "z": -0.0648
+      }
     }
   ],
   "colocaciones": [
@@ -5419,13 +6159,13 @@
       "pieza": "Candado_De_Campana",
       "tipo": "modelo",
       "pintura": {
-        "x": 1027.999,
-        "y": 534.0
+        "x": 1022.743,
+        "y": 533.515
       },
       "mundo": {
-        "x": 15.1869,
-        "y": 2.114,
-        "z": 10.4701
+        "x": 15.0174,
+        "y": 2.113,
+        "z": 10.5205
       },
       "giroY": -8.0,
       "marcaFuente": {
@@ -5683,13 +6423,13 @@
       "pieza": "Glifo_De_Pared",
       "tipo": "modelo",
       "pintura": {
-        "x": 714.0,
+        "x": 714.001,
         "y": 155.0
       },
       "mundo": {
-        "x": 4.1952,
-        "y": 7.4368,
-        "z": 44.5083
+        "x": 4.1878,
+        "y": 7.3494,
+        "z": 44.9212
       },
       "giroY": 0.0,
       "marcaFuente": {
@@ -5763,7 +6503,7 @@
         "y": 3.42,
         "z": 34.3454
       },
-      "giroY": 10.0,
+      "giroY": 30.0,
       "marcaFuente": {
         "x": 1219.0,
         "y": 313.0
@@ -5779,15 +6519,15 @@
       "pieza": "Veleta_De_La_Campanera",
       "tipo": "modelo",
       "pintura": {
-        "x": 1227.903,
-        "y": 33.872
+        "x": 1227.836,
+        "y": 34.271
       },
       "mundo": {
-        "x": 25.4544,
+        "x": 25.437,
         "y": 14.556,
-        "z": 34.3438
+        "z": 34.2484
       },
-      "giroY": 0.0,
+      "giroY": 20.0,
       "marcaFuente": {
         "x": 1226.0,
         "y": 34.0
@@ -5851,15 +6591,15 @@
       "pieza": "Casa_De_La_Chimenea",
       "tipo": "modelo",
       "pintura": {
-        "x": 1311.447,
-        "y": 298.609
+        "x": 1336.15,
+        "y": 302.137
       },
       "mundo": {
-        "x": 28.6843,
+        "x": 29.5843,
         "y": 3.98,
-        "z": 33.2594
+        "z": 32.7094
       },
-      "giroY": 16.0,
+      "giroY": 40,
       "marcaFuente": {
         "x": 1306.0,
         "y": 312.0
@@ -5971,23 +6711,23 @@
       "pieza": "Tendedero_De_Dos_Panos",
       "tipo": "modelo",
       "pintura": {
-        "x": 1398.999,
-        "y": 293.0
+        "x": 1397.672,
+        "y": 233.164
       },
       "mundo": {
-        "x": 32.4295,
+        "x": 34.5384,
         "y": 3.98,
-        "z": 34.1444
+        "z": 44.4507
       },
-      "giroY": 4.0,
+      "giroY": 36.85,
       "marcaFuente": {
         "x": 1399.0,
         "y": 233.0
       },
       "sector": "torre",
       "marcaSitio": {
-        "x": 1399,
-        "y": 293
+        "x": 1397.672,
+        "y": 233.164
       }
     },
     {
@@ -6379,15 +7119,15 @@
       "pieza": "Pared_De_Escalada",
       "tipo": "terreno",
       "pintura": {
-        "x": 400.0,
-        "y": 420.0
+        "x": 405.631,
+        "y": 309.956
       },
       "mundo": {
-        "x": -7.3772,
-        "y": 1.4652,
-        "z": 25.1934
+        "x": -7.4908,
+        "y": 4.9291,
+        "z": 27.9034
       },
-      "giroY": 0.0,
+      "giroY": 0,
       "marcaFuente": {
         "x": 400.0,
         "y": 420.0
@@ -6403,15 +7143,15 @@
       "pieza": "Pared_Del_Taller",
       "tipo": "terreno",
       "pintura": {
-        "x": 1235.0,
-        "y": 548.0
+        "x": 1218.924,
+        "y": 472.713
       },
       "mundo": {
-        "x": 22.8937,
-        "y": -0.2519,
-        "z": 16.024
+        "x": 22.7549,
+        "y": 1.4837,
+        "z": 18.8339
       },
-      "giroY": 7.0,
+      "giroY": 0,
       "marcaFuente": {
         "x": 1235.0,
         "y": 548.0
@@ -6499,15 +7239,15 @@
       "pieza": "Campana_De_La_Torre",
       "tipo": "modelo",
       "pintura": {
-        "x": 1218.172,
-        "y": 149.681
+        "x": 1218.201,
+        "y": 149.472
       },
       "mundo": {
-        "x": 25.0556,
+        "x": 25.063,
         "y": 9.806,
-        "z": 34.3458
+        "z": 34.3867
       },
-      "giroY": 10.0,
+      "giroY": 30.0,
       "marcaFuente": {
         "x": 1216.0,
         "y": 153.0
@@ -6595,13 +7335,13 @@
       "pieza": "Hoja_Atajo_Izquierda",
       "tipo": "modelo",
       "pintura": {
-        "x": 974.0,
-        "y": 537.0
+        "x": 978.42,
+        "y": 544.861
       },
       "mundo": {
-        "x": 13.4556,
+        "x": 13.5491,
         "y": 1.75,
-        "z": 11.2514
+        "z": 10.4848
       },
       "giroY": -8,
       "marcaFuente": {
@@ -6619,13 +7359,13 @@
       "pieza": "Hoja_Atajo_Derecha",
       "tipo": "modelo",
       "pintura": {
-        "x": 1040.0,
-        "y": 544.0
+        "x": 1036.097,
+        "y": 542.064
       },
       "mundo": {
-        "x": 15.5924,
+        "x": 15.4801,
         "y": 1.75,
-        "z": 10.5681
+        "z": 10.7562
       },
       "giroY": -8,
       "marcaFuente": {
@@ -6979,12 +7719,12 @@
       "pieza": "Plataforma_De_Mensulas",
       "tipo": "plataforma",
       "pintura": {
-        "x": 1199.0,
-        "y": 516.0
+        "x": 1214.001,
+        "y": 514.001
       },
       "mundo": {
-        "x": 21.6371,
-        "y": 0.8651,
+        "x": 22.1607,
+        "y": 0.9349,
         "z": 16.0239
       },
       "giroY": 0.0,
@@ -6994,8 +7734,8 @@
       },
       "sector": "pared_taller",
       "marcaSitio": {
-        "x": 1199,
-        "y": 516
+        "x": 1214,
+        "y": 514
       }
     },
     {
@@ -7003,13 +7743,13 @@
       "pieza": "Plataforma_De_Mensulas",
       "tipo": "plataforma",
       "pintura": {
-        "x": 1254.999,
-        "y": 488.0
+        "x": 1254.001,
+        "y": 486.999
       },
       "mundo": {
-        "x": 23.5918,
-        "y": 1.8424,
-        "z": 16.0241
+        "x": 23.5569,
+        "y": 1.8774,
+        "z": 16.0239
       },
       "giroY": 0.0,
       "marcaFuente": {
@@ -7018,8 +7758,8 @@
       },
       "sector": "pared_taller",
       "marcaSitio": {
-        "x": 1255,
-        "y": 488
+        "x": 1254,
+        "y": 487
       }
     },
     {
@@ -7027,13 +7767,13 @@
       "pieza": "Plataforma_De_Mensulas",
       "tipo": "plataforma",
       "pintura": {
-        "x": 1208.001,
-        "y": 442.0
+        "x": 1207.999,
+        "y": 427.0
       },
       "mundo": {
-        "x": 21.9513,
-        "y": 3.4481,
-        "z": 16.024
+        "x": 21.9512,
+        "y": 3.9717,
+        "z": 16.0239
       },
       "giroY": 0.0,
       "marcaFuente": {
@@ -7043,7 +7783,7 @@
       "sector": "pared_taller",
       "marcaSitio": {
         "x": 1208,
-        "y": 442
+        "y": 427
       }
     },
     {
@@ -11277,24 +12017,24 @@
       "tipo": "baranda",
       "sector": "puente_bajo",
       "pintura": {
-        "x": 887.51,
-        "y": 556.93
+        "x": 881.318,
+        "y": 557.753
       },
       "mundo": {
-        "x": 10.4977,
+        "x": 10.2924,
         "y": 1.75,
-        "z": 9.3308
+        "z": 9.2527
       },
       "giroY": -20.839,
       "marcaFuente": {
-        "x": 887.51,
-        "y": 556.93
+        "x": 881.318,
+        "y": 557.753
       },
       "marcaSitio": {
-        "x": 887.51,
-        "y": 556.93
+        "x": 881.318,
+        "y": 557.753
       },
-      "longitudEntrePostes": 1.716
+      "longitudEntrePostes": 1.2766
     },
     {
       "id": "puente_bajo_sur_p04",
@@ -11302,72 +12042,22 @@
       "tipo": "baranda",
       "sector": "puente_bajo",
       "pintura": {
-        "x": 911.6,
-        "y": 553.71
+        "x": 899.285,
+        "y": 555.353
       },
       "mundo": {
-        "x": 11.2995,
+        "x": 10.889,
         "y": 1.75,
-        "z": 9.636
-      },
-      "giroY": -20.839,
-      "marcaFuente": {
-        "x": 911.6,
-        "y": 553.71
-      },
-      "marcaSitio": {
-        "x": 911.6,
-        "y": 553.71
-      },
-      "longitudEntrePostes": 0
-    },
-    {
-      "id": "puente_bajo_sur_t04",
-      "pieza": "Pasamano_De_Madera",
-      "tipo": "baranda",
-      "sector": "puente_bajo",
-      "pintura": {
-        "x": 935.54,
-        "y": 550.51
-      },
-      "mundo": {
-        "x": 12.1013,
-        "y": 1.75,
-        "z": 9.9412
-      },
-      "giroY": -20.839,
-      "marcaFuente": {
-        "x": 935.54,
-        "y": 550.51
-      },
-      "marcaSitio": {
-        "x": 935.54,
-        "y": 550.51
-      },
-      "longitudEntrePostes": 1.716
-    },
-    {
-      "id": "puente_bajo_sur_p05",
-      "pieza": "Pilar_De_Pretil",
-      "tipo": "baranda",
-      "sector": "puente_bajo",
-      "pintura": {
-        "x": 959.34,
-        "y": 547.33
-      },
-      "mundo": {
-        "x": 12.9031,
-        "y": 1.75,
-        "z": 10.2464
+        "z": 9.4797
       },
       "giroY": 159.161,
       "marcaFuente": {
-        "x": 959.34,
-        "y": 547.33
+        "x": 899.285,
+        "y": 555.353
       },
       "marcaSitio": {
-        "x": 959.34,
-        "y": 547.33
+        "x": 899.285,
+        "y": 555.353
       },
       "longitudEntrePostes": 0
     },
@@ -12018,6 +12708,174 @@
         "y": 0.4,
         "z": -9.6402
       }
+    },
+    {
+      "id": "Pared_Del_Glifo",
+      "pieza": "Pared_Del_Glifo",
+      "tipo": "terreno",
+      "pintura": {
+        "x": 728.632,
+        "y": 156.265
+      },
+      "mundo": {
+        "x": 4.8106,
+        "y": 6.8271,
+        "z": 47.1182
+      },
+      "giroY": 0,
+      "marcaFuente": {
+        "x": 723,
+        "y": 245
+      },
+      "sector": "pared_alta",
+      "marcaSitio": {
+        "x": 723,
+        "y": 245
+      }
+    },
+    {
+      "id": "glifo_del_taller",
+      "pieza": "Glifo_De_Pared",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 1240.999,
+        "y": 461.999
+      },
+      "mundo": {
+        "x": 23.1677,
+        "y": 2.6213,
+        "z": 16.4339
+      },
+      "giroY": 0.0,
+      "marcaFuente": {
+        "x": 1241,
+        "y": 462
+      },
+      "sector": "pared_taller",
+      "marcaSitio": {
+        "x": 1241,
+        "y": 462
+      }
+    },
+    {
+      "id": "Cornisa_De_Granito",
+      "pieza": "Cornisa_De_Granito",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 739,
+        "y": 956
+      },
+      "mundo": {
+        "x": 5.8668,
+        "y": -0.32,
+        "z": -13.5861
+      },
+      "giroY": 8,
+      "marcaFuente": {
+        "x": 739,
+        "y": 956
+      },
+      "marcaSitio": {
+        "x": 739,
+        "y": 956
+      },
+      "sector": "baja"
+    },
+    {
+      "id": "Bloque_Rodado",
+      "pieza": "Bloque_Rodado",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 258,
+        "y": 1008
+      },
+      "mundo": {
+        "x": -5.6263,
+        "y": -0.02,
+        "z": -16.8156
+      },
+      "giroY": -24,
+      "marcaFuente": {
+        "x": 258,
+        "y": 1008
+      },
+      "marcaSitio": {
+        "x": 258,
+        "y": 1008
+      },
+      "sector": "baja"
+    },
+    {
+      "id": "Aulaga_Florida",
+      "pieza": "Aulaga_Florida",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 759,
+        "y": 842
+      },
+      "mundo": {
+        "x": 6.3536,
+        "y": 0.5,
+        "z": -8.9702
+      },
+      "giroY": 14,
+      "marcaFuente": {
+        "x": 759,
+        "y": 842
+      },
+      "marcaSitio": {
+        "x": 759,
+        "y": 842
+      },
+      "sector": "baja"
+    },
+    {
+      "id": "Cesped_De_Altura",
+      "pieza": "Cesped_De_Altura",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 531,
+        "y": 862
+      },
+      "mundo": {
+        "x": 0.3277,
+        "y": 0.155,
+        "z": -9.3871
+      },
+      "giroY": -14,
+      "marcaFuente": {
+        "x": 531,
+        "y": 862
+      },
+      "marcaSitio": {
+        "x": 531,
+        "y": 862
+      },
+      "sector": "baja"
+    },
+    {
+      "id": "Cortina_De_Liquen",
+      "pieza": "Cortina_De_Liquen",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 444,
+        "y": 736
+      },
+      "mundo": {
+        "x": -2.6079,
+        "y": 1.1,
+        "z": -3.501
+      },
+      "giroY": 0,
+      "marcaFuente": {
+        "x": 444,
+        "y": 736
+      },
+      "marcaSitio": {
+        "x": 444,
+        "y": 736
+      },
+      "sector": "baja"
     }
   ],
   "cauce": [
@@ -12550,13 +13408,13 @@
       "abreCon": "palanca_desde_arriba",
       "anchoLibre": 1.75,
       "pintura": {
-        "x": 1006,
-        "y": 539
+        "x": 1006.843,
+        "y": 543.403
       },
       "mundo": {
-        "x": 14.5061,
+        "x": 14.5,
         "y": 1.75,
-        "z": 11.0552
+        "z": 10.626
       },
       "jambasYEmpalmes": [
         {
@@ -12793,25 +13651,25 @@
     {
       "id": "atajo",
       "pintura": {
-        "x": 1006,
-        "y": 539
+        "x": 1006.843,
+        "y": 543.403
       },
       "mundo": {
-        "x": 14.5061,
+        "x": 14.5,
         "y": 1.75,
-        "z": 11.0552
+        "z": 10.626
       }
     },
     {
       "id": "exterior",
       "pintura": {
-        "x": 1327,
-        "y": 779
+        "x": 1331.13,
+        "y": 783.403
       },
       "mundo": {
-        "x": 22.1245,
-        "y": 0.65,
-        "z": -5.3384
+        "x": 22.1,
+        "y": 0.84,
+        "z": -6.08
       }
     },
     {
@@ -13995,13 +14853,13 @@
         },
         {
           "mundo": {
-            "x": 12.9031,
+            "x": 10.889,
             "y": 1.75,
-            "z": 10.2464
+            "z": 9.4797
           },
           "pintura": {
-            "x": 959.34,
-            "y": 547.33
+            "x": 899.285,
+            "y": 555.353
           }
         }
       ]

@@ -192,7 +192,7 @@ namespace ElBosque.EditorTools
         {
             return (s.ruta.id=="r10" && p.x>3 && p.x<15.6f) || (s.ruta.id=="r12" && p.x>3.5f && p.x<13.7f);
         }
-        static void CumbresRutaSuelo(Transform padre,CumbresRuta r,List<CumbresSeccion> tramos,Material[] materiales,bool final)
+        static void CumbresRutaSuelo(Transform padre,CumbresRuta r,List<CumbresSeccion> tramos,Material[] materiales,List<CumbresHuella> huellas)
         {
             var transito=new CumbresCaras(1); var vista=new CumbresCaras(2);
             const float margen=.018f;
@@ -238,13 +238,33 @@ namespace ElBosque.EditorTools
                         a.y=b.y=c.y=d.y=h;
                     }
                     a.y+=margen;b.y+=margen;c.y+=margen;d.y+=margen;
-                    vista.Tapa(0,a,b,c,d);
-                    if (peldaños>0 && a.y>min+margen+.005f)
+                    var intersecciones=huellas?.Where(h=>Mathf.Abs(h.frente.y+margen-a.y)<.04f).ToList();
+                    if(intersecciones!=null && intersecciones.Count>0)
+                    {
+                        var secciones=new List<List<Vector3>>{new List<Vector3>{a,b,c},new List<Vector3>{a,c,d}};
+                        foreach(var h in intersecciones)
+                            secciones=secciones.SelectMany(pol=>CumbresRestar(pol,h.planta)).ToList();
+                        foreach(var pol in secciones)
+                            for(int j=1;j<pol.Count-1;j++)
+                                if(Vector3.Cross(pol[j]-pol[0],pol[j+1]-pol[0]).y>0)vista.Tri(0,pol[0],pol[j],pol[j+1]);
+                                else vista.Tri(0,pol[0],pol[j+1],pol[j]);
+                    }
+                    else vista.Tapa(0,a,b,c,d);
+                    if (peldaños>0 && a.y>min+margen+.005f && (intersecciones==null || !intersecciones.Any(h=>CumbresHorizontal(h.frente-(a+b)*.5f).magnitude<.17f)))
                         vista.Quad(1,a,b,b-Vector3.up*subida,a-Vector3.up*subida);
                     // El tramo elevado mantiene el vano libre en la base. En las laderas el apoyo llega a la roca.
                     var ab=new Vector3(a.x,pie,a.z); var bb=new Vector3(b.x,pie,b.z);
                     var cb=new Vector3(c.x,pie,c.z); var db=new Vector3(d.x,pie,d.z);
-                    vista.Quad(1,d,a,ab,db);vista.Quad(1,b,c,cb,bb);
+                    if(r.id=="r01" || r.id=="r14")
+                    {
+                        // En la entrada y la senda del exterior se pisa tierra. Un talud corto baja
+                        // al suelo natural a ambos lados; el camino deja de tener costados de mampostería.
+                        var empuje=CumbresDerecha(s.b-s.a)*.39f;
+                        ab=a-empuje-Vector3.up*.35f;db=d-empuje-Vector3.up*.35f;
+                        bb=b+empuje-Vector3.up*.35f;cb=c+empuje-Vector3.up*.35f;
+                        vista.Tapa(0,d,a,ab,db);vista.Tapa(0,b,c,cb,bb);
+                    }
+                    else {vista.Quad(1,d,a,ab,db);vista.Quad(1,b,c,cb,bb);}
                 }
             }
             var obra=vista.Instalar("Cumbres_Sendero_"+r.id,padre,materiales,false);
@@ -252,7 +272,7 @@ namespace ElBosque.EditorTools
         }
 
 
-        static void CumbresBordes(Transform mundo,CumbresPlano plano,List<CumbresSeccion> tramos,Material mat,bool final)
+        static void CumbresBordes(Transform mundo,CumbresPlano plano,List<CumbresSeccion> tramos,Material mat,Material talud,bool final)
         {
             // Acotar sólo la caída libre. Probar el lado exterior y los ejes de paso evita cerrar
             // con un bordillo la desembocadura de una escalera, un acceso lateral o un descanso.
@@ -269,7 +289,7 @@ namespace ElBosque.EditorTools
             }
             bool EnEje(Vector3 p)
             {
-                return tramos.Any(s=>CumbresSegmento(p,s.a,s.b,out var pie)<.48f && Mathf.Abs(pie.y-p.y)<.66f);
+                return tramos.Any(s=>CumbresSegmento(p,s.a,s.b,out var pie)<Mathf.Min(.67f,s.ruta.ancho*.40f) && Mathf.Abs(pie.y-p.y)<.66f);
             }
             static bool ConBaranda(Vector3 p,CumbresPlano plan)
             {
@@ -280,35 +300,62 @@ namespace ElBosque.EditorTools
             }
             void Borde(Transform padre,string etiqueta,Vector3 a,Vector3 b,Vector3 afuera,CumbresRuta r,CumbresTerraza t)
             {
-                int n=Math.Max(1,Mathf.CeilToInt(CumbresHorizontal(b-a).magnitude/.85f));
+                int n=Math.Max(1,Mathf.CeilToInt(CumbresHorizontal(b-a).magnitude/.24f));
                 int primer=-1;
                 for(int j=0;j<=n;j++)
                 {
                     var medio=Vector3.Lerp(a,b,(j+.5f)/n);
                     var fuera=medio+afuera*.32f;
-                    bool libre=j<n && !Comun(fuera,r,t) && !EnEje(medio) && !EnEje(fuera);
+                    var ini=Vector3.Lerp(a,b,(float)j/n);
+                    var fin=Vector3.Lerp(a,b,(j+1f)/n);
+                    bool libre=j<n && !Comun(fuera,r,t) && !EnEje(medio) && !EnEje(fuera) && !EnEje(ini) && !EnEje(fin);
+                    bool baranda=final && ConBaranda(medio,plano);
+                    libre &= !baranda;
                     if(libre && primer<0)primer=j;
                     if(libre || primer<0)continue;
                     var p=Vector3.Lerp(a,b,(float)primer/n);var q=Vector3.Lerp(a,b,(float)j/n);
                     // Un pretil visible del kit en la misma huella será dueño de su propia colisión.
-                    bool cubierto=final && ConBaranda((p+q)*.5f,plano);
-                    if(!cubierto)
+                    bool ladera=final && r!=null && (r.id=="r01" || r.id=="r14");
+                    
                     {
                         var caras=new CumbresCaras(1);
                         var f=p+afuera*.01f;var g=q+afuera*.01f;
                         var h=g+afuera*.20f;var k=f+afuera*.20f;
                         var altura=Vector3.up*.50f;
-                        caras.Tapa(0,f+altura,g+altura,h+altura,k+altura);
-                        // Dos caras por lado para que también frene desde el interior de un entrante.
-                        Vector3[] esq={f,g,h,k};
-                        for(int m=0;m<4;m++)
+                        if(ladera)
                         {
-                            var uno=esq[m];var dos=esq[(m+1)%4];
-                            if(Vector3.Dot(Vector3.Cross(dos-uno,altura),((uno+dos-f-h)*.5f))>0)
-                                caras.Quad(0,uno,dos,dos+altura,uno+altura);
-                            else caras.Quad(0,dos,uno,uno+altura,dos+altura);
+                            // Un hombro pétreo frena al gato en la cresta y se abre en abanico
+                            // hacia la ladera. El borde, las caras exteriores y los extremos tienen volumen.
+                            var altoA=f+altura+afuera*.12f;var altoB=g+altura+afuera*.12f;
+                            var pieA=f+afuera*.72f-Vector3.up*.27f;var pieB=g+afuera*.72f-Vector3.up*.27f;
+                            Vector3[][] secciones={new[]{f,g},new[]{altoA,altoB},new[]{altoA+afuera*.085f,altoB+afuera*.085f},new[]{pieA,pieB}};
+                            for(int corte=1;corte<secciones.Length;corte++)
+                            {
+                                var lo=secciones[corte-1];var hi=secciones[corte];
+                                caras.Tapa(0,lo[0],lo[1],hi[1],hi[0]);
+                            }
+                            var origen=(f+g)*.5f+afuera*.20f;
+                            for(int extremo=0;extremo<2;extremo++)
+                            {
+                                var v=secciones.Select(u=>u[extremo]).ToArray();
+                                for(int k2=1;k2<v.Length-1;k2++)
+                                    if(Vector3.Dot(Vector3.Cross(v[k2]-v[0],v[k2+1]-v[0]),v[0]-origen)>0)caras.Tri(0,v[0],v[k2],v[k2+1]);
+                                    else caras.Tri(0,v[0],v[k2+1],v[k2]);
+                            }
                         }
-                        caras.Instalar("Cumbres_Borde_"+etiqueta+"_"+primer,padre,new[]{mat},true);
+                        else
+                        {
+                            caras.Tapa(0,f+altura,g+altura,h+altura,k+altura);
+                            Vector3[] esq={f,g,h,k};
+                            for(int m=0;m<4;m++)
+                            {
+                                var uno=esq[m];var dos=esq[(m+1)%4];
+                                if(Vector3.Dot(Vector3.Cross(dos-uno,altura),((uno+dos-f-h)*.5f))>0)
+                                    caras.Quad(0,uno,dos,dos+altura,uno+altura);
+                                else caras.Quad(0,dos,uno,uno+altura,dos+altura);
+                            }
+                        }
+                        caras.Instalar("Cumbres_Borde_"+etiqueta+"_"+primer,padre,new[]{ladera?talud:mat},true);
                     }
                     primer=-1;
                 }
@@ -348,8 +395,9 @@ namespace ElBosque.EditorTools
             var todos=tramos.Values.SelectMany(s=>s).ToList();
             foreach(var t in plano.terrazas) CumbresTerrazaSuelo(terrazas,t,todos,materiales);
             foreach(var r in plano.rutas)
-                CumbresRutaSuelo(senderos,r,tramos[r.id],r.id=="r01"||r.id=="r14"?new[]{tierra,corte}:materiales,final);
-            CumbresBordes(mundo,plano,todos,corte,final);
+                CumbresRutaSuelo(senderos,r,tramos[r.id],r.id=="r01"||r.id=="r14"?new[]{tierra,corte}:materiales,
+                    final && r.id=="r13" ? CumbresTramosDeHuella(r,plano.piezas.Single(f=>f.id=="Escalera_Al_Taller")) : null);
+            CumbresBordes(mundo,plano,todos,corte,tierra,final);
         }
     }
 }

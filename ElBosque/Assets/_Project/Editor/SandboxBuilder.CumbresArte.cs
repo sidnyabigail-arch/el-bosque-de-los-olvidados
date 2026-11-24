@@ -8,9 +8,8 @@ namespace ElBosque.EditorTools
     public static partial class SandboxBuilder
     {
         // En la versión de trazado sólo permanecen plantillas métricas; la versión con arte usa FBX 1:1.
-        static void CumbresMontarArte(Transform mundo,CumbresPlano plano,bool final,GameObject gato)
+        static void CumbresVolumenesBase(Transform mundo,CumbresPlano plano)
         {
-            if(final) throw new InvalidOperationException("Todavía no están importados todos los kits de Cumbres. El menú de trazado permite abrir la versión de trabajo.");
             var muestras=Group("Volúmenes de referencia del trazado",mundo);
             var tiza=CumbresMat("Plantilla de caliza","cbb9b4");
             var teja=CumbresMat("Plantilla de la cubierta","a16c56");

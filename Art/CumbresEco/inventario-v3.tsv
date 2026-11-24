@@ -67,3 +67,9 @@ Disco_Oficio_1	1191	248	21	22	1201	258	torre	Primera rueda exterior de la puerta
 Disco_Oficio_2	1213	248	22	22	1224	258	torre	Segunda rueda, espiral horaria de una línea; contracanto visible sobre el portador de madera. Pivote en el centro.	22x22+1213+248
 Disco_Oficio_3	1236	248	22	22	1247	258	torre	Tercera rueda, doble arco de montaña en bajo relieve sobre disco independiente. Pivote en el eje de la cara.	22x22+1236+248
 Hoja_De_Nara	1144	252	34	59	1147	307	torre	Hoja de madera de la puerta del pórtico enflorado, coronada por arco, tablones verticales, pomo oculto en parte por la maneta de retorno. Bisagra izquierda.	34x59+1144+252
+Pared_Del_Glifo	632	79	188	171	723	245	pared_alta	Frente estratificado, tres apoyos ambarinos, dibujo de raíz y cresta de hierba que sube a la derecha.	188x171+632+79
+Cornisa_De_Granito	667	855	140	112	739	956	baja	Una cornisa, casquete de varios planos fisurados, fondo de roca violáceo y sombras de esquisto, veta en el labio, cara exterior inclinada, fragmentos de liquen en el plano superior.	140x112+667+855
+Bloque_Rodado	217	965	74	49	258	1008	baja	Bloque bajo de esquinas erosionadas, cuatro caras irregulares, corona grande expuesta con costra verde y brecha corta en la testa.	74x49+217+965
+Aulaga_Florida	726	783	75	65	759	842	baja	Matojo de tallos ramificados dorados, corolas lobuladas en racimos terminales y pequeñas hojas apareadas junto al tallo.	75x65+726+783
+Cesped_De_Altura	514	840	35	24	531	862	baja	Abanico bajo tumbado a la derecha, hojas de tres espesores que nacen del mismo cojín verde oliva, puntas amarillas entre la hierba del camino.	35x24+514+840
+Cortina_De_Liquen	415	715	64	84	444	736	baja	Alfombra fina sobre el borde pétreo con racimos de puntas desiguales; hojas ocre oliva en parejas y cordones que cuelgan de la ceja.	64x84+415+715

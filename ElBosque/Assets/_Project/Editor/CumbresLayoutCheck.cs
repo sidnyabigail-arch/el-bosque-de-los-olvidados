@@ -19,6 +19,32 @@ namespace ElBosque.EditorTools
                 throw new InvalidOperationException("Abre CumbresEco en edición antes de comprobar su recorrido.");
         }
 
+        sealed class PoseHojas : IDisposable
+        {
+            readonly List<(MonoBehaviour pieza,MethodInfo posar,Vector3 pos,Quaternion rot)> hojas =
+                new List<(MonoBehaviour,MethodInfo,Vector3,Quaternion)>();
+            public PoseHojas(Transform mundo)
+            {
+                foreach(var mb in mundo.GetComponentsInChildren<MonoBehaviour>(true))
+                {
+                    if(!mb || mb.GetType().FullName!="ElBosque.Regiones.Cumbres.CumbresCierre")continue;
+                    var posar=mb.GetType().GetMethod("AplicarPose",new[]{typeof(Vector3),typeof(Quaternion),typeof(float)});
+                    if(posar==null)throw new InvalidOperationException("Falta el método de pose compartido con CumbresCierre.Update.");
+                    hojas.Add((mb,posar,mb.transform.localPosition,mb.transform.localRotation));
+                }
+                if(hojas.Count<6)throw new InvalidOperationException("Faltan hojas móviles para probar la jugable.");
+            }
+            public void Abrir(bool abierta)
+            {
+                foreach(var h in hojas)h.posar.Invoke(h.pieza,new object[]{h.pos,h.rot,abierta?1f:0f});
+                Physics.SyncTransforms();
+            }
+            public void Dispose()
+            {
+                foreach(var h in hojas){h.pieza.transform.localPosition=h.pos;h.pieza.transform.localRotation=h.rot;}
+                Physics.SyncTransforms();
+            }
+        }
         public static string Run()
         {
             EnEdicion();
@@ -32,6 +58,7 @@ namespace ElBosque.EditorTools
             var err=new List<string>();
             var temporal=new GameObject("Prueba temporal de la marcha en Cumbres"){hideFlags=HideFlags.HideAndDontSave};
             var guardados=new Dictionary<Collider,bool>();
+            PoseHojas puertas=null;
             bool consultasCaraTrasera=Physics.queriesHitBackfaces;
             try
             {
@@ -43,14 +70,25 @@ namespace ElBosque.EditorTools
                 control.enabled=false;
                 Physics.queriesHitBackfaces=false;
                 Physics.SyncTransforms();
-                if(final) Cierres(plano,mundo,guardados,reporte,err,cat);
-                foreach(var c in guardados.Keys)c.enabled=false;
+                if(final)
+                {
+                    puertas=new PoseHojas(mundo);
+                    Cierres(plano,mundo,guardados,reporte,err,cat,false);
+                    CumbresAccesosCheck.Revisar(plano,cat,mundo,reporte,err,puertas.Abrir);
+                    puertas.Abrir(true);
+                    Cierres(plano,mundo,guardados,reporte,err,cat,true);
+                }
                 Physics.SyncTransforms();
                 var bien=new HashSet<string>();
                 int recorridos=0;
                 foreach(var ruta in plano.rutas)
                 {
                     var puntos=ruta.puntos.Select(p=>p.mundo).ToArray();
+                    if(final && ruta.id=="r14")
+                    {
+                        // La gruta queda cerrada durante todo C08: el recorrido termina frente a la hoja.
+                        puntos[puntos.Length-1]=plano.estaciones.Single(v=>v.id=="exterior").mundo;
+                    }
                     string ida=Camina(control,puntos), vuelta=Camina(control,puntos.Reverse().ToArray());
                     if(ida==null)recorridos++;else err.Add(ruta.id+" ida: "+ida);
                     if(vuelta==null)recorridos++;else err.Add(ruta.id+" vuelta: "+vuelta);
@@ -84,6 +122,7 @@ namespace ElBosque.EditorTools
             }
             finally
             {
+                puertas?.Dispose();
                 foreach(var e in guardados)if(e.Key)e.Key.enabled=e.Value;
                 Physics.queriesHitBackfaces=consultasCaraTrasera;
                 Object.DestroyImmediate(temporal);cat.enabled=true;Physics.SyncTransforms();
@@ -124,7 +163,7 @@ namespace ElBosque.EditorTools
         }
 
         static void Cierres(CumbresPlano p,Transform mundo,Dictionary<Collider,bool> guardar,StringBuilder reporte,
-            List<string> err,CharacterController cat)
+            List<string> err,CharacterController cat,bool enApertura)
         {
             // Esta comprobación de Editor puede montarse en fase base antes de publicar el ensamblado jugable C08.
             var vistas=new Dictionary<string,Collider[]>();
@@ -135,35 +174,54 @@ namespace ElBosque.EditorTools
                 var colliders=tipo.GetProperty("Obstaculos").GetValue(item) as IEnumerable<Collider>;
                 if(vistas.ContainsKey(id) || colliders==null)throw new InvalidDataException("Barrera duplicada o sin contrato: "+id);
                 vistas.Add(id,colliders.Where(c=>c).Distinct().ToArray());
-                foreach(var c in vistas[id])guardar[c]=c.enabled;
+                foreach(var c in vistas[id])if(!guardar.ContainsKey(c))guardar[c]=c.enabled;
+            }
+            // La puerta final de Nara no es una de las cinco compuertas del río, pero su hoja y acceso
+            // también se comprueban físicamente, con la dirección que mira el gato en el puesto dibujado.
+            var lista=p.cierres.ToList();
+            var contacto=p.contactos?.SingleOrDefault(c=>c.id=="quicio_de_nara");
+            if(contacto==null)err.Add("Falta el quicio de Nara para comprobar su sexta barrera.");
+            else
+            {
+                Vector3 suelo=p.estaciones.Single(s=>s.id==contacto.sitio).mundo;
+                var q=contacto.mundo;q.y=suelo.y;
+                lista.Add(new CumbresCierre{id="torre",entrada="r11",mundo=q,anchoLibre=.95f});
             }
             int y=0,intentos=0;
-            foreach(var cierre in p.cierres)
+            foreach(var cierre in lista)
             {
                 if(!vistas.TryGetValue(cierre.id,out var colliders) || colliders.Length==0)
                 {err.Add("Falta la hoja física de "+cierre.id);continue;}
-                var arr=p.rutas.Single(r=>r.id==cierre.entrada).puntos;
-                var puntos=arr.Select(t=>t.mundo).ToArray();
-                int mejor=0;float distancia=float.MaxValue;
-                for(int i=1;i<puntos.Length;i++)
+                // Medir perpendicularmente al plano donde cierra la hoja. La curva del sendero puede
+                // llegar en diagonal y chocar de lado con una hoja ya abierta junto a su jamba.
+                string pieza=cierre.id=="rastrillo" ? "Peine_Del_Rastrillo" : cierre.id=="atajo" ? "Hoja_Atajo_Izquierda" :
+                    cierre.id=="cadenas" ? "Hoja_Encadenada" : cierre.id=="discos" ? "Hoja_Del_Puente_Alto" :
+                    cierre.id=="torre" ? "Hoja_De_Nara" : "Porton_De_Raices";
+                var baseHoja=p.colocaciones.Single(v=>v.id==pieza);
+                var giro=Quaternion.Euler(0,baseHoja.giroY,0);
+                var centro=cierre.mundo;
+                if(cierre.id=="torre")
                 {
-                    var ab=Plano(puntos[i]-puntos[i-1]);var ap=Plano(cierre.mundo-puntos[i-1]);
-                    float fr=Mathf.Clamp01(Vector3.Dot(ap,ab)/Mathf.Max(.00001f,ab.sqrMagnitude));
-                    float d=(ap-ab*fr).sqrMagnitude;
-                    if(d<distancia){distancia=d;mejor=i;}
+                    var tam=p.piezas.Single(v=>v.id==pieza);
+                    centro=baseHoja.mundo+giro*new Vector3(tam.centroCajaLocal.x,0,tam.centroCajaLocal.z);
                 }
-                var eje=Plano(puntos[mejor]-puntos[mejor-1]).normalized;
+                var eje=giro*Vector3.forward;
                 var lateral=Vector3.Cross(Vector3.up,eje);
                 foreach(float signo in new[]{-.30f,0f,.30f})
                 {
                     intentos++;
-                    var q=cierre.mundo+lateral*(cierre.anchoLibre*signo)-eje*.91f;
-                    bool bloquea=Physics.CapsuleCastAll(q+Vector3.up*(cat.radius+.09f),q+Vector3.up*(cat.height-cat.radius),
-                        cat.radius,eje,1.82f,~0,QueryTriggerInteraction.Ignore).Any(h=>colliders.Contains(h.collider));
-                    if(bloquea)y++;else err.Add(cierre.id+" no cierra el paso en el carril "+signo);
+                    var q=centro+lateral*(cierre.anchoLibre*signo)-eje*.91f;
+                    var choque=Physics.CapsuleCastAll(q+Vector3.up*(cat.radius+.09f),q+Vector3.up*(cat.height-cat.radius),
+                        cat.radius,eje,1.82f,~0,QueryTriggerInteraction.Ignore).FirstOrDefault(h=>colliders.Contains(h.collider));
+                    bool bloquea=choque.collider!=null;
+                    bool debeBloquear=!enApertura || cierre.id=="gruta";
+                    if(bloquea==debeBloquear)y++;
+                    else err.Add(cierre.id+" "+(enApertura?"tras abrir":"al inicio")+
+                        (bloquea?" intercepta el carril ":" deja pasar por el carril ")+signo+(choque.collider?" · "+choque.collider.name+" en "+choque.point.ToString("F2"):""));
                 }
             }
-            reporte.AppendLine($"Bloqueo inicial por las hojas físicas: {y}/{intentos} cruces. Se restituyen todos sus colliders al acabar.");
+            reporte.AppendLine((enApertura ? "Con las cinco barreras abiertas por su movimiento real y la gruta cerrada: " :
+                "Con las seis barreras en su pose inicial: ")+$"{y}/{intentos} carriles previstos.");
         }
         static void Bordes(CumbresPlano p,Transform mundo,CharacterController cat,StringBuilder informe,List<string> err)
         {
