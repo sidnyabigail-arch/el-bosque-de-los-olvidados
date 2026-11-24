@@ -776,6 +776,181 @@
       "rgb": "53483d"
     },
     {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCal",
+      "rgb": "a4978d"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCaliz",
+      "rgb": "a87c65"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCanto",
+      "rgb": "aa98a7"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCara",
+      "rgb": "77707c"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCima",
+      "rgb": "998999"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaContorno",
+      "rgb": "585764"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaCorazon",
+      "rgb": "cc843f"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaGrieta",
+      "rgb": "585362"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaHoja",
+      "rgb": "68704d"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaHumedad",
+      "rgb": "58616a"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaLado",
+      "rgb": "686774"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaLiquen",
+      "rgb": "948b61"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaMarfil",
+      "rgb": "fff8e9"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaMica",
+      "rgb": "b3a1a2"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaMojada",
+      "rgb": "51545b"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaMusgo",
+      "rgb": "737454"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaNervio",
+      "rgb": "889058"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaPedunculo",
+      "rgb": "797a4d"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaPerla",
+      "rgb": "e7d9cd"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaPetalo",
+      "rgb": "faf2de"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaPolen",
+      "rgb": "f1b461"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaReves",
+      "rgb": "d0aaa3"
+    },
+    {
+      "kit": "Cumbres_Orilla",
+      "material": "CumOrillaYema",
+      "rgb": "d09a82"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoBajo",
+      "rgb": "5f7359"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoBroteSol",
+      "rgb": "c5b969"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoCorteza",
+      "rgb": "725143"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoCortezaSol",
+      "rgb": "997053"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoGrieta",
+      "rgb": "4f413c"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoLuz",
+      "rgb": "b8ad66"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoMaderaRota",
+      "rgb": "bb9371"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoNucleo",
+      "rgb": "415c54"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoOliva",
+      "rgb": "a3a064"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoRama",
+      "rgb": "72563c"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoVerde",
+      "rgb": "82885e"
+    },
+    {
+      "kit": "Cumbres_Pinar",
+      "material": "CumPinoYema",
+      "rgb": "b4ac62"
+    },
+    {
       "kit": "Cumbres_Puentes",
       "material": "CumArcoHumedo",
       "rgb": "787785"

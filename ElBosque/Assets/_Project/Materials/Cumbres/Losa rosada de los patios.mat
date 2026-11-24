@@ -24,7 +24,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 740a247e09a610d60a9570e478a43d07, type: 3}
+        m_Texture: {fileID: 2800000, guid: ae1ba30e6a24264f299372f694667b10, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -33,7 +33,7 @@ Material:
     - _HighlightBoost: 0
     - _LightWrap: 0.45
     - _MapObjectSpace: 0
-    - _MapScale: 0.64
+    - _MapScale: 0.58
     - _PatchStrength: 0
     - _ShadeSoftness: 0.015
     - _ShadeThreshold: 0.05
@@ -44,7 +44,7 @@ Material:
     - _WindStart: 0
     - _WindStrength: 0
     m_Colors:
-    - _BaseColor: {r: 0.9137255, g: 0.78431374, b: 0.7254902, a: 1}
+    - _BaseColor: {r: 0.89411765, g: 0.7882353, b: 0.7607843, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _PatchDark: {r: 0.8, g: 0.9, b: 0.82, a: 1}
     - _PatchLight: {r: 1.12, g: 1.07, b: 0.8, a: 1}

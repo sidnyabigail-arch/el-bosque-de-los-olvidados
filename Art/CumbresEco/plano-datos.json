@@ -4167,9 +4167,9 @@
       "id": "Raices_Del_Porton",
       "kit": "Vegetacion",
       "tamano": {
-        "x": 3.45,
-        "y": 3.51,
-        "z": 0.69
+        "x": 3.27,
+        "y": 4.2,
+        "z": 0.76
       },
       "giroY": 0.0,
       "triangulosMax": 2700,
@@ -4195,9 +4195,9 @@
       "tipoMarca": "pie_visible",
       "origen": "Origen en el centro de la cara inferior, con la silueta principal orientada hacia −Z.",
       "centroCajaLocal": {
-        "x": 0,
-        "y": 1.755,
-        "z": 0
+        "x": -0.025,
+        "y": 2.13,
+        "z": -0.495
       }
     },
     {
@@ -5935,6 +5935,161 @@
         "y": -0.89,
         "z": -0.0648
       }
+    },
+    {
+      "id": "Pino_Abanderado",
+      "kit": "Pinar",
+      "tamano": {
+        "x": 3.89,
+        "y": 6.76,
+        "z": 3.46
+      },
+      "giroY": -4,
+      "triangulosMax": 6400,
+      "materiales": [
+        "Corteza",
+        "AciculaVerde",
+        "AciculaSol",
+        "AciculaFria"
+      ],
+      "montaje": "Pino individual editable. Origen en el eje del tronco directamente sobre roca o tierra; frente local −Z, ramas más largas hacia +X local.",
+      "pintura": {
+        "archivo": "det-Pino_Abanderado.jpg",
+        "x": 2,
+        "y": 565,
+        "ancho": 137,
+        "alto": 258,
+        "marca": {
+          "x": 69,
+          "y": 817
+        }
+      },
+      "rasgos": "Tronco a pie entero con arranque calzado en roca, guía un poco contra el viento, tres grandes brazos a sotavento, penachos superiores menores y extremos de acículas desflecados. La franja izquierda del recorte incluye el pino vecino.",
+      "sector": "oeste",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible_de_tronco",
+      "origen": "Centro del pie del tronco, +Y vertical. El crecimiento natural de la copa conserva sus desequilibrios.",
+      "centroCajaLocal": {
+        "x": 0.385,
+        "y": 3.38,
+        "z": 0.06
+      }
+    },
+    {
+      "id": "Pino_Joven",
+      "kit": "Pinar",
+      "tamano": {
+        "x": 2.02,
+        "y": 2.94,
+        "z": 1.68
+      },
+      "giroY": 9,
+      "triangulosMax": 3200,
+      "materiales": [
+        "Corteza",
+        "AciculaVerde",
+        "AciculaSol",
+        "AciculaFria"
+      ],
+      "montaje": "Un solo árbol, situar en un claro entre pinos mayores. Origen en el centro de los contrafuertes de raíz y sotobosque libre bajo la copa.",
+      "pintura": {
+        "archivo": "det-Pino_Joven.jpg",
+        "x": 991,
+        "y": 777,
+        "ancho": 91,
+        "alto": 126,
+        "marca": {
+          "x": 1035,
+          "y": 896
+        }
+      },
+      "rasgos": "Rebrote con fuste corto, tres verticilos escalonados y un brote terminal claro. Los abanicos exteriores toman la luz ocre y los paquetes de acículas interiores se vuelven verde azulado en sombra.",
+      "sector": "ruta_exterior",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible_de_tronco",
+      "origen": "Centro del pie del tronco, +Y vertical. El crecimiento natural de la copa conserva sus desequilibrios.",
+      "centroCajaLocal": {
+        "x": 0.09,
+        "y": 1.47,
+        "z": -0.025
+      }
+    },
+    {
+      "id": "Piedra_De_Poza",
+      "kit": "Orilla",
+      "tamano": {
+        "x": 1.92,
+        "y": 1.58,
+        "z": 1.45
+      },
+      "giroY": -5,
+      "triangulosMax": 1500,
+      "materiales": [
+        "CumOrillaCara",
+        "CumOrillaMojada",
+        "CumOrillaCal",
+        "CumOrillaMusgo"
+      ],
+      "montaje": "Asentar el vientre 0,12–0,18 m bajo la lámina: el ribete de cal discontinuo sigue a altura constante sobre la cara mojada. Independiente de la espuma.",
+      "pintura": {
+        "archivo": "det-Piedra_De_Poza.jpg",
+        "x": 919,
+        "y": 710,
+        "ancho": 59,
+        "alto": 54,
+        "marca": {
+          "x": 947,
+          "y": 761
+        }
+      },
+      "rasgos": "Granito compacto lavado de cima inclinada violeta grisácea, hombro erosionado a la izquierda, muesca en punta en la esquina delantera, plano de fractura y patina ocre gris bajo el borde. La espuma del propio cauce bordea el pie.",
+      "sector": "cauce",
+      "pivote": "centro_de_base",
+      "tipoMarca": "centro_del_apoyo_sumergido",
+      "origen": "X transversal, Y altura y frente local −Z. Centro de la base de la pieza sobre su soporte.",
+      "centroCajaLocal": {
+        "x": -0.03,
+        "y": 0.79,
+        "z": 0.035
+      }
+    },
+    {
+      "id": "Saxifraga_Blanca",
+      "kit": "Orilla",
+      "tamano": {
+        "x": 1.3,
+        "y": 0.88,
+        "z": 0.6
+      },
+      "giroY": 0,
+      "triangulosMax": 4000,
+      "materiales": [
+        "CumOrillaHoja",
+        "CumOrillaPetalo",
+        "CumOrillaYema"
+      ],
+      "montaje": "Alinear el eje X local con una grieta de roca y posar las tres rosetas sobre el mismo suelo. Los tallos cortos y las cabezuelas abiertas en distintas direcciones tienen espesor y revés.",
+      "pintura": {
+        "archivo": "det-Saxifraga_Blanca.jpg",
+        "x": 265,
+        "y": 944,
+        "ancho": 73,
+        "alto": 51,
+        "marca": {
+          "x": 300,
+          "y": 990
+        }
+      },
+      "rasgos": "Mata de saxífraga en grieta, cabezuela principal de cinco pétalos marfil abierta hacia el cielo, otras flores a ambos lados a distintas alturas, un centro anaranjado y yemas ocre rosadas sobre rosetas verdes de hojas carnosas.",
+      "sector": "cornisa_baja",
+      "pivote": "centro_de_base",
+      "tipoMarca": "centro_de_rosetas_en_grieta",
+      "origen": "X transversal, Y altura y frente local −Z. Centro de la base de la pieza sobre su soporte.",
+      "centroCajaLocal": {
+        "x": 0.01,
+        "y": 0.44,
+        "z": -0.005
+      }
     }
   ],
   "colocaciones": [
@@ -7239,13 +7394,13 @@
       "pieza": "Campana_De_La_Torre",
       "tipo": "modelo",
       "pintura": {
-        "x": 1218.201,
-        "y": 149.472
+        "x": 1200.969,
+        "y": 153.732
       },
       "mundo": {
-        "x": 25.063,
+        "x": 24.2366,
         "y": 9.806,
-        "z": 34.3867
+        "z": 33.5595
       },
       "giroY": 30.0,
       "marcaFuente": {
@@ -12696,18 +12851,19 @@
         "y": 857
       },
       "marcaSitio": {
-        "x": 1184,
-        "y": 857
+        "x": 1269.4407,
+        "y": 900.4782
       },
       "pintura": {
-        "x": 1184,
-        "y": 857
+        "x": 1269.4407,
+        "y": 900.4782
       },
       "mundo": {
-        "x": 17.5547,
+        "x": 19.39,
         "y": 0.4,
-        "z": -9.6402
-      }
+        "z": -12.13
+      },
+      "montaje": "Desplazado a la ladera sureste. Su eje deja 3,14 m hasta el de R14 y 1,57 m hasta el poste meridional más cercano."
     },
     {
       "id": "Pared_Del_Glifo",
@@ -12876,6 +13032,102 @@
         "y": 736
       },
       "sector": "baja"
+    },
+    {
+      "id": "Pino_Abanderado",
+      "pieza": "Pino_Abanderado",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 69,
+        "y": 817
+      },
+      "mundo": {
+        "x": -12.4753,
+        "y": 0.25,
+        "z": -6.8553
+      },
+      "giroY": -4,
+      "marcaFuente": {
+        "x": 69,
+        "y": 817
+      },
+      "marcaSitio": {
+        "x": 69,
+        "y": 817
+      },
+      "sector": "oeste"
+    },
+    {
+      "id": "Pino_Joven",
+      "pieza": "Pino_Joven",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 1035,
+        "y": 896
+      },
+      "mundo": {
+        "x": 13.4407,
+        "y": 0.34,
+        "z": -11.75
+      },
+      "giroY": 9,
+      "marcaFuente": {
+        "x": 1035,
+        "y": 896
+      },
+      "marcaSitio": {
+        "x": 1035,
+        "y": 896
+      },
+      "sector": "ruta_exterior"
+    },
+    {
+      "id": "Piedra_De_Poza",
+      "pieza": "Piedra_De_Poza",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 947,
+        "y": 761
+      },
+      "mundo": {
+        "x": 12.749,
+        "y": -7.05,
+        "z": 14.4847
+      },
+      "giroY": -5,
+      "marcaFuente": {
+        "x": 947,
+        "y": 761
+      },
+      "marcaSitio": {
+        "x": 947,
+        "y": 761
+      },
+      "sector": "cauce"
+    },
+    {
+      "id": "Saxifraga_Blanca",
+      "pieza": "Saxifraga_Blanca",
+      "tipo": "modelo",
+      "pintura": {
+        "x": 300,
+        "y": 990
+      },
+      "mundo": {
+        "x": -4.7414,
+        "y": 0.03,
+        "z": -16.0375
+      },
+      "giroY": 0,
+      "marcaFuente": {
+        "x": 300,
+        "y": 990
+      },
+      "marcaSitio": {
+        "x": 300,
+        "y": 990
+      },
+      "sector": "cornisa_baja"
     }
   ],
   "cauce": [

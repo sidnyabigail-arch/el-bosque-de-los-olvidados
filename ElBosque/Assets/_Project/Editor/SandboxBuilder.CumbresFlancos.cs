@@ -33,6 +33,58 @@ namespace ElBosque.EditorTools
                     }
                 }
             }
+            // Al unirse dos caminos en ángulo, el extremo recto de sus rampas puede dejar una
+            // esquina sin tierra debajo. Cada encuentro tiene embocaduras sólo hacia suelo existente.
+            void Descanso(string nombre,Vector3 centro,float radio)
+            {
+                var forma=new CumbresCaras(1);
+                centro.y-=.035f;
+                const int n=20;
+                Vector3 Radio(float fase)=>new Vector3(Mathf.Cos(2*Mathf.PI*fase/n),0,Mathf.Sin(2*Mathf.PI*fase/n));
+                bool Continuacion(Vector3 p)
+                {
+                    foreach(var patio in plano.terrazas)
+                        if(Mathf.Abs(patio.cota-p.y)<.30f && CumbresDentro(p,patio.puntos))return true;
+                    foreach(var r in plano.rutas)
+                        for(int i=1;i<r.puntos.Length;i++)
+                            if(CumbresSegmento(p,r.puntos[i-1].mundo,r.puntos[i].mundo,out var q)<r.ancho*.5f+.12f && Mathf.Abs(q.y-p.y)<.30f)return true;
+                    return false;
+                }
+                for(int i=0;i<n;i++)
+                {
+                    var p=centro+Radio(i)*radio;var q=centro+Radio(i+1)*radio;
+                    forma.Tri(0,centro,q,p);forma.Quad(0,p,q,q-Vector3.up*.65f,p-Vector3.up*.65f);
+                    var borde=centro+Radio(i+.5f)*(radio+.18f);
+                    if(!Continuacion(borde))Muro(nombre+" · borde "+(i+1),p,q);
+                }
+                var material=CumbresMat("Tierra ocre del camino","c5ae84",Root+"/Art/Textures/Sumergida/Tierra huerto.png",.53f);
+                forma.Instalar("Cumbres_Encuentro_"+nombre,grupo,new[]{material},true);
+            }
+            Vector3 Ruta(string id,int i)=>plano.rutas.Single(r=>r.id==id).puntos[i].mundo;
+            Descanso("Umbral de llegada",Ruta("r01",0),1.36f);
+            Descanso("Giro al primer patio",Ruta("r02",0),1.14f);
+            Descanso("Rellano del atajo",Ruta("r12",11),1.04f);
+            Descanso("Arranque de la grada alta",Ruta("r09",0),1.18f);
+            // El antepecho del patio medio describe un arco más amplio que la terraza en su
+            // último paño. La banqueta de piedra rellena hasta la cara del pasamanos y apoya su pilar.
+            var pilares=plano.colocaciones.Where(c=>c.id.StartsWith("media_frente_este_p",StringComparison.Ordinal)).OrderBy(c=>c.id).ToArray();
+            var banqueta=new CumbresCaras(2);
+            for(int i=1;i<pilares.Length;i++)
+            {
+                var a=pilares[i-1].mundo-Vector3.up*.022f;var b=pilares[i].mundo-Vector3.up*.022f;
+                var dentro=Vector3.left*1.2f;
+                banqueta.Tapa(0,a+dentro,a,b,b+dentro);
+                banqueta.Quad(1,b,a,a-Vector3.up*.78f,b-Vector3.up*.78f);
+            }
+            var posteFinal=pilares[pilares.Length-1].mundo;
+            var encastre=new Vector3(6.06f,posteFinal.y,20.53f);
+            var f=posteFinal-Vector3.up*.022f;var e=encastre-Vector3.up*.022f;
+            banqueta.Tapa(0,f+Vector3.left*1.2f,f,e,e+Vector3.left*.5f);
+            banqueta.Quad(1,e,f,f-Vector3.up*.78f,e-Vector3.up*.78f);
+            var piedraPatio=CumbresMat("Losa rosada de los patios","e9c8b9",Root+"/Art/Textures/Sumergida/Adoquin.png",.64f);
+            var sillar=CumbresMat("Sillar del muro de contención","c9ada6",Root+"/Art/Textures/Sumergida/Sillar claro.png",.62f);
+            banqueta.Instalar("Cumbres_Banqueta_Del_Patio_Medio",grupo,new[]{piedraPatio,sillar},true);
+            Muro("Patio medio · cierre desde el último poste hasta la cornisa",posteFinal,encastre);
             Vector3 Punto(string id,float x,float z)
             {
                 var pie=plano.cierres.Single(c=>c.id==id).mundo;

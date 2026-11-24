@@ -1,0 +1,11 @@
+OK baja 1/3 · Círculo con ondas · pitch 1.00000
+OK baja 2/3 · Tres líneas de agua · pitch 1.12246
+OK baja 3/3 · Brote · pitch 1.25992
+OK media 1/3 · Espiral · pitch 1.00000
+OK media 2/3 · Brote · pitch 0.94387
+OK media 3/3 · Tres líneas de agua · pitch 0.84090
+OK alta 1/4 · Tres líneas de agua · pitch 0.62996
+OK alta 2/4 · Gota · pitch 0.84090
+OK alta 3/4 · Sol · pitch 0.94387
+OK alta 4/4 · Doble arco · pitch 1.12246
+OK 10/10 notas, 3 bronces, 0 escrituras de partida.

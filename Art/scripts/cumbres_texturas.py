@@ -102,6 +102,19 @@ def senda():
         x,y=rng.randrange(N),rng.randrange(N)
         rotura(p,rng,x,y,rng.uniform(3,22),rng.uniform(1.5,7),rng.uniform(-.55,.53),
                matiz((229,215,198),rng.choice((-8,-4,5,10))))
+    # Piedra plana emergiendo de la tierra; losas de 18–38 cm junto a las piedritas.
+    for j in range(26):
+        x,y=rng.randrange(N),rng.randrange(N)
+        w,h=rng.uniform(37,91),rng.uniform(15,43)
+        tono=matiz((213,202,200),rng.randint(-11,11),rng.randint(-3,4))
+        pol=[(x,y+h*.19),(x+w*.17,y-h*.30),(x+w*.64,y-h*.43),(x+w*.89,y-h*.23),
+             (x+w,y+h*.11),(x+w*.83,y+h*.50),(x+w*.35,y+h*.57),(x+w*.13,y+h*.39)]
+        p.forma([(a+1.6,b+2.3) for a,b in pol],(175,158,151))
+        p.forma(pol,tono)
+        p.forma(pol[1:4],matiz(tono,20),2)
+        for k in range(4):
+            rotura(p,rng,x+w*rng.uniform(.18,.57),y+h*rng.uniform(-.13,.27),
+                   w*rng.uniform(.09,.24),h*.09,-.28,matiz(tono,rng.choice((-6,8))))
     for j in range(76):
         x,y=rng.randrange(N),rng.randrange(N)
         w,h=rng.uniform(4,19),rng.uniform(2,8)

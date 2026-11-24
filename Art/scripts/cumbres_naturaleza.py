@@ -98,7 +98,6 @@ def arbol_dorado():
 def bloque_roca(p,rng,centro,w,h,d,matA="CumRoca"):
     cx,cy,cz=centro; n=7
     ang=rng.random()*math.tau
-    vers=[]
     anillos=[]
     offsetx=w*rng.uniform(-.18,.25);offsetz=d*rng.uniform(-.11,.15)
     forma=[rng.uniform(.75,1.03) for i in range(n)]
@@ -111,16 +110,19 @@ def bloque_roca(p,rng,centro,w,h,d,matA="CumRoca"):
             py=y*h + ((i%3)-1)*h*(.035 if nivel else 0)
             anillo.append((cx+fx+offsetx*y+w*.15*y,cy+py+fx*.26*y,cz+fz+offsetz*y))
         anillos.append(anillo)
-    mats=(matA,"CumRocaCara","CumRocaFalla","CumRocaLuz")
+    nucleo=(cx+offsetx*.30,cy+h*.22,cz+offsetz*.30)
     for i in range(n):
         j=(i+1)%n
         for l in range(3):
             v=[anillos[l][i],anillos[l][j],anillos[l+1][j],anillos[l+1][i]]
-            mat=mats[(i+(1 if l==1 else 0))%4]
-            if l==2 and i%3==1:mat="CumRocaLuz"
-            p.mesh(v,[[0,2,3],[0,1,2]],mat,recalc=False)
+            # Una veta recorre la misma laja en altura, incluso donde bisela.
+            # El núcleo bajo redondea el canto erosionado sin borrar la silueta rota.
+            exposicion=math.cos(ang+math.tau*(i+.5)/n-.65)
+            mat="CumRocaCara" if exposicion<-.42 else matA
+            if l==2 and exposicion>.58:mat="CumRocaLuz"
+            p.mesh(v,[[0,2,3],[0,1,2]],mat,recalc=False,normal_center=nucleo,normal_up=.22)
         v=[(cx+offsetx+w*.15,cy+h*1.026,cz+offsetz),anillos[3][j],anillos[3][i]]
-        p.mesh(v,[[0,2,1]],"CumRocaLuz" if i%3 else matA,recalc=False)
+        p.mesh(v,[[0,2,1]],"CumRocaLuz",recalc=False)
     return (cx+offsetx+w*.15,cy+h*1.026,cz+offsetz)
 
 def rocas(nombre,seed,w,h,d,muro=False):
@@ -155,39 +157,77 @@ def rocas(nombre,seed,w,h,d,muro=False):
 
 def raices_grada():
     p=piece("Raices_En_La_Grada")
-    for j in range(3):
-        pts=[]
-        for i in range(6):
-            t=i/5;z=-.82+t*1.64
-            pts.append((.074*math.sin(t*6.0+j*2)+.043*(j-1),.065+.25*math.sin(t*math.pi)**2+.022*j,z))
-        radio=.058-j*.009
-        tubo(p,pts,[radio*.42,radio*.88,radio,radio*.86,radio*.62,radio*.18],
-             "CumRaizHueso" if j!=1 else "CumRaizSombra",pasos=3,segmentos=7)
-        idx=2+j%2;x,y,z=pts[idx]
-        tubo(p,[(x,y,z),(x+.07,y*.6,z+.14),(x+.14,.02,z+.32)], [.035,.021,.005],
-             "CumRaizSol",pasos=2,segmentos=5)
+    # Ambos extremos tienen el mismo eje y diámetro. Dos módulos consecutivos forman
+    # una raíz continua sobre las juntas de los peldaños incluso desde su cara trasera.
+    eje=[(0,.088,-.82),(-.02,.092,-.58),(-.065,.100,-.30),
+         (-.023,.156,-.07),(.052,.124,.20),(.042,.097,.51),(0,.088,.82)]
+    tubo(p,eje,[.083,.085,.088,.100,.091,.081,.083],"CumRaizHueso",pasos=3,segmentos=8)
+    tubo(p,[(-.034,.101,-.74),(-.093,.109,-.51),(-.101,.19,-.31),
+            (-.060,.263,-.08),(.021,.20,.08),(.036,.143,.26)],
+         [.029,.042,.060,.049,.034,.016],"CumRaizSombra",pasos=3,segmentos=6)
+    # Los dedos se separan a distintas cotas. Uno asciende por el canto, el otro
+    # se aplasta contra la losa; las puntas no se repiten como una trenza simétrica.
+    tubo(p,[(-.052,.117,-.32),(-.105,.177,-.18),(-.125,.27,-.045),
+            (-.153,.352,.055),(-.167,.41,.17)],
+         [.066,.054,.042,.025,.005],"CumRaizSol",pasos=2,segmentos=7)
+    tubo(p,[(.019,.148,.04),(.084,.103,.11),(.124,.064,.20),
+            (.153,.044,.32),(.179,.020,.48)],
+         [.065,.051,.038,.024,.005],"CumRaizHueso",pasos=2,segmentos=6)
+    tubo(p,[(.091,.088,.14),(.120,.132,.22),(.161,.161,.33)],
+         [.031,.018,.003],"CumRaizSol",pasos=2,segmentos=5)
 
 def raices_puerta():
     p=piece("Raices_Del_Porton")
-    for j in range(6):
-        sign=1 if j%2 else -1
-        a=1.50-j*.10
-        pts=[(sign*(.23+j*.16),3.42,.11), (sign*(.33+j*.14),2.87,.05),
-             (sign*(a-.28),2.25,-.11), (sign*(1.30-j*.12),1.49,-.17),
-             (sign*(.97-j*.15),.82,-.16), (sign*(.20+j*.18),.04,-.22)]
-        tubo(p,pts,[.10,.115,.10,.089,.067,.024],("CumRaizHueso","CumRaizSol","CumRaizSombra")[j%3],pasos=3,segmentos=7)
-        for k in (2,4):
-            x,y,z=pts[k]
-            final_x=sign*(1.58-.06*j) if k==2 else -sign*.25
-            tubo(p,[(x,y,z),(x+sign*.09,y-.21,z-.04),((x+final_x)*.5,y-.55,z+.04),(final_x,max(.035,y-1.0),-.17)],
-                 [.06,.04,.028,.009],"CumRaizSol" if j%2 else "CumRaizHueso",pasos=2,segmentos=5)
-    for dir in (-1,1):
-        tubo(p,[(.86*dir,3.05,.02),(.69*dir,2.54,-.09),(.18*dir,2.16,-.23),
-                (-.28*dir,1.74,-.21),(-.18*dir,1.06,-.15),(.59*dir,.12,-.21)],
-             [.07,.083,.064,.062,.04,.012],"CumRaizHueso",pasos=2,segmentos=6)
-    # Raíz longitudinal que une dos horquillas en la parte baja del umbral.
-    tubo(p,[(-1.49,.075,-.16),(-.82,.13,-.26),(-.34,.10,-.19),(.76,.045,-.13)],
-         [.037,.075,.059,.013],"CumRaizHueso",pasos=4,segmentos=6)
+    hueso,sol,sombra="CumRaizHueso","CumRaizSol","CumRaizSombra"
+    # El eje del portón dista 33 cm del origen de la raíz en Z. La vara madre
+    # atraviesa el intradós de la clave (Y=4,09); los dos hombros entran en sus dovelas.
+    # Se conservan las puntas sobre la losa, delante de las tablas del cierre.
+    def ramal(puntos,radios,material,segmentos=7,pasos=2):
+        tubo(p,puntos,radios,material,pasos=pasos,segmentos=segmentos)
+
+    ramal([(.04,4.22,-.57),(.04,3.96,-.56),(.05,3.62,-.53),
+           (-.04,3.24,-.49),(-.33,2.86,-.43),(-.69,2.49,-.37),
+           (-.99,2.06,-.33),(-1.13,1.47,-.27),(-1.03,.91,-.22),
+           (-.92,.30,-.21),(-.92,.04,-.22)],
+          [.304,.300,.269,.232,.195,.161,.124,.104,.084,.056,.024],hueso,9,3)
+    ramal([(.065,3.69,-.52),(.14,3.35,-.49),(.43,2.96,-.45),
+           (.81,2.55,-.40),(1.12,2.01,-.35),(1.24,1.46,-.31),
+           (1.05,.99,-.25),(.85,.49,-.22),(.74,.04,-.22)],
+          [.204,.208,.186,.150,.126,.101,.084,.054,.020],hueso,8,3)
+    # Bifurcación central. Las dos hebras nacen en cámbium común y por delante de las tablas.
+    ramal([(-.34,2.85,-.43),(-.39,2.51,-.37),(-.28,2.12,-.33),
+           (-.17,1.80,-.34),(-.26,1.38,-.33),(-.23,.78,-.27),(-.2,.04,-.22)],
+          [.124,.117,.104,.101,.091,.078,.025],sol)
+    ramal([(.76,2.60,-.39),(.74,2.17,-.34),(.56,1.81,-.29),
+           (.24,1.55,-.26),(-.11,1.23,-.27),(-.34,.89,-.29),(-.56,.04,-.22)],
+          [.103,.096,.086,.076,.067,.056,.022],sombra)
+    # Las ramas finas exteriores salen de juntas distintas y se enlazan con los troncos principales.
+    ramal([(-1.24,3.64,-.61),(-1.08,3.45,-.54),(-.84,3.37,-.43),
+           (-.62,3.24,-.36),(-.65,2.98,-.30),(-.69,2.49,-.37)],
+          [.10,.094,.078,.065,.054,.041],sombra)
+    ramal([(1.12,3.72,-.62),(1.06,3.49,-.50),(.82,3.31,-.44),
+           (.68,3.11,-.40),(.65,2.87,-.36),(.81,2.55,-.40)],
+          [.085,.080,.073,.060,.055,.042],sol)
+    # Las ramificaciones de los márgenes quiebran el perfil del abanico a tres alturas.
+    ramal([(-.65,2.52,-.37),(-1.08,2.38,-.32),(-1.40,2.25,-.28),
+           (-1.60,2.02,-.21),(-1.65,1.78,-.15)],[.104,.081,.060,.035,.009],sol,6)
+    ramal([(.37,3.06,-.45),(.76,2.93,-.35),(1.08,2.70,-.30),
+           (1.47,2.45,-.26),(1.60,2.17,-.18)],[.105,.093,.077,.043,.013],hueso,7)
+    for lado,pie_externo,pie_interno in ((-1,1.57,.59),(1,1.52,1.10)):
+        ramal([(lado*1.15,1.65,-.29),(lado*1.35,1.38,-.29),
+               (lado*1.50,1.07,-.26),(lado*1.45,.52,-.24),(lado*pie_externo,.06,-.22)],
+              [.095,.079,.062,.037,.015],hueso,6)
+        ramal([(lado*1.41,.98,-.26),(lado*1.32,.56,-.27),
+               (lado*1.19,.21,-.28),(lado*pie_interno,.04,-.22)],
+              [.056,.043,.034,.012],sol,6)
+    ramal([(-.22,.68,-.27),(-.10,.46,-.31),(.06,.21,-.29),(.38,.04,-.22)],
+          [.067,.049,.034,.012],hueso,6)
+    ramal([(-.34,.88,-.29),(-.63,.60,-.30),(-.78,.28,-.25),(-1.10,.04,-.22)],
+          [.055,.042,.027,.008],sombra,6)
+    ramal([(.76,1.76,-.26),(.63,1.46,-.28),(.57,1.18,-.27),(.44,.99,-.24)],
+          [.054,.041,.027,.007],sol,5)
+    ramal([(-1.49,.075,-.16),(-.82,.13,-.26),(-.34,.10,-.19),(.76,.045,-.13)],
+          [.037,.075,.059,.013],hueso,6,3)
 
 def maceta():
     p=piece("Maceta_De_Altura")

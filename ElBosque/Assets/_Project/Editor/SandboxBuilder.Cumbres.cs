@@ -80,6 +80,13 @@ namespace ElBosque.EditorTools
                 if (SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Guarda los cambios de " + SceneManager.GetSceneAt(i).name);
             var plano = CumbresLeerPlano();
             CumbresCarpeta(CumbresRelieve); CumbresCarpeta(CumbresMateriales);
+            var modelos=final?CuCargaModelos():null;
+            if(final) {
+                foreach(var sitio in plano.colocaciones)
+                    if(sitio.pieza!="Cumbre_Nevada" && sitio.pieza!="Cascada_De_Cabecera" &&
+                       sitio.pieza!="Cascada_Bajo_Puente" && !modelos.ContainsKey(sitio.pieza))
+                        throw new InvalidDataException("Falta integrar "+sitio.pieza+" para "+sitio.id+".");
+            }
             var escena = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             Ids="cumbres"; channels.Clear(); placedTrees.Clear();
             var mundo = new GameObject("Mundo").transform;
@@ -102,7 +109,7 @@ namespace ElBosque.EditorTools
             vista.transform.SetPositionAndRotation(CumbresReview.PosicionConcepto,Quaternion.identity);
             CumbresSuelo(mundo,plano,final);
             CumbresEntorno(mundo,plano);
-            CumbresMontarArte(mundo,plano,final,gato);
+            CumbresMontarArte(mundo,plano,final,gato,modelos);
             Group(final ? "Estado con piezas" : "Estado de trazado", mundo);
             AssetDatabase.SaveAssets();
             if (!EditorSceneManager.SaveScene(escena,CumbresEscena)) throw new IOException("No se pudo guardar "+CumbresEscena);
@@ -121,7 +128,7 @@ namespace ElBosque.EditorTools
             RenderSettings.fogStartDistance=137; RenderSettings.fogEndDistance=280;
             RenderSettings.fogColor=CumbresColor("afb1c9");
             var sol=Group("Sol de la ladera",mundo).gameObject.AddComponent<Light>();
-            sol.type=LightType.Directional; sol.color=CumbresColor("fff1df"); sol.intensity=1.04f;
+            sol.type=LightType.Directional; sol.color=CumbresColor("fff1df"); sol.intensity=.94f;
             sol.transform.rotation=Quaternion.LookRotation(new Vector3(-.45f,-.89f,-.06f),Vector3.up);
             sol.shadows=LightShadows.Soft; sol.shadowStrength=.64f; sol.shadowBias=.045f;
             sol.GetUniversalAdditionalLightData(); RenderSettings.sun=sol;

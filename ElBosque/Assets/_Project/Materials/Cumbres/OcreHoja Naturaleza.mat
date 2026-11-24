@@ -39,10 +39,10 @@ Material:
     - _ShadeThreshold: 0.05
     - _TileShuffle: 0
     - _WindCeiling: 1000
-    - _WindHeight: 1
+    - _WindHeight: 1.08
     - _WindRadius: 1000
-    - _WindStart: 0
-    - _WindStrength: 0
+    - _WindStart: 0.06
+    - _WindStrength: 0.014
     m_Colors:
     - _BaseColor: {r: 0.8392157, g: 0.6, b: 0.26666668, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}

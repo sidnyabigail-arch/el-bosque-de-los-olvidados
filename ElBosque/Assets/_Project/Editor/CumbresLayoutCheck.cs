@@ -74,7 +74,7 @@ namespace ElBosque.EditorTools
                 {
                     puertas=new PoseHojas(mundo);
                     Cierres(plano,mundo,guardados,reporte,err,cat,false);
-                    CumbresAccesosCheck.Revisar(plano,cat,mundo,reporte,err,puertas.Abrir);
+                    CumbresAccesosCheck.Revisar(plano,control,mundo,reporte,err,puertas.Abrir);
                     puertas.Abrir(true);
                     Cierres(plano,mundo,guardados,reporte,err,cat,true);
                 }

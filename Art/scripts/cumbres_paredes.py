@@ -8,12 +8,202 @@ from pathlib import Path
 from kit_formas import Vector, piece
 
 
+def esquisto_de_poniente(p, ficha, sitios, rng):
+    """Afloramiento foliado: diaclasas oblicuas, flancos de erosión y diez huellas planas para los herrajes."""
+    from mathutils.geometry import delaunay_2d_cdt
+
+    frente=ficha["fachada"]["zLocal"]
+    perfil=[(v["xLocal"],v["yLocal"]) for v in ficha["fachada"]["coronacion"]]
+    apoyos=[(v["x"],v["y"]) for t in ficha["fachada"]["apoyos"] for v in t["mensulasLocal"]]
+    # El corte superior sigue las cotas medidas. Los extremos se vuelven ladera y la raíz baja bajo la tierra.
+    borde=[(-4.34,-4.55),(-3.72,-5.37),(-2.21,-5.65),(-.85,-5.38),(.36,-5.73),
+           (1.67,-5.52),(3.03,-5.26),(3.98,-4.53),(4.35,-3.53),(4.16,-2.22),
+           (4.33,-1.25),(4.39,-.45),(4.18,.42),(4.45,1.38),(4.44,2.26)]
+    borde+=list(reversed(perfil))
+    borde += [(-4.49,4.22),(-4.14,3.51),(-4.44,2.80),(-4.30,1.99),
+              (-4.45,.84),(-4.11,-.03),(-4.27,-.84),(-4.34,-1.97),(-4.56,-3.26)]
+    xy=[Vector(t) for t in borde]
+    def dentro(x,y):
+        return sum(1 for (a,b),(c,d) in zip(borde,borde[1:]+borde[:1])
+                   if (b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a)%2==1
+    fallas=(-4.5,-3.07,-1.91,-.55,1.13,2.87,4.42)
+    def diaclasa(c,k,y):
+        return (c+.184*y+.12*math.sin(.57*y+1.21*k)+.12*math.sin(.87*y+.37*c)
+                +.14*math.tanh((y-1.12+.13*c)*3.1))
+    def afloran(v):
+        """Cada banda nace en la raíz y se disloca al cruzar la segunda fractura."""
+        x,y=v
+        dist,k=min((abs(x-diaclasa(c,k,y)),k) for k,c in enumerate(fallas))
+        eje=x-.184*y-.105*math.sin(.80*y+.35*x)-.13*math.tanh((y-1.12+.13*x)*3.1)
+        # Algunas juntas mueren en una veta y reaparecen más arriba; no hay surcos paralelos de extremo a extremo.
+        continuidad=.63+.37*math.tanh(1.85*math.sin(.58*y+.91*k))
+        hendidura=continuidad*math.exp(-(dist/(.16+.027*math.sin(1.01*k)))**2)
+        junta_horizontal=math.exp(-((y-1.12+.13*x)/.11)**2)*.12
+        retorno_lateral=.64*max(0,(abs(x)-3.64)/.83)**1.3
+        precorte=frente-.13+.35*hendidura+junta_horizontal+retorno_lateral
+        precorte+=.215*math.sin(2.12*eje+.47)+.096*math.cos(y*1.72+x*.53)
+        if y < -2.4:precorte-=.29*min(1,(-y-2.4)/2.1)
+        cerca=min(math.hypot(x-ax,y-ay) for ax,ay in apoyos)
+        t=min(1,max(0,(cerca-.214)/.49));t=t*t*(3-2*t)
+        return frente+.012+(precorte-frente-.012)*t,hendidura
+    for j in range(14):
+        for i in range(13):
+            x=-4.28+(i+.44*(j%2)+rng.uniform(-.18,.18))*.691
+            y=-5.31+(j+rng.uniform(-.21,.21))*.77
+            if dentro(x,y):xy.append(Vector((x,y)))
+    # Muestras a ambos labios y en el fondo del surco. Así la falla existe en el volumen y al trasluz.
+    aristas=[]
+    for k,c in enumerate(fallas):
+        anterior={}
+        for j in range(12):
+            y=-5.0+(j+.18*k%1)*.82
+            for u in (-.15,0,.15):
+                x=diaclasa(c,k,y)+u
+                if not dentro(x,y):
+                    anterior.pop(u,None)
+                    continue
+                pos=Vector((x,y))
+                it=len(xy);xy.append(pos)
+                if u in anterior:
+                    ant=anterior[u];v0=xy[ant];paso=pos-v0
+                    def dist_herraje(a):
+                        h=Vector(a)-v0
+                        t=min(1,max(0,h.dot(paso)/paso.length_squared))
+                        return (h-paso*t).length
+                    if all(dist_herraje(a)>.29 for a in apoyos):aristas.append((ant,it))
+                anterior[u]=it
+    # Indicar al triangulador la huella plana real de cada ménsula. El centro y las cuatro esquinas
+    # comparten Z. El resto de cada laja puede entrar o salir con libertad.
+    L=len(borde)
+    caras_entrada=[tuple(range(L))]
+    for x,y in apoyos:
+        i=len(xy)
+        for dx,dy in ((-.148,-.120),(.148,-.120),(.148,.120),(-.148,.120),(0,0)):
+            xy.append(Vector((x+dx,y+dy)))
+        aristas.extend((i+j,i+(j+1)%4) for j in range(4))
+    uv,_,frentes,_,_,_=delaunay_2d_cdt(xy,aristas,caras_entrada,2,.00001)
+    v=[Vector((a,b,afloran((a,b))[0])) for a,b in uv]
+    indices=[];col=[];facetas=[]
+    def anade(vertices,mat):
+        indices.append(tuple(vertices));col.append(mat)
+    for celda in frentes:
+        for j in range(1,len(celda)-1):
+            cc=(celda[0],celda[j],celda[j+1])
+            a,b,c=[v[i] for i in cc];medio=(a+b+c)/3
+            normal=(b-a).cross(c-a).normalized()
+            if normal.z>0:normal.negate()
+            _,hendidura=afloran((medio.x,medio.y))
+            if hendidura>.67:mat="CumRocaFalla"
+            elif normal.x<-.39 or normal.y>.34:mat="CumRocaLuz" if math.sin(.85*medio.x-.46*medio.y)>.73 else "CumRoca"
+            elif normal.x>.45:mat="CumRocaCara"
+            else:mat="CumRoca" if math.cos(medio.x*2.28-medio.y*.43)>.18 else "CumRocaCara"
+            anade(cc,mat)
+            facetas.append((a,b,c,normal,medio))
+    borde_frontal=[min(range(len(uv)),key=lambda i:(uv[i]-Vector(q)).length_squared) for q in borde]
+    per=borde_frontal
+    origen=Vector((0,-.11,.10))
+    # Cuatro secciones sucesivamente más profundas rematan las hombreras y la caída posterior.
+    # Los planos se orientan conforme a su flanco y las crestas alcanzan el dorso del risco.
+    for capa,(fx,fy,dz) in enumerate(((1.017,.982,.51),(.975,.928,1.68),(.84,.816,3.13),(.61,.64,4.04))):
+        prof=[]
+        for i,(x,y) in enumerate(borde):
+            a=math.atan2(y,1.13*x)
+            ond=.045*math.cos(3*a+capa*.72)+.032*math.sin(5*a-capa*.42)
+            xx=x*(fx+ond)-.16*capa+.10*math.sin(2.3*a)
+            yy=y*(fy+.033*math.cos(3*a-capa*.9))-.19*capa
+            if y<-3:yy-=.25*capa
+            zz=frente+dz+.255*math.sin(2*a+capa*.47)+.226*math.cos(5*a-capa*.64)
+            prof.append(len(v));v.append(Vector((xx,yy,zz)))
+        for j in range(L):
+            h=(j+1)%L
+            quad=(per[j],per[h],prof[h],prof[j])
+            for cc in ((quad[0],quad[1],quad[3]),(quad[1],quad[2],quad[3])):
+                a,b,c=[v[i] for i in cc];m=(a+b+c)/3;n=(b-a).cross(c-a).normalized()
+                if n.dot(m-origen)<0:n.negate()
+                mat="CumRocaLuz" if n.y>.48 and math.cos(j*.73+capa)>.04 else "CumRocaFalla" if n.y<-.33 else "CumRocaCara" if n.x>.38 else "CumRoca"
+                anade(cc,mat);facetas.append((a,b,c,n,m))
+        per=prof
+    # Un dorso abombado con espinazos laterales. Cada diaclasa sale al hombro y se pierde por la ladera.
+    reverso=dict(zip(borde_frontal,per))
+    for i,(x,y) in enumerate(uv):
+        if i in reverso:continue
+        az=math.atan2(y,1.13*x);radio=min(1,max(abs(x)/4.50,abs(y+.24)/5.30))
+        ond=.045*math.cos(3*az+2.16)+.032*math.sin(5*az-1.26)
+        xx=x*(.61+ond)-.48+radio*.10*math.sin(2.3*az)
+        yy=y*(.64+.033*math.cos(3*az-2.7))-.57
+        if y<-3:yy-=.75
+        zz=frente+4.04+radio*(.255*math.sin(2*az+1.41)+.226*math.cos(5*az-1.92))
+        zz+=(1-radio)*(.96+.38*math.sin(.9*x-1.18*y))
+        reverso[i]=len(v);v.append(Vector((xx,yy,zz)))
+    for celda in frentes:
+        for j in range(1,len(celda)-1):
+            cc=tuple(reverso[i] for i in (celda[0],celda[j],celda[j+1]))
+            a,b,c=[v[i] for i in cc];m=(a+b+c)/3
+            anade(cc,"CumRocaCara" if math.cos(m.x*1.45-.69*m.y)>.47 else "CumRoca")
+    hechas=p.mesh([tuple(q) for q in v],indices,"CumRoca",smooth=True)
+    for face,mat in zip(hechas,col):face.material_index=p.slot(mat)
+    # Bajo las dos tablas oblicuas, una costilla de esquisto llega hasta la trasera real del
+    # puntal occidental. Su huella es estrecha para que permanezca visible el pliegue lateral.
+    ox,oy,oz=(sitios[ficha["id"]]["mundo"][k] for k in "xyz")
+    for registro in ficha["fachada"]["apoyos"]:
+        tabla=sitios[registro["tabla"]]
+        if tabla["pieza"]!="Plataforma_De_Eco":continue
+        a=math.radians(tabla["giroY"]);m=tabla["mundo"]
+        # La placa vertical del FBX está a Z .438, mide .13 de fondo y se ancla a X ±.345 del ancho.
+        costado=-2.07*.345
+        xx=m["x"]-ox+costado*math.cos(a)+.503*math.sin(a)
+        yy=m["y"]-oy-.64*.57
+        zz=m["z"]-oz-costado*math.sin(a)+.503*math.cos(a)
+        canto=((-1,-.70),(-.72,-1),(.55,-.95),(1,-.62),(.91,.68),(.41,1),(-.61,.92),(-.98,.55))
+        perfiles=[];caras=[];tonos=[]
+        for largo,alto,espesor in ((.077,.317,.155),(.069,.284,.035),(.050,.254,-.012)):
+            perfiles += [(xx+u*largo,yy+w*alto,zz+espesor-u*largo*math.tan(a)) for u,w in canto]
+        for capa in range(2):
+            for i in range(8):
+                j=(i+1)%8;k0=capa*8
+                caras.append((k0+i,k0+j,k0+j+8,k0+i+8))
+                tonos.append("CumRocaCara" if i in (0,1,6,7) else "CumRoca")
+        caras.extend((tuple(range(7,-1,-1)),tuple(range(16,24))));tonos.extend(("CumRoca","CumRocaCara"))
+        cc=p.mesh(perfiles,caras,"CumRoca")
+        for f,mat in zip(cc,tonos):f.material_index=p.slot(mat)
+    # En varios hombros de la coronación hay pasto corto y florecillas asentadas en las grietas.
+    # Las repisas del reto permanecen libres. Se plantan en el propio triángulo inclinado de la roca.
+    cubiertas=[(a,b,c,n,m) for a,b,c,n,m in facetas if n.y>.61 and m.y>2.30 and (b-a).cross(c-a).length>.29]
+    rng.shuffle(cubiertas)
+    from kit_formas import brizna, elipsoide
+    for a,b,c,n,m in cubiertas[:14]:
+        for j in range(3):
+            u=rng.uniform(.12,.39);v2=rng.uniform(.16,.43);base=a+(b-a)*u+(c-a)*v2
+            g=rng.uniform(.045,.145)
+            az=rng.uniform(0,math.tau)
+            direccion=(.35*math.cos(az),1,.35*math.sin(az))
+            brizna(p,tuple(base),direccion,g,g*.145,"CumHojaFresca" if j==1 else "CumHoja",tuple(base-n*.08),arco=.21)
+        if rng.random()<.41:
+            base=m+n*.044
+            elipsoide(p,tuple(base),(.044,.037,.048),"CumFlor",subdiv=1,liso=False)
+    # Depósitos de mineral y costras de liquen sobre el plano exacto de la chapa. De lejos dejan
+    # una cara gris con luz cálida en los resaltes; de cerca, los depósitos tienen borde irregular.
+    for a,b,c,n,m in facetas:
+        area=(b-a).cross(c-a).length*.5
+        if area<.038 or n.y<-.25:continue
+        techo=m.y>2.15 and n.y>.27
+        mat=rng.choice(("CumHoja","CumLiquenOro","CumHojaFresca")) if techo else "CumCuarzo"
+        if rng.random()>(.91 if techo else .22):continue
+        punto=a*.38+b*.31+c*.31+n*.004
+        muesca=[punto+(a-punto)*.38,punto+(b-punto)*.23,punto+(c-punto)*.31]
+        if (muesca[1]-muesca[0]).cross(muesca[2]-muesca[0]).dot(n)>0:muesca.reverse()
+        p.mesh([tuple(q) for q in muesca],[(0,1,2)],mat,recalc=False)
+    return p
+
+
 def fachada_roca(nombre, semilla):
     fichas = json.loads((Path(__file__).resolve().parents[1] / "CumbresEco/plano-datos.json").read_text())
     ficha = next(f for f in fichas["piezas"] if f["id"] == nombre)
     f = ficha["fachada"]
     rng = random.Random(semilla)
     p = piece(nombre)
+    if nombre == "Pared_De_Escalada":
+        return esquisto_de_poniente(p, ficha, {s["id"]:s for s in fichas["colocaciones"]}, rng)
     perfil = f["coronacion"]
     borde = [(v["xLocal"], v["yLocal"]) for v in perfil]
     frente = f["zLocal"]

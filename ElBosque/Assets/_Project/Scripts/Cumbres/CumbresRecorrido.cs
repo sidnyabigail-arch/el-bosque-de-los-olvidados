@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Linq;
-using ElBosque.Audio;
 using ElBosque.Core;
 using ElBosque.Interaction;
 using ElBosque.Resonance;
@@ -131,14 +130,14 @@ namespace ElBosque.Regiones.Cumbres
                     GameState.SetFlag(Atajo);
                     Notebook.NotePlace("Escalera de retorno","Desde la meseta del taller liberaste el candado de campana. Puedes volver por la escalera de la orilla.");
                     Messages.Show("El candado cede abajo. La escalera del puente queda abierta.");
-                    GameAudio.PlayAt(SoundKeys.Lever,jugador.transform.position);
+                    CumbresSonido.Tocar(CumbresSonido.Palanca,jugador.transform.position);
                     break;
                 case AccionCumbres.Candado:
                     Messages.Show("La cadena sube hasta la palanca de la meseta. Desde este lado sólo alcanzas el candado."); break;
                 case AccionCumbres.Disco:
                     PararLectura();
                     GameState.SetValue(discosGuardados[i],(Disco(i)+1)%3); ColocarDisco(i);
-                    GameAudio.PlayAt(SoundKeys.DialClick,discos[i].position);
+                    CumbresSonido.Tocar(CumbresSonido.Disco,discos[i].position);
                     lectura=StartCoroutine(MostrarDiscos(i));
                     break;
                 case AccionCumbres.Firma:
@@ -161,12 +160,12 @@ namespace ElBosque.Regiones.Cumbres
             {
                 Messages.Show(!TodasAprendidas?"La campanilla suena. Faltan signos de oficio en el cuaderno.":
                     "La campanilla suena. La combinación de los discos todavía no encaja.");
-                GameAudio.PlayAt(SoundKeys.BellNoAnswer,jugador.transform.position,SoundKeys.AnswerDelay);
+                CumbresSonido.Tocar(CumbresSonido.SinRespuesta,jugador.transform.position,CumbresSonido.RetardoRespuesta);
                 return;
             }
             GameState.SetFlag(Puerta);
             Notebook.NotePlace("Umbral de Nara","Combinaste círculo con ondas, espiral y doble arco. La puerta reconoció la firma original de la campanilla.");
-            GameAudio.PlayAt(SoundKeys.BellAnswer,jugador.transform.position,SoundKeys.AnswerDelay);
+            CumbresSonido.Tocar(CumbresSonido.Respuesta,jugador.transform.position,CumbresSonido.RetardoRespuesta);
             Messages.Show("Repite tu firma. El cerrojo del pórtico se retira.");
         }
         void Contener()
@@ -201,7 +200,7 @@ namespace ElBosque.Regiones.Cumbres
                 if(hacerSonar)
                 {
                     campanaEnMovimiento=i;
-                    GameAudio.PlayAt(SoundKeys.BellAnswer,campanas[i].position,0f,j==0?.85f:.58f);
+                    CumbresSonido.TocarNota(signos[j],i,campanas[i].position,j==0?.85f:.58f);
                 }
                 for(float t=0;t<duracion;t+=Time.deltaTime)
                 {

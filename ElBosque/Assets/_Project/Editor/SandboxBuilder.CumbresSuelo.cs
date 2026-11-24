@@ -152,9 +152,11 @@ namespace ElBosque.EditorTools
                 queda=CumbresSemiplano(queda,clip[i],clip[(i+1)%4],true);
             }
         }
-        static void CumbresTerrazaSuelo(Transform padre,CumbresTerraza t,List<CumbresSeccion> todas,Material[] material)
+        static void CumbresTerrazaSuelo(Transform padre,CumbresTerraza t,List<CumbresSeccion> todas,Material[] material,bool final)
         {
-            var partes=CumbresTriangulos(t.puntos).Select(x=>x.ToList()).ToList();
+            var originales=CumbresTriangulos(t.puntos);
+            var partes=originales.Select(x=>x.ToList()).ToList();
+            var suelo=new CumbresCaras(2);
             var cortan=todas.Where(s=>Mathf.Min(s.a.y,s.b.y)<t.cota-.035f && Mathf.Max(s.a.y,s.b.y)>t.cota-1.6f).ToArray();
             foreach(var s in cortan)
             {
@@ -162,8 +164,30 @@ namespace ElBosque.EditorTools
                 var a=s.a-dir*.24f;var b=s.b+dir*.24f;
                 var recorte=new[]{a-lat,a+lat,b+lat,b-lat};
                 partes=partes.SelectMany(p=>CumbresRestar(p,recorte)).ToList();
+                if(final)
+                {
+                    // La abertura deja 26 cm a cada lado para las jambas de la escalera. Una solera a la
+                    // cota del camino recoge esas juntas y las de los ingletes dentro de la planta del patio.
+                    // En un cruce a dos alturas la solera elige la calle inferior para conservar ambos pasos.
+                    foreach(var triangulo in originales)
+                    {
+                        var pol=recorte.ToList();
+                        for(int i=0;i<3 && pol.Count>=3;i++)
+                            pol=CumbresSemiplano(pol,triangulo[i],triangulo[(i+1)%3],true);
+                        if(pol.Count<3)continue;
+                        for(int i=0;i<pol.Count;i++)
+                        {
+                            var p=pol[i];CumbresSegmento(p,s.a,s.b,out var camino);float cota=Mathf.Min(t.cota,camino.y);
+                            foreach(var prox in cortan)
+                                if(CumbresSegmento(p,prox.a,prox.b,out var q)<prox.ruta.ancho*.5f+.025f)cota=Mathf.Min(cota,q.y);
+                            p.y=cota-.055f;pol[i]=p;
+                        }
+                        for(int i=1;i+1<pol.Count;i++)
+                            if(Vector3.Cross(pol[i]-pol[0],pol[i+1]-pol[0]).y>0)suelo.Tri(0,pol[0],pol[i],pol[i+1]);
+                            else suelo.Tri(0,pol[0],pol[i+1],pol[i]);
+                    }
+                }
             }
-            var suelo=new CumbresCaras(2);
             foreach(var pol in partes)
                 for(int i=1;i+1<pol.Count;i++) suelo.Tri(0,pol[0],pol[i+1],pol[i]);
             for(int i=0;i<t.puntos.Length;i++)
@@ -324,24 +348,37 @@ namespace ElBosque.EditorTools
                         var altura=Vector3.up*.50f;
                         if(ladera)
                         {
-                            // Un hombro pétreo frena al gato en la cresta y se abre en abanico
-                            // hacia la ladera. El borde, las caras exteriores y los extremos tienen volumen.
-                            var altoA=f+altura+afuera*.12f;var altoB=g+altura+afuera*.12f;
-                            var pieA=f+afuera*.72f-Vector3.up*.27f;var pieB=g+afuera*.72f-Vector3.up*.27f;
-                            Vector3[][] secciones={new[]{f,g},new[]{altoA,altoB},new[]{altoA+afuera*.085f,altoB+afuera*.085f},new[]{pieA,pieB}};
-                            for(int corte=1;corte<secciones.Length;corte++)
+                            // A lo largo del camino la roca rompió en nervaduras. Las mismas
+                            // caras de los cantos sostienen el gato y reciben tierra y brezo.
+                            int piezas=Math.Max(2,Mathf.CeilToInt(Vector3.Distance(f,g)/.34f));
+                            Vector3[] Perfil(Vector3 pie)
                             {
-                                var lo=secciones[corte-1];var hi=secciones[corte];
-                                caras.Tapa(0,lo[0],lo[1],hi[1],hi[0]);
+                                float panza=CuRuido(pie.x*1.6f,pie.z*1.6f,17);
+                                float veta=CuRuido(pie.x*.63f,pie.z*.63f,29);
+                                float corona=.49f+.16f*(panza-.42f);
+                                return new[]{
+                                    pie-Vector3.up*.035f,
+                                    pie+afuera*(.043f+.036f*veta)+Vector3.up*corona*.48f,
+                                    pie+afuera*(.145f+.10f*veta)+Vector3.up*corona,
+                                    pie+afuera*(.27f+.13f*panza)+Vector3.up*(corona-.045f),
+                                    pie+afuera*(.55f+.12f*veta)+Vector3.up*(.18f*panza),
+                                    pie+afuera*(.90f+.25f*veta)-Vector3.up*.40f
+                                };
+                            }
+                            var anterior=Perfil(f);
+                            var inicial=anterior;
+                            for(int j2=1;j2<=piezas;j2++)
+                            {
+                                var siguiente=Perfil(Vector3.Lerp(f,g,j2/(float)piezas));
+                                for(int k2=1;k2<siguiente.Length;k2++)
+                                    caras.Tapa(0,anterior[k2-1],siguiente[k2-1],siguiente[k2],anterior[k2]);
+                                anterior=siguiente;
                             }
                             var origen=(f+g)*.5f+afuera*.20f;
-                            for(int extremo=0;extremo<2;extremo++)
-                            {
-                                var v=secciones.Select(u=>u[extremo]).ToArray();
-                                for(int k2=1;k2<v.Length-1;k2++)
-                                    if(Vector3.Dot(Vector3.Cross(v[k2]-v[0],v[k2+1]-v[0]),v[0]-origen)>0)caras.Tri(0,v[0],v[k2],v[k2+1]);
-                                    else caras.Tri(0,v[0],v[k2+1],v[k2]);
-                            }
+                            foreach(var extremo in new[]{inicial,anterior})
+                                for(int k2=1;k2<extremo.Length-1;k2++)
+                                    if(Vector3.Dot(Vector3.Cross(extremo[k2]-extremo[0],extremo[k2+1]-extremo[0]),extremo[0]-origen)>0)caras.Tri(0,extremo[0],extremo[k2],extremo[k2+1]);
+                                    else caras.Tri(0,extremo[0],extremo[k2+1],extremo[k2]);
                         }
                         else
                         {
@@ -393,11 +430,11 @@ namespace ElBosque.EditorTools
             var materiales=new[]{piedra,corte};
             var tramos=plano.rutas.ToDictionary(r=>r.id,CumbresSecciones);
             var todos=tramos.Values.SelectMany(s=>s).ToList();
-            foreach(var t in plano.terrazas) CumbresTerrazaSuelo(terrazas,t,todos,materiales);
+            foreach(var t in plano.terrazas) CumbresTerrazaSuelo(terrazas,t,todos,materiales,final);
             foreach(var r in plano.rutas)
                 CumbresRutaSuelo(senderos,r,tramos[r.id],r.id=="r01"||r.id=="r14"?new[]{tierra,corte}:materiales,
                     final && r.id=="r13" ? CumbresTramosDeHuella(r,plano.piezas.Single(f=>f.id=="Escalera_Al_Taller")) : null);
-            CumbresBordes(mundo,plano,todos,corte,tierra,final);
+            CumbresBordes(mundo,plano,todos,corte,final?CuMaterialDeLadera():tierra,final);
         }
     }
 }

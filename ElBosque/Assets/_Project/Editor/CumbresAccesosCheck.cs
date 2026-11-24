@@ -20,6 +20,29 @@ namespace ElBosque.EditorTools
         }
         static readonly string[] Hojas={"rastrillo","cadenas","discos","atajo","torre","gruta"};
 
+        // La rejilla avisa de huecos bajo un rayo; la cápsula real del gato puede apoyar
+        // parte del pie en una junta o detenerse en una barandilla oblicua. Caminar hacia
+        // cada candidato contrasta ambas mediciones utilizando las dimensiones de la escena.
+        static bool CaidaConControlador(CharacterController sonda,Vector3 pie,Vector3 afuera,float rapidez,float gravedad)
+        {
+            try
+            {
+                sonda.enabled=false;sonda.transform.position=pie+Vector3.up*.022f;
+                sonda.enabled=true;Physics.SyncTransforms();
+                for(int i=0;i<4;i++)sonda.Move(Vector3.down*.014f);
+                const float dt=1f/60f;float vertical=-2f;
+                int avance=Mathf.CeilToInt(1.0f/(rapidez*dt));
+                for(int i=0;i<avance+44;i++)
+                {
+                    if(sonda.isGrounded && vertical<0)vertical=-2f;
+                    vertical+=gravedad*dt;
+                    sonda.Move(((i<avance?afuera*rapidez:Vector3.zero)+Vector3.up*vertical)*dt);
+                    if(sonda.transform.position.y<pie.y-.68f)return true;
+                }
+                return false;
+            }
+            finally{sonda.enabled=false;Physics.SyncTransforms();}
+        }
         public static void Revisar(CumbresPlano plano,CharacterController gato,Transform mundo,StringBuilder informe,List<string> errores,Action<bool> posarHojas)
         {
             var comp=new Dictionary<string,Collider[]>();
@@ -171,6 +194,11 @@ namespace ElBosque.EditorTools
                     if(i==etapas.Length-1)
                     {
                         posarHojas(true);
+                        var motor=UnityEngine.Object.FindAnyObjectByType<ElBosque.Player.CatMotor>();
+                        if(!motor)throw new InvalidOperationException("Falta el CatMotor de Cumbres.");
+                        var datos=new UnityEditor.SerializedObject(motor);
+                        float velocidad=datos.FindProperty("walkSpeed").floatValue,gravedad=datos.FindProperty("gravity").floatValue;
+                        int sospechas=0;
                         var fugas=new List<Vector3>();
                         var desglose=new List<string>();
                         var cardinales=new[]{Vector2Int.up,Vector2Int.left,Vector2Int.right,Vector2Int.down};
@@ -190,6 +218,8 @@ namespace ElBosque.EditorTools
                                 var destino=n.pos+dir*Rejilla*2.12f;
                                 if(Physics.Raycast(destino+Vector3.up*.15f,Vector3.down,out var piso,1.05f,~0,QueryTriggerInteraction.Ignore)
                                     && piso.normal.y>.64f)continue;
+                                sospechas++;
+                                if(!CaidaConControlador(gato,n.pos,dir,velocidad,gravedad))continue;
                                 fugas.Add(n.pos);
                                 var s=Physics.RaycastAll(n.pos+Vector3.up*.07f,Vector3.down,.18f,~0,QueryTriggerInteraction.Ignore)
                                     .Where(h=>h.normal.y>.60f).OrderBy(h=>Mathf.Abs(h.point.y-n.pos.y)).FirstOrDefault();
@@ -197,6 +227,7 @@ namespace ElBosque.EditorTools
                                 break;
                             }
                         }
+                        informe.AppendLine($"Candidatos de borde por rayos de soporte: {sospechas}. Caídas reproducidas con CharacterController: {fugas.Count}.");
                         informe.AppendLine($"Celdas físicamente conectadas con salida al vacío: {fugas.Count}.");
                         if(fugas.Count>0)
                         {

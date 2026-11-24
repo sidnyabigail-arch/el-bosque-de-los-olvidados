@@ -39,15 +39,15 @@ Material:
     - _ShadeThreshold: 0.05
     - _TileShuffle: 0
     - _WindCeiling: 1000
-    - _WindHeight: 1
+    - _WindHeight: 5.6
     - _WindRadius: 1000
-    - _WindStart: 0
-    - _WindStrength: 0
+    - _WindStart: 1.7
+    - _WindStrength: 0.023
     m_Colors:
     - _BaseColor: {r: 0.32941177, g: 0.39215687, b: 0.27058825, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _PatchDark: {r: 0.8, g: 0.9, b: 0.82, a: 1}
     - _PatchLight: {r: 1.12, g: 1.07, b: 0.8, a: 1}
-    - _ShadeColor: {r: 0.63529414, g: 0.6039216, b: 0.64705884, a: 1}
+    - _ShadeColor: {r: 0.5686275, g: 0.6117647, b: 0.6784314, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
