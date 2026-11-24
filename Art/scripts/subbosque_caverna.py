@@ -66,6 +66,7 @@ def pizarra(p, x, y, z, ancho, alto, fondo, seed):
 
 def muro():
     p=piece("RocaCavernosa_A")
+    p.push(dx=0.3373336,dy=0.1900000,dz=-0.2553837)
     # Bloques desfasados: la grieta entre dos estratos no termina bajo la siguiente.
     pizarra(p,-.55,-.19,.32,2.12,3.40,1.76,94)
     pizarra(p,.70,-.14,.36,2.12,3.15,1.61,81)
@@ -100,6 +101,9 @@ def muro():
                 (x+l*.86,y+.36,z+.08),(x+l*.50,y+.26,z-.005)],"PizarraLuz")
     for x,y,z,s in [(-.87,1.26,-.71,.05),(-.99,1.24,-.74,.05),(.41,.68,-.81,.04)]:
         elipsoide(p,(x,y,z),(s,.017,s*.7),"LiquenOlivina",8,subdiv=1)
+
+    p.pop()
+
 
 # Los puntos de las hebras son (fracción del ancho, fracción del alto, radio en píxeles).
 A=[
@@ -165,6 +169,10 @@ EMPALMES = {
 
 def raiz(p, ramas, ancla, recorte, seed):
     """Hebras con volumen, aristas y vetas; se acercan y se alejan del muro."""
+    # A y C cuelgan de la bóveda. El origen es el centro de la sección
+    # que entra en la roca; en B es el empotramiento trasero de la repisa.
+    x,y,z,_=EMPALMES[p.name][(0,"inicio")][-1]
+    p.push(dx=-x,dy=-y,dz=-z)
     px,py,h=ancla; left,top,w,height=recorte
     depth=6400*(55.2-h)/(py+1950)
     ejes=[]
@@ -216,6 +224,9 @@ def raiz(p, ramas, ancla, recorte, seed):
                 fiber=[tuple(line[j]+normals[j][(lane+b)%14]*sizes[j]*1.004) for j in range(begin,end+1)]
                 rr=[sizes[j]*.036*max(.02, math.sin(math.pi*(j-begin)/(end-begin))) for j in range(begin,end+1)]
                 p.sweep(fiber,rr,mat,segments=4)
+
+    p.pop()
+
 
 def hongo(nombre, alto, radio, ladeo, seed):
     p=piece(nombre); rng=random.Random(seed)

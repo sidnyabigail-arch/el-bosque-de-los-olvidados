@@ -5,9 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_formas import MATERIALS, U, bloque, piece, termina, tubo
-from subbosque_arquitectura import SITIOS, lin, vistas_aisladas
+from subbosque_arquitectura import lin, vistas_aisladas
 
-SITIOS.update({'Farol_De_Muro': (582, 175, 3.785), 'Candela_De_Escritorio': (1440, 467, 3.747)})
 PALETA = {'ForjaDeAplique': '412e40', 'CantoDeChapa': '815c57', 'BronceAntiguo': '946650',
           'LatonBunido': 'd99c60', 'VidrioDeAceite': 'ef9541', 'MielTraslucida': 'ffdb8a',
           'AscuaDeMarfil': 'fffacb'}
@@ -61,6 +60,7 @@ def cristal(p,ancho,alto,base,caras,giro,reflector):
 
 def farol():
     p=piece('Farol_De_Muro')
+    p.push(dy=-.136)
     # Placa al muro con dos cabezas de clavo hundidas y canto doblado.
     bloque(p,(0,.136,-.009),(.108,.340,.034),'ForjaDeAplique',.015)
     for h in (.011,.264):
@@ -77,7 +77,7 @@ def farol():
     anilla(p,(.266,.686,-.342),.022,.034,102,.008)
     soporte=set(p.bm.verts)
     p.push(dx=.266,dz=-.342)
-    g=math.radians(-79);n=4
+    g=math.radians(-45);n=4
     # El remate inferior tiene la forma de una gota. La cara inferior es visible desde la calle.
     anillos(p,[(.010,-.033),(.031,.012),(.044,.052),(.034,.084),(.059,.110)],'ForjaDeAplique',8,0)
     anillos(p,[(.050,.102),(.174,.134),(.197,.153),(.198,.173)],'ForjaDeAplique',n,g)
@@ -93,12 +93,14 @@ def farol():
                 [.008,.006,.004],'BronceAntiguo',segments=4)
     p.pop()
     # La medición superpuesta de la caja deja un píxel entre los cristales y la riostra.
-    centro=U(.266,.660,-.342)
+    centro=U(.266,.660-.136,-.342)
     for v in p.bm.verts:
         if v in soporte:continue
         v.co.x=centro.x+(v.co.x-centro.x)*.85
         v.co.y=centro.y+(v.co.y-centro.y)*.87
         v.co.z=centro.z+(v.co.z-centro.z)*.93
+
+    p.pop()
 
 
 def candela():

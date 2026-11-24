@@ -1,10 +1,10 @@
 """Arquitectura del Subbosque, medida sobre 06-subbosque.png (1536 × 1024).
 
 Lanzar con Blender en segundo plano: --python Art/scripts/subbosque_arquitectura.py
--- Art/Subbosque/arquitectura_v8.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
+-- Art/Subbosque/arquitectura_v11.blend Art/Subbosque/fbx/Subbosque_Arquitectura.fbx.
 Con SUBBOSQUE_KIT=Testimonios genera el pendón de los puentes y la mesa de la emulsión.
 Vistas aisladas: --python Art/scripts/subbosque_arquitectura.py -- --vistas archivo.blend Art/Subbosque/vistas.
-Las anclas son puntos del suelo. Los piñones y esquinas usan sus ejes medidos.
+Plantas métricas centradas y fachada hacia −Z. El plano y Unity contienen los giros.
 """
 import math
 import os
@@ -14,16 +14,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_formas import MATERIALS, U, bloque, elipsoide, piece, termina, tubo
 from mathutils import Vector
-
-SITIOS = {
-    'Casa_Del_Mercado': (698,741,0), 'Toldo_De_Verduras': (440,751,0),
-    'Puesto_De_Frutas': (504,760,0), 'Refugio_Oriental': (1040,308,1.4),
-    'Mesa_De_Registros': (1153,301,1.4), 'Arcon_De_Viveres': (935,301,1.4),
-    'Lector_Del_Archivo': (1345,530,2.4), 'Armilar_Del_Lector': (1345,530,2.4),
-    'Pedestal_De_Lectura_A': (1278,534,2.4), 'Pedestal_De_Lectura_B': (1345,518,2.4),
-    'Pedestal_De_Lectura_C': (1410,541,2.4), 'Mesa_De_Pergaminos': (1119,551,2.4),
-    'Porton_De_Raices': (1379,154,3.6),
-}
 
 # Colores sRGB del recorte. Los transformamos a valores de material para el Workbench.
 PALETA = {
@@ -45,30 +35,18 @@ def lin(chan):
 MATERIALS.update({k:tuple(min(1,lin(v[i:i+2])/.62) for i in (0,2,4)) for k,v in PALETA.items()})
 V=lambda x,y,z:Vector((x,y,z))
 UP=V(0,1,0)
-def mundo(px,py,h):
-    k=(55.2-h)/(py+1950)
-    return V(-3.483935+(px-768)*k,h,-142.930677+6400*k)
-
 class Marco:
-    """Local X sobre el frente; Z hacia el fondo tal como se ve en la pintura."""
-    def __init__(self,nombre,izq,der,fondo,ortogonal=False):
-        self.p=piece(nombre);self.nombre=nombre
-        px,py,h=SITIOS[nombre]; self.h=h
-        self.ancla=mundo(px,py,h)
-        a,b,c=[mundo(u,v,h)-self.ancla for u,v in (izq,der,fondo)]
-        self.base=a
-        self.w=(b-a).length;self.d=(c-a).length
-        self.ex=(b-a)/self.w;self.ez=(c-a)/self.d
-        if ortogonal:
-            # Dos apoyos de la ilustración pueden determinar el frente. La planta
-            # se levanta con una escuadra de carpintero y una profundidad real.
-            normal=V(-self.ex.z,0,self.ex.x)
-            if normal.dot(self.ez)<0:normal=-normal
-            self.ez=normal
+    """Carpintería local en metros. El origen es el centro de la base."""
+    def __init__(self,nombre,ancho,fondo):
+        self.p=piece(nombre)
+        self.nombre=nombre
+        self.w=ancho
+        self.d=fondo
+        self.ex=V(1,0,0)
+        self.ez=V(0,0,1)
+        self.base=V(-ancho/2,0,-fondo/2)
     def q(self,x,y,z):
-        return self.base+x*self.ex+y*UP+z*self.ez
-    def img(self,px,py,dy):
-        return mundo(px,py,self.h+dy)-self.ancla
+        return self.base+V(x,y,z)
     def frente(self):
         return self.q
     def lado(self,x):
@@ -310,7 +288,7 @@ def plaster_bay(p,q,w,eave,side):
         timber(p,q,left,.30,right,.84 if side else 1.68,-.05,.074)
 
 def market():
-    f=Marco('Casa_Del_Mercado',(622,753),(786,730),(497,705),ortogonal=True);p=f.p;q=f.q;w=f.w;d=f.d
+    f=Marco('Casa_Del_Mercado',3.5350,3.80);p=f.p;q=f.q;w=f.w;d=f.d
     eave=2.72;ridge=5.10
     # Cal revocada y piñón alto del ala oriental.
     for edge,width in ((q,w),(f.lado(0),d)):
@@ -413,14 +391,28 @@ def crate(p,q,x,z,w,d,h):
     for i in range(3):
         yy=.075+(h-.07)*i/3
         panel(p,q,x+.019,x+w-.014,yy,yy+(h-.07)/3-.015,z-.014,.043,'MaderaAvellana' if i==2 else 'MaderaTallada')
+    # Tablas exteriores trabadas también por detrás. Los clavos atraviesan
+    # el extremo de cada tabla contra la esquina de carga.
+    for i in range(3):
+        yy=.075+(h-.07)*i/3
+        panel(p,q,x+.016,x+w-.016,yy,yy+(h-.07)/3-.013,z+d+.004,.017,
+              'MaderaAvellana' if i==1 else 'MaderaTallada')
+        for xx in (x+.059,x+w-.059):
+            p.frustum(q(xx,yy+.046,z+d+.026),V(0,0,-1),.016,.016,.013,5,'HierroForja')
     for xx in (x+.027,x+w-.027):
         for zz in (z,z+d):
             beam(p,q(xx,0,zz),q(xx,h+.028,zz),.06,.061,'CantoMadera')
         panel(p,lambda u,y,off:q(xx+off,y,z+u),0,d,.06,h,0,.04,'MaderaTallada')
+        side=1 if xx>x+w/2 else -1
+        cara=lambda u,y,off:q(xx+side*off,y,z+u)
+        for i in range(3):
+            yy=.078+(h-.07)*i/3
+            panel(p,cara,.016,d-.015,yy,yy+(h-.07)/3-.012,.040,.013,
+                  'MaderaAvellana' if i==0 else 'MaderaTallada')
     beam(p,q(x+.02,h,z),q(x+w-.02,h,z),.05,.065,'CantoMadera')
 
 def canopy():
-    f=Marco('Toldo_De_Verduras',(435,752),(572,720),(466,690),ortogonal=True);p=f.p;q=f.q;w=f.w;d=f.d
+    f=Marco('Toldo_De_Verduras',3.1658,2.55);p=f.p;q=f.q;w=f.w;d=f.d
     rng=random.Random(1193)
     def h(x,z):
         return 1.88+.23*z/d
@@ -464,7 +456,7 @@ def canopy():
     lantern(p,q(.15*w,1.02,-.16),.53)
 
 def fruit_stall():
-    f=Marco('Puesto_De_Frutas',(461,761),(548,743),(476,741),ortogonal=True);p=f.p;q=f.q;w,d=f.w,f.d
+    f=Marco('Puesto_De_Frutas',1.9472,.79);p=f.p;q=f.q;w,d=f.w,f.d
     rng=random.Random(7003)
     for i in range(2):
         x0=i*w/2;wd=w/2-.032
@@ -496,7 +488,7 @@ def fruit_stall():
         prism(p,pts,f.ez*.023,'TejidoCrudo' if i%3 else 'PapelArchivo')
 
 def refuge():
-    f=Marco('Refugio_Oriental',(961,311),(1106,308),(1021,285),ortogonal=True);p=f.p;q=f.q;w,d=f.w,f.d
+    f=Marco('Refugio_Oriental',3.4668,3.20);p=f.p;q=f.q;w,d=f.w,f.d
     eave=3.08; ridge=3.84
     for surface,span in ((q,w),(lambda x,y,z:q(w-z,y,x),d),(f.lado(0),d)):
         panel(p,surface,0,span,0,eave,.025,.11,'MorteroArchivo')
@@ -586,15 +578,6 @@ def paper(p,q,cx,y,z,w,d,seed):
         line=[q(cx+w*u,y+.019,z+d*(-.25+j*.17)) for u in (-.32,rng.uniform(.03,.31))]
         p.sweep(line,[.005,.005],'MaderaAvellana',segments=4)
 
-def furniture(name,left,right,back,depth):
-    """La diagonal dibujada localiza el centro. Las piezas se cortan a escuadra."""
-    f=Marco(name,left,right,back,ortogonal=True)
-    # El constructor coloca y rota el mueble desde el centro de los cuatro pies.
-    f.d=depth
-    f.ex=V(1,0,0);f.ez=V(0,0,1)
-    f.base=-(f.ex*f.w+f.ez*f.d)*.5
-    return f
-
 def joinery_block(f,x,y,z,w,h,d,mat,bevel=0):
     """Prisma definido por el centro de sus seis caras en los ejes del mueble."""
     if bevel:
@@ -634,7 +617,7 @@ def bound_book(f,x,y,z,w,d,h,cloth):
         joinery_block(f,x-w*.5-.002,y+h*.5,z+d*zz,.01,h*.76,.016,'LatonArchivo')
 
 def supply_table():
-    f=furniture('Mesa_De_Registros',(1118,306),(1208,299),(1117,292),.79)
+    f=Marco('Mesa_De_Registros',2.230118,.79)
     p=f.p;q=f.q;w=f.w;d=f.d;h=.81
     writing_desk(f,h)
     # Bastidor de doble cara fijado al borde de la mesa con dos escuadras.
@@ -671,7 +654,7 @@ def supply_table():
     p.frustum(q(w*.65,h+.083,d*.43),UP,.036,.036,.023,8,'LatonArchivo')
 
 def chest():
-    f=furniture('Arcon_De_Viveres',(905,306),(953,299),(903,289),.72)
+    f=Marco('Arcon_De_Viveres',1.252032,.72)
     p=f.p;q=f.q;w=f.w;d=f.d;bottom=.087;rim=.568
     # Cuerpo de tablas y fondo cerrado. Las cuatro zapatas apoyan en y=0.
     joinery_block(f,.5*w,.5*(bottom+rim),.5*d,w-.039,rim-bottom,d-.034,'TroncoArchivo')
@@ -746,7 +729,7 @@ def scroll(p,at,direction,length,radius):
         p.frustum(at+direction*(length*k),direction,radius*1.014,radius*1.014,.022,10,'TelaGranate')
 
 def scroll_table():
-    f=furniture('Mesa_De_Pergaminos',(1070,552),(1174,559),(1076,532),.86)
+    f=Marco('Mesa_De_Pergaminos',2.203281,.86)
     p=f.p;q=f.q;w=f.w;d=f.d;h=.76
     writing_desk(f,h)
     # Dos paquetes de legajos descansan en un estante inferior corrido.
@@ -764,12 +747,6 @@ def scroll_table():
     bound_book(f,.46*w,h,d*.75,.37,.24,.057,'LomoIndigo')
     bound_book(f,.465*w,h+.057,d*.74,.34,.235,.054,'MaderaAvellana')
     # La esquina trasera derecha aloja la candela independiente del constructor.
-
-def wall(f,a,b):
-    a=f.img(*a,0);b=f.img(*b,0)
-    ex=(b-a).normalized(); ez=V(-ex.z,0,ex.x)
-    if ez.z<0:ez=-ez
-    return lambda x,y,z:a+x*ex+y*UP+z*ez,(b-a).length
 
 def volume(p,q,x0,x1,y0,y1,z0,z1,mat):
     panel(p,q,x0,x1,y0,y1,z0,z1-z0,mat)
@@ -940,7 +917,7 @@ def library_wing(p,q,w,corner_at_end,other_normal,seed):
     def joined(x,y,z):
         amount=(x/w if corner_at_end else 1-x/w)*(bisector-out).dot(forward)*z
         return q(x+amount,y,z)
-    rear=1.38
+    rear=2.28
     front=-.86
     outer_x=0 if corner_at_end else w
     def roof_at(x,z,th=0):
@@ -1069,9 +1046,12 @@ def library_roof_lantern(p,joint,front,across):
     beam(p,q(0,apex+.016,-.14),q(0,apex+.016,rear+.13),.12,.145,'PizarraAzul')
 
 def library():
-    f=Marco('Lector_Del_Archivo',(1060,548),(1515,580),(1125,507));p=f.p
-    l,L=wall(f,(1055,538),(1316,465))
-    r,R=wall(f,(1316,465),(1504,564))
+    p=piece('Lector_Del_Archivo')
+    # Dos crujías a 90°. Sus medianeras comparten el vértice y la limahoya.
+    L,R,rear=7.1800,6.5153,2.28
+    corner=V((L-rear)*.5,0,(R-rear)*.5)
+    def l(x,y,z):return corner+V(x-L,y,z)
+    def r(x,y,z):return corner+V(z,y,-x)
     # El cuerpo del muro queda por debajo de la cumbrera de las alas.
     library_wall(p,l,L,3.22,3.22,9331);library_wall(p,r,R,3.22,3.22,1642)
     nl=(l(0,0,1)-l(0,0,0)).normalized();nr=(r(0,0,1)-r(0,0,0)).normalized()
@@ -1098,6 +1078,11 @@ def library():
     banner(p,r,R-.075,2.39,.54,1.47,-.50)
     lantern(p,l(.14*L,1.58,-.49),.37)
     lantern(p,r(.70*R,.93,-.49),.46)
+    # Durmiente entre los pares sobre la ventana central: recibe la placa
+    # del péndulo sin cargar los cristales del lucernario.
+    poste=l(L,0,0)+toward*.83
+    beam(p,poste+axis*.39+UP*4.265+toward*.061,
+           poste-axis*.39+UP*4.265+toward*.061,.197,.125,'TroncoArchivo')
     # Cerchas altas que asoman bajo la cumbrera, con tornapuntas curvos.
     for q,xa,xb in ((l,L*.65,L),(r,0,R*.44)):
         beam(p,q(xa,2.70,-.14),q(xb,3.24,-.14),.11,.12,'TroncoArchivo')
@@ -1105,13 +1090,16 @@ def library():
         tubo(p,curve,[.103,.095,.077,.063],'MaderaAvellana',pasos=3,segmentos=6)
 
 def armillary():
-    f=Marco('Armilar_Del_Lector',(1316,530),(1374,530),(1316,506));p=f.p
-    orb=V(0,3.04,0)
+    p=piece('Armilar_Del_Lector')
+    # El origen es la placa atornillada al lucernario, no el suelo tres metros más abajo.
+    voladizo=2.8546
+    def q(x,y,z):return V(x,y-4.01,z-voladizo)
+    orb=q(0,3.04,0)
     elipsoide(p,orb,(.166,.171,.166),'LatonLuz',relieve=.015,subdiv=2)
     # Los planos se cortan por el mismo centro. El anillo ecuatorial queda oblicuo.
-    axes=[(V(1,.22,.20),V(-.12,.76,-.58),.96,.047),
-          (V(.36,.25,.86),V(-.26,.97,0),.835,.034),
-          (V(.85,.40,-.36),V(-.30,.16,-.89),.74,.032)]
+    axes=[(V(.79,.39,.46),V(-.31,.27,.94),.93,.044),
+          (V(.17,0,.985),UP,.81,.031),
+          (V(.83,0,-.56),V(.20,.91,.33),.694,.031)]
     for n,(h,v,radius,g) in enumerate(axes):
         h=h.normalized();v=(v-h*h.dot(v)).normalized(); pts=[]
         for i in range(46):
@@ -1121,25 +1109,44 @@ def armillary():
         for i in (0,13,27):elipsoide(p,pts[i],(.040,.049,.043),'LatonLuz',subdiv=1)
     p.frustum(orb-UP*.92,UP,.063,.030,1.88,8,'LatonArchivo')
     for yy,rad in ((2.04,.071),(2.14,.123),(3.92,.066)):
-        p.frustum(V(0,yy,0),UP,rad,rad*.7,.075,8,'LatonLuz')
-    p.frustum(V(0,1.88,0),UP,.01,.061,.17,6,'LatonArchivo')
-    # Pescante sujeto al entramado real de la buhardilla. La horquilla triangular
-    # descarga sobre dos montantes: a la altura de los ojos se ve el apoyo posterior.
-    nose=V(0,4.19,0);mid=V(-.09,4.21,.87)
-    for bolted in (V(-.64,3.86,2.84),V(0,3.76,2.72)):
-        beam(p,bolted,mid,.058,.074,'HierroForja')
-        p.frustum(bolted-V(0,0,.105),V(0,0,1),.08,.077,.105,6,'HierroForja')
-    beam(p,mid,nose,.059,.082,'HierroForja')
-    p.frustum(V(0,3.97,0),UP,.014,.014,.22,8,'LatonArchivo')
+        p.frustum(q(0,yy,0),UP,rad,rad*.7,.075,8,'LatonLuz')
+    p.frustum(q(0,1.88,0),UP,.01,.061,.17,6,'LatonArchivo')
+    # Soporte en voladizo de dos pletinas y dos diagonales ancladas al muro.
+    bloque(p,(0,.255,.012),(.49,.33,.095),'HierroForja',.021)
+    for side in (-1,1):
+        for height in (.14,.37):
+            p.frustum(V(side*.179,height,-.073),V(0,0,1),.038,.038,.05,6,'LatonArchivo')
+        beam(p,V(side*.166,.37,-.043),q(side*.057,4.31,.055),.045,.078,'HierroForja')
+        beam(p,V(side*.165,.135,-.041),q(side*.094,4.33,1.14),.042,.068,'HierroForja')
+    beam(p,q(-.087,4.31,.032),q(.087,4.31,.032),.06,.074,'HierroForja')
+    p.frustum(q(0,3.96,0),UP,.021,.021,.36,8,'LatonArchivo')
 
 def pedestal(name,variant):
-    f=Marco(name,(0,0),(1,0),(0,1));p=f.p
-    ang=math.radians([-16,-3,19][variant]);q=lambda x,y,z:V(x*math.cos(ang)+z*math.sin(ang),y,-x*math.sin(ang)+z*math.cos(ang))
+    p=piece(name)
+    q=V
     def base(by,thick,width,depth,mat):
         prism(p,[q(x,by,z)for x,z in ((-width/2,-depth/2),(width/2,-depth/2),(width/2,depth/2),(-width/2,depth/2))],UP*thick,mat)
     base(0,.12,.87,.75,'MorteroArchivo');base(.12,.068,.78,.69,'LatonArchivo')
     base(.18,.77,.65,.55,'PiedraMalva');base(.95,.081,.77,.68,'PiedraClaraArchivo')
     base(1.03,.041,.75,.66,'LatonLuz')
+    # Detrás se accede al mecanismo del libro. Boca de registro, dos bisagras
+    # y cierre excéntrico. Las chapas de esquina pasan de la trasera al lateral.
+    back=lambda x,y,z:V(-x,y,.275-z)
+    panel(p,back,-.222,.222,.30,.82,-.018,.028,'MorteroArchivo')
+    panel(p,back,-.196,.196,.326,.794,-.030,.026,'PiedraCeniza')
+    for x in (-.129,.129):
+        p.frustum(back(x,.351,-.047),V(1,0,0),.023,.023,.064,8,'LatonArchivo')
+    bloque(p,back(.114,.681,-.040),(.072,.040,.028),'LatonArchivo',.005)
+    for sign in (-1,1):
+        side=lambda z,y,off:V(sign*(.325-off),y,z)
+        for z in (-.246,.246):
+            panel(p,side,z-.022,z+.022,.213,.924,-.012,.015,'PiedraClaraArchivo')
+            for y in (.277,.846):
+                p.frustum(side(z,y,-.026),V(-sign,0,0),.019,.019,.020,6,'LatonArchivo')
+        panel(p,side,-.201,.201,.47,.54,-.007,.014,'PiedraCeniza')
+        for x in range(variant+1):
+            z=-.045*variant+.090*x
+            p.frustum(side(z,.505,-.022),V(-sign,0,0),.023,.023,.015,6,'LatonArchivo')
     # Ranura de recuerdo en el frente; tres escenas: éxodo, reparación y despedida.
     panel(p,q,-.245,.245,.31,.84,-.295,.025,'LatonArchivo')
     panel(p,q,-.198,.198,.363,.79,-.315,.011,'CristalAmbar')
@@ -1152,6 +1159,13 @@ def pedestal(name,variant):
         for s in (-1,1):
             twig((0,.54),(s*.090,.65),.028);twig((s*.09,.65),(s*.115,.68),.017)
             if variant==0:twig((s*.053,.607),(s*.044,.69),.018)
+    # Cuna del atril. Las cuñas de nogal cargan el canto posterior del libro;
+    # ambas tapas descansan sobre el tablero inclinado desde el lomo hasta el borde.
+    for x in (-.18,.18):
+        prism(p,[q(x-.028,1.064,-.196),q(x-.028,1.064,.175),q(x-.028,1.137,.175)],V(.056,0,0),'MaderaTallada')
+    for sign in (-1,1):
+        tapa=[q(0,1.035,-.207),q(sign*.249,1.067,-.249),q(sign*.249,1.159,.202),q(0,1.133,.182)]
+        prism(p,tapa,-UP*.019,'LomoBorgona')
     # Libro abierto con páginas inclinadas y dos líneas en cada cara.
     for s in (-1,1):
         verts=[q(s*.237,1.10,-.24),q(0,1.065,-.20),q(0,1.17,.18),q(s*.237,1.20,.20)]
@@ -1161,11 +1175,10 @@ def pedestal(name,variant):
             beam(p,q(s*.044,y,-.062+k*.066),q(s*.191,y+.021,-.062+k*.066),.009,.006,'LatonArchivo')
 
 def gate():
-    f=Marco('Porton_De_Raices',(1294,154),(1460,157),(1299,140));p=f.p
-    # Centro exactamente en la junta de las dos hojas; barre una luz de 2,7 m.
-    q=lambda x,y,z:V(x,y,z)
+    p=piece('Porton_De_Raices')
+    # El umbral sigue en el plano del herraje; el pivote corresponde al centro del paso.
+    q=lambda x,y,z:V(x,y,z-1.35)
     cx=0;y=.035;w=2.58;h=3.12;r=w/2;s=y+h-r
-    arch_profile(p,q,cx,y,w,h,.12,.05,'LuzDelUmbral')
     arch_stones(p,q,cx,y,w+.15,h+.095,-.02,.29)
     arc_bar(p,q,0,y,w,h,-.09,.064,'HierroForja')
     for side in (-1,1):
@@ -1210,8 +1223,8 @@ def gate():
     arch_stones(p,q,0,y,w+.15,h+.095,.20,.31)
     arch_stones(p,back,0,y,w+.15,h+.095,-.035,.29)
     arc_bar(p,back,0,y,w,h,.092,.057,'HierroForja')
-    # Las mismas hojas de vidrio del sello llevan herrajes por el lado de las
-    # bisagras. Hay espacio entre la hoja y la boca posterior para ver el intradós.
+    # Las hojas de forja llevan herrajes hacia las bisagras. Desde aquí se
+    # distingue el intradós iluminado por la puerta acristalada del fondo.
     hardware=lambda u,v,off:q(-u,v,.189-off)
     for sign in (-1,1):
         for i in range(1,7):
@@ -1238,9 +1251,124 @@ def gate():
     elipsoide(p,back(0,h+.17,-.033),(.092,.139,.058),'LatonArchivo',subdiv=1)
     elipsoide(p,q(0,h+.17,-.045),(.11,.17,.068),'LatonLuz',subdiv=2)
 
-# C11.03. El pendón tiene su ancla en el pretil; la mesa, en el suelo de la calle.
-TESTIMONIOS = {'Estandarte_Del_Arbol': (703,363,2.55), 'Mesa_De_La_Emulsion': (322,372,1.4)}
+    # Los estribos continúan en una bóveda transitable desde atrás del sello.
+    # La galería se estrecha hasta la segunda puerta, cuyo vitral ilumina
+    # el vestíbulo por detrás del hierro en vez de tapar sus intersticios.
+    rng=random.Random(26011)
+    sillares=('PiedraMalva','PizarraSombra','PiedraCeniza','PizarraNoche')
+    def zaguán(t,a,espesor):
+        rad=1.34-.27*t+espesor
+        alto=1.84-.34*t
+        return q(rad*math.cos(a),alto+rad*math.sin(a),.52+2.82*t)
+    for fila in range(7):
+        t0=fila/7;t1=(fila+1)/7
+        # Sillares radiales que resuelven el intradós, el extradós y sus testas.
+        for j in range(14):
+            a=(j+.014)*math.pi/14;b=(j+.986)*math.pi/14
+            pts=[zaguán(t,u,e) for t in (t0+.001,t1-.001) for u in (a,b) for e in (0,.245)]
+            p.hull(pts,rng.choice(sillares))
+        for sign in (-1,1):
+            inner0=1.34-.27*t0;inner1=1.34-.27*t1
+            height0=1.84-.34*t0;height1=1.84-.34*t1
+            for j in range(6):
+                pts=[q(sign*(rad+w),hy*(j+lev)/6,.52+2.82*t) for t,rad,hy in ((t0+.001,inner0,height0),(t1-.001,inner1,height1))
+                     for lev in (.009,.991) for w in (0,.34)]
+                p.hull(pts,rng.choice(sillares))
+        for j in range(4):
+            # Piso firme que devuelve la luz de las pequeñas hornacinas.
+            lo=-1.34+2.68*j/4;hi=lo+.665
+            p.hull([q(x,y,.52+2.82*t) for x in (lo,hi) for y in (-.10,.013) for t in (t0+.001,t1-.001)],
+                   rng.choice(('PizarraNoche','PiedraMalva','MorteroArchivo')))
+    # Las aletas escalonadas nacen detrás de las jambas y se entregan a la roca.
+    # Cada ala tiene coronación y retorno, con su despiece tanto al pasaje como al exterior.
+    for sign in (-1,1):
+        for j in range(3):
+            x0=1.49+j*.532;x1=x0+.535
+            z0=.23+j*.245;z1=2.99-j*.07
+            rows=9-j
+            # En el estribo occidental la cantera llega hasta el borde del andén.
+            # Sus cinco primeras hiladas salen del propio afloramiento: el núcleo
+            # pétreo y su cara exfoliada sustituyen a esos sillares y cargan los de arriba.
+            roca_vista=(sign<0 and j==2)
+            primera_hilada=5 if roca_vista else 0
+            if roca_vista:
+                altura=primera_hilada*.327
+                cortes=[0.,.16,.38,.59,.81,1.]
+                pendientes=[0.,.15,.20,.12,.16,0.]
+                tonos=['PizarraNoche','PizarraSombra','PiedraMalva','PizarraAzul','PizarraPolvo']
+                niveles=[0.,.27,.71,1.]
+                def seccion(i,nivel):
+                    t=cortes[i]
+                    return z0+(z1-z0)*t+pendientes[i]*nivel
+                for i in range(5):
+                    resalte=(.009,.057,.024,.074,.038)[i]
+                    for k,(abajo,arriba) in enumerate(zip(niveles,niveles[1:])):
+                        v=[]
+                        for h in (abajo,arriba):
+                            corte_a=seccion(i,h)
+                            corte_b=seccion(i+1,h)
+                            # Frente y dorso cerrados, con sendos lechos horizontales
+                            # para la piedra que sigue. El afloramiento se repliega hacia
+                            # el pretil en vez de proyectarse hacia él.
+                            for z,cara in ((corte_a,x1-.074),(corte_b,x1-.112),
+                                           (corte_b,x0+.002),(corte_a,x0+.002)):
+                                v.append(q(sign*cara,h*altura,z))
+                            v.append(q(sign*(x1-.061+resalte*math.sin(h*2.1+.54)),
+                                       h*altura,corte_a+(corte_b-corte_a)*.42))
+                        caras=[(0,3,2,1,4),(5,9,6,7,8),(0,5,8,3),(1,2,7,6),
+                               (2,3,8,7),(0,4,9,5),(4,1,6,9)]
+                        for m,indices in enumerate(caras):
+                            p.mesh([v[s] for s in indices],[tuple(range(len(indices)))],
+                                   tonos[(i+(1 if m==6 else 0))%5] if m in (5,6) else tonos[i])
+                # Fallas pequeñas que arrancan en una arista de la roca y se acaban
+                # dentro de la misma, de modo que también tienen grosor de perfil.
+                for i,h0,h1 in ((1,.07,.49),(1,.63,.91),(2,.17,.72),(3,.31,.82),(4,.10,.42)):
+                    zz=seccion(i,h0)
+                    pts=[q(sign*(x1-.068),h0*altura,zz+.02),
+                         q(sign*(x1-.045),(h0+h1)*.5*altura,seccion(i,(h0+h1)*.5)+.083),
+                         q(sign*(x1-.061),h1*altura,seccion(i,h1)+.042)]
+                    tubo(p,pts,[.013,.022,.005],'PizarraPolvo',pasos=1,segmentos=5)
+            for row in range(primera_hilada,rows):
+                y0=row*.327; y1=y0+.322
+                joint=z0+(z1-z0)*(.37 if row%2 else .65)
+                for a,b in ((z0,joint-.006),(joint+.006,z1)):
+                    solid=[q(sign*x,y,z) for x in (x0+.004,x1-.006) for y in (y0,y1) for z in (a,b)]
+                    p.hull(solid,rng.choice(sillares))
+            cap_y=rows*.327
+            bloque(p,q(sign*(x0+x1)*.5,cap_y+.044,(z0+z1)*.5),(.576,.093,z1-z0+.095),'PiedraCeniza',.032)
+            for k in range(3):
+                xx=sign*(x0+rng.uniform(.08,.44));zz=z0+rng.uniform(.06,z1-z0-.06)
+                elipsoide(p,q(xx,cap_y+.092,zz),(.10,.025,.14),'HojasDeParra',semilla=j*11+k,relieve=.15,subdiv=1)
+        # Hornacinas bajas: vela, ménsula y dintel al fondo de los dos muros.
+        side=lambda u,y,off:q(sign*(1.17+off),y,2.19+u)
+        panel(p,side,-.21,.21,.57,1.16,-.04,.08,'MorteroArchivo')
+        panel(p,side,-.235,.235,.545,.62,-.12,.18,'PiedraCeniza')
+        panel(p,side,-.18,.18,1.11,1.18,-.091,.16,'PiedraMalva')
+        p.frustum(side(0,.619,-.088),UP,.052,.048,.174,7,'TejidoCrudo')
+        elipsoide(p,side(0,.814,-.088),(.026,.059,.026),'CristalMiel',subdiv=1)
+    # Cierre posterior con puerta luminosa rehundida y marco que se lee por sus dos caras.
+    return_face=lambda x,y,z:q(x,y,3.18+z)
+    arch_profile(p,return_face,0,.012,2.19,2.67,0,.145,'TroncoArchivo')
+    arch_profile(p,return_face,0,.064,1.89,2.49,-.012,.163,'LuzDelUmbral')
+    arch_stones(p,return_face,0,.006,2.22,2.68,-.14,.24)
+    reverse=lambda x,y,z:q(-x,y,3.45-z)
+    arch_stones(p,reverse,0,.005,2.22,2.68,.036,.20)
+    for x in (-.679,-.33,0,.33,.679):
+        r=.945;top=.064+2.49-r+math.sqrt(max(0,r*r-x*x))
+        for z in (-.035,.17):
+            timber(p,return_face,x,.11,x,top-.027,z,.044,'HierroForja')
+    for y0 in (.28,.93,1.5):
+        for z in (-.034,.171):
+            timber(p,return_face,-.89,y0,.89,y0,z,.037,'HierroForja')
+    for k in range(3):
+        for sign in (-1,1):
+            z=.62+.69*k
+            path=[q(sign*(1.73+.18*k),.034,z),q(sign*(1.91+.10*k),.31,z+.14),
+                  q(sign*(2.18+.07*k),.45,z+.28),q(sign*(2.47+.10*k),.15,z+.39)]
+            tubo(p,path,[.076,.093,.054,.011],'RaizMalva',pasos=2,segmentos=6)
 
+
+# C11.03. El pendón tiene su ancla en el pretil; la mesa, en el suelo de la calle.
 def ribbon(p,points,widths,mat):
     pts=[Vector(v)for v in points]; ring=[]
     for i,v in enumerate(pts):
@@ -1290,10 +1418,9 @@ def bridge_banner():
                 points=[tip+V(0,-.023,0),tip+V(.018,.001,0),tip+V(.007,.034,0),tip-V(.014,.001,0)]
                 p.mesh(points,[(0,1,2,3)],'FlorEstandarte',double=True)
 
-def banco_de_testimonio(nombre,izquierda,derecha,fondo,h):
-    """Banco con largueros y patas a escuadra alrededor del centro observado."""
-    f=Marco(nombre,izquierda,derecha,fondo,ortogonal=True)
-    f.base+=(f.img(*fondo,0)-f.base-f.ez*f.d)*.5
+def banco_de_testimonio(nombre,ancho,fondo,h):
+    """Banco con largueros y patas a escuadra alrededor de su apoyo."""
+    f=Marco(nombre,ancho,fondo)
     p=f.p;q=f.q;w=f.w;d=f.d
     for x in (0,w):
         for z in (0,d):
@@ -1309,7 +1436,7 @@ def banco_de_testimonio(nombre,izquierda,derecha,fondo,h):
     return f
 
 def photo_table():
-    f=banco_de_testimonio('Mesa_De_La_Emulsion',(302,375),(342,368),(312,355),.74)
+    f=banco_de_testimonio('Mesa_De_La_Emulsion',1.0013,.76,.74)
     p=f.p;q=f.q;w=f.w;d=f.d;h=.74
     volume(p,q,.09*w,.90*w,.47,.66,.013,.32*d,'MaderaTallada')
     beam(p,q(.42*w,.55,-.025),q(.62*w,.55,-.025),.036,.035,'LatonArchivo')
@@ -1359,17 +1486,10 @@ def photo_table():
 
 # Incorporaciones C11.04/05. La pintura sólo muestra el sillar, el bronce de los
 # rótulos, el patio del archivo y el umbral del taller. Las cuatro figuras son del guion.
-PLACAS = {
-    'Relieve_Evacuacion': (573,231,2.7), 'Relieve_Reparacion': (624,227,2.7),
-    'Relieve_Despedida': (673,218,2.7), 'Mordaza_De_Nara': (726,163,3.6),
-}
-
 def stone_plate(nombre,motivo):
     p=piece(nombre)
-    yaw=math.radians((-9,1,13)[motivo])
     def q(x,y,z):
-        z+=.135*y
-        return V(x*math.cos(yaw)+z*math.sin(yaw),y,-x*math.sin(yaw)+z*math.cos(yaw))
+        return V(x,y,z+.135*y-.045)
     # Pies cortos, losa inclinada de cantos recortados y marco encastrado.
     for x in (-.39,.39):
         prism(p,[q(x+u,.015,v) for u,v in ((-.12,-.14),(.12,-.14),(.14,.23),(-.14,.23))],UP*.085,'PiedraMalva')
@@ -1382,6 +1502,21 @@ def stone_plate(nombre,motivo):
                 (x+rx-clip,y+ry),(x-rx+clip,y+ry),(x-rx,y+ry-clip),(x-rx,y-ry+clip)]
         shape(coords,z,th,mat)
     framed(0,.65,.558,.411,0,'PiedraCeniza',.068,.139)
+    # Las escuadras de restauración enlazan la losa con ambas patas. Los
+    # pasadores atraviesan los cantos y se ve la tuerca desde los costados.
+    for sign in (-1,1):
+        x=.365*sign
+        framed(x,.671,.043,.337,.134,'HierroForja',.016,.024)
+        for y in (.392,.885):
+            p.frustum(q(x,y,.176),V(0,0,-1),.028,.028,.022,6,'LatonArchivo')
+        strap=[q(.524*sign,.437,.145),q(.549*sign,.437,.133),
+               q(.549*sign,.437,.035),q(.531*sign,.437,.017)]
+        for a,b in zip(strap,strap[1:]):beam(p,a,b,.036,.032,'HierroForja')
+        p.frustum(q(.562*sign,.437,.080),V(-sign,0,0),.025,.024,.023,6,'LatonArchivo')
+    framed(0,.715,.176,.072,.138,'PiedraMalva',.015,.014)
+    for x in range(motivo+1):
+        delta=(x-.5*motivo)*.061
+        beam(p,q(delta-.019,.690,.159),q(delta+.019,.737,.159),.012,.012,'LatonArchivo')
     framed(0,.664,.503,.354,-.026,'LatonArchivo',.049,.028)
     framed(0,.665,.479,.333,-.035,'PiedraMalva',.043,.018)
     for x in (-.443,.443):
@@ -1451,7 +1586,7 @@ def stone_plate(nombre,motivo):
             relief([(xx,.288+row*.021),(xx+.045+(i%3)*.009,.289+row*.021)],.007,'MorteroArchivo',-.041)
 
 def nara_tool():
-    f=banco_de_testimonio('Mordaza_De_Nara',(712,166),(741,161),(711,156),.65);p=f.p;q=f.q
+    f=banco_de_testimonio('Mordaza_De_Nara',.7966,.64,.65);p=f.p;q=f.q
     w=f.w;d=f.d;h=.65
     # La mordaza lleva un canal calibrado. La mandíbula derecha conserva el corte,
     # con su fragmento desplazado y un espacio visible entre piezas.
@@ -1490,8 +1625,6 @@ def nara_tool():
         p.frustum(can+f.ex*gain,f.ex,.061,.059,.022,8,'LatonLuz')
     tubo(p,[can,q(.13*w,h+.05,.60*d),q(.18*w,h+.05,.44*d),jaw(.17,.072,.43)],[.014,.017,.012,.009],'RaizClara',pasos=3,segmentos=5)
 
-SITIOS.update(TESTIMONIOS)
-SITIOS.update(PLACAS)
 
 def vista_de_carpinteria(_):
     """Al abrir la fuente aparecen el arcón y el tablón desde tres cuartos."""
@@ -1552,9 +1685,8 @@ def vistas_aisladas(blend, destino):
     scene.collection.objects.link(camera);scene.camera=camera;camera.data.type='ORTHO'
     pieces={o.name:o for o in scene.objects if o.type=='MESH'}
     for obj in pieces.values():obj.hide_render=True
-    for nombre in SITIOS:
-        if nombre not in pieces:continue
-        obj=pieces[nombre];obj.hide_render=False
+    for nombre,obj in pieces.items():
+        obj.hide_render=False
         corners=[obj.matrix_world@Vector(v) for v in obj.bound_box]
         center=sum(corners,Vector())/8
         for label, offset in [('sur',(0,1,.40)),('iso',(.65,1,.58))]:
