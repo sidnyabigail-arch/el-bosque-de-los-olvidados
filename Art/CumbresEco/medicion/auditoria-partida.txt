@@ -1,0 +1,19 @@
+Auditoría de «cumbres» (CumbresEco.unity)
+  ✗ recortes de detalle                0                      (mínimo: 25)  · uno por pieza importante, ampliado ×3
+  ✗ rejillas numeradas (100 y 50 px)   0                      (mínimo: 2)  · pintura.sh <región> rejillas
+  ✓ piezas sin cmp_                    0 de 0                 (mínimo: 0)
+  ✓ familias de variantes iguales      0                      (mínimo: 0)  · una variante es otra forma
+  ✓ piezas grandes comparadas en su sitio 0                      (mínimo: 0)  · pieza_en_pintura.sh: recorte | en su sitio | superpuesta
+  ✗ plano                              no hay                 (mínimo: PLANO-<REGIÓN>.md)
+  ✗ líneas de los kits de Blender     0                      (mínimo: 3000)  · Art/scripts/cumbres_*.py
+  ✗ escena                             no existe              (mínimo: CumbresEco.unity)
+  ✗ captura                            no hay                 (mínimo: region.sh <región> captura)
+  ✗ zonas comparadas guardadas         0                      (mínimo: 4)  · zonas.sh y copia en vistas/escena/zona_<nombre>.jpg
+  estructura:
+  ✓ FBX sin integrar                   0                      (mínimo: 0)  · las cifras miden los FBX de Unity (ElBosque/Assets/_Project/Art/Models/Cumbres)
+  ✗ piezas rectas con el giro en la malla sin medir              (mínimo: -)  · no hay FBX en ElBosque/Assets/_Project/Art/Models/Cumbres/Cumbres_*.fbx
+  ✗ edificios con paredes fuera de escuadra sin medir              (mínimo: -)  · no hay FBX en ElBosque/Assets/_Project/Art/Models/Cumbres/Cumbres_*.fbx
+  ✗ mallas fundidas                    sin escena             (mínimo: -)  · /home/usuario/Projects/Game/ElBosque/Assets/_Project/Scenes/CumbresEco.unity
+  ✗ vuelta a pie                       sin escena             (mínimo: -)  · /home/usuario/Projects/Game/ElBosque/Assets/_Project/Scenes/CumbresEco.unity
+
+11 cifras por debajo del listón.

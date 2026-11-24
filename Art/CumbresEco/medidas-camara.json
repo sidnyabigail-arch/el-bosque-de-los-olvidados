@@ -1,0 +1,129 @@
+{
+  "imagen": [
+    1536,
+    1024
+  ],
+  "circulos": [
+    {
+      "nombre": "corona del atrio alto (aprox.)",
+      "fila": 186,
+      "ancho": 260,
+      "alto": 64
+    },
+    {
+      "nombre": "aljibe, labio completo",
+      "fila": 324,
+      "ancho": 84,
+      "alto": 22.5
+    },
+    {
+      "nombre": "corona del atrio medio (aprox.)",
+      "fila": 415,
+      "ancho": 260,
+      "alto": 84
+    },
+    {
+      "nombre": "corona del atrio bajo (aprox.)",
+      "fila": 672,
+      "ancho": 352,
+      "alto": 98
+    }
+  ],
+  "tamanos": [
+    {
+      "nombre": "gato oreja-pie",
+      "fila_base": 962,
+      "pixeles": 86,
+      "metros": 0.85
+    }
+  ],
+  "muestras": [
+    {
+      "nombre": "farol colgado de entrada",
+      "fila_base": 908,
+      "pixeles": 27
+    },
+    {
+      "nombre": "farol colgado de arriba",
+      "fila_base": 141,
+      "pixeles": 17
+    }
+  ],
+  "escala": 2.5,
+  "hitos": [
+    {
+      "nombre": "plaza baja",
+      "px": 545,
+      "py": 688
+    },
+    {
+      "nombre": "torre",
+      "px": 1220,
+      "py": 313
+    },
+    {
+      "nombre": "portón exterior",
+      "px": 1327,
+      "py": 779
+    }
+  ],
+  "origen": "plaza baja",
+  "calibracionAdoptada": {
+    "f": 3000,
+    "h0": -480,
+    "H": 35.631,
+    "cx": 768,
+    "camara_unity": [
+      6.592819,
+      35.631,
+      -88.692637
+    ],
+    "origen_pintura": [
+      545,
+      688,
+      1.1
+    ],
+    "region_camara": "3000 -480 35.631 6.592819 -88.692637",
+    "escala": 2.5,
+    "remates": [
+      [
+        695,
+        1.1,
+        15,
+        12
+      ],
+      [
+        674,
+        1.1,
+        13,
+        14
+      ],
+      [
+        451,
+        3.1,
+        11,
+        11
+      ],
+      [
+        193,
+        4.8,
+        8.5,
+        8.5
+      ],
+      [
+        196,
+        4.8,
+        9.5,
+        8.5
+      ]
+    ],
+    "lado_remate_estimado_m": [
+      0.5555320172764537,
+      0.5625671915342505,
+      0.5343767015212606,
+      0.5408619183775891,
+      0.5710150193650514
+    ]
+  },
+  "criterio": "El programa general ajusta las cuatro elipses juntas. Las tres plazas tienen límites abiertos o irregulares. En Cumbres se adopta h0 de cinco remates a tres cotas y f del labio continuo del aljibe. La comparación de cajas y los tres remates reservados validan esta decisión."
+}

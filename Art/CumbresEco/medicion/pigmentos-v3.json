@@ -1,0 +1,278 @@
+[
+  {
+    "nombre": "Losa, coronación iluminada",
+    "px": 478,
+    "py": 695,
+    "lado_px": 5,
+    "rgb": [
+      246,
+      212,
+      201
+    ],
+    "hex": "#f6d4c9"
+  },
+  {
+    "nombre": "Losa, cara izquierda en sombra",
+    "px": 465,
+    "py": 702,
+    "lado_px": 5,
+    "rgb": [
+      114,
+      101,
+      115
+    ],
+    "hex": "#726573"
+  },
+  {
+    "nombre": "Losa, cara derecha",
+    "px": 480,
+    "py": 701,
+    "lado_px": 5,
+    "rgb": [
+      190,
+      147,
+      134
+    ],
+    "hex": "#be9386"
+  },
+  {
+    "nombre": "Cornisa del taller, lado en sombra",
+    "px": 1243,
+    "py": 130,
+    "lado_px": 7,
+    "rgb": [
+      162,
+      131,
+      132
+    ],
+    "hex": "#a28384"
+  },
+  {
+    "nombre": "Teja de la torre",
+    "px": 1228,
+    "py": 61,
+    "lado_px": 5,
+    "rgb": [
+      172,
+      91,
+      77
+    ],
+    "hex": "#ac5b4d"
+  },
+  {
+    "nombre": "Jamba en luz, escalón bajo",
+    "px": 444,
+    "py": 591,
+    "lado_px": 5,
+    "rgb": [
+      194,
+      150,
+      128
+    ],
+    "hex": "#c29680"
+  },
+  {
+    "nombre": "Aguja, plano a la sombra",
+    "px": 974,
+    "py": 745,
+    "lado_px": 9,
+    "rgb": [
+      58,
+      64,
+      76
+    ],
+    "hex": "#3a404c"
+  },
+  {
+    "nombre": "Aguja, frente expuesto",
+    "px": 962,
+    "py": 720,
+    "lado_px": 9,
+    "rgb": [
+      132,
+      126,
+      143
+    ],
+    "hex": "#847e8f"
+  },
+  {
+    "nombre": "Esquisto, luz de horizonte",
+    "px": 1323,
+    "py": 31,
+    "lado_px": 5,
+    "rgb": [
+      90,
+      101,
+      138
+    ],
+    "hex": "#5a658a"
+  },
+  {
+    "nombre": "Pino, hoja al sol",
+    "px": 69,
+    "py": 182,
+    "lado_px": 5,
+    "rgb": [
+      126,
+      126,
+      86
+    ],
+    "hex": "#7e7e56"
+  },
+  {
+    "nombre": "Pino, masa en sombra",
+    "px": 49,
+    "py": 223,
+    "lado_px": 5,
+    "rgb": [
+      44,
+      57,
+      50
+    ],
+    "hex": "#2c3932"
+  },
+  {
+    "nombre": "Hierba iluminada",
+    "px": 539,
+    "py": 893,
+    "lado_px": 5,
+    "rgb": [
+      185,
+      158,
+      61
+    ],
+    "hex": "#b99e3d"
+  },
+  {
+    "nombre": "Flores del taller",
+    "px": 1129,
+    "py": 192,
+    "lado_px": 3,
+    "rgb": [
+      163,
+      105,
+      195
+    ],
+    "hex": "#a369c3"
+  },
+  {
+    "nombre": "Pétalo blanco de sendero",
+    "px": 255,
+    "py": 956,
+    "lado_px": 3,
+    "rgb": [
+      240,
+      223,
+      193
+    ],
+    "hex": "#f0dfc1"
+  },
+  {
+    "nombre": "Cauce, agua profunda",
+    "px": 876,
+    "py": 752,
+    "lado_px": 5,
+    "rgb": [
+      73,
+      114,
+      132
+    ],
+    "hex": "#497284"
+  },
+  {
+    "nombre": "Cauce, cabecera en sombra",
+    "px": 848,
+    "py": 463,
+    "lado_px": 5,
+    "rgb": [
+      75,
+      114,
+      134
+    ],
+    "hex": "#4b7286"
+  },
+  {
+    "nombre": "Cascada, luz de espuma",
+    "px": 863,
+    "py": 691,
+    "lado_px": 5,
+    "rgb": [
+      201,
+      221,
+      237
+    ],
+    "hex": "#c9dded"
+  },
+  {
+    "nombre": "Campana alta, bronce iluminado",
+    "px": 479,
+    "py": 149,
+    "lado_px": 5,
+    "rgb": [
+      222,
+      148,
+      65
+    ],
+    "hex": "#de9441"
+  },
+  {
+    "nombre": "Farol de entrada, centro",
+    "px": 418,
+    "py": 900,
+    "lado_px": 3,
+    "rgb": [
+      251,
+      248,
+      237
+    ],
+    "hex": "#fbf8ed"
+  },
+  {
+    "nombre": "Piedra del atril bajo",
+    "px": 530,
+    "py": 651,
+    "lado_px": 5,
+    "rgb": [
+      245,
+      189,
+      164
+    ],
+    "hex": "#f5bda4"
+  },
+  {
+    "nombre": "Sendero al sol, junto al gato",
+    "px": 528,
+    "py": 969,
+    "lado_px": 7,
+    "rgb": [
+      249,
+      181,
+      146
+    ],
+    "hex": "#f9b592"
+  },
+  {
+    "nombre": "Sombra proyectada del gato",
+    "px": 493,
+    "py": 960,
+    "lado_px": 5,
+    "rgb": [
+      166,
+      125,
+      130
+    ],
+    "hex": "#a67d82"
+  },
+  {
+    "nombre": "Montaña, nieve iluminada",
+    "px": 1454,
+    "py": 8,
+    "lado_px": 5,
+    "rgb": [
+      227,
+      215,
+      231
+    ],
+    "hex": "#e3d7e7"
+  }
+]

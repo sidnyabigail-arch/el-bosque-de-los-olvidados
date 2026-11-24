@@ -1,0 +1,36 @@
+Círculos del suelo (alto / ancho medido y el que da la cámara ajustada):
+  corona del atrio alto (aprox.) fila    186   medido 0.246   cámara 0.265   +7.5 %
+  aljibe, labio completo       fila    324   medido 0.268   cámara 0.274   +2.2 %
+  corona del atrio medio (aprox.) fila    415   medido 0.323   cámara 0.280   -13.4 %
+  corona del atrio bajo (aprox.) fila    672   medido 0.278   cámara 0.297   +6.7 %
+  Aviso: algún círculo se desvía un 13 %. Revisa esa medida o si de verdad es un círculo en el suelo.
+
+Objetos de tamaño conocido (altura de cámara que da cada uno, a escala literal):
+  gato oreja-pie               fila    962    101.2 px/m   H = 46.95 m
+
+Cámara de la pintura:  f = 15017 px    h0 = -3788 px    H = 46.95 m (literal)  →  117.38 m con escala 2.5
+  d = 1762668 / (py + 3788)        metros al norte de la cámara
+  x = (px − 768) · d / 15017       metros a la derecha de su eje
+  para un punto a la altura h:  d = 15017 · (117.38 − h) / (py + 3788)
+  Lo que abarca la pintura:
+    borde de arriba  d =  465.3 m   ancho =  47.6 m    32.3 px/m
+    centro           d =  409.9 m   ancho =  41.9 m    36.6 px/m
+    borde de abajo   d =  366.3 m   ancho =  37.5 m    41.0 px/m
+
+Objetos que deberían medir lo mismo (tamaño real que les da la cámara, a escala literal):
+  farol colgado de entrada     fila    908   0.27 m
+  farol colgado de arriba      fila    141   0.20 m
+
+Hitos en el plano (x = derecha de la pantalla, z = fondo; origen en «plaza baja»):
+  plaza baja                   píxel ( 545,  688)   x =   +0.0   z =   +0.0
+  torre                        píxel (1220,  313)   x =  +18.8   z =  +36.0
+  portón exterior              píxel (1327,  779)   x =  +20.2   z =   -7.8
+
+Para la clase de revisión de Unity (copia de JardinReview.cs):
+  const float Focal = 15017f, Horizon = -3788f, ConceptWidth = 1536f, ConceptHeight = 1024f;
+  posición de la cámara = new Vector3(5.85f, 117.38f, -393.76f)   // mira al norte en horizontal
+
+Para tools/region/regiones/<región>.env (pieza_en_pintura.sh pone cada pieza en su sitio con esta cámara):
+  REGION_CAMARA="15017 -3788 117.38 5.85 -393.76"
+
+Es una estimación: compruébala construyendo una caja en cada hito y superponiendo la captura a la pintura.

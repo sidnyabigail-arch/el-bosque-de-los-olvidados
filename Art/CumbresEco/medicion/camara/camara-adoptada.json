@@ -1,0 +1,86 @@
+{
+  "pintura": "Art/Regions/conceptos-v1/05-cumbres-eco-v3.png",
+  "ancho": 1536,
+  "alto": 1024,
+  "f": 3000,
+  "h0": -480,
+  "H": 35.631,
+  "cx": 768,
+  "origen_pintura": [
+    545,
+    688,
+    1.1
+  ],
+  "camara_unity": [
+    6.592819,
+    35.631,
+    -88.692637
+  ],
+  "region_camara": "3000 -480 35.631 6.592819 -88.692637",
+  "escala": 2.5,
+  "niveles": {
+    "entrada": 0.0,
+    "baja": 1.1,
+    "rastrillo": 1.1,
+    "intermedia": 1.75,
+    "puente_bajo": 1.75,
+    "atajo_base": 1.75,
+    "atajo_escalera": 1.75,
+    "media": 3.1,
+    "cierre_medio": 3.8,
+    "alta": 4.8,
+    "puente_alto": 3.8,
+    "torre": 3.98,
+    "ruta_exterior": 0.65,
+    "pared_oeste": 2.35,
+    "pared_alta": 4.7,
+    "pared_taller": 2.5,
+    "cauce": -1.3,
+    "fondo": 6
+  },
+  "remates": [
+    [
+      695,
+      1.1,
+      15,
+      12
+    ],
+    [
+      674,
+      1.1,
+      13,
+      14
+    ],
+    [
+      451,
+      3.1,
+      11,
+      11
+    ],
+    [
+      193,
+      4.8,
+      8.5,
+      8.5
+    ],
+    [
+      196,
+      4.8,
+      9.5,
+      8.5
+    ]
+  ],
+  "lado_remate_estimado_m": [
+    0.5555320172764537,
+    0.5625671915342505,
+    0.5343767015212606,
+    0.5408619183775891,
+    0.5710150193650514
+  ],
+  "marcas_descartadas_como_circulos_exactos": [
+    "atrio alto",
+    "atrio medio",
+    "atrio bajo"
+  ],
+  "partida": "gato, oreja y pie a 876 / 962 px, 0.85 m; un píxel se lee con incertidumbre de uno a dos píxeles al mirar un farol."
+}

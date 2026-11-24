@@ -1,0 +1,71 @@
+[
+  {
+    "pieza": "Baja",
+    "ancho": 3.158388309213409,
+    "fondo_regular": 1.03,
+    "pendiente": 37.25882148844638,
+    "apice_observado": [
+      477,
+      510
+    ],
+    "apice_previsto": [
+      476.6000971817299,
+      509.9999999999999
+    ],
+    "cumbrera_trasera_observada": [
+      460,
+      500
+    ],
+    "cumbrera_trasera_prevista": [
+      476.0301157438607,
+      499.1573396381565
+    ],
+    "giro_planta": 6.530839336425458
+  },
+  {
+    "pieza": "Media - pendiente reservada",
+    "ancho": 3.5663536810969374,
+    "fondo_regular": 1.58,
+    "pendiente": 36.818553261781304,
+    "apice_observado": [
+      588,
+      297
+    ],
+    "apice_previsto": [
+      588.1777777777778,
+      293.5919453181473
+    ],
+    "cumbrera_trasera_observada": [
+      572,
+      289
+    ],
+    "cumbrera_trasera_prevista": [
+      580.9476766032781,
+      282.9262041857543
+    ],
+    "giro_planta": 13.210529978374543
+  },
+  {
+    "pieza": "Alta",
+    "ancho": 4.767863394847027,
+    "fondo_regular": 2.74,
+    "pendiente": 36.37828503511622,
+    "apice_observado": [
+      487,
+      64
+    ],
+    "apice_previsto": [
+      486.6769759450172,
+      64.0
+    ],
+    "cumbrera_trasera_observada": [
+      470,
+      60
+    ],
+    "cumbrera_trasera_prevista": [
+      480.39592820610363,
+      53.66813292252539
+    ],
+    "giro_planta": 11.530803708663097
+  }
+]
