@@ -1,0 +1,22 @@
+Claro bajo del pinar situado al oeste de Cumbres. Escenas de la cuarta y quinta integración.
+Censo leído de los GameObjects hijos directos de «Pinar y floración de altura».
+Pinos adicionales en R4: 105. En R5: 101. Nuevos: 0.
+Posición, cuaternión y escala idénticos, por nombre: 101/101 pinos supervivientes.
+Árboles dorados adicionales con las tres transformaciones idénticas: 17.
+Pinos y árboles dorados situados explícitamente en plano-datos.json con posición, giro y escala idénticos: 32.
+Cuatro pinos retirados y posición local al grupo en R4:
+Pino_De_Cauce 033: {x: -6.585469, y: 2.027229, z: -10.806748}
+Pino_De_Cauce 037: {x: -8.815904, y: 1.9121283, z: -7.0565524}
+Pino_De_Risco 028: {x: -8.371192, y: 1.6444877, z: -4.674973}
+Pino_Joven 091: {x: -8.463896, y: 1.0111312, z: -1.2767143}
+
+Dos ventanas tomadas a la misma escala en la pintura v3 y las capturas completas.
+Píxeles de tono mineral en cada polígono: B ≥ 1,01 G; B > 0,92 R; G < 170; R < 178 (sRGB de 8 bits).
+El color estima el espacio que ocupa la roca fría en la imagen. Puede contar también algunas sombras.
+Coordenadas en píxeles de la pintura, con el origen en el rincón superior izquierdo.
+Superior: [(248, 243), (283, 213), (316, 189), (333, 222), (289, 294), (280, 337), (247, 348), (260, 283)]
+Inferior: [(186, 598), (198, 565), (244, 556), (267, 572), (284, 607), (291, 640), (270, 650), (223, 672), (206, 645)]
+
+                                     Pintura v3    Unity R4    Unity R5
+Placa superior, pinar conservado        67.6 %     48.0 %     48.1 %
+Bloque junto al campanario bajo         86.3 %     10.6 %     63.0 %

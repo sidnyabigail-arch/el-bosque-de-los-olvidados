@@ -1,1 +1,2 @@
-CumbresEco.unity guardada, fuera de Play. Rocas de poza: 10; saxífragas de ribera y roca: 13; raíces en el vuelo: 19.
+Assets/_Project/Scenes/CumbresEco.unity guardada en edición. Play arranca desde la escena actual. Las dos cámaras usan el perfil de Cumbres.
+El gato completó 28 trayectos y alcanzó 22 estaciones. En las 15 tomas del recorrido en Play, Unity registró cero errores de consola.

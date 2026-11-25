@@ -122,6 +122,16 @@ namespace ElBosque.EditorTools
                         arbol.position=pie-Vector3.up*.065f;arboles.Add(arbol.position);
                     }
                 }
+                // Fractura de granito junto al campanario bajo, medida en la v3 y verificada
+                // desde el camino. El pinar natural crece a ambos lados de la roca expuesta.
+                var ejeDelAfloramiento=new[] {new Vector3(-8.46f,0,-1.28f),new Vector3(-8.37f,0,-4.67f),
+                    new Vector3(-8.82f,0,-7.06f),new Vector3(-6.59f,0,-10.81f)};
+                bool SobreElAfloramiento(Vector3 pie)
+                {
+                    for(int i=1;i<ejeDelAfloramiento.Length;i++)
+                        if(CuEje(pie,ejeDelAfloramiento[i-1],ejeDelAfloramiento[i],out _) < .72f)return true;
+                    return false;
+                }
                 int sec=0;
                 void Mancha(string especie,int n,float separacion,float libre,params int[] coords)
                 {
@@ -148,9 +158,13 @@ namespace ElBosque.EditorTools
                         if(mineral||grande) vecinos.Add(p);
                         p.y-=mineral?(especie=="Aguja_De_Esquisto"?.93f:especie=="Cornisa_De_Granito"?.72f:especie=="Bloque_Rodado"?.24f:.37f):.035f;
                         string nombre=especie+" "+(++sec).ToString("000");
-                        var go=modelos[especie].Colocar(mineral?rocas:bosque,nombre,p,especie=="Pino_Abanderado"?Valor(-22,24):Valor(0,360));
-                        if(grande) CuColision(go,especie);
+                        float giro=especie=="Pino_Abanderado"?Valor(-22,24):Valor(0,360);
                         logradas++;
+                        // Reservar el espacio y consumir el giro también en el claro conserva
+                        // la separación entre copas y el emplazamiento de los vecinos.
+                        if(especie.StartsWith("Pino_") && SobreElAfloramiento(p))continue;
+                        var go=modelos[especie].Colocar(mineral?rocas:bosque,nombre,p,giro);
+                        if(grande) CuColision(go,especie);
                     }
                 }
                 Mancha("Pino_De_Risco",12,3.7f,1.35f,-55,45,375,10,358,174,239,286,139,460,-40,375);
