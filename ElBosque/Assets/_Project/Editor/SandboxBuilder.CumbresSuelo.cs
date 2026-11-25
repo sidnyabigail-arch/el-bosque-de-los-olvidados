@@ -216,7 +216,7 @@ namespace ElBosque.EditorTools
         {
             return (s.ruta.id=="r10" && p.x>3 && p.x<15.6f) || (s.ruta.id=="r12" && p.x>3.5f && p.x<13.7f);
         }
-        static void CumbresRutaSuelo(Transform padre,CumbresRuta r,List<CumbresSeccion> tramos,Material[] materiales,List<CumbresHuella> huellas)
+        static void CumbresRutaSuelo(Transform padre,CumbresRuta r,List<CumbresSeccion> tramos,Material[] materiales,List<CumbresHuella> huellas,bool final)
         {
             var transito=new CumbresCaras(1); var vista=new CumbresCaras(2);
             const float margen=.018f;
@@ -291,7 +291,9 @@ namespace ElBosque.EditorTools
                     else {vista.Quad(1,d,a,ab,db);vista.Quad(1,b,c,cb,bb);}
                 }
             }
-            var obra=vista.Instalar("Cumbres_Sendero_"+r.id,padre,materiales,false);
+            bool senderoNatural=final && (r.id=="r01" || r.id=="r14");
+            var obra=senderoNatural?Group("Cumbres_Sendero_"+r.id,padre).gameObject:
+                vista.Instalar("Cumbres_Sendero_"+r.id,padre,materiales,false);
             transito.Instalar("Cumbres_Rampa_"+r.id,obra.transform,null,true);
         }
 
@@ -348,37 +350,10 @@ namespace ElBosque.EditorTools
                         var altura=Vector3.up*.50f;
                         if(ladera)
                         {
-                            // A lo largo del camino la roca rompió en nervaduras. Las mismas
-                            // caras de los cantos sostienen el gato y reciben tierra y brezo.
-                            int piezas=Math.Max(2,Mathf.CeilToInt(Vector3.Distance(f,g)/.34f));
-                            Vector3[] Perfil(Vector3 pie)
-                            {
-                                float panza=CuRuido(pie.x*1.6f,pie.z*1.6f,17);
-                                float veta=CuRuido(pie.x*.63f,pie.z*.63f,29);
-                                float corona=.49f+.16f*(panza-.42f);
-                                return new[]{
-                                    pie-Vector3.up*.035f,
-                                    pie+afuera*(.043f+.036f*veta)+Vector3.up*corona*.48f,
-                                    pie+afuera*(.145f+.10f*veta)+Vector3.up*corona,
-                                    pie+afuera*(.27f+.13f*panza)+Vector3.up*(corona-.045f),
-                                    pie+afuera*(.55f+.12f*veta)+Vector3.up*(.18f*panza),
-                                    pie+afuera*(.90f+.25f*veta)-Vector3.up*.40f
-                                };
-                            }
-                            var anterior=Perfil(f);
-                            var inicial=anterior;
-                            for(int j2=1;j2<=piezas;j2++)
-                            {
-                                var siguiente=Perfil(Vector3.Lerp(f,g,j2/(float)piezas));
-                                for(int k2=1;k2<siguiente.Length;k2++)
-                                    caras.Tapa(0,anterior[k2-1],siguiente[k2-1],siguiente[k2],anterior[k2]);
-                                anterior=siguiente;
-                            }
-                            var origen=(f+g)*.5f+afuera*.20f;
-                            foreach(var extremo in new[]{inicial,anterior})
-                                for(int k2=1;k2<extremo.Length-1;k2++)
-                                    if(Vector3.Dot(Vector3.Cross(extremo[k2]-extremo[0],extremo[k2+1]-extremo[0]),extremo[0]-origen)>0)caras.Tri(0,extremo[0],extremo[k2],extremo[k2+1]);
-                                    else caras.Tri(0,extremo[0],extremo[k2+1],extremo[k2]);
+                            // El arcén visible ya pertenece a la superficie continua del terreno.
+                            // La protección lateral conserva la altura y los pasos del plano.
+                            caras.Quad(0,f,g,g+altura,f+altura);
+                            caras.Quad(0,g,f,f+altura,g+altura);
                         }
                         else
                         {
@@ -392,7 +367,7 @@ namespace ElBosque.EditorTools
                                 else caras.Quad(0,dos,uno,uno+altura,dos+altura);
                             }
                         }
-                        caras.Instalar("Cumbres_Borde_"+etiqueta+"_"+primer,padre,new[]{ladera?talud:mat},true);
+                        caras.Instalar("Cumbres_Borde_"+etiqueta+"_"+primer,padre,ladera?null:new[]{mat},true);
                     }
                     primer=-1;
                 }
@@ -433,7 +408,7 @@ namespace ElBosque.EditorTools
             foreach(var t in plano.terrazas) CumbresTerrazaSuelo(terrazas,t,todos,materiales,final);
             foreach(var r in plano.rutas)
                 CumbresRutaSuelo(senderos,r,tramos[r.id],r.id=="r01"||r.id=="r14"?new[]{tierra,corte}:materiales,
-                    final && r.id=="r13" ? CumbresTramosDeHuella(r,plano.piezas.Single(f=>f.id=="Escalera_Al_Taller")) : null);
+                    final && r.id=="r13" ? CumbresTramosDeHuella(r,plano.piezas.Single(f=>f.id=="Escalera_Al_Taller")) : null,final);
             CumbresBordes(mundo,plano,todos,corte,final?CuMaterialDeLadera():tierra,final);
         }
     }

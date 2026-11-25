@@ -1,0 +1,17 @@
+Cumbres del Eco · cantería, riscos y bóvedas
+Comprobación de la escena CumbresEco guardada en el editor el 24 de noviembre de 2026.
+
+Los dos vanos del río
+Se contrastaron las caras renderizadas de los nuevos cimientos con la sección interior de cada arco. Se muestrearon 27 columnas por 17 alturas a través de todo el tablero y hasta 74 cm por fuera de cada borde, incluyendo los dos pretiles. El muestreo llega a 5,8 cm del intradós.
+Puente Bajo, luz de 4,07 m: paso libre en 459 de 459 muestras.
+Puente Alto, luz de 4,24 m: paso libre en 459 de 459 muestras.
+La inspección de la toma general confirmó que se ven ambas caídas de agua a través de los arcos.
+
+Apoyo de las tablas de escalada
+Se lanzaron dos rayos por tabla a la cara visible y colisionable de la pared. Las cinco tablas del oeste, las tres del taller y las tres del glifo devolvieron 22 contactos de 22. La desviación máxima entre el anclaje nominal y la pared es de 0,103 m. El producto escalar menos frontal frente al eje de lanzamiento fue −0,57. La cara oeste tiene orientación exterior en sus diez puntos.
+
+Sombras y materiales activos
+La luz principal proyecta sombras suaves. Las 100 cornisas y agujas revisadas reciben sombra y proyectan sombra. El shader de granito con liquen estaba en uso en 337 objetos y el de bronce de campana en 22. Unity encontró ambos shaders sin errores de compilación.
+
+Risco del glifo
+La corona de naturaleza_v13.blend forma repisas a distintas cotas, un hombro quebrado hacia el pinar y una divisoria más retrasada que el frente. En Blender se comprobó que sus 1.484 caras de piedra forman una superficie cerrada: 2.226 aristas, todas con dos caras. Las vistas frontal, lateral y posterior están en vistas/naturaleza/risco-del-glifo-costados.jpg. En vistas/cmp_Pared_Del_Glifo.jpg se superponen la nueva silueta y las tres tablas a sus posiciones en la pintura v3. La toma general guardada por Unity confirma que ambos hombros se recortan en pendiente contra el fondo nevado.

@@ -171,6 +171,28 @@ def barras(nombre,corta):
             for signo in (-1,1):ferrete(p,x*.89,y,signo*(grosor-.023)/2,signo,.017,'CumBronce')
     return p
 
+def rasero_de_mirador():
+    """El gato puede mirar por encima desde el camino. El larguero inferior mantiene su encastre."""
+    p=piece('Pasamano_De_Mirador')
+    for y,alto,ancho,mat in ((.105,.104,.131,'CumMadera'),(.331,.094,.141,'CumMaderaSol')):
+        bloque(p,(0,y,0),(1.566,alto,ancho),mat,.016)
+        for signo in (-1,1):
+            cajon(p,(signo*.783,y,0),(.054,alto*.62,.088),'CumTesta')
+            for cara in (-1,1):
+                ferrete(p,signo*.696,y,cara*(ancho*.5-.003),cara,.013,'CumRemache')
+    # Los extremos llevan una abrazadera envejecida. Las vetas se hunden en el canto
+    # y se leen desde los dos caminos; los cuatro lados de la pieza permanecen completos.
+    for lado in (-1,1):
+        x=lado*.646
+        bloque(p,(x,.331,0),(.047,.102,.146),'CumHierro',.007)
+        for cara in (-1,1):
+            ferrete(p,x,.333,cara*.073,cara,.011,'CumBronce')
+        for k,largo in enumerate((.27,.15)):
+            xx=lado*(.23+.13*k); zz=lado*.028
+            p.hull([(xx-largo/2,.3779,zz),(xx+.06,.3786,zz+.005),(xx+largo/2,.3788,zz),
+                    (xx-.048,.3780,zz-.004),(xx,.377,zz)],'CumMaderaVeta')
+    return p
+
 def poste():
     p=piece('Poste_De_Madera');w=.2
     bloque(p,(0,.462,0),(.19,.924,.185),'CumMadera',.013)
@@ -183,7 +205,7 @@ def poste():
 if __name__=='__main__':
     modelos=[banco('Banco_Bajo'),banco('Banco_Medio',True),plataforma('Plataforma_De_Mensulas'),
         plataforma('Plataforma_De_Eco',True),pilar('Pilar_De_Pretil'),pilar('Pilar_Linterna',True),pendon(),
-        barras('Valla_De_Camino',False),barras('Pasamano_De_Madera',True),poste()]
+        barras('Valla_De_Camino',False),barras('Pasamano_De_Madera',True),rasero_de_mirador(),poste()]
     usados={m for p in modelos for m in p.mats};destino=ARTE/'referencia'/'paletas'/'Cumbres_Mobiliario.json'
     destino.parent.mkdir(parents=True,exist_ok=True)
     destino.write_text(json.dumps({m:PALETA[m] for m in sorted(usados)},indent=2)+'\n')

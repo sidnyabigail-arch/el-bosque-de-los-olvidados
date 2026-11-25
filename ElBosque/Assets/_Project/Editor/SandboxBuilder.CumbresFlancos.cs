@@ -55,10 +55,21 @@ namespace ElBosque.EditorTools
                     var p=centro+Radio(i)*radio;var q=centro+Radio(i+1)*radio;
                     forma.Tri(0,centro,q,p);forma.Quad(0,p,q,q-Vector3.up*.65f,p-Vector3.up*.65f);
                     var borde=centro+Radio(i+.5f)*(radio+.18f);
-                    if(!Continuacion(borde))Muro(nombre+" · borde "+(i+1),p,q);
+                    if(Continuacion(borde))continue;
+                    if(nombre=="Umbral de llegada")
+                    {
+                        var talud=Vector3.up*.54f;
+                        forma.Quad(0,p,q,q+talud,p+talud);forma.Quad(0,q,p,p+talud,q+talud);
+                        if(i%2==0)
+                        {
+                            var baseRoca=centro+Radio(i+.55f)*(radio+.40f)-Vector3.up*.12f;
+                            colocar("Bloque_Rodado",baseRoca,18*i).transform.SetParent(grupo,true);
+                        }
+                    }
+                    else Muro(nombre+" · borde "+(i+1),p,q);
                 }
                 var material=CumbresMat("Tierra ocre del camino","c5ae84",Root+"/Art/Textures/Sumergida/Tierra huerto.png",.53f);
-                forma.Instalar("Cumbres_Encuentro_"+nombre,grupo,new[]{material},true);
+                forma.Instalar("Cumbres_Encuentro_"+nombre,grupo,nombre=="Umbral de llegada"?null:new[]{material},true);
             }
             Vector3 Ruta(string id,int i)=>plano.rutas.Single(r=>r.id==id).puntos[i].mundo;
             Descanso("Umbral de llegada",Ruta("r01",0),1.36f);

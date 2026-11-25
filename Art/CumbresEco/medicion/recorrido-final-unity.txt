@@ -1,11 +1,11 @@
 Cumbres del Eco · piezas integradas
 Con las seis barreras en su pose inicial: 18/18 carriles previstos.
-al llegar: 2911 celdas conectadas, accesos atril1.
-primera campana: 6181 celdas conectadas, accesos atril1, usar_anilla, atril2.
-segunda campana: 10467 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3.
-tercera campana: 17599 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
-atajo abierto: 17617 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
-oficio reconocido: 17620 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
+al llegar: 2789 celdas conectadas, accesos atril1.
+primera campana: 6049 celdas conectadas, accesos atril1, usar_anilla, atril2.
+segunda campana: 10360 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3.
+tercera campana: 17493 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
+atajo abierto: 17511 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
+oficio reconocido: 17514 celdas conectadas, accesos atril1, usar_anilla, atril2, atril3, otro_lado_puente_alto, palanca, usar_discos_oficio.
 Candidatos de borde por rayos de soporte: 1. Caídas reproducidas con CharacterController: 0.
 Celdas físicamente conectadas con salida al vacío: 0.
 Progresión en suelo real y cierres físicos: 42/42 estados de acceso.
