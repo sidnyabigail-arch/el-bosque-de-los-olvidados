@@ -15,7 +15,8 @@ from kit_formas import MATERIALS, Vector, bloque, elipsoide, piece, termina, tub
 ARTE = SCRIPTS.parent / 'CumbresEco'
 PALETA = {
     'CumCal': '#b7a4aa', 'CumCalClara': '#c5b4b3', 'CumCalLila': '#9b909e',
-    'CumJunta': '#6d6571', 'CumLiquen': '#889353', 'CumSombrero': '#b29d99',
+    'CumUmbria': '#686477', 'CumDorso': '#817985', 'CumSillarFrio': '#948792', 'CumJunta': '#6d6571', 'CumLiquen': '#889353', 'CumSombrero': '#b29d99',
+    'CumNichoBasalto':'#4b414b','CumNichoCeniza':'#564b50','CumNichoLaja':'#494443',
     'CumCorteza': '#60483d', 'CumMadera': '#946136', 'CumMaderaSol': '#bb8146',
     'CumTesta': '#c69557', 'CumHierro': '#4c4141', 'CumBronce': '#956337',
     'CumDovelaRosa': '#c3a597', 'CumDovelaMiel': '#ceb29a', 'CumCalizaAtril': '#d5b9a1',
@@ -173,6 +174,47 @@ def tejado(p,ancho,fondo,alto_cima,caida,semilla):
                   'CumTejaClara' if i%3==0 else 'CumTejaArena',phase=math.pi/8)
 
 
+def hornacina(p,r,resorte,prof,idx):
+    """El bronce recorta su silueta sobre una hornacina. Se ve la sillería también desde detrás."""
+    rng=random.Random(510+idx)
+    paso=.43+.012*idx; imposta=.91
+    tope=resorte+r
+    def semiluz(y,base,radio):
+        if y<=base:return radio
+        return math.sqrt(max(0,radio*radio-(y-base)**2))
+    # La pequeña poterna del reverso admite al gato y tiene su propio arco de descarga.
+    # Su rosca y la del frente conservan profundidades distintas cuando se miran de lado.
+    niveles=sorted({.08,.39,.68,imposta,imposta+paso*.45,imposta+paso*.80,imposta+paso,
+                    resorte,resorte+.49*r,resorte+.78*r,resorte+.94*r,tope})
+    for y0,y1 in zip(niveles,niveles[1:]):
+        if y1-y0<.027:continue
+        y0+=.004; y1-=.004
+        for lado in (-1,1):
+            def punto(y,t):
+                exterior=semiluz(y,resorte,r);interior=semiluz(y,imposta,paso)
+                return lado*(interior+(exterior-interior)*t),y
+            fila=round(y0*8)
+            cortes=(0,.53,1) if fila%2==0 else (0,1)
+            for a,b in zip(cortes,cortes[1:]):
+                forma=[punto(y0,a+.006),punto(y0,b-.006),punto(y1,b-.006),punto(y1,a+.006)]
+                frente=prof*(.39+.052*(1-abs((a+b)*.5)))+rng.uniform(-.009,.009)
+                perfil_z(p,forma,frente,prof*.50,rng.choice(("CumNichoBasalto","CumNichoCeniza","CumNichoCeniza","CumNichoBasalto")))
+    for k in range(7):
+        a=k*math.pi/7+.006;b=(k+1)*math.pi/7-.006
+        piedra_arco(p,(0,imposta),paso,.105,a,b,prof*.39,prof*.51,"CumNichoCeniza",k==3)
+    # Dos nervios llevan el empuje desde la rosca al muro posterior. El claro sigue teniendo un intradós real.
+    for ang in (math.pi*.18,math.pi*.82):
+        x=r*math.cos(ang);y=resorte+r*math.sin(ang)
+        bloque(p,(x,y,prof*.14),(.07,.065,prof*.61),"CumNichoBasalto",.015)
+    # Lajas oscuras desde la boca al paso posterior. La luz entra de ambas caras,
+    # el gato cruza la misma abertura y la silueta se recorta contra basalto mate.
+    profundidad=prof*1.06
+    for indice in range(3):
+        x=(-1+2*(indice+.5)/3)*r
+        bloque(p,(x,.063,prof*.24),(2*r/3-.014,.108,profundidad),
+               "CumNichoLaja" if indice!=1 else "CumNichoBasalto",.018)
+
+
 def espadana(nombre,w,h,d,idx,emblema):
     p=piece(nombre);body=w*.84;prof=d*.78;r=w*(.205,.22,.235)[idx]
     clave=h*(.545,.546,.601)[idx];resorte=clave-r;alero=h*.718
@@ -204,6 +246,7 @@ def espadana(nombre,w,h,d,idx,emblema):
                 contorno=[(x(a,hueco_a,t0+du),a),(x(a,hueco_a,t1-du),a),
                           (x(b,hueco_b,t1-du),b),(x(b,hueco_b,t0+du),b)]
                 perfil_z(p,contorno,-prof*.5,prof*.5,rng.choice(MAMPOSTERIA))
+    hornacina(p,r,resorte,prof,idx)
     rosca(p,0,resorte,r,grosor,-prof*.5-.022,prof*.5+.022,11+idx*2,314+idx)
     for sy in (-1,1):
         z=sy*(prof*.5+.019)

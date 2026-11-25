@@ -9,6 +9,7 @@ scripts = Path(__file__).resolve().parent
 if not (scripts / "kit_formas.py").exists():
     scripts = Path.cwd() / "Art/scripts"
 sys.path.insert(0, str(scripts))
+from cumbres_arbolado import pino_alpino as pino
 from kit_formas import MATERIALS, Vector, bloque, lamina, piece, termina, tubo
 
 # Pigmentos al sol y a la sombra de la v3, utilizados también por el traductor del kit.
@@ -24,70 +25,6 @@ COLORES = {
 def pigmento(hexadecimal):
     return tuple(int(hexadecimal[i:i+2], 16) / 255 for i in (0,2,4))
 MATERIALS.update({clave: pigmento(valor) for clave,valor in COLORES.items()})
-
-def pino(nombre, altura, ancho, fondo, semilla, niveles):
-    """Ramas independientes en pisos alternados. La silueta acaba en dedos redondeados y vencidos."""
-    rng = random.Random(semilla)
-    p = piece(nombre)
-    def eje(t):
-        return Vector((.037 * ancho * math.sin(t*4), t*altura, .019*fondo*math.sin(t*5)))
-    puntos=[eje(t) for t in (0,.07,.37,.63,.88,1)]
-    r=ancho*.050
-    tubo(p,puntos,[1.38*r,.97*r,.81*r,.49*r,.23*r,.01], "CumCorteza",pasos=2,segmentos=8)
-    for j in range(5):
-        a=math.tau*j/5+.26
-        d=Vector((math.cos(a),0,math.sin(a)))
-        tubo(p,[eje(0)+d*r*2.0,eje(.045)+d*r*.95,eje(.19)+d*r*.84],
-             [.081,.074,.01],"CumCortezaSol" if j in (2,3) else "CumSurco",pasos=2,segmentos=4)
-    for j in range(3):
-        t=.15+j*.047; a=j*2.45
-        d=Vector((math.cos(a),.16,math.sin(a)))
-        tubo(p,[eje(t),eje(t)+d*r*1.9,eje(t)+d*r*2.9+Vector((0,.12,0))],
-             [r*.20,r*.11,.008],"CumCorteza",pasos=1,segmentos=5)
-    for piso in range(niveles):
-        t=.41+.54*piso/(niveles-1)
-        largo=(ancho/2)*(1-.86*(piso/(niveles-1))**1.15)
-        count=(7,6,8)[piso%3] if piso < niveles-2 else 5
-        for j in range(count):
-            a=j*math.tau/count+.91*piso+rng.uniform(-.18,.18)
-            d=Vector((math.cos(a),0,math.sin(a)*fondo/ancho))
-            lado=Vector((-math.sin(a),0,math.cos(a)*fondo/ancho))
-            base=eje(t+rng.uniform(-.034,.034))
-            l=largo*rng.uniform(.77,1.08); caida=max(.18,l*rng.uniform(.34,.51))
-            def sitio(u,w,extra=0):
-                return base+d*(l*u)+lado*(w*l)+Vector((0,l*.12*math.sin(math.pi*u)-caida*u**1.22-.18*l*abs(w)-extra,0))
-            # Cuatro o cinco puntas redondeadas; el pliegue central da volumen visto de costado.
-            dedos=5
-            an=.39+rng.uniform(-.065,.055)
-            bordes=[-an+2*an*k/dedos for k in range(dedos+1)]
-            puntos=[sitio(.015,0),sitio(.35,0),sitio(.30,-an*.50),sitio(.30,an*.50)]
-            puntos.extend(sitio(.66-.17*abs(w)/an,w) for w in bordes)
-            caras=[[0,2,1],[0,1,3],[2,4,5,6,1],[1,6,7,8,9,3]]
-            expuesto=(math.cos(a)+.35*math.sin(a)>.1)
-            tinta="CumAcicula" if expuesto else "CumAciculaUmbria"
-            luz=tuple(base-Vector((0,.16,0)))
-            lamina(p,[tuple(v) for v in puntos],caras,tinta,luz,.43)
-            for k in range(dedos):
-                lo,hi=bordes[k:k+2]; cen=(lo+hi)/2; ancho_dedo=hi-lo
-                u=1.0-.29*abs(cen)/an+rng.uniform(-.105,.115)
-                verts=[sitio(.66-.17*abs(lo)/an,lo),sitio(.66-.17*abs(hi)/an,hi),
-                       sitio(u-.078,cen+ancho_dedo*.38,.016*l),sitio(u,cen-.013,.045*l),
-                       sitio(u-.074,cen-ancho_dedo*.34,.012*l)]
-                tint=tinta if k in (0,4) else ("CumAciculaSol" if expuesto and (3*j+k+piso)%5<2 else "CumAcicula")
-                lamina(p,[tuple(v) for v in verts],[[0,1,2,3,4]],tint,luz,.45)
-            # Un segundo ramillo rompe los abanicos en el penúltimo tercio de las ramas expuestas.
-            if j%2==0 and piso < niveles-2:
-                hacia=1 if j%4==0 else -1
-                verts=[sitio(.33,.02*hacia),sitio(.49,.11*hacia),sitio(.61,.36*hacia,.065*l),
-                       sitio(.70,.49*hacia,.11*l),sitio(.56,.42*hacia,.09*l),sitio(.50,.38*hacia,.045*l),
-                       sitio(.49,.26*hacia,.073*l)]
-                lamina(p,[tuple(v) for v in verts],[[0,1,2,3,4,5,6]],tinta,luz,.48)
-    for j in range(4):
-        a=math.tau*j/4
-        ctr=eje(.942); d=Vector((math.cos(a),0,math.sin(a))); side=Vector((-d.z,0,d.x))
-        v=[ctr+side*.09,ctr-side*.09, eje(1.0), ctr+d*.15-Vector((0,.15,0))]
-        lamina(p,[tuple(t) for t in v],[[0,2,1],[0,1,3]],"CumBrote",tuple(ctr),.6)
-    return p
 
 def pretil():
     p=piece("Pretil_De_Silleria")

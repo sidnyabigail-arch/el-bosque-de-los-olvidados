@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: "R\xEDo de la campanera"
-  m_Shader: {fileID: 4800000, guid: 6ff4e4c278eba125baa1a525f436f4ea, type: 3}
+  m_Shader: {fileID: 4800000, guid: 16801ed92e56ff7ec80b9bb454c84c67, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,22 +22,33 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Brushes:
+        m_Texture: {fileID: 2800000, guid: f3ecb5018a05dca34a28c9f8f3922b55, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BankFoam: 0.11
     - _CascadeSpeed: 2.2
+    - _Current: 0.24
     - _FlowSpeed: 0.29
     - _LightAmount: 0.7
     - _Sparkle: 0.26
     - _StreakAmount: 0.5
+    - _Torrent: 1.43
     m_Colors:
     - _BaseColor: {r: 0.40392157, g: 0.5411765, b: 0.57254905, a: 1}
+    - _Chute: {r: 0.41960785, g: 0.6117647, b: 0.73333335, a: 1}
     - _CrestColor: {r: 0.5882353, g: 0.75686276, b: 0.80784315, a: 1}
     - _DarkColor: {r: 0.20784314, g: 0.33333334, b: 0.39215687, a: 1}
+    - _Deep: {r: 0.20392157, g: 0.3372549, b: 0.41568628, a: 1}
     - _DeepColor: {r: 0.22745098, g: 0.3882353, b: 0.47843137, a: 1}
     - _FoamColor: {r: 0.8352941, g: 0.8901961, b: 0.8901961, a: 1}
+    - _Glint: {r: 0.63529414, g: 0.79607844, b: 0.8352941, a: 1}
+    - _Pool: {r: 0.31764707, g: 0.56078434, b: 0.61960787, a: 1}
     - _ShadeColor: {r: 0.6, g: 0.5, b: 0.62, a: 1}
     - _SkyColor: {r: 0.72, g: 0.82, b: 0.9, a: 1}
+    - _White: {r: 0.9019608, g: 0.92156863, b: 0.9647059, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -86,16 +86,23 @@ Shader "ElBosque/Cumbres/Río de deshielo"
                 half rib=.5+.5*cos(11*filaments+1.22*sin(4.4*filaments+1.5)+.35*sin(1.37*s));
                 // Los grupos anchos de agua aceleran por la roca. Reflejan el cielo y
                 // alternan con surcos profundos; las hebras finas rompen el contorno de cada grupo.
-                float ondas=across*2.64+.235*sin(4.6*across+.31*s)+.084*sin(1.4*run+u*5.3)+.10*cos(2.2*across-1.6);
+                // La roca divide el labio en lenguas de distinta anchura. Las columnas
+                // gruesas se mantienen al caer y el brillo se corta a alturas distintas.
+                float relieve=sin(4.1*across+.48*s)+.55*cos(6.3*across-.29*s+1.1);
+                float lengua=smoothstep(-.84,.77,relieve);
+                float giro=sin(1.75*distanceFromJet+.32*s+4.8*across);
+                float ondas=across*2.06+.30*sin(4.6*across+.31*s)+.15*giro+.046*sin(1.4*run+u*5.3);
                 float banda=abs(frac(ondas)-.50);
-                float surco=1-smoothstep(.17,.44,banda);
-                float ancho=.086+.031*sin(1.45*run+7.2*u)+.040*threads;
-                float cinta=1-smoothstep(ancho,ancho+.15,banda);
-                half3 curtain=lerp(_Deep.rgb,_Chute.rgb,.40+.38*rib+.16*surco);
-                curtain=lerp(curtain,_Glint.rgb,.58*surco+.23*threads);
-                curtain=lerp(curtain,_White.rgb,saturate(.59*cinta+.65*threads+.23*thin));
+                float ancho=.060+.135*lengua+.039*threads;
+                float surco=1-smoothstep(ancho+.07,ancho+.25,banda);
+                float cinta=1-smoothstep(ancho*.42,ancho+.065,banda);
+                float brilloDeLengua=.20+.80*smoothstep(-.90,.72,
+                    .80*sin(6.4*across+.56*s)+.61*cos(2.36*distanceFromJet+3.15*across-.18*time));
+                half3 curtain=lerp(_Deep.rgb,_Chute.rgb,.34+.35*rib+.18*lengua);
+                curtain=lerp(curtain,_Glint.rgb,(.34+.34*lengua)*surco+.15*threads);
+                curtain=lerp(curtain,_White.rgb,saturate(.83*cinta*brilloDeLengua+.55*threads+.18*thin));
                 water=lerp(water,curtain,fall);
-                water=lerp(water,_White.rgb,rim*(.70+.26*rib));
+                water=lerp(water,_White.rgb,rim*(.34+.38*lengua+.22*rib));
 
                 // Medio anillo quebrado, aguas abajo del impacto. Dos frentes se separan
                 // despacio y se disuelven en las pinceladas horizontales del remanso.
@@ -115,7 +122,8 @@ Shader "ElBosque/Cumbres/Río de deshielo"
                 float side=sin(s*.85+3.07*u+time*.29);
                 float collar=(1-smoothstep(.014,.13,(1-edge)*v.section.x*.5))
                               *(.34+.66*smoothstep(-.72,.40,side))*(1-.86*fall);
-                float espumaDePie=fall*(1-smoothstep(.03,.23,distanceFromJet))*(.34+.64*froth);
+                float altoDeEspuma=.17+.19*lengua+.09*sin(9.7*across+.82*time);
+                float espumaDePie=fall*(1-smoothstep(.025,altoDeEspuma,distanceFromJet))*(.48+.53*froth);
                 float foam=patch*(.62*arc+.81*froth+1.04*burst)+collar*(.46+.70*wave)+espumaDePie;
                 water=lerp(water,_White.rgb,saturate(foam));
 

@@ -24,7 +24,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _GrassMap:
-        m_Texture: {fileID: 2800000, guid: f35569de8e3e35b8383a6cea3943a5fb, type: 3}
+        m_Texture: {fileID: 2800000, guid: be1e31e4f90e746f48dc81439c6d2bbc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Grava:
+        m_Texture: {fileID: 2800000, guid: 789214dd56088cd02a2523b719e493b3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MapaSenda:
+        m_Texture: {fileID: 2800000, guid: 06550efe15b2266adbadc2f4fc8509eb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _StoneMap:

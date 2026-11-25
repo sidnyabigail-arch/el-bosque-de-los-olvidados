@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: RocaFalla Naturaleza
-  m_Shader: {fileID: 4800000, guid: fb569e58eae498f6eadb6cc04d093d84, type: 3}
+  m_Shader: {fileID: 4800000, guid: a181d270e81f0559b996f82e8191c3b7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,18 +25,19 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: f83ed03b9cbd1c059b1afcf075ba6671, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7ec692f81a3e447f1a7553cdd003bc91, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 2
-    - _HighlightBoost: 0
-    - _LightWrap: 0.45
+    - _HighlightBoost: 0.055
+    - _LightWrap: 0.48
+    - _Liquen: 0.81
     - _MapObjectSpace: 1
-    - _MapScale: 0.52
+    - _MapScale: 0.63
     - _PatchStrength: 0
-    - _ShadeSoftness: 0.015
+    - _ShadeSoftness: 0.32
     - _ShadeThreshold: 0.05
     - _TileShuffle: 0
     - _WindCeiling: 1000
@@ -45,10 +46,10 @@ Material:
     - _WindStart: 0
     - _WindStrength: 0
     m_Colors:
-    - _BaseColor: {r: 0.3261176, g: 0.33725488, b: 0.4246666, a: 1}
+    - _BaseColor: {r: 0.32611758, g: 0.33725485, b: 0.42466658, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _PatchDark: {r: 0.8, g: 0.9, b: 0.82, a: 1}
     - _PatchLight: {r: 1.12, g: 1.07, b: 0.8, a: 1}
-    - _ShadeColor: {r: 0.63529414, g: 0.6039216, b: 0.64705884, a: 1}
+    - _ShadeColor: {r: 0.6313726, g: 0.6509804, b: 0.7411765, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

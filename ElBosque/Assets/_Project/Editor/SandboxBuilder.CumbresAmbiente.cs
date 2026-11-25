@@ -38,10 +38,14 @@ namespace ElBosque.EditorTools
             }
             if(Tiene("Acicula","Brote"))
             {
+                var ramillas=AssetDatabase.LoadAssetAtPath<Texture2D>(CuDirectorioTexturas+"Pincel de ramillas alpinas.png");
+                if(!ramillas)throw new InvalidOperationException("Falta la pincelada de acículas");
+                m.SetTexture("_BaseMap",ramillas);m.SetFloat("_MapScale",.86f);m.SetFloat("_MapObjectSpace",1);
                 m.SetFloat("_WindStrength",.023f);
                 m.SetFloat("_WindStart",1.7f);
                 m.SetFloat("_WindHeight",5.6f);
-                m.SetColor("_ShadeColor",CumbresColor("919cad"));
+                m.SetColor("_ShadeColor",CumbresColor("748b9b"));
+                m.SetFloat("_ShadeThreshold",.34f);m.SetFloat("_LightWrap",.34f);m.SetFloat("_ShadeSoftness",.13f);
             }
             else if(Tiene("Tallo","Hoja","Petalo","Flor","Brezal","Gencian"))
             {
@@ -109,9 +113,9 @@ namespace ElBosque.EditorTools
 
         static void CuAcabadosEnElMundo(Transform raiz,CumbresPlano plano,GameObject casa,GameObject invernadero)
         {
-            CumbresMat("Losa rosada de los patios","e4c9c2",CuDirectorioTexturas+"Lajas de terraza.png",.58f);
+            CumbresMat("Losa rosada de los patios","f1e5df",CuDirectorioTexturas+"Calzada de los campanarios.png",.30f);
             CumbresMat("Sillar del muro de contención","bdacb0",CuDirectorioTexturas+"Lajas de terraza.png",.47f);
-            CumbresMat("Tierra ocre del camino","f0ceae",CuDirectorioTexturas+"Camino de polvo y lascas.png",.47f);
+            CumbresMat("Tierra ocre del camino","e8cfb9",CuDirectorioTexturas+"Grava y losas de la senda.png",.41f);
             var grupo=Group("Humo del obrador y bruma en los saltos",raiz);
             // Boca del conducto modelado en casa(), del mismo kit que la cubierta.
             var pos=casa.transform.TransformPoint(new Vector3(.78f,5.74f,.63f));

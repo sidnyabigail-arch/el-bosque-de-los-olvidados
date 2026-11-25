@@ -1,14 +1,13 @@
 {
-  "CumPinoBajo": "#5f7359",
-  "CumPinoBroteSol": "#c5b969",
-  "CumPinoCorteza": "#725143",
-  "CumPinoCortezaSol": "#997053",
-  "CumPinoGrieta": "#4f413c",
-  "CumPinoLuz": "#b8ad66",
-  "CumPinoMaderaRota": "#bb9371",
-  "CumPinoNucleo": "#415c54",
-  "CumPinoOliva": "#a3a064",
-  "CumPinoRama": "#72563c",
-  "CumPinoVerde": "#82885e",
-  "CumPinoYema": "#b4ac62"
+  "CumAciculaDeLuz": "#c3ad65",
+  "CumAciculaFria": "#586c78",
+  "CumAciculaHondon": "#405462",
+  "CumAciculaOliva": "#b0a774",
+  "CumAciculaPino": "#747f75",
+  "CumAciculaSalvia": "#8c916e",
+  "CumBroteDePrimavera": "#e2c66c",
+  "CumBroteDeSol": "#d1b87b",
+  "CumTroncoCanela": "#a98059",
+  "CumTroncoFalda": "#765241",
+  "CumTroncoSiena": "#906348"
 }

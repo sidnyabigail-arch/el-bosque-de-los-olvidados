@@ -3,6 +3,8 @@ Shader "ElBosque/Cumbres/Ladera pintada"
     Properties
     {
         [NoScaleOffset] _GrassMap ("Hierbas de la cornisa", 2D) = "white" {}
+        [NoScaleOffset] _MapaSenda ("Distancia a los dos caminos de tierra", 2D) = "black" {}
+        [NoScaleOffset] _Grava ("Calzada erosionada", 2D) = "white" {}
         [NoScaleOffset] _StoneMap ("Vetas del risco", 2D) = "white" {}
         _GrassTint ("Hierba bajo el sol", Color) = (.77,.72,.56,1)
         _StoneTint ("Esquisto", Color) = (.63,.62,.69,1)
@@ -42,6 +44,8 @@ Shader "ElBosque/Cumbres/Ladera pintada"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
+            TEXTURE2D(_MapaSenda); SAMPLER(sampler_MapaSenda);
+            TEXTURE2D(_Grava); SAMPLER(sampler_Grava);
             TEXTURE2D(_GrassMap); SAMPLER(sampler_GrassMap);
             TEXTURE2D(_StoneMap); SAMPLER(sampler_StoneMap);
             struct Interpolado
@@ -100,6 +104,18 @@ Shader "ElBosque/Cumbres/Ladera pintada"
                             +SAMPLE_TEXTURE2D(_StoneMap,sampler_StoneMap,p.xz+deriva).rgb*pesos.y
                             +SAMPLE_TEXTURE2D(_StoneMap,sampler_StoneMap,p.xy+deriva).rgb*pesos.z;
                 half3 base=lerp(prado,piedra*_StoneTint.rgb,roca);
+                float2 plano=(xz-float2(-8,-24))/float2(38,25);
+                float distancia=SAMPLE_TEXTURE2D(_MapaSenda,sampler_MapaSenda,saturate(plano)).r;
+                distancia *= all(plano >= 0) && all(plano <= 1) ? 1.0 : 0.0;
+                // El arcén va del tomillo a piedra expuesta y después a polvo y losas. La
+                // misma proyección mundial atraviesa las divisiones entre mallas del terreno.
+                float erosion=Manchas(xz*3.2+deriva*1.2)*.17+veta*.19-.15;
+                half arcen=smoothstep(.05,.51,distancia+erosion)*smoothstep(.49,.90,n.y);
+                half rodadura=smoothstep(.15,.71,distancia+erosion)*arcen;
+                half3 grava=SAMPLE_TEXTURE2D(_Grava,sampler_Grava,xz*.385+deriva*.26).rgb;
+                half3 tierra=grava*lerp(half3(.92,.84,.75),half3(1.02,.99,1.01),mancha);
+                base=lerp(base,lerp(prado,tierra,.58h),arcen);
+                base=lerp(base,tierra,rodadura);
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                 float4 sombra=ComputeScreenPos(TransformWorldToHClip(i.mundo));
                 #else

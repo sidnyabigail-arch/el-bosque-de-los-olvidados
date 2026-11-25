@@ -17,7 +17,13 @@ namespace ElBosque.EditorTools
                 var bronce=Shader.Find("ElBosque/Cumbres/Bronce de campana");
                 if(!bronce)throw new InvalidOperationException("No se importó el bronce de las Cumbres.");
                 var tinta=material.GetColor("_BaseColor");
-                material.shader=bronce;material.SetColor("_BaseColor",tinta);
+                material.shader=bronce;
+                bool fundida=clave.StartsWith("CumLaton",StringComparison.Ordinal) || clave=="TalBronce";
+                material.SetFloat("_Fundicion",fundida?1f:.15f);
+                if(clave=="CumLaton")tinta=CumbresColor("e5a137");
+                else if(clave=="CumLatonLuz")tinta=CumbresColor("ffe19a");
+                else if(clave=="CumLatonOscuro")tinta=CumbresColor("98612e");
+                material.SetColor("_BaseColor",tinta);
                 EditorUtility.SetDirty(material);
                 return;
             }

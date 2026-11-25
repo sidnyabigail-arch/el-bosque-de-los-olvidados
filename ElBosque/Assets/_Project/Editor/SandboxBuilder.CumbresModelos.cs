@@ -35,17 +35,13 @@ namespace ElBosque.EditorTools
             if(k=="TalCristalClaro" || k=="TalCristal")
             {
                 var material=AssetDatabase.LoadAssetAtPath<Material>(path);
-                var lit=Shader.Find("Universal Render Pipeline/Lit");
-                if(!lit) throw new InvalidDataException("No está disponible el shader de vidrio URP.");
-                if(!material){ material=new Material(lit);AssetDatabase.CreateAsset(material,path); }
-                material.shader=lit;
-                float alpha=k=="TalCristalClaro"?.16f:.44f;
-                var color=CumbresColor(p.rgb);color.a=alpha;
-                material.SetColor("_BaseColor",color);material.SetFloat("_Surface",1);
-                material.SetFloat("_ZWrite",0);material.SetFloat("_Cull",0);material.SetFloat("_Smoothness",.68f);
-                material.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                material.SetFloat("_DstBlend",(float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); material.SetOverrideTag("RenderType","Transparent");
+                var vidrio=Shader.Find("ElBosque/Cumbres/Vidrio del invernadero");
+                if(!vidrio) throw new InvalidDataException("Falta el vidrio ámbar del invernadero.");
+                if(!material){ material=new Material(vidrio);AssetDatabase.CreateAsset(material,path); }
+                material.shader=vidrio;
+                bool claro=k=="TalCristalClaro";
+                material.SetColor("_Tinte",CumbresColor(claro?"ffae26":"ffd77c"));
+                material.SetFloat("_Translucidez",claro?.46f:.62f);
                 material.renderQueue=(int)UnityEngine.Rendering.RenderQueue.Transparent;
                 material.SetShaderPassEnabled("ShadowCaster",false);
                 EditorUtility.SetDirty(material);return material;
@@ -68,6 +64,7 @@ namespace ElBosque.EditorTools
             if(k.Contains("Fanal")||k=="CumLuz"||k.Contains("EcoLuz")||k.Contains("Ascua")||k.StartsWith("TalVentana"))
                 baseMat.SetColor("_EmissionColor",CumbresColor(p.rgb).linear*(k.Contains("Eco")?.5f:.32f));
             CuAcabadoMaterial(baseMat,k);
+            CuPigmentoTallado(baseMat,k);
             return baseMat;
         }
 
@@ -129,7 +126,7 @@ namespace ElBosque.EditorTools
                 if(!modelos.TryGetValue(s.pieza,out var forma)) throw new InvalidDataException("Falta modelo "+s.pieza+" para "+s.id);
                 if(!grupos.TryGetValue(s.sector,out var sector)) grupos[s.sector]=sector=Group(s.sector,raiz);
                 var go=forma.Colocar(sector,s.id,s.mundo,s.giroY);
-                if(s.longitudEntrePostes>0 && (s.pieza=="Pasamano_De_Madera"||s.pieza=="Valla_De_Camino"||s.pieza=="Pretil_De_Silleria"))
+                if(s.longitudEntrePostes>0 && (s.pieza=="Pasamano_De_Madera"||s.pieza=="Pasamano_De_Mirador"||s.pieza=="Valla_De_Camino"||s.pieza=="Pretil_De_Silleria"))
                     go.transform.localScale=new Vector3(s.longitudEntrePostes/fichas[s.pieza].tamano.x,1,1);
                 CuColision(go,s.pieza);
                 instancias.Add(s.id,go);
@@ -247,6 +244,7 @@ namespace ElBosque.EditorTools
             }
             CuVegetacionDeCornisa(raiz,plano,modelos);
             CuAcabadosEnElMundo(raiz,plano,instancias["Casa_De_La_Chimenea"],instancias["Invernadero_De_Laton"]);
+            CuAsentarCanteria(raiz,plano);
             CumbresInteracciones(mundo,gato,instancias);
         }
     }

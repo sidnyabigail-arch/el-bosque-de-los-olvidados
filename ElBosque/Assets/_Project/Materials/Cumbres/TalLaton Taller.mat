@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TalLaton Taller
-  m_Shader: {fileID: 4800000, guid: fb569e58eae498f6eadb6cc04d093d84, type: 3}
+  m_Shader: {fileID: 4800000, guid: 41934a8777ebc177d9acaf1a456e81e5, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -30,6 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
+    - _Fundicion: 0.15
     - _HighlightBoost: 0.16
     - _LightWrap: 0.45
     - _MapObjectSpace: 0
@@ -44,7 +45,7 @@ Material:
     - _WindStart: 0
     - _WindStrength: 0
     m_Colors:
-    - _BaseColor: {r: 0.7019608, g: 0.48235294, b: 0.25882354, a: 1}
+    - _BaseColor: {r: 0.7019608, g: 0.4823529, b: 0.2588235, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
     - _PatchDark: {r: 0.8, g: 0.9, b: 0.82, a: 1}
     - _PatchLight: {r: 1.12, g: 1.07, b: 0.8, a: 1}

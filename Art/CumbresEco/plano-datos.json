@@ -4425,6 +4425,43 @@
       }
     },
     {
+      "id": "Pasamano_De_Mirador",
+      "kit": "Mobiliario",
+      "tamano": {
+        "x": 1.62,
+        "y": 0.383,
+        "z": 0.15
+      },
+      "giroY": -20.846,
+      "triangulosMax": 550,
+      "materiales": [
+        "MaderaOcre",
+        "Hierro"
+      ],
+      "montaje": "Dos vanos del puente alto, orientación sur, y el último vano norte del bajo. Misma luz entre pilastras y mismo larguero inferior que las barandas vecinas.",
+      "pintura": {
+        "archivo": "det-Pasamano_De_Mirador.jpg",
+        "x": 884,
+        "y": 494,
+        "ancho": 65,
+        "alto": 38,
+        "marca": {
+          "x": 918,
+          "y": 523.27
+        }
+      },
+      "rasgos": "Dos largueros de alerce a escuadra; travesaño superior a 38 cm; cuatro testas encastradas, remaches a ambos lados, madera seca al sol, vetas finas y dos abrazaderas de hierro. El hueco inferior y los pilares dejan leer el filo del río desde el gato.",
+      "sector": "puente_bajo",
+      "pivote": "centro_de_base",
+      "tipoMarca": "pie_visible",
+      "origen": "Origen en el centro de la cara inferior, con la silueta principal orientada hacia −Z.",
+      "centroCajaLocal": {
+        "x": 0,
+        "y": 0.1915,
+        "z": 0
+      }
+    },
+    {
       "id": "Maceta_De_Altura",
       "kit": "Vegetacion",
       "tamano": {
@@ -11593,7 +11630,7 @@
     },
     {
       "id": "puente_alto_sur_t04",
-      "pieza": "Pasamano_De_Madera",
+      "pieza": "Pasamano_De_Mirador",
       "tipo": "baranda",
       "sector": "puente_alto",
       "pintura": {
@@ -11643,7 +11680,7 @@
     },
     {
       "id": "puente_alto_sur_t05",
-      "pieza": "Pasamano_De_Madera",
+      "pieza": "Pasamano_De_Mirador",
       "tipo": "baranda",
       "sector": "puente_alto",
       "pintura": {
@@ -11943,7 +11980,7 @@
     },
     {
       "id": "puente_bajo_norte_t04",
-      "pieza": "Pasamano_De_Madera",
+      "pieza": "Pasamano_De_Mirador",
       "tipo": "baranda",
       "sector": "puente_bajo",
       "pintura": {

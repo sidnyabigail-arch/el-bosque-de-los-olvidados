@@ -106,6 +106,15 @@ namespace ElBosque.EditorTools
             var vista=Group("Vista de revisión",mundo).gameObject.AddComponent<Camera>();
             vista.CopyFrom(camara); vista.enabled=false;
             vista.GetUniversalAdditionalCameraData().renderPostProcessing=camara.GetUniversalAdditionalCameraData().renderPostProcessing=false;
+            if(final)
+            {
+                CuContrasteAlpino(mundo);
+                camara.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+                vista.GetUniversalAdditionalCameraData().renderPostProcessing=true;
+                int perfil=CuPerfilDeCamara();
+                camara.GetUniversalAdditionalCameraData().SetRenderer(perfil);
+                vista.GetUniversalAdditionalCameraData().SetRenderer(perfil);
+            }
             vista.transform.SetPositionAndRotation(CumbresReview.PosicionConcepto,Quaternion.identity);
             CumbresSuelo(mundo,plano,final);
             CumbresEntorno(mundo,plano);
@@ -128,7 +137,7 @@ namespace ElBosque.EditorTools
             RenderSettings.fogStartDistance=137; RenderSettings.fogEndDistance=280;
             RenderSettings.fogColor=CumbresColor("afb1c9");
             var sol=Group("Sol de la ladera",mundo).gameObject.AddComponent<Light>();
-            sol.type=LightType.Directional; sol.color=CumbresColor("fff1df"); sol.intensity=.94f;
+            sol.type=LightType.Directional; sol.color=CumbresColor("fff1df"); sol.intensity=1.02f;
             sol.transform.rotation=Quaternion.LookRotation(new Vector3(-.45f,-.89f,-.06f),Vector3.up);
             sol.shadows=LightShadows.Soft; sol.shadowStrength=.64f; sol.shadowBias=.045f;
             sol.GetUniversalAdditionalLightData(); RenderSettings.sun=sol;

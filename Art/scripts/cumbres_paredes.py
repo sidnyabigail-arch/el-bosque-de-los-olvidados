@@ -84,7 +84,12 @@ def esquisto_de_poniente(p, ficha, sitios, rng):
     uv,_,frentes,_,_,_=delaunay_2d_cdt(xy,aristas,caras_entrada,2,.00001)
     v=[Vector((a,b,afloran((a,b))[0])) for a,b in uv]
     indices=[];col=[];facetas=[]
-    def anade(vertices,mat):
+    def anade(vertices,mat,exterior):
+        # El cambio de ejes del kit invierte la lateralidad. La triangulación del croquis
+        # puede recorrer en el mismo orden el frente y el fondo, que miran en sentidos opuestos.
+        a,b,c=(v[i] for i in vertices)
+        if (b-a).cross(c-a).dot(exterior)>0:
+            vertices=vertices[::-1]
         indices.append(tuple(vertices));col.append(mat)
     for celda in frentes:
         for j in range(1,len(celda)-1):
@@ -97,7 +102,7 @@ def esquisto_de_poniente(p, ficha, sitios, rng):
             elif normal.x<-.39 or normal.y>.34:mat="CumRocaLuz" if math.sin(.85*medio.x-.46*medio.y)>.73 else "CumRoca"
             elif normal.x>.45:mat="CumRocaCara"
             else:mat="CumRoca" if math.cos(medio.x*2.28-medio.y*.43)>.18 else "CumRocaCara"
-            anade(cc,mat)
+            anade(cc,mat,normal)
             facetas.append((a,b,c,normal,medio))
     borde_frontal=[min(range(len(uv)),key=lambda i:(uv[i]-Vector(q)).length_squared) for q in borde]
     per=borde_frontal
@@ -121,7 +126,7 @@ def esquisto_de_poniente(p, ficha, sitios, rng):
                 a,b,c=[v[i] for i in cc];m=(a+b+c)/3;n=(b-a).cross(c-a).normalized()
                 if n.dot(m-origen)<0:n.negate()
                 mat="CumRocaLuz" if n.y>.48 and math.cos(j*.73+capa)>.04 else "CumRocaFalla" if n.y<-.33 else "CumRocaCara" if n.x>.38 else "CumRoca"
-                anade(cc,mat);facetas.append((a,b,c,n,m))
+                anade(cc,mat,n);facetas.append((a,b,c,n,m))
         per=prof
     # Un dorso abombado con espinazos laterales. Cada diaclasa sale al hombro y se pierde por la ladera.
     reverso=dict(zip(borde_frontal,per))
@@ -139,8 +144,8 @@ def esquisto_de_poniente(p, ficha, sitios, rng):
         for j in range(1,len(celda)-1):
             cc=tuple(reverso[i] for i in (celda[0],celda[j],celda[j+1]))
             a,b,c=[v[i] for i in cc];m=(a+b+c)/3
-            anade(cc,"CumRocaCara" if math.cos(m.x*1.45-.69*m.y)>.47 else "CumRoca")
-    hechas=p.mesh([tuple(q) for q in v],indices,"CumRoca",smooth=True)
+            anade(cc,"CumRocaCara" if math.cos(m.x*1.45-.69*m.y)>.47 else "CumRoca",Vector((0,0,1)))
+    hechas=p.mesh([tuple(q) for q in v],indices,"CumRoca",smooth=True,recalc=False)
     for face,mat in zip(hechas,col):face.material_index=p.slot(mat)
     # Bajo las dos tablas oblicuas, una costilla de esquisto llega hasta la trasera real del
     # puntal occidental. Su huella es estrecha para que permanezca visible el pliegue lateral.
@@ -196,6 +201,134 @@ def esquisto_de_poniente(p, ficha, sitios, rng):
     return p
 
 
+def esquisto_del_glifo(p, ficha, rng):
+    """Frente trepable y dorso del farallón. Las cotas de los tres pares de anclajes son fijas."""
+    from kit_formas import brizna
+
+    f = ficha["fachada"]
+    frente = f["zLocal"]
+    base = -ficha["tamano"]["y"] * .5
+    anclajes = [(q["x"], q["y"]) for tabla in f["apoyos"] for q in tabla["mensulasLocal"]]
+    # Lectura del recorte: el paño central se hunde en una silla, las placas de la
+    # derecha suben por detrás de la última tabla y su hombro cae hacia el pinar.
+    corona = [(-3.70,1.03),(-3.50,1.61),(-3.21,1.76),(-3.05,2.30),(-2.48,2.39),
+              (-2.34,2.19),(-1.73,2.12),(-1.50,1.94),(-.94,2.02),(-.79,2.37),
+              (-.17,2.43),(.09,2.64),(.68,2.56),(.88,2.86),(1.47,2.93),
+              (1.60,2.74),(2.04,2.85),(2.23,3.25),(2.62,3.41),(2.91,3.34),
+              (3.01,2.89),(3.20,2.83),(3.34,2.15),(3.49,2.07),(3.70,1.30)]
+    muestras = sorted({x for x,y in corona} | {x for x,y in anclajes})
+    def cota(x):
+        i = min(len(corona)-2, max(0,bisect.bisect_right(corona, (x,math.inf))-1))
+        a,b = corona[i:i+2]
+        return a[1] + (b[1]-a[1])*(x-a[0])/(b[0]-a[0])
+    # Cada discontinuidad abre el canto de una placa. Se separan y reúnen a distintas
+    # alturas. La distancia a los anclajes protege la huella plana bajo los herrajes.
+    juntas = [(-3.04,.16),(-2.32,.20),(-1.48,.12),(-.78,.27),(.08,.10),
+              (.87,.26),(1.60,.13),(2.23,.22),(3.06,.12)]
+    franjas = sorted({0.,.09,.23,.39,.55,.73,.88,1.} |
+                     {(y-base)/(cota(x)-base) for x,y in anclajes})
+    def frente_rocoso(x, t):
+        y = base+(cota(x)-base)*t
+        ancho = min(1.,max(0.,(abs(x)-2.20)/1.50))
+        lado = -1 if x<0 else 1
+        distancia = min(math.hypot(x-a,y-b) for a,b in anclajes)
+        proteccion = min(1.,max(0.,(distancia-.22)/.54))
+        labio = max(amp*math.exp(-((x-j-.12*(1-t)*(y-1)-
+                       .09*math.sin(y*.82+j))/.14)**2) for j,amp in juntas)
+        ond = .15*math.sin(x*3.3-y*.45)+.08*math.cos(x*1.68+y*.92)
+        # El pie sale de la ladera, la parte alta se retrae y dobla hacia el dorso.
+        xx = x+lado*ancho*proteccion*((1-t)*.77-.15*t+.20*math.sin(4*t+x))
+        zz = frente+.025+proteccion*(ond+labio+ancho**2*(.48+1.25*t)-
+                                      .32*(1-t)**2)
+        return Vector((xx,y,zz))
+
+    vertices = []
+    caras = []
+    tintas = []
+    def vertice(v):
+        vertices.append(v)
+        return len(vertices)-1
+    def triangulo(indices, exterior, material):
+        a,b,c = (vertices[i] for i in indices)
+        if (b-a).cross(c-a).dot(Vector(exterior))>0:
+            indices = tuple(reversed(indices))
+        caras.append(indices)
+        tintas.append(material)
+    def banda(a,b,exterior,material):
+        for j in range(len(a)-1):
+            q = (a[j],a[j+1],b[j+1],b[j])
+            tono = material(j) if callable(material) else material
+            triangulo((q[0],q[1],q[3]),exterior,tono)
+            triangulo((q[1],q[2],q[3]),exterior,tono)
+
+    frontales = []
+    for t in franjas:
+        frontales.append([vertice(frente_rocoso(x,t)) for x in muestras])
+    for j in range(len(franjas)-1):
+        def tono_frente(i):
+            v = vertices[frontales[j][i]]
+            veta = math.sin(2.2*v.x-.26*v.y)+.36*math.sin(1.35*v.x+.65*v.y)
+            return "CumRocaCara" if veta < -.81 else "CumRocaLuz" if veta > 1.06 else "CumRoca"
+        banda(frontales[j],frontales[j+1],(0,0,-1),tono_frente)
+
+    # La divisoria nace metro y medio por detrás de la pared. Cuatro quiebres
+    # transversales le dan espesor y permiten que la silueta cambie al rodearla.
+    techo = [frontales[-1]]
+    for s in (.15,.33,.57,.78,1.):
+        linea = []
+        for i,x in enumerate(muestras):
+            a = vertices[techo[0][i]]
+            ancho = min(1.,max(0.,(abs(x)-2.2)/1.5))
+            acarreo = math.sin(math.pi*s)
+            xx = a.x*(1+.15*acarreo-.20*s)+.38*s
+            cresta = (.51+.63*math.exp(-((x-2.1)/1.23)**2)+
+                     .39*math.exp(-((x+2.3)/.81)**2)+.13*math.sin(3.0*x+.6))
+            y = a.y+cresta*acarreo - s*s*(1.86+.34*math.sin(.82*x))
+            z = a.z+s*(4.62+.61*math.sin(.79*x)+.30*math.cos(1.32*x)-.69*ancho)
+            linea.append(vertice(Vector((xx,y,z))))
+        banda(techo[-1],linea,(0,1,0),lambda i:"CumRocaCara" if s>.77 else
+              "CumRoca" if math.cos(1.78*muestras[i]+3*s)>.21 else "CumRocaLuz")
+        techo.append(linea)
+
+    # Zapata y dos flancos comparten los vértices de cubierta. Los hombros son
+    # pendientes en profundidad, incluso al mirar el macizo transversalmente.
+    zocalo = frontales[0]
+    for j in range(1,len(techo)):
+        fila = []
+        for idx in techo[j]:
+            a = vertices[idx]
+            fila.append(vertice(Vector((a.x*1.12, base-.24, a.z+.22))))
+        banda(zocalo,fila,(0,-1,0),"CumRocaCara")
+        for i,lado in ((0,-1),(-1,1)):
+            if j == 1:
+                # Abanico sobre el contorno articulado del frente.
+                for abajo,arriba in zip(frontales,frontales[1:]):
+                    triangulo((abajo[i],arriba[i],fila[i]),(lado,0,0),"CumRocaCara")
+                triangulo((frontales[-1][i],techo[j][i],fila[i]),(lado,0,0),"CumRoca")
+            else:
+                banda([zocalo[i],techo[j-1][i]],[fila[i],techo[j][i]],(lado,0,0),"CumRoca")
+        zocalo = fila
+    banda(zocalo,techo[-1],(0,0,1),"CumRocaCara")
+
+    fs = p.mesh([tuple(v) for v in vertices],caras,"CumRoca",recalc=False)
+    for poligono,tono in zip(fs,tintas):
+        poligono.material_index = p.slot(tono)
+    # Pasto encamado en grietas concretas. Cada hoja nace en la superficie que se
+    # renderiza y conserva su apoyo al acercarse desde el reverso del risco.
+    for ids,tono in zip(caras,tintas):
+        a,b,c = [vertices[i] for i in ids]
+        normal = (c-a).cross(b-a).normalized()
+        if normal.y<.79 or (b-a).cross(c-a).length<.12 or rng.random()>.20:
+            continue
+        for _ in range(rng.randint(2,4)):
+            u = rng.uniform(.12,.34)
+            v = rng.uniform(.16,.45)
+            q = a+(b-a)*u+(c-a)*v
+            brizna(p,tuple(q),(.26,.91,.18),rng.uniform(.06,.15),.018,
+                   rng.choice(("CumHoja","CumHojaFresca")),tuple(q-normal*.11),arco=.25)
+    return p
+
+
 def fachada_roca(nombre, semilla):
     fichas = json.loads((Path(__file__).resolve().parents[1] / "CumbresEco/plano-datos.json").read_text())
     ficha = next(f for f in fichas["piezas"] if f["id"] == nombre)
@@ -204,6 +337,8 @@ def fachada_roca(nombre, semilla):
     p = piece(nombre)
     if nombre == "Pared_De_Escalada":
         return esquisto_de_poniente(p, ficha, {s["id"]:s for s in fichas["colocaciones"]}, rng)
+    if nombre == "Pared_Del_Glifo":
+        return esquisto_del_glifo(p,ficha,rng)
     perfil = f["coronacion"]
     borde = [(v["xLocal"], v["yLocal"]) for v in perfil]
     frente = f["zLocal"]

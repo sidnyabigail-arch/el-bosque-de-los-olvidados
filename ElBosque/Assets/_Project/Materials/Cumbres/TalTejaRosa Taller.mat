@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: c10abe9eb29590299a26a12d6d8c28eb, type: 3}
+        m_Texture: {fileID: 2800000, guid: 88a8ffccbfd7d8bd79440b4572adde29, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -34,7 +34,7 @@ Material:
     - _HighlightBoost: 0
     - _LightWrap: 0.45
     - _MapObjectSpace: 1
-    - _MapScale: 1.26
+    - _MapScale: 0.85
     - _PatchStrength: 0
     - _ShadeSoftness: 0.015
     - _ShadeThreshold: 0.05

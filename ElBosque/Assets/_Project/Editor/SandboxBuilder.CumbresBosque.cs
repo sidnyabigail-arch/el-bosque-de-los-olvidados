@@ -21,17 +21,45 @@ namespace ElBosque.EditorTools
             Physics.SyncTransforms();
             var arboles=raiz.GetComponentsInChildren<CapsuleCollider>().Select(c=>c.transform.position).ToList();
             var piedras=new List<Vector3>();
-            Vector3[] vistasLibres=plano.cauce.Where(q=>q.tipo=="labio" || q.tipo=="caida").Select(q=>q.mundo)
-                .Concat(plano.estaciones.Where(z=>z.id=="inicio" || z.id=="exterior" || z.id=="puerta_de_nara")
-                    .Select(z=>z.mundo+Vector3.up*.75f))
-                .Concat(plano.colocaciones.Where(z=>z.pieza=="Porton_De_Raices").Select(z=>z.mundo+Vector3.up*1.76f)).ToArray();
+            // Observadores y anchuras de copa reales. Se protege toda la banda de agua y la
+            // entrada de los arcos desde los dos tableros, el ramal bajo y la vista de la pintura.
+            var visuales=new List<Ray>();
+            var distancias=new List<float>();
+            void AbrirVista(Vector3 ojo,Vector3 blanco)
+            {
+                var curso=blanco-ojo;
+                if(curso.sqrMagnitude<.16f)return;
+                visuales.Add(new Ray(ojo,curso.normalized));distancias.Add(curso.magnitude);
+            }
+            foreach(var q in plano.cauce)
+            {
+                foreach(float lado in new[]{-.47f,0,.47f})
+                    AbrirVista(plano.camara.posicion,q.mundo+Vector3.right*(q.ancho*lado));
+                foreach(var id in new[]{"r10","r12","r14"})
+                {
+                    foreach(var sitio in plano.rutas.Single(x=>x.id==id).puntos)
+                    {
+                        var ojo=sitio.mundo+Vector3.up*.78f;
+                        if(Mathf.Abs(ojo.z-q.mundo.z)>13 || Mathf.Abs(ojo.x-q.mundo.x)>17)continue;
+                        AbrirVista(ojo,q.mundo);
+                    }
+                }
+            }
+            foreach(var z in plano.estaciones.Where(e=>e.id=="inicio"||e.id=="exterior"||e.id=="puerta_de_nara"))
+                AbrirVista(plano.camara.posicion,z.mundo+Vector3.up*.8f);
+            var portal=plano.colocaciones.Single(c=>c.pieza=="Porton_De_Raices");
+            for(int pano=-1;pano<=1;pano++)foreach(float y in new[]{.55f,1.45f,2.65f,3.8f})
+                AbrirVista(plano.camara.posicion,portal.mundo+new Vector3(pano*1.85f,y,-.5f));
             bool TapaLaEntradaOElAgua(Vector3 pie,Bounds local)
             {
-                var centro=pie+new Vector3(0,local.size.y*.56f,0);
-                var volumen=new Bounds(centro,new Vector3(local.size.x*.72f,local.size.y*.76f,local.size.z*.72f));
-                foreach(var mira in vistasLibres) {
-                    var linea=mira-plano.camara.posicion;
-                    if(volumen.IntersectRay(new Ray(plano.camara.posicion,linea.normalized),out var entrada) && entrada<linea.magnitude-.35f) return true;
+                var radio=Mathf.Max(local.size.x,local.size.z)*.5f;
+                foreach(float fraccion in new[]{.31f,.57f,.8f})
+                {
+                    float ancho=radio*(1.18f-fraccion);
+                    var volumen=new Bounds(pie+Vector3.up*(local.size.y*fraccion),
+                        new Vector3(ancho*2,local.size.y*.25f,ancho*2));
+                    for(int i=0;i<visuales.Count;i++)
+                        if(volumen.IntersectRay(visuales[i],out var ent)&&ent<distancias[i]-.15f)return true;
                 }
                 return false;
             }
@@ -74,11 +102,33 @@ namespace ElBosque.EditorTools
                     bool medido=Suelo(s.pintura.x,s.pintura.y,out var pie);
                     if(!medido || EnCamino(pie,.36f)) pie=new Vector3(s.mundo.x,CuSueloNatural(s.mundo,plano),s.mundo.z);
                     var arbol=raiz.Find(s.sector+"/"+s.id);
-                    if(arbol) {arboles.Remove(arbol.position); arbol.position=pie-Vector3.up*.055f;arboles.Add(arbol.position);}
+                    if(arbol)
+                    {
+                        arboles.Remove(arbol.position);
+                        if(TapaLaEntradaOElAgua(pie,modelos[s.pieza].mesh.bounds))
+                        {
+                            // Replantar el ejemplar en la misma ladera, buscando una ventana entre
+                            // las ramas del pinar. El tronco sigue teniendo el tamaño de su modelo.
+                            var primerPie=pie;
+                            float orilla=primerPie.x<9f?-1f:1f;
+                            for(int fila=0;fila<6;fila++)
+                            {
+                                var candidato=primerPie+new Vector3(orilla*(2.6f+fila*1.5f),0,(fila%3-1)*1.3f);
+                                candidato.y=CuSueloNatural(candidato,plano);
+                                if(EnCamino(candidato,1.1f)||TapaLaEntradaOElAgua(candidato,modelos[s.pieza].mesh.bounds))continue;
+                                pie=candidato;break;
+                            }
+                        }
+                        arbol.position=pie-Vector3.up*.065f;arboles.Add(arbol.position);
+                    }
                 }
                 int sec=0;
                 void Mancha(string especie,int n,float separacion,float libre,params int[] coords)
                 {
+                    // Cada mancha conserva su distribución al retocar otra familia de árboles.
+                    int semilla=coords.Aggregate(7219,(h,v)=>unchecked(h*31+v));
+                    foreach(char l in especie)semilla=unchecked(semilla*31+l);
+                    rnd=new System.Random(semilla);
                     var pol=new Vector2[coords.Length/2];
                     for(int i=0;i<pol.Length;i++) pol[i]=new Vector2(coords[i*2],coords[i*2+1]);
                     float iz=pol.Min(p=>p.x),de=pol.Max(p=>p.x),arr=pol.Min(p=>p.y),ab=pol.Max(p=>p.y);
@@ -103,7 +153,7 @@ namespace ElBosque.EditorTools
                         logradas++;
                     }
                 }
-                Mancha("Pino_De_Risco",16,3.1f,1.35f,-55,45,375,10,358,174,239,286,139,460,-40,375);
+                Mancha("Pino_De_Risco",12,3.7f,1.35f,-55,45,375,10,358,174,239,286,139,460,-40,375);
                 Mancha("Pino_De_Cauce",13,2.5f,1f,-30,320,267,293,298,466,375,529,228,634,76,572,-30,639);
                 Mancha("Pino_De_Risco",11,3.0f,1.3f,-50,479,282,600,223,777,152,905,8,965,-55,825);
                 Mancha("Pino_De_Cauce",16,2.25f,1.2f,-60,733,262,746,329,920,196,1035,-30,1060);
@@ -111,10 +161,10 @@ namespace ElBosque.EditorTools
                 Mancha("Pino_De_Cauce",15,2.45f,1.3f,856,28,1124,39,1123,247,1047,323,948,271);
                 Mancha("Pino_De_Risco",14,3f,1.2f,1371,57,1596,57,1597,393,1488,405,1432,249);
                 Mancha("Pino_De_Cauce",10,2.45f,1.22f,1406,501,1631,436,1627,1040,1278,1063,1378,900,1518,799);
-                Mancha("Pino_De_Cauce",5,2.35f,1.2f,583,967,777,869,1127,860,1089,1060,544,1080);
-                Mancha("Pino_Abanderado",11,2.75f,1.20f,-39,128,262,218,238,564,130,726,-40,741);
+                // El estrato del primer plano en la boca del río es bajo: aquí se ven ambas orillas.
+                Mancha("Pino_Abanderado",7,3.1f,1.20f,-39,128,262,218,238,564,130,726,-40,741);
                 Mancha("Pino_Abanderado",6,2.85f,1.12f,1432,205,1572,140,1601,880,1450,781);
-                Mancha("Pino_Joven",18,1.33f,.83f,-23,357,308,377,284,651,184,888,31,1012,-34,883);
+                Mancha("Pino_Joven",11,1.70f,.83f,-23,357,308,377,284,651,184,888,31,1012,-34,883);
                 Mancha("Pino_Joven",13,1.42f,.84f,986,842,1226,692,1559,545,1605,894,1362,990,1041,984);
                 Mancha("Arbol_Dorado",10,1.65f,.85f,4,859,476,778,412,979,99,1050,-26,1019);
                 Mancha("Arbol_Dorado",9,1.55f,.8f,1045,825,1505,665,1524,827,1243,1006,1091,954);
@@ -134,8 +184,8 @@ namespace ElBosque.EditorTools
                 foreach(var corte in cortes){
                     Mancha("Cornisa_De_Granito",6,2.42f,1.0f,corte);
                     Mancha("Bloque_Rodado",6,.85f,.55f,corte);
-                    Mancha("Cesped_De_Altura",17,.25f,.22f,corte);
-                    Mancha("Aulaga_Florida",4,.65f,.65f,corte);
+                    Mancha("Cesped_De_Altura",26,.25f,.22f,corte);
+                    Mancha("Aulaga_Florida",6,.65f,.65f,corte);
                     Mancha("Aguja_De_Esquisto",8,1.6f,.65f,corte);
                     Mancha("Laja_De_Cornisa",17,1.1f,.58f,corte);
                     Mancha("Cojin_De_Flores",22,.2f,.18f,corte);
@@ -145,19 +195,62 @@ namespace ElBosque.EditorTools
                 foreach(var senda in plano.rutas.Where(r=>r.id=="r01"||r.id=="r14")) {
                     for(int i=1;i<senda.puntos.Length;i++) {
                         var a=senda.puntos[i-1].mundo;var b=senda.puntos[i].mundo;
-                        int n=Mathf.RoundToInt(Vector3.Distance(a,b)/.73f);
-                        for(int j=0;j<n;j++) {
-                            var centro=Vector3.Lerp(a,b,(j+.5f)/n);
-                            foreach(int lado in new[]{-1,1}) {
-                                var pie=centro+CumbresDerecha(b-a)*(senda.ancho*.5f+Valor(.03f,.53f))*lado;
-                                var rayo=new Ray(pie+Vector3.up*3f,Vector3.down);
-                                float d=8f;
+                        int n=Mathf.CeilToInt(Vector3.Distance(a,b)/.44f);
+                        for(int j=0;j<n;j++)foreach(int lado in new[]{-1,1})
+                        {
+                            // Matillas en grupos con huecos, escalonadas hasta la falda de la montaña.
+                            var centro=Vector3.Lerp(a,b,(j+Valor(.15f,.84f))/n);
+                            float densidad=CuRuido(centro.x*.42f,centro.z*.43f,19+lado);
+                            if(densidad<.29f)continue;
+                            int matas=densidad>.55f?3:1;
+                            for(int k=0;k<matas;k++)
+                            {
+                                var pie=centro+CumbresDerecha(b-a)*(senda.ancho*.5f+Valor(.05f,.55f)+k*.43f)*lado;
+                                var rayo=new Ray(pie+Vector3.up*2.5f,Vector3.down);
+                                float d=5f;
                                 foreach(var sup in superficies)
                                     if(sup.bounds.IntersectRay(rayo)&&sup.Raycast(rayo,out var golpe,d))d=golpe.distance;
-                                if(d>3.91f||d<2.35f)continue;
+                                if(d>=4.9f||d<1.1f)continue;
                                 pie=rayo.GetPoint(d)-Vector3.up*.025f;
-                                string especie=(j+i+lado)%5==0?"Cojin_De_Flores":"Cesped_De_Altura";
-                                modelos[especie].Colocar(bosque,"Orla de la senda "+(++orla),pie,Valor(0,360));
+                                float especie=Valor(0,1);
+                                string modelo=especie>.89f && k>0?"Aulaga_Florida":especie>.74f?"Cojin_De_Flores":
+                                    especie>.57f?"Flores_De_Campanilla":"Cesped_De_Altura";
+                                modelos[modelo].Colocar(bosque,"Orla de la senda "+(++orla),pie,Valor(0,360));
+                            }
+                        }
+                    }
+                }
+                // Bordes del terreno que el gato realmente ve desde las plazas, incluso detrás
+                // de los altares. La raíz se sienta sobre un triángulo real de la ladera.
+                var repechos=Group("Tomillo y gencianas al pie de las terrazas",bosque);
+                foreach(var patio in plano.terrazas)
+                {
+                    var borde=patio.puntos;
+                    for(int i=0;i<borde.Length;i++)
+                    {
+                        var a=borde[i].mundo;var b=borde[(i+1)%borde.Length].mundo;
+                        var afuera=CumbresDerecha(b-a);
+                        if(CuEnPatio((a+b)*.5f+afuera*.1f,borde))afuera=-afuera;
+                        int grupos=Mathf.CeilToInt(Vector3.Distance(a,b)/1.12f);
+                        for(int j=0;j<grupos;j++)
+                        {
+                            var centro=Vector3.Lerp(a,b,(j+.44f)/grupos);
+                            float mata=CuRuido(centro.x*.45f,centro.z*.43f,18);
+                            if(mata<.31f)continue;
+                            int cantidad=mata>.54f?4:2;
+                            for(int k=0;k<cantidad;k++)
+                            {
+                                var p=centro+afuera*Valor(.34f,2.35f)+CumbresHorizontal(b-a).normalized*Valor(-.54f,.54f);
+                                var rayo=new Ray(p+Vector3.up*.4f,Vector3.down);
+                                float d=4.5f;
+                                foreach(var sup in superficies)
+                                    if(sup.bounds.IntersectRay(rayo)&&sup.Raycast(rayo,out var hit,d)&&hit.normal.y>.59f)d=hit.distance;
+                                if(d>4.48f)continue;
+                                p=rayo.GetPoint(d);if(EnCamino(p,.25f))continue;
+                                float tinte=Valor(0,1);
+                                string especie=tinte<.46f?"Cesped_De_Altura":tinte<.64f?"Flores_De_Campanilla":
+                                    tinte<.80f?"Cojin_De_Flores":tinte<.94f?"Saxifraga_Blanca":"Aulaga_Florida";
+                                modelos[especie].Colocar(repechos,especie+" "+(++orla),p-Vector3.up*.025f,Valor(0,360));
                             }
                         }
                     }

@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from kit_formas import MATERIALS, Vector, bloque, elipsoide, lamina, piece, termina, tubo
+from cumbres_arbolado import aliso_dorado as arbol_dorado
 from cumbres_muestras import pino, pigmento
+from cumbres_cantera import afloramiento
 from cumbres_paredes import fachada_roca, pena_de_la_gruta
 
 PALETA={
@@ -62,99 +64,6 @@ def mata(nombre,seed,ancho,fondo,alto,tono,cuantos,base_y=0,p=None):
         margarita(p,cima,alto*rng.uniform(.14,.20),tono,rng)
     return p
 
-def arbol_dorado():
-    p=piece("Arbol_Dorado");rng=random.Random(342)
-    pts=[(0,0,0),(-.10,.74,.02),(.02,1.25,.035),(.16,2.17,-.045),(.02,2.90,.0)]
-    tubo(p,pts,[.18,.146,.12,.066,.018],"CumCorteza",pasos=3,segmentos=7)
-    for k in range(4):
-        a=k*1.63;d=Vector((math.cos(a),0,math.sin(a)))
-        tubo(p,[tuple(d*.435),tuple(d*.25+UP*.07),tuple(d*.10+UP*.32)],[.009,.054,.07],"CumCorteza",pasos=2,segmentos=5)
-    for j in range(8):
-        a=j*2.40;h=1.20+j*.153
-        alcance=.83 if j<5 else .68-j*.034
-        d=Vector((math.cos(a),0,math.sin(a)))
-        b=Vector((-.03,h,0)); c=b+d*(alcance*.54)+UP*.20; extremo=b+d*alcance+UP*.50
-        tubo(p,[b,c,extremo],[.06,.043,.012],"CumCorteza",pasos=2,segmentos=5)
-        for k in range(2):
-            centro=extremo if not k else c+UP*.32
-            # Follaje profundo, con varios manojos de hojas cuyo borde corta la silueta.
-            baseMat=("CumOroUmbria","CumOcreHoja","CumAmbarHoja")[((j+k)%4)//2+int(j>5)]
-            elipsoide(p,tuple(centro),(.33,.26,.29),baseMat,semilla=j*10+k,relieve=.18,subdiv=1,liso=False)
-            for n in range(5):
-                phi=n*2.4+j; direction=Vector((math.cos(phi),rng.uniform(-.24,.74),math.sin(phi))).normalized()
-                lugar=centro+direction*rng.uniform(.16,.26)
-                lateral=direction.cross(UP)
-                if lateral.length<.01:lateral=Vector((1,0,0))
-                v=lugar+lateral*rng.uniform(-.10,.10)
-                largo=rng.uniform(.19,.30)
-                w=lateral.normalized()*largo*.35; u=(direction+UP*.7).normalized()*largo
-                # Un racimo dentado de avellano tiene una hoja frontal y dos lóbulos laterales.
-                verts=[v,v+u*.28-w,v+u*.62-w*.55,v+u-w*.25,v+u*.75,
-                       v+u*1.18+w*.28,v+u*.65+w*.63,v+u*.43+w*.98]
-                p.mesh(list(map(tuple,verts)),[[0,1,2,3,4,5,6,7]],
-                       ("CumAmbarHoja","CumOcreHoja","CumHojaOro")[(n+j+k)%3],double=False)
-    return p
-
-def bloque_roca(p,rng,centro,w,h,d,matA="CumRoca"):
-    cx,cy,cz=centro; n=7
-    ang=rng.random()*math.tau
-    anillos=[]
-    offsetx=w*rng.uniform(-.18,.25);offsetz=d*rng.uniform(-.11,.15)
-    forma=[rng.uniform(.75,1.03) for i in range(n)]
-    for nivel,(y,r) in enumerate(((0,.87),(.19,1),(.70,.87),(1,.72))):
-        anillo=[]
-        for i in range(n):
-            a=ang+math.tau*i/n
-            fx=math.cos(a)*w*.5*r*forma[i]
-            fz=math.sin(a)*d*.5*r*forma[i]
-            py=y*h + ((i%3)-1)*h*(.035 if nivel else 0)
-            anillo.append((cx+fx+offsetx*y+w*.15*y,cy+py+fx*.26*y,cz+fz+offsetz*y))
-        anillos.append(anillo)
-    nucleo=(cx+offsetx*.30,cy+h*.22,cz+offsetz*.30)
-    for i in range(n):
-        j=(i+1)%n
-        for l in range(3):
-            v=[anillos[l][i],anillos[l][j],anillos[l+1][j],anillos[l+1][i]]
-            # Una veta recorre la misma laja en altura, incluso donde bisela.
-            # El núcleo bajo redondea el canto erosionado sin borrar la silueta rota.
-            exposicion=math.cos(ang+math.tau*(i+.5)/n-.65)
-            mat="CumRocaCara" if exposicion<-.42 else matA
-            if l==2 and exposicion>.58:mat="CumRocaLuz"
-            p.mesh(v,[[0,2,3],[0,1,2]],mat,recalc=False,normal_center=nucleo,normal_up=.22)
-        v=[(cx+offsetx+w*.15,cy+h*1.026,cz+offsetz),anillos[3][j],anillos[3][i]]
-        p.mesh(v,[[0,2,1]],"CumRocaLuz",recalc=False)
-    return (cx+offsetx+w*.15,cy+h*1.026,cz+offsetz)
-
-def rocas(nombre,seed,w,h,d,muro=False):
-    rng=random.Random(seed);p=piece(nombre)
-    base=-h*.5 if muro else 0
-    n=7 if muro else 4
-    for j in range(n):
-        a=j*2.40
-        x=(j/(n-1)-.5)*w*.73 if muro else math.cos(a)*w*.23
-        z=math.sin(a)*d*(.18 if muro else .20)
-        ht=h*(1-.29*abs(x)/(w*.5))*rng.uniform(.69,.94) if j else h*.99
-        wi=w*(.42 if muro else .61); de=d*rng.uniform(.69,.88)
-        c=bloque_roca(p,rng,(x,base,z),wi,ht,de)
-        # Placas en el pie y fallas oblicuas: la veta baja por una cara y vuelve bajo la visera.
-        frente=z-de*.30
-        if j%2==0:
-            bloque_roca(p,rng,(x+wi*.14,base,frente),wi*.88,ht*(.39 if muro else .47),de*.66,"CumRocaCara")
-        for i in range(3):
-            u=(i+.55)/4
-            x0=x+wi*(u-.50)*.77
-            pts=[(x0-wi*.17,base+ht*.16,frente-de*.095),(x0,base+ht*.48,frente-de*.13),
-                 (x0+wi*.15,base+ht*.64,frente-de*.10),(x0+wi*.23,base+ht*.81,frente-de*.04)]
-            trazo=[(xp+v,yp,zp) for xp,yp,zp in pts for v in (-wi*.009,wi*.009)]
-            p.mesh(trazo,[[0,1,3,2],[2,3,5,4],[4,5,7,6]],"CumRocaFalla",double=True)
-        for k in range(8 if muro else 3):
-            px,py,pz=c;dx=rng.uniform(-.14,.14)*wi;dz=rng.uniform(-.11,.11)*de
-            color="CumLiquenOro" if k%3 else "CumHoja"
-            verts=[(px+dx,py+.005,pz+dz),(px+dx+.09,py+.006,pz+dz-.035),(px+dx+.15,py+.012,pz+dz+.04),
-                   (px+dx+.01,py+.014,pz+dz+.075)]
-            p.mesh(verts,[[0,3,2],[0,2,1]],color,double=True)
-    return p
-
 def raices_grada():
     p=piece("Raices_En_La_Grada")
     # Ambos extremos tienen el mismo eje y diámetro. Dos módulos consecutivos forman
@@ -184,6 +93,16 @@ def raices_puerta():
     # Se conservan las puntas sobre la losa, delante de las tablas del cierre.
     def ramal(puntos,radios,material,segmentos=7,pasos=2):
         tubo(p,puntos,radios,material,pasos=pasos,segmentos=segmentos)
+        # Las estrías envuelven las fibras y cambian su posición entre nudo y nudo.
+        # Un radio decreciente permite ver el hueco entre los ramales desde un costado.
+        if max(radios)>.089:
+            for lado in (-1,1):
+                fibra=[];calibre=[]
+                for k,((x,y,z),radio) in enumerate(zip(puntos,radios)):
+                    ang=.77*lado+.28*math.sin(k*.79+lado)
+                    fibra.append((x+math.sin(ang)*radio*.91,y,z-math.cos(ang)*radio*.91))
+                    calibre.append(max(.003,radio*.15))
+                tubo(p,fibra,calibre,"CumRaizSol" if lado<0 else "CumRaizSombra",pasos=pasos,segmentos=5)
 
     ramal([(.04,4.22,-.57),(.04,3.96,-.56),(.05,3.62,-.53),
            (-.04,3.24,-.49),(-.33,2.86,-.43),(-.69,2.49,-.37),
@@ -244,8 +163,8 @@ if __name__=="__main__":
     mata("Cojin_De_Flores",73,1.71,.74,.66,"CumFlor",12)
     mata("Flores_De_Campanilla",195,1.1,.62,.48,"CumFlorAzul",10)
     maceta()
-    rocas("Aguja_De_Esquisto",23,2.11,3.04,2.39)
-    rocas("Laja_De_Cornisa",58,3.65,1.24,2.66)
+    afloramiento("Aguja_De_Esquisto",23,2.11,3.04,2.39)
+    afloramiento("Laja_De_Cornisa",58,3.65,1.24,2.66)
     fachada_roca("Pared_De_Escalada",84)
     fachada_roca("Pared_Del_Taller",125)
     fachada_roca("Pared_Del_Glifo",190)

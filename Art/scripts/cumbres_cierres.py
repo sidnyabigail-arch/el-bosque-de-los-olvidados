@@ -293,14 +293,35 @@ def gruta():
     for j in range(n):
         a=math.pi*j/n+.004;b=math.pi*(j+1)/n-.004
         contour=[point(a,rad),point(a,rad+esp),point((a+b)/2,rad+esp+(.51 if j==4 else .035)),point(b,rad+esp),point(b,rad)]
-        perfil_z(p,contour,-d*.465-(.035 if j==4 else 0),d*.44,('CumCalLila','CumJunta','CumSombrero','CumCal')[j%4] if j!=4 else 'CumCalLila')
-        theta=(a+b)*.5;xx,yy=point(theta,rad+esp*.51);glifo(p,(xx,yy,-d*.475-(.035 if j==4 else 0)),.254 if j!=4 else .47)
+        # Cara tallada, cantos redondeados y junta delgada en profundidad.
+        # La clave pesa sobre el intradós, con la tinta del glifo delante del bisel.
+        frente=-d*.472-(.045 if j==4 else .014*(j%3))
+        cx=sum(x for x,y in contour)/5;cy=sum(y for x,y in contour)/5
+        anillos=[]
+        for z,factor in [(frente,.89),(frente+.048,1),(d*.44-.04,1),(d*.44,.94)]:
+            anillos.extend((cx+(x-cx)*factor,cy+(y-cy)*factor,z) for x,y in contour)
+        caras=[(4,3,2,1,0),(15,16,17,18,19)]
+        caras.extend((k+i,k+(i+1)%5,k+5+(i+1)%5,k+5+i) for k in (0,5,10) for i in range(5))
+        p.mesh(anillos,caras,('CumCalLila','CumSombrero','CumCal','CumDovelaRosa')[j%4])
+        theta=(a+b)*.5;xx,yy=point(theta,rad+esp*.52)
+        glifo(p,(xx,yy,frente-.012),.295 if j!=4 else .43)
+    # Dos raíces de corteza vieja velan los flancos. Las enredaderas se agarran a la piedra
+    # y terminan al ras de la clave; el escudo y el paso central siguen visibles.
+    for lado in (-1,1):
+        corteza=[(lado*2.72,.15,-.19),(lado*2.62,.86,-.31),(lado*2.72,1.56,-.35),
+                 (lado*2.51,2.37,-.45),(lado*2.59,2.88,-.45),(lado*2.30,3.40,-.46),
+                 (lado*1.72,3.83,-.40),(lado*1.14,4.28,-.26),(lado*.68,4.65,-.10)]
+        tubo(p,corteza,[.11,.14,.13,.15,.16,.14,.11,.073,.025],'CumCorteza',pasos=3,segmentos=8)
+        for j in (2,3,4,5,6):
+            x,y,z=corteza[j]
+            tubo(p,[(x,y,z),(x+lado*.12,y+.23,z-.04),(x+lado*.19,y+.43,z+.09)],
+                 [.060,.039,.009],'CumMadera',pasos=2,segmentos=5)
     # Cara de roca/tablones tras el vano. Raíces de la escena descansan por delante. El sendero C08 acaba aquí.
     perfil=[(-rad,0)]+[point(math.pi-math.pi*i/20,rad-.016) for i in range(21)]+[(rad,0)]
     perfil_z(p,perfil,d*.17,d*.35,'CumCorteza')
     for j in range(12):
         x=-rad+(j+.5)*rad/6;ang=math.acos(x/rad);y=point(ang,rad-.033)[1]-.03
-        bloque(p,(x,y*.5,d*.15),(rad/6-.016,y,d*.065),('CumCorteza','CumCorteza','CumMetalBoca')[j%3],.012)
+        bloque(p,(x,y*.5,d*.15),(rad/6-.016,y,d*.065),('CumCorteza','CumMadera','CumMetalBoca')[j%3],.012)
     bloque(p,(0,.095,-.05),(w,.19,d),'CumCalLila',.064)
     return p
 

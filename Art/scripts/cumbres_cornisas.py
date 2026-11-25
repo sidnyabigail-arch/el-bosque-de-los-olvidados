@@ -14,50 +14,13 @@ from cumbres_campanarios import lineal
 
 ARTE=SCRIPTS.parent/'CumbresEco'
 PALETA={
-    'CumCornGranito':'#787686','CumCornUmbria':'#625e75','CumCornPizarra':'#828298','CumCornPanza':'#898599',
-    'CumCornCresta':'#b6aab5','CumCornTesta':'#aba0b3','CumCornCapilar':'#675e70','CumCornVeta':'#b79e91',
+    'CumCornGranito':'#787686','CumCornUmbria':'#706d83','CumCornPizarra':'#828298','CumCornPanza':'#898599',
+    'CumCornCresta':'#a8a0b1','CumCornTesta':'#a09aad','CumCornCapilar':'#675e70','CumCornVeta':'#b79e91',
     'CumCornCuarzo':'#d1b3a1','CumCornCostra':'#8e945e','CumCornCalma':'#796d39','CumCornOliva':'#9d9444',
     'CumCornBrotes':'#c5b74e','CumCornPunta':'#e2c75b','CumCornHierba':'#737e3b','CumCornTallo':'#75683a',
     'CumCornAulaga':'#e8ad44','CumCornGenista':'#f6c45c','CumCornYema':'#e9a536','CumCornAla':'#f3b950'}
 MATERIALS.update({n:tuple(lineal(v[j:j+2]) for j in (1,3,5)) for n,v in PALETA.items()})
 UP=Vector((0,1,0))
-
-
-def tesela(p,a,b,c,ton,lejos):
-    """Marca pegada al plano real de una faceta. Su normal se comprueba respecto al centro de la roca."""
-    a,b,c=map(Vector,(a,b,c))
-    if (b-a).cross(c-a).dot((a+b+c)/3-lejos)<0:b,c=c,b
-    p.mesh([tuple(a),tuple(b),tuple(c)],[(0,1,2)],ton,recalc=False)
-
-
-def peso(tri,u,v):return tri[0]+(tri[1]-tri[0])*u+(tri[2]-tri[0])*v
-
-
-def pinta_roca(p,tri,rng,luz,superior,rodado):
-    a,b,c=tri;n=(b-a).cross(c-a).normalized()
-    if n.dot((a+b+c)/3-luz)<0:n=-n
-    tri=[v+n*.003 for v in tri]
-    if superior and rng.random()<.55:
-        # Falla oscura y un borde de cuarzo que se pierde antes del final.
-        u,v=rng.uniform(.10,.21),rng.uniform(.21,.29)
-        coords=[(.00,.00),(.190,.021),(.220,-.067),(.53,-.03)]
-        for (u0,v0),(u1,v1) in zip(coords,coords[1:]):
-            x=peso(tri,u+u0,v+v0);y=peso(tri,u+u1,v+v1)
-            z=peso(tri,u+u0+.020,v+v0+.018)
-            tesela(p,x,y,z,'CumCornCapilar',luz)
-            if rng.random()<.54:tesela(p,z,y,peso(tri,u+u1+.012,v+v1+.012),'CumCornVeta',luz)
-    # La veta fría ocupa una fracción apreciable de la faceta; las fibras finas entran dentro del mismo plano.
-    if not superior and rng.random()<.61:
-        u,v=rng.uniform(.04,.12),rng.uniform(.04,.12)
-        tint=rng.choice(('CumCornPizarra','CumCornPanza','CumCornCapilar','CumCornVeta'))
-        zz=[peso(tri,u+.04,v),peso(tri,u+.32,v+.08),peso(tri,u+.14,v+.24),peso(tri,u+.07,v+.37)]
-        for j in (1,2):tesela(p,zz[0],zz[j],zz[j+1],tint,luz)
-    cuantos=(5 if rodado else 9) if superior else 3
-    for j in range(cuantos):
-        u=rng.uniform(.09,.62);v=rng.uniform(.055,.82-u);t=rng.uniform(.023,.093)
-        mat=rng.choice(('CumCornCuarzo','CumCornVeta','CumCornTesta','CumCornCostra') if superior else ('CumCornPanza','CumCornCapilar','CumCornVeta'))
-        ang=rng.uniform(.3,1.3)
-        tesela(p,peso(tri,u-.02,v),peso(tri,u+t,v+.01),peso(tri,u+.006,v+t*ang),mat,luz)
 
 
 def peñasco(n,w,h,d,rodado):
@@ -78,33 +41,22 @@ def peñasco(n,w,h,d,rodado):
     apex=Vector((w*.11,h*(.994 if not rodado else .979),d*.08))
     # La losa se ve desde el reverso y desde abajo. Los triángulos tallados comparten anillos.
     vet=[v for row in anillos for v in row]+[apex];nn=len(contorno);ids=[];colors=[];terreno=[]
-    color_lado=('CumCornGranito','CumCornUmbria','CumCornPizarra','CumCornPanza')
+    color_lado=('CumCornGranito','CumCornPizarra','CumCornPizarra','CumCornPanza')
     for piso in range(len(pisos)-1):
         for i in range(nn):
             j=(i+1)%nn;aa=piso*nn+i;bb=piso*nn+j;cc=bb+nn;dd=aa+nn
             diag=[(aa,bb,cc),(aa,cc,dd)] if (piso+i*3)%3 else [(aa,bb,dd),(bb,cc,dd)]
             for k,fi in enumerate(diag):
                 ids.append(fi)
-                if piso>=3:mat='CumCornCresta' if (i%4) else 'CumCornTesta'
+                if piso>=3:mat='CumCornTesta' if i in (1,2,3) else 'CumCornPanza'
                 else:mat=color_lado[(i//2+piso//3)%4]
                 colors.append(mat);terreno.append((fi,piso>=3))
     for i in range(nn):
         inds=((len(pisos)-1)*nn+i,(len(pisos)-1)*nn+(i+1)%nn,len(vet)-1)
         ids.append(inds);colors.append('CumCornCresta' if i<7 else 'CumCornTesta');terreno.append((inds,True))
     ids.append(list(range(nn-1,-1,-1)));colors.append('CumCornUmbria')
-    caras=p.mesh([tuple(x) for x in vet],ids,'CumCornGranito')
+    caras=p.mesh([tuple(x) for x in vet],ids,'CumCornGranito',smooth=True)
     for face,col in zip(caras,colors):face.material_index=p.slot(col)
-    center=Vector((0,h*.47,0))
-    for fi,top in terreno:
-        tri=[vet[i] for i in fi]
-        if top or rng.random()<.78:pinta_roca(p,tri,rng,center,top,rodado)
-    # En el bloque bajo la costra es una presencia localizada sobre la testa.
-    if rodado:
-        t=[vet[(len(pisos)-1)*nn+i] for i in (1,2)]+[apex]
-        for i in range(15):
-            u=rng.uniform(.05,.39);v=rng.uniform(.26,.89-u);sz=rng.uniform(.12,.24)
-            vals=[peso(t,u,v)+UP*.009,peso(t,u+sz,v-.025)+UP*.005,peso(t,u+sz*.48,v+sz*.64)+UP*.006]
-            tesela(p,*vals,rng.choice(('CumCornCostra','CumCornCalma','CumCornOliva')),center)
     return p
 
 
@@ -120,44 +72,77 @@ def trozo_poligono(pol,ancla,rival):
 
 
 def cornisa_labrada():
-    p=piece('Cornisa_De_Granito');rng=random.Random(7718)
-    per=[(-1.66,-.57),(-1.33,-.99),(-.82,-1.13),(-.13,-1.14),(.62,-1.04),(1.24,-.77),
-         (1.62,-.33),(1.69,.36),(1.31,.91),(.77,1.10),(-.28,1.15),(-1.15,.86),(-1.63,.33)]
-    borde=[Vector(t) for t in per]
+    """Una base de granito abombada. Las diaclasas de la corona se cierran a media altura."""
+    p=piece('Cornisa_De_Granito')
+    perimetro=[(-1.66,-.57),(-1.33,-.99),(-.82,-1.13),(-.13,-1.14),(.62,-1.04),(1.24,-.77),
+              (1.62,-.33),(1.69,.36),(1.31,.91),(.77,1.10),(-.28,1.15),(-1.15,.86),(-1.63,.33)]
+    borde=[Vector(v) for v in perimetro]
     semillas=[(-1.14,-.48),(-.19,-.56),(.75,-.61),(1.10,.32),(.12,.44),(-.91,.31)]
-    centro=Vector((0,1.1,0))
-    for i,s in enumerate(semillas):
+    picos=(1.53,1.84,1.92,2.20,2.03,1.68)
+    verts=[]; indices={}; caras=[]; tonos=[]
+    def vert(v):
+        # Los labios de dos celdas comparten la misma piedra donde acaba la diaclasa.
+        k=tuple(round(a,5) for a in v)
+        if k not in indices:
+            indices[k]=len(verts);verts.append(tuple(v))
+        return indices[k]
+    def cara(ids,tono):
+        caras.append(ids);tonos.append(tono)
+    def es_exterior(v):
+        return any(abs((v-a).cross(b-a))<.00004 and (v-a).dot(v-b)<=.00002
+                   for a,b in zip(borde,borde[1:]+borde[:1]))
+    def punto(q,centro,i,k):
+        x,z=q
+        # Dos estratos oblicuos afloran en el zócalo. El primero sobresale
+        # en la vertiente sur mientras el segundo vuelve a entrar en el granito.
+        altura=(0.,.27,.52,.72,.91,1.)[k]
+        ceja=(.96,1.025,.94,.87,.79,.68)[k]
+        ond=math.sin(2.16*x+1.11*z)+.45*math.cos(2.54*z-.34*x)
+        ceja+=(0.,.038,.077,.052,.024,.015)[k]*ond
+        deriva=.105*math.sin(x*.90+z*.44)
+        px=x*ceja+.18*altura+.055*math.sin(2.30*z+.21*x)*altura
+        pz=z*ceja+(.086*math.sin(1.64*x+.7)+deriva)*math.sin(math.pi*altura)-.095*altura
+        nucleo=1.75+.16*x+.17*z+.12*ond
+        if k<=2:
+            y=altura*nucleo
+        else:
+            t=(altura-.52)/.48
+            boca=(.054,.105,.26)[k-3]
+            px+=(centro.x-x)*boca
+            pz+=(centro.y-z)*boca
+            cota=picos[i]+.20*(x-centro.x)+.14*(z-centro.y)+.055*math.cos(2.3*x-.6*z)
+            y=(1-t)*.52*nucleo+t*cota
+        return (px,y,pz)
+    for i,semilla in enumerate(semillas):
         pol=borde
-        for t in semillas:
-            if t!=s:pol=trozo_poligono(pol,s,t)
-        sx,sz=s; alto=[1.59,1.93,1.95,2.20,2.14,1.72][i]
-        verts=[];gr=[(.00,.98,0.),(.35,1.005,.005),(.72,.875,.019),(.91,.833,.025),(1,.755,.042)]
-        def par(x,z,piso):
-            # Una grieta entre placas exteriores, mucho más fina que el ancho de cada bloque.
-            y,contorno,ret=gr[piso];xx=x+(.26+.08*x)*y;zz=z-.090*y
-            v=Vector((xx*contorno,zz*contorno));eq=Vector((sx,sz))
-            v=v.lerp(eq,ret if piso>=2 else .003)
-            yy=y*(alto+.174*(x-sx)+.091*(z-sz))+.021*math.sin(i*2.28+x*3.7+z)*y
-            return Vector((v.x,max(.0,yy),v.y))
-        n=len(pol);caras=[];col=[];teselas=[]
-        for k in range(len(gr)):
-            for x,z in pol:verts.append(par(x,z,k))
-        cima=sum(verts[-n:],Vector())/n;cima+=Vector((.024,.044,-.02));verts.append(cima)
-        for k in range(4):
-            for j in range(n):
-                a=k*n+j;b=k*n+(j+1)%n;c=b+n;d=a+n
-                mat=('CumCornGranito','CumCornPanza','CumCornPizarra','CumCornPanza','CumCornGranito')[(i+j)%5] if k<3 else 'CumCornTesta'
-                if (pol[j].y+pol[(j+1)%n].y)>1.3 and k<3:mat='CumCornUmbria'
-                for aa in ((a,b,c),(a,c,d)):
-                    caras.append(aa);col.append(mat);teselas.append((aa,k>=3))
+        for otra in semillas:
+            if otra!=semilla:pol=trozo_poligono(pol,semilla,otra)
+        # Dos puntos intermedios en cada arista compartida permiten romper las
+        # juntas en el espacio, incluidas las que se pierden en la pared delantera.
+        pliegues=[]
+        for a,b in zip(pol,pol[1:]+pol[:1]):
+            pliegues.extend((a,a.lerp(b,.30),a.lerp(b,.70)))
+        n=len(pliegues);centro=Vector(semilla)
+        filas=[[vert(punto(q,centro,i,k)) for q in pliegues] for k in range(6)]
+        cara(tuple(reversed(filas[0])),'CumCornUmbria')
+        for j,a in enumerate(pliegues):
+            l=(j+1)%n
+            en_borde=es_exterior(a.lerp(pliegues[l],.5))
+            for k in range(5):
+                if k<2 and not en_borde:continue
+                u,v,w,x=filas[k][j],filas[k][l],filas[k+1][l],filas[k+1][j]
+                tono='CumCornGranito' if en_borde and k<3 else 'CumCornPanza'
+                if not en_borde and k==2:tono='CumCornUmbria'
+                if k==4:tono='CumCornTesta'
+                cara((u,v,w),tono);cara((u,w,x),tono)
+        c=sum((Vector(verts[j]) for j in filas[-1]),Vector())/n
+        c+=Vector((.046,.045,-.057))
+        cima=vert(c)
         for j in range(n):
-            aa=(4*n+j,4*n+(j+1)%n,len(verts)-1)
-            caras.append(aa);col.append('CumCornCresta' if i in (0,2,4) else 'CumCornTesta');teselas.append((aa,True))
-        caras.append(list(range(n-1,-1,-1)));col.append('CumCornUmbria')
-        bm=p.mesh([tuple(v) for v in verts],caras,'CumCornGranito')
-        for f,m in zip(bm,col):f.material_index=p.slot(m)
-        for face,top in teselas:
-            if top or rng.random()<.52:pinta_roca(p,[verts[q] for q in face],rng,centro,top,False)
+            cara((filas[-1][j],filas[-1][(j+1)%n],cima),
+                 'CumCornCresta' if i in (0,2,4) else 'CumCornTesta')
+    fs=p.mesh(verts,caras,'CumCornGranito',smooth=True)
+    for face,mat in zip(fs,tonos):face.material_index=p.slot(mat)
     return p
 
 

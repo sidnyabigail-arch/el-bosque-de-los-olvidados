@@ -82,6 +82,21 @@
     },
     {
       "kit": "Cumbres_Campanarios",
+      "material": "CumNichoBasalto",
+      "rgb": "4b414b"
+    },
+    {
+      "kit": "Cumbres_Campanarios",
+      "material": "CumNichoCeniza",
+      "rgb": "564b50"
+    },
+    {
+      "kit": "Cumbres_Campanarios",
+      "material": "CumNichoLaja",
+      "rgb": "494443"
+    },
+    {
+      "kit": "Cumbres_Campanarios",
       "material": "CumPerno",
       "rgb": "8e795e"
     },
@@ -257,23 +272,8 @@
     },
     {
       "kit": "Cumbres_Cornisas",
-      "material": "CumCornCapilar",
-      "rgb": "675e70"
-    },
-    {
-      "kit": "Cumbres_Cornisas",
-      "material": "CumCornCostra",
-      "rgb": "8e945e"
-    },
-    {
-      "kit": "Cumbres_Cornisas",
       "material": "CumCornCresta",
-      "rgb": "b6aab5"
-    },
-    {
-      "kit": "Cumbres_Cornisas",
-      "material": "CumCornCuarzo",
-      "rgb": "d1b3a1"
+      "rgb": "a8a0b1"
     },
     {
       "kit": "Cumbres_Cornisas",
@@ -318,17 +318,12 @@
     {
       "kit": "Cumbres_Cornisas",
       "material": "CumCornTesta",
-      "rgb": "aba0b3"
+      "rgb": "a09aad"
     },
     {
       "kit": "Cumbres_Cornisas",
       "material": "CumCornUmbria",
-      "rgb": "625e75"
-    },
-    {
-      "kit": "Cumbres_Cornisas",
-      "material": "CumCornVeta",
-      "rgb": "b79e91"
+      "rgb": "706d83"
     },
     {
       "kit": "Cumbres_Cornisas",
@@ -467,6 +462,36 @@
     },
     {
       "kit": "Cumbres_Muestras",
+      "material": "CumAciculaDeLuz",
+      "rgb": "c3ad65"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumAciculaFria",
+      "rgb": "586c78"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumAciculaHondon",
+      "rgb": "405462"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumAciculaOliva",
+      "rgb": "b0a774"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumAciculaPino",
+      "rgb": "747f75"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumAciculaSalvia",
+      "rgb": "8c916e"
+    },
+    {
+      "kit": "Cumbres_Muestras",
       "material": "CumAciculaSol",
       "rgb": "84905d"
     },
@@ -484,6 +509,16 @@
       "kit": "Cumbres_Muestras",
       "material": "CumBrote",
       "rgb": "a4a065"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumBroteDePrimavera",
+      "rgb": "e2c66c"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumBroteDeSol",
+      "rgb": "d1b87b"
     },
     {
       "kit": "Cumbres_Muestras",
@@ -561,9 +596,54 @@
       "rgb": "c69557"
     },
     {
+      "kit": "Cumbres_Muestras",
+      "material": "CumTroncoCanela",
+      "rgb": "a98059"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumTroncoFalda",
+      "rgb": "765241"
+    },
+    {
+      "kit": "Cumbres_Muestras",
+      "material": "CumTroncoSiena",
+      "rgb": "906348"
+    },
+    {
       "kit": "Cumbres_Naturaleza",
       "material": "CumAcicula",
       "rgb": "546445"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaDeLuz",
+      "rgb": "c3ad65"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaFria",
+      "rgb": "586c78"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaHondon",
+      "rgb": "405462"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaOliva",
+      "rgb": "b0a774"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaPino",
+      "rgb": "747f75"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumAciculaSalvia",
+      "rgb": "8c916e"
     },
     {
       "kit": "Cumbres_Naturaleza",
@@ -589,6 +669,16 @@
       "kit": "Cumbres_Naturaleza",
       "material": "CumBrote",
       "rgb": "a4a065"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumBroteDePrimavera",
+      "rgb": "e2c66c"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumBroteDeSol",
+      "rgb": "d1b87b"
     },
     {
       "kit": "Cumbres_Naturaleza",
@@ -657,8 +747,33 @@
     },
     {
       "kit": "Cumbres_Naturaleza",
+      "material": "CumHojaDeAmbar",
+      "rgb": "f6bd4b"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumHojaDeCobre",
+      "rgb": "ac682e"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumHojaDeMiel",
+      "rgb": "cc8933"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumHojaDeOtono",
+      "rgb": "eaa444"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
       "material": "CumHojaFresca",
       "rgb": "99a16a"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumHojaNueva",
+      "rgb": "f8cf67"
     },
     {
       "kit": "Cumbres_Naturaleza",
@@ -774,6 +889,21 @@
       "kit": "Cumbres_Naturaleza",
       "material": "CumTierra",
       "rgb": "53483d"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumTroncoCanela",
+      "rgb": "a98059"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumTroncoFalda",
+      "rgb": "765241"
+    },
+    {
+      "kit": "Cumbres_Naturaleza",
+      "material": "CumTroncoSiena",
+      "rgb": "906348"
     },
     {
       "kit": "Cumbres_Orilla",
@@ -892,63 +1022,58 @@
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoBajo",
-      "rgb": "5f7359"
+      "material": "CumAciculaDeLuz",
+      "rgb": "c3ad65"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoBroteSol",
-      "rgb": "c5b969"
+      "material": "CumAciculaFria",
+      "rgb": "586c78"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoCorteza",
-      "rgb": "725143"
+      "material": "CumAciculaHondon",
+      "rgb": "405462"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoCortezaSol",
-      "rgb": "997053"
+      "material": "CumAciculaOliva",
+      "rgb": "b0a774"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoGrieta",
-      "rgb": "4f413c"
+      "material": "CumAciculaPino",
+      "rgb": "747f75"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoLuz",
-      "rgb": "b8ad66"
+      "material": "CumAciculaSalvia",
+      "rgb": "8c916e"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoMaderaRota",
-      "rgb": "bb9371"
+      "material": "CumBroteDePrimavera",
+      "rgb": "e2c66c"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoNucleo",
-      "rgb": "415c54"
+      "material": "CumBroteDeSol",
+      "rgb": "d1b87b"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoOliva",
-      "rgb": "a3a064"
+      "material": "CumTroncoCanela",
+      "rgb": "a98059"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoRama",
-      "rgb": "72563c"
+      "material": "CumTroncoFalda",
+      "rgb": "765241"
     },
     {
       "kit": "Cumbres_Pinar",
-      "material": "CumPinoVerde",
-      "rgb": "82885e"
-    },
-    {
-      "kit": "Cumbres_Pinar",
-      "material": "CumPinoYema",
-      "rgb": "b4ac62"
+      "material": "CumTroncoSiena",
+      "rgb": "906348"
     },
     {
       "kit": "Cumbres_Puentes",

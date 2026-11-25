@@ -121,6 +121,13 @@ def banda_oct(p,wx,dz,y,h,corte,m):
     p.mesh(vs,[tuple(range(8)),tuple(range(15,7,-1))]+[(i,(i+1)%8,(i+1)%8+8,i+8) for i in range(8)],m)
     return cor
 
+def canecillo(p,x,y,z):
+    """Zapata curva del eave: testa labrada que recibe el vuelo y se ve desde el patio."""
+    perfil(p,[(x-.09,y+.14),(x+.09,y+.14),(x+.085,y-.07),(x+.058,y-.18),
+             (x-.055,y-.18),(x-.087,y-.07)],z-.09,z+.05,'TalMaderaParda')
+    tabla_entre(p,(x,y-.17,z+.05),(x,y+.085,z-.30),.104,.135,'TalMadera')
+    cubo(p,x,y+.092,z-.12,.20,.074,.43,'TalMaderaParda')
+
 def cubierta_torre(p):
     eave=9.21;rise=1.82;wx=3.125;dz=2.84
     cor=banda_oct(p,wx,dz,eave,.12,.62,'TalBajoTeja')
@@ -135,6 +142,54 @@ def cubierta_torre(p):
                 s0=(j+.018)/n;s1=(j+1-.018)/n
                 placa(p,[v(a,b,t0,s0,.048),v(a,b,t0,s1,.048),v(a,b,t1-.011,s1,.020),v(a,b,t1-.011,s0,.020)],TEJA[(13*i+7*banda+3*j)%len(TEJA)],.047)
         rama(p,[v(a,b,.015,0,.044),v(a,b,1,0,.042)],.063,'TalTejaCanto',7)
+
+def hoja_de_hiedra(p, base, radio, lado, giro, mat):
+    """Limbo lobulado desplegado sobre la piedra; el envés sobresale entre juntas."""
+    borde=((0,0),(-.55,.20),(-.41,-.07),(-.93,-.34),(-.36,-.42),
+           (0,-1.12),(.39,-.49),(.85,-.38),(.42,-.12),(.58,.13))
+    x,y,z=base
+    def punto(u,v,prof):
+        u*=lado
+        return (x+radio*(u*math.cos(giro)-v*math.sin(giro)),
+                y+radio*(v*math.cos(giro)+u*math.sin(giro)),z+radio*prof)
+    n=len(borde)
+    vertices=[punto(u,v,-.19+.12*abs(u)) for u,v in borde]
+    vertices.extend((punto(0,-.33,-.48),punto(0,-.32,.035)))
+    caras=[(i,(i+1)%n,n) for i in range(n)]+[((i+1)%n,i,n+1) for i in range(n)]
+    p.mesh(vertices,caras,mat)
+
+
+def hiedra_de_la_torre(p):
+    rng=random.Random(1237)
+    for giro,ancho,plano,ramales in ((0,4.75,-2.275,6),(90,4.55,-2.375,3),
+                                     (180,4.75,-2.275,2),(270,4.55,-2.375,3)):
+        p.push(yaw=giro)
+        # Un cordón en la junta de la imposta alimenta los vástagos que caen por las esquinas.
+        rama(p,[(u*ancho,5.74+.045*math.cos(u*6),plano-.28) for u in (-.48,-.25,0,.28,.48)],
+             .037,'TalSarmiento',6)
+        for j in range(ramales):
+            lado=-1 if j%2==0 else 1
+            x=lado*ancho*rng.uniform(.21,.45)
+            largo=rng.uniform(.72,2.18)+(0.86 if j in (0,3) else 0)
+            curva=rng.uniform(0,math.tau)
+            def apoyo(t):
+                hueco=max(0,1-5*t)
+                return (x+.17*math.sin(5*t+curva),5.77-largo*t,
+                        plano-.16-.16*hueco-.02*math.sin(12*t+curva))
+            rama(p,[apoyo(t/5) for t in range(6)],.023,'TalSarmiento',5)
+            pasos=round(largo/.235)
+            for k in range(pasos):
+                t=(k+.28)/pasos
+                xx,yy,zz=apoyo(t)
+                signo=1 if k%2 else -1
+                xx+=signo*.035
+                hoja_de_hiedra(p,(xx,yy,zz),rng.uniform(.135,.235)*(1-.25*t),
+                               signo,signo*rng.uniform(.35,.98),rng.choice(FOLLAJE))
+                if k%4==0 and t<.52:
+                    hoja_de_hiedra(p,(xx-signo*.11,yy+.03,zz+.017),.16,-signo,-signo*.7,'TalHoja')
+                    gema(p,(xx,yy-.11,zz-.065),(.050,.044,.045),'TalFlorOro')
+        p.pop()
+
 
 def torre():
     p=piece('Torre_De_Nara');an=4.75;fo=4.55;corn=5.66
@@ -164,17 +219,31 @@ def torre():
     for i in range(4):
         p.push(yaw=i*90); w=an if i%2==0 else fo; z=-(fo if i%2==0 else an)*.5
         muro_arco(p,w,5.925,9.17,1.0,7.62,.39,z)
-        cubo(p,0,9.06,z,w+.12,.17,.51,'TalMoldura');p.pop()
+        cubo(p,0,9.06,z,w+.12,.17,.51,'TalMoldura')
+        for i_c in range(7):
+            # Debajo de cada faldón una cornisa separa el barro cocido de la cal.
+            xx=(i_c-3)*(w-.54)/6
+            canecillo(p,xx,9.07,z-.22)
+        if i==2:
+            # Las contraventanas de la cara de barlovento protegen el yugo. Sus palas
+            # dejan pasar luz real entre hiladas y dan profundidad al campanario.
+            for j in range(11):
+                yy=6.08+j*.20
+                r=1.0 if yy<7.62 else math.sqrt(max(0,1-(yy-7.62)**2))
+                p.push(0,yy,z+.10)
+                for k in range(2):
+                    mitad=r-.048
+                    if mitad<=.08:continue
+                    xx=(k-.5)*r
+                    v=[(xx+dx*.5*mitad,du+.22*dz,dz) for dx,du,dz in
+                       ((-1,0,-.10),(1,0,-.10),(1,.10,-.10),(-1,.10,-.10),
+                        (-1,0,.10),(1,0,.10),(1,.10,.10),(-1,.10,.10))]
+                    p.mesh(v,[(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],"TalMaderaSombra")
+                p.pop()
+        p.pop()
     banda_oct(p,2.56,2.46,9.1,.16,.23,'TalCalLuz')
     cubierta_torre(p)
-    # Las guirnaldas nacen de las esquinas húmedas, no cortan la luz de la campana.
-    rng=random.Random(1237)
-    for i,(x,z) in enumerate(((-1.62,-2.47),(1.62,-2.47),(2.52,.8),(-2.48,-.8))):
-        pts=[(x,5.85,z),(x+.10,5.45,z+.06),(x-.10,4.98,z+.04),(x+.03,4.63,z+.08)]
-        rama(p,pts,.033,'TalSarmiento',5)
-        for j in range(13):
-            y=rng.uniform(4.58,5.77);hoja(p,x+rng.uniform(-.12,.10),y,z,.28+rng.random()*.11,rng.random()*6.28,rng.choice(FOLLAJE))
-            if j%4==0: gema(p,(x+.15*rng.uniform(-1,1),y,z-.04),(.07,.07,.06),'TalFlorOro')
+    hiedra_de_la_torre(p)
     return p
 
 def tejas_dos_aguas(p,w,d,y,pico,semilla,filas=5):
@@ -245,12 +314,25 @@ def portico():
         rama(p,[(xx,y0,z0),(xx+.03,y0-.23,z0-.09),(xx+.04,y0-final,z0-.10)],.024,'TalSarmiento',5)
         for j in range(3):
             hoja(p,xx+.055*j,y0-.10*j,z0,.28+rng.random()*.13,rng.uniform(0,math.tau),rng.choice(FOLLAJE))
+        # Un racimo de glicinia es grueso en la base y acaba en dos o tres flores colgantes.
+        # La distribución deja claros entre los racimos para ver la celosía y la entrada.
         if i%6!=3:
-            # Racimos cónicos; tres pétalos facetados por segmento conservan su lectura a escala de juego.
-            for j in range(4):
-                rr=.109*(1-.15*j);gema(p,(xx+.04*math.sin(j),y0-.15-.16*j,z0-.16),(rr*1.18,.13,rr),('TalVioleta','TalLila')[(j+i)%2])
-                if j<2:
-                    gema(p,(xx-.053,y0-.09-.15*j,z0-.18),(rr,.065,rr*.66),'TalLila')
+            largo=rng.uniform(.58,1.10)
+            capas=rng.randint(4,6)
+            for j in range(capas):
+                t=j/(capas-1)
+                y=y0-.11-t*largo
+                tallo=(xx+math.sin(t*2+i)*.055,y,z0-.17-.055*t)
+                petalos=max(2,round(4-2*t))
+                for k in range(petalos):
+                    giro=i*.6+j*.82+k*math.tau/petalos
+                    r=.115*(1-.62*t)
+                    centro=(tallo[0]+r*math.cos(giro),y+.028*math.cos(giro),tallo[2]+r*math.sin(giro))
+                    px,py,pz=centro
+                    ala=r*.89;alto=.14*(1-.40*t)
+                    p.mesh([(px-ala,py+.02,pz),(px+ala,py+.02,pz),(px,py-alto,pz-r*.19),(px,py+.004,pz-r*.77)],
+                           [(0,1,3),(1,2,3),(2,0,3),(0,2,1)],
+                           'TalLila' if math.sin(giro)<-.30 else 'TalVioleta')
     for j in range(5):
         xx=-.64+(j%2)*.18;yy=.46+j*.37
         cubo(p,xx,yy,-1.368,.19+.08*(j%2),.11,.03,CAL[(j+2)%4])

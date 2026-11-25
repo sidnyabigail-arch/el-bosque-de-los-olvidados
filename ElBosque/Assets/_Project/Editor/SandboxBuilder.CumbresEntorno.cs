@@ -118,6 +118,18 @@ namespace ElBosque.EditorTools
                 // Se ve la cara de sillería y el risco sigue hasta el lecho bajo la cornisa.
                 float pared=terraza.cota-.70f + Mathf.Max(0,d-1f)*.48f;
                 altura=Mathf.Min(altura,pared);
+                // Los patios reposan en una cornisa natural. Dos hombros con salientes
+                // oblicuos descienden a la quebrada y dejan libre el plano de sus peldaños.
+                if(d<5.3f)
+                {
+                    float veta=CuRuido(p.x*.43f,p.z*.27f,9);
+                    float franja=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.25f,5.3f,d));
+                    float escarpe=terraza.cota-.65f-.29f*d
+                        -.66f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.9f+veta,1.48f+veta,d))
+                        -.60f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.7f+veta,3.13f+veta,d));
+                    escarpe=Mathf.Min(escarpe,suelo-.21f+Mathf.Max(0,hueco-.30f)*.65f);
+                    altura=Mathf.Lerp(altura,Mathf.Max(altura,escarpe),franja);
+                }
             }
             float distancia=999, ancho=0, agua=0;
             for(int i=1; i<plano.cauce.Length; i++)
@@ -146,16 +158,26 @@ namespace ElBosque.EditorTools
             altura=Mathf.Min(altura,agua-.68f+orilla*(1.12f+.63f*CuRuido(p.x*.27f,p.z*.24f,2)));
             // La senda de la gruta y la entrada son caminos de tierra firme. Su terraplén llega a los
             // cantos incluso en la curva que sale de cuadro; la garganta sigue libre por el centro.
-            foreach(var ruta in plano.rutas) {
-                if(ruta.id!="r14"&&ruta.id!="r01") continue;
-                for(int i=1;i<ruta.puntos.Length;i++) {
+            float bordeSenda=float.PositiveInfinity,rasante=0;
+            foreach(var ruta in plano.rutas)
+            {
+                if(ruta.id!="r14" && ruta.id!="r01") continue;
+                for(int i=1;i<ruta.puntos.Length;i++)
+                {
                     var a=ruta.puntos[i-1].mundo;var b=ruta.puntos[i].mundo;
-                    float borde=CuEje(p,a,b,out float t)-ruta.ancho*.5f;
-                    if(borde>4.8f) continue;
-                    float corona=Mathf.Lerp(a.y,b.y,t)-.075f;
-                    float vertiente=Mathf.Max(0,borde)*(.53f+.14f*CuRuido(p.x*.27f,p.z*.27f,7));
-                    if(distancia>ancho+.30f) altura=Mathf.Max(altura,corona-vertiente);
+                    float d=CuEje(p,a,b,out float t)-ruta.ancho*.5f;
+                    if(d>=bordeSenda)continue;
+                    bordeSenda=d;rasante=Mathf.Lerp(a.y,b.y,t);
                 }
+            }
+            if(bordeSenda<4f)
+            {
+                // La tierra que se ve bajo los pies forma parte de la montaña. Entre el ancho
+                // pisable y el talud quedan un arcén de cantos y una caída continua a la cota natural.
+                float transicion=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.34f,3.85f,bordeSenda));
+                float hombro=Mathf.Max(0,bordeSenda-.16f);
+                float bombeo=hombro*(.08f+.14f*CuRuido(p.x*.67f,p.z*.63f,8));
+                altura=Mathf.Lerp(rasante-.016f-bombeo,altura,transicion);
             }
             // La primera ménsula oeste sale a ras de la cuesta. La cavidad tiene el ancho real
             // del tablero y vuelve al terreno dentro de la roca maciza que recibe sus anclajes.
@@ -170,88 +192,7 @@ namespace ElBosque.EditorTools
                 float cota=tabla.mundo.y-tamano.y*.89f;
                 altura=Mathf.Lerp(altura,Mathf.Min(altura,cota),frente*lado*fondo);
             }
-            return altura;
-        }
-
-        static void CuMontes(Transform raiz)
-        {
-            var materiales=new[]{
-                CumbresMat("Roca azul lejana","73809b"), CumbresMat("Granito a contraluz","626578"),
-                CumbresMat("Lajas a la luz","9a969b"), CumbresMat("Nieve a la sombra","aeb9d2"),
-                CumbresMat("Nieve en la cresta","e0dce1"), CumbresMat("Nieve al sol","f5e9dd") };
-            // Los ventisqueros lejanos reciben las mismas pinceladas de la sierra,
-            // con un contraste menor donde interviene la distancia atmosférica.
-            var veta=AssetDatabase.LoadAssetAtPath<Texture2D>(CuDirectorioTexturas+"Vetas del risco.png");
-            var nievePintada=AssetDatabase.LoadAssetAtPath<Texture2D>(CuDirectorioTexturas+"Cal batida al sol.png");
-            for(int m=0;m<materiales.Length;m++) {
-                var tinta=materiales[m];
-                tinta.SetTexture("_BaseMap",m<3?veta:nievePintada);
-                tinta.SetFloat("_MapScale",.34f);
-                tinta.SetFloat("_LightWrap",.74f);
-                tinta.SetFloat("_ShadeSoftness",.17f);
-                tinta.SetColor("_ShadeColor",CumbresColor("bbc3d4"));
-                EditorUtility.SetDirty(tinta);
-            }
-            float[] u={-120,35,152,251,380,484,602,735,890,1020,1150,1290,1404,1510,1665};
-            float[] v={-79,-39,18,-32,46,-61,13,-89,-40,37,-77,-32,39,-36,-20};
-            for(int k=0;k<u.Length;k++)
-            {
-                var rng=new System.Random(k+328);
-                float z=94+((k*7)%4)*7;
-                float dz=z+88.692637f;
-                var cima=new Vector3(6.592819f+(u[k]-768f)*dz/3000f,35.631f-(v[k]+480f)*dz/3000f,z);
-                float alto=13+(float)rng.NextDouble()*8;
-                float ancho=14+(float)rng.NextDouble()*13;
-                var s=new CuSuperficie(materiales);
-                const int sectores=46, niveles=15;
-                var puntos=new Vector3[niveles,sectores];
-                float angBase=(float)rng.NextDouble()*6.28f;
-                float canal(float a,float t)
-                {
-                    float sinuoso=a+.26f*Mathf.Sin(a*2.0f+angBase)+.28f*t;
-                    return .52f+.27f*Mathf.Sin(sinuoso*5.0f+angBase)+.14f*Mathf.Sin(a*13.0f+2*t)+.07f*Mathf.Cos(a*18.0f-4*t);
-                }
-                for(int l=0;l<niveles;l++) {
-                    float t=.018f+1.045f*Mathf.Pow(l/(niveles-1f),1.23f);
-                    for(int i=0;i<sectores;i++) {
-                        float a=i*Mathf.PI*2/sectores;
-                        float roca=canal(a,t);
-                        float plegado=.64f+.45f*roca*roca;
-                        float ang=a+.15f*Mathf.Sin(t*3.5f+angBase)+.072f*t*Mathf.Cos(2*a);
-                        float radio=Mathf.Pow(t,.77f)*plegado*(1+.085f*Mathf.Sin(a*4+angBase));
-                        float muesca=.09f*Mathf.Sin(7*a+angBase+3*t)+.034f*Mathf.Cos(13*a-2*t);
-                        puntos[l,i]=cima+new Vector3(Mathf.Cos(ang)*radio*ancho-ancho*.145f*t,
-                            -alto*t*(1+muesca*Mathf.Sin(t*Mathf.PI)),Mathf.Sin(ang)*radio*ancho*.84f+ancho*.11f*t);
-                    }
-                }
-                var malla=new int[niveles,sectores];var norm=new List<Vector3>();
-                for(int l=0;l<niveles;l++)
-                    for(int i=0;i<sectores;i++) {
-                        Vector3 tangente=puntos[l,(i+1)%sectores]-puntos[l,(i+sectores-1)%sectores];
-                        Vector3 bajada=puntos[Math.Min(l+1,niveles-1),i]-(l>0?puntos[l-1,i]:cima);
-                        Vector3 normal=Vector3.Cross(tangente,bajada).normalized;
-                        if(normal.y<0)normal=-normal;
-                        malla[l,i]=s.Vertice(puntos[l,i]);norm.Add(normal);
-                    }
-                int remate=s.Vertice(cima);norm.Add(Vector3.up);
-                for(int i=0;i<sectores;i++) {
-                    int j=(i+1)%sectores;
-                    s.Cara(remate,malla[0,j],malla[0,i],5);
-                    for(int l=0;l<niveles-1;l++) {
-                        float a=(i+.53f)*Mathf.PI*2/sectores;
-                        float t=.018f+1.045f*Mathf.Pow((l+.47f)/(niveles-1),1.23f);
-                        float garganta=canal(a,t);
-                        var n=norm[malla[l,i]];
-                        float luz=(n.x*.50f+n.y*.75f-n.z*.20f)*.48f+.48f;
-                        float limite=.09f+garganta*.39f+.04f*Mathf.Sin(9*a+12*t+angBase);
-                        int roca=luz>.79f?2:luz>.50f?0:1;
-                        int nieve=luz>.80f?5:luz>.61f?4:3;
-                        s.Cara(malla[l,i],malla[l,j],malla[l+1,i],t<limite?nieve:roca);
-                        s.Cara(malla[l,j],malla[l+1,j],malla[l+1,i],t+.025f<limite?nieve:roca);
-                    }
-                }
-                s.Guarda(raiz,"Cumbres_Fondo_Cresta_"+(k+1).ToString("D2"),norm);
-            }
+            return CuCabeceraDelManantial(p,plano,altura);
         }
 
         static Material CuMaterialDeLadera()
@@ -265,11 +206,21 @@ namespace ElBosque.EditorTools
                 if(!textura) throw new InvalidOperationException("La ladera necesita la textura "+nombre);
                 return textura;
             }
-            var hierbas=Textura("Hierbas de la cornisa");
+            var datosDistancia=(TextureImporter)AssetImporter.GetAtPath(CuDirectorioTexturas+"Huella del camino.png");
+            if(datosDistancia.sRGBTexture || datosDistancia.wrapMode!=TextureWrapMode.Clamp)
+            {
+                datosDistancia.sRGBTexture=false;
+                datosDistancia.wrapMode=TextureWrapMode.Clamp;
+                datosDistancia.textureCompression=TextureImporterCompression.Uncompressed;
+                datosDistancia.SaveAndReimport();
+            }
+            var hierbas=Textura("Tomillo de la ladera");
             var vetas=Textura("Vetas del risco");
             var mat=AssetDatabase.LoadAssetAtPath<Material>(ruta);
             if(!mat){mat=new Material(shader);AssetDatabase.CreateAsset(mat,ruta);}
             else if(mat.shader!=shader)mat.shader=shader;
+            mat.SetTexture("_MapaSenda",Textura("Huella del camino"));
+            mat.SetTexture("_Grava",Textura("Grava y losas de la senda"));
             mat.SetTexture("_GrassMap",hierbas);mat.SetTexture("_StoneMap",vetas);
             mat.SetColor("_GrassTint",CumbresColor("c5b890"));
             mat.SetColor("_StoneTint",CumbresColor("a19faa"));
@@ -282,14 +233,14 @@ namespace ElBosque.EditorTools
         static void CuLaderas(Transform raiz,CumbresPlano plano)
         {
             Material material=CuMaterialDeLadera();
-            const int partesX=7,partesZ=9,n=12;
-            const float paso=1.42f;
+            const int partesX=7,partesZ=9,n=24;
+            const float paso=.71f;
             Vector3[,] mundo=new Vector3[partesX*n+1,partesZ*n+1];
             for(int i=0;i<mundo.GetLength(0);i++)
             for(int j=0;j<mundo.GetLength(1);j++)
             {
-                float x=-44f+i*paso+.42f*(CuRuido(i*.76f,j*.99f,41)-.5f);
-                float z=-35f+j*paso+.42f*(CuRuido(i*.91f,j*1.48f,24)-.5f);
+                float x=-44f+i*paso+.16f*(CuRuido(i*.76f,j*.99f,41)-.5f);
+                float z=-35f+j*paso+.16f*(CuRuido(i*.91f,j*1.48f,24)-.5f);
                 var p=new Vector3(x,0,z);p.y=CuSueloNatural(p,plano);mundo[i,j]=p;
             }
             CuBasamentoDeTerrazas(raiz,plano,mundo,material);
@@ -390,78 +341,12 @@ namespace ElBosque.EditorTools
             roca.Guarda(raiz,"Cumbres_Risco_Basamento_De_Terrazas");
         }
 
-        static Material CuAguaMaterial()
-        {
-            const string path="Assets/_Project/Materials/Cumbres/Río de la campanera.mat";
-            var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
-            if(!mat){
-                var shader=Shader.Find("ElBosque/Agua");
-                if(!shader) throw new InvalidOperationException("Falta el shader pintado del río de Valdara.");
-                mat=new Material(shader);
-                AssetDatabase.CreateAsset(mat,path);
-            }
-            mat.SetColor("_BaseColor",CumbresColor("678a92"));
-            mat.SetColor("_DeepColor",CumbresColor("3a637a"));
-            mat.SetColor("_DarkColor",CumbresColor("355564"));
-            mat.SetColor("_CrestColor",CumbresColor("96c1ce"));
-            mat.SetColor("_FoamColor",CumbresColor("d5e3e3"));
-            mat.SetFloat("_FlowSpeed",.29f);
-            mat.SetFloat("_CascadeSpeed",2.2f);
-            mat.SetFloat("_BankFoam",.11f);
-            mat.SetFloat("_Sparkle",.26f);
-            EditorUtility.SetDirty(mat);
-            return mat;
-        }
-
-        static void CuRio(Transform raiz,CumbresPlano plano)
-        {
-            var agua=CuAguaMaterial();
-            float distancia=0;
-            Vector3 Lado(int i)
-            {
-                for(int k=1;k<plano.cauce.Length;k++)
-                {
-                    int antes=Mathf.Max(0,i-k),despues=Mathf.Min(plano.cauce.Length-1,i+k);
-                    Vector3 delta=plano.cauce[despues].mundo-plano.cauce[antes].mundo;
-                    if(new Vector2(delta.x,delta.z).sqrMagnitude>.08f)
-                        return new Vector3(-delta.z,0,delta.x).normalized;
-                }
-                return Vector3.right;
-            }
-            for(int i=1;i<plano.cauce.Length;i++)
-            {
-                var a=plano.cauce[i-1];var b=plano.cauce[i];
-                Vector3 eje=b.mundo-a.mundo;
-                float longitud=eje.magnitude;
-                float caida=Mathf.Clamp01(-eje.normalized.y);
-                bool cascada=b.tipo=="caida";
-                var g=new CuSuperficie(agua);
-                const int divisiones=6;
-                for(int j=0;j<=1;j++) {
-                    var q=j==0?a:b;Vector3 lado=Lado(i-1+j);
-                    for(int k=0;k<=divisiones;k++) {
-                        float f=k/(float)divisiones-.5f;
-                        Vector3 punto=q.mundo+lado*(q.ancho*f);
-                        float y=.035f*(1-4*f*f)*(cascada?.4f:1);
-                        punto.y+=y;
-                        g.Vertice(punto,new Vector2(distancia+j*longitud,f),new Vector4(q.ancho,q.ancho,caida,1));
-                    }
-                }
-                for(int k=0;k<divisiones;k++) {
-                    int a0=k,b0=divisiones+1+k;
-                    g.Cara(a0,a0+1,b0);g.Cara(a0+1,b0+1,b0);
-                }
-                g.Guarda(raiz,(cascada?"Cumbres_Cascada_":"Cumbres_Cauce_")+i.ToString("D2"));
-                distancia+=longitud;
-            }
-        }
-
         static void CumbresEntorno(Transform mundo,CumbresPlano plano)
         {
             var sierra=Group("Sierras y laderas",mundo);
-            CuMontes(sierra);
+            CuMontesNevados(sierra);
             CuLaderas(sierra,plano);
-            CuRio(Group("Río de las cinco caídas",mundo),plano);
+            CuRioDeDeshielo(Group("Río de las cinco caídas",mundo),plano);
         }
     }
 }

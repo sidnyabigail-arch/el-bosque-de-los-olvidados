@@ -19,8 +19,9 @@ def guardar(ruta, contenido):
     ruta.write_text(json.dumps(contenido, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
 
 
-muestras = constantes("cumbres_muestras.py", "COLORES")
-naturaleza = muestras | constantes("cumbres_naturaleza.py", "PALETA")
+arbolado = constantes("cumbres_arbolado.py", "PIGMENTOS")
+muestras = constantes("cumbres_muestras.py", "COLORES") | {k:v for k,v in arbolado.items() if "Hoja" not in k}
+naturaleza = muestras | arbolado | constantes("cumbres_naturaleza.py", "PALETA")
 for kit, colores in (("Cumbres_Muestras", muestras), ("Cumbres_Naturaleza", naturaleza)):
     guardar(carpeta / (kit + ".json"), {k: "#" + v for k, v in colores.items()})
 pigmentos = []
