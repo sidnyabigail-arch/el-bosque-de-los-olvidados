@@ -28,17 +28,13 @@ def cart(px,py,h):
 
 
 class Marco:
-    def __init__(self,sitio,izq,der,fondo):
-        px,py,h=sitio;a=cart(*izq,h);b=cart(*der,h);c=cart(*fondo,h);o=cart(px,py,h)
-        self.u=(b[0]-a[0],b[2]-a[2])
-        profundidad=(c[0]-b[0],c[2]-b[2])
-        mano=1 if self.u[0]*profundidad[1]-self.u[1]*profundidad[0]>0 else -1
-        factor=mano*math.hypot(*profundidad)/math.hypot(*self.u)
-        self.v=(-self.u[1]*factor,self.u[0]*factor)
-        # El escorzo proporciona el centro, el largo, el fondo y el giro. La
-        # trama del tapete, las cuatro patas y la sillería se construyen a escuadra.
-        self.a=(a[0]-o[0]+.5*(profundidad[0]-self.v[0]),
-                a[2]-o[2]+.5*(profundidad[1]-self.v[1]))
+    """Frente a −z, ancho en x y apoyo en el centro físico de la pieza."""
+    def __init__(self, cota, izquierda, derecha, fondo_m, centro_u=.5):
+        a,b=cart(*izquierda,cota),cart(*derecha,cota)
+        ancho=math.hypot(b[0]-a[0],b[2]-a[2])
+        self.u=(ancho,0.0)
+        self.v=(0.0,fondo_m)
+        self.a=(-ancho*centro_u,-fondo_m*.5)
     def pos(self,u,h,v):return (self.a[0]+u*self.u[0]+v*self.v[0],h,self.a[1]+u*self.u[1]+v*self.v[1])
     def cajon(self,p,u0,u1,h0,h1,v0,v1,mat):
         pts=[self.pos(u,h,v) for h in [h0,h1] for u,v in [(u0,v0),(u1,v0),(u1,v1),(u0,v1)]]
@@ -50,11 +46,17 @@ class Marco:
             a=xs[(i-1)%n] if cerrado else xs[max(0,i-1)];b=xs[(i+1)%n] if cerrado else xs[min(n-1,i+1)]
             dx,dz=b[0]-a[0],b[2]-a[2];l=math.hypot(dx,dz) or 1
             verts.extend([(x-dz/l*ancho,y,z+dx/l*ancho),(x+dz/l*ancho,y,z-dx/l*ancho)])
-        # Cara de arriba; el sentido queda uniforme incluso si los ejes originales están invertidos.
-        caras=[]
+        # Pasamanería en relieve. Una banda cerrada tiene cara, reverso y
+        # dos cantos: el FBX conserva el derecho aun al cambiar de base.
+        nvert=len(verts);base=[(x,y-.004,z) for x,y,z in verts];caras=[]
         for i in range(n if cerrado else n-1):
-            j=(i+1)%n;inds=[2*i,2*j,2*j+1,2*i+1];a,b,c=(verts[k] for k in inds[:3]);ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);caras.append(inds if ny>0 else inds[::-1])
-        p.mesh(verts,caras,mat,recalc=False)
+            j=(i+1)%n;a,b,c,d=2*i,2*j,2*j+1,2*i+1
+            caras.extend(((a,b,c,d),(a+nvert,d+nvert,c+nvert,b+nvert),
+                          (a,a+nvert,b+nvert,b),(d,c,c+nvert,d+nvert)))
+        if not cerrado:
+            for k in (0,2*n-2):caras.append((k,k+1,k+1+nvert,k+nvert))
+        p.mesh(verts+base,caras,mat)
+
 
 
 def asiento(p,m,altura,mesa):
@@ -73,7 +75,8 @@ def asiento(p,m,altura,mesa):
 
 
 def mesa():
-    p=piece('Mesa_De_Comedor');m=Marco((634,798,0),(609,812),(697,785),(672,773));asiento(p,m,.63,True)
+    p=piece('Mesa_De_Comedor');m=Marco(0,(609,812),(697,785),.80);asiento(p,m,.73,True)
+    p.push(dy=.10)
     x,_,z=m.pos(.57,0,.52)
     # Farol de sobremesa. La luz queda dentro de las cuatro caras, bajo un sombrero perforado.
     def anillo(y,d):return [(x+u*d,y,z+v*d) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
@@ -88,35 +91,63 @@ def mesa():
         xx,_,zz=m.pos(u,0,v)
         p.lathe([(.029,.64),(.043,.654),(.047,.698),(.037,.700),(.034,.684)],'SBAb_Lino',center=(xx,0,zz),segments=9)
     m.cajon(p,.13,.22,.631,.641,.28,.48,'SBAb_Lino')
+    p.pop()
 
 
 def banco():
-    p=piece('Banco_De_Comedor');m=Marco((680,819,0),(651,820),(725,797),(717,792));asiento(p,m,.33,False)
+    p=piece('Banco_De_Comedor');m=Marco(0,(651,820),(725,797),.36);asiento(p,m,.40,False)
 
 
 def alfombra():
-    p=piece('Alfombra_Del_Mercado');m=Marco((703,816,.015),(679,847),(784,822),(710,781));rng=random.Random(166)
+    p=piece('Alfombra_Del_Mercado');m=Marco(.015,(679,847),(784,822),2.10);rng=random.Random(166)
     m.cajon(p,0,1,0,.016,0,1,'SBAb_Urdimbre');m.cajon(p,.014,.986,.016,.020,.015,.985,'SBAb_Estofado')
-    for margin,radius in [(.035,.018),(.065,.008)]:
-        m.trazo(p,[(margin,margin),(1-margin,margin),(1-margin,1-margin),(margin,1-margin)],radius,.022,'SBAb_Cenefa',True)
-    for u in [.18,.37,.60,.81]:
-        for v,s in [(.18,1),(.82,-1)]:
-            contour=[(u-.046,v),(u-.024,v+.040*s),(u+.007,v+.064*s),(u+.04,v+.02*s),(u+.003,v-.014*s),(u-.007,v+.010*s)]
-            m.trazo(p,contour,.009,.024,'SBAb_Cenefa')
-    for axis in [-1,1]:
-        pts=[]
-        for i in range(29):
-            u=.17+.66*i/28;v=.50+axis*.095*math.sin(3.6*math.pi*i/28);pts.append((u,v))
-        m.trazo(p,pts,.011,.025,'SBAb_Cenefa')
-    for u in [.24,.39,.61,.76]:m.trazo(p,[(u,.5),(u+.026,.46),(u+.053,.5),(u+.027,.54)],.008,.026,'SBAb_Lino',True)
-    # Orillo fino en el lado corto, dispuesto sobre la piedra y separado de la jugabilidad.
-    for j in range(22):
-        v=.02+j*.045;orig=m.pos(.004,.013,v);tip=m.pos(-rng.uniform(.008,.025),.004,v+.004)
-        tubo(p,[orig,tip],[.010,.003],'SBAb_Estofado',1,3)
+    # La cenefa del recorte es un doble cordón cobrizo con una línea
+    # interior más fina. Su pie queda cosido al paño y el relieve asciende
+    # entre 5 y 11 mm sobre él. Las intersecciones van a distinta cota.
+    for margin,radius,h,mat in ((.024,.021,.026,'SBAb_Cenefa'),(.065,.014,.026,'SBAb_Cenefa'),
+                                (.078,.006,.028,'SBAb_Lino')):
+        m.trazo(p,[(margin,margin),(1-margin,margin),(1-margin,1-margin),(margin,1-margin)],
+                radius,h,mat,True)
+    # Friso de rombos y puntos espaciados en el vivo, también en los lados
+    # cortos que quedan libres cuando se arriman dos bancos al tablero.
+    for lado in range(4):
+        count=13 if lado%2==0 else 10
+        def orilla(t,d):
+            return ((t,d),(1-d,t),(1-t,1-d),(d,1-t))[lado]
+        for i in range(1,count):
+            u=i/count;ww=.010 if lado%2==0 else .013
+            pts=[orilla(u-ww,.046),orilla(u,.035),orilla(u+ww,.046),orilla(u,.057)]
+            m.trazo(p,pts,.006,.029,'SBAb_Lino' if i%3==0 else 'SBAb_Cenefa',True)
+    # Roseta central y lazos contrapuestos, compuestos con puntadas curvas
+    # y remates bífidos como en el bordado viejo de la imagen.
+    for j in range(6):
+        a=j*math.tau/6
+        def flor(t,r):
+            return .50+math.cos(a+t)*r*.72,.50+math.sin(a+t)*r
+        perfil=[flor(0,.039),flor(-.27,.095),flor(-.22,.15),flor(0,.188),
+                flor(.22,.15),flor(.27,.095),flor(0,.039)]
+        m.trazo(p,perfil,.012,.032,'SBAb_Cenefa')
+    for sx in (-1,1):
+        for sz in (-1,1):
+            traza=[(.09,.05),(.135,.095),(.208,.105),(.275,.065),(.339,.021),
+                   (.380,.027),(.396,.064),(.376,.09),(.352,.072)]
+            m.trazo(p,[(.50+sx*u,.50+sz*v) for u,v in traza],.012,.029,'SBAb_Cenefa')
+            traza=[(.204,.103),(.247,.157),(.275,.223),(.32,.269),(.359,.266),
+                   (.368,.239),(.355,.216),(.335,.227)]
+            m.trazo(p,[(.50+sx*u,.50+sz*v) for u,v in traza],.010,.031,'SBAb_Lino')
+        relleno=[(.50+sx*.305,.5),(.50+sx*.327,.481),(.50+sx*.350,.5),(.50+sx*.327,.519)]
+        m.trazo(p,relleno,.008,.031,'SBAb_Cenefa',True)
+    for side in (-1,1):
+        for j in range(24):
+            v=.027+j*.041;u=0 if side==-1 else 1
+            base=m.pos(u,.015,v);ext=u+side*rng.uniform(.023,.031)
+            final=m.pos(ext,.001,v+rng.uniform(-.007,.007))
+            tubo(p,[base,m.pos(u+.012*side,.010,v+.002),final],
+                 [.010,.009,.003],'SBAb_Cenefa' if j%4 else 'SBAb_Lino',1,5)
 
 
 def barril():
-    p=piece('Barril_Aduelado');p.push(scale=.84);rng=random.Random(165);cx,cz=0,.05
+    p=piece('Barril_Aduelado');p.push(scale=.84);rng=random.Random(165);cx,cz=0,0
     h=1.04;perfil=[(.33,.025),(.37,.095),(.42,.31),(.44,.57),(.414,.82),(.355,1.00),(.340,h)]
     # Duela individual curvada en cinco estaciones y con cara interior en la boca, que queda abierta.
     for j in range(20):
@@ -136,8 +167,53 @@ def barril():
     p.pop()
 
 
-def arco(nombre,pivote,a,b,c,alto,coronado):
-    p=piece(nombre);m=Marco(pivote,a,b,c);rng=random.Random(326 if coronado else 212)
+def cajon_mercancias():
+    """Cajón de un solo bulto de abasto. Las duelas y el fondo cierran el volumen."""
+    p=piece('Cajon_De_Mercancias')
+    ancho,fondo,altura=.46,.44,.39
+    hx,hz=ancho*.5,fondo*.5
+    claro,medio,oscuro='SBAb_DuelaMiel','SBAb_Tabla','SBAb_Roble'
+    # Los paneles van encajados entre las cuatro cantoneras, que son los apoyos.
+    for sx in (-1,1):
+        for sz in (-1,1):
+            bloque(p,(sx*(hx-.021),altura/2,sz*(hz-.021)),(.042,altura,.042),medio,.004)
+    for j in range(4):
+        x=-.182+(j+.5)*.091
+        tabla(p,(x,-.179),(x,.179),.091,.022,oscuro,.023,23+j,.002)
+        tabla(p,(x,-.181),(x,.181),.091,.021,(medio,claro,medio,'SBAb_DuelaOcre')[j],.343,65+j,.002)
+    for lado in range(4):
+        lateral=lado%2==1; signo=1 if lado in (1,2) else -1
+        medio_lado=(hz if lateral else hx)-.042
+        largo=medio_lado*2
+        def xyz(u,y,dist):
+            return ((hx+dist)*signo,y,u) if lateral else (u,y,(hz+dist)*signo)
+        def duela(u,y,dist,w,h,esp,mat,bisel=.003):
+            bloque(p,xyz(u,y,dist),(esp,h,w) if lateral else (w,h,esp),mat,bisel)
+        def tirante(a,b):
+            dx,dy=b[0]-a[0],b[1]-a[1];largo=math.hypot(dx,dy)
+            ox=-dy*.014/largo;oy=dx*.014/largo
+            perfil=[(a[0]+ox,a[1]+oy),(b[0]+ox,b[1]+oy),
+                    (b[0]-ox,b[1]-oy),(a[0]-ox,a[1]-oy)]
+            vertices=[xyz(u,y,dist) for dist in (-.015,-.005) for u,y in perfil]
+            p.mesh(vertices,[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],'SBAb_DuelaMiel')
+        for fila in range(3):
+            mat=('SBAb_DuelaOcre','SBAb_DuelaOscura','SBAb_Tabla')[(fila+lado)%3]
+            duela(0,.074+(fila+.5)*.080,-.027,largo,.078,.025,mat)
+        duela(0,.061,-.012,largo,.065,.025,oscuro)
+        duela(0,.348,-.009,largo,.074,.028,medio)
+        end=medio_lado-.012
+        tirante((-end,.095),(end,.309))
+        if not lateral:
+            # Dos medias diagonales en la misma cara, ajustadas a la primera.
+            tirante((-end,.309),(-.016,.214))
+            tirante((.016,.193),(end,.095))
+        for u in (-medio_lado+.014,medio_lado-.014):
+            for y in (.061,.349):
+                tubo(p,[xyz(u,y,.002),xyz(u,y,.006)],[.006,.005],'SBAb_Forja',1,5)
+
+
+def arco(nombre,a,b,fondo,alto,coronado):
+    p=piece(nombre);m=Marco(.55,a,b,fondo,.5 if coronado else .396);rng=random.Random(326 if coronado else 212)
     ancho=math.hypot(*m.u);d=math.hypot(*m.v)
     # Dos jambas que llevan el arco sin una base de piedra atravesando el paso.
     pie=alto*.49; radios=[.38,.52]; curva=alto*.39; sillar=['SBAb_Sillar','SBAb_SillarPardo','SBAb_Dovela']
@@ -166,7 +242,19 @@ def arco(nombre,pivote,a,b,c,alto,coronado):
         for j in range(6):
             for i in range(2 if j<3 else 1):
                 l=-.236+i*.125;m.cajon(p,l,l+.118,j*.30+.011,(j+1)*.30,0,.83,rng.choice(sillar))
-        for j in range(3):m.cajon(p,-.243,-.11,1.80+j*.24,2.02+j*.24,.04,.74,rng.choice(sillar))
+        for j in range(2):
+            y=1.80+j*.153
+            m.cajon(p,-.241,-.112,y+.006,y+.150,.04,.74,rng.choice(sillar))
+        # Piedra inferior más ancha y canto astillado con liquen sobre la testa.
+        m.cajon(p,-.227,-.145,2.103,2.113,.12,.47,'SBAb_Liquen')
+        # Cada soportal está arruinado por los cuatro costados: verdín en las
+        # juntas posteriores y mordidas de piedra en el costado del paño roto.
+        for k in range(5):
+            m.cajon(p,-.239,-.228,.16+k*.28,.21+k*.28,.13,.42,'SBAb_LiquenSeco')
+    for j in range(5):
+        for u in (.056,.945):
+            m.cajon(p,u-.044,u+.048,j*pie/5+.037,j*pie/5+.06,1.002,1.011,
+                    rng.choice(('SBAb_SillarPardo','SBAb_Liquen')))
     # Líquen que sigue las fracturas y remates de las jambas; pequeños triángulos de hoja sobre el canto.
     for j in range(38 if coronado else 27):
         a0=rng.uniform(.05,3.10);u=.5+(.485+rng.uniform(-.017,.017))*math.cos(a0);h=pie+(curva+.245)*math.sin(a0)
@@ -182,7 +270,7 @@ def arco(nombre,pivote,a,b,c,alto,coronado):
         m.cajon(p,u-.014,u+.009,y,y+.043,-.017,0,'SBAb_Liquen')
 
 
-mesa();banco();alfombra();barril()
-arco('Arco_Roto_A',(333,565,.55),(297,562),(387,557),(383,546),1.85,False)
-arco('Arco_Roto_B',(134,503,.55),(77,501),(184,491),(179,480),1.85,True)
+mesa();banco();alfombra();barril();cajon_mercancias()
+arco('Arco_Roto_A',(297,562),(387,557),.65,1.85,False)
+arco('Arco_Roto_B',(77,501),(184,491),.69,1.85,True)
 termina('Abasto del Subbosque',view='sur',fondo=(.135,.11,.19))

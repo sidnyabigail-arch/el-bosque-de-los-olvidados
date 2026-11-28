@@ -1,0 +1,256 @@
+pieza	x	z	h	giro	sx	sy	sz	terraza
+Alfombra_Del_Mercado	-5.6873	-14.4082	0.015	-38.757	1.0	1.0	1.0
+Archivo_De_Piedra	-7.7838	13.7781	2.7	-16.437	1.0	1.0	1.0
+Arco_Roto_A	-13.0292	-1.9352	0.55	34.557	1.0	1.0	1.0
+Arco_Roto_B	-17.1446	1.5433	0.456	-37.196	1.4784582	1.3152694	1.0
+Arcon_De_Viveres	0.2288	10.4844	1.4	-22.3	1.0	1.0	1.0
+Armilar_Del_Lector	8.3247	-3.8579	6.41	-9.597	1.0	1.0	1.0
+Banco_De_Comedor	-5.1631	-14.7416	0.0	-36.042	1.0	1.0	1.0
+Barril_Aduelado	-6.9327	-12.2861	0.0	0.0	1.0	1.0	1.0
+Candela_De_Escritorio	5.3835	-7.6167	3.16	0.0	1.0	1.0	1.0
+Casa_De_La_Fotografia	-14.7012	7.3983	1.415	35.623	1.0	0.76682	1.0
+Casa_De_Teja	-12.0994	10.8583	1.367	17.361	1.0	0.67247	1.0
+Casa_Del_Mercado	-5.3922	-9.8688	0.0	-18.5	1.0	1.0	1.0
+Casa_Eco_A	-10.2803	0.6241	0.41	38.639	1.0	0.71032	1.0
+Casa_Eco_A	-17.6343	7.4846	0.43	21.292	1.0	0.61651	1.0
+Casa_Eco_B	-4.6312	18.4763	2.37	70.115	1.0	1.0	1.0
+Casa_Eco_B	-18.5621	4.6181	0.55	0	1.0	1.0	1.0
+Casa_Eco_B	-10.5638	7.7524	1.4	-40.096	1.0	1.0	1.0
+CascadaEscalonada_A	-2.6532	13.4445	-0.02	0.0	0.53	0.53	0.53
+CascadaEscalonada_A	7.1969	-11.1927	-2.1	28.0	1.0	1.0	1.0
+Estandarte_Del_Arbol	2.1102	-6.6453	5.0131	54.635	1.0	1.0	1.0
+Estandarte_Del_Arbol	-7.161	11.859	6.587	-18.969	1.0	1.0	1.0
+Estandarte_Del_Arbol	-8.6117	6.7104	1.5606	-39.784	1.0	1.0	1.0
+Estandarte_Del_Arbol	4.847	-12.366	2.071	39.076	1.0	1.0	1.0
+Estandarte_Del_Arbol	-2.178	-3.968	1.645	-9.924	1.0	1.0	1.0
+FarolPiedra_A	-12.782	-17.387	0.0	0.0	1.0	1.0	1.0
+FarolPiedra_A	-9.648	-17.19	0.0	0.0	1.0	1.0	1.0
+FarolPiedra_A	-2.1232	-16.7142	0.0	0.0	1.0	1.0	1.0
+FarolPiedra_A	6.1407	-13.5241	0.0	0.0	1.0	1.0	1.0
+FarolPiedra_A	2.3391	-10.7758	0.01	0.0	1.0	1.0	1.0
+FarolPiedra_A	-4.9635	-5.6967	0.002	0.0	1.0	1.0	1.0
+FarolPiedra_A	-3.1779	-3.0201	1.4	0.0	1.0	1.0	1.0
+FarolPiedra_A	-1.555	5.8037	1.4	0.0	1.0	1.0	1.0
+FarolPiedra_A	-6.2375	7.6905	1.4	0.0	1.0	1.0	1.0
+FarolPiedra_A	-7.796	12.9858	2.7	0.0	1.0	1.0	1.0
+FarolPiedra_A	-2.6485	14.3265	3.6	0.0	1.0	1.0	1.0
+FarolPiedra_A	9.8055	12.8429	3.6	0.0	1.0	1.0	1.0
+FarolPiedra_A	12.5618	13.1374	3.6	0.0	1.0	1.0	1.0
+Farol_Colgante	-13.9843	-15.6536	2.38	0.0	1.0	1.0	1.0
+Farol_De_Muro	-7.9843	11.9192	3.921	0.0	1.0	1.0	1.0
+Farol_De_Muro	-4.7081	13.766	4.532	72.0	1.0	1.0	1.0
+Farol_De_Muro	-3.215	13.5148	4.809	-29.0	1.0	1.0	1.0
+Fuente_Del_Manantial	-1.5978	-13.1299	0.0	-9.341	1.0	1.0	1.0
+Hiedra_De_Cornisa	-1.0369	-17.7179	0.035	-4.416	0.80079895	0.80079895	0.80079895
+Hiedra_De_Cornisa	-0.4387	-6.2078	0.035	170.826	0.79659295	0.79659295	0.79659295
+Hiedra_De_Cornisa	-11.1294	-9.9822	0.035	91.497	0.92443776	0.92443776	0.92443776
+Hiedra_De_Cornisa	-7.2928	-3.3251	0.035	170.779	0.9391184	0.9391184	0.9391184
+Hiedra_De_Cornisa	-9.256	-5.426	0.166	132.761	0.9391184	0.9391184	0.9391184
+Hiedra_De_Cornisa	1.2256	-5.8294	1.435	-13.895	0.80160004	0.80160004	0.80160004
+Hiedra_De_Cornisa	-5.024	0.2834	1.435	99.227	0.7906595	0.7906595	0.7906595
+Hiedra_De_Cornisa	8.0137	13.5943	3.635	103.777	0.9459863	0.9459863	0.9459863
+Hiedra_De_Cornisa	8.3091	14.373	3.635	113.777	0.909109	0.909109	0.909109
+Hiedra_De_Cornisa	-5.0323	9.4445	2.735	-2.816	0.83243614	0.83243614	0.83243614
+Hiedra_De_Cornisa	-9.4129	11.1327	2.735	87.329	0.9005776	0.9005776	0.9005776
+Hiedra_De_Cornisa	-11.2948	3.9003	1.435	-59.56	0.9057738	0.9057738	0.9057738
+Hiedra_De_Cornisa	-14.4321	5.9972	0.585	-133.849	0.87639374	0.87639374	0.87639374
+Hiedra_De_Cornisa	-10.9769	-3.2131	0.585	-25.266	0.93815774	0.93815774	0.93815774
+Hiedra_De_Cornisa	-8.2946	0.0518	0.585	-65.842	0.80422485	0.80422485	0.80422485
+Lector_Del_Archivo	7.6264	-6.1243	2.4	-33.563	1.0	1.0	1.0
+Mata_De_Estrellas	-13.11	-21.36	-0.026	42.975	0.96135765	0.96135765	0.96135765
+Mata_De_Estrellas	-12.706	-21.884	-0.019	48.975	0.88123345	0.88123345	0.88123345
+Mata_De_Estrellas	-2.5016	-18.9648	0.035	-43.804	0.78580886	0.78580886	0.78580886
+Mata_De_Estrellas	-0.404	-17.563	0.035	-7.416	0.82433844	0.82433844	0.82433844
+Mata_De_Estrellas	5.6348	-14.4	0.035	-47.937	0.90587085	0.90587085	0.90587085
+Mata_De_Estrellas	-11.1916	-11.3166	0.035	112.497	0.8431569	0.8431569	0.8431569
+Mata_De_Estrellas	-11.0724	-10.7305	0.035	103.497	0.80352503	0.80352503	0.80352503
+Mata_De_Estrellas	2.0601	-6.8808	0.035	-146.967	0.89038813	0.89038813	0.89038813
+Mata_De_Estrellas	-6.848	-4.458	-0.0135	124.666	0.81573063	0.81573063	0.81573063
+Mata_De_Estrellas	1.7554	-5.6646	1.435	-43.053	0.7724198	0.7724198	0.7724198
+Mata_De_Estrellas	-1.8428	-3.6548	1.435	2.427	0.7870883	0.7870883	0.7870883
+Mata_De_Estrellas	-4.721	0.8697	1.435	92.227	0.8351065	0.8351065	0.8351065
+Mata_De_Estrellas	-1.992	3.975	1.4078	-171.262	0.9297616	0.9297616	0.9297616
+Mata_De_Estrellas	5.4246	7.8179	1.435	-43.847	0.8435634	0.8435634	0.8435634
+Mata_De_Estrellas	11.4	11.015	3.592	-17.128	0.8211228	0.8211228	0.8211228
+Mata_De_Estrellas	11.957	11.097	3.567	-21.128	0.8707468	0.8707468	0.8707468
+Mata_De_Estrellas	8.2623	13.0473	3.635	76.585	0.7966304	0.7966304	0.7966304
+Mata_De_Estrellas	0.5382	6.8445	1.435	49.219	0.96386194	0.96386194	0.96386194
+Mata_De_Estrellas	-5.88	9.4323	2.735	-10.816	0.91215783	0.91215783	0.91215783
+Mata_De_Estrellas	-6.6439	9.2302	2.735	-16.816	0.9694842	0.9694842	0.9694842
+Mata_De_Estrellas	-11.927	3.4745	1.435	-59.56	0.9107162	0.9107162	0.9107162
+Mata_De_Estrellas	-15.2254	6.7452	0.585	-127.849	0.8510659	0.8510659	0.8510659
+Mata_De_Estrellas	-12.2105	-2.984	0.585	23.75	0.9456057	0.9456057	0.9456057
+Mata_De_Estrellas	-9.625	1.354	0.5347	-66.842	0.83570784	0.83570784	0.83570784
+Mata_De_Estrellas	-17.287	-0.041	0.513	73.883	0.9594684	0.9594684	0.9594684
+Mesa_De_Comedor	-6.0458	-14.1074	0.0	-35.894	1.0	1.0	1.0
+Mesa_De_La_Emulsion	-12.3037	5.7918	1.4	-26.53	1.0	1.0	1.0
+Mesa_De_Pergaminos	4.5441	-7.755	2.4	9.85	1.0	1.0	1.0
+Mesa_De_Registros	5.9537	10.4805	1.4	-12.3	1.0	0.74149406	0.73732
+Mordaza_De_Nara	-4.4126	13.0477	3.6	-27.649	1.0	1.0	1.0
+Orden_De_Retencion	-4.67	11.9954	2.712	0.0	1.0	1.0	1.0
+Pedestal_De_Lectura_A	7.3566	-6.892	2.4	-16.0	1.0	1.0	1.0
+Pedestal_De_Lectura_B	8.8603	-6.0101	2.4	-3.0	1.0	1.0	1.0
+Pedestal_De_Lectura_C	10.1391	-7.5593	2.4	19.0	1.0	1.0	1.0
+Porton_De_Raices	11.5007	15.3775	3.6	0.0	1.0	1.0	1.0
+Pozo_De_Acceso	-16.0303	-16.0797	0.0	-38.0	1.0	1.0	1.0
+Puente_De_Dos_Ojos	-8.6383	8.7823	-3.96	-19.881	1.0	1.0	1.0
+Puente_De_Dos_Ojos_Oriental	-4.0249	7.1462	-3.96	51.177	1.0	1.0	1.0
+Puente_De_La_Cascada	7.8396	-11.1057	-3.96	24.39	1.0	1.0	1.0
+Puesto_De_Frutas	-9.0409	-11.8284	0.0	-26.572	1.0	1.0	1.0
+RaizBlanca_A	-9.5986	16.5092	26.2	0.0	1.0	1.0	1.0
+RaizBlanca_A	13.2475	25.1119	25.8	12.0	1.0	1.0	1.0
+RaizBlanca_B	-10.5691	-5.7013	-0.24	0.0	1.0	1.0	1.0
+RaizBlanca_B	-1.0203	-16.5791	-3.89	24.0	1.0	1.0	1.0
+RaizBlanca_B	13.0647	-3.1577	-1.04	-25.0	1.0	1.0	1.0
+RaizBlanca_C	6.2306	21.229	26.1	0.0	1.0	1.0	1.0
+Refugio_Oriental	2.7455	11.0544	1.4	-3.346	1.0	1.0	1.0
+Relieve_Despedida	-5.7283	11.9787	2.7	13.0	1.0	1.0	1.0
+Relieve_Evacuacion	-8.753	10.8895	2.7	-9.0	1.0	1.0	1.0
+Relieve_Reparacion	-6.6034	11.7031	2.7	1.0	1.0	1.0	1.0
+RocaCavernosa_A	-20.1249	0.4188	-3.1317	-48.0	1.0	1.0	1.0
+RocaCavernosa_A	-16.1571	-4.9776	-3.6717	14.0	1.0	1.0	1.0
+RocaCavernosa_A	-11.1642	-2.2247	-3.5717	-111.0	1.0	1.0	1.0
+RocaCavernosa_A	-1.7481	-7.4917	-3.8517	-141.0	1.0	1.0	1.0
+RocaCavernosa_A	-0.2306	-7.2322	-3.6917	-14.0	1.0	1.0	1.0
+RocaCavernosa_A	1.0187	-7.9079	-4.0117	4.0	1.0	1.0	1.0
+RocaCavernosa_A	-2.6545	8.6878	-3.0017	-74.0	1.0	1.0	1.0
+RocaCavernosa_A	5.4554	7.684	-2.6717	-165.0	1.0	1.0	1.0
+RocaCavernosa_A	5.1709	13.8691	-1.5217	65.0	1.0	1.0	1.0
+RocaCavernosa_A	-16.1538	-20.7693	-3.5717	141.0	1.0	1.0	1.0
+RocaCavernosa_A	7.0511	-13.9137	-5.1217	2.0	1.0	1.0	1.0
+RocaCavernosa_A	11.0293	-12.3921	-4.3817	-38.0	1.0	1.0	1.0
+RocaCavernosa_A	-20.2529	13.8558	3.41	55.0	1.0	1.0	1.0
+RocaCavernosa_A	-20.7639	8.5495	2.01	-127.0	1.0	1.0	1.0
+RocaCavernosa_A	-18.8471	-13.2357	-0.29	-83.0	1.0	1.0	1.0
+RocaCavernosa_A	16.7546	-6.4343	0.31	-139.0	1.0	1.0	1.0
+RocaCavernosa_A	10.5617	-18.3381	-1.79	-41.0	1.0	1.0	1.0
+RocaCavernosa_A	2.4641	14.4746	2.01	-127.0	1.0	1.0	1.0
+RocaCavernosa_A	5.5049	19.898	3.41	-139.0	1.0	1.0	1.0
+RocaCavernosa_A	-4.3649	23.0085	3.61	78.0	1.0	1.0	1.0
+SetaBioluminiscente_A	-12.965	-20.794	0.0	0.0	1.0	1.0	1.0
+SetaBioluminiscente_A	-17.8497	-0.3118	0.522	113.0	0.54915947	0.54915947	0.54915947
+SetaBioluminiscente_A	-16.8859	-1.1003	0.522	-136.0	0.39995757	0.39995757	0.39995757
+SetaBioluminiscente_A	-14.221	-20.281	0.0	172.0	0.3599871	0.3599871	0.3599871
+SetaBioluminiscente_A	-13.488	-21.032	-0.045	136.0	0.5331142	0.5331142	0.5331142
+SetaBioluminiscente_A	-16.404	-4.581	-0.187	119.0	0.52265763	0.52265763	0.52265763
+SetaBioluminiscente_A	-16.1711	-5.0559	-0.187	-20.0	0.39026624	0.39026624	0.39026624
+SetaBioluminiscente_A	-1.486	-10.942	0.0	44.0	0.5073879	0.5073879	0.5073879
+SetaBioluminiscente_A	-2.6767	-10.4672	0.0	14.0	0.5897827	0.5897827	0.5897827
+SetaBioluminiscente_A	0.4274	-8.3478	0.0	18.0	0.505284	0.505284	0.505284
+SetaBioluminiscente_A	1.0812	-8.9094	0.0	-156.0	0.42230344	0.42230344	0.42230344
+SetaBioluminiscente_A	2.9	1.162	1.392	154.0	0.45998517	0.45998517	0.45998517
+SetaBioluminiscente_A	2.219	0.8496	1.392	-11.0	0.5409964	0.5409964	0.5409964
+SetaBioluminiscente_A	-2.0091	4.2074	1.4	81.0	0.3469994	0.3469994	0.3469994
+SetaBioluminiscente_A	-1.8458	4.3338	1.4	155.0	0.57413805	0.57413805	0.57413805
+SetaBioluminiscente_A	-8.7343	1.4533	0.55	-174.0	0.5043976	0.5043976	0.5043976
+SetaBioluminiscente_A	-8.6761	1.7027	0.55	-177.0	0.35367608	0.35367608	0.35367608
+SetaBioluminiscente_A	12.573	11.27	3.586	-124.0	0.3497774	0.3497774	0.3497774
+SetaBioluminiscente_A	12.3455	11.9015	3.586	-37.0	0.45793125	0.45793125	0.45793125
+SetaBioluminiscente_A	11.1603	-9.4216	1.4	-162.0	0.5565406	0.5565406	0.5565406
+SetaBioluminiscente_A	11.3517	-9.5767	1.4	114.0	0.4569957	0.4569957	0.4569957
+SetaBioluminiscente_A	11.2532	-16.6691	0.0	-101.0	0.3619509	0.3619509	0.3619509
+SetaBioluminiscente_A	11.129	-16.0341	0.0	48.0	0.41717315	0.41717315	0.41717315
+SetaBioluminiscente_A	-7.664	-4.695	0.004	16.0	0.5310402	0.5310402	0.5310402
+SetaBioluminiscente_A	-7.2151	-3.9764	0.004	-75.0	0.31600988	0.31600988	0.31600988
+SetaBioluminiscente_B	10.1945	-12.2708	-0.8	0.0	1.0	1.0	1.0
+SetaBioluminiscente_B	-16.936	-0.425	0.522	114.0	0.30531257	0.30531257	0.30531257
+SetaBioluminiscente_B	-17.1009	-0.9321	0.522	6.0	0.37391052	0.37391052	0.37391052
+SetaBioluminiscente_B	-14.1284	-19.8351	0.0	120.0	0.57361835	0.57361835	0.57361835
+SetaBioluminiscente_B	-12.843	-21.505	0.0	144.0	0.4321488	0.4321488	0.4321488
+SetaBioluminiscente_B	-15.8261	-5.1085	-0.187	-133.0	0.5223687	0.5223687	0.5223687
+SetaBioluminiscente_B	-15.8473	-5.1085	-0.187	-81.0	0.44906068	0.44906068	0.44906068
+SetaBioluminiscente_B	-3.2971	-10.0687	0.0	16.0	0.4106786	0.4106786	0.4106786
+SetaBioluminiscente_B	-2.7155	-10.0187	0.0	-114.0	0.37988174	0.37988174	0.37988174
+SetaBioluminiscente_B	0.6398	-8.9603	0.0	-137.0	0.4909799	0.4909799	0.4909799
+SetaBioluminiscente_B	0.6655	-8.8077	0.0	-176.0	0.4141547	0.4141547	0.4141547
+SetaBioluminiscente_B	2.7287	0.5385	1.392	-132.0	0.5304378	0.5304378	0.5304378
+SetaBioluminiscente_B	2.2302	0.1669	1.392	0.0	0.4027087	0.4027087	0.4027087
+SetaBioluminiscente_B	-2.047	4.778	1.4	-73.0	0.34981048	0.34981048	0.34981048
+SetaBioluminiscente_B	-1.9352	4.5239	1.4	62.0	0.4330403	0.4330403	0.4330403
+SetaBioluminiscente_B	-9.132	1.2154	0.55	127.0	0.4811231	0.4811231	0.4811231
+SetaBioluminiscente_B	-8.9824	1.4533	0.55	-177.0	0.46324822	0.46324822	0.46324822
+SetaBioluminiscente_B	12.4389	11.6202	3.586	-101.0	0.45075896	0.45075896	0.45075896
+SetaBioluminiscente_B	12.1009	11.8311	3.586	-92.0	0.3523583	0.3523583	0.3523583
+SetaBioluminiscente_B	11.4767	-9.5767	1.4	143.0	0.37243217	0.37243217	0.37243217
+SetaBioluminiscente_B	11.0263	-9.8859	1.4	-151.0	0.42863974	0.42863974	0.42863974
+SetaBioluminiscente_B	11.3616	-16.0797	0.0	126.0	0.41485864	0.41485864	0.41485864
+SetaBioluminiscente_B	10.8783	-16.6691	0.0	148.0	0.35093638	0.35093638	0.35093638
+SetaBioluminiscente_B	-7.3087	-4.3643	0.004	125.0	0.43695265	0.43695265	0.43695265
+SetaBioluminiscente_B	-7.7743	-4.1429	0.004	-91.0	0.5882624	0.5882624	0.5882624
+Soporte_De_Rescate	2.1217	9.087	1.41	0.0	1.0	1.0	1.0
+Taller_De_Nara	-3.7966	15.1445	3.6	9.564	1.0	1.0	1.0
+Toldo_De_Verduras	-9.5426	-10.2917	0.0	-29.668	1.0	1.0	1.0
+Musgo_De_Las_Juntas	-3.1212	-13.9493	0.0	28.0	0.93	0.93	0.93	Plaza del abasto
+Musgo_De_Las_Juntas	-2.6202	-14.3717	0.0	63.0	0.74	0.74	0.74	Plaza del abasto
+Musgo_De_Las_Juntas	-0.1501	-13.6188	0.0	-13.0	0.81	0.81	0.81	Plaza del abasto
+Musgo_De_Las_Juntas	0.7607	-13.5715	0.0	45.0	0.6	0.6	0.6	Plaza del abasto
+Musgo_De_Las_Juntas	-3.3204	-12.1347	0.0	31.0	0.7	0.7	0.7	Plaza del abasto
+Musgo_De_Las_Juntas	-7.6691	-12.9049	0.0	51.0	0.51	0.51	0.51	Plaza del abasto
+Musgo_De_Las_Juntas	-10.298	-13.5241	0.0	-23.0	0.78	0.78	0.78	Plaza del abasto
+Musgo_De_Las_Juntas	-3.0716	-17.253	0.0	16.0	0.8	0.8	0.8	Plaza del abasto
+Musgo_De_Las_Juntas	2.8907	-14.2312	0.0	57.0	0.71	0.71	0.71	Plaza del abasto
+Mata_De_Estrellas	-3.2998	-11.9892	0.0	-33.0	0.85	0.85	0.85	Plaza del abasto
+Mata_De_Estrellas	0.1675	-12.3764	0.0	5.0	0.91	0.91	0.91	Plaza del abasto
+Mata_De_Estrellas	1.7347	-13.4767	0.0	14.0	0.52	0.52	0.52	Plaza del abasto
+Mata_De_Estrellas	-10.2043	-13.3817	0.0	-46.0	0.68	0.68	0.68	Plaza del abasto
+Mata_De_Estrellas	2.7838	-13.9493	0.0	19.0	0.64	0.64	0.64	Plaza del abasto
+Musgo_De_Las_Juntas	-13.9982	-18.3169	0.0	14.0	0.75	0.75	0.75	Desembarco del pozo
+Musgo_De_Las_Juntas	-11.7973	-20.8996	0.0	62.0	0.81	0.81	0.81	Desembarco del pozo
+Musgo_De_Las_Juntas	-8.7255	-20.0507	0.0	-18.0	0.78	0.78	0.78	Desembarco del pozo
+Mata_De_Estrellas	-13.9741	-18.1409	0.0	-36.0	0.65	0.65	0.65	Desembarco del pozo
+Mata_De_Estrellas	-8.6734	-19.9223	0.0	14.0	0.64	0.64	0.64	Desembarco del pozo
+Musgo_De_Las_Juntas	-2.4819	-0.4141	1.4	-29.0	0.79	0.79	0.79	Calle del mosaico
+Musgo_De_Las_Juntas	-2.5514	-0.8258	1.4	44.0	0.56	0.56	0.56	Calle del mosaico
+Musgo_De_Las_Juntas	2.5114	1.3173	1.4	-19.0	0.71	0.71	0.71	Calle del mosaico
+Musgo_De_Las_Juntas	0.1589	2.7824	1.4	42.0	0.53	0.53	0.53	Calle del mosaico
+Mata_De_Estrellas	-2.6148	-0.296	1.4	33.0	0.75	0.75	0.75	Calle del mosaico
+Mata_De_Estrellas	2.5841	1.4383	1.4	27.0	0.61	0.61	0.61	Calle del mosaico
+Musgo_De_Las_Juntas	5.631	-10.0483	2.4	16.0	0.76	0.76	0.76	Andén de los registros
+Musgo_De_Las_Juntas	7.3265	-9.3655	2.4	-33.0	0.62	0.62	0.62	Andén de los registros
+Musgo_De_Las_Juntas	11.8369	-7.8707	2.4	30.0	0.68	0.68	0.68	Andén de los registros
+Mata_De_Estrellas	5.4825	-9.7865	2.4	-11.0	0.58	0.58	0.58	Andén de los registros
+Musgo_De_Las_Juntas	0.1853	9.5583	1.4	40.0	0.68	0.68	0.68	Patio del refugio oriental
+Musgo_De_Las_Juntas	3.4268	8.0207	1.4	-21.0	0.72	0.72	0.72	Patio del refugio oriental
+Musgo_De_Las_Juntas	6.1743	9.6934	1.4	-12.0	0.58	0.58	0.58	Patio del refugio oriental
+Mata_De_Estrellas	3.3119	8.0869	1.4	11.0	0.46	0.46	0.46	Patio del refugio oriental
+Musgo_De_Las_Juntas	-15.5318	4.7828	1.4	-34.0	0.84	0.84	0.84	Calle de las dos casas
+Musgo_De_Las_Juntas	-13.35	5.2914	1.4	30.0	0.6	0.6	0.6	Calle de las dos casas
+Musgo_De_Las_Juntas	-11.3881	7.6246	1.4	16.0	0.68	0.68	0.68	Calle de las dos casas
+Mata_De_Estrellas	-15.5936	4.9731	1.4	11.0	0.58	0.58	0.58	Calle de las dos casas
+Musgo_De_Las_Juntas	-17.2188	-0.4622	0.55	28.0	0.83	0.83	0.83	Patio de las copias
+Musgo_De_Las_Juntas	-14.8712	-0.8673	0.55	5.0	0.78	0.78	0.78	Patio de las copias
+Musgo_De_Las_Juntas	-12.5812	-1.2701	0.55	-18.0	0.77	0.77	0.77	Patio de las copias
+Musgo_De_Las_Juntas	-9.2107	0.2376	0.55	9.0	0.84	0.84	0.84	Patio de las copias
+Musgo_De_Las_Juntas	-17.0952	2.742	0.55	64.0	0.74	0.74	0.74	Patio de las copias
+Musgo_De_Las_Juntas	-10.4552	3.3512	0.55	-29.0	0.68	0.68	0.68	Patio de las copias
+Musgo_De_Las_Juntas	-16.0619	3.9656	0.55	38.0	0.78	0.78	0.78	Patio de las copias
+Mata_De_Estrellas	-17.2412	-0.2297	0.55	26.0	0.64	0.64	0.64	Patio de las copias
+Mata_De_Estrellas	-9.1953	0.4136	0.55	-5.0	0.75	0.75	0.75	Patio de las copias
+Mata_De_Estrellas	-16.0548	4.1509	0.55	21.0	0.61	0.61	0.61	Patio de las copias
+Musgo_De_Las_Juntas	-9.1857	11.6943	2.7	-46.0	0.67	0.67	0.67	Archivo de las primeras órdenes
+Musgo_De_Las_Juntas	-4.9477	13.2032	2.7	-15.0	0.63	0.63	0.63	Archivo de las primeras órdenes
+Mata_De_Estrellas	-4.8263	13.2757	2.7	22.0	0.55	0.55	0.55	Archivo de las primeras órdenes
+Musgo_De_Las_Juntas	8.5439	13.2112	3.6	32.0	0.8	0.8	0.8	Umbral del Corazón Blanco
+Musgo_De_Las_Juntas	12.8121	12.0388	3.6	-37.0	0.74	0.74	0.74	Umbral del Corazón Blanco
+Musgo_De_Las_Juntas	12.0985	13.1374	3.6	46.0	0.58	0.58	0.58	Umbral del Corazón Blanco
+Mata_De_Estrellas	12.7214	12.3303	3.6	-10.0	0.79	0.79	0.79	Umbral del Corazón Blanco
+Mata_De_Estrellas	-3.5044	-12.1347	0.0	-23.0	0.97	0.97	0.97	Plaza del abasto
+Mata_De_Estrellas	-3.1968	-11.6486	0.0	40.0	0.84	0.84	0.84	Plaza del abasto
+Mata_De_Estrellas	-0.0097	-12.1347	0.0	-11.0	0.91	0.91	0.91	Plaza del abasto
+Mata_De_Estrellas	0.2411	-11.9407	0.0	64.0	0.85	0.85	0.85	Plaza del abasto
+Mata_De_Estrellas	-0.2345	-12.1347	0.0	39.0	0.72	0.72	0.72	Plaza del abasto
+Mata_De_Estrellas	2.946	-13.5241	0.0	38.0	0.7	0.7	0.7	Plaza del abasto
+Mata_De_Estrellas	-17.0238	-0.1715	0.55	50.0	0.69	0.69	0.69	Patio de las copias
+Mata_De_Estrellas	-15.8169	3.7807	0.55	52.0	0.57	0.57	0.57	Patio de las copias
+Mata_De_Estrellas	-9.3082	-0.1132	0.55	9.0	0.74	0.74	0.74	Patio de las copias
+Mata_De_Estrellas	-13.6313	-1.442	0.55	20.0	0.65	0.65	0.65	Patio de las copias
+Mata_De_Estrellas	-12.655	-1.1552	0.55	45.0	0.57	0.57	0.57	Patio de las copias
+Mata_De_Estrellas	-2.75	-0.5909	1.4	-19.0	0.76	0.76	0.76	Calle del mosaico
+Mata_De_Estrellas	2.3962	1.2569	1.4	-7.0	0.65	0.65	0.65	Calle del mosaico
+Mata_De_Estrellas	12.9728	12.1844	3.6	48.0	0.77	0.77	0.77	Umbral del Corazón Blanco
+Mata_De_Estrellas	8.716	12.9164	3.6	-10.0	0.76	0.76	0.76	Umbral del Corazón Blanco
+Cajon_De_Mercancias	1.3196	-13.7607	0.0	30.8	1.0	1.0	1.0	Plaza del abasto
+Cajon_De_Mercancias	0.8851	-13.4767	0.0	26.0	0.95	0.95	0.95	Plaza del abasto
+Cajon_De_Mercancias	-8.5262	-12.2798	0.0	-18.0	0.9	0.9	0.9	Plaza del abasto
+Cajon_De_Mercancias	0.6655	9.6934	1.4	-10.0	0.88	0.88	0.88	Patio del refugio oriental
+RocaCavernosa_A	13.5400	17.3300	3.5800	-130	0.4000	0.5400	0.2100	Umbral del Corazón Blanco

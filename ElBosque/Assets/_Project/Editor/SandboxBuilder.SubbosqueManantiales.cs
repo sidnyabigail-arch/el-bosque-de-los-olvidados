@@ -114,7 +114,8 @@ namespace ElBosque.EditorTools
             var banks=new List<Vector3>(mesh.vertexCount);
             var downstream=new List<Vector2>(mesh.vertexCount);
             var channelSize=new List<Vector3>(mesh.vertexCount);
-            foreach(var vertex in mesh.vertices)
+            // Las claves son los puntos de construcción, anteriores al centrado del pivote de agua.
+            foreach(var vertex in water.WorldVertices)
             {
                 var s=sections[vertex];
                 banks.Add(new Vector3(s.bank,s.distance,1));

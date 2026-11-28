@@ -1,0 +1,60 @@
+# vuelta de Assets/_Project/Scenes/Subbosque.unity · 2026-11-24 16:20 · huella mínima 2.5 m
+pieza	guid	fileid	huella	alto	objeto	vistas	camara
+Alfombra_Del_Mercado	e0571b21183dfd51d89585913206c666	8493202641547977054	3.27	0.03	Mundo/Edificios, memorias y soportes/Alfombra_Del_Mercado	n,e,s,o	n:0.6 e:2.0 s:2.0 o:2.0
+Archivo_De_Piedra	d8376d3d4e5ac31d881bd4c80b2059b4	1039682111899214913	5.63	4.38	Mundo/Edificios, memorias y soportes/Archivo_De_Piedra	n,e,s,o	n:6.0 e:3.6 s:6.0 o:6.0
+Arco_Roto_A	e0571b21183dfd51d89585913206c666	221515680200622384	2.51	2.11	Mundo/Edificios, memorias y soportes/Arco_Roto_A	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Arco_Roto_B	e0571b21183dfd51d89585913206c666	1611639327708801059	3.52	2.85	Mundo/Edificios, memorias y soportes/Arco_Roto_B	n,e,s,o	n:3.2 e:3.2 s:3.2 o:1.9
+Arcon_De_Viveres	d0086f9a6010a85f8871018585235c6f	-7918798721461569951	1.70	0.77	Mundo/Edificios, memorias y soportes/Arcon_De_Viveres	-	-
+Armilar_Del_Lector	d0086f9a6010a85f8871018585235c6f	-3898456000111047878	4.09	2.55	Mundo/Edificios, memorias y soportes/Armilar_Del_Lector	n,e,s,o	n:1.2 e:2.1 s:2.6 o:1.6
+Banco_De_Comedor	e0571b21183dfd51d89585913206c666	5677719202425905909	1.68	0.40	Mundo/Edificios, memorias y soportes/Banco_De_Comedor	-	-
+Barril_Aduelado	e0571b21183dfd51d89585913206c666	3508213829435717374	0.74	0.75	Mundo/Edificios, memorias y soportes/Barril_Aduelado	-	-
+Cajon_De_Mercancias	e0571b21183dfd51d89585913206c666	-2550276956265619537	0.64	0.39	Mundo/Terrazas y calles/Plaza del abasto/Cajon_De_Mercancias	-	-
+Candela_De_Escritorio	0a650542cd3405c0e8c3f057027cdcdf	-9156135050228502883	0.30	0.68	Mundo/Edificios, memorias y soportes/Candela_De_Escritorio	-	-
+Casa_De_La_Fotografia	d8376d3d4e5ac31d881bd4c80b2059b4	-1455371952042729622	5.16	3.91	Mundo/Edificios, memorias y soportes/Casa_De_La_Fotografia	n,e,s,o	n:5.1 e:2.3 s:5.1 o:2.3
+Casa_De_Teja	d8376d3d4e5ac31d881bd4c80b2059b4	-7329282761143352649	4.37	3.54	Mundo/Edificios, memorias y soportes/Casa_De_Teja	n,e,s,o	n:4.4 e:4.4 s:2.7 o:4.4
+Casa_Del_Mercado	d0086f9a6010a85f8871018585235c6f	1288031014166832344	5.63	5.27	Mundo/Edificios, memorias y soportes/Casa_Del_Mercado	n,e,s,o	n:4.5 e:7.6 s:7.6 o:2.3
+Casa_Eco_A	d8376d3d4e5ac31d881bd4c80b2059b4	-1967780431426766606	3.52	1.94	Mundo/Edificios, memorias y soportes/Casa_Eco_A	n,e,s,o	n:2.0 e:2.1 s:2.0 o:2.1
+Casa_Eco_B	d8376d3d4e5ac31d881bd4c80b2059b4	6116035975421063590	3.56	2.39	Mundo/Edificios, memorias y soportes/Casa_Eco_B	n,e,s,o	n:2.3 e:2.3 s:2.3 o:2.3
+CascadaEscalonada_A	5623e2be73c990e49aa69769ccdd1f94	-5279213859670733218	4.62	2.99	Mundo/Raíces, peñas y luz del subsuelo/CascadaEscalonada_A	n,e:tapada,s:tapada,o	n:3.4 e:4.3* s:1.0* o:4.3
+Estandarte_Del_Arbol	8f5716ccfe76a6516b78d3c151fdd1ee	4098489930676624762	0.87	1.45	Mundo/Edificios, memorias y soportes/Estandarte_Del_Arbol	-	-
+Farol_Colgante	d8376d3d4e5ac31d881bd4c80b2059b4	5295655592544195359	0.68	1.06	Mundo/Edificios, memorias y soportes/Farol_Colgante	-	-
+Farol_De_Muro	0a650542cd3405c0e8c3f057027cdcdf	-6734254865941959734	0.65	0.84	Mundo/Edificios, memorias y soportes/Farol_De_Muro	-	-
+FarolPiedra_A	5623e2be73c990e49aa69769ccdd1f94	4717163025068257930	0.54	1.58	Mundo/Lámparas de la ciudad archivada/FarolPiedra_A	-	-
+Fuente_Del_Manantial	6ef546a74c7a85848a180a827ac0dcd3	-961112198716536026	4.34	1.73	Mundo/Canales del archivo/Fuente_Del_Manantial	n,e,s,o	n:2.4 e:2.6 s:2.4 o:2.6
+Hiedra_De_Cornisa	45a5fbb2249c89f188cfebefde1eddd1	4440218209155427322	1.21	0.77	Mundo/Hiedra en las juntas y flor del subsuelo/Hiedra_De_Cornisa (1)	-	-
+Lector_Del_Archivo	d0086f9a6010a85f8871018585235c6f	-5136784968747206879	13.45	4.97	Mundo/Edificios, memorias y soportes/Lector_Del_Archivo	n,e,s,o	n:8.1 e:2.4 s:8.1 o:8.0
+Mata_De_Estrellas	45a5fbb2249c89f188cfebefde1eddd1	-2263766380037498793	0.82	0.44	Mundo/Hiedra en las juntas y flor del subsuelo/Mata_De_Estrellas	-	-
+Mesa_De_Comedor	e0571b21183dfd51d89585913206c666	-7079019550509993601	2.21	1.28	Mundo/Edificios, memorias y soportes/Mesa_De_Comedor	-	-
+Mesa_De_La_Emulsion	8f5716ccfe76a6516b78d3c151fdd1ee	7828612446844454867	1.60	1.23	Mundo/Edificios, memorias y soportes/Mesa_De_La_Emulsion	-	-
+Mesa_De_Pergaminos	d0086f9a6010a85f8871018585235c6f	-8436393149273896051	2.43	1.04	Mundo/Edificios, memorias y soportes/Mesa_De_Pergaminos	-	-
+Mesa_De_Registros	d0086f9a6010a85f8871018585235c6f	813933811255405664	2.42	1.42	Mundo/Edificios, memorias y soportes/Mesa_De_Registros	-	-
+Mordaza_De_Nara	8f5716ccfe76a6516b78d3c151fdd1ee	-7290466997144846383	1.34	0.87	Mundo/Edificios, memorias y soportes/Mordaza_De_Nara	-	-
+Murete_De_Jamba	6ef546a74c7a85848a180a827ac0dcd3	-2448872037733052069	1.07	0.64	Mundo/Terrazas y calles/Umbral del Corazón Blanco/Muretes del portón/Murete_De_Jamba	-	-
+Musgo_De_Las_Juntas	45a5fbb2249c89f188cfebefde1eddd1	8232524789326958026	0.82	0.08	Mundo/Terrazas y calles/Plaza del abasto/Musgo_De_Las_Juntas	-	-
+Orden_De_Retencion	773f07feb2b68d52f85bf317a39d5a23	-7227917289279373130	0.84	1.09	Mundo/Edificios, memorias y soportes/Orden_De_Retencion	-	-
+Pasamanos_Con_Barrotes	6ef546a74c7a85848a180a827ac0dcd3	-1582583217028150729	1.30	0.37	Mundo/Terrazas y calles/Puente de los estandartes/Pretiles y balaustres/Pasamanos_Con_Barrotes	-	-
+Pedestal_De_Lectura_A	d0086f9a6010a85f8871018585235c6f	4459155799343396890	1.04	1.20	Mundo/Edificios, memorias y soportes/Pedestal_De_Lectura_A	-	-
+Pedestal_De_Lectura_B	d0086f9a6010a85f8871018585235c6f	2763024857075880863	0.91	1.20	Mundo/Edificios, memorias y soportes/Pedestal_De_Lectura_B	-	-
+Pedestal_De_Lectura_C	d0086f9a6010a85f8871018585235c6f	7829092576606126477	1.07	1.20	Mundo/Edificios, memorias y soportes/Pedestal_De_Lectura_C	-	-
+Pilar_De_Pretil	6ef546a74c7a85848a180a827ac0dcd3	-5701736345150230721	0.28	0.68	Mundo/Terrazas y calles/Andén de los registros/Pretiles y balaustres/Pilar_De_Pretil	-	-
+Porton_De_Raices	d0086f9a6010a85f8871018585235c6f	-6216622389636022764	6.22	3.70	Mundo/Edificios, memorias y soportes/Porton_De_Raices	n,e,s,o	n:4.7 e:4.7 s:4.7 o:1.4
+Pozo_De_Acceso	d8376d3d4e5ac31d881bd4c80b2059b4	2655326474697755347	6.42	3.57	Mundo/Edificios, memorias y soportes/Pozo_De_Acceso	n,e,s,o	n:4.5 e:4.5 s:4.5 o:1.3
+Pretil_De_Canteria	6ef546a74c7a85848a180a827ac0dcd3	-1487626651678299161	1.35	0.15	Mundo/Terrazas y calles/Puente de los estandartes/Pretiles y balaustres/Pretil_De_Canteria	-	-
+Puente_De_Dos_Ojos	6ef546a74c7a85848a180a827ac0dcd3	4836691465332460440	4.62	5.37	Mundo/Terrazas y calles/Puente de los estandartes/Puente_De_Dos_Ojos	n:tapada,e:tapada,s,o:tapada	n:2.3* e:2.3* s:4.7 o:6.2*
+Puente_De_Dos_Ojos_Oriental	6ef546a74c7a85848a180a827ac0dcd3	6301342690532744483	5.31	5.37	Mundo/Terrazas y calles/Puente de los estandartes/Puente_De_Dos_Ojos_Oriental	n:tapada,e,s,o	n:4.7* e:2.3 s:2.3 o:2.3
+Puente_De_La_Cascada	6ef546a74c7a85848a180a827ac0dcd3	8450400695772557100	4.63	6.36	Mundo/Terrazas y calles/Andén de los registros/Puente_De_La_Cascada	n,e:tapada,s,o:tapada	n:7.1 e:14.3* s:2.7 o:11.1*
+Puesto_De_Frutas	d0086f9a6010a85f8871018585235c6f	-8040785533047889269	2.16	0.82	Mundo/Edificios, memorias y soportes/Puesto_De_Frutas	-	-
+RaizBlanca_A	5623e2be73c990e49aa69769ccdd1f94	9019678173803636320	18.18	24.93	Mundo/Raíces, peñas y luz del subsuelo/RaizBlanca_A	n:tapada,e:tapada,s:tapada,o:tapada	n:8.7* e:8.9* s:4.9* o:14.3*
+RaizBlanca_B	5623e2be73c990e49aa69769ccdd1f94	6534079624111945413	10.19	4.31	Mundo/Raíces, peñas y luz del subsuelo/RaizBlanca_B	n:tapada,e,s,o	n:15.6* e:1.8 s:7.5 o:3.7
+RaizBlanca_C	5623e2be73c990e49aa69769ccdd1f94	-6257312729033084901	12.58	24.88	Mundo/Raíces, peñas y luz del subsuelo/RaizBlanca_C	n:tapada,e:tapada,s:tapada,o	n:5.3* e:8.9* s:14.3* o:7.1
+Refugio_Oriental	d0086f9a6010a85f8871018585235c6f	-1164847669153702171	4.30	3.95	Mundo/Edificios, memorias y soportes/Refugio_Oriental	n,e,s,o	n:2.3 e:2.3 s:5.2 o:3.1
+Relieve_Despedida	8f5716ccfe76a6516b78d3c151fdd1ee	-3758077330988188389	1.20	1.05	Mundo/Edificios, memorias y soportes/Relieve_Despedida	-	-
+Relieve_Evacuacion	8f5716ccfe76a6516b78d3c151fdd1ee	-1592496591252708331	1.19	1.05	Mundo/Edificios, memorias y soportes/Relieve_Evacuacion	-	-
+Relieve_Reparacion	8f5716ccfe76a6516b78d3c151fdd1ee	7241946458535535823	1.14	1.05	Mundo/Edificios, memorias y soportes/Relieve_Reparacion	-	-
+Remate_De_Pretil	6ef546a74c7a85848a180a827ac0dcd3	5827095518557260780	0.35	0.07	Mundo/Terrazas y calles/Desembarco del pozo/Pretiles y balaustres/Remate_De_Pretil	-	-
+RocaCavernosa_A	5623e2be73c990e49aa69769ccdd1f94	8862757403072774377	4.34	3.67	Mundo/Raíces, peñas y luz del subsuelo/RocaCavernosa_A	n,e,s:tapada,o:tapada	n:2.1 e:2.8 s:1.4* o:4.7*
+SetaBioluminiscente_A	5623e2be73c990e49aa69769ccdd1f94	-2809472965986155644	0.97	1.29	Mundo/Raíces, peñas y luz del subsuelo/SetaBioluminiscente_A	-	-
+SetaBioluminiscente_B	5623e2be73c990e49aa69769ccdd1f94	-3604651455390346860	0.50	0.65	Mundo/Raíces, peñas y luz del subsuelo/SetaBioluminiscente_B	-	-
+Soporte_De_Rescate	773f07feb2b68d52f85bf317a39d5a23	-2080265059922259252	0.72	0.87	Mundo/Edificios, memorias y soportes/Soporte_De_Rescate	-	-
+Taller_De_Nara	d8376d3d4e5ac31d881bd4c80b2059b4	7590119192669498261	3.96	3.74	Mundo/Edificios, memorias y soportes/Taller_De_Nara	n,e,s,o	n:3.8 e:2.9 s:4.8 o:1.4
+Toldo_De_Verduras	d0086f9a6010a85f8871018585235c6f	8352844545000077964	4.76	2.21	Mundo/Edificios, memorias y soportes/Toldo_De_Verduras	n,e:tapada,s,o	n:2.9 e:2.8* s:2.9 o:2.8

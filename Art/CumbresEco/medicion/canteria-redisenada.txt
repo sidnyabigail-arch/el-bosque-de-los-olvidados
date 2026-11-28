@@ -1,0 +1,27 @@
+Cumbres del Eco · cantería, riscos y bóvedas
+Comprobación de la escena CumbresEco guardada en el editor el 24 de noviembre de 2026.
+
+Los dos vanos del río
+Se contrastaron las caras renderizadas de los nuevos cimientos con la sección interior de cada arco. Se muestrearon 27 columnas por 17 alturas a través de todo el tablero y hasta 74 cm por fuera de cada borde, incluyendo los dos pretiles. El muestreo llega a 5,8 cm del intradós.
+Puente Bajo, luz de 4,07 m: paso libre en 459 de 459 muestras.
+Puente Alto, luz de 4,24 m: paso libre en 459 de 459 muestras.
+La inspección de la toma general confirmó que se ven ambas caídas de agua a través de los arcos.
+
+Apoyo de las tablas de escalada
+Se lanzaron dos rayos por tabla a la cara visible y colisionable de la pared. Las cinco tablas del oeste, las tres del taller y las tres del glifo devolvieron 22 contactos de 22. La desviación máxima entre el anclaje nominal y la pared es de 0,103 m. El producto escalar menos frontal frente al eje de lanzamiento fue −0,57. La cara oeste tiene orientación exterior en sus diez puntos.
+
+Sombras y materiales activos
+La luz principal proyecta sombras suaves. Las 100 cornisas y agujas revisadas reciben sombra y proyectan sombra. El shader de granito con liquen estaba en uso en 340 objetos y el de bronce de campana en 22. Unity encontró ambos shaders sin errores de compilación.
+
+Risco del glifo
+La corona de naturaleza_v13.blend forma repisas a distintas cotas, un hombro quebrado hacia el pinar y una divisoria más retrasada que el frente. En Blender se comprobó que sus 1.484 caras de piedra forman una superficie cerrada: 2.226 aristas, todas con dos caras. Las vistas frontal, lateral y posterior están en vistas/naturaleza/risco-del-glifo-costados.jpg. En vistas/cmp_Pared_Del_Glifo.jpg se superponen la nueva silueta y las tres tablas a sus posiciones en la pintura v3. La toma general guardada por Unity confirma que ambos hombros se recortan en pendiente contra el fondo nevado.
+
+Cornisa de granito
+La primera cornisa tenía seis prismas separados por juntas hasta la base. En cornisas_v4.blend, la base abombada y los estratos de ambos flancos forman una sola masa. Las seis fracturas de la cubierta se cierran hacia media altura. El mismo medidor de estructura obtiene 5,23 m² a plomo en la roca nueva frente a los 17,06 m² anteriores. La concentración de normales en las direcciones dominantes bajó del 76 % al 56 %. La superficie de la roca en Blender tiene 1.011 polígonos y sus 1.563 aristas unen dos caras. Véanse vistas/naturaleza/cornisa-frente-flanco-dorso.jpg y vistas/cmp_Cornisa_De_Granito.jpg.
+
+Bronce y vidrio de Nara
+La escena final compiló los dos pigmentos de vidrio del invernadero e importó su shader sin errores. El vidrio inferior permite ver las plantas. Las tres campanas usan tres tonos de bronce para el vaso y sus molduras, con un fondo de basalto. La hoja medicion/campanas-e-invernadero-v3-unity.jpg alinea la pintura, el estado anterior y la toma final de Unity.
+
+Se midió a resolución nativa de 1536 × 1024 px el mismo rectángulo del invernadero, columnas 1327 a 1433 y filas 258 a 316. Los píxeles con R − G > 21, G − B > 46 y R > 145 ocupan 46,7 % en la pintura y 51,9 % en el vidrio final. En el estado original eran 4,8 % y en la primera prueba de vidrio ámbar, 80,1 %.
+
+Las cinco muestras del fondo de la espadaña baja dieron gris mediano 63 en la pintura, 90 antes y 47 en la captura final. La piedra queda más oscura y el reflejo tiene un borde más marcado que en la pintura. A través de la abertura inferior se distingue parte de la losa rosada del patio. Se verificó mediante intersección con los triángulos renderizados de cada espadaña que esa losa, y en algunos píxeles el umbral de basalto, son las superficies que se ven desde la cámara. El paso trasero conserva su abertura.

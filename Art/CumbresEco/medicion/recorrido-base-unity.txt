@@ -1,0 +1,8 @@
+"compilationFailed":false
+construido
+capturado
+Cumbres del Eco · escena base, antes de los modelos
+Con CharacterController: 28/28 recorridos directos. Con apoyo: 22/22 estaciones.
+Destinos conectados por rutas físicamente transitadas con cierres abiertos: 22/22.
+Tramos de borde editables, comprobación transversal: 217/217.
+Comprobación física correcta.

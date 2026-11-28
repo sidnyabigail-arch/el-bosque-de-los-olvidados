@@ -1,0 +1,17 @@
+Cota por rayos verticales contra copias del FBX y los 1 sectores cercanos de Unity. Unidades m.
+canto real      X  -9.0387 Z  24.6834 | Y ladera 2.0006 | Y tablero 2.4522 (arista nominal) | separación 0.4516
+canto real      X  -7.9087 Z  24.6834 | Y ladera 1.9283 | Y tablero 2.4522 (arista nominal) | separación 0.5239
+canto real      X  -6.7787 Z  24.6834 | Y ladera 2.0728 | Y tablero 2.4522 (arista nominal) | separación 0.3794
+frente pisable  X  -9.0387 Z  24.7134 | Y ladera 2.0081 | Y tablero 2.4522 | separación 0.4441
+frente pisable  X  -7.9087 Z  24.7134 | Y ladera 1.9366 | Y tablero 2.4522 | separación 0.5156
+frente pisable  X  -6.7787 Z  24.7134 | Y ladera 2.0784 | Y tablero 2.4522 | separación 0.3738
+frente auditado X  -9.0387 Z  24.8334 | Y ladera 2.0379 | Y tablero 2.4522 | separación 0.4143
+frente auditado X  -7.9087 Z  24.8334 | Y ladera 1.9698 | Y tablero 2.4522 | separación 0.4824
+frente auditado X  -6.7787 Z  24.8334 | Y ladera 2.1008 | Y tablero 2.4522 | separación 0.3514
+centro          X  -9.0387 Z  25.1934 | Y ladera 2.1275 | Y tablero 2.4522 | separación 0.3247
+centro          X  -7.9087 Z  25.1934 | Y ladera 2.0692 | Y tablero 2.4522 | separación 0.3830
+centro          X  -6.7787 Z  25.1934 | Y ladera 2.1915 | Y tablero 2.4522 | separación 0.2607
+anclaje         X  -9.0387 Z  25.6534 | Y ladera 2.2569 | Y tablero 2.4522 | separación 0.1953
+anclaje         X  -7.9087 Z  25.6534 | Y ladera 2.1767 | Y tablero 2.4522 | separación 0.2755
+anclaje         X  -6.7787 Z  25.6534 | Y ladera 2.3084 | Y tablero 2.4522 | separación 0.1438
+OK: frente y centro despejados en todo el ancho muestreado, mínimo 0.2607 m.

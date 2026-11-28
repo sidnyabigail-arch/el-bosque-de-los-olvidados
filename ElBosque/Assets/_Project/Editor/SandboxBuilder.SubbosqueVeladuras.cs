@@ -39,13 +39,18 @@ namespace ElBosque.EditorTools
         }
         static void SubLightMesh(Transform root,string id,List<SubPool> stamps,Color tint,BlendMode destination)
         {
-            var points=new List<Vector3>();var uvs=new List<Vector2>();
-            var colors=new List<Color32>();var tris=new List<int>();
+            string matPath=SubMaterials+"/"+id+".mat";
+            var mat=AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if(!mat){mat=new Material(Shader.Find("ElBosque/Subbosque/Luz en losas"));AssetDatabase.CreateAsset(mat,matPath);}
+            mat.SetColor("_Tint",tint);mat.SetFloat("_Dst",(float)destination);mat.renderQueue=destination==BlendMode.One?2821:2820;
+            EditorUtility.SetDirty(mat);
             var hits=new RaycastHit[24];
             const int cells=14;
-            foreach(var stamp in stamps)
+            for(int index=0;index<stamps.Count;index++)
             {
-                int start=points.Count;
+                var stamp=stamps[index];
+                var points=new List<Vector3>();var uvs=new List<Vector2>();
+                var colors=new List<Color32>();var tris=new List<int>();
                 var valid=new bool[(cells+1)*(cells+1)];
                 var rotation=Quaternion.Euler(0,stamp.yaw,0);
                 for(int j=0;j<=cells;j++)for(int i=0;i<=cells;i++)
@@ -61,26 +66,23 @@ namespace ElBosque.EditorTools
                             best=Mathf.Max(best,hit.point.y);
                     }
                     valid[j*(cells+1)+i]=best>-90;
-                    points.Add(new Vector3(p.x,(best>-90?best:p.y)+.018f,p.z));uvs.Add(uv);
+                    points.Add(new Vector3(p.x,(best>-90?best:p.y)+.018f,p.z)-stamp.center);uvs.Add(uv);
                     colors.Add(new Color(1,1,1,stamp.strength));
                 }
                 for(int j=0;j<cells;j++)for(int i=0;i<cells;i++)
                 {
                     int a=j*(cells+1)+i,b=a+1,c=b+cells+1,d=a+cells+1;
-                    if(valid[a] && valid[b] && valid[c]){tris.Add(start+a);tris.Add(start+c);tris.Add(start+b);}
-                    if(valid[a] && valid[c] && valid[d]){tris.Add(start+a);tris.Add(start+d);tris.Add(start+c);}
+                    if(valid[a] && valid[b] && valid[c]){tris.Add(a);tris.Add(c);tris.Add(b);}
+                    if(valid[a] && valid[c] && valid[d]){tris.Add(a);tris.Add(d);tris.Add(c);}
                 }
+                if(tris.Count==0)continue;
+                var name=id+" · "+(index+1).ToString("00");
+                var mesh=new Mesh{name=name};
+                mesh.SetVertices(points);mesh.SetUVs(0,uvs);mesh.SetColors(colors);mesh.SetTriangles(tris,0);
+                mesh.RecalculateBounds();
+                var go=SubMeshObject(name,root,stamp.center,SubSaveEditableMesh(mesh,name),new[]{mat});
+                go.GetComponent<MeshRenderer>().shadowCastingMode=ShadowCastingMode.Off;
             }
-            var mesh=new Mesh{name=id};mesh.SetVertices(points);mesh.SetUVs(0,uvs);mesh.SetColors(colors);mesh.SetTriangles(tris,0);
-            string path=SubMeshes+"/"+id+".asset";var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if(!saved){saved=mesh;AssetDatabase.CreateAsset(mesh,path);}
-            else{EditorUtility.CopySerialized(mesh,saved);EditorUtility.SetDirty(saved);Object.DestroyImmediate(mesh);}
-            string matPath=SubMaterials+"/"+id+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(matPath);
-            if(!mat){mat=new Material(Shader.Find("ElBosque/Subbosque/Luz en losas"));AssetDatabase.CreateAsset(mat,matPath);}
-            mat.SetColor("_Tint",tint);mat.SetFloat("_Dst",(float)destination);mat.renderQueue=destination==BlendMode.One?2821:2820;
-            EditorUtility.SetDirty(mat);
-            var go=Group(id,root).gameObject;go.AddComponent<MeshFilter>().sharedMesh=saved;
-            var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=mat;renderer.shadowCastingMode=ShadowCastingMode.Off;
         }
     }
 }

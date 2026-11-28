@@ -1,8 +1,7 @@
 """Subbosque, C11: el pozo de entrada y cuatro épocas de la misma calle.
 
-En la fachada, el primer eje recorre el hastial y el segundo sigue la cumbrera.
-Los tres arranques de cada planta vienen de la pintura de 1536 × 1024, con su
-cota de terraza. Blender exporta una malla por objeto; los ecos combinan tracería luminosa y paños violetas translúcidos de una cara. Comparar con la cámara de medidas-camara.json.
+El hastial se extiende sobre X y la cumbrera sobre Z. Cada solar se expresa en
+metros alrededor del centro de apoyo. La posición y el giro están en el plano.
 """
 import math
 import os
@@ -44,48 +43,32 @@ for clave,rgb in PALETA.items():
 PIEDRAS = ['SB_LajaOscura','SB_LajaMedia','SB_Piedra','SB_LajaClara']
 
 
-def proyectado(u, v, h):
-    d = 6400*(55.20-h)/(v+1950)
-    return (-3.483935+(u-768)*d/6400, h, -142.930677+d)
-
-
-def resta(p,q):
-    return tuple(a-b for a,b in zip(p,q))
-
-
 def interp(a,b,t):
     return tuple(x+(y-x)*t for x,y in zip(a,b))
 
 
 class Fachada:
-    """Paralelepípedo real de ejes horizontales medidos al pie en la pintura."""
-    def __init__(self,pivote,frente_izq,frente_der,fondo_der,*,centrar_solar=False,fondo_m=None):
-        u,v,h=pivote; self.origen=proyectado(u,v,h)
-        a,b,c=(resta(proyectado(*s,h),self.origen) for s in (frente_izq,frente_der,fondo_der))
-        frente=resta(b,a)
-        lateral=resta(c,b)
-        ancho=math.hypot(frente[0],frente[2])
-        fondo=math.hypot(lateral[0],lateral[2]) if fondo_m is None else fondo_m
-        rumbo=math.atan2(frente[2],frente[0])
-        mano=1 if frente[0]*lateral[2]-frente[2]*lateral[0]>=0 else -1
-        # El escorzo dibujado informa el tamaño y la orientación general. El
-        # aplomo de la carpintería se resuelve en la planta de la construcción.
-        if centrar_solar:
-            segundo=math.atan2(lateral[2],lateral[0])-mano*math.pi/2
-            rumbo+=.5*math.atan2(math.sin(segundo-rumbo),math.cos(segundo-rumbo))
-        self.du=(ancho*math.cos(rumbo),0,ancho*math.sin(rumbo))
-        self.dv=(-mano*fondo*math.sin(rumbo),0,mano*fondo*math.cos(rumbo))
-        self.base=a
-        if centrar_solar:
-            # La casa roja se rectifica alrededor de su solar. Anclar el vértice
-            # oeste llevaría su cara oriental dentro de la casa de la foto.
-            centro=interp(a,c,.5)
-            self.base=tuple(centro[i]-.5*(self.du[i]+self.dv[i]) for i in range(3))
+    """Crujía ortogonal de dimensiones físicas. Los voladizos tienen su propia medida."""
+    def __init__(self,ancho,fondo,fondo_ornamentos,hasta_rellano=0):
         self.ancho=ancho
         self.fondo=fondo
+        self.du=(ancho,0,0)
+        self.dv=(0,0,fondo)
+        self.base=(-ancho/2,0,-fondo/2)
+        self.fondo_ornamentos=fondo_ornamentos
+        self.hasta_rellano=hasta_rellano
 
     def q(self,u,h,v):
-        return (self.base[0]+u*self.du[0]+v*self.dv[0],h,self.base[2]+u*self.du[2]+v*self.dv[2])
+        # Los salientes y retranqueos de la fachada conservan sus centímetros
+        # aunque la crujía cambie de fondo. No se estiran balcones ni dinteles.
+        if v <= self.hasta_rellano:
+            z=v*self.fondo_ornamentos
+        elif v < 1:
+            rellano=self.hasta_rellano*self.fondo_ornamentos
+            z=rellano+(v-self.hasta_rellano)*(self.fondo-rellano)/(1-self.hasta_rellano)
+        else:
+            z=self.fondo+(v-1)*self.fondo_ornamentos
+        return (self.base[0]+u*self.ancho,h,self.base[2]+z)
 
     def solido(self,p,u0,u1,h0,h1,v0,v1,mat):
         p.hull([self.q(u,h,v) for u in (u0,u1) for h in (h0,h1) for v in (v0,v1)],mat)
@@ -99,7 +82,7 @@ def altura_del_faldon(alero,alto,quiebre,u,v):
     return cresta-.07*math.sin(math.pi*max(0,min(1,v)))
 
 
-def cubierta(p,base,alero,alto,quiebre,eco=False,variacion=0):
+def cubierta(p,base,alero,alto,quiebre,variacion=0):
     rng=random.Random(330+variacion)
     def perfil(u,v):
         return base.q(u,altura_del_faldon(alero,alto,quiebre,u,v),v)
@@ -108,13 +91,7 @@ def cubierta(p,base,alero,alto,quiebre,eco=False,variacion=0):
     for lo,hi in [(-.065,quiebre),(quiebre,1.065)]:
         corners=[perfil(lo,-.075),perfil(hi,-.075),perfil(hi,1.08),perfil(lo,1.08)]
         for i in range(4):
-            tramo(corners[i],corners[(i+1)%4],.030 if eco else .07,'SB_EcoBorde' if eco else 'SB_Roble')
-        if eco:
-            for j in range(1,5):
-                v=j/5;tramo(perfil(lo,v),perfil(hi,v),.013,'SB_EcoTrama')
-            for j in range(1,4):
-                u=lo+(hi-lo)*j/4;tramo(perfil(u,-.072),perfil(u,1.08),.017,'SB_EcoTrama')
-            continue
+            tramo(corners[i],corners[(i+1)%4],.07,'SB_Roble')
         # La tablazón acompaña el pequeño asiento longitudinal de la cubierta.
         # Una cara única y plana enterraba las tejas en el centro del faldón.
         for tramo_v in range(7):
@@ -254,7 +231,7 @@ def interior_de_fotografia(p,b):
                      ('SB_Duela','SB_Enlucido','SB_RobleLuz')[kk])
 
 def casa_fotografia():
-    p=piece('Casa_De_La_Fotografia'); b=Fachada((296,361,1.40),(201,348),(292,373),(382,344))
+    p=piece('Casa_De_La_Fotografia'); b=Fachada(2.7685,3.20,2.7198)
     alero,alto,quiebre=1.90,4.05,.45
     for y0,y1,m in [(0,.20,'SB_Piedra'),(.20,.94,'SB_EnlucidoSombra'),(.94,alero,'SB_Enlucido')]:
         b.solido(p,0,1,y0,y1,0,.045,m)
@@ -337,79 +314,114 @@ def casa_fotografia():
         bloque(p,(x,5.0,z+s*.215),(.29,.19,.14),'SB_LajaMedia',.014)
 
 
-def panel_de_eco(p, vertices, centro):
-    """Una lámina con normal exterior incluso si el hastial se trazó al otro lado."""
+def casa_eco(nombre,ancho,fondo,fondo_ornamentos,alero,alto,ridge,segunda):
+    """Restos de una casa sostenidos por jambas, tijeras y cabios luminosos.
+
+    El extremo de la cubierta de la casa estrecha conserva un porche abierto.
+    Sus frontones y jambas dejan un espesor perceptible desde dentro y fuera.
+    """
     from mathutils import Vector
-    from kit_base import U
-    pts=[U(*v) for v in vertices]
-    normal=(pts[1]-pts[0]).cross(pts[2]-pts[0])
-    exterior=sum(pts,Vector())/len(pts)-U(*centro)
-    orden=tuple(range(len(pts)))
-    if normal.dot(exterior)<0: orden=tuple(reversed(orden))
-    p.mesh(vertices,[orden],'SB_EcoVelo',double=False,recalc=False)
-
-
-def paños_del_eco(p,b,alero,alto,ridge):
-    centro=b.q(.50,.64*alero,.50)
-    def muro(q,huecos):
-        fin=0.0
-        def rect(a,c,lo,hi):
-            if c-a>.0001 and hi-lo>.0001:
-                panel_de_eco(p,[q(a,lo),q(c,lo),q(c,hi),q(a,hi)],centro)
-        for mid,low in huecos:
-            left,right=mid-.095,mid+.095
-            rect(fin,left,.013,alero); rect(left,right,.013,low)
-            # El velo bordea los vanos dibujados: la abertura de la puerta y
-            # los paños de las ventanas dejan ver el muro de la terraza.
-            spring=alero-.45
-            for j in range(8):
-                aa=math.pi-j*math.pi/8;bb=math.pi-(j+1)*math.pi/8
-                a=mid+.095*math.cos(aa);c=mid+.095*math.cos(bb)
-                l=spring+.15*math.sin(aa);r=spring+.15*math.sin(bb)
-                panel_de_eco(p,[q(a,l),q(c,r),q(c,alero),q(a,alero)],centro)
-            fin=right
-        rect(fin,1,.013,alero)
-    # Cada borde confina con su vecino; no se duplica la cara posterior de
-    # ningún paño. Al ver de frente sólo recibe luz la cara que mira hacia fuera.
-    muro(lambda t,h:b.q(t,h,.004),[(.48,.20)])
-    muro(lambda t,h:b.q(.996,h,t),[(.23,.70),(.73,.70)])
-    muro(lambda t,h:b.q(t,h,.996),[])
-    muro(lambda t,h:b.q(.004,h,t),[])
-    for v in (.004,.996):
-        panel_de_eco(p,[b.q(0,alero,v),b.q(1,alero,v),b.q(ridge,alto-.013,v)],centro)
-    def tejado(u,v):
-        y=alero+(alto-alero)*(1-abs(u-ridge)/(ridge if u<ridge else 1-ridge))
-        y-=.07*math.sin(math.pi*max(0,min(1,v)))
-        return b.q(u,y-.013,v)
-    for a,c in ((-.060,ridge),(ridge,1.06)):
-        for start,end in zip((-.071,.25,.50,.75),(.25,.50,.75,1.074)):
-            panel_de_eco(p,[tejado(a,start),tejado(c,start),tejado(c,end),tejado(a,end)],centro)
-
-
-def casa_eco(nombre,pivot,a,bv,c,alero,alto,ridge,segunda):
-    p=piece(nombre); b=Fachada(pivot,a,bv,c)
-    for u in [0,1]:
-        for v in [0,1]:b.liston(p,(u,0,v),(u,alero,v),.026,'SB_EcoBorde')
-        for h in [0,alero]:b.liston(p,(u,h,0),(u,h,1),.023,'SB_EcoEmision')
-        for v in [.16,.83]:b.liston(p,(u,alero-.55,v),(u,alero,v+(.11 if v<.5 else -.11)),.020,'SB_EcoEmision')
-    for v in [0,1]:
-        for h in [0,alero]:b.liston(p,(0,h,v),(1,h,v),.023,'SB_EcoEmision')
-        b.liston(p,(ridge,alero,v),(ridge,alto,v),.022,'SB_EcoEmision')
-        for u in [0,1]:b.liston(p,(u,alero,v),(ridge,alto,v),.026,'SB_EcoBorde')
-        b.liston(p,(.25,alero+(alto-alero)*.50,v),(.76,alero+(alto-alero)*.50,v),.017,'SB_EcoTrama')
-    for face,mid in [('front',.48),('side',.23),('side',.73)]:
-        def q(t,h):return (t,h,-.01) if face=='front' else (1.006,h,t)
-        low=.20 if face=='front' else .70;hi=alero-.45
-        for t in [mid-.095,mid+.095]:b.liston(p,q(t,low),q(t,hi),.021,'SB_EcoEmision')
-        points=[b.q(*q(mid+.095*math.cos(math.pi*j/8),hi+.15*math.sin(math.pi*j/8))) for j in range(9)]
-        tubo(p,points,[.023],'SB_EcoEmision',1,5)
-        b.liston(p,q(mid-.095,low),q(mid+.095,low),.023,'SB_EcoEmision')
-        if face=='side': b.liston(p,q(mid,low),q(mid,hi),.014,'SB_EcoTrama')
+    p=piece(nombre); b=Fachada(ancho,fondo,fondo_ornamentos)
+    frente=.125 if segunda else .060;fondo_muro=.975
+    tinta='SB_EcoTrama'
+    def barra(a,c,radio,mat):
+        tubo(p,[a,c],[radio,radio],mat,1,6)
+    def paño(puntos,espesor):
+        p.hull([tuple(Vector(pos)+Vector(espesor)*lado) for pos in puntos for lado in (-.5,.5)],'SB_EcoVelo')
+    def losa(u0,u1,y0,y1,v0,v1,mat):
+        b.solido(p,u0,u1,y0,y1,v0,v1,mat)
+    # Las cuatro zapatas y el umbral dibujan la huella completa de tres metros.
+    for u in (0,1):
+        for v in (0,1):
+            losa(u-.044,u+.044,-.009,.072,v-.021,v+.021,'SB_EcoTrama')
+        b.liston(p,(u,.043,0),(u,.043,1),.015,tinta)
+    for v in (0,1):b.liston(p,(0,.044,v),(1,.044,v),.015,tinta)
+    for v in (frente,fondo_muro):
+        for u in (0,1):
+            b.liston(p,(u,.06,v),(u,alero,v),.021,'SB_EcoBorde')
+            for y in (.08,alero-.06):
+                losa(u-.031,u+.031,y,y+.047,v-.021,v+.021,'SB_EcoEmision')
+        b.liston(p,(0,alero,v),(1,alero,v),.018,'SB_EcoBorde')
+        b.liston(p,(ridge,alero+.017,v),(ridge,alto-.035,v),.017,'SB_EcoEmision')
+        # Fragmentos de frontón con cuatro caras de canto. El óculo central queda vacío.
+        for a,c in ((.047,.29),(.71,.954)):
+            y0=alero+.022
+            def altura(u):return alero+(alto-alero)*(1-abs(u-ridge)/(ridge if u<ridge else 1-ridge))-.043
+            paño([b.q(a,y0,v),b.q(c,y0,v),b.q(c,altura(c),v),b.q(a,altura(a),v)],(0,0,.045))
+        for a,c in ((0,ridge),(ridge,1)):
+            b.liston(p,(a,alero if a!=ridge else alto,v),(c,alto if c==ridge else alero,v),.023,'SB_EcoBorde')
+    # Caras distintas, cada una con un zócalo bajo, travesaño y una abertura real.
+    fachadas=[
+        (lambda t,h:b.q(t,h,frente),(0,0,.046),[(.46,.05,.13)]),
+        (lambda t,h:b.q(1-t,h,fondo_muro),(0,0,-.046),[(.47,.52,.14)]),
+        (lambda t,h:b.q(1,h,frente+t*(fondo_muro-frente)),(-.042,0,0),
+         [(.26,.58,.09),(.71,.58,.09)]),
+        (lambda t,h:b.q(0,h,fondo_muro-t*(fondo_muro-frente)),(.042,0,0),[(.39,.62,.11)])]
+    for face,(q,grosor,aberturas) in enumerate(fachadas):
+        def rect(x0,x1,y0,y1):
+            paño([q(x0,y0),q(x1,y0),q(x1,y1),q(x0,y1)],grosor)
+        barra(q(0,alero-.045),q(1,alero-.045),.022,'SB_EcoBorde')
+        for a,c in ((0,.18),(.83,1)):
+            rect(a,c,.09,.25)
+            rect(a,c,alero-.220,alero-.066)
+        for x in (.016,.984):
+            d=.085 if x<.5 else -.085
+            barra(q(x,alero-.415),q(x+d,alero-.077),.017,tinta)
+            rect(min(x,x+d*.17),max(x,x+d*.17),.255,alero-.214)
+        for cx,base,half in aberturas:
+            spring=alero-(.40 if base>.1 else .36)
+            for sign in (-1,1):
+                x=cx+sign*half
+                barra(q(x,base),q(x,spring),.016,'SB_EcoEmision')
+                rect(min(x,x+sign*.016),max(x,x+sign*.016),base+.008,spring-.04)
+            points=[q(cx+half*math.cos(math.pi*j/10),spring+.205*math.sin(math.pi*j/10)) for j in range(11)]
+            tubo(p,points,[.019],'SB_EcoBorde',1,6)
+            barra(q(cx-half,base),q(cx+half,base),.018,tinta)
+            if base>.10:
+                barra(q(cx,base),q(cx,spring+.19),.013,tinta)
+                rect(cx-half+.010,cx+half-.01,base+.008,base+.075)
+        if segunda and face==1:
+            for y in (.37,.62):barra(q(.13,y),q(.88,y),.012,tinta)
+    # Cabios y piezas de pizarra espectral separados. El caballete llega hasta
+    # la punta del hastial; los pares exteriores se reciben en el poste del porche.
+    def roof(u,v):
+        return b.q(u,altura_del_faldon(alero,alto,ridge,u,v),v)
+    for a,c in ((-.052,ridge),(ridge,1.052)):
+        for v in (frente,.35,.58,.80,fondo_muro):
+            barra(roof(a,v),roof(c,v),.022 if v in (frente,fondo_muro) else .012,'SB_EcoBorde' if v in (frente,fondo_muro) else tinta)
+        for i in range(5):
+            u=a+(c-a)*i/4
+            f=frente if i not in (0,4) or abs(u-ridge)>.001 else .012
+            barra(roof(u,f),roof(u,.985),.018 if i in (0,4) else .011,tinta)
+        for j in range(3):
+            t=.18+j*.285
+            for i in range(3):
+                u=a+(c-a)*i/3;end=a+(c-a)*(i+.83)/3
+                dy=.105 if (i+j)%2 else .080
+                paño([roof(u,t),roof(end,t+.011),roof(end,t+dy),roof(u,t+dy-.02)],(0,.033,0))
+    for v in (.014,.984):
+        losa(ridge-.037,ridge+.037,alto-.039,alto+.057,v-.022,v+.022,'SB_EcoEmision')
     if segunda:
-        for v in [0,1]:
-            b.liston(p,(0,.38,v),(1,.38,v),.023,'SB_EcoBorde');b.liston(p,(ridge-.08,alero+.14,v),(ridge+.06,alto-.35,v),.022,'SB_EcoTrama')
-    cubierta(p,b,alero,alto,ridge,True,2 if segunda else 1)
-    paños_del_eco(p,b,alero,alto,ridge)
+        # Mansarda lateral a dos aguas. La cumbrera nueva penetra la pendiente
+        # de la casa y los dos pares inferiores se reciben en la carrera del muro.
+        centro=.645
+        cara=-.050
+        hombro=alero+.45
+        clave=hombro+.285
+        for sign in (-1,1):
+            costado=centro+sign*.116
+            marco=[b.q(cara,alero-.021,costado),b.q(cara,hombro,costado),
+                   b.q(cara,clave,centro)]
+            for a,c in zip(marco,marco[1:]):
+                barra(a,c,.025,'SB_EcoBorde')
+            barra(marco[1],b.q(.305,hombro,costado),.018,tinta)
+            tejado=[marco[1],marco[2],b.q(.460,clave,centro),b.q(.305,hombro,costado)]
+            paño(tejado,(0,.029,0))
+            paño([marco[0],marco[1],b.q(.305,hombro,costado)],(0,0,.041))
+        barra(b.q(cara,clave,centro),b.q(.460,clave,centro),.022,'SB_EcoBorde')
+        for y in (alero+.066,hombro-.022):
+            barra(b.q(cara,y,centro-.116),b.q(cara,y,centro+.116),.018,'SB_EcoBorde')
+        barra(b.q(cara,alero+.074,centro),b.q(cara,clave-.038,centro),.015,tinta)
 
 
 def dovelas(p,b,centro,arranque,rx,ry,espesor,v0,v1,cuantas,semilla):
@@ -433,7 +445,7 @@ def vano(p,b,c,base,w,h,v,mat):
 
 
 def taller():
-    p=piece('Taller_De_Nara'); b=Fachada((748,162,3.6),(709,157),(781,161),(797,143));rng=random.Random(290)
+    p=piece('Taller_De_Nara'); b=Fachada(1.7875,3.02,1.4028);rng=random.Random(290)
     # Comprimir solo la dimensión vertical de esta torre para casar la imposta
     # y ambas ojivas con las jambas medidas (4,54 m en el primer pase).
     q_metrica=b.q
@@ -503,7 +515,10 @@ def taller():
 
 def archivo():
     p=piece('Archivo_De_Piedra')
-    b=Fachada((622,211,2.7),(550,223),(671,211),(698,187),fondo_m=2.05)
+    # La escalera pública remata a 1,23 m de la fachada. Preservar allí
+    # el borde de la L deja 0,85 m de altura para el gato bajo el rellano.
+    # La profundidad adicional del almacén comienza detrás de este recorrido.
+    b=Fachada(3.0344,3.45,2.05,hasta_rellano=.63)
     rng=random.Random(731)
     # En fachada hay dos puertas de 0,95 m con suelo al mismo nivel fuera y dentro.
     # Cada hilada se corta contra los dos intradoses. En ninguna sección se
@@ -619,17 +634,16 @@ def archivo():
 
 
 def pozo():
-    p=piece('Pozo_De_Acceso');rng=random.Random(251); origin=proyectado(145,715,0)
-    def local(u,v,h):return resta(proyectado(u,v,h),origin)
-    centro=local(135,835,0); cx,_,cz=centro; exterior=2.16; interior=1.67; altura=3.52
-    def polar(a,r,h):return (cx+r*math.cos(a),h,cz+r*math.sin(a))
+    p=piece('Pozo_De_Acceso');rng=random.Random(251)
+    exterior=2.16; interior=1.67; altura=3.52
+    def polar(a,r,h):return (r*math.cos(a),h,r*math.sin(a))
     def sector(a,b,r0,r1,h0,h1,m):
         # Un bloque por dovela; la malla sigue el intradós real sin superficies
         # coplanares internas entre las dos mitades del mismo sillar.
         verts=[polar(ang,r,h) for h in [h0,h1] for ang,r in [(a,r0),(a,r1),(b,r1),(b,r0)]]
         p.mesh(verts,[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],m)
     # Boca de salida orientada al camino y umbral en arco rebajado.
-    salida=math.radians(-52)
+    salida=-math.pi/2
     for fila in range(11):
         alto=.294;h=.035+fila*alto; delta=math.radians(360/24)
         for i in range(24):
@@ -647,12 +661,12 @@ def pozo():
                 tramos=abre(tramos,salida,hueco)
             if h+alto>=1.17 and h<2.80:
                 ancho=.437 if h<=2.29 else .437*math.sqrt(max(0,1-((h-2.29)/.52)**2))
-                tramos=abre(tramos,math.radians(130),ancho)
+                tramos=abre(tramos,math.radians(92),ancho)
             # La hornacina del retorno está excavada desde dentro. La piel
             # exterior continúa detrás de ella; ninguna puerta queda suspendida
             # de la pared posterior cuando se rodea el pozo desde la calle.
             if h+alto>=1.17 and h<2.80:
-                aa=max(a+delta*.015,math.radians(97));bb=min(b-delta*.015,math.radians(163))
+                aa=max(a+delta*.015,math.radians(59));bb=min(b-delta*.015,math.radians(125))
                 if bb-aa>.009:
                     sector(aa,bb,exterior-.035,exterior+.019,h,h+alto-.009,rng.choice(PIEDRAS))
             for q0,q1 in tramos:
@@ -670,8 +684,8 @@ def pozo():
     # Detrás de la boca orientada al desembarco, la escalera pública entrega
     # a este vestíbulo a 1,18 m. El extremo opuesto es la puerta de retorno.
     # La única escalera exterior y sus pretiles proceden del trazado de Unity.
-    inicio=local(145,790,1.18)
-    final=polar(math.radians(130),1.97,1.18)
+    inicio=(-.20647,1.18,-.69259)
+    final=polar(math.radians(92),1.97,1.18)
     dx,dz=final[0]-inicio[0],final[2]-inicio[2]
     largo=math.hypot(dx,dz)
     ex,ez=dx/largo,dz/largo
@@ -728,14 +742,14 @@ def pozo():
         tubo(p,[e,polar(ang,exterior+.056,1.60),c],[.013,.018,.012],'SB_Laton',2,4)
     # Tres enredaderas en el paramento húmedo y hojas lobuladas, en escala de la mampostería.
     for j in range(7):
-        a=math.radians(-156+9*j);destino=rng.uniform(.50,2.1);pts=[polar(a+.05*math.sin(k*1.41+j),exterior+.042,3.37-k*(3.37-destino)/7)for k in range(8)]
+        a=math.radians(-194+9*j);destino=rng.uniform(.50,2.1);pts=[polar(a+.05*math.sin(k*1.41+j),exterior+.042,3.37-k*(3.37-destino)/7)for k in range(8)]
         tubo(p,pts,[.024,.021,.012],'SB_Hiedra',3,4)
         for k in range(1,len(pts)):
             x,y,z=pts[k];s=rng.choice([-.09,.085]);coords=[(x,y+.11,z-.018),(x+s*.64,y+.06,z-.077),(x+s,y-.055,z-.09),(x+s*.20,y-.082,z-.049)]
             lamina(p,coords,[(0,1,2,3)],rng.choice(['SB_Hiedra','SB_MusgoOliva','SB_MusgoSeco']),pts[k-1],.18)
     # Farol de aceite empotrado junto a la jamba, en la cara interior del muro.
     # Los barrotes y la visera dejan libre el paso hacia la hoja de retorno.
-    ang=math.radians(173)
+    ang=math.radians(135)
     def soporte(a,r,h):return polar(ang+a,r,h)
     def placa(a,r0,r1,h0,h1,m):
         p.hull([soporte(t,r,h) for t in (-a,a) for r in (r0,r1) for h in (h0,h1)],m)
@@ -748,7 +762,7 @@ def pozo():
 
 
 def casa_teja():
-    p=piece('Casa_De_Teja');b=Fachada((428,294,1.4),(335,303),(411,297),(483,275),centrar_solar=True); rng=random.Random(612)
+    p=piece('Casa_De_Teja');b=Fachada(1.8379,3.28,2.2449); rng=random.Random(612)
     # Dos viviendas se distinguen por el voladizo, el pigmento de la teja y los postigos.
     for u0,u1 in [(0,.05),(.95,1)]:
         b.solido(p,u0,u1,0,1.57,.03,.97,'SB_EnlucidoSombra')
@@ -789,12 +803,22 @@ def casa_teja():
         b.solido(p,1.001,1.018,.03,h,v+.002,v+.041,'SB_Duela' if j%2 else 'SB_Roble')
     b.solido(p,1.023,1.16,.02,.12,.345,.69,'SB_Grada')
     remate_de_vivienda(p,b,alero,True)
-    cubierta(p,b,alero,alto,ridge,False,7)
+    cubierta(p,b,alero,alto,ridge,7)
     x,_,z=b.q(.40,0,.61)
     for j in range(7):
         for k in range(2):bloque(p,(x+(k-.5)*.205,4.0+j*.18,z),(.201,.173,.32),rng.choice(PIEDRAS),.014)
     for off in [-1,1]:bloque(p,(x+.207*off,5.20,z),(.09,.14,.45),'SB_LajaClara',.015)
     for off in [-1,1]:bloque(p,(x,5.20,z+.16*off),(.35,.14,.093),'SB_LajaClara',.015)
+    # Postigo del taller en el testero oeste y ventilación del zócalo. Los
+    # goznes, batientes, alféizar y vierteaguas tienen contacto con el muro.
+    for u in (.23,.53):
+        b.solido(p,u,u+.21,.72,1.38,-.045,-.014,'SB_Roble')
+        b.solido(p,u+.018,u+.192,.75,1.345,-.065,-.043,'SB_Duela')
+        for j in range(3):
+            a=u+.026+.057*j
+            b.solido(p,a,a+.047,.762,1.33,-.081,-.065,'SB_RobleLuz' if j%2 else 'SB_Duela')
+        b.liston(p,(u+.024,.80,-.089),(u+.185,1.27,-.089),.023,'SB_Roble')
+        b.solido(p,u-.03,u+.24,.65,.72,-.10,-.015,'SB_Grada')
     # Caseta abuhardillada apoyada en la vertiente derecha.
     for v in [.53,.70]:b.solido(p,.72,.93,3.32,3.83,v,v+.02,'SB_EnlucidoSombra')
     b.solido(p,.90,.93,3.33,3.86,.54,.7,'SB_VentanaPenumbra')
@@ -810,6 +834,7 @@ def farol_colgante():
     tubo(p,[(-.27,0,.055),(-.20,.045,.03),(-.13,.10,-.023),(-.03,.09,-.065),(.015,.035,-.072),(.0,-.012,-.06)],[.035,.031,.020],'SB_Forja',3,7)
     circ=[(.032*math.cos(k*math.pi/8),-.042+.046*math.sin(k*math.pi/8),-.066)for k in range(17)]
     tubo(p,circ,[.014],'SB_Laton',1,5)
+    tubo(p,[(0,-.081,-.065),(0,-.12,-.065),(0,-.150,-.065)],[.023,.021,.036],'SB_Laton',1,7)
     def ring(y,wide):return [(x*wide,y,z*wide-.065) for x,z in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     def two(h1,w1,h2,w2,m):p.hull(ring(h1,w1)+ring(h2,w2),m)
     two(-.128,.036,-.205,.161,'SB_Laton');two(-.201,.169,-.24,.155,'SB_Forja');two(-.244,.124,-.49,.111,'SB_LuzAceite')
@@ -819,8 +844,8 @@ def farol_colgante():
 
 
 pozo();casa_fotografia()
-casa_eco('Casa_Eco_A',(450,508,.55),(394,498),(447,515),(501,488),1.65,2.66,.47,False)
-casa_eco('Casa_Eco_B',(885,180,2.70),(881,184),(930,169),(883,153),1.42,2.32,.55,True)
+casa_eco('Casa_Eco_A',1.5781,3.00,1.9365,1.65,2.66,.47,False)
+casa_eco('Casa_Eco_B',1.6626,3.00,1.6617,1.42,2.32,.55,True)
 taller();archivo();casa_teja();farol_colgante()
 # Guarda en la fuente y el FBX un material transparente también para los
 # visores externos. Unity sustituye únicamente esta ranura por su propio shader.

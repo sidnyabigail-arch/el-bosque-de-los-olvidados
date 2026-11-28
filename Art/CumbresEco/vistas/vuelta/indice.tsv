@@ -1,0 +1,81 @@
+# vuelta de Assets/_Project/Scenes/CumbresEco.unity · 2026-11-24 22:03 · huella mínima 2.5 m
+pieza	guid	fileid	huella	alto	objeto	vistas	camara
+Aguja_De_Esquisto	26b4b127fe0e8c630a31bc2efb4f5825	5577615223094070391	3.00	3.41	Mundo/Arquitectura, oficio y bosque/Estratos aflorantes del desfiladero/Aguja_De_Esquisto 475	n,e,s,o	n:2.5 e:3.4 s:2.5 o:3.4
+Aljibe_Circular	e7ac2b9d960a81fc8b8a02130bc358b5	-59942242162550687	3.17	2.54	Mundo/Arquitectura, oficio y bosque/torre/Aljibe_Circular	n,e,s,o	n:2.6 e:2.6 s:2.6 o:2.6
+Arbol_Dorado	26b4b127fe0e8c630a31bc2efb4f5825	-3687089401691972464	2.85	3.12	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Arbol_Dorado 117	n,e,s,o:tapada	n:1.6 e:2.9 s:2.2 o:2.9*
+Atril_Alto	6652de2d31c06c2b59438b8a74c239a5	7731413197594621607	4.36	1.26	Mundo/Arquitectura, oficio y bosque/alta/Atril_Alto	n,e,s,o	n:2.6 e:2.0 s:1.6 o:3.2
+Atril_Bajo	6652de2d31c06c2b59438b8a74c239a5	8666733781992399163	3.20	1.04	Mundo/Arquitectura, oficio y bosque/baja/Atril_Bajo	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Atril_Medio	6652de2d31c06c2b59438b8a74c239a5	-7722896893923182202	3.37	1.15	Mundo/Arquitectura, oficio y bosque/media/Atril_Medio	n,e,s,o	n:2.0 e:2.0 s:1.2 o:1.6
+Aulaga_Florida	f13ab5719539a103a91286d1b4cec651	6710858190256471104	1.91	1.51	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Aulaga_Florida 1039	-	-
+Bancal_De_Tomates	e7ac2b9d960a81fc8b8a02130bc358b5	7505608185251487564	4.72	1.28	Mundo/Arquitectura, oficio y bosque/torre/Bancal_De_Tomates	n,e,s,o	n:2.8 e:0.9 s:2.8 o:1.2
+Banco_Bajo	bb6225f57bb0b7a66ae118ab867cd3e3	2732681412676301624	1.77	1.04	Mundo/Arquitectura, oficio y bosque/baja/Banco_Bajo	-	-
+Banco_Medio	bb6225f57bb0b7a66ae118ab867cd3e3	1144827503627383170	1.77	1.10	Mundo/Arquitectura, oficio y bosque/media/Banco_Medio	-	-
+Bloque_Rodado	f13ab5719539a103a91286d1b4cec651	-2645550241359576321	1.89	0.85	Mundo/Arquitectura, oficio y bosque/Estratos aflorantes del desfiladero/Bloque_Rodado 235	-	-
+Campana_Alta	6652de2d31c06c2b59438b8a74c239a5	-3271063090088102167	2.59	2.27	Mundo/Arquitectura, oficio y bosque/alta/Campana_Alta	n:tapada,e,s,o	n:2.1* e:2.1 s:2.1 o:2.1
+Campana_Baja	6652de2d31c06c2b59438b8a74c239a5	4847412424470279648	0.86	1.04	Mundo/Arquitectura, oficio y bosque/baja/Campana_Baja	-	-
+Campana_De_La_Torre	e7ac2b9d960a81fc8b8a02130bc358b5	3713706296972937580	2.27	1.53	Mundo/Arquitectura, oficio y bosque/torre/Campana_De_La_Torre	-	-
+Campana_Media	6652de2d31c06c2b59438b8a74c239a5	2121521415966011333	1.46	1.47	Mundo/Arquitectura, oficio y bosque/media/Campana_Media	-	-
+Candado_De_Campana	664fee1ecdadac36ca25bba0826b989c	7915865866651764814	0.59	0.77	Mundo/Arquitectura, oficio y bosque/atajo_base/Hoja_Atajo_Derecha/Candado_De_Campana	-	-
+Casa_De_La_Chimenea	e7ac2b9d960a81fc8b8a02130bc358b5	-4257901124168576000	5.94	5.73	Mundo/Arquitectura, oficio y bosque/torre/Casa_De_La_Chimenea	n,e,s:tapada,o:tapada	n:8.4 e:8.4 s:8.4* o:8.4*
+Cesped_De_Altura	f13ab5719539a103a91286d1b4cec651	8318583191264463597	0.91	0.46	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Cesped_De_Altura 344	-	-
+Cojin_De_Flores	26b4b127fe0e8c630a31bc2efb4f5825	5118460900765169483	2.07	0.60	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Cojin_De_Flores 709	-	-
+Cornisa_De_Granito	f13ab5719539a103a91286d1b4cec651	3438657145058787815	4.29	2.28	Mundo/Arquitectura, oficio y bosque/Estratos aflorantes del desfiladero/Cornisa_De_Granito 531	n,e,s,o	n:2.6 e:2.6 s:2.1 o:2.6
+Cortina_De_Liquen	f13ab5719539a103a91286d1b4cec651	4220637635955138082	1.44	1.78	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Liquen del muro 17	-	-
+Disco_Oficio_1	664fee1ecdadac36ca25bba0826b989c	-2292171367238572073	0.78	0.76	Mundo/Arquitectura, oficio y bosque/torre/Disco_Oficio_1	-	-
+Disco_Oficio_2	664fee1ecdadac36ca25bba0826b989c	-1119303767185791772	0.80	0.78	Mundo/Arquitectura, oficio y bosque/torre/Disco_Oficio_2	-	-
+Disco_Oficio_3	664fee1ecdadac36ca25bba0826b989c	-6777324433497731917	0.79	0.77	Mundo/Arquitectura, oficio y bosque/torre/Disco_Oficio_3	-	-
+Escalera_Al_Taller	6d5ed6afceda3db85aff9313175d46c4	-8676098676025233063	2.19	0.12	Mundo/Arquitectura, oficio y bosque/Vuelo de diecinueve peldaños del taller/Peldaño 12/Escalera_Al_Taller	-	-
+Espadana_Alta	6652de2d31c06c2b59438b8a74c239a5	3232173713419077151	5.66	5.83	Mundo/Arquitectura, oficio y bosque/alta/Espadana_Alta	n,e,s,o	n:8.6 e:8.6 s:8.6 o:8.6
+Espadana_Baja	6652de2d31c06c2b59438b8a74c239a5	4649865766443488930	3.96	4.46	Mundo/Arquitectura, oficio y bosque/baja/Espadana_Baja	n,e,s,o	n:6.1 e:6.1 s:6.1 o:6.1
+Espadana_Media	6652de2d31c06c2b59438b8a74c239a5	5811876198944589609	4.47	4.27	Mundo/Arquitectura, oficio y bosque/media/Espadana_Media	n,e,s,o	n:5.8 e:4.6 s:4.6 o:5.8
+Estandarte_De_Campana	bb6225f57bb0b7a66ae118ab867cd3e3	-7647087250109057036	1.14	2.37	Mundo/Arquitectura, oficio y bosque/Pendones y luces del camino/Pendón bajo el atajo	-	-
+Farol_De_Brazo	ae95490fcf2d00244b284c0f38d12102	-4798478921752339275	1.43	2.95	Mundo/Arquitectura, oficio y bosque/Pendones y luces del camino/Farol del glifo de ascenso	-	-
+Flores_De_Campanilla	26b4b127fe0e8c630a31bc2efb4f5825	7010503823441986534	1.39	0.45	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Orla de la senda 94	-	-
+Glifo_De_Pared	664fee1ecdadac36ca25bba0826b989c	-4912126134470726351	1.17	2.27	Mundo/Arquitectura, oficio y bosque/pared_alta/Glifo_De_Pared	-	-
+Hoja_Atajo_Derecha	664fee1ecdadac36ca25bba0826b989c	-3268598338684902336	1.12	2.08	Mundo/Arquitectura, oficio y bosque/atajo_base/Hoja_Atajo_Derecha	-	-
+Hoja_Atajo_Izquierda	664fee1ecdadac36ca25bba0826b989c	-13904276895166129	1.09	2.07	Mundo/Arquitectura, oficio y bosque/atajo_base/Hoja_Atajo_Izquierda	-	-
+Hoja_De_Nara	e7ac2b9d960a81fc8b8a02130bc358b5	2579215188866974115	1.23	2.09	Mundo/Arquitectura, oficio y bosque/torre/Hoja_De_Nara	-	-
+Hoja_Del_Puente_Alto	664fee1ecdadac36ca25bba0826b989c	-8417390787938978760	2.17	2.25	Mundo/Arquitectura, oficio y bosque/puente_alto/Hoja_Del_Puente_Alto	-	-
+Hoja_Encadenada	664fee1ecdadac36ca25bba0826b989c	1248574341938016513	2.13	3.10	Mundo/Arquitectura, oficio y bosque/cierre_medio/Hoja_Encadenada	-	-
+Invernadero_De_Laton	e7ac2b9d960a81fc8b8a02130bc358b5	-8181153252810576637	6.14	4.11	Mundo/Arquitectura, oficio y bosque/torre/Invernadero_De_Laton	n:tapada,e,s,o	n:4.4* e:5.5 s:1.6 o:5.5
+Laja_De_Cornisa	26b4b127fe0e8c630a31bc2efb4f5825	4812543593175828515	4.20	1.39	Mundo/Arquitectura, oficio y bosque/Estratos aflorantes del desfiladero/Laja_De_Cornisa 597	n,e,s,o:tapada	n:1.5 e:4.0 s:4.0 o:2.5*
+Lenera	e7ac2b9d960a81fc8b8a02130bc358b5	6859233941106428170	2.19	1.42	Mundo/Arquitectura, oficio y bosque/torre/Lenera	-	-
+Maceta_De_Altura	26b4b127fe0e8c630a31bc2efb4f5825	6770473516090258028	1.62	1.41	Mundo/Arquitectura, oficio y bosque/baja/Maceta_De_Altura	-	-
+Mecanismo_Del_Oficio	e7ac2b9d960a81fc8b8a02130bc358b5	-5737003302001944179	3.00	2.77	Mundo/Arquitectura, oficio y bosque/torre/Mecanismo_Del_Oficio	n,e,s,o	n:3.0 e:1.4 s:3.0 o:3.0
+Palanca_De_Retorno	664fee1ecdadac36ca25bba0826b989c	35672910538823310	1.39	2.95	Mundo/Arquitectura, oficio y bosque/torre/Palanca_De_Retorno	-	-
+Pared_De_Escalada	26b4b127fe0e8c630a31bc2efb4f5825	-1966789695485288378	9.54	11.05	Mundo/Arquitectura, oficio y bosque/pared_oeste/Pared_De_Escalada	n,e:tapada,s,o	n:14.3 e:8.9* s:8.9 o:7.1
+Pared_Del_Glifo	26b4b127fe0e8c630a31bc2efb4f5825	-6727123680038041381	9.18	8.03	Mundo/Arquitectura, oficio y bosque/pared_alta/Pared_Del_Glifo	n,e,s,o	n:2.7 e:2.7 s:7.1 o:14.3
+Pared_Del_Taller	26b4b127fe0e8c630a31bc2efb4f5825	7302267201948929378	6.66	5.89	Mundo/Arquitectura, oficio y bosque/pared_taller/Pared_Del_Taller	n:tapada,e,s:tapada,o:tapada	n:10.9* e:2.6 s:8.7* o:8.7*
+Pasamano_De_Madera	bb6225f57bb0b7a66ae118ab867cd3e3	-1242997740971873222	1.67	0.56	Mundo/Arquitectura, oficio y bosque/alta/alta_detras_arco_t01	-	-
+Pasamano_De_Mirador	bb6225f57bb0b7a66ae118ab867cd3e3	-6952993655006398197	1.78	0.33	Mundo/Arquitectura, oficio y bosque/puente_bajo/puente_bajo_norte_t04	-	-
+Peine_Del_Rastrillo	664fee1ecdadac36ca25bba0826b989c	8788962794835375230	2.04	2.25	Mundo/Arquitectura, oficio y bosque/rastrillo/Peine_Del_Rastrillo	-	-
+Pena_De_La_Gruta	26b4b127fe0e8c630a31bc2efb4f5825	-1138928920912439468	10.12	6.93	Mundo/Arquitectura, oficio y bosque/ruta_exterior/Pena_De_La_Gruta	n,e,s,o	n:8.9 e:11.1 s:14.3 o:8.9
+Piedra_De_Poza	70c677fb5fd513d82bc2677d8aba31f0	6897313846926353577	2.39	1.58	Mundo/Arquitectura, oficio y bosque/Piedras lavadas y saxífragas de los cinco saltos/Piedra_De_Poza · Recepción E este	-	-
+Pilar_De_Pretil	bb6225f57bb0b7a66ae118ab867cd3e3	-5701736345150230721	0.86	1.14	Mundo/Arquitectura, oficio y bosque/torre/taller_pretil_trasero_p02	-	-
+Pilar_Linterna	bb6225f57bb0b7a66ae118ab867cd3e3	6836381242177299079	1.16	1.96	Mundo/Arquitectura, oficio y bosque/Pendones y luces del camino/Farol de la terraza media	-	-
+Pino_Abanderado	00f5d1354f5c9654bb3fb5a23f264284	8626539994490496325	4.57	6.75	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Pino_Abanderado 081	n,e,s,o	n:23.2 e:8.9 s:8.9 o:2.7
+Pino_De_Cauce	26b4b127fe0e8c630a31bc2efb4f5825	-4132863397519925401	6.09	5.69	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Pino_De_Cauce 071	n,e,s,o	n:6.7 e:3.8 s:2.5 o:6.7
+Pino_De_Risco	ae95490fcf2d00244b284c0f38d12102	2841550495985637001	6.64	8.25	Mundo/Arquitectura, oficio y bosque/laderas/pino_gruta01	n,e,s,o	n:11.1 e:7.1 s:7.1 o:5.3
+Pino_Joven	00f5d1354f5c9654bb3fb5a23f264284	6923314453576383590	2.67	2.93	Mundo/Arquitectura, oficio y bosque/Pinar y floración de altura/Pino_Joven 082	n,e,s,o	n:2.7 e:3.3 s:3.3 o:3.3
+Plataforma_De_Eco	bb6225f57bb0b7a66ae118ab867cd3e3	1142826941036458225	2.17	0.66	Mundo/Arquitectura, oficio y bosque/pared_oeste/tabla_oeste_2	-	-
+Plataforma_De_Mensulas	bb6225f57bb0b7a66ae118ab867cd3e3	-6752244049229302943	2.32	0.67	Mundo/Arquitectura, oficio y bosque/pared_alta/tabla_alta_1	-	-
+Portico_Enflorado	e7ac2b9d960a81fc8b8a02130bc358b5	3866453006589394559	4.79	5.07	Mundo/Arquitectura, oficio y bosque/torre/Portico_Enflorado	n,e,s,o	n:7.2 e:2.2 s:7.2 o:7.2
+Porton_Con_Cadenas	664fee1ecdadac36ca25bba0826b989c	6002528042714765037	3.77	4.55	Mundo/Arquitectura, oficio y bosque/cierre_medio/Porton_Con_Cadenas	n,e,s,o	n:6.3 e:6.3 s:6.3 o:6.3
+Porton_De_Raices	664fee1ecdadac36ca25bba0826b989c	-6216622389636022764	5.84	5.34	Mundo/Arquitectura, oficio y bosque/ruta_exterior/Porton_De_Raices	n:tapada,e,s,o	n:6.2* e:6.2 s:4.6 o:7.7
+Porton_De_Tres_Discos	664fee1ecdadac36ca25bba0826b989c	-877765550125053756	4.39	3.34	Mundo/Arquitectura, oficio y bosque/puente_alto/Porton_De_Tres_Discos	n,e,s,o	n:3.3 e:5.1 s:4.1 o:4.1
+Poste_Con_Anilla	664fee1ecdadac36ca25bba0826b989c	-7485707477979253894	1.18	2.70	Mundo/Arquitectura, oficio y bosque/puente_bajo/Poste_Con_Anilla	-	-
+Poste_De_Madera	bb6225f57bb0b7a66ae118ab867cd3e3	-8244539645107626949	0.28	1.12	Mundo/Arquitectura, oficio y bosque/entrada/entrada_lado_oeste_p01	-	-
+Pretil_De_Silleria	ae95490fcf2d00244b284c0f38d12102	3948593802683159775	1.84	0.77	Mundo/Arquitectura, oficio y bosque/torre/taller_pretil_frente_t01	-	-
+Puente_Alto	6d5ed6afceda3db85aff9313175d46c4	5247039037634596304	12.70	5.10	Mundo/Arquitectura, oficio y bosque/puente_alto/Puente_Alto	n,e:tapada,s,o	n:4.6 e:5.8* s:7.6 o:2.2
+Puente_Bajo	6d5ed6afceda3db85aff9313175d46c4	9087136470705479713	10.32	4.52	Mundo/Arquitectura, oficio y bosque/puente_bajo/Puente_Bajo	n,e:tapada,s,o:tapada	n:6.2 e:6.2* s:6.2 o:6.2*
+Raices_Del_Porton	26b4b127fe0e8c630a31bc2efb4f5825	-3103809997439466347	3.27	4.20	Mundo/Arquitectura, oficio y bosque/ruta_exterior/Raices_Del_Porton	n:tapada,e:tapada,s,o:tapada	n:5.6* e:5.6* s:5.6 o:5.6*
+Raices_En_La_Grada	26b4b127fe0e8c630a31bc2efb4f5825	-2786249302481117900	1.73	0.84	Mundo/Arquitectura, oficio y bosque/Raíces blancas por la escalera/raiz_grada_abajo_izq_2	-	-
+Rastrillo_De_Tambor	664fee1ecdadac36ca25bba0826b989c	-401559807202065931	3.91	4.22	Mundo/Arquitectura, oficio y bosque/rastrillo/Rastrillo_De_Tambor	n,e,s,o	n:5.7 e:5.7 s:5.7 o:5.7
+Regadera	e7ac2b9d960a81fc8b8a02130bc358b5	3130170304929540260	1.50	1.42	Mundo/Arquitectura, oficio y bosque/torre/Regadera	-	-
+Reja_Del_Atajo	664fee1ecdadac36ca25bba0826b989c	1358269554299715529	3.56	2.79	Mundo/Arquitectura, oficio y bosque/atajo_base/Reja_Del_Atajo	n,e,s,o	n:3.1 e:3.1 s:3.1 o:3.1
+Saxifraga_Blanca	70c677fb5fd513d82bc2677d8aba31f0	5140721640559881268	1.64	1.47	Mundo/Arquitectura, oficio y bosque/Piedras lavadas y saxífragas de los cinco saltos/Saxifraga_Blanca · Recepción E 13	-	-
+Tendedero_De_Dos_Panos	e7ac2b9d960a81fc8b8a02130bc358b5	7000042505943013806	3.11	2.64	Mundo/Arquitectura, oficio y bosque/torre/Tendedero_De_Dos_Panos	n,e,s:tapada,o	n:2.8 e:7.3 s:2.8* o:2.8
+Torre_De_Nara	e7ac2b9d960a81fc8b8a02130bc358b5	-3605565962631774197	8.26	11.26	Mundo/Arquitectura, oficio y bosque/torre/Torre_De_Nara	n,e,s,o	n:8.9 e:8.9 s:4.0 o:7.1
+Tuberia_Al_Aljibe	e7ac2b9d960a81fc8b8a02130bc358b5	6540980008698446089	1.51	1.70	Mundo/Arquitectura, oficio y bosque/torre/Tuberia_Al_Aljibe	-	-
+Valla_De_Camino	bb6225f57bb0b7a66ae118ab867cd3e3	7393261700210537283	1.72	0.73	Mundo/Arquitectura, oficio y bosque/ruta_exterior/sendero_gruta_norte_t02	-	-
+Veleta_De_La_Campanera	e7ac2b9d960a81fc8b8a02130bc358b5	-183527836331410212	1.89	1.21	Mundo/Arquitectura, oficio y bosque/torre/Veleta_De_La_Campanera	-	-

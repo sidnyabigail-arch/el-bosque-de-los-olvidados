@@ -30,6 +30,7 @@ namespace ElBosque.EditorTools
                 fountain.AddComponent<MeshCollider>().sharedMesh=fountain.GetComponent<MeshFilter>().sharedMesh;
                 SubFountainJet(group,new Vector3(-1.0423f,1.1043f,-11.6896f),SubJetImpact);
                 SubPlace(group,"Puente_De_Dos_Ojos",649,342,1.4f);
+                SubPlace(group,"Puente_De_Dos_Ojos_Oriental",649,342,1.4f);
                 SubPlace(group,"Puente_De_La_Cascada",1288,619,2.4f);
             }
             else SubFountain(group);
@@ -104,9 +105,9 @@ namespace ElBosque.EditorTools
             SubInteriorLight(town, 694,737,0,1.20f,4.1f,11.0f);
             SubInteriorLight(town, 210,793,0,.77f,3.9f,9.0f);
             SubInteriorLight(town, 468,737,0,1.20f,3f,4.5f);
-            SubInteriorLight(town, 1044,303,1.4f,1.25f,4f,6.4f);
-            SubInteriorLight(town, 1144,534,2.4f,1.3f,3.7f,5.5f);
-            SubInteriorLight(town, 1365,521,2.4f,1.92f,5f,8.5f);
+            SubInteriorLight(town, 1044,303,1.4f,1.25f,3.25f,2.25f);
+            SubInteriorLight(town, 1144,534,2.4f,1.3f,3.35f,3.75f);
+            SubInteriorLight(town, 1365,521,2.4f,1.92f,4.25f,5.15f);
             SubInteriorLight(town, 755,165,3.6f,1.1f,2.7f,2.7f);
             SubCavernPieces(world);
             SubInspect(town,"provisiones del refugio",933,320,1.4f,"Los envoltorios están abiertos y el registro tiene fechas recientes. Alguien ha seguido repartiendo comida.");
@@ -140,12 +141,12 @@ namespace ElBosque.EditorTools
             SetString(inspect,"persistentId",Id(name));SetString(inspect,"label",name);
             SetString(inspect,"observation",text);SetString(inspect,"placeName","Subbosque · "+name);SetString(inspect,"note",text);
         }
-        enum SubSurface { Lago, Cauce, Cascada, Pilon, Espuma }
+        enum SubSurface { Lago, Cauce, Cascada, Pilon, Espuma, Chorro }
         static readonly Vector3 SubJetImpact = new Vector3(-1.3069f,.3460f,-12.7135f);
 
         static Material SubWater(SubSurface surface)
         {
-            string[] names={"Cauce de la caverna","Corriente de las arcadas","Agua en caída","Ondas del pilón","Espuma de los saltos"};
+            string[] names={"Cauce de la caverna","Corriente de las arcadas","Agua en caída","Ondas del pilón","Espuma de los saltos","Agua clara del manantial"};
             string path=SubMaterials+"/"+names[(int)surface]+".mat";
             if(subMaterials.TryGetValue(path,out var cached))return cached;
             string shaderName=surface==SubSurface.Cauce ? "Agua" : "AguaSubbosque";
@@ -180,6 +181,12 @@ namespace ElBosque.EditorTools
                 material.SetColor("_Agua",SubColor("386475"));
                 material.SetColor("_Luz",SubColor("79abb8"));
                 material.SetColor("_Espuma",SubColor("bbd8dc"));
+                if(surface==SubSurface.Chorro)
+                {
+                    material.SetColor("_Agua",SubColor("76b6d6"));
+                    material.SetColor("_Luz",SubColor("b8dfef"));
+                    material.SetColor("_Espuma",SubColor("e0ecff"));
+                }
             }
             EditorUtility.SetDirty(material);
             subMaterials.Add(path,material);
@@ -191,21 +198,21 @@ namespace ElBosque.EditorTools
             var center=SubPixel(924,459,1.4f)+Vector3.up*.024f;
             const int n=72;float radius=1.32f;
             var v=new Vector3[n+1];var uv=new Vector2[n+1];var triangles=new int[n*3];
-            v[0]=center;uv[0]=Vector2.one*.5f;
+            v[0]=Vector3.zero;uv[0]=Vector2.one*.5f;
             for(int i=0;i<n;i++)
             {
                 float a=i*2*Mathf.PI/n;var r=new Vector2(Mathf.Cos(a),Mathf.Sin(a));
-                v[i+1]=center+new Vector3(r.x,0,r.y)*radius;uv[i+1]=r*.497f+Vector2.one*.5f;
+                v[i+1]=new Vector3(r.x,0,r.y)*radius;uv[i+1]=r*.497f+Vector2.one*.5f;
                 triangles[3*i+1]=1+((i+1)%n);triangles[3*i+2]=i+1;
             }
             var mesh=new Mesh{name="Mosaico del árbol",vertices=v,uv=uv,triangles=triangles};mesh.RecalculateNormals();
-            string path=SubMeshes+"/Mosaico.asset";var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if(saved==null){saved=mesh;AssetDatabase.CreateAsset(mesh,path);}else{EditorUtility.CopySerialized(mesh,saved);UnityEngine.Object.DestroyImmediate(mesh);}
+            var saved=SubSaveEditableMesh(mesh,"Mosaico del árbol");
             string pathMat=SubMaterials+"/Incrustación del mosaico.mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(pathMat);
             if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,pathMat);}
             mat.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(SubTextures+"/Árbol del mosaico.png"));
             mat.SetFloat("_Smoothness",.1f);EditorUtility.SetDirty(mat);
             var go=Group("Árbol incrustado en la plaza",root).gameObject;
+            go.transform.position=center;
             go.AddComponent<MeshFilter>().sharedMesh=saved;go.AddComponent<MeshRenderer>().sharedMaterial=mat;
         }
         static void SubFountain(Transform parent)
@@ -237,22 +244,70 @@ namespace ElBosque.EditorTools
                 v.y=Mathf.Lerp(source.y,impact.y,t*t);
                 return v;
             }
-            // Sección oval cerrada, perpendicular a la tangente en todo el arco.
-            Vector3 Rim(float t,int index)
+            // El caudal sale unido de la gárgola y se estira al ganar velocidad.
+            // Al final dos hilos se despegan de los bordes de la vena principal.
+            void Filament(float start,int strand)
             {
-                var tangent=Line(Mathf.Min(1,t+.008f))-Line(Mathf.Max(0,t-.008f));
-                var normal=Vector3.Cross(tangent,side).normalized;
-                float angle=index*Mathf.PI*.25f;
-                return Line(t)+side*(Mathf.Lerp(.048f,.102f,t)*Mathf.Cos(angle))
-                    +normal*(Mathf.Lerp(.038f,.051f,t)*Mathf.Sin(angle));
+                const int steps=22,sides=9;
+                Vector3 Rim(float t,int j)
+                {
+                    float fall=Mathf.SmoothStep(0,1,t);
+                    var tangent=Line(Mathf.Min(1,t+.006f))-Line(Mathf.Max(0,t-.006f));
+                    var normal=Vector3.Cross(tangent,side).normalized;
+                    float a=j*2*Mathf.PI/sides;
+                    float width=Mathf.Lerp(.047f,.014f,fall);
+                    float depth=Mathf.Lerp(.037f,.010f,fall);
+                    var center=Line(t);
+                    if(strand!=0)
+                    {
+                        float part=Mathf.InverseLerp(start,1,t);
+                        float spread=Mathf.SmoothStep(0,1,part);
+                        center+=side*strand*(.014f+.049f*spread)
+                              +normal*(strand>0?.011f:-.005f)*spread;
+                        width=Mathf.Lerp(.015f,.006f,spread);
+                        depth=width*.78f;
+                    }
+                    float crease=1+(strand==0?.14f:.08f)*Mathf.Sin(3*a+7*t);
+                    return center+side*(width*crease*Mathf.Cos(a))+normal*(depth*crease*Mathf.Sin(a));
+                }
+                for(int i=0;i<steps;i++)
+                {
+                    float t=Mathf.Lerp(start,1,(float)i/steps),n=Mathf.Lerp(start,1,(i+1f)/steps);
+                    for(int j=0;j<sides;j++)jet.Quad(Rim(t,j),Rim(n,j),Rim(n,j+1),Rim(t,j+1));
+                }
             }
-            for(int i=0;i<16;i++)
-            for(int j=0;j<8;j++)
+            Filament(0,0);Filament(.45f,-1);Filament(.6f,1);
+
+            // Lenguas menudas de espuma en el choque. Los intervalos entre ellas dejan
+            // ver el espejo del pilón y los extremos de los tres hilos se hunden en el agua.
+            var rng=new System.Random(732);
+            for(int i=0;i<9;i++)
             {
-                float t=i/16f,next=(i+1)/16f;
-                jet.Quad(Rim(t,j),Rim(next,j),Rim(next,j+1),Rim(t,j+1));
+                float a=(i+(float)rng.NextDouble()*.45f)*Mathf.PI*2/9;
+                var radial=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                var across=Vector3.Cross(radial,Vector3.up);
+                float radius=.065f+.061f*(float)rng.NextDouble();
+                float width=.014f+.016f*(float)rng.NextDouble();
+                float height=.023f+.053f*(float)rng.NextDouble();
+                var sole=impact+radial*(radius*.56f)-Vector3.up*.005f;
+                var belly=impact+radial*radius+Vector3.up*(height*.58f);
+                var tip=impact+radial*(radius+.014f)+across*(width*.51f)+Vector3.up*height;
+                jet.Quad(sole-across*width,sole+across*width,belly+across*width*.55f,belly-across*width*.42f);
+                jet.Triangle(belly-across*width*.42f,belly+across*width*.55f,tip);
+                if(i%2!=0)continue;
+                var drop=impact+radial*(radius+.04f+.037f*(float)rng.NextDouble())
+                              +Vector3.up*(height+.045f+.040f*(float)rng.NextDouble());
+                float r=.008f+.005f*(float)rng.NextDouble();
+                for(int j=0;j<6;j++)
+                {
+                    float u=j*Mathf.PI/3,v=(j+1)*Mathf.PI/3;
+                    var p=drop+radial*(r*Mathf.Cos(u))+across*(r*Mathf.Sin(u));
+                    var q=drop+radial*(r*Mathf.Cos(v))+across*(r*Mathf.Sin(v));
+                    jet.Triangle(p,drop+Vector3.up*r*1.34f,q);
+                    jet.Triangle(q,drop-Vector3.up*r*1.70f,p);
+                }
             }
-            jet.Save("Caño del pilón",parent,SubWater(SubSurface.Cascada));
+            jet.Save("Caño del pilón",parent,SubWater(SubSurface.Chorro));
         }
         static void SubCave(Transform parent)
         {

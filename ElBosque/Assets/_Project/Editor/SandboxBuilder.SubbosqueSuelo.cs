@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -9,7 +8,7 @@ namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
-        sealed class SubGeometry
+        sealed partial class SubGeometry
         {
             readonly List<Vector3> vertices=new List<Vector3>();
             readonly List<Vector2> uv=new List<Vector2>();
@@ -34,34 +33,129 @@ namespace ElBosque.EditorTools
                     mesh.Triangle(vertices[triangles[i]]+drop,vertices[triangles[i+2]]+drop,vertices[triangles[i+1]]+drop);
                 return mesh;
             }
-            public void Beam(Vector3 p,Vector3 q,float width,float depth)
+            public IReadOnlyList<Vector3> WorldVertices => vertices;
+            public Bounds WorldBounds()
             {
-                Vector3 dir=(q-p).normalized;
-                Vector3 refAxis = Mathf.Abs(dir.y)>.93f?Vector3.forward:Vector3.up;
-                var u=Vector3.Cross(dir,refAxis).normalized*width*.5f;
-                var v=Vector3.Cross(dir,u).normalized*depth*.5f;
-                var ring=new[]{u+v,-u+v,-u-v,u-v};
-                for(int k=0;k<4;k++){int n=(k+1)%4;Quad(p+ring[k],p+ring[n],q+ring[n],q+ring[k]);}
-                Quad(p+ring[3],p+ring[2],p+ring[1],p+ring[0]);Quad(q+ring[0],q+ring[1],q+ring[2],q+ring[3]);
+                var bounds=new Bounds(vertices[0],Vector3.zero);
+                foreach(var vertex in vertices) bounds.Encapsulate(vertex);
+                return bounds;
+            }
+            // En una terraza cóncava o un puente que dobla, el centro de la caja puede
+            // quedar sobre el canal. El ancla se proyecta al triángulo realmente transitable.
+            public Vector3 WalkPivot(Vector3? near = null)
+            {
+                Vector3 target=near ?? WorldBounds().center;
+                Vector3 best=vertices[0];
+                float distance=float.PositiveInfinity;
+                for(int i=0;i<triangles.Count;i+=3)
+                {
+                    var a=vertices[triangles[i]];var b=vertices[triangles[i+1]];var c=vertices[triangles[i+2]];
+                    float area=SubArea(a,b,c);
+                    if(Mathf.Abs(area)<.000001f)continue;
+                    float u=SubArea(target,b,c)/area,v=SubArea(a,target,c)/area,w=1-u-v;
+                    if(u>=0 && v>=0 && w>=0)return a*u+b*v+c*w;
+                    Vector3 middle=(a+b+c)/3f;
+                    void CheckEdge(Vector3 from,Vector3 to)
+                    {
+                        var edge=to-from;var horizontal=edge;horizontal.y=0;
+                        float t=Mathf.Clamp01(Vector3.Dot(target-from,horizontal)/Mathf.Max(.000001f,horizontal.sqrMagnitude));
+                        var point=Vector3.MoveTowards(from+t*edge,middle,.025f);
+                        float d=(point.x-target.x)*(point.x-target.x)+(point.z-target.z)*(point.z-target.z);
+                        if(d<distance){distance=d;best=point;}
+                    }
+                    CheckEdge(a,b);CheckEdge(b,c);CheckEdge(c,a);
+                }
+                return best;
+            }
+            public Mesh BuildMesh(Vector3 pivot)
+            {
+                var mesh=new Mesh();
+                mesh.indexFormat=vertices.Count>65000?IndexFormat.UInt32:IndexFormat.UInt16;
+                mesh.SetVertices(vertices.Select(vertex=>vertex-pivot).ToList());
+                mesh.SetUVs(0,uv);
+                mesh.SetTriangles(triangles,0);
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+                return mesh;
             }
             public GameObject Save(string name,Transform parent,Material mat,bool collision=false)
             {
                 if(vertices.Count==0)return null;
-                string path=SubMeshes+"/"+name+".asset";
-                var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
-                bool create=saved==null;
-                if(create)saved=new Mesh{name=name};else saved.Clear();
-                saved.indexFormat=vertices.Count>65000?IndexFormat.UInt32:IndexFormat.UInt16;
-                saved.SetVertices(vertices);saved.SetUVs(0,uv);saved.SetTriangles(triangles,0);
-                saved.RecalculateNormals();saved.RecalculateBounds();
-                if(create)AssetDatabase.CreateAsset(saved,path);
-                else EditorUtility.SetDirty(saved);
-                var go=Group(name,parent).gameObject;
-                if(mat){go.AddComponent<MeshFilter>().sharedMesh=saved;go.AddComponent<MeshRenderer>().sharedMaterial=mat;}
+                SubCarveWaterwall(name);
+                // El firme de una escalera se mueve junto con sus peldaños y se selecciona
+                // en el mismo objeto. Los dibujos del suelo conservan las UV medidas en el mundo.
+                Vector3 pivot=mat?WorldBounds().center:parent.position;
+                var saved=SubSaveEditableMesh(BuildMesh(pivot),name);
+                GameObject go=mat?SubMeshObject(name,parent,pivot,saved,new[]{mat}):parent.gameObject;
                 if(collision)go.AddComponent<MeshCollider>().sharedMesh=saved;
                 return go;
             }
         }
+        static void SubAgruparObras(Transform world)
+        {
+            var street=world.Find("Terrazas y calles");
+            Physics.SyncTransforms();
+            // El punto de edición queda accesible aunque el centro de la plaza esté
+            // ocupado por el pilón, una vivienda o sus muebles.
+            var obstructions=new List<Bounds>();
+            var town=world.Find("Edificios, memorias y soportes");
+            if(town)obstructions.AddRange(town.GetComponentsInChildren<Renderer>().Select(r=>r.bounds));
+            var fuente=world.Find("Canales del archivo/Fuente_Del_Manantial");
+            if(fuente)obstructions.Add(fuente.GetComponent<Renderer>().bounds);
+            foreach(Transform place in street)
+            {
+                var floor=place.Find(place.name+" - suelo");
+                if(!floor)continue;
+                var collider=floor.GetComponent<MeshCollider>();
+                var original=place.position;
+                bool Visible(Vector3 p)
+                {
+                    foreach(var offset in new[]{Vector3.zero,Vector3.left*.18f,Vector3.right*.18f,Vector3.forward*.18f,Vector3.back*.18f})
+                        if(!collider.Raycast(new Ray(p+offset+Vector3.up*.24f,Vector3.down),out _,.5f))return false;
+                    var sight=new Ray(p+Vector3.up*.06f,(SubCameraPosition-p).normalized);
+                    foreach(var bounds in obstructions)
+                    {
+                        if(bounds.IntersectRay(sight,out float hit) && hit<4f)return false;
+                        if(bounds.max.y<p.y+.06f || bounds.min.y>p.y+1.6f)continue;
+                        if(p.x>=bounds.min.x-.33f && p.x<=bounds.max.x+.33f &&
+                           p.z>=bounds.min.z-.33f && p.z<=bounds.max.z+.33f)return false;
+                    }
+                    return !Physics.CheckCapsule(p+Vector3.up*.26f,p+Vector3.up*.76f,.20f,~0,QueryTriggerInteraction.Ignore);
+                }
+                // Frente de la fuente, a la derecha del pilón: la pintura deja aquí pavimento libre.
+                var preferred=place.name=="Plaza del abasto"?SubPixel(936,809,original.y):original;
+                var pivot=Visible(preferred)?preferred:original;
+                if(!Visible(pivot))
+                {
+                    bool found=false;
+                    for(int ring=1;ring<=18 && !found;ring++)
+                    {
+                        int samples=8*ring;
+                        for(int i=0;i<samples;i++)
+                        {
+                            float angle=i*Mathf.PI*2f/samples;
+                            var next=original+new Vector3(Mathf.Sin(angle),0,-Mathf.Cos(angle))*(ring*.32f);
+                            if(!Visible(next))continue;
+                            pivot=next;found=true;break;
+                        }
+                    }
+                }
+                if(pivot==original)continue;
+                var children=place.Cast<Transform>().Select(t=>(piece:t,at:t.position)).ToArray();
+                place.position=pivot;
+                foreach(var child in children)child.piece.position=child.at;
+            }
+            void Fijar(string obra,string tramo)
+            {
+                var pieza=world.Find(obra);
+                if(pieza)pieza.SetParent(street.Find(tramo),true);
+            }
+            Fijar("Árbol incrustado en la plaza","Calle del mosaico");
+            Fijar("Canales del archivo/Puente_De_Dos_Ojos","Puente de los estandartes");
+            Fijar("Canales del archivo/Puente_De_Dos_Ojos_Oriental","Puente de los estandartes");
+            Fijar("Canales del archivo/Puente_De_La_Cascada","Andén de los registros");
+        }
+
         static float SubArea(Vector3 a, Vector3 b, Vector3 c)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
         static void SubPolygon(SubGeometry geometry,Vector3[] points,List<Vector3[]> openings)
         {
@@ -227,11 +321,46 @@ namespace ElBosque.EditorTools
             return (0f,1f);
         }
 
-        static void SubBuildTerrace(Transform root,SubTerrace deck,SubWalk[] routes=null)
+        // Una albardilla remata un desnivel. El desembarco y la plaza se solapan
+        // a cota cero: sus límites de parcela quedan bajo el mismo pavimento.
+        static List<Vector3[]> SubExposedCap(SubPlan plan,SubTerrace deck,List<Vector3[]> openings)
         {
-            var group=Group(deck.nombre,root);var pts=deck.puntos.Select(p=>p.World).ToArray();
-            var openings=SubOpenings(deck.cota,routes??Array.Empty<SubWalk>());
-            var cap=new SubGeometry();SubPolygon(cap,pts,openings);cap.Save(deck.nombre+" - suelo",group,SubFloor,true);
+            if(deck.nombre!="Desembarco del pozo" && deck.nombre!="Plaza del abasto")return openings;
+            var cover=new List<Vector3[]>(openings);
+            foreach(var other in plan.terrazas)
+            {
+                if(other==deck || Mathf.Abs(other.cota-deck.cota)>.001f)continue;
+                var floor=new SubGeometry();
+                SubPolygon(floor,other.puntos.Select(p=>p.World).ToArray(),openings);
+                var face=floor.WorldVertices;
+                for(int i=0;i<face.Count;i+=3)cover.Add(new[]{face[i],face[i+2],face[i+1]});
+            }
+            foreach(var walk in plan.pasos)
+            {
+                var line=walk.puntos.Select(p=>p.World).ToArray();
+                var half=SubWalkSides(line,walk.ancho);
+                for(int i=1;i<line.Length;i++)
+                {
+                    var a=line[i-1];var b=line[i];
+                    if(Mathf.Abs(a.y-deck.cota)>.001f || Mathf.Abs(b.y-deck.cota)>.001f)continue;
+                    var h=half[i-1];var k=half[i];
+                    var strip=new[]{a-h,a+h,b+k,b-k};
+                    if(SubArea(strip[0],strip[1],strip[2])<0)Array.Reverse(strip);
+                    cover.Add(strip);
+                }
+            }
+            return cover;
+        }
+
+        static void SubBuildTerrace(Transform root,SubTerrace deck,SubPlan plan)
+        {
+            var pts=deck.puntos.Select(p=>p.World).ToArray();
+            var group=Group(deck.nombre,root);
+            var openings=SubOpenings(deck.cota,plan.pasos);
+            var exposedCap=SubExposedCap(plan,deck,openings);
+            var cap=new SubGeometry();SubPolygon(cap,pts,openings);
+            group.position=cap.WalkPivot();
+            cap.Save(deck.nombre+" - suelo",group,SubPavimento(deck.nombre),true);
             cap.Soffit(.24f).Save(deck.nombre+" - intradós del forjado",group,SubWall);
             var walls=new SubGeometry();var edges=new SubGeometry();
             var center=pts.Aggregate(Vector3.zero,(sum,v)=>sum+v)/pts.Length;
@@ -255,7 +384,7 @@ namespace ElBosque.EditorTools
                     }
                 }
                 // La albardilla sigue el borde físico de la terraza también por encima del arco de autor.
-                foreach(var span in SubMasonrySpans(start,end,openings))
+                foreach(var span in SubMasonrySpans(start,end,exposedCap))
                 {
                     var a=span.start;var b=span.end;var length=Vector3.Distance(a,b);
                     int n=Mathf.Max(1,Mathf.RoundToInt(length/.55f));
@@ -270,18 +399,23 @@ namespace ElBosque.EditorTools
             }
             walls.Save(deck.nombre+" - fábrica",group,SubWall);
             edges.Save(deck.nombre+" - dovelas y albardillas",group,SubCap);
+            if(deck.nombre=="Descansillo de los dos archivos")SubWaterPortal(group);
         }
 
         static void SubBuildWalk(Transform root,SubWalk walk)
         {
-            var group=Group(walk.nombre,root);
             var pts=walk.puntos.Select(p=>p.World).ToArray();
+            var group=Group(walk.nombre,root);
             var sides=SubWalkSides(pts,walk.ancho);
             var paved=new SubGeometry();var ramp=new SubGeometry();var front=new SubGeometry();
             var arches=new SubGeometry();var structure=new SubGeometry();
             var stoneTreads=new[]{new SubGeometry(),new SubGeometry(),new SubGeometry()};
             int course=0;
-            float lastHeight=pts[0].y+.015f;
+            // El mercado y el desembarco cubren íntegramente este paso a la misma cota.
+            // Su firme sigue bajo los pies del gato. La piedra visible pertenece a las dos plazas.
+            bool cubiertoPorPlaza=walk.nombre=="Camino del desembarco al mercado";
+            float resalto=cubiertoPorPlaza ? -.025f : .015f;
+            float lastHeight=pts[0].y+resalto;
             bool onFoundation=walk.nombre=="Escalera del brocal del pozo";
             for(int i=0;i<pts.Length-1;i++)
             {
@@ -300,7 +434,7 @@ namespace ElBosque.EditorTools
                         bottomL.y=bottomR.y=Mathf.Min(bottomL.y,-.09f);
                         bottomLL.y=bottomRR.y=Mathf.Min(bottomLL.y,-.09f);
                     }
-                    float top=(l.y+ll.y)*.5f+.015f;
+                    float top=(l.y+ll.y)*.5f+resalto;
                     l.y=r.y=ll.y=rr.y=top;
                     if(Mathf.Abs(b.y-a.y)>.001f)
                     {
@@ -321,7 +455,7 @@ namespace ElBosque.EditorTools
                         }
                         course++;
                     }
-                    else paved.TopQuad(l,r,rr,ll);
+                    else if(!cubiertoPorPlaza)paved.TopQuad(l,r,rr,ll);
                     if(Mathf.Abs(top-lastHeight)>.0005f)
                     {
                         Vector3 rise=Vector3.up*(top-lastHeight);
@@ -347,13 +481,26 @@ namespace ElBosque.EditorTools
                     }
                 }
             }
+            // Mitad de la longitud recorrida, sobre el eje del puente, aun cuando tenga un codo.
+            float middleDistance=0;
+            for(int i=1;i<pts.Length;i++)middleDistance+=Vector3.Distance(pts[i-1],pts[i])*.5f;
+            for(int i=1;i<pts.Length;i++)
+            {
+                float span=Vector3.Distance(pts[i-1],pts[i]);
+                if(middleDistance<=span || i==pts.Length-1)
+                {
+                    group.position=ramp.WalkPivot(Vector3.Lerp(pts[i-1],pts[i],middleDistance/Mathf.Max(.00001f,span)));
+                    break;
+                }
+                middleDistance-=span;
+            }
             paved.Save(walk.nombre+" - losas",group,SubFloor);
             front.Save(walk.nombre+" - alzados",group,SubWall);
             arches.Save(walk.nombre+" - roscas",group,SubCap);
             string[] colors={"e7dbe7","dfd0e1","eddfed"};
             for(int i=0;i<stoneTreads.Length;i++)
                 stoneTreads[i].Save(walk.nombre+" - huellas de caliza "+i,group,
-                    SubMat("Bloques de la escalera "+i,colors[i],"Sillería de las galerías",.46f));
+                    SubMat("Huellas de cantería "+i,colors[i],"Aparejo de las galerías",.54f));
             structure.Save(walk.nombre+" - bóveda y zancas",group,SubWall);
             ramp.Save(walk.nombre+" - firme",group,null,true);
         }

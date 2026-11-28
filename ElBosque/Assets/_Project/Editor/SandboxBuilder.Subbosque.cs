@@ -76,13 +76,20 @@ namespace ElBosque.EditorTools
             review.nearClipPlane=1; review.farClipPlane=250; review.enabled=false;
             review.GetUniversalAdditionalCameraData().renderPostProcessing=true;
             var floors=Group("Terrazas y calles",world);
-            foreach(var deck in plan.terrazas) SubBuildTerrace(floors,deck,plan.pasos);
+            foreach(var deck in plan.terrazas) SubBuildTerrace(floors,deck,plan);
             foreach(var route in plan.pasos) SubBuildWalk(floors,route);
             SubParapets(world,plan);
             SubScenery(world,finishedArt,plan);
+            if (finishedArt)
+            {
+                SubColocacionesAutor(world);
+                SubImplantarPlano(world);
+            }
+            SubAgruparObras(world);
             foreach(var light in Object.FindObjectsByType<Light>())light.GetUniversalAdditionalLightData();
             EditorSceneManager.SaveScene(scene,SubScene);
-            if(finishedArt) RegisterScenes();
+            if (finishedArt && !EditorBuildSettings.scenes.Any(entry => entry.path == SubScene))
+                EditorBuildSettings.scenes = EditorBuildSettings.scenes.Concat(new[] {new EditorBuildSettingsScene(SubScene, true)}).ToArray();
             AssetDatabase.SaveAssets();
             SubbosqueReview.FrameSceneView();
         }
@@ -109,7 +116,7 @@ namespace ElBosque.EditorTools
             if(!profile){profile=ScriptableObject.CreateInstance<VolumeProfile>();AssetDatabase.CreateAsset(profile,path);}
             Effect<Tonemapping>(profile).mode.Override(TonemappingMode.Neutral);
             var contrast=Effect<ColorAdjustments>(profile);
-            contrast.contrast.Override(18);contrast.saturation.Override(5);contrast.postExposure.Override(-.10f);
+            contrast.contrast.Override(18);contrast.saturation.Override(5);contrast.postExposure.Override(0f);
             var bloom=Effect<Bloom>(profile);bloom.threshold.Override(.88f);bloom.intensity.Override(.35f);bloom.scatter.Override(.66f);
             var volume=new GameObject("Aire de las galerías").AddComponent<Volume>();
             volume.isGlobal=true;volume.sharedProfile=profile;
@@ -140,8 +147,19 @@ namespace ElBosque.EditorTools
             }
             EditorUtility.SetDirty(mat); subMaterials.Add(id,mat);return mat;
         }
-        static Material SubFloor => SubMat("Calzada de losas","eee1f0","Losas del archivo",.39f);
-        static Material SubWall => SubMat("Sillares de cimiento","ded8ec","Sillería de las galerías",.36f);
+        static Material SubFloor => SubMat("Calzada de juntas vivas","eee1f0","Calzada de juntas vivas",.41f);
+        static Material SubWall => SubMat("Sillería de los canales","ded8ec","Aparejo de las galerías",.54f);
+        static Material SubPavimento(string calle)
+        {
+            switch (calle)
+            {
+                case "Plaza del abasto":
+                case "Desembarco del pozo":
+                    return SubMat("Caliza del mercado","ffe8dd","Calzada de juntas vivas",.41f);
+                default:
+                    return SubFloor;
+            }
+        }
         static Material SubCap => SubMat("Cantos desgastados","a699af");
         static Material SubRock => SubMat("Esquisto morado","82718e",Root+"/Art/Textures/Sumergida/Risco.png",.25f);
 

@@ -11,19 +11,33 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from kit_formas import MATERIALS, piece, termina
-from subbosque_arquitectura import UP, V, lin, mundo, prism, vistas_aisladas, SITIOS
+from kit_formas import MATERIALS, bloque, piece, termina
+from subbosque_arquitectura import UP, V, lin, prism, vistas_aisladas
+
+def mundo(px,py,h):
+    d=6400*(55.2-h)/(py+1950)
+    return V(-3.483935+(px-768)*d/6400,h,-142.930677+d)
+
 
 PIVOTES = {
     'Puente_De_Dos_Ojos': (649, 342, 1.4),
+    'Puente_De_Dos_Ojos_Oriental': (649, 342, 1.4),
     'Puente_De_La_Cascada': (1288, 619, 2.4),
     'Fuente_Del_Manantial': (870, 795, 0),
 }
-SITIOS.update(PIVOTES)
+# Transformaciones de los planos de alzado al centro de sus apoyos. El giro en
+# el mundo se registra en el catálogo y se aplica en Unity, nunca al objeto.
+APOYOS = {
+    'Puente_De_Dos_Ojos': (-2.36111469, -5.36, 1.48615034, -19.88062348),
+    'Puente_De_Dos_Ojos_Oriental': (2.25232263, -5.36, -.14997779, 51.17721635),
+    'Puente_De_La_Cascada': (.63613, -6.36, .28741, 24.38969),
+    'Fuente_Del_Manantial': (-.16498, 0, 1.10136, -9.34063),
+}
 PALETA = {
     'SB_Piedra': '7e6e92', 'SB_CalizaDeCanto':'9f8ca3', 'PizarraAzul':'655a82',
     'PiedraMalva':'71657f', 'PizarraNoche':'534769', 'MorteroArchivo':'564c64',
     'MusgoFrio':'6e7957', 'MusgoViejo':'80805d','SB_MusgoSeco':'ab9766',
+    'HierroForja':'47394b', 'LatonArchivo':'bc8f53',
     'PetaloDeCueva':'d9dbe4', 'CristalMiel':'ffdb89', 'MaderaTallada':'694b48', 'AguaUmbria':'2f4a81', 'AguaCobalto':'436da9',
     'AguaCresta':'75b2e3', 'EspumaCascada':'c1dff6', 'HojasDeParra':'717956',
 }
@@ -46,21 +60,31 @@ class Fachada:
     """Alzado métrico: eje horizontal entre apoyos y eje vertical a plomo."""
     def __init__(self, name, p, izquierda, derecha, cota, seed):
         self.p=p
-        self.org=mundo(*PIVOTES[name])
+        dx,dy,dz,giro=APOYOS[name]
+        self.org=mundo(*PIVOTES[name])+V(dx,dy,dz)
+        rad=math.radians(giro); self.cos,self.sin=math.cos(rad),math.sin(rad)
         self.h=cota
-        self.l=mundo(*izquierda,cota)
-        self.r=mundo(*derecha,cota)
+        l_world=mundo(*izquierda,cota);r_world=mundo(*derecha,cota)
+        self.l=self.local(l_world);self.r=self.local(r_world)
         self.a,self.b=izquierda,derecha
         self.rise=(derecha[1]-izquierda[1])/(derecha[0]-izquierda[0])
-        self.vertical_mpp=((self.l.z+self.r.z)*.5+142.930677)/6400
+        self.vertical_mpp=((l_world.z+r_world.z)*.5+142.930677)/6400
         self.rng=random.Random(seed)
         axis=(self.r-self.l).normalized()
         self.ins=V(-axis.z,0,axis.x).normalized()
         if self.ins.z<0: self.ins=-self.ins
 
+    def local(self,world):
+        x,y,z=world-self.org
+        return V(x*self.cos-z*self.sin,y,x*self.sin+z*self.cos)
+
+    def world(self,local):
+        x,y,z=local
+        return self.org+V(x*self.cos+z*self.sin,y,-x*self.sin+z*self.cos)
+
     def at(self,x,y,prof=0):
         t=(x-self.a[0])/(self.b[0]-self.a[0])
-        base=self.l.lerp(self.r,t)-self.org
+        base=self.l.lerp(self.r,t)
         base.y+=(self.a[1]+self.rise*(x-self.a[0])-y)*self.vertical_mpp
         return base+self.ins*prof
 
@@ -216,6 +240,46 @@ def cuerpo_del_puente(f, xmin, xmax, ojos, grosor):
         ojo=next((o for o in ojos if abs(x-o.x)<=o.r),None)
         cierre_entre(limite(x,ojo),f.at(x,f.top(x),.075),normal,'SB_Piedra')
 
+    # Por debajo de la línea que se ve en la pintura, los pilares continúan
+    # hasta el lecho. Las dos caras del zócalo y las testas tienen hiladas:
+    # un mismo sillar de 0,46 × 0,23 m se lee también bajo la calzada.
+    pix_m=(xmax-xmin)/(f.at(xmax,f.top(xmax)) - f.at(xmin,f.top(xmin))).length
+    juntas=[xmin]+[e for o in ojos for e in (o.x-o.r,o.x+o.r) if xmin<e<xmax]+[xmax]
+    juntas=sorted(juntas)
+    for izq,der in zip(juntas,juntas[1:]):
+        if any(abs((izq+der)*.5-o.x)<o.r for o in ojos):
+            continue
+        max_h=f.at((izq+der)*.5,max(o.bottom for o in ojos),.075).y-piso
+        cursos=max(1,round(max_h/.235)); h=max_h/cursos
+        for j in range(cursos):
+            long=.46*pix_m
+            marks=[izq]
+            x=izq+long*(.50 if j%2 else 1)
+            while x<der-.07*pix_m:
+                marks.append(x);x+=long
+            marks.append(der)
+            for k,(l,r) in enumerate(zip(marks,marks[1:])):
+                if (r-l)<.05*pix_m: continue
+                pl,pr=base(l+.009*pix_m),base(r-.009*pix_m)
+                for vec,normal in ((-f.ins*.012,-f.ins),(f.ins*(grosor+.012),f.ins)):
+                    v1=pl+vec+UP*(j*h+.014);v2=pr+vec+UP*(j*h+.014)
+                    coords=[v1,v2,v2+UP*(h-.022),v1+UP*(h-.022)]
+                    front_face(f.p,coords,('PiedraMalva','PizarraAzul','SB_Piedra')[(j+2*k)%3],normal)
+        for x,sign in ((izq,-1),(der,1)):
+            if x!=xmin and x!=xmax: continue
+            start=base(x)+eje*(sign*.012)
+            alto_liso=f.at(x,f.top(x),.075).y-piso
+            rows=round(alto_liso/.24);stride=alto_liso/rows
+            for j in range(rows):
+                span=0; ancho=.45 if j%2 else .23
+                while span<grosor-.025:
+                    nxt=min(grosor,span+ancho)
+                    lo=start+f.ins*(span+.009)+UP*(j*stride+.011)
+                    hi=start+f.ins*(nxt-.009)+UP*(j*stride+.011)
+                    front_face(f.p,[lo,hi,hi+UP*(stride-.02),lo+UP*(stride-.02)],
+                               ('PiedraMalva','PizarraAzul','SB_Piedra')[(j+int(span*4))%3],eje*sign)
+                    span=nxt;ancho=.45
+
     # Hiladas traseras sobre los macizos. Cada sillar termina en el extradós
     # cuando una hilada cruza el hueco; deja legible la rosca del otro extremo.
     y=min(f.top(xmin),f.top(xmax))+4
@@ -323,6 +387,7 @@ def two_eyes():
     back.slab([(554,423),(573,422),(575,424),(554,426)],.25,'SB_CalizaDeCanto',-.10)
     for x,y,c,l in ((526,346,36,37),(552,344,19,23),(642,332,47,45)):
         f.drape(x,y,c,l)
+    n='Puente_De_Dos_Ojos_Oriental';p=piece(n)
     f=Fachada(n,p,(647,320),(791,385),1.4,580)
     arcade(f,647,791,[Ojo(700,423,37,33,8,13,456,.19)],456)
     for x,y,c,l in ((651,344,46,45),(754,382,24,43),(778,389,15,29)):
@@ -337,6 +402,97 @@ def waterfall():
         f.drape(x,y,c,l)
 
 
+def captacion_trasera(f, coronacion, crest):
+    """Arqueta maciza de captación detrás de la boca, con registro e hiladas a tizón."""
+    rng=random.Random(834)
+    extremo_izq,extremo_der=coronacion[0][0],coronacion[-1][0]
+    def fondo(x):
+        u=(x-extremo_izq)/(extremo_der-extremo_izq)
+        return .37+.52*math.sin(math.pi*u)**.83
+    def vertice(x,y,retranqueo=0):
+        return f.at(x,y,fondo(x)+retranqueo)
+    def piel(primera,segunda,material):
+        n=len(primera)
+        caras=[tuple(reversed(range(n))),tuple(range(n,2*n))]
+        caras += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+        f.p.mesh(primera+segunda,caras,material)
+    # El núcleo gira hacia las dos testas. Cada intervalo tiene su propia
+    # solera y coronación, con espesor real también bajo las juntas de la piel.
+    for (a,ya),(b,yb) in zip(coronacion,coronacion[1:]):
+        traza=[(a,ya+.40),(b,yb+.40),(b,740),(a,740)]
+        piel([f.at(x,y,.16) for x,y in traza],[vertice(x,y,-.033) for x,y in traza],'MorteroArchivo')
+    piedras=('PiedraMalva','SB_Piedra','PizarraAzul','PiedraMalva','SB_CalizaDeCanto')
+    # Sillares de 31–47 cm por 19–21 cm; alternar llagas con media pieza a
+    # soga. Los hombros siguen la curva del muro al volver hacia la portada.
+    for fila in range(8):
+        base=740-fila*9.6
+        x=extremo_izq-(fila%2)*8
+        while x<extremo_der:
+            fin=x+rng.uniform(15,22)
+            a=max(x,extremo_izq)+.26;b=min(fin,extremo_der)-.26
+            if b>a+.5:
+                muestras=[a,(a+b)/2,b]
+                paso=[(u,max(base-9.28,crest(u)+.18)) for u in muestras]
+                paso=[(u,v) for u,v in paso if v<base-.45]
+                if len(paso)>=2:
+                    perfil=paso+[(u,base-.18) for u,_ in reversed(paso)]
+                    centro_x=sum(u for u,_ in perfil)/len(perfil)
+                    centro_y=sum(v for _,v in perfil)/len(perfil)
+                    relieve=rng.uniform(.006,.025)
+                    cara=[vertice(u+(centro_x-u)*.038,v+(centro_y-v)*.063,relieve)
+                          for u,v in perfil]
+                    canto=[vertice(u,v,relieve-.011) for u,v in perfil]
+                    tronco=[vertice(u,v,-.046) for u,v in perfil]
+                    mat=rng.choice(piedras)
+                    piel(cara,canto,mat)
+                    piel(canto,tronco,mat)
+            x=fin
+    # Las dos esquinas no terminan en un corte liso. Los tizones se meten
+    # en profundidad desde el testero hasta el plano de las dovelas.
+    for x,signo in ((extremo_izq,-1),(extremo_der,1)):
+        for fila in range(2):
+            y0=740-fila*9.55-.2;y1=max(crest(x)+.3,y0-9.10)
+            for i in range(2):
+                a=.162+i*.106;b=a+.103
+                c=[f.at(x,y0,a),f.at(x,y0,b),f.at(x,y1,b),f.at(x,y1,a)]
+                prism(f.p,c,(f.r-f.l).normalized()*(signo*.016),piedras[(i+fila)%len(piedras)])
+    for i,((a,ya),(b,yb)) in enumerate(zip(coronacion,coronacion[1:])):
+        l=a+.15;r=b-.15
+        if r<=l: continue
+        # Remates acuñados por debajo y con dos pendientes que escurren el agua.
+        perfil=[f.at(l,crest(l),.18),f.at(r,crest(r),.18),
+                vertice(r,crest(r)+.55,.02),vertice(l,crest(l)+.55,.02)]
+        piel(perfil,[v+UP*.026 for v in perfil],piedras[(i+1)%len(piedras)])
+    # Registro detrás del surtidor. El bastidor, las cinco pletinas y los
+    # tiradores tienen espesor y dejan leer la piedra de fondo entre barras.
+    x0,x1=872,893
+    umbral,centro,radio=727,711,(x1-x0)/2
+    cx=(x0+x1)/2
+    arco=[(cx+radio*math.cos(math.pi*i/14),centro-radio*math.sin(math.pi*i/14)) for i in range(15)]
+    contorno=[(x1,umbral)]+arco+[(x0,umbral)]
+    prism(f.p,[vertice(x,y,.027) for x,y in contorno],f.ins*.012,'PizarraNoche')
+    trayecto=[vertice(x,y,.063) for x,y in contorno+[contorno[0]]]
+    f.p.sweep(trayecto,[.024]*len(trayecto),'SB_CalizaDeCanto',segments=5)
+    for u in (-.68,-.34,0,.34,.68):
+        x=cx+u*radio;techo=centro-radio*math.sqrt(1-u*u)
+        ini=vertice(x,techo+.65,.060);fin=vertice(x,umbral-.65,.060)
+        f.p.sweep([ini,fin],[.010,.011],'HierroForja',segments=6)
+    for y in (716,723):
+        f.p.sweep([vertice(x0+.7,y,.062),vertice(x1-.7,y,.062)],
+                  [.013,.013],'HierroForja',segments=6)
+    # Liquen asentado en las juntas: dos ondulaciones discretas que acompañan
+    # las piedras del testero dejando su lectura y el acceso al registro.
+    for x,y in ((836,721),(849,710),(856,698),(865,688),(902,683),(911,698),(920,712)):
+        for j in range(rng.randint(3,5)):
+            xx=x+rng.uniform(-3,3);yy=max(crest(xx)+.8,y+rng.uniform(-2.5,2.5))
+            if yy>739:continue
+            ancho=rng.uniform(1.0,2.4);alto=rng.uniform(.6,1.3)
+            perfil=[(xx-ancho,yy),(xx-ancho*.45,yy-alto),(xx+ancho*.67,yy-alto*.65),
+                    (xx+ancho,yy+.12),(xx+ancho*.3,yy+alto),(xx-ancho*.63,yy+alto*.72)]
+            cara=[vertice(u,v,.029) for u,v in perfil]
+            prism(f.p,cara,f.ins*.012,rng.choice(('MusgoViejo','MusgoFrio','SB_MusgoSeco')))
+
+
 def piedra_arco_pilon(f):
     # El brocal se asienta en un contrafuerte escalonado de verdín.
     # La junta superior sube hasta la corona de la boca y cae hacia los hombros.
@@ -349,10 +505,7 @@ def piedra_arco_pilon(f):
         return coronacion[-1][1]
     f.top=crest
     eye=Ojo(884,691,12,11.5,7.7,7,701,f.rise)
-    # Telón de piedra continuo, con el conducto oscuro retirado bajo la rosca.
-    # Las hiladas del contrafuerte son horizontales aun donde la silueta se rompe.
-    outlines=coronacion+[(935,740),(824,740)]
-    f.slab(outlines,.34,'MorteroArchivo',.17)
+    captacion_trasera(f,coronacion,crest)
     rng=f.rng
     for row in range(8):
         y=664+9.75*row
@@ -402,9 +555,9 @@ def piedra_arco_pilon(f):
 
 
 def fountain():
-    n='Fuente_Del_Manantial';p=piece(n);org=mundo(*PIVOTES[n])
-    center=mundo(861,751,.42)-org
+    n='Fuente_Del_Manantial';p=piece(n)
     f=Fachada(n,p,(826,665),(930,658),1.66,930)
+    center=f.local(mundo(861,751,.42))
     piedra_arco_pilon(f)
     # Dos anillos de bloques con los cantos desconchados alrededor del zócalo.
     rng=random.Random(460)
@@ -436,7 +589,7 @@ def fountain():
     water=.346
     surface=[site(i*math.tau/50,1.30,water)for i in range(50)]
     front_face(p,surface,'AguaCobalto',UP)
-    splash=mundo(875,746,water)-org
+    splash=f.local(mundo(875,746,water))
     # Flores blancas de la mampostería en ambos hombros, plantadas fuera del vaso.
     for sign in (-1,1):
         for i in range(4):
@@ -456,8 +609,50 @@ def fountain():
                 shoulder=V(-.045*math.sin(a),.03,.045*math.cos(a))
                 at=base+UP*z
                 front_face(p,[at,at+.48*direction+shoulder,at+direction,at+.48*direction-shoulder],'MusgoViejo',UP)
-    mouth=f.at(887,688,.0)+org
-    print('[caño] salida',tuple(round(i,4)for i in mouth),'impacto',tuple(round(i,4)for i in (splash+org)))
+    mouth=f.world(f.at(887,688,.0))
+    print('[caño] salida',tuple(round(i,4)for i in mouth),'impacto',tuple(round(i,4)for i in f.world(splash)))
+
+
+def herrajes_y_pretiles():
+    # Un tramo es una pieza editable. X recorre la calle, Z cruza el pretil;
+    # la base se sitúa sobre la huella, también en el último escalón de un tramo.
+    p=piece('Pretil_De_Canteria')
+    bloque(p,(0,.067,0),(1.60,.134,.126),'MorteroArchivo',.009)
+    juntas=(-.80,-.443,-.038,.364,.80)
+    for j,(a,b) in enumerate(zip(juntas,juntas[1:])):
+        bloque(p,((a+b)/2,.072,0),(b-a-.007,.136,.146),
+               ('PiedraMalva','SB_Piedra','PizarraAzul','SB_Piedra')[j],.011)
+
+    p=piece('Pilar_De_Pretil')
+    bloque(p,(0,.033,0),(.190,.066,.210),'SB_CalizaDeCanto',.012)
+    bloque(p,(0,.099,0),(.168,.070,.185),'PiedraMalva',.009)
+    bloque(p,(0,.228,0),(.153,.191,.171),'SB_Piedra',.008)
+    bloque(p,(0,.326,0),(.147,.011,.165),'MorteroArchivo',.002)
+    bloque(p,(0,.417,0),(.154,.173,.171),'SB_Piedra',.008)
+    bloque(p,(0,.516,0),(.177,.028,.193),'PiedraMalva',.005)
+
+    p=piece('Remate_De_Pretil')
+    bloque(p,(0,.014,0),(.197,.028,.207),'PiedraMalva',.005)
+    bloque(p,(0,.043,0),(.240,.037,.250),'SB_CalizaDeCanto',.007)
+    bloque(p,(0,.061,0),(.218,.008,.228),'SB_Piedra',.003)
+
+    p=piece('Pasamanos_Con_Barrotes')
+    bloque(p,(0,.336,0),(1.60,.068,.070),'HierroForja',.009)
+    bloque(p,(0,.163,0),(1.60,.034,.039),'HierroForja',.004)
+    for x in (-.4,0,.4):
+        bloque(p,(x,.161,0),(.040,.322,.044),'HierroForja',.004)
+        bloque(p,(x,.273,0),(.053,.025,.053),'PizarraNoche',.004)
+        bloque(p,(x,.017,0),(.052,.034,.052),'PizarraNoche',.003)
+
+    p=piece('Murete_De_Jamba')
+    bloque(p,(0,.255,0),(.996,.51,.245),'MorteroArchivo',.006)
+    for j,seams in enumerate(((-.5,-.14,.20,.5),(-.5,-.33,.06,.5),(-.5,-.07,.30,.5))):
+        for k,(a,b) in enumerate(zip(seams,seams[1:])):
+            bloque(p,((a+b)/2,.087+j*.169,0),(b-a-.006,.164,.265),
+                   ('PiedraMalva','SB_Piedra','PizarraAzul','SB_CalizaDeCanto')[(j+k)%4],.011)
+    bloque(p,(0,.538,0),(.995,.056,.282),'PiedraMalva',.006)
+    for a,b in ((-.5,-.047),(-.043,.5)):
+        bloque(p,((a+b)*.5,.603,0),(b-a,.074,.320),'SB_CalizaDeCanto',.012)
 
 
 if __name__=='__main__':
@@ -465,5 +660,5 @@ if __name__=='__main__':
         i=sys.argv.index('--vistas')
         vistas_aisladas(sys.argv[i+1],sys.argv[i+2])
     else:
-        two_eyes();waterfall();fountain()
+        two_eyes();waterfall();fountain();herrajes_y_pretiles()
         termina(collection_name='SubbosqueCanteria',view='sur',fondo=(.17,.13,.22))

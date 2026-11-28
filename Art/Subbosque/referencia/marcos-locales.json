@@ -1,0 +1,463 @@
+{
+  "marcos": [
+    {
+      "pieza": "Casa_Del_Mercado",
+      "giro": -18.5,
+      "apoyo": {
+        "x": -0.4724,
+        "y": 0.0,
+        "z": 1.77982
+      }
+    },
+    {
+      "pieza": "Toldo_De_Verduras",
+      "giro": -29.6681,
+      "apoyo": {
+        "x": 0.64465,
+        "y": 0.0,
+        "z": 1.84296
+      }
+    },
+    {
+      "pieza": "Puesto_De_Frutas",
+      "giro": -26.5719,
+      "apoyo": {
+        "x": -0.1795,
+        "y": 0.0,
+        "z": 0.7407
+      }
+    },
+    {
+      "pieza": "Refugio_Oriental",
+      "giro": -3.3458,
+      "apoyo": {
+        "x": -0.2513,
+        "y": 0.0,
+        "z": 1.49611
+      }
+    },
+    {
+      "pieza": "Mesa_De_Registros",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Arcon_De_Viveres",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Mesa_De_Pergaminos",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Pedestal_De_Lectura_A",
+      "giro": -16.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Pedestal_De_Lectura_B",
+      "giro": -3.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Pedestal_De_Lectura_C",
+      "giro": 19.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Casa_De_La_Fotografia",
+      "giro": 35.6234,
+      "apoyo": {
+        "x": -0.22915,
+        "y": 0.0,
+        "z": 1.33719
+      }
+    },
+    {
+      "pieza": "Casa_De_Teja",
+      "giro": 17.3612,
+      "apoyo": {
+        "x": -0.46397,
+        "y": 0.0,
+        "z": 0.34867
+      }
+    },
+    {
+      "pieza": "Casa_Eco_A",
+      "giro": 38.6389,
+      "apoyo": {
+        "x": 0.27387,
+        "y": 0.0,
+        "z": 1.26024
+      }
+    },
+    {
+      "pieza": "Casa_Eco_B",
+      "giro": -42.0958,
+      "apoyo": {
+        "x": -0.49252,
+        "y": 0.0,
+        "z": 1.37464
+      }
+    },
+    {
+      "pieza": "Archivo_De_Piedra",
+      "giro": -16.4374,
+      "apoyo": {
+        "x": -0.75288,
+        "y": 0.0,
+        "z": 1.22518
+      }
+    },
+    {
+      "pieza": "Taller_De_Nara",
+      "giro": 9.5638,
+      "apoyo": {
+        "x": 0.17595,
+        "y": 0.0,
+        "z": 1.71158
+      }
+    },
+    {
+      "pieza": "Mesa_De_La_Emulsion",
+      "giro": -26.5298,
+      "apoyo": {
+        "x": 0.18731,
+        "y": 0.0,
+        "z": 0.43652
+      }
+    },
+    {
+      "pieza": "Mordaza_De_Nara",
+      "giro": -27.6486,
+      "apoyo": {
+        "x": 0.02097,
+        "y": 0.0,
+        "z": 0.28873
+      }
+    },
+    {
+      "pieza": "Relieve_Evacuacion",
+      "giro": -9.0,
+      "apoyo": {
+        "x": -0.00704,
+        "y": 0.0,
+        "z": 0.04445
+      }
+    },
+    {
+      "pieza": "Relieve_Reparacion",
+      "giro": 1.0,
+      "apoyo": {
+        "x": 0.00079,
+        "y": 0.0,
+        "z": 0.04499
+      }
+    },
+    {
+      "pieza": "Relieve_Despedida",
+      "giro": 13.0,
+      "apoyo": {
+        "x": 0.01012,
+        "y": 0.0,
+        "z": 0.04385
+      }
+    },
+    {
+      "pieza": "Estandarte_Del_Arbol",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Farol_Colgante",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Pozo_De_Acceso",
+      "giro": -38.0,
+      "apoyo": {
+        "x": 0.35781,
+        "y": 0.0,
+        "z": -5.71186
+      }
+    },
+    {
+      "pieza": "Porton_De_Raices",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.35
+      }
+    },
+    {
+      "pieza": "Armilar_Del_Lector",
+      "giro": -9.597,
+      "apoyo": {
+        "x": -0.47591,
+        "y": 4.01,
+        "z": 2.81468
+      }
+    },
+    {
+      "pieza": "Lector_Del_Archivo",
+      "giro": -33.5628,
+      "apoyo": {
+        "x": -1.1742,
+        "y": 0.0,
+        "z": 0.54831
+      }
+    },
+    {
+      "pieza": "Mesa_De_Comedor",
+      "giro": -35.8944,
+      "apoyo": {
+        "x": 0.12981,
+        "y": 0.0,
+        "z": 0.26433
+      }
+    },
+    {
+      "pieza": "Banco_De_Comedor",
+      "giro": -36.04233,
+      "apoyo": {
+        "x": 0.07516,
+        "y": 0.0,
+        "z": 0.60512
+      }
+    },
+    {
+      "pieza": "Alfombra_Del_Mercado",
+      "giro": -28.76504,
+      "apoyo": {
+        "x": -0.16716,
+        "y": 0.0,
+        "z": 0.11061
+      }
+    },
+    {
+      "pieza": "Arco_Roto_A",
+      "giro": -8.13996,
+      "apoyo": {
+        "x": -0.08776,
+        "y": 0.0,
+        "z": 0.58347
+      }
+    },
+    {
+      "pieza": "Arco_Roto_B",
+      "giro": -14.07071,
+      "apoyo": {
+        "x": -0.20206,
+        "y": 0.0,
+        "z": 0.73296
+      }
+    },
+    {
+      "pieza": "Barril_Aduelado",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.042
+      }
+    },
+    {
+      "pieza": "Puente_De_Dos_Ojos",
+      "giro": -19.88062,
+      "apoyo": {
+        "x": -2.36111,
+        "y": -5.36,
+        "z": 1.48615
+      }
+    },
+    {
+      "pieza": "Puente_De_Dos_Ojos_Oriental",
+      "giro": 51.17722,
+      "apoyo": {
+        "x": 2.25232,
+        "y": -5.36,
+        "z": -0.14998
+      }
+    },
+    {
+      "pieza": "Puente_De_La_Cascada",
+      "giro": 24.38969,
+      "apoyo": {
+        "x": 0.63613,
+        "y": -6.36,
+        "z": 0.28741
+      }
+    },
+    {
+      "pieza": "Fuente_Del_Manantial",
+      "giro": -9.34063,
+      "apoyo": {
+        "x": -0.16498,
+        "y": 0.0,
+        "z": 1.10136
+      }
+    },
+    {
+      "pieza": "FarolPiedra_A",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "RaizBlanca_A",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 7.1,
+        "y": 22.6,
+        "z": 10.28
+      }
+    },
+    {
+      "pieza": "RaizBlanca_B",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 2.84,
+        "y": -0.24,
+        "z": 5.06
+      }
+    },
+    {
+      "pieza": "RaizBlanca_C",
+      "giro": 0.0,
+      "apoyo": {
+        "x": -7.35,
+        "y": 22.5,
+        "z": 11.2
+      }
+    },
+    {
+      "pieza": "RocaCavernosa_A",
+      "giro": 0.0,
+      "apoyo": {
+        "x": -0.33733,
+        "y": -0.19,
+        "z": 0.25538
+      }
+    },
+    {
+      "pieza": "CascadaEscalonada_A",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "SetaBioluminiscente_A",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "SetaBioluminiscente_B",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Hiedra_De_Cornisa",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Mata_De_Estrellas",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Candela_De_Escritorio",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Farol_De_Muro",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.136,
+        "z": 0.0
+      }
+    },
+    {
+      "pieza": "Orden_De_Retencion",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.012,
+        "z": 0.016
+      }
+    },
+    {
+      "pieza": "Soporte_De_Rescate",
+      "giro": 0.0,
+      "apoyo": {
+        "x": 0.0,
+        "y": 0.01,
+        "z": 0.0
+      }
+    }
+  ]
+}

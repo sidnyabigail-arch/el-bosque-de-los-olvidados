@@ -956,6 +956,12 @@
     },
     {
       "kit": "Subbosque_Canteria",
+      "material": "HierroForja",
+      "rgb": "47394b",
+      "brillo": 0
+    },
+    {
+      "kit": "Subbosque_Canteria",
       "material": "SB_Piedra",
       "rgb": "7e6e92",
       "brillo": 0

@@ -1,0 +1,14 @@
+Pigmentos de los pinos en la pintura v3 y en la cámara de Unity.
+Ventanas (izquierda, arriba, derecha y abajo; extremo final excluido), en píxeles.
+[(17, 102, 159, 278), (67, 298, 194, 470), (34, 514, 151, 681), (981, 500, 1070, 601)]
+
+Se retienen las muestras con 0,875 R ≤ G < 182, B+3 < G, G ≥ 0,996 B y G−R > −23.
+Cada fila muestra las medias RGB (sRGB 8 bits) de cada intervalo de claridad local.
+El solapamiento de copas cambia entre las imágenes. Es una lectura de color de zona, no de instancias.
+
+                               n      cuarto oscuro       mitad intermedia        cuarto claro
+Pintura v3                34430           63/71/59             96/101/75          135/132/85
+Unity antes               62065           50/57/43              80/90/61          151/143/88
+Tercera integración       65270           49/67/45              78/91/48          114/116/55
+Cuarta integración        56444           65/80/58             97/107/67          139/138/76
+Unity final               56446           65/80/58             97/107/67          139/138/76

@@ -1,0 +1,15 @@
+Calibración remates, h0 continuo -481 adoptado -480 F,H,ox,oz [3000, -480, 35.631, 6.592819, -88.692637] remates (m) [0.556, 0.563, 0.534, 0.541, 0.571]
+Desvíos de elipses, incluyendo comprobaciones excluidas
+corona del atrio alto (aprox.) 0.246 0.222 -9.8
+aljibe, labio completo 0.268 0.268 0.1
+corona del atrio medio (aprox.) 0.323 0.298 -7.7
+corona del atrio bajo (aprox.) 0.278 0.384 37.9
+Anchos directos, entre bordes a la cota correcta
+sendero entrada 4.941 (426, 952) (624, 956)
+grada del pozo bajo, primer peldaño 2.01 (613, 825) (680, 811)
+raíces al alcanzar patio medio 2.237 (619, 475) (679, 466)
+grada encima del portón encadenado 2.432 (535, 240) (579, 231)
+portal debajo del rastrillo 2.059 (524, 610) (589, 610)
+portal encadenado 2.163 (615, 300) (668, 300)
+puente de abajo entre parapetos 2.237 (888, 554) (886, 531)
+meseta en pie de palanca 2.771 (1071, 359) (1125, 347)

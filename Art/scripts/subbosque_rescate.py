@@ -9,10 +9,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from kit_formas import MATERIALS, piece, termina, tubo
-from subbosque_arquitectura import V,UP,prism,beam,lin,SITIOS,vistas_aisladas
+from subbosque_arquitectura import V,UP,prism,beam,lin,vistas_aisladas
 NOMBRE='Soporte_De_Rescate'
-SITIOS[NOMBRE]=(1004,315,1.4)
-SITIOS['Orden_De_Retencion']=(719,219,2.7)
 PALETA={'PiedraMalva':'71657f','PiedraCeniza':'8e8194','PiedraClaraArchivo':'b3a1ad',
         'MorteroArchivo':'564c64','HierroForja':'47394b','LatonArchivo':'bc8f53','LatonLuz':'e7bc71',
         'FibrasVioleta':'ab7eb5','FibrasSombra':'724c88', 'TintaDeOrden':'483640',
@@ -39,6 +37,7 @@ def arch_pivot(p,x,y,z):
     p.frustum(c+V(0,0,-.044),V(0,0,-1),.019,.024,.012,5,'LatonLuz')
 def build():
     p=piece(NOMBRE)
+    p.push(dy=-.010)
     relief(p,[octagonal(.70,.01,0,.56),octagonal(.72,.072,0,.58),octagonal(.61,.139,.025,.478)],'PiedraCeniza')
     relief(p,[octagonal(.55,.125,.04,.42),octagonal(.47,.32,.065,.373),octagonal(.43,.53,.075,.336)],'PiedraMalva')
     relief(p,[octagonal(.46,.503,.065,.38),octagonal(.58,.568,.065,.47),octagonal(.55,.629,.065,.449)],'PiedraClaraArchivo')
@@ -82,11 +81,13 @@ def build():
         c=points[-1]+V(-.009*i,.003*i,0)
         tubo(p,[c,c+V(.028+.015*i,-.025,.001),c+V(.043+.021*i,-.051+.009*i,.012)],
              [.006,.006,.002],'FibrasVioleta' if i%2==0 else 'FibrasSombra',pasos=2,segmentos=4)
+    p.pop()
     orden_reciente()
     termina(collection_name='SubbosqueRescate',view='sur',fondo=(.16,.12,.2))
 
 def orden_reciente():
     p=piece('Orden_De_Retencion')
+    p.push(dy=-.012,dz=-.016)
     # Tablero de roble montado a altura de lectura. El metal de los herrajes
     # es el latón del archivo, pero estas presillas son más rectas y recientes.
     relief(p,[octagonal(.79,.012,.016,.44),octagonal(.79,.066,.016,.44),
@@ -95,7 +96,7 @@ def orden_reciente():
         beam(p,V(x,.099,.107),V(x,.475,.151),.079,.076,'MaderaTallada')
     beam(p,V(-.27,.30,.137),V(.265,.30,.139),.055,.064,'LatonArchivo')
     def pos(u,v,lift=0):
-        return V(u+.085*v,.339+.766*v,-.127+.296*v+.08*u)-V(0,0,lift)
+        return V(u,.339+.766*v,-.127+.296*v)-V(0,0,lift)
     def patch(coords,mat,th=.019,up=.0):
         verts=[pos(x,y,up)for x,y in coords]
         prism(p,verts,V(0,0,th),mat)
@@ -161,6 +162,7 @@ def orden_reciente():
         patch(pts,mat,thick,.056+j*.010)
     for pa,pb in (((.158,.216),(.158,.278)),((.158,.243),(.139,.262)),((.158,.256),(.179,.278))):
         beam(p,pos(*pa,.076),pos(*pb,.076),.006,.004,'LacreArchivo')
+    p.pop()
 
 if __name__=='__main__':
     if '--vistas' in sys.argv:

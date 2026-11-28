@@ -1,0 +1,26 @@
+Auditoría de «subbosque» (Subbosque.unity)
+  ✓ recortes de detalle                51                     (mínimo: 25)  · uno por pieza importante, ampliado ×3
+  ✓ rejillas numeradas (100 y 50 px)   6                      (mínimo: 2)  · pintura.sh <región> rejillas
+  ✓ piezas sin cmp_                    0 de 58                (mínimo: 0)
+  ✓ familias de variantes iguales      0                      (mínimo: 0)  · una variante es otra forma
+  ✓ piezas grandes comparadas en su sitio 58                     (mínimo: 10)  · pieza_en_pintura.sh: recorte | en su sitio | superpuesta
+  ✓ plano                              44 KB                  (mínimo: 12 KB)  · Art/Subbosque/PLANO-SUBBOSQUE.md
+  ✓ piezas que el plano nombra         58 de 58               (mínimo: 80 %)  · catálogo: recorte, medidas, rasgos, tope
+  ✓ líneas de los kits de Blender     4829                   (mínimo: 3000)  · Art/scripts/subbosque_*.py
+  ✓ cubos, cilindros y cápsulas       2                      (mínimo: ≤ 8)  · 1 cubos, 1 cilindros, 0 cápsulas
+  ✓ píxeles magenta                   0.000 %                (mínimo: ≤ 0,02 %)  · material sin traducir
+  ✓ gris medio frente a la pintura     -1.4 %                 (mínimo: ± 5 %)
+  ✓ contraste frente a la pintura      0.4 %                  (mínimo: ± 15 %)
+  ✓ distancia del color medio          7.2                    (mínimo: ≤ 12)  · en 0–255
+  ✓ zonas comparadas guardadas         8                      (mínimo: 4)  · zonas.sh y copia en vistas/escena/zona_<nombre>.jpg
+  estructura:
+  ✓ FBX sin integrar                   0                      (mínimo: 0)  · las cifras miden los FBX de Unity (ElBosque/Assets/_Project/Art/Models/Subbosque)
+  ✓ piezas rectas con el giro en la malla 0 de 38 (0 %)          (mínimo: ≤ 20 %)  · paredes a más de 5° de los ejes de su pieza: girada para la vista de la pintura
+  ✓ edificios con paredes fuera de escuadra 0                      (mínimo: 0)  · paredes que no forman 90°: cizallados o trapecios para imitar la perspectiva
+  ✓ mallas fundidas                    0                      (mínimo: 0)  · generadas con ≥ 8000 vértices o ≥ 25 m de huella que no son REGION_TERRENO
+    · piezas de FBX colocadas: 1480 (58 distintas) · mallas generadas por código: 298 (280 distintas)
+    · mallas generadas con el pivote a más de 3 m de su geometría: 0 de 280 (0 con el objeto en el origen)
+    · objetos con colisión y sin nada que se vea (ni ellos ni sus hijos): 0
+  ✓ vuelta a pie                       25 de 25 piezas        (mínimo: todas las piezas ≥ 2,5 m)  · 9 hojas en Art/Subbosque/vistas/vuelta; 19 vistas sin sitio limpio (_tapada)
+
+Todo en verde. Falta la comprobación del plano en Unity: tools/region/region.sh subbosque construye comprueba

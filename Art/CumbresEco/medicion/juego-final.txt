@@ -1,0 +1,29 @@
+OK Barrera física registrada: rastrillo
+OK Barrera física registrada: cadenas
+OK Barrera física registrada: discos
+OK Barrera física registrada: atajo
+OK Barrera física registrada: gruta
+OK Barrera física registrada: torre
+OK Medio y alto no se aprenden fuera de orden
+OK La campanilla sola no abre el oficio
+OK La palanca alta no se activa desde la cota del puente bajo
+OK El candado inferior no libera la reja
+OK Un atril libera sólo su propio cierre: 1
+OK La reconsulta conserva una sola inscripción en Campanario bajo
+OK Un atril libera sólo su propio cierre: 2
+OK La reconsulta conserva una sola inscripción en Campanario medio
+OK Un atril libera sólo su propio cierre: 3
+OK La reconsulta conserva una sola inscripción en Campanario alto
+OK La meseta sí libera el retorno
+OK El soporte recoge las raíces de la escalera
+OK Los tres testimonios sin orientar los discos no abren
+OK Alinear los discos sin firma mantiene la hoja cerrada
+OK Un emisor ajeno a la campanilla del gato no firma
+OK La campanilla original sí reconoce los tres signos
+OK La ruta exterior sigue sellada al completar C08.02
+OK Sólo dos tablones espectrales y ninguno sostiene al gato
+OK El pulso registra los tablones sin apoyo
+OK GameState.Export incluye puertas, atajo y cada disco
+OK Notebook.Export conserva las tres partituras
+OK GameState.Import y Notebook.Import reconstruyen en memoria los signos, diales, atajo y umbral
+OK Ninguna acción de esta prueba escribió un archivo de guardado

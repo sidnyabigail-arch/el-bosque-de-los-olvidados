@@ -1,0 +1,44 @@
+Cumbres del Eco · Control geométrico de la pared de escalada oeste
+24 de noviembre de 2026
+Modelos reimportados en Blender 5.2.1 desde FBX. Unidades de la tabla: cm.
+
+Caras reales de las placas que sujetan los tablones
+Cada fila incluye tres rayos horizontales hacia el norte desde el frente de la pared,
+lanzados al centro en altura y a 19 cm por encima y por debajo del centro.
+La referencia es la cara trasera real de la placa de madera (Z local +0,503 m),
+con el ancho y el giro propios de cada tablero. Una cifra negativa significa
+empotramiento. Una positiva significa aire local entre el fondo de la placa y la piedra.
+
+Tabla      Lado         Centro      Superior     Inferior
+1          izquierdo       -3.2      -3.5      -4.1
+1          derecho         -3.2      -3.2      -3.9
+2          izquierdo       -1.2      -1.2      -1.2
+2          derecho        -10.3     -10.3     -11.6
+3          izquierdo       -1.9      -1.9      -7.4
+3          derecho         -2.7      -2.7      -2.0
+4          izquierdo       -1.2      -1.2      -1.2
+4          derecho        -10.3     -10.3     -13.8
+5          izquierdo       -3.4      -3.4     -13.2
+5          derecho         -3.1      -3.1       3.6
+
+En la izquierda de las tablas 2 y 4, inclinadas −6°, los resaltes eliminan
+los huecos previos. Las tres muestras de cada una tienen 1,2 cm de asiento.
+Todos los centros de placa occidentales tienen contacto. En la pieza 5 derecha,
+la muestra del extremo inferior retiene 3,6 cm de luz entre piedra y placa;
+el centro y el extremo superior de esa misma placa sí están empotrados.
+
+Anclajes proyectados por el plano
+Se lanzaron cinco rayos por ménsula. Uno al centro y cuatro a ±11 cm en X
+y ±8,5 cm en altura. Las distancias siguientes se miden contra el plano de roca
+indicado en el catálogo, que se encuentra unos centímetros detrás de las placas.
+
+Pared       Ménsulas   Rayos con roca   Desvío máx. en centro   Máx. en perímetro
+Oeste            10              50                   1,2 cm               5,0 cm
+Glifo             6              30                   2,5 cm               5,2 cm
+Taller            6              30                   2,5 cm               4,6 cm
+
+Total de 22 centros dentro de ±3 cm y 110 impactos sobre el volumen.
+La pieza occidental tiene 2.648 triángulos de los 3.500 permitidos. La estructura
+oficial del FBX individual da 21,38 % de pared a plomo respecto al contorno
+por la altura. No clasifica la pieza como edificio ni como carpintería a escuadra.
+La inspección se realizó desde el frente, dorso, costado y debajo del sólido.

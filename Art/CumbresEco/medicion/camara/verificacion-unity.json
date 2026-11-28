@@ -1,0 +1,147 @@
+{
+  "proyeccion_max_px": 0.000472,
+  "pixeles_ajenos": 0,
+  "siluetas": [
+    {
+      "pieza": "Gálibo Entrada",
+      "pixeles_GPU": 2958,
+      "pixeles_previstos": 2958,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Bajo",
+      "pixeles_GPU": 1901,
+      "pixeles_previstos": 1901,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Paso bajo",
+      "pixeles_GPU": 1578,
+      "pixeles_previstos": 1578,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Medio",
+      "pixeles_GPU": 1347,
+      "pixeles_previstos": 1347,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Codo alto",
+      "pixeles_GPU": 939,
+      "pixeles_previstos": 939,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Alto",
+      "pixeles_GPU": 783,
+      "pixeles_previstos": 783,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Puente superior",
+      "pixeles_GPU": 976,
+      "pixeles_previstos": 976,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Torre",
+      "pixeles_GPU": 1093,
+      "pixeles_previstos": 1093,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Gálibo Salida sellada",
+      "pixeles_GPU": 2412,
+      "pixeles_previstos": 2412,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "remate_alto_al_fondo",
+      "pixeles_GPU": 84,
+      "pixeles_previstos": 84,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "remate_medio_derecho",
+      "pixeles_GPU": 185,
+      "pixeles_previstos": 185,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "remate_alto_exterior",
+      "pixeles_GPU": 104,
+      "pixeles_previstos": 104,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Baja",
+      "pixeles_GPU": 3121,
+      "pixeles_previstos": 3121,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Media - pendiente reservada",
+      "pixeles_GPU": 2809,
+      "pixeles_previstos": 2809,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Alta",
+      "pixeles_GPU": 3038,
+      "pixeles_previstos": 3038,
+      "IoU": 1.0
+    },
+    {
+      "pieza": "Torre",
+      "pixeles_GPU": 5720,
+      "pixeles_previstos": 5720,
+      "IoU": 1.0
+    }
+  ],
+  "controles_sobre_la_pintura": [
+    {
+      "nombre": "remate_alto_al_fondo",
+      "lado_observado": 11.31,
+      "lado_Unity": 11.363,
+      "error_sobre_pintura_px": 0.053
+    },
+    {
+      "nombre": "remate_medio_derecho",
+      "lado_observado": 13.79,
+      "lado_Unity": 15.649,
+      "error_sobre_pintura_px": 1.859
+    },
+    {
+      "nombre": "remate_alto_exterior",
+      "lado_observado": 15.62,
+      "lado_Unity": 12.225,
+      "error_sobre_pintura_px": -3.395
+    },
+    {
+      "nombre": "ápice medio",
+      "observado": [
+        588,
+        297
+      ],
+      "Unity": [
+        588.1778,
+        293.5919
+      ],
+      "distancia_px": 3.413
+    },
+    {
+      "nombre": "cumbrera trasera media",
+      "observado": [
+        572,
+        289
+      ],
+      "Unity": [
+        580.9476,
+        282.9261
+      ],
+      "distancia_px": 10.814
+    }
+  ],
+  "errores_de_render": []
+}

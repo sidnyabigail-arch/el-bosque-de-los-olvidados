@@ -1,0 +1,40 @@
+Cumbres_Cascada_03    desnivel 1.17 m    7 secciones
+Cumbres_Cascada_06    desnivel 3.02 m    14 secciones
+Cumbres_Cascada_12    desnivel 1.18 m    7 secciones
+Cumbres_Cascada_15    desnivel 1.70 m    9 secciones
+Cumbres_Cascada_19    desnivel 1.02 m    7 secciones
+26 tramos; 422 secciones dobles de orilla; 5 caídas; separación máxima entre tramos 0.00 mm.
+El agua penetra entre 12.0 y 12.0 mm en los bordes de esquisto.
+
+A en y 358–391 px, 2111 píxeles visibles al doble; RGB medio [131, 168, 191], cobertura 5.7% en la franja
+B en y 405–478 px, 8460 píxeles visibles al doble; RGB medio [145, 180, 201], cobertura 10.3% en la franja
+C en y 626–665 px, 3428 píxeles visibles al doble; RGB medio [152, 184, 203], cobertura 7.8% en la franja
+D en y 691–747 px, 9850 píxeles visibles al doble; RGB medio [151, 184, 205], cobertura 15.6% en la franja
+E en y 810–855 px, 4070 píxeles visibles al doble; RGB medio [151, 184, 204], cobertura 8.0% en la franja
+67.4% de los píxeles de agua visible cambiaron al avanzar el tiempo (umbral de 4 niveles sRGB).
+El área se aisló con una tercera exposición en la que sólo se tiñó el agua de verde. La cámara se mantuvo fija; transcurrieron 3.28 s entre exposiciones.
+
+Superficie directamente visible desde la cámara de la v3.
+Cumbres_Cascada_03: 16/24 muestras de la superficie expuestas
+Cumbres_Cascada_06: 44/48 muestras de la superficie expuestas
+Cumbres_Cascada_12: 18/24 muestras de la superficie expuestas
+Cumbres_Cascada_15: 31/32 muestras de la superficie expuestas
+Cumbres_Cascada_19: 15/24 muestras de la superficie expuestas
+
+Vistas a 78 cm sobre el tablero. Una muestra es un punto de agua con línea de visión directa desde el mirador de esa fila. Las cifras describen esta escena de Unity.
+puente_alto_sur | 12.467 4.580 34.471 | 10.161 -3.910 18.992 | muestras de chorro visibles 21 / 156; sitios transitables 86; radio del gato 0.18; oclusores: Cumbres_Risco_Basamento_De_Terrazas (1481), Cumbres_Risco_Lecho_11 (1281), Puente_Alto (1067), Cumbres_Sendero_r10 (714), Cumbres_Risco_Lecho_18 (380)
+puente_alto_norte | 9.559 4.580 37.433 | 8.738 0.723 45.908 | muestras de chorro visibles 3 / 156; sitios transitables 86; radio del gato 0.18; oclusores: Puente_Alto (397), Cumbres_Sendero_r10 (213), Cumbres_Risco_Basamento_De_Terrazas (85), puente_alto_norte_t02 (39), puente_alto_norte_t01 (38)
+puente_bajo_norte | 12.073 2.530 12.496 | 10.475 -3.844 22.812 | muestras de chorro visibles 43 / 156; sitios transitables 91; radio del gato 0.18; oclusores: Puente_Bajo (1583), Poste_Con_Anilla (1033), Farol de la cornisa baja (529), puente_bajo_norte_p02 (505), puente_bajo_norte_t03 (451)
+puente_bajo_sur | 8.544 2.530 8.868 | 10.263 -8.121 3.338 | muestras de chorro visibles 3 / 156; sitios transitables 90; radio del gato 0.18; oclusores: Puente_Bajo (904), Cumbres_Sendero_r12 (621), Cumbres_Risco_Ladera_03_01 (540), puente_bajo_sur_t01 (117), puente_bajo_sur_t02 (117)
+Superficie del agua en cada foto de 1050 × 690 píxeles (máscara de identificación de las mallas).
+Puente alto · aguas arriba: 4651 píxeles (0.64 % de la vista).
+Puente alto · aguas abajo: 10621 píxeles (1.47 % de la vista).
+Puente bajo · aguas arriba: 34109 píxeles (4.71 % de la vista).
+Puente bajo · aguas abajo: 9011 píxeles (1.24 % de la vista).
+
+Prueba de salida por los tres raseros con las medidas del CharacterController del gato.
+puente_alto_sur_t04: tres empujes detenidos dentro del tablero.
+puente_alto_sur_t05: tres empujes detenidos dentro del tablero.
+puente_bajo_norte_t04: tres empujes detenidos dentro del tablero.
+9/9 intentos detenidos con las medidas del gato, escalón máximo 0.12 m.
+Vídeo desde la cámara de la v3, por debajo del puente. Se capturaron 73 fotogramas reales de Unity en 4.12 s. El clip dura 4,00 s a 20 fps con 66 exposiciones distintas. En una muestra interior del salto inferior cambió una media del 37.7 % de los píxeles entre fotogramas consecutivos (umbral >4 sRGB).
