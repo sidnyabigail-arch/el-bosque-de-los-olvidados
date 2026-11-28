@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using ElBosque.Audio;
 using ElBosque.Cameras;
 using UnityEditor;
 using UnityEngine;
@@ -53,8 +54,18 @@ namespace ElBosque.EditorTools
         static readonly Vector3 SenderoArena = new Vector3(8.5f, 0f, -50.6f);
         const float SenderoArenaYaw = 45f;
         const float SenderoArenaSize = 9f;
-        /// <summary>Raíz inmóvil para practicar el golpe: junto al ramal, antes de entrar en el encuentro.</summary>
-        static readonly Vector3 SenderoArenaRoot = new Vector3(6f, 0f, -45.4f);
+        /// <summary>
+        /// Raíz inmóvil para practicar el golpe (C01.03: primero la raíz, después el ataque anunciado): junto al ramal, fuera
+        /// del encuentro y dentro del claro isométrico (<see cref="SenderoIsoGlade"/>), porque el golpe solo existe en ISO.
+        /// Antes, en (6, −45,4), quedaba en la tercera persona del sendero y el tutorial no se podía hacer (2026-11-26).
+        /// </summary>
+        static readonly Vector3 SenderoArenaRoot = new Vector3(7.1f, 0f, -44.9f);
+        /// <summary>
+        /// Hueco isométrico en la tercera persona del sendero: el claro del mojón, el ramal desde la raíz de práctica y el
+        /// encuentro (rectángulo del mundo, x y z). Deja fuera el sendero (borde este en x ≈ 5,1 a esa altura) con el margen
+        /// de salida de CameraZone (0,6 m): andar por el sendero no cambia de cámara.
+        /// </summary>
+        static readonly Rect SenderoIsoGlade = Rect.MinMaxRect(5.3f, -62f, 15f, -43f);
         /// <summary>Punto de control tras una derrota: en el sendero, a la entrada del ramal, mirando al claro.</summary>
         static readonly Vector3 SenderoArenaRetry = new Vector3(3.6f, 0f, -46.6f);
         /// <summary>Segunda tabla del puente, al pie del mojón, detrás de la Corteza.</summary>
@@ -412,23 +423,49 @@ namespace ElBosque.EditorTools
             BuildSenderoBlockers(root);
             BuildSenderoCamera(root);
             BuildSenderoLife(root);
+            // Capítulo 1 (SandboxBuilder.Capitulo1.cs): el camino de fuera que desaparece, la marca de tiza y el muro.
+            BuildSenderoLostRoad(root);
+            BuildSenderoWallStep(root);
+            BuildSenderoAmbience(root);
             if (senderoMissing.Count > 0)
                 Debug.LogWarning("[El Bosque] Sendero: piezas que aún no están en los FBX: " + string.Join(", ", senderoMissing.OrderBy(n => n)));
+        }
+
+        /// <summary>
+        /// Bosque del sendero (§14.4): de los límites del sur hasta el arco de raíces, con el ambiente de día o de noche
+        /// según <see cref="TimeOfDay"/>. Prioridad 0: la orilla norte, que cae dentro de la caja, es de la aldea.
+        /// </summary>
+        static void BuildSenderoAmbience(Transform root)
+        {
+            const float west = -44f, east = 54f, south = -158f;
+            Transform zone = Group("Ambiente del bosque", root);
+            zone.position = new Vector3((west + east) / 2f, 10f, (south + EntranceArch.z) / 2f);
+            zone.gameObject.AddComponent<AmbienceZone>().Configure(SoundKeys.AmbForestDay, SoundKeys.AmbForestNight, null,
+                new Vector3(east - west, 40f, EntranceArch.z - south));
         }
 
         /// <summary>Cinta de tierra con el borde irregular, sobre otra algo más ancha de tierra con hierba.</summary>
         static void BuildSenderoPath(Transform root)
         {
             Transform paths = Group("Tierra", root);
-            Ribbon(paths, "Sendero_Borde", SenderoSpine(), SenderoWidth + 1.1f, 0.55f, 0.008f, NMat("SenderoTierraBorde"), 3);
-            Ribbon(paths, "Sendero_Tierra", SenderoSpine(), SenderoWidth, 0.28f, 0.014f, NMat("SenderoTierra"), 5);
+            // La cinta de dentro acaba en punta justo pasado el arco de entrada. Del arco al sur sigue «Camino de fuera»,
+            // un poco más alta y solapada con ella para que no se note la junta: al empezar se ve el camino por el que se
+            // llegó; cuando el gato se adentra, desaparece con sus losas (C01.01, BuildSenderoLostRoad).
+            List<Vector3> spine = SenderoSpine();
+            int cut = spine.FindIndex(p => p.z < SenderoArch.z - 1.6f);
+            List<Vector3> inside = spine.GetRange(0, cut + 1), outsideLine = spine.GetRange(cut - 6, spine.Count - (cut - 6));
+            Ribbon(paths, "Sendero_Borde", inside, SenderoWidth + 1.1f, 0.55f, 0.008f, NMat("SenderoTierraBorde"), 3);
+            Ribbon(paths, "Sendero_Tierra", inside, SenderoWidth, 0.28f, 0.014f, NMat("SenderoTierra"), 5);
+            Transform outside = Group("Camino de fuera", root);
+            Ribbon(outside, "Sendero_Fuera_Borde", outsideLine, SenderoWidth + 1.1f, 0.55f, 0.010f, NMat("SenderoTierraBorde"), 13);
+            Ribbon(outside, "Sendero_Fuera_Tierra", outsideLine, SenderoWidth, 0.28f, 0.016f, NMat("SenderoTierra"), 15);
+            Transform outsideSlabs = Group("Losas del camino de fuera", outside);
             Ribbon(paths, "Ramal_Mojon_Borde", Smooth(SenderoToMilestone, 0.5f), 2.4f, 0.5f, 0.007f, NMat("SenderoTierraBorde"), 7);
             Ribbon(paths, "Ramal_Mojon", Smooth(SenderoToMilestone, 0.5f), 1.5f, 0.25f, 0.013f, NMat("SenderoTierra"), 9);
             Ribbon(paths, "Paso_Muro", Smooth(SenderoWallGap, 0.5f), 1.2f, 0.2f, 0.013f, NMat("SenderoTierra"), 11);
 
             // Losas blancas: una cada 2,7 m, alternando lados, giradas a su aire.
             Transform slabs = Group("Losas", root);
-            List<Vector3> spine = SenderoSpine();
             var random = new System.Random(23);
             float walked = 0f, next = 1.4f;
             int count = 0;
@@ -440,7 +477,7 @@ namespace ElBosque.EditorTools
                 Vector3 along = (spine[i] - spine[i - 1]).normalized, side = new Vector3(along.z, 0f, -along.x);
                 float offset = (count % 2 == 0 ? 0.42f : -0.42f) + ((float)random.NextDouble() - 0.5f) * 0.3f;
                 Vector3 p = spine[i] + side * offset;
-                NKit("Losa_" + "ABCDE"[count % 5], slabs, new Vector3(p.x, GroundHeight(p) + 0.016f, p.z), (float)random.NextDouble() * 360f, 1f, shadows: false);
+                NKit("Losa_" + "ABCDE"[count % 5], p.z < SenderoArch.z - 0.8f ? outsideSlabs : slabs, new Vector3(p.x, GroundHeight(p) + 0.016f, p.z), (float)random.NextDouble() * 360f, 1f, shadows: false);
                 count++;
             }
         }
@@ -1136,6 +1173,46 @@ namespace ElBosque.EditorTools
             var cameraZone = zone.gameObject.AddComponent<ElBosque.Cameras.CameraZone>();
             SetString(cameraZone, "zoneId", Id("sendero.bosque"));
             Set(cameraZone, "openAir", p => p.boolValue = true);
+            SetSenderoIsoGlade(cameraZone);
+        }
+
+        /// <summary>El hueco isométrico del claro del mojón (<see cref="SenderoIsoGlade"/>) en la zona TER del sendero.</summary>
+        static void SetSenderoIsoGlade(ElBosque.Cameras.CameraZone cameraZone)
+        {
+            Transform t = cameraZone.transform;
+            Vector3 center = t.InverseTransformPoint(new Vector3(SenderoIsoGlade.center.x, 3f, SenderoIsoGlade.center.y));
+            Vector3 size = new Vector3(SenderoIsoGlade.width, 10f, SenderoIsoGlade.height);
+            Set(cameraZone, "cutouts", p =>
+            {
+                p.arraySize = 1;
+                p.GetArrayElementAtIndex(0).boundsValue = new Bounds(center, size);
+            });
+        }
+
+        /// <summary>
+        /// Arreglo del tutorial «Golpea la raíz» en la escena abierta (Valdara), sin reconstruirla: lleva la raíz de práctica y
+        /// su ayuda a <see cref="SenderoArenaRoot"/> y abre el hueco isométrico del claro en la zona TER del sendero. Hay que
+        /// guardar la escena después. Devuelve lo que hizo.
+        /// </summary>
+        public static string ApplySenderoPracticeRoot()
+        {
+            GameObject arena = GameObject.Find("Claro del mojón (Corteza)");
+            if (arena == null) return "No está el claro del mojón en la escena abierta";
+            Transform root = arena.transform.Find("Raíz de práctica");
+            Transform hint = arena.transform.Find("Ayuda: golpear");
+            var zone = Object.FindObjectsByType<ElBosque.Cameras.CameraZone>(FindObjectsInactive.Include).FirstOrDefault(z => z.name == "Zona TER del bosque");
+            if (root == null || hint == null || zone == null) return $"Falta algo: raíz {root != null}, ayuda {hint != null}, zona {zone != null}";
+            Vector3 before = root.position;
+            Undo.RecordObjects(new Object[] { root, hint }, "Raíz de práctica");
+            Vector3 offset = hint.position - root.position;
+            root.position = SenderoArenaRoot;
+            hint.position = SenderoArenaRoot + offset;
+            SetSenderoIsoGlade(zone);
+            EditorUtility.SetDirty(root);
+            EditorUtility.SetDirty(hint);
+            EditorUtility.SetDirty(zone);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(arena.scene);
+            return $"Raíz de práctica de ({before.x:0.0}, {before.z:0.0}) a ({SenderoArenaRoot.x:0.0}, {SenderoArenaRoot.z:0.0}); hueco isométrico {SenderoIsoGlade} en «{zone.name}»";
         }
 
         /// <summary>Vida del bosque: luciérnagas en lo umbrío y animalillos que huyen al acercarse el gato.</summary>
@@ -1204,22 +1281,9 @@ namespace ElBosque.EditorTools
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
             }
 
-            // Pájaros posados en la tierra y en las piedras: salen volando cuando el gato se acerca.
-            var random = new System.Random(77);
-            int birds = 0;
-            for (int i = 20; i < spine.Count; i += 23, birds++)
-            {
-                Vector3 along = (spine[i] - spine[i - 1]).normalized;
-                Vector3 p = spine[i] + new Vector3(along.z, 0f, -along.x) * ((float)random.NextDouble() * 2.4f - 1.2f);
-                Transform bird = Group("Pájaro", life);
-                bird.localPosition = new Vector3(p.x, GroundHeight(p), p.z);
-                bird.localRotation = Quaternion.Euler(0f, (float)random.NextDouble() * 360f, 0f);
-                GameObject resting = NKit(birds % 2 == 0 ? "Pajaro_Posado_A" : "Pajaro_Posado_B", bird, Vector3.zero, 0f, 1.7f);
-                GameObject flying = NKit("Pajaro_Vuelo", bird, Vector3.zero, 0f, 1.7f);
-                var flee = bird.gameObject.AddComponent<ElBosque.Mission.FleeOnApproach>();
-                SetRef(flee, "resting", resting);
-                SetRef(flee, "flying", flying);
-            }
+            // Pájaros posados que salen volando cuando el gato se acerca: bandadas repartidas por los claros, las piedras y
+            // la orilla del camino (SandboxBuilder.Pajaros.cs).
+            BuildSenderoBirds(life);
             // Caracoles en las rocas y los muros; no huyen.
             foreach (Vector3 p in new[] { new Vector3(0.6f, 0.62f, -62.2f), new Vector3(8.9f, 0.02f, -58.2f), new Vector3(-9.2f, 0.02f, -71.2f), new Vector3(16.9f, 0.6f, -70.1f), new Vector3(3.6f, 0.02f, -117.6f) })
                 NKit("Caracol", life, p, p.x * 53f, 1.6f);

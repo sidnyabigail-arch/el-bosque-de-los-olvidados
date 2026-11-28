@@ -1,0 +1,203 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
+@@ -12,8 +12,10 @@
+     /// tienen transiciones: este componente elige con fundidos.
+     /// Solo, hace lo de siempre: su bucle de reposo (<see cref="IdleClip"/>: Reposo, o Martillar para Brumo), Hablar
+     /// mientras su línea está en pantalla (DialogueRunner) o con <see cref="SetTalking"/>, Caminar o Llevar al moverse
+-    /// (<see cref="SetMoving"/>; si nadie lo llama, lo deduce de la velocidad) y el gesto que pida una línea
+-    /// (<see cref="DialogueLine.gesture"/>). <see cref="Play(string)"/> pone cualquier clip a mano.
++    /// (<see cref="SetMoving"/>; si nadie lo llama, lo deduce de la velocidad), Correr si va deprisa y tiene ese clip, y el
++    /// gesto que pida una línea (<see cref="DialogueLine.gesture"/>), girándose antes hacia el sitio si la línea lo trae.
++    /// <see cref="Play(string)"/> pone cualquier clip a mano y <see cref="PlayTowards"/>, apuntando a un sitio. Sin Correr,
++    /// <see cref="LimitSpeed"/> dice a quien lo mueve hasta dónde puede ir sin que los pies resbalen.
+     /// Las piezas colgadas de huesos (Carrete, Cinta_Violeta, Brumo_Mazo, Brumo_Lapiz) se muestran, se sueltan en el mundo
+     /// y se recogen por su nombre. La que lleva en las manos (<see cref="heldPart"/>, el carrete de Pip) solo se ve con los
+     /// brazos en su postura: caminando con Llevar o, parado o hablando, con la capa «Brazos» (los brazos de Llevar quietos
+@@ -26,6 +28,7 @@
+         const string TalkClip = "Hablar";
+         const string WalkClip = "Caminar";
+         const string CarryClip = "Llevar";
++        const string RunClip = "Correr";
+         const string ArmsLayer = "Brazos";
+         static readonly int StepRate = Animator.StringToHash("Paso");
+         static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz" };
+@@ -55,6 +58,16 @@
+         [SerializeField] float maxStepRate = 3f;
+         [Tooltip("Mientras nadie llame a SetMoving: por debajo de esta velocidad (m/s) está parado.")]
+         [SerializeField] float movingThreshold = 0.15f;
++        [Tooltip("Desde esta velocidad (m/s) corre: con Correr si lo tiene; si no, LimitSpeed lo frena hasta que no patine.")]
++        [SerializeField] float runThreshold = 1.9f;
++        [Tooltip("Metros por segundo a los que Correr no patina; 0 = no tiene Correr.")]
++        [SerializeField] float runClipSpeed;
++
++        [Header("Señalar")]
++        [Tooltip("Hacia dónde queda la mano que señala respecto a su frente, en grados (+ = a su derecha). Medido en el clip.")]
++        [SerializeField] float pointAngle;
++        [Tooltip("Grados por segundo, como mucho, al girarse hacia lo que señala y al volver.")]
++        [SerializeField] float aimTurnSpeed = 240f;
+ 
+         [Header("Piezas")]
+         [Tooltip("La pieza que lleva en las manos (el carrete de Pip): la lleva si está activa y en su hueso.")]
+@@ -99,6 +112,13 @@
+         float playedLength;
+         int armsLayer = -1;
+         float armsWeight;
++        string aimClip;
++        string aimDuring;
++        Quaternion aimRotation;
++        Quaternion backRotation;
++        bool aiming;
++        bool aimedPlaying;
++        bool turningBack;
+ 
+         // ---------- API ----------
+ 
+@@ -128,7 +148,8 @@
+ 
+         public bool HasClip(string clip)
+         {
+-            if (string.IsNullOrEmpty(clip) || animator == null || animator.runtimeAnimatorController == null) return false;
++            // Antes de que el Animator esté listo no se sabe: si se apuntara el «no», ya no lo encontraría nunca.
++            if (string.IsNullOrEmpty(clip) || animator == null || animator.runtimeAnimatorController == null || !animator.isInitialized) return false;
+             if (!clips.TryGetValue(clip, out bool found))
+             {
+                 found = animator.HasState(0, Animator.StringToHash(clip)) || animator.HasState(0, Animator.StringToHash("Base Layer." + clip));
+@@ -158,8 +179,48 @@
+             started = true;
+         }
+ 
+-        /// <summary>Deja lo puesto con <see cref="Play(string)"/> y vuelve al bucle que toque.</summary>
+-        public void Stop() => played = null;
++        /// <summary>
++        /// Se gira poco a poco hasta que la mano de <paramref name="clip"/> (Senalar) apunta a <paramref name="target"/>, lo pone
++        /// y, al acabar, vuelve a mirar hacia donde miraba. Sin el clip no hace nada.
++        /// </summary>
++        public void PlayTowards(string clip, Vector3 target)
++        {
++            if (!HasClip(clip)) return;
++            Vector3 flat = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
++            if (flat.sqrMagnitude < 0.01f)
++            {
++                Play(clip);
++                return;
++            }
++            // Si todavía volvía de otro gesto, al acabar este vuelve al mismo sitio.
++            if (!aiming && !aimedPlaying && !turningBack) backRotation = transform.rotation;
++            aimRotation = Quaternion.Euler(0f, Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg - pointAngle, 0f);
++            aimClip = clip;
++            aimDuring = Desired();
++            aiming = true;
++            aimedPlaying = false;
++            turningBack = false;
++        }
++
++        /// <summary>Deja lo puesto con <see cref="Play(string)"/> o <see cref="PlayTowards"/> y vuelve al bucle que toque.</summary>
++        public void Stop()
++        {
++            played = null;
++            if (aiming || aimedPlaying) EndAim();
++        }
++
++        /// <summary>
++        /// La velocidad (m/s) a la que puede ir sin que los pies resbalen. Solo cambia algo si iba a correr: la de Correr, o la
++        /// de Caminar (o Llevar) si no tiene ese clip, a la cadencia máxima. La llama quien lo mueve (ScriptedWalk).
++        /// </summary>
++        public float LimitSpeed(float wanted)
++        {
++            if (wanted < runThreshold) return wanted;
++            float natural = CanRun ? runClipSpeed : IsHolding && HasClip(CarryClip) ? carryClipSpeed : walkClipSpeed;
++            return natural > 0f ? Mathf.Min(wanted, natural * maxStepRate) : wanted;
++        }
++
++        bool CanRun => runClipSpeed > 0f && HasClip(RunClip);
+ 
+         /// <summary>Habla aunque no haya una línea suya en pantalla (o deja de hacerlo, si no la hay).</summary>
+         public void SetTalking(bool talking) => talkingSet = talking;
+@@ -244,6 +305,7 @@
+             currentLoop = null;
+             played = null;
+             partner = false;
++            aiming = aimedPlaying = turningBack = false;
+             UpdateGiven();
+         }
+ 
+@@ -273,25 +335,30 @@
+             dialogueTalking = UpdateConversation(out DialogueLine line);
+             string loop = Desired();
+             if (moving && hasStepRate)
+-                animator.SetFloat(StepRate, Mathf.Clamp(speed / (loop == CarryClip ? carryClipSpeed : walkClipSpeed), 0.5f, maxStepRate));
++                animator.SetFloat(StepRate, Mathf.Clamp(speed / (loop == RunClip ? runClipSpeed : loop == CarryClip ? carryClipSpeed : walkClipSpeed), 0.5f, maxStepRate));
+ 
+-            // Gesto que pide la línea que acaba de aparecer.
+-            if (dialogueTalking && line != lastLine && !string.IsNullOrEmpty(line.gesture)) Play(line.gesture);
++            // Gesto que pide la línea que acaba de aparecer, girándose antes hacia el sitio si lo trae.
++            if (dialogueTalking && line != lastLine && !string.IsNullOrEmpty(line.gesture))
++            {
++                if (line.aimGesture) PlayTowards(line.gesture, line.gestureTarget);
++                else Play(line.gesture);
++            }
+             lastLine = dialogueTalking ? line : null;
+ 
+             if (played != null && (loop != playedDuring || PlayFinished())) played = null;
++            UpdateAim(loop, dt);
+             if (played == null) PlayLoop(loop);
+ 
+             UpdateArms(loop);
+             UpdateGiven();
+ 
+-            if (returnToStartYaw && !partner && !moving)
++            if (returnToStartYaw && !partner && !moving && !aiming && !aimedPlaying)
+                 transform.rotation = Quaternion.RotateTowards(transform.rotation, startRotation, returnTurnSpeed * dt);
+         }
+ 
+         /// <summary>El bucle que toca: moverse, hablar, escuchar (Reposo) o su reposo propio.</summary>
+         string Desired() =>
+-            moving ? (IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip)
++            moving ? (speed >= runThreshold && CanRun ? RunClip : IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip)
+             : IsTalking ? TalkClip
+             : partner ? RestClip
+             : idleClip;
+@@ -307,6 +374,43 @@
+             return line != null && runner.Speaker == speaker;
+         }
+ 
++        /// <summary>El giro hacia lo que va a señalar, el gesto cuando ya apunta y la vuelta cuando acaba.</summary>
++        void UpdateAim(string loop, float dt)
++        {
++            if (aiming)
++            {
++                // Si cambia lo que hace (deja de hablar, echa a andar), ya no señala.
++                if (loop != aimDuring) EndAim();
++                else if (TurnTowards(aimRotation, dt) < 3f)
++                {
++                    aiming = false;
++                    Play(aimClip);
++                    aimedPlaying = played == aimClip;
++                    if (!aimedPlaying) EndAim();
++                }
++            }
++            else if (aimedPlaying && played != aimClip) EndAim();
++
++            if (!turningBack) return;
++            // Al acabar la conversación Brumo vuelve a su banco por su cuenta; si echa a andar, manda quien lo mueve.
++            if (moving || (returnToStartYaw && !partner) || TurnTowards(backRotation, dt) < 0.5f) turningBack = false;
++        }
++
++        void EndAim()
++        {
++            aiming = false;
++            aimedPlaying = false;
++            turningBack = true;
++        }
++
++        /// <summary>Gira hacia <paramref name="goal"/>, más despacio al llegar; devuelve los grados que faltan.</summary>
++        float TurnTowards(Quaternion goal, float dt)
++        {
++            float left = Quaternion.Angle(transform.rotation, goal);
++            transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, Mathf.Min(aimTurnSpeed, Mathf.Max(60f, left * 5f)) * dt);
++            return Quaternion.Angle(transform.rotation, goal);
++        }
++
+         bool PlayFinished()
+         {
+             if (playedLoops) return false;

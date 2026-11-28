@@ -1,0 +1,70 @@
+{
+ "bufanda": {
+  "IoU": 0.626,
+  "px_modelo": 108177,
+  "px_ilustracion": 96520,
+  "caja_modelo": [
+   100,
+   454,
+   866,
+   828
+  ],
+  "caja_ilustracion": [
+   97,
+   456,
+   869,
+   869
+  ]
+ },
+ "campanita": {
+  "IoU": 0.661,
+  "px_modelo": 4907,
+  "px_ilustracion": 3493,
+  "caja_modelo": [
+   658,
+   470,
+   734,
+   576
+  ],
+  "caja_ilustracion": [
+   657,
+   478,
+   729,
+   569
+  ]
+ },
+ "bolso": {
+  "IoU": 0.777,
+  "px_modelo": 35107,
+  "px_ilustracion": 39797,
+  "caja_modelo": [
+   350,
+   752,
+   554,
+   962
+  ],
+  "caja_ilustracion": [
+   340,
+   736,
+   599,
+   979
+  ]
+ },
+ "correa": {
+  "IoU": 0.413,
+  "px_modelo": 10592,
+  "px_ilustracion": 10837,
+  "caja_modelo": [
+   400,
+   613,
+   739,
+   882
+  ],
+  "caja_ilustracion": [
+   530,
+   580,
+   751,
+   814
+  ]
+ }
+}

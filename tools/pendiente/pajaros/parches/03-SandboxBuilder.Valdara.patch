@@ -1,0 +1,11 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -120,6 +120,8 @@
+             BuildWhiteHeart(world);
+             BuildDecor(world);
+             BuildGallinas(world);
++            // Pájaros posados de la aldea (SandboxBuilder.Pajaros.cs; los del sendero los pone BuildSenderoLife).
++            BuildVillageBirds(world);
+             // Hojas de otoño que caen de los árboles (SandboxBuilder.Hojas.cs).
+             BuildFallingLeaves(world);
+             BuildValdaraAmbience(world);

@@ -1,0 +1,15 @@
+0334a05129f05afbfc96d45ac0254ce5  Editor/CutsceneStepDrawer.cs
+9d5a7eca9b39b727c78eef59f9dd9f54  Editor/SandboxBuilder.Cabana.cs
+d5bf8ddf4f70cb13ef03ef8a50886f60  Editor/SandboxBuilder.Capitulo1.cs
+4a58da930fd1b5822d5609600bab8b61  Editor/SandboxBuilder.Cortos.cs
+b06b846c65b2b93d2b75949016d73808  Editor/SandboxBuilder.Puente.cs
+43b894ede016d893af06560043b626c1  Editor/SandboxBuilder.Valdara.cs
+87793052102da9f4eefa8b73fce61704  Scripts/DevTools/P07SelfTest.cs
+c82827f2a82909460257bf00b349239d  Scripts/Mission/CutsceneActors.cs
+ab77fa4b9407be298c657ed261874dce  Scripts/Mission/Cutscene.cs
+7bb4862d0e1cf8386ebc6f263d053c7e  Scripts/Mission/CutsceneStep.cs
+352cdddba58c7fdaa27447bd8cce19f4  Scripts/Mission/DialogueStage.cs
+00282bd21c7cc690ca6adcda259972e6  Scripts/Mission/DialogueStaging.cs
+53fcfbf2bcacb54e47e73bb9cb86be81  Scripts/Mission/MovedByStory.cs
+3b0c3404ff0b1ad918a6eaecba1e620d  Scripts/Mission/ScriptedWalk.cs
+7008da635beadb63dc49b824ae17eb4f  Scripts/Mission/TalkShots.cs

@@ -1,0 +1,45 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/CatCombat.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/CatCombat.cs
+@@ -71,6 +71,7 @@
+ 
+         Vector3 hurtDirection;
+         float hurtPushed;
++        int hurtFrame = -1;
+ 
+         readonly HashSet<IDamageable> struck = new HashSet<IDamageable>();
+         readonly Collider[] overlap = new Collider[24];
+@@ -321,8 +322,9 @@
+             Vector3 at = transform.position + transform.forward * 0.4f + Vector3.up * BodyHeight;
+             if (m.Hand == CatMoves.Hand.Both) CombatFeel.PlayOwn(SoundKeys.CatSwingHeavy, SoundKeys.CatSwing, at, 0f, 1f);
+             else GameAudio.PlayAt(SoundKeys.CatSwing, at);
+-            // El arco del zarpazo, orientado al frente y pegado al gato (sigue el avance del golpe).
+-            Vfx.Vfx.Attach(m.Trail, transform, new Vector3(0f, BodyHeight, 0.3f));
++            // El arco del zarpazo, orientado al frente y pegado al gato (sigue el avance del golpe). En el centro del gato: el
++            // arco ya va dibujado de 0,48 a 0,78 m por delante (VfxKey.EstelaGolpe1); adelantado 0,3 m acababa más lejos que el golpe.
++            Vfx.Vfx.Attach(m.Trail, transform, new Vector3(0f, BodyHeight, 0f));
+             if (m.GroundSlam) Vfx.Vfx.Play(VfxKey.PolvoAterrizaje, transform.position + transform.forward * (m.Reach * 0.6f), transform.forward, 0.8f);
+             AttackActive?.Invoke(m, step);
+         }
+@@ -476,6 +478,7 @@
+             Vector3 push = Flat(hit.Direction);
+             hurtDirection = push.sqrMagnitude > 1e-4f ? push.normalized : -Flat(transform.forward).normalized;
+             hurtPushed = 0f;
++            hurtFrame = Time.frameCount;
+             queued = false;
+             attackBufferedUntil = -1f;
+             dodgeAllowedAt = -1f;
+@@ -488,6 +491,14 @@
+ 
+         void UpdateHurt()
+         {
++            // El fotograma del golpe no cuenta (el golpe llega antes que este Update y su deltaTime es aún el normal): si no,
++            // un tercio del retroceso (0,13 de 0,35 m) se hacía de golpe en el fotograma del contacto, la parada de golpe lo
++            // enseñaba ya desplazado y lo que se veía retroceder después eran 0,21 m. Ahora empieza con la parada.
++            if (Time.frameCount == hurtFrame)
++            {
++                stateTime = 0f;
++                return;
++            }
+             float u = Mathf.Clamp01(stateTime / CatMoves.Hurt.KnockbackSeconds);
+             float want = CatMoves.Hurt.Knockback * (1f - (1f - u) * (1f - u));
+             float length = want - hurtPushed;

@@ -17,12 +17,24 @@ MonoBehaviour:
     lines:
     - speaker: Voz de la molinera
       text: 'Circuito del molino: activo. La casa que recuerda vuelve a su sitio.'
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: Mora, desde el patio
       text: "\xA1La rueda! Desde aqu\xED veo el camino del este. Es el de verdad."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: Elio, a lo lejos
       text: "Pip, qu\xE9date junto a la luz. Alguien vendr\xE1."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: "T\xFA"
       text: "Est\xE1n vivos."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
     setFlag: 

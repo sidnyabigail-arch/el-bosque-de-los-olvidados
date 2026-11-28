@@ -8,7 +8,7 @@ TMP=${ELBOSQUE_TMP:-${TMPDIR:-/tmp}/elbosque}
 mkdir -p "$TMP"
 
 # Ejecuta C# en el Editor abierto y devuelve la última línea de la respuesta. Uso: ev 'código' [segundos]
-ev(){ ( cd "$PROYECTO" && timeout "${2:-120}" unity command script eval --code "$1" 2>&1 | grep -v "claude-code-hint" | grep -vE "^\s+at " | tail -1 ); }
+ev(){ ( cd "$PROYECTO" && timeout "$(( ${2:-120} + 5 ))" unity command script eval --timeout "${2:-120}" --code "$1" 2>&1 | grep -v "claude-code-hint" | grep -vE "^\s+at " | tail -1 ); }
 
 # «False» si el Editor está abierto y fuera de Play. Cualquier otra cosa significa que no se debe tocar:
 # si está en Play y no lo arrancó este guion, es el usuario probando el juego.

@@ -17,12 +17,24 @@ MonoBehaviour:
     lines:
     - speaker: 
       text: "He o\xEDdo la rueda desde aqu\xED. Hac\xEDa a\xF1os que no giraba."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: "T\xFA"
       text: "Pip y Elio est\xE1n vivos. El molino sabe d\xF3nde."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: Entonces el camino del este existe de verdad. Lo seguiremos.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: Pero antes, descansa. Valdara te debe una noche tranquila.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
     setFlag: fin_vista_previa

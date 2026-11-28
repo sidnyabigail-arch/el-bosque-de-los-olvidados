@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
@@ -28,6 +29,8 @@ namespace ElBosque.Mission
         [SerializeField] string speaker;
         [Tooltip("Se activa con el momento y sigue activo tras cargar.")]
         [SerializeField] GameObject reveal;
+        [Tooltip("También se dispara solo al alcanzarse este hito (marca o evento consumido); vacío = solo desde un evento de escena.")]
+        [SerializeField] string playWhen;
 
         bool pending;
 
@@ -45,11 +48,14 @@ namespace ElBosque.Mission
 
         void Update()
         {
+            if (!pending && !string.IsNullOrEmpty(playWhen) && GameState.Reached(playWhen) && !HasPlayed) pending = true;
             if (!pending || !director.IsCameraSafe || !input.IsGameplay || (runner != null && runner.IsRunning)) return;
             pending = false;
             if (!GameState.TryConsume(persistentId)) return;
             if (!string.IsNullOrEmpty(setFlag)) GameState.SetFlag(setFlag);
             if (shake > 0f) director.Shake(shake, 0.35f);
+            // Hoy el único momento con sacudida es el golpe en la puerta al cerrar el diario del molino.
+            if (shake > 0f) GameAudio.PlayAt(SoundKeys.Knock, transform.position);
             if (!string.IsNullOrEmpty(message)) Messages.Show(message);
             if (evidence != null) Notebook.Record(evidence, evidenceWhere);
             if (reveal != null) reveal.SetActive(true);

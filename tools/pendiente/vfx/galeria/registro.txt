@@ -1,0 +1,61 @@
+15:36:44 [galería valdara] espero el cerrojo
+15:36:47 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+15:36:55 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | PolvoPaso ok | PulsoResonancia ok | CortezaAviso ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+15:36:59 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (15 s)
+15:52:36 [galería valdara] espero el cerrojo
+15:52:38 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+15:52:52 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+15:52:56 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (20 s)
+15:56:15 [galería valdara] espero el cerrojo
+15:56:18 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+15:56:34 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+15:56:38 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (23 s)
+16:08:06 [galería valdara] espero el cerrojo
+16:09:04 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:09:17 [galería valdara] recompilado: listo · consola: "consoleErrors":0
+16:09:22 [galería valdara] galería: error: line 175, col 35: error CS1503: Argument 3: cannot convert from 'string' to 'UnityEngine.Vector3'
+16:09:25 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (23 s)
+16:11:47 [galería valdara] espero el cerrojo
+16:13:43 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:13:57 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+16:14:01 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (20 s)
+16:20:25 [galería valdara] espero el cerrojo
+16:20:28 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:20:39 [galería valdara] recompilado: listo · consola: "consoleErrors":0
+16:20:54 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+16:20:58 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (33 s)
+16:22:09 [galería valdara] espero el cerrojo
+16:24:13 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:24:29 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+16:24:33 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (23 s)
+16:25:13 [galería corazon] espero el cerrojo
+16:25:47 [galería corazon] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:26:04 [galería corazon] galería: suelo (2.50, 0.00, -6.50) (Corazon_Sector_3) | cámara ISO azimut 0 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/CorazonBlanco.unity limpia (antes limpia)
+16:26:06 [galería corazon] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (22 s)
+16:30:10 [galería valdara] espero el cerrojo
+16:31:31 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:31:45 [galería valdara] recompilado: listo · consola: "consoleErrors":0
+16:32:03 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+16:32:07 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (38 s)
+16:32:43 [galería corazon] espero el cerrojo
+16:35:22 [galería corazon] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+16:35:34 [galería corazon] galería: suelo (-3.50, 0.00, -4.50) (Corazon_Sector_1) | cámara ISO azimut 0 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/CorazonBlanco.unity limpia (antes limpia)
+16:35:37 [galería corazon] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (18 s)
+18:52:15 [galería valdara] espero el cerrojo
+18:55:56 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+18:56:02 [galería valdara] recompilado: listo · consola: "consoleErrors":0
+18:56:16 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+18:56:20 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (29 s)
+18:56:44 [galería corazon] espero el cerrojo
+18:56:47 [galería corazon] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+18:57:01 [galería corazon] galería: suelo (-3.50, 0.00, -4.50) (Corazon_Sector_1) | cámara ISO azimut 0 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | GolpeLigero ok | GolpeRemate ok | EstelaGolpe1 ok | EstelaGolpe2 ok | EstelaRemate ok | PolvoPaso ok | PolvoCarrera ok | PolvoFrenada ok | PolvoEsquiva ok | PolvoAterrizaje ok | PulsoResonancia ok | PulsoInterrumpe ok | GatoHerido ok | Recoger ok | CortezaAviso ok | CortezaRaizSale ok | CortezaAstillas ok | CortezaDerrota ok | CortezaAvisoBarrido ok | escena Assets/_Project/Scenes/CorazonBlanco.unity limpia (antes limpia)
+18:57:03 [galería corazon] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (19 s)
+18:59:26 [galería valdara] espero el cerrojo
+18:59:28 [galería valdara] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+18:59:39 [galería valdara] recompilado: listo · consola: "consoleErrors":0
+18:59:46 [galería valdara] galería: suelo (8.00, 0.00, -50.40) (Suelo) | cámara ISO azimut 45 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | corteza: Cuerpo(Clone) | CortezaAstillas ok | CortezaRaizSale ok | CortezaDerrota ok | escena Assets/_Project/Scenes/Valdara.unity limpia (antes limpia)
+18:59:50 [galería valdara] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (24 s)
+18:59:57 [galería corazon] espero el cerrojo
+19:00:51 [galería corazon] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:00:56 [galería corazon] galería: suelo (-3.50, 0.00, -4.50) (Corazon_Sector_1) | cámara ISO azimut 0 elevación 35 altura visible 9.5 | cámara copiada de Cámara · posproceso True | gato: Visual humanoide True | CortezaAstillas ok | CortezaRaizSale ok | CortezaDerrota ok | escena Assets/_Project/Scenes/CorazonBlanco.unity limpia (antes limpia)
+19:00:58 [galería corazon] al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (9 s)

@@ -1,0 +1,13 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.P06.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.P06.cs
+@@ -66,8 +66,8 @@
+ 
+             Transform enemies = Group("Cortezas de la noche", world);
+             float yaw = sector.eulerAngles.y;
+-            Corteza left = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(-1.9f, 0f, -4.8f)), yaw + 20f, Id("fragmento_noche_1"));
+-            Corteza right = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(1.9f, 0f, -4.8f)), yaw - 20f, Id("fragmento_noche_2"));
++            Corteza left = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(-1.9f, 0f, -4.8f)), yaw + 20f, Id("fragmento_noche_1"), sweep: true);
++            Corteza right = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(1.9f, 0f, -4.8f)), yaw - 20f, Id("fragmento_noche_2"), sweep: true);
+             enemies.gameObject.SetActive(false);
+             EncounterController encounter = BuildNightEncounter(world, sector, cat, director, left, right);
+ 

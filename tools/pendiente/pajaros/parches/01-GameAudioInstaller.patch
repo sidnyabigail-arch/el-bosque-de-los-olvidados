@@ -1,0 +1,18 @@
+--- a/ElBosque/Assets/_Project/Editor/GameAudioInstaller.cs
++++ b/ElBosque/Assets/_Project/Editor/GameAudioInstaller.cs
+@@ -200,7 +200,14 @@
+             // Lo que pasa lejos y tiene que oírse (§14.4: «golpes con contexto»): distancias largas, sin variar el tono.
+             else if (key == SoundKeys.HouseFolds) Set(0.85f, 10f, 70f, 1f, 1, 0f, 0f);
+             else if (key == SoundKeys.Knock) Set(0.9f, 12f, 90f, 0.5f, 1, 0.02f, 0.05f);
+-            else if (key == SoundKeys.BirdsFlee) Set(0.75f, 4f, 35f, 0.12f, 3, 0.08f, 0.15f);
++            // Pájaros que huyen (FleeOnApproach, 2026-11-27): ruido pequeño, de cerca. Caída lineal hasta 14 m, una voz y 2,5 s
++            // entre dos (FleeOnApproach ya suena una vez por bandada y espera lo mismo).
++            else if (key == SoundKeys.BirdsFlee || key == SoundKeys.BirdAlarm)
++            {
++                if (key == SoundKeys.BirdsFlee) Set(0.6f, 2f, 14f, 2.5f, 1, 0.08f, 0.12f);
++                else Set(0.55f, 2f, 14f, 2.5f, 1, 0.05f, 0.1f);
++                e.linearRolloff = true;
++            }
+             else if (key == SoundKeys.HenCluck)
+             {
+                 // Alcance corto y caída lineal: a más de 9 m no se oye ninguna gallina.

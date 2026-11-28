@@ -1,0 +1,21 @@
+f739 t6.8482 r7.2841 x1.00 | frenada desde 13.70 m/s
+f1302 t12.9004 r13.3363 x1.00 | el gato recibe un golpe de ? (salud 2/3, interrumpe listo)
+f1302 t12.9004 r13.3363 x0.02 | parada 0.080 s
+f1311 t12.9021 r13.4225 x1.00 | fin de la parada
+f1343 t13.2026 r13.7230 x1.00 | fin del golpe recibido
+f1380 t13.5507 r14.0711 x1.00 | el gato recibe un golpe de ? (salud 1/3, interrumpe listo)
+f1380 t13.5507 r14.0711 x0.02 | parada 0.080 s
+f1389 t13.5524 r14.1560 x1.00 | fin de la parada
+f1422 t13.8540 r14.4577 x1.00 | fin del golpe recibido
+f1459 t14.2070 r14.8106 x1.00 | el gato recibe un golpe de ? (salud 0/3, interrumpe listo)
+f1459 t14.2070 r14.8106 x0.02 | parada 0.140 s
+f1459 t14.2070 r14.8106 x0.02 | derrota: el gato cae
+f1475 t14.2100 r14.9605 x1.00 | fin de la parada
+f1619 t15.5667 r16.3172 x1.00 | reintento 1: en el punto de control con todo restaurado
+f1631 t15.6782 r16.7156 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 2)
+f1652 t15.8786 r16.9160 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 1)
+f1673 t16.0789 r17.1162 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 0)
+f1693 t16.2824 r17.3198 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 2)
+f1715 t16.4897 r17.5271 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 1)
+f1737 t16.6972 r17.7346 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 0)
+f1849 t17.7363 r18.7737 x1.00 | frenada desde 26.90 m/s

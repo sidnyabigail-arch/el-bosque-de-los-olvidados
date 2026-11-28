@@ -23,7 +23,8 @@ namespace ElBosque.Cameras
         [SerializeField] LayerMask occlusionMask = ~0;
 
         Camera cam;
-        readonly RaycastHit[] hits = new RaycastHit[16];
+        // 32: un barrido puede cruzar varias sondas de un mismo grupo (las columnas del tronco del Corazón Blanco, hasta 8).
+        readonly RaycastHit[] hits = new RaycastHit[32];
         readonly Dictionary<IsoOccluder, float> hiddenUntil = new Dictionary<IsoOccluder, float>();
         readonly List<IsoOccluder> toReveal = new List<IsoOccluder>();
 
@@ -73,7 +74,7 @@ namespace ElBosque.Cameras
             for (int i = 0; i < count; i++)
             {
                 IsoOccluder occluder = hits[i].collider.GetComponentInParent<IsoOccluder>();
-                if (occluder == null) continue;
+                if (occluder == null || !occluder.DetectedBy(hits[i].collider)) continue;
                 occluder.SetHidden(true);
                 hiddenUntil[occluder] = now + revealDelay;
             }

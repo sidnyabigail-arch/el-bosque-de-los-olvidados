@@ -1,0 +1,21 @@
+FBX ronda 5  Corazon_Arbol_Copa_C           50171
+FBX ronda 5  Corazon_Arbol_Copa_E           32488
+FBX ronda 5  Corazon_Arbol_Copa_O           33493
+FBX ronda 5  Corazon_Arbol_Enredadera        1144
+FBX ronda 5  Corazon_Arbol_Grieta            4670
+FBX ronda 5  Corazon_Arbol_Luz               1840
+FBX ronda 5  Corazon_Arbol_Raices_Fondo      6944
+FBX ronda 5  Corazon_Arbol_Tronco           35878
+FBX ronda 5  total 166628 (tope 170 000); copa (Copa_O + Copa_C + Copa_E) 116152; lo demás 50476
+
+ronda 5 (corazon_flor.almohadilla): 121 almohadillas, 102082 triángulos
+  medidas en la pintura   57 almohadillas:  76701 triángulos; por almohadilla 750–2789, media 1346
+  del dorso               44 almohadillas:  19936 triángulos; por almohadilla 412–517, media 453
+  de dentro               20 almohadillas:   5445 triángulos; por almohadilla 252–302, media 272
+
+ronda 6 (mata_flor): 121 almohadillas, 93309 triángulos; manos por capa {'faldon': 796, 'detras': 665, 'grada': 558, 'centro': 226, 'sueltas': 174, 'debajo': 326}
+  medidas en la pintura   57 almohadillas:  54839 triángulos; por almohadilla 553–1846, media 962
+  del dorso               44 almohadillas:  32927 triángulos; por almohadilla 443–1022, media 748
+  de dentro               20 almohadillas:   5543 triángulos; por almohadilla 166–367, media 277
+  ramas y ramillas de la copa en la ronda 5 (copa del FBX − almohadillas): 14070
+  copa entera estimada: 93309 + 14070 = 107379; árbol: 157855 de 170 000

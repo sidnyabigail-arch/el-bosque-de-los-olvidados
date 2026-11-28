@@ -1,0 +1,15 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
+@@ -27,6 +27,12 @@
+         public const string CatDodge = "gato_esquiva";
+         public const string CatSwing = "gato_zarpazo";
+         public const string CatHurt = "gato_dano";
++        // Claves preparadas para la cadena de golpes (combate, 2026-11-26). Aún sin archivo: hasta que lo tengan, CatCombat pone
++        // la de reserva que se indica (no avisa de que faltan).
++        /// <summary>El remate: zarpazo doble con todo el peso. Reserva: gato_zarpazo.</summary>
++        public const string CatSwingHeavy = "gato_zarpazo_remate";
++        /// <summary>El remate conecta: golpe seco y grave, además del sonido propio de lo golpeado. Reserva: objeto_rompe, bajo.</summary>
++        public const string HitHeavy = "golpe_remate";
+ 
+         // ---------- Combate ----------
+         /// <summary>El zarpazo alcanza algo que no es una Corteza (la raíz de práctica).</summary>

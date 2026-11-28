@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Brumo_Caja
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: "Esa campanilla es de campanero. No s\xE9 qu\xE9 te trae, pero s\xE9
+        lo que se hace con ella."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: 
+      text: "He sacado de la caba\xF1a mi caja de testigos."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -26.85, y: 0, z: 2.95}
+    - speaker: 
+      text: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

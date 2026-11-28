@@ -1,0 +1,146 @@
+--- a/Art/Audio/juego/generar.sh
++++ b/Art/Audio/juego/generar.sh
+@@ -1,11 +1,12 @@
+ #!/usr/bin/env bash
+ # Genera la biblioteca de sonidos del juego en Art/Audio/juego/sonidos/ (ver LEEME.md).
+-# Uso: generar.sh <carpeta_de_trabajo> [solo_sintesis|solo_ambiente]
++# Uso: generar.sh <carpeta_de_trabajo> [solo_sintesis|solo_ambiente|solo_molino]
+ #   <carpeta_de_trabajo>: la de bajar.sh; las fuentes se leen de <carpeta_de_trabajo>/wav/<id>.wav (fuentes.tsv).
+ #   Con «solo_sintesis» solo rehace los sintetizados (campanilla, red e interfaz) y no necesita fuentes.
+ #   Con «solo_ambiente» solo rehace los fondos de día y de noche, los grillos, las aves sueltas, los cacareos y el
+ #   aleteo sin reclamo; necesita Birdsong_mild_sunny_day, Birds_singing_in_garden, Bird_singing, Country_night_noise,
+ #   Hens_leaving_coop y Hanging_laundry.
++#   Con «solo_molino» solo rehace los del molino (C03): síntesis y sonidos ya hechos de la biblioteca, sin fuentes.
+ # Mono, 44,1 kHz, 16 bits. Efectos en WAV; ambientes en WAV mientras no pasen de ~2 MB (si no, OGG Vorbis).
+ # Cada sonido se recorta de silencios, lleva fundidos de 5 y 10 ms y se lleva a su nivel con «nivel»:
+ #   efectos, por la sonoridad momentánea máxima (LUFS, ventana de 400 ms); ambientes, por la integrada.
+@@ -16,7 +17,9 @@
+ MODO=${2:-todo}
+ FU="$TRABAJO/wav"
+ DIR=$(cd "$(dirname "$0")" && pwd)
+-OUT="$DIR/sonidos"
++OUT=${SALIDA:-$DIR/sonidos}
++# Biblioteca de la que «molino» toma sonidos ya hechos (para probar en otra carpeta, SALIDA y BIBLIOTECA).
++BIB=${BIBLIOTECA:-$OUT}
+ # Archivos intermedios: dentro de la carpeta de trabajo (fuera del repositorio), la misma en cada ejecución.
+ TW="$TRABAJO/intermedios"
+ mkdir -p "$OUT" "$TW"
+@@ -228,7 +231,109 @@
+   fin "$TW/u.wav" "$OUT/ui_bloqueado.wav"; nivel "$OUT/ui_bloqueado.wav" -25
+ }
+ 
++# ---------------------------------------------------------------------------------------------------------------
++# Molino (C03): síntesis y derivados de la propia biblioteca. Nada que bajar: lo grabado que hay dentro ya es de
++# dominio público o CC0 (LEEME.md, «Molino»).
++# ---------------------------------------------------------------------------------------------------------------
++
++# capas_bib <salida.wav> <capa>...: como «capas», pero con sonidos ya hechos. El nombre es el de la biblioteca; con «@»
++# delante se repite en bucle hasta su duración; con «=» es un archivo intermedio. Sin recortar silencios.
++capas_bib(){
++  local out=$1; shift
++  local args=() fc="" mix="" i=0 spec src ss du de ga fi
++  for spec in "$@"; do
++    IFS='|' read -r src ss du de ga fi <<< "$spec"
++    case "$src" in
++      @*) args+=(-stream_loop -1 -ss "$ss" -t "$du" -i "$BIB/${src#@}.wav") ;;
++      =*) args+=(-ss "$ss" -t "$du" -i "$TW/${src#=}.wav") ;;
++      *) args+=(-ss "$ss" -t "$du" -i "$BIB/$src.wav") ;;
++    esac
++    fc+="[$i]${fi:-anull},volume=${ga:-0}dB,adelay=$(awk -v d="${de:-0}" 'BEGIN{printf "%d", d*1000}'):all=1[c$i];"
++    mix+="[c$i]"; i=$((i+1))
++  done
++  $F "${args[@]}" -filter_complex "${fc}${mix}amix=inputs=$i:duration=longest:normalize=0" $W "$out"
++}
++
++# Piedra que suena (los símbolos del soporte): parciales 1 : 2,32 : 4,25 y una octava grave, ataque corto. Ni campana
++# (la campanilla, 1 : 2,76 : 5,4) ni madera (la interfaz, 1 : 4).
++# piedra <t0> <frecuencia> <amplitud> → término de aevalsrc.
++piedra(){
++  awk -v t0="$1" -v f="$2" -v a="$3" 'BEGIN{
++    u=sprintf("(t-%s)", t0);
++    printf "%s*gte(t,%s)*(1-exp(-500*%s))*(0.50*sin(2*PI*%s*%s)*exp(-2.6*%s)+0.20*sin(2*PI*%s*%s)*exp(-5.5*%s)+0.09*sin(2*PI*%s*%s)*exp(-11*%s)+0.10*sin(2*PI*%s*%s)*exp(-1.9*%s))",
++      a, t0, u, f, u, u, f*2.32, u, u, f*4.25, u, u, f*0.5, u, u }'
++}
++
++# simbolo <nombre> <frecuencia> <término propio>: su nota y un gesto que lo distingue sin tener buen oído.
++simbolo(){
++  $F -f lavfi -i "aevalsrc='$(piedra 0.02 "$2" 0.9)+0.10*exp(-220*t)*(random(0)*2-1)+$3':s=44100:d=2.1" -af "lowpass=f=6500,aecho=0.7:0.5:55|90:0.16|0.09,afade=t=out:st=1.5:d=0.6" $W "$TW/si.wav"
++  fin "$TW/si.wav" "$OUT/simbolo_$1.wav"; nivel "$OUT/simbolo_$1.wav" -20
++}
++
++molino(){
++  # Los cinco símbolos. El orden del diagrama (rueda, gota, lazo) da sol–re–si: el acorde con que contesta la red
++  # (campanilla_respuesta). Con casa (fa) o campana (do sostenido) no cuadra.
++  # rueda: tres dientes que pasan. gota: cae y salpica. casa: un golpe en la madera. lazo: sube al tirar. campana: eco de campana.
++  simbolo rueda 196.00 "0.22*(exp(-90*t)+gte(t,0.07)*exp(-90*(t-0.07))+gte(t,0.14)*exp(-90*(t-0.14)))*sin(2*PI*900*t)"
++  simbolo gota 293.66 "0.28*exp(-20*t)*sin(2*PI*(620*t+2600*t*t))"
++  simbolo casa 349.23 "0.45*exp(-34*t)*sin(2*PI*(150*t-90*t*t))"
++  simbolo lazo 493.88 "0.16*lt(t,0.16)*sin(2*PI*(392*t+318*t*t))*sin(PI*t/0.16)+0.10*gte(t,0.1)*exp(-5*(t-0.1))*sin(2*PI*987.77*(t-0.1))"
++  simbolo campana 554.37 "$(nota 0.05 1108.73 0.30)"
++
++  # Un golpe seco arriba: peso que cae sobre un tablado, oído desde abajo, y el polvo que suelta. Sin eco ni barrido.
++  $F -f lavfi -i "anoisesrc=d=1.3:c=pink:r=44100:a=0.5:seed=5" -af "highpass=f=1800,lowpass=f=7000,aeval='val(0)*exp(-3.2*t)*(0.3+0.7*gt(sin(2*PI*t*31)*sin(2*PI*t*47.3),0.2))':c=same" $W "$TW/polvo.wav"
++  capas_bib "$TW/ga.wav" "empujar_tope|0|0.45|0|0|$(tono 0.72),lowpass=f=560" "paso_madera_02|0|0.25|0.015|-4|$(tono 0.5),lowpass=f=700" "=polvo|0|1.3|0.16|-6|"
++  fin "$TW/ga.wav" "$OUT/golpe_arriba.wav"; nivel "$OUT/golpe_arriba.wav" -18
++
++  # El zarpazo que rebota: tabla seca y un destello de vidrio (la raíz blanca).
++  $F -f lavfi -i "aevalsrc='0.35*(1-exp(-900*t))*(sin(2*PI*1480*t)*exp(-9*t)+0.6*sin(2*PI*2217*t)*exp(-13*t)+0.3*sin(2*PI*3322*t)*exp(-19*t))':s=44100:d=0.6" $W "$TW/vidrio.wav"
++  capas_bib "$TW/re.wav" "golpe_acierta_02|0|0.4|0|0|$(tono 1.22),highpass=f=220" "=vidrio|0|0.6|0.01|-9|"
++  fin "$TW/re.wav" "$OUT/golpe_rebota.wav"; nivel "$OUT/golpe_rebota.wav" -20
++
++  # El soporte con sus tres componentes: la pieza asienta y sube un zumbido grave que late (sol, octava, re y si).
++  local e
++  e="(0.82+0.18*sin(2*PI*5.2*t))*($(voz 0.1 98 0.30 0.55 0.7)+$(voz 0.25 196 0.22 0.5 0.8)+$(voz 0.5 293.7 0.13 0.45 0.9)+$(voz 0.75 493.9 0.07 0.4 1.0))"
++  $F -f lavfi -i "aevalsrc='$e':s=44100:d=3.4" -af "afade=t=out:st=2.3:d=1.1" $W "$TW/zumbido.wav"
++  capas_bib "$TW/so.wav" "colocar|0|0.5|0|-4|$(tono 0.8)" "=zumbido|0|3.4|0.05|0|"
++  fin "$TW/so.wav" "$OUT/soporte_vibra.wav"; nivel "$OUT/soporte_vibra.wav" -20
++
++  # La ventana de memoria: aire que se abre despacio y un acorde de sol alto, sin ataque; se apaga solo.
++  $F -f lavfi -i "anoisesrc=d=5.4:c=pink:r=44100:a=0.5:seed=23" -af "highpass=f=1200,lowpass=f=5200,aeval='val(0)*pow(sin(PI*min(t/5.4,1)),2)':c=same" $W "$TW/aire.wav"
++  e="$(voz 0.2 392 0.12 0.9 0.45)+$(voz 0.6 587.3 0.09 0.9 0.5)+$(voz 1.0 784 0.06 0.8 0.55)+$(voz 1.5 1174.7 0.03 0.8 0.6)"
++  $F -f lavfi -i "aevalsrc='$e':s=44100:d=5.4" -af "aecho=0.7:0.6:140|230:0.3|0.2" $W "$TW/coro.wav"
++  capas_bib "$TW/me.wav" "=coro|0|5.4|0|0|" "=aire|0|5.4|0|-17|"
++  $F -i "$TW/me.wav" -af "afade=t=out:st=4.0:d=1.4" $W "$TW/me2.wav"
++  fin "$TW/me2.wav" "$OUT/memoria_ventana.wav"; nivel "$OUT/memoria_ventana.wav" -22
++
++  # Dentro del molino: el río amortiguado por los muros, aire de sala y dos crujidos lejanos de viga cada 20 s.
++  $F -f lavfi -i "anoisesrc=d=22:c=brown:r=44100:a=0.7:seed=41" -af "highpass=f=45,lowpass=f=170" $W "$TW/sala.wav"
++  capas_bib "$TW/in.wav" "@amb_rio|0|22|0|-3|lowpass=f=340:p=2,lowpass=f=340:p=2" "=sala|0|22|0|-6|" \
++    "corteza_aviso|0|0.8|5.2|-21|$(tono 0.62),lowpass=f=900" "corteza_aviso|0|0.8|14.6|-24|$(tono 0.5),lowpass=f=700"
++  bucle "$TW/in.wav" "$OUT/amb_molino_interior.wav" 20 2; nivel "$OUT/amb_molino_interior.wav" -33 i
++
++  # El mecanismo sin agua: dientes a tirones en un dibujo que se repite idéntico, dos quejidos de madera y un hilo de
++  # vidrio casi inaudible. Bucle de 9,6 s (el diente de 9,6 es el de 0: la costura los funde).
++  local capas=() k=0 c t
++  for t in 0.00 0.55 1.10 1.34 1.41 2.30 2.85 3.40 4.60 5.15 5.23 5.70 6.25 7.70 8.25 8.80 9.60; do
++    c=$((k % 3 + 1)); k=$((k+1)); capas+=("dial_clic_0$c|0|0.2|$t|-2|$(tono 0.48),lowpass=f=2600")
++  done
++  capas+=("corteza_aviso|0|0.8|3.55|-9|$(tono 0.6),lowpass=f=2200" "corteza_aviso|0|0.8|6.75|-12|$(tono 0.52),lowpass=f=1800" "empujar|0|0.7|1.45|-15|$(tono 0.6),lowpass=f=900")
++  $F -f lavfi -i "aevalsrc='0.02*sin(2*PI*1661.25*t)*(0.6+0.4*sin(2*PI*0.3125*t))':s=44100:d=10" $W "$TW/hilo.wav"
++  capas_bib "$TW/ms.wav" "${capas[@]}" "=hilo|0|10|0|-8|"
++  bucle "$TW/ms.wav" "$OUT/amb_mecanismo_seco.wav" 9.6 0.4; nivel "$OUT/amb_mecanismo_seco.wav" -27 i
++
++  # El mecanismo con agua: dientes regulares (dieciséis por cuatro vueltas de la rueda, 2,75 s cada una) y el agua de la rueda
++  # al otro lado del muro. Bucle de 11 s.
++  capas=(); k=0
++  for t in $(awk 'BEGIN{for(i=0;i<=16;i++) printf "%.4f ", i*0.6875}'); do
++    c=$((k % 2 + 1)); capas+=("dial_clic_0$c|0|0.2|$t|$([ $((k % 4)) -eq 0 ] && echo -3 || echo -7)|$(tono 0.55),lowpass=f=2400"); k=$((k+1))
++  done
++  capas_bib "$TW/ma.wav" "@amb_molino|0|11.4|0|-5|lowpass=f=1300" "${capas[@]}"
++  bucle "$TW/ma.wav" "$OUT/amb_mecanismo_agua.wav" 11 0.4; nivel "$OUT/amb_mecanismo_agua.wav" -27 i
++}
++
+ if [ "$MODO" = "solo_ambiente" ]; then fondos_y_aves; resumen; exit 0; fi
++if [ "$MODO" = "solo_molino" ]; then molino; resumen; exit 0; fi
+ sintesis
+ [ "$MODO" = "solo_sintesis" ] && { ls -la "$OUT"; exit 0; }
+ 
+@@ -333,6 +438,8 @@
+ ambiente amb_molino 20 -24 "${molino[@]}"
+ # Viento suave: el tramo más parejo de un viento que aúlla, sin agudos ni grave y más bajo que los demás fondos.
+ ambiente amb_viento 20 -31 "Howling_wind|40|22|0|0|lowpass=f=900,highpass=f=100"
++# Molino (C03): al final, porque toma sonidos ya hechos.
++molino
+ 
+ # ---------------------------------------------------------------------------------------------------------------
+ resumen

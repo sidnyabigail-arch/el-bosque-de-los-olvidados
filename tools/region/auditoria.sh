@@ -16,8 +16,29 @@
 #   captura       píxeles magenta (material sin traducir) en la captura con la cámara de la pintura.
 #   tono          gris medio, contraste y color medio de la captura frente a la pintura.
 #   zonas         comparaciones de zonas ampliadas guardadas en vistas/escena (zonas.sh).
+#   estructura    si las piezas se pueden jugar por todos lados o solo valen para la vista de la pintura
+#                 (estructura.py; `estructura.py <región> tabla` da las cifras de cada pieza). Mide los FBX que
+#                 usa la escena (REGION_FBX_DESTINO), no los de Art:
+#     sin integrar  FBX de Art más nuevos o distintos que los de Unity: la escena aún no los tiene. 0.
+#     rectas        de las piezas a escuadra de los FBX (dos familias de pared a 90° ± 5°), cuántas tienen las
+#                   paredes a más de 5° de los ejes de su propia pieza: el giro de la pintura metido en la malla.
+#                   ≤ 20 %. La aldea y el jardín, 0 %; el subbosque que el usuario rechazó, 68 %.
+#     a escuadra    edificios (huella ≥ 2 m, alto ≥ 1,8 m, pared a plomo cerrada y plana; rocas, árboles y raíces
+#                   no llegan) con más del 15 % de la pared fuera de la escuadra: cizallados o trapecios hechos
+#                   para imitar la perspectiva. 0.
+#     fundidas      mallas generadas por código con ≥ 8000 vértices o ≥ 25 m de huella cuyo nombre no casa con
+#                   REGION_TERRENO (terreno, fondo, agua, bóveda): barandas, pretiles o raíces de media ciudad en
+#                   una sola malla, que no se pueden tocar en Unity. 0.
+#     vuelta        las cuatro vistas a la altura del gato de cada pieza de FBX de 2,5 m o más, y sus hojas
+#                   (vuelta.sh). Que existan no basta: hay que mirarlas.
+#     avisos e info edificios de menos de 1,5 m de fondo (fachadas sin cuerpo, o arcos y portones de verdad: se
+#                   mira en la vuelta), piezas de FBX frente a mallas generadas, mallas generadas con el pivote a
+#                   más de 3 m de su geometría y objetos con colisión sin nada que se vea. No cuentan como fallo.
+#                   Las medidas de Blender se guardan en ElBosque/Library/auditoria-estructura (por fecha y tamaño
+#                   de cada FBX): solo la primera pasada tras cambiar un FBX abre Blender.
 # No abre Unity: la escena se lee del archivo guardado y la captura es la última de `region.sh captura`. La
-# comprobación del plano (`region.sh <región> comprueba`) va aparte porque necesita el Editor.
+# comprobación del plano (`region.sh <región> comprueba`) y la vuelta a pie (`vuelta.sh <región>`) van aparte
+# porque necesitan el Editor.
 source "$(dirname "$0")/comun.sh"
 carga_region "${1:?Uso: auditoria.sh <región>}"
 cd "$RAIZ"
@@ -58,10 +79,13 @@ if [ -n "$plano" ]; then
   kb=$(( $(wc -c < "$plano") / 1024 ))
   nombradas=0
   # Cuenta como nombrada si sale ella o su familia (`Tablon_A`, `_B`, `_C` nombra a las tres).
-  while IFS=$'\t' read -r _ _ pieza _ _; do
-    familia=$(echo "$pieza" | sed -E 's/_[A-Z]$//')
-    grep -q -e "$pieza" -e "\`$familia" "$plano" && nombradas=$((nombradas + 1))
-  done < "$TMP/piezas.txt"
+  # piezas.sh solo reescribe la lista si la región tiene FBX: sin ellos, la que queda en $TMP es de otra región.
+  if [ "$total" -gt 0 ]; then
+    while IFS=$'\t' read -r _ _ pieza _ _; do
+      familia=$(echo "$pieza" | sed -E 's/_[A-Z]$//')
+      grep -q -e "$pieza" -e "\`$familia" "$plano" && nombradas=$((nombradas + 1))
+    done < "$TMP/piezas.txt"
+  fi
   linea "plano" "${kb} KB" "12 KB" "$(ge "$kb" 12)" "${plano#"$RAIZ"/}"
   linea "piezas que el plano nombra" "$nombradas de $total" "80 %" "$(ge "$((nombradas * 100))" "$((total * 80))")" "catálogo: recorte, medidas, rasgos, tope"
 else
@@ -70,7 +94,9 @@ fi
 
 # --- Modelado: los guiones de Blender de la región (el prefijo de sus FBX).
 prefijo=$(echo "${REGION_FBX_PATRON%%_*}" | tr '[:upper:]' '[:lower:]')
-lineas=$(cat Art/scripts/"$prefijo"_*.py Art/scripts/texturas_"$prefijo"*.py 2>/dev/null | wc -l)
+# REGION_KITS_EXCLUIR (patrón de nombre, opcional): guiones con ese mismo prefijo que no son kits de la región.
+lineas=$(find Art/scripts -maxdepth 1 -type f \( -name "${prefijo}_*.py" -o -name "texturas_${prefijo}*.py" \) \
+  ! -name "${REGION_KITS_EXCLUIR:-.ninguno.}" -exec cat {} + 2>/dev/null | wc -l)
 linea "líneas de los kits de Blender" "$lineas" 3000 "$(ge "$lineas" 3000)" "Art/scripts/${prefijo}_*.py"
 
 # --- Escena: primitivas de Unity (malla interna de Unity) en el archivo guardado.
@@ -102,6 +128,17 @@ fi
 # --- Revisión por zonas
 zonas=$(find "$VISTAS/escena" -maxdepth 1 -type f -name 'zona_*' 2>/dev/null | wc -l)
 linea "zonas comparadas guardadas" "$zonas" 4 "$(ge "$zonas" 4)" "zonas.sh y copia en vistas/escena/zona_<nombre>.jpg"
+
+# --- Estructura: piezas a escuadra y sin el giro metido, mallas fundidas, vuelta a pie (estructura.py).
+echo "  estructura:"
+while IFS=$'\t' read -r tipo a b c d e; do
+  case $tipo in
+    LINEA) linea "$a" "$b" "$c" "$d" "$e" ;;
+    DETALLE) printf "        %s\n" "$a" ;;
+    AVISO) printf "    ! %s\n" "$a" ;;
+    INFO) printf "    · %s\n" "$a" ;;
+  esac
+done < <(python3 "$(dirname "$0")/estructura.py" "$1" 2>&1 | sed '/^\(LINEA\|DETALLE\|AVISO\|INFO\)\t/!s/^/INFO\t/')
 
 echo
 if [ "$fallos" -eq 0 ]; then echo "Todo en verde. Falta la comprobación del plano en Unity: tools/region/region.sh $1 construye comprueba"

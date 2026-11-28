@@ -1,0 +1,39 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/HitFlash.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/HitFlash.cs
+@@ -33,8 +33,18 @@
+         void Awake()
+         {
+             health = GetComponent<Health>();
++            block = new MaterialPropertyBlock();
++            health.Damaged += OnDamaged;
++        }
++
++        // Los colores base se leen en Start, no en Awake: al cargar una escena, Player/CatLook cambia el material del gato
++        // (el de Tripo, con textura) después de los Awake y antes de los Start.
++        void Start() => CaptureBaseColors();
++
++        void CaptureBaseColors()
++        {
+             renderers = GetComponentsInChildren<Renderer>();
+-            // Un renderer puede tener varios materiales (el gato tiene siete): se guarda el color de cada uno.
++            // Un renderer puede tener varios materiales (el gato antiguo tiene diez): se guarda el color de cada uno.
+             baseColors = new Color[renderers.Length][];
+             for (int i = 0; i < renderers.Length; i++)
+             {
+@@ -43,8 +53,6 @@
+                 for (int m = 0; m < materials.Length; m++)
+                     baseColors[i][m] = materials[m] != null && materials[m].HasProperty("_BaseColor") ? materials[m].GetColor("_BaseColor") : Color.white;
+             }
+-            block = new MaterialPropertyBlock();
+-            health.Damaged += OnDamaged;
+         }
+ 
+         void OnDamaged(Hit hit)
+@@ -81,6 +89,7 @@
+         void Paint(float amount, Color color)
+         {
+             // Solo se toca el color base: otros valores del bloque (el sello de la Corteza) se conservan.
++            if (baseColors == null) CaptureBaseColors();
+             for (int i = 0; i < renderers.Length; i++)
+             {
+                 if (renderers[i] == null) continue;

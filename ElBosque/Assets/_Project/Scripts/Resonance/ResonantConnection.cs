@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using UnityEngine;
 
 namespace ElBosque.Resonance
@@ -52,6 +53,7 @@ namespace ElBosque.Resonance
         {
             line.enabled = true;
             visibleUntil = Time.time + revealSeconds;
+            GameAudio.PlayAt(SoundKeys.BellAnswer, line.bounds.center, SoundKeys.AnswerDelay);
         }
     }
 }

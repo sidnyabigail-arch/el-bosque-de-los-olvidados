@@ -1,0 +1,52 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/StoryBeat.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/StoryBeat.cs
+@@ -22,6 +22,10 @@
+         [SerializeField] string message;
+         [Tooltip("Sacudida de cámara; 0 = ninguna.")]
+         [SerializeField] float shake;
++        [Tooltip("Sonido del momento, en este objeto; vacío = llamadas a la puerta si hay sacudida.")]
++        [SerializeField] string sound;
++        [Tooltip("Segundos desde que se dispara hasta que sucede (además de esperar a la cámara y al control).")]
++        [SerializeField] float delay;
+         [SerializeField] EvidenceDefinition evidence;
+         [SerializeField] string evidenceWhere;
+         [SerializeField] DialogueRunner runner;
+@@ -33,6 +37,7 @@
+         [SerializeField] string playWhen;
+ 
+         bool pending;
++        float readyAt;
+ 
+         public bool HasPlayed => GameState.IsConsumed(persistentId);
+ 
+@@ -43,19 +48,25 @@
+ 
+         public void Play()
+         {
+-            if (!HasPlayed) pending = true;
++            if (!HasPlayed) Arm();
++        }
++
++        void Arm()
++        {
++            if (!pending) readyAt = Time.time + delay;
++            pending = true;
+         }
+ 
+         void Update()
+         {
+-            if (!pending && !string.IsNullOrEmpty(playWhen) && GameState.Reached(playWhen) && !HasPlayed) pending = true;
+-            if (!pending || !director.IsCameraSafe || !input.IsGameplay || (runner != null && runner.IsRunning)) return;
++            if (!pending && !string.IsNullOrEmpty(playWhen) && GameState.Reached(playWhen) && !HasPlayed) Arm();
++            if (!pending || Time.time < readyAt || !director.IsCameraSafe || !input.IsGameplay || (runner != null && runner.IsRunning)) return;
+             pending = false;
+             if (!GameState.TryConsume(persistentId)) return;
+             if (!string.IsNullOrEmpty(setFlag)) GameState.SetFlag(setFlag);
+             if (shake > 0f) director.Shake(shake, 0.35f);
+-            // Hoy el único momento con sacudida es el golpe en la puerta al cerrar el diario del molino.
+-            if (shake > 0f) GameAudio.PlayAt(SoundKeys.Knock, transform.position);
++            if (!string.IsNullOrEmpty(sound)) GameAudio.PlayAt(sound, transform.position);
++            else if (shake > 0f) GameAudio.PlayAt(SoundKeys.Knock, transform.position);
+             if (!string.IsNullOrEmpty(message)) Messages.Show(message);
+             if (evidence != null) Notebook.Record(evidence, evidenceWhere);
+             if (reveal != null) reveal.SetActive(true);

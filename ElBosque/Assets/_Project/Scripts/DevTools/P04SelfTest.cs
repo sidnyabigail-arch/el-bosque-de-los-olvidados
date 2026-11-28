@@ -14,7 +14,9 @@ namespace ElBosque.DevTools
     /// <summary>
     /// Aceptación de P04 (§13.1): ataque con ventana activa y recuperación, esquiva que respeta
     /// colisiones y se detiene ante una pared, patrón anunciado de la Corteza, salud con reintento
-    /// y un encuentro cuyo primer ataque nunca coincide con una cámara que todavía cambia.
+    /// y un encuentro cuyo primer ataque nunca coincide con una cámara que todavía cambia. Desde la cadena de tres golpes
+    /// (2026-11-26, tiempos en CatMoves): invulnerable solo al principio de la esquiva, la cadena golpe–revés–remate con sus
+    /// ventanas, el golpe que se compromete (no se camina golpeando) y la parada de golpe que siempre devuelve el reloj.
     /// Uso en Play mode: <c>ElBosque.DevTools.P04SelfTest.Run();</c>
     /// </summary>
     public class P04SelfTest : SandboxSelfTest
@@ -35,14 +37,18 @@ namespace ElBosque.DevTools
         protected override IEnumerator Checks()
         {
             director = FindAnyObjectByType<CameraDirector>();
-            encounter = FindAnyObjectByType<EncounterController>();
-            corteza = FindAnyObjectByType<Corteza>();
+            // El sandbox tiene también el encuentro de la noche (P06): se toma el de la arena por su id, no uno cualquiera (el
+            // objeto del encuentro de la arena está en el origen, no en su centro).
+            foreach (EncounterController candidate in FindObjectsByType<EncounterController>(FindObjectsInactive.Exclude))
+                if (candidate.PersistentId != null && candidate.PersistentId.EndsWith("encuentro_corteza")) encounter = candidate;
+            corteza = Nearest(FindObjectsByType<Corteza>(FindObjectsInactive.Exclude), InsideArena);
             catHealth = Motor.GetComponent<Health>();
             combat = Motor.GetComponent<CatCombat>();
             root = GameObject.Find("Raíz de práctica").GetComponent<Health>();
 
             yield return CheckDodge();
             yield return CheckAttack();
+            yield return CheckChain();
             yield return CheckEncounterWaitsForCamera();
             yield return CheckAnnouncedStrikeAndDodge();
             yield return CheckDefeatAndRetry();
@@ -57,16 +63,18 @@ namespace ElBosque.DevTools
             InputSystem.QueueStateEvent(Pad, new GamepadState { leftStick = StickFor(Vector3.right) }.WithButton(GamepadButton.East));
             yield return null;
             InputSystem.QueueStateEvent(Pad, new GamepadState());
-            int dodgeFrames = 0;
-            int invulnerableFrames = 0;
+            int earlyFrames = 0, earlyInvulnerable = 0, lateFrames = 0, lateInvulnerable = 0;
             for (float t = 0f; t < 0.5f; t += Time.deltaTime)
             {
                 yield return null;
                 if (!combat.IsDodging) continue;
-                dodgeFrames++;
-                if (catHealth.Invulnerable()) invulnerableFrames++;
+                bool early = combat.ActionTime <= CatMoves.Dodge.InvulnerableEnd;
+                bool invulnerable = catHealth.Invulnerable();
+                if (early) { earlyFrames++; if (invulnerable) earlyInvulnerable++; }
+                else { lateFrames++; if (invulnerable) lateInvulnerable++; }
             }
-            Expect(dodgeFrames > 0 && invulnerableFrames == dodgeFrames, $"Invulnerable durante todo el desplazamiento de la esquiva ({invulnerableFrames} de {dodgeFrames} fotogramas)");
+            Expect(earlyFrames > 0 && earlyInvulnerable == earlyFrames && lateFrames > 0 && lateInvulnerable == 0,
+                $"Invulnerable al principio de la esquiva y no en la frenada ({earlyInvulnerable} de {earlyFrames} y {lateInvulnerable} de {lateFrames} fotogramas)");
             Vector3 moved = Motor.transform.position - start;
             Expect(Mathf.Abs(moved.x - 1.2f) < 0.06f && Mathf.Abs(moved.z) < 0.06f, $"La esquiva recorre 1,2 m hacia la dirección pedida ({moved.x:0.00}, {moved.z:0.00})");
 
@@ -95,8 +103,9 @@ namespace ElBosque.DevTools
 
             int swings = combat.SwingsStarted;
             yield return Press(GamepadButton.West);
-            yield return Wait(0.06f);
-            yield return Press(GamepadButton.West);
+            // Una segunda pulsación antes de que se abra la cadena (ChainOpen) no cuenta; dentro de ella sería el revés.
+            yield return WaitFor(() => combat.IsAttacking, 0.2f);
+            if (combat.ActionTime < CatMoves.Chain[0].ChainOpen - 0.04f) yield return Press(GamepadButton.West);
             yield return Wait(0.45f);
             Expect(root.Current == 2 && combat.SwingsStarted == swings + 1, $"Un golpe resta un impacto y pulsar durante el golpe no inicia otro (salud {root.Current}, golpes {combat.SwingsStarted - swings})");
 
@@ -114,20 +123,71 @@ namespace ElBosque.DevTools
             yield return Wait(0.45f);
             Expect(!root.IsAlive && !root.GetComponentInChildren<Collider>().enabled, "Tres golpes rompen la raíz de práctica y deja de bloquear");
 
-            // Golpear mientras se camina no frena al gato.
+            Expect(HitStop.Count > 0 && Mathf.Approximately(Time.timeScale, 1f), $"Los golpes que conectan paran el reloj y lo devuelven ({HitStop.Count} paradas, timeScale {Time.timeScale:0.00})");
+
+            // Golpear compromete el cuerpo: se frena y solo avanza el tramo del golpe. Antes, que acabe lo anterior (con la
+            // memoria de la cadena, las pulsaciones de arriba pueden haber seguido en revés o remate) y que pase su gracia.
+            yield return WaitFor(() => !combat.IsAttacking, 1.5f);
+            yield return Wait(CatMoves.ChainGrace + 0.05f);
             Teleport(new Vector3(15f, 0f, 5f), 90f);
             yield return Frames(3);
             int swingsBefore = combat.SwingsStarted;
-            float slowest = float.PositiveInfinity;
             var walk = new GamepadState { leftStick = StickFor(Vector3.right) };
+            Vector3 atSwing = Vector3.zero;
+            float travelled = -1f;
+            int held = 0, attackFrames = 0, lockedFrames = 0;
+            float fastest = 0f;
             for (float t = 0f; t < 0.8f; t += Time.deltaTime)
             {
-                InputSystem.QueueStateEvent(Pad, t > 0.3f && t < 0.33f ? walk.WithButton(GamepadButton.West) : walk);
+                // Ya andando a 2,2 m/s, X durante dos fotogramas.
+                bool press = t > 0.3f && held < 2;
+                if (press) held++;
+                InputSystem.QueueStateEvent(Pad, press ? walk.WithButton(GamepadButton.West) : walk);
                 yield return null;
-                if (combat.IsAttacking) slowest = Mathf.Min(slowest, Motor.PlanarVelocity.magnitude);
+                if (combat.IsAttacking && combat.SwingsStarted > swingsBefore && travelled < 0f) { atSwing = Motor.transform.position; travelled = 0f; }
+                if (combat.IsAttacking && travelled >= 0f)
+                {
+                    travelled = Vector3.ProjectOnPlane(Motor.transform.position - atSwing, Vector3.up).magnitude;
+                    attackFrames++;
+                    if (Motor.IsLocked) lockedFrames++;
+                    fastest = Mathf.Max(fastest, Motor.PlanarVelocity.magnitude);
+                }
             }
             InputSystem.QueueStateEvent(Pad, new GamepadState());
-            Expect(combat.SwingsStarted == swingsBefore + 1 && slowest > 2.1f, $"Se golpea sin frenar (velocidad mínima durante el golpe {slowest:0.00} m/s)");
+            Expect(combat.SwingsStarted == swingsBefore + 1 && travelled >= 0f && travelled <= CatMoves.Chain[0].Lunge + 0.08f,
+                $"El golpe se compromete: durante él solo avanza su tramo ({travelled:0.00} m, tramo {CatMoves.Chain[0].Lunge:0.00}; motor tomado {lockedFrames} de {attackFrames} fotogramas, velocidad máxima {fastest:0.00} m/s, golpes {combat.SwingsStarted - swingsBefore})");
+        }
+
+        IEnumerator CheckChain()
+        {
+            // Al aire, en campo abierto: golpe, revés y remate pulsando en cada ventana; después la cadena vuelve a empezar.
+            Teleport(new Vector3(15f, 0f, 5f), 90f);
+            yield return Frames(3);
+            int[] steps = new int[4];
+            float started = Time.time;
+            for (int i = 0; i < 3; i++)
+            {
+                yield return Press(GamepadButton.West);
+                yield return WaitFor(() => combat.ChainStep == i, 0.6f);
+                steps[i] = combat.ChainStep;
+                // Dentro de la ventana de este golpe; en el remate, a mitad de su recuperación.
+                float at = i < 2 ? CatMoves.Chain[i].ChainOpen + 0.02f : CatMoves.Chain[i].ActiveEnd + 0.05f;
+                yield return WaitFor(() => combat.ActionTime >= at, 0.8f);
+            }
+            // Pulsar durante el remate no encadena nada: la cadena es finita.
+            yield return Press(GamepadButton.West);
+            yield return WaitFor(() => !combat.IsAttacking, 1.2f);
+            float chainSeconds = Time.time - started;
+            steps[3] = combat.ChainStep;
+            Expect(steps[0] == 0 && steps[1] == 1 && steps[2] == 2 && steps[3] == -1,
+                $"Golpe, revés y remate encadenados y sin cuarto golpe (pasos {steps[0]}, {steps[1]}, {steps[2]}, después {steps[3]})");
+            float expected = CatMoves.Chain[0].CancelAt + CatMoves.Chain[1].CancelAt + CatMoves.Chain[2].Duration;
+            Expect(chainSeconds > expected - 0.1f && chainSeconds < expected + 0.35f, $"La cadena entera dura lo de la tabla ({chainSeconds:0.00} s, tabla {expected:0.00} s)");
+            yield return Wait(0.3f);
+            yield return Press(GamepadButton.West);
+            yield return Frames(2);
+            Expect(combat.ChainStep == 0, $"Tras el remate se vuelve a empezar por el golpe (paso {combat.ChainStep})");
+            yield return WaitFor(() => !combat.IsAttacking, 1f);
         }
 
         IEnumerator CheckEncounterWaitsForCamera()
@@ -201,11 +261,21 @@ namespace ElBosque.DevTools
             }
             yield return Frames(3);
             Expect(corteza.IsDisarmed && encounter.Current == EncounterController.State.Completed, $"Tres golpes desarman la Corteza y terminan el encuentro ({corteza.Current}, {encounter.Current})");
+            // La cámara se queda un momento en ISO para ver cómo se desarma.
+            yield return WaitFor(() => !director.CombatActive, 2f);
             Expect(Reader.Context == InputContext.Exploration && !director.CombatActive, "Al terminar se vuelve a la exploración");
             Expect(corteza.transform.Find("Fragmento de soporte").gameObject.activeSelf, "Queda un mecanismo vacío y un fragmento de soporte");
         }
 
         // ---------- utilidades ----------
+
+        static T Nearest<T>(T[] all, Vector3 to) where T : Component
+        {
+            T best = null;
+            foreach (T candidate in all)
+                if (best == null || (candidate.transform.position - to).sqrMagnitude < (best.transform.position - to).sqrMagnitude) best = candidate;
+            return best;
+        }
 
         static string HintText()
         {

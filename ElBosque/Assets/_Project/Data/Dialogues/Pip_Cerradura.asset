@@ -17,8 +17,14 @@ MonoBehaviour:
     lines:
     - speaker: "T\xFA"
       text: No abras. Hay alguien con tu cara.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: Mi padre sigue dentro.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
     setFlag: 

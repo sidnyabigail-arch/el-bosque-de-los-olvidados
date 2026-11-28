@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460ccb2dd8a64f9692c12a9e9eefdeb1, type: 3}
+  m_Name: MenuPausa
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.PauseMenuAssets
+  titleFont: {fileID: 12800000, guid: 54a46f6a9f1fe0215b8c3d9450b026c1, type: 3}
+  textFont: {fileID: 12800000, guid: f9c0aa2fe6a69b11fbe525173be66337, type: 3}
+  noteFont: {fileID: 12800000, guid: 54849e8654522265f802610bb41c1910, type: 3}
+  keyFont: {fileID: 12800000, guid: 26e69ac2a1aad13acbb630a23e68f0fc, type: 3}
+  fallbackPanel: {fileID: 11400000, guid: 75671e380753cd6b2b91df8b2915c07a, type: 2}

@@ -1,0 +1,43 @@
+f1360 t24.2796 r18.6426 x1.00 | pulsa ataque (listo)
+f1360 t24.2796 r18.6426 x1.00 | inicia golpe (paso 1) · objetivo Raíz a 0.64 m · avance 0.22 m
+f1363 t24.3796 r18.7328 x1.00 | primer fotograma activo de golpe
+f1363 t24.3796 r18.7328 x1.00 | contacto de golpe con Raíz en 5.99 0.47 -45.40
+f1363 t24.3796 r18.7328 x0.02 | parada 0.050 s
+f1365 t24.3809 r18.7925 x1.00 | fin de la parada
+f1367 t24.4476 r18.8503 x1.00 | pulsa ataque (golpe recuperación)
+f1367 t24.4476 r18.8503 x1.00 | cadena guardada: revés
+f1367 t24.4476 r18.8503 x1.00 | fin de la ventana activa de golpe
+f1369 t24.5143 r18.9054 x1.00 | inicia revés (paso 2) · objetivo Raíz a 0.42 m · avance 0.00 m
+f1372 t24.6143 r18.9880 x1.00 | primer fotograma activo de revés
+f1372 t24.6143 r18.9880 x1.00 | contacto de revés con Raíz en 6.02 0.47 -45.39
+f1372 t24.6143 r18.9880 x0.02 | parada 0.060 s
+f1374 t24.6156 r19.0448 x1.00 | fin de la parada
+f1376 t24.6823 r19.0923 x1.00 | pulsa ataque (revés recuperación)
+f1376 t24.6823 r19.0923 x1.00 | cadena guardada: remate
+f1376 t24.6823 r19.0923 x1.00 | fin de la ventana activa de revés
+f1378 t24.7489 r19.1513 x1.00 | inicia remate (paso 3) · objetivo Raíz a 0.42 m · avance 0.00 m
+f1384 t24.9489 r19.3109 x1.00 | primer fotograma activo de remate
+f1384 t24.9489 r19.3109 x1.00 | contacto de remate con Raíz en 6.08 0.47 -45.36
+f1384 t24.9489 r19.3109 x0.02 | parada 0.100 s
+f1387 t24.9509 r19.3905 x1.00 | fin de la parada
+f1389 t25.0176 r19.4421 x1.00 | fin de la ventana activa de remate
+f1401 t25.4176 r19.7657 x1.00 | fin de remate: recuperación terminada a los 0.671 s
+f1443 t26.8176 r20.4640 x1.00 | pulsa ataque (listo)
+f1443 t26.8176 r20.4640 x1.00 | inicia golpe (paso 1) · objetivo ninguno · avance 0.25 m
+f1446 t26.9176 r20.5554 x1.00 | primer fotograma activo de golpe
+f1448 t26.9843 r20.6048 x1.00 | fin de la ventana activa de golpe (al aire)
+f1455 t27.2176 r20.7959 x1.00 | fin de golpe: recuperación terminada a los 0.400 s
+f1465 t27.5509 r21.0525 x1.00 | pulsa esquiva (listo)
+f1465 t27.5509 r21.0525 x1.00 | inicia la esquiva hacia el stick desde 4.73 -46.02
+f1465 t27.5509 r21.0525 x1.00 | invulnerable desde 0.033 s
+f1472 t27.7843 r21.2426 x1.00 | vulnerable desde 0.267 s
+f1475 t27.8843 r21.3258 x1.00 | fin de la esquiva: 1.200 m en 0.367 s
+f1486 t28.2509 r21.6133 x1.00 | fin de la recuperación de la esquiva
+f1504 t28.8509 r21.9384 x1.00 | pulsa esquiva (listo)
+f1504 t28.8509 r21.9384 x1.00 | inicia la esquiva hacia atrás desde 4.19 -44.94
+f1504 t28.8509 r21.9384 x1.00 | invulnerable desde 0.033 s
+f1511 t29.0843 r22.1255 x1.00 | vulnerable desde 0.267 s
+f1514 t29.1843 r22.1972 x1.00 | fin de la esquiva: 1.200 m en 0.367 s
+f1525 t29.5509 r22.4906 x1.00 | fin de la recuperación de la esquiva
+f1573 t31.1509 r23.6267 x1.00 | frenada desde 3.80 m/s
+f1609 t32.3509 r24.5701 x1.00 | media vuelta corriendo a 3.80 m/s

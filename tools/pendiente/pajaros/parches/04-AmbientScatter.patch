@@ -1,0 +1,44 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/AmbientScatter.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/AmbientScatter.cs
+@@ -8,6 +8,8 @@
+     /// al azar, cada una desde un punto distinto alrededor del oyente. El servicio no repite dos veces seguidas la misma
+     /// variante y le varía el tono (el banco da ±6 %). Solo con un fondo de día (bosque o aldea) y nunca de noche:
+     /// así no hay un bucle que se reconozca al repetirse. Lo añade <see cref="AudioService"/>.
++    /// Callan un momento cuando un pájaro sale volando (<see cref="Hush"/>, 2026-11-27): el susto no se pisa con un
++    /// canto, y los pájaros de verdad también se callan al oír una alarma.
+     /// </summary>
+     public class AmbientScatter : MonoBehaviour
+     {
+@@ -21,6 +23,10 @@
+         [SerializeField] float phraseSeconds = 1.3f;
+ 
+         float nextAt = -1f;
++        static float hushUntil = -1f;
++
++        /// <summary>Ninguna frase durante <paramref name="seconds"/> segundos (reloj sin escalar) desde ahora.</summary>
++        public static void Hush(float seconds) => hushUntil = Mathf.Max(hushUntil, Time.unscaledTime + seconds);
+ 
+         /// <summary>Si ahora tocan aves. Para pruebas y para quien quiera mirarlo.</summary>
+         public static bool Wanted(AudioService service)
+@@ -47,6 +53,12 @@
+                 nextAt = now + Random.Range(silence.x * 0.5f, silence.y * 0.5f);
+                 return;
+             }
++            if (now < hushUntil)
++            {
++                // Tras el susto, la siguiente frase entra un poco después de que acabe el silencio, no justo al acabar.
++                if (nextAt < hushUntil) nextAt = hushUntil + Random.Range(0.5f, 2.5f);
++                return;
++            }
+             if (now < nextAt) return;
+             Transform listener = service.Listener;
+             if (listener == null) return;
+@@ -57,5 +69,8 @@
+             GameAudio.PlayAt(SoundKeys.BirdPhrase, listener.position + direction * Random.Range(distance.x, distance.y));
+             nextAt = now + phraseSeconds + Random.Range(silence.x, silence.y);
+         }
++
++        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
++        static void ResetOnEnterPlayMode() => hushUntil = -1f;
+     }
+ }

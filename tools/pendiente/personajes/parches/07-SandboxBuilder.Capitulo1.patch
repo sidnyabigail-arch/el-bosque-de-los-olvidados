@@ -1,0 +1,82 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Capitulo1.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Capitulo1.cs
+@@ -280,28 +280,30 @@
+         /// </summary>
+         static void BuildPipEvening(Transform plaza, DialogueRunner runner, Transform player)
+         {
+-            Material violet = Mat("Cinta violeta", new Color(0.55f, 0.3f, 0.75f), emissive: true);
+-            Material wood = Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f));
+             ItemDefinition reelItem = Item("Carrete", "carrete", "carrete", "carretes");
+ 
+-            Transform pip = BuildRabbit(plaza, "Pip (tarde)", OnGround(PipCrossFrom), 90f, Mat("Pip pelaje", new Color(0.72f, 0.6f, 0.5f)), violet);
+-            Material petals = Mat("Flores", new Color(0.95f, 0.75f, 0.3f), emissive: true);
+-            for (int i = 0; i < 3; i++)
+-                Part(PrimitiveType.Sphere, "Flor", pip, new Vector3(0.14f + i * 0.05f, 0.45f + i * 0.04f, 0.12f), new Vector3(0.07f, 0.07f, 0.07f), petals);
+-            Transform carried = Group("Carrete en la mano", pip);
+-            carried.SetLocalPositionAndRotation(new Vector3(-0.12f, 0.36f, 0.15f), Quaternion.Euler(0f, 0f, 90f));
+-            Spool(carried, wood, violet);
++            // El modelo de Blender (Art/Personajes/pip, SandboxBuilder.Personajes.cs): el carrete va en su mano derecha
++            // («Carrete», del hueso RightHand) y la cinta en la muñeca izquierda («Cinta_Violeta»).
++            Transform pip = Group("Pip (tarde)", plaza);
++            pip.SetLocalPositionAndRotation(OnGround(PipCrossFrom), Quaternion.Euler(0f, 90f, 0f));
++            NpcModel(pip, "Pip");
++            GameObject carried = NpcPart(pip, "Carrete");
+ 
+-            // El carrete del suelo: aparece cuando se cae y se recoge como las tablas del puente.
++            // El carrete del suelo: el mismo carrete suelto (Carrete.fbx, origen en su base), de pie en el camino. Aparece
++            // cuando se cae y se recoge como las tablas del puente; el punto de interacción, a la altura del de antes.
+             Transform ground = Group("Carrete (suelo)", plaza);
+-            ground.SetLocalPositionAndRotation(OnGround(PipDrop) + Vector3.up * 0.062f, Quaternion.Euler(0f, 35f, 90f));
+-            Spool(ground, wood, violet);
++            ground.SetLocalPositionAndRotation(OnGround(PipDrop), Quaternion.Euler(0f, 35f, 0f));
++            ReelModel(ground);
+             var reelBox = ground.gameObject.AddComponent<BoxCollider>();
+             reelBox.isTrigger = true;
+-            reelBox.size = new Vector3(0.3f, 0.2f, 0.3f);
++            reelBox.center = new Vector3(0f, 0.062f, 0f);
++            reelBox.size = new Vector3(0.3f, 0.3f, 0.3f);
++            Transform reelPoint = Group("Punto de interacción", ground);
++            reelPoint.localPosition = new Vector3(0f, 0.062f, 0f);
+             var pickup = ground.gameObject.AddComponent<Pickup>();
+             SetString(pickup, "persistentId", Id("carrete"));
+             SetRef(pickup, "item", reelItem);
++            SetRef(pickup, "point", reelPoint);
+             Gate(plaza, ground.gameObject, shownFrom: "pip_carrete_caido", hiddenFrom: Id("carrete"));
+             ground.gameObject.SetActive(false);
+ 
+@@ -357,7 +359,7 @@
+             var walk = pip.gameObject.AddComponent<ScriptedWalk>();
+             SetRef(walk, "input", input);
+             SetRef(walk, "runner", runner);
+-            SetRef(walk, "carried", carried.gameObject);
++            SetRef(walk, "carried", carried);
+             SetRef(walk, "dropped", ground);
+             SetString(walk, "droppedFlag", "pip_carrete_caido");
+             SetString(walk, "returnedKey", Id("carrete_devuelto"));
+@@ -394,17 +396,18 @@
+                     leg.FindPropertyRelative("arrivedFlag").stringValue = legs[i].arrivedFlag;
+                 }
+             });
++            // Los saltitos eran del conejo de primitivas: ahora camina con su animación (Caminar, o Llevar con el carrete).
++            SetFloat(walk, "hop", 0f);
++            NpcAnimator animation = AnimateNpc(pip, "Pip", runner);
++            if (animation != null)
++            {
++                SetRef(walk, "animator", animation);
++                // Regala la cinta al sujetar el farol (BuildLanternHook): se le quita de la muñeca al acabar esa charla.
++                SetString(animation, "givenAwayKey", Id("pip_farol"));
++            }
+             Gate(plaza, pip.gameObject, hiddenFrom: "noche");
+         }
+ 
+-        /// <summary>Carrete de madera con la cinta violeta enrollada; el eje es el y local.</summary>
+-        static void Spool(Transform parent, Material wood, Material ribbon)
+-        {
+-            Part(PrimitiveType.Cylinder, "Cinta enrollada", parent, Vector3.zero, new Vector3(0.085f, 0.04f, 0.085f), ribbon);
+-            foreach (float y in new[] { -0.043f, 0.043f })
+-                Part(PrimitiveType.Cylinder, "Tapa", parent, new Vector3(0f, y, 0f), new Vector3(0.12f, 0.006f, 0.12f), wood);
+-        }
+-
+         /// <summary>Momento único con diálogo (StoryBeat): espera a la cámara y al control, y se registra.</summary>
+         static StoryBeat Beat(Transform parent, string name, string id, string setFlag, CameraDirector director, PlayerInputReader input, DialogueRunner runner, DialogueAsset dialogue,
+             string speaker = "Pip")

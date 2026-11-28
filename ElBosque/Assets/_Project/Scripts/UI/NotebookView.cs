@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
@@ -68,6 +69,7 @@ namespace ElBosque.UI
             if (step.x != 0)
             {
                 tab = (tab + step.x + tabs.Length) % tabs.Length;
+                GameAudio.Play(SoundKeys.NotebookPage);
                 selected = 0;
                 Refresh();
             }
@@ -75,6 +77,7 @@ namespace ElBosque.UI
             {
                 int count = ItemCount();
                 if (count > 0) selected = (selected + step.y + count) % count;
+                if (count > 1) GameAudio.Play(SoundKeys.UiMove);
                 Refresh();
             }
         }
@@ -87,6 +90,7 @@ namespace ElBosque.UI
             returnContext = input.Context;
             input.SetContext(InputContext.Menu);
             panel.RemoveFromClassList(Hidden);
+            GameAudio.Play(SoundKeys.NotebookOpen);
             Refresh();
         }
 
@@ -95,6 +99,7 @@ namespace ElBosque.UI
             IsOpen = false;
             input.SetContext(returnContext == InputContext.Menu ? InputContext.Exploration : returnContext);
             panel.AddToClassList(Hidden);
+            GameAudio.Play(SoundKeys.NotebookClose);
         }
 
         int ItemCount() => tab == 0 ? 1 : tab == 1 ? Notebook.Entries.Count : Notebook.Places.Count;

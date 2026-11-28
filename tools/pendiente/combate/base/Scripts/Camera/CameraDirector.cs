@@ -1,0 +1,506 @@
+using ElBosque.Interaction;
+using ElBosque.Player;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace ElBosque.Cameras
+{
+    /// <summary>
+    /// Único responsable de la cámara (§11.1). Resuelve el modo por prioridad (inspección, zona TER,
+    /// ISO; §11.7), ejecuta las transiciones y confirma cámara y contexto de entrada a la vez.
+    ///
+    /// Mezcla ortográfica↔perspectiva (§11.5): durante toda la transición se interpolan foco,
+    /// rotación, altura visible en el foco y la fuerza de perspectiva u = tan(fov/2), que vale 0 en
+    /// ortográfica. Así la distorsión entre profundidades acelera y frena una sola vez y el sujeto no
+    /// cambia de escala. Por debajo de una perspectiva casi ortográfica se mezclan matrices, eligiendo
+    /// la proporción que produce exactamente esa fuerza (la mezcla lineal colapsaría al final).
+    /// </summary>
+    [RequireComponent(typeof(Camera))]
+    [DefaultExecutionOrder(100)]
+    public class CameraDirector : MonoBehaviour
+    {
+        public enum Mode { Iso, Ter, Ins }
+
+        [SerializeField] CameraRigISO iso;
+        [SerializeField] CameraRigTER ter;
+        [SerializeField] OcclusionFader occlusion;
+        [SerializeField] CatMotor motor;
+        [SerializeField] PlayerInputReader input;
+        [Tooltip("Ojos del gato: origen de la cámara en primera persona (INS).")]
+        [SerializeField] Transform eyes;
+
+        [Header("Transiciones (§11.4–11.6)")]
+        [SerializeField] float isoTerSeconds = 0.75f;
+        [SerializeField] float inspectionSeconds = 0.45f;
+        [Tooltip("Campo visual por debajo del cual la perspectiva se completa mezclando matrices con la ortográfica. "
+            + "Fija la distancia máxima de la cámara en las transiciones (dentro de la distancia de sombras).")]
+        [SerializeField] float isoEquivalentFov = 14f;
+        [Tooltip("Velocidad del gato mientras la cámara cruza un umbral.")]
+        [SerializeField] float thresholdSpeedScale = 0.4f;
+        [SerializeField] float alignSpeed = 2f;
+        [Tooltip("Altura del cuerpo usada para decidir si el gato está dentro de una zona.")]
+        [SerializeField] float bodyHeight = 0.4f;
+
+        [Header("Accesibilidad (§11.10)")]
+        [SerializeField] bool reducedTransitions;
+        [SerializeField] float fadeSeconds = 0.12f;
+        [Tooltip("Grados por píxel de ratón.")]
+        [SerializeField] float mouseSensitivity = 0.12f;
+        [SerializeField] float stickDegreesPerSecond = 120f;
+        [SerializeField] bool invertY;
+        [Tooltip("Intensidad de las sacudidas de cámara: 0 las desactiva (§10.7).")]
+        [SerializeField, Range(0f, 1f)] float shakeScale = 1f;
+
+        // En perspectiva el plano lejano de ISO (220 m en Valdara) mete en la vista todo el bosque, con sus
+        // sombras: TER e INS costaban cuatro veces más que ISO. Las distancias se cuentan desde el foco, así
+        // que al empezar una transición, con la cámara aún a ~40 m, se ve lo mismo que en ISO.
+        [Header("Rendimiento en perspectiva (TER, INS y transiciones)")]
+        [Tooltip("Metros que se dibujan más allá del foco. En ISO se usa el plano lejano de la cámara. 0 = sin límite propio.")]
+        [SerializeField] float perspectiveFarClip = 60f;
+        [Tooltip("Metros con sombra más allá del foco, sin pasar de la distancia de sombras de URP. 0 = la de URP.")]
+        [SerializeField] float perspectiveShadowDistance = 30f;
+        [Tooltip("Metros más allá del foco a los que deja de dibujarse la capa «Decorado» (matas, flores, setas, matorrales sueltos). 0 = plano lejano.")]
+        [SerializeField] float perspectiveDecorDistance = 30f;
+
+        const string DecorLayer = "Decorado";
+
+        Camera cam;
+        float isoFarClip;
+        float[] isoLayerDistances;
+        readonly float[] layerDistances = new float[32];
+        int decorLayer = -1;
+        bool perspectiveCulling;
+        float shadowLimit = float.PositiveInfinity;
+        UniversalRenderPipelineAsset shadowAsset;
+        float savedShadowDistance;
+        Mode target = Mode.Iso;
+        CameraZone zone;
+        InspectionPoint inspection;
+        InspectionPoint aligning;
+        float inspectionYaw;
+        float inspectionPitch;
+        float inspectedSeconds;
+        Renderer[] catRenderers;
+
+        bool transitioning;
+        float elapsed;
+        float duration;
+        CameraPose fromPose;
+        float fromOrthoMix;
+        CameraPose lastPose;
+        float lastOrthoMix = 1f;
+
+        /// <summary>Modo mostrado, o hacia el que se transita.</summary>
+        public Mode Target => target;
+        public bool IsTransitioning => transitioning;
+        /// <summary>Transiciones iniciadas desde el arranque (incluidas las redirigidas).</summary>
+        public int TransitionsBegun { get; private set; }
+        /// <summary>Encuadre estable: los encuentros pueden empezar (§11.7, camera_safe).</summary>
+        public bool IsCameraSafe => !transitioning && aligning == null;
+        public bool CanInspect => IsCameraSafe && inspection == null && target != Mode.Ins && !CombatActive && !CinematicActive;
+        /// <summary>
+        /// Encuentro en curso (§11.7): no se puede iniciar una inspección y las zonas TER se ignoran,
+        /// porque el combate es siempre isométrico (§11.3).
+        /// </summary>
+        public bool CombatActive { get; set; }
+        /// <summary>Secuencia narrativa en curso (§11.7, prioridad 2): la cámara se queda en ISO.</summary>
+        public bool CinematicActive { get; set; }
+        public float ShakeScale
+        {
+            get => shakeScale;
+            set => shakeScale = Mathf.Clamp01(value);
+        }
+        public InspectionPoint ActiveInspection => target == Mode.Ins && !transitioning ? inspection : null;
+        /// <summary>Encuadre isométrico que propone el rig ahora (el del primer fotograma de juego al volver a ISO).</summary>
+        public CameraPose IsoPose => iso.Pose;
+        public CameraZone Zone => zone;
+        public CameraRigTER Ter => ter;
+        public float InspectionYaw => inspectionYaw;
+        public float InspectionPitch => inspectionPitch;
+        public float FadeAlpha { get; private set; }
+        public bool ReducedTransitions
+        {
+            get => reducedTransitions;
+            set => reducedTransitions = value;
+        }
+
+        void Awake()
+        {
+            cam = GetComponent<Camera>();
+            // Lo que trae la cámara es lo de ISO; la perspectiva parte de ahí y vuelve a ello.
+            isoFarClip = cam.farClipPlane;
+            isoLayerDistances = cam.layerCullDistances;
+            decorLayer = LayerMask.NameToLayer(DecorLayer);
+            catRenderers = motor.GetComponentsInChildren<Renderer>();
+            iso.Snap();
+            lastPose = iso.Pose;
+            Apply(lastPose, 1f);
+        }
+
+        void OnEnable()
+        {
+            RenderPipelineManager.beginCameraRendering += LimitShadows;
+            RenderPipelineManager.endCameraRendering += RestoreShadows;
+        }
+
+        void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= LimitShadows;
+            RenderPipelineManager.endCameraRendering -= RestoreShadows;
+            RestoreShadowDistance();
+        }
+
+        void OnValidate()
+        {
+            if (Application.isPlaying || iso == null || iso.Target == null) return;
+            cam = GetComponent<Camera>();
+            iso.Snap();
+            Apply(iso.Pose, 1f);
+        }
+
+        void LateUpdate()
+        {
+            float dt = Time.deltaTime;
+            CameraPose isoPose = iso.Evaluate(dt);
+            // Primero la entrada (puede cerrar la inspección); después se resuelve el modo.
+            if (aligning != null) UpdateAlignment(dt);
+            // CloseInspection también llega desde fuera (un encuentro que empieza): sin inspección no hay vista que mover.
+            if (!transitioning && target == Mode.Ins && inspection != null) UpdateInspection(dt);
+            else if (!transitioning && target == Mode.Ter) ter.AddLook(LookDegrees(dt));
+
+            CameraZone desiredZone = ResolveZone();
+            Mode desired = inspection != null ? Mode.Ins : desiredZone != null ? Mode.Ter : Mode.Iso;
+            bool zoneChanged = desiredZone != zone;
+            zone = desiredZone;
+            if (desired != target || (desired == Mode.Ter && zoneChanged)) BeginTransition(desired, zoneChanged);
+
+            CameraPose destination = PoseFor(target, isoPose, dt);
+            if (transitioning) AdvanceTransition(destination, dt);
+            else Apply(destination, target == Mode.Iso ? 1f : 0f);
+            ApplyShake(dt);
+
+            occlusion.Tick(target != Mode.Ins);
+        }
+
+        // ---------- solicitudes ----------
+
+        /// <summary>
+        /// Pide una inspección (§11.6): alinea al gato con el punto, guarda el contexto de origen y
+        /// después entra en INS. Se rechaza durante una transición u otra inspección.
+        /// </summary>
+        public bool RequestInspection(InspectionPoint point)
+        {
+            if (!CanInspect) return false;
+            aligning = point;
+            motor.Lock(this);
+            input.SetContext(InputContext.Transition);
+            return true;
+        }
+
+        void UpdateAlignment(float dt)
+        {
+            Vector3 offset = Vector3.ProjectOnPlane(aligning.ActorPosition - motor.transform.position, Vector3.up);
+            motor.FaceTowards(aligning.ActorForward);
+            if (offset.magnitude > 0.02f)
+            {
+                Vector3 step = Vector3.ClampMagnitude(offset, alignSpeed * dt);
+                Vector3 moved = motor.MoveBy(step);
+                // Si algo impide llegar, no empieza: se conserva el control (§11.6, punto 3).
+                if (Vector3.Dot(moved, step.normalized) < step.magnitude * 0.3f)
+                {
+                    aligning = null;
+                    motor.Unlock(this);
+                    input.SetContext(InputContext.Exploration);
+                }
+                return;
+            }
+
+            inspection = aligning;
+            aligning = null;
+            inspectionYaw = 0f;
+            inspectionPitch = 0f;
+            inspectedSeconds = 0f;
+        }
+
+        void UpdateInspection(float dt)
+        {
+            inspectedSeconds += dt;
+            Vector2 look = LookDegrees(dt);
+            inspectionYaw = Mathf.Clamp(inspectionYaw + look.x, -inspection.YawLimit, inspection.YawLimit);
+            inspectionPitch = Mathf.Clamp(inspectionPitch - look.y, inspection.PitchLimits.x, inspection.PitchLimits.y);
+            if (input.CancelPressedThisFrame) CloseInspection();
+        }
+
+        /// <summary>Sale de INS hacia el contexto que corresponda ahora (TER si sigue en la zona, si no ISO).</summary>
+        public void CloseInspection()
+        {
+            if (inspection == null) return;
+            InspectionPoint closed = inspection;
+            inspection = null;
+            closed.NotifyClosed(inspectedSeconds);
+        }
+
+        CameraZone ResolveZone()
+        {
+            Vector3 body = motor.transform.position + Vector3.up * bodyHeight;
+            if (CombatActive || CinematicActive) return null;
+            // Una zona desactivada (su sector se sustituyó) deja de contar aunque el gato siga dentro.
+            if (zone != null && zone.isActiveAndEnabled && zone.Contains(body, withExitMargin: true)) return zone;
+            foreach (CameraZone candidate in CameraZone.All)
+            {
+                if (candidate.Contains(body, withExitMargin: false)) return candidate;
+            }
+            return null;
+        }
+
+        // ---------- transiciones ----------
+
+        void BeginTransition(Mode next, bool zoneChanged)
+        {
+            Mode previous = target;
+            TransitionsBegun++;
+            // Una transición en curso se redirige desde la vista actual, no desde su origen (§11.8).
+            fromPose = lastPose;
+            fromOrthoMix = lastOrthoMix;
+            target = next;
+            elapsed = 0f;
+            duration = previous == Mode.Ins || next == Mode.Ins ? inspectionSeconds : isoTerSeconds;
+            transitioning = true;
+
+            if (next == Mode.Ter && (zoneChanged || previous == Mode.Iso)) ter.Begin(zone);
+            if (next == Mode.Ins) SetCatVisible(false);
+            motor.LatchMovementBasis();
+            motor.SpeedScale = next == Mode.Ins || previous == Mode.Ins ? 1f : thresholdSpeedScale;
+            input.SetContext(InputContext.Transition);
+        }
+
+        void AdvanceTransition(CameraPose destination, float dt)
+        {
+            elapsed += dt;
+            float destinationOrthoMix = target == Mode.Iso ? 1f : 0f;
+
+            if (reducedTransitions)
+            {
+                // Encuadres estables con un fundido breve en lugar de un recorrido de cámara.
+                bool firstHalf = elapsed < fadeSeconds;
+                FadeAlpha = firstHalf ? elapsed / fadeSeconds : 1f - (elapsed - fadeSeconds) / fadeSeconds;
+                if (firstHalf) Apply(fromPose, fromOrthoMix);
+                else Apply(destination, destinationOrthoMix);
+                if (elapsed >= fadeSeconds * 2f) FinishTransition();
+                return;
+            }
+
+            float t = Mathf.Clamp01(elapsed / duration);
+            CameraPose pose = Blend(fromPose, fromOrthoMix, destination, destinationOrthoMix, Mathf.SmoothStep(0f, 1f, t), out float orthoMix);
+            Apply(pose, orthoMix);
+            if (t >= 1f) FinishTransition();
+        }
+
+        void FinishTransition()
+        {
+            transitioning = false;
+            FadeAlpha = 0f;
+            motor.SpeedScale = 1f;
+            if (target == Mode.Ins)
+            {
+                input.SetContext(InputContext.Inspection);
+                inspectedSeconds = 0f;
+                return;
+            }
+            SetCatVisible(true);
+            motor.Unlock(this);
+            input.SetContext(InputContext.Exploration);
+        }
+
+        CameraPose PoseFor(Mode which, CameraPose isoPose, float dt)
+        {
+            switch (which)
+            {
+                case Mode.Ter: return ter.Evaluate(dt);
+                // El gato ya está alineado e inmóvil: sus ojos reales son el origen de la primera persona.
+                case Mode.Ins: return inspection.Pose(eyes.position, inspectionYaw, inspectionPitch);
+                default: return isoPose;
+            }
+        }
+
+        /// <summary>
+        /// Interpola dos encuadres alrededor del foco. La altura visible se mezcla en escala
+        /// logarítmica (el sujeto crece o mengua a ritmo constante) y la fuerza de perspectiva de forma
+        /// lineal, de modo que la ortográfica es solo el extremo de un único movimiento.
+        /// Pública para las cinemáticas que devuelven la cámara a ISO sin corte (VillageFlyover).
+        /// </summary>
+        public CameraPose Blend(CameraPose a, float aOrthoMix, CameraPose b, float bOrthoMix, float s, out float orthoMix)
+        {
+            Vector3 focus = Vector3.Lerp(a.Focus, b.Focus, s);
+            Quaternion rotation = Quaternion.Slerp(a.Rotation, b.Rotation, s);
+            float height = Mathf.Exp(Mathf.Lerp(Mathf.Log(VisibleHeight(a)), Mathf.Log(VisibleHeight(b)), s));
+            float strength = Mathf.Lerp(Strength(a, aOrthoMix), Strength(b, bOrthoMix), s);
+            float equivalentStrength = Mathf.Tan(isoEquivalentFov * 0.5f * Mathf.Deg2Rad);
+
+            float fov;
+            orthoMix = 0f;
+            if (strength >= equivalentStrength)
+            {
+                fov = 2f * Mathf.Atan(strength) * Mathf.Rad2Deg;
+            }
+            else
+            {
+                // Con matrices mezcladas en proporción m, la fuerza real es u·(1−m)/((1−m) + m/d), muy
+                // poco lineal en m: casi no cambia y luego cae de golpe. Se despeja m para obtener r = u/u₀.
+                fov = isoEquivalentFov;
+                float distance = height / (2f * equivalentStrength);
+                float r = strength / equivalentStrength;
+                orthoMix = (1f - r) / ((1f - r) + r / distance);
+            }
+
+            CameraPose pose = CameraPose.Perspective(focus, rotation, height / (2f * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad)), fov);
+            pose.OrthographicSize = height * 0.5f;
+            return pose;
+        }
+
+        /// <summary>Fuerza de perspectiva u = tan(fov/2) de un encuadre, incluida una mezcla con la ortográfica.</summary>
+        static float Strength(CameraPose pose, float orthoMix)
+        {
+            if (pose.Orthographic || orthoMix >= 1f) return 0f;
+            float strength = Mathf.Tan(pose.FieldOfView * 0.5f * Mathf.Deg2Rad);
+            if (orthoMix <= 0f) return strength;
+            float distance = Vector3.Distance(pose.Position, pose.Focus);
+            return strength * (1f - orthoMix) / ((1f - orthoMix) + orthoMix / distance);
+        }
+
+        /// <summary>Altura visible en el foco; con matrices mezcladas es la del tamaño ortográfico equivalente.</summary>
+        static float VisibleHeight(CameraPose pose) => pose.OrthographicSize > 0f ? pose.OrthographicSize * 2f : pose.VisibleHeight;
+
+        /// <summary>Coloca la cámara. orthoMix: 1 = ortográfica pura, 0 = perspectiva pura.</summary>
+        void Apply(CameraPose pose, float orthoMix)
+        {
+            transform.SetPositionAndRotation(pose.Position, pose.Rotation);
+            lastPose = pose;
+            lastOrthoMix = orthoMix;
+            // Antes de las matrices: la mezcla de proyecciones usa el plano lejano.
+            ApplyDepthBudget(orthoMix < 1f, Vector3.Distance(pose.Position, pose.Focus));
+
+            if (orthoMix >= 1f)
+            {
+                cam.ResetProjectionMatrix();
+                cam.orthographic = true;
+                cam.orthographicSize = pose.OrthographicSize > 0f ? pose.OrthographicSize : iso.OrthographicSize;
+                lastPose.Orthographic = true;
+                return;
+            }
+
+            cam.orthographic = false;
+            cam.fieldOfView = pose.FieldOfView;
+            if (orthoMix <= 0f)
+            {
+                cam.ResetProjectionMatrix();
+                return;
+            }
+
+            // Ortográfica del mismo encuadre en el foco: el plano del foco no cambia al mezclar.
+            float size = pose.OrthographicSize;
+            Matrix4x4 ortho = Matrix4x4.Ortho(-size * cam.aspect, size * cam.aspect, -size, size, cam.nearClipPlane, cam.farClipPlane);
+            Matrix4x4 perspective = Matrix4x4.Perspective(pose.FieldOfView, cam.aspect, cam.nearClipPlane, cam.farClipPlane);
+            Matrix4x4 mixed = new Matrix4x4();
+            for (int i = 0; i < 16; i++) mixed[i] = Mathf.Lerp(perspective[i], ortho[i], orthoMix);
+            cam.projectionMatrix = mixed;
+            lastPose.Orthographic = false;
+        }
+
+        // ---------- rendimiento en perspectiva ----------
+
+        /// <summary>
+        /// En perspectiva solo se dibuja y se sombrea lo cercano al foco: plano lejano, distancia de
+        /// sombras y capa «Decorado». En ISO la cámara vuelve exactamente a como venía.
+        /// </summary>
+        void ApplyDepthBudget(bool perspective, float focusDistance)
+        {
+            // En el editor (OnValidate) no ha corrido Awake: la cámara no se toca.
+            if (isoFarClip <= 0f) return;
+            if (!perspective)
+            {
+                cam.farClipPlane = isoFarClip;
+                shadowLimit = float.PositiveInfinity;
+                if (perspectiveCulling)
+                {
+                    cam.layerCullDistances = isoLayerDistances;
+                    perspectiveCulling = false;
+                }
+                return;
+            }
+
+            cam.farClipPlane = perspectiveFarClip > 0f ? Mathf.Min(isoFarClip, focusDistance + perspectiveFarClip) : isoFarClip;
+            shadowLimit = perspectiveShadowDistance > 0f ? focusDistance + perspectiveShadowDistance : float.PositiveInfinity;
+            if (decorLayer < 0 || perspectiveDecorDistance <= 0f) return;
+            // Corte plano, como el plano lejano (la cámara no usa el esférico); las capas a 0 siguen con el plano lejano.
+            System.Array.Copy(isoLayerDistances, layerDistances, layerDistances.Length);
+            layerDistances[decorLayer] = focusDistance + perspectiveDecorDistance;
+            cam.layerCullDistances = layerDistances;
+            perspectiveCulling = true;
+        }
+
+        /// <summary>
+        /// La distancia de sombras es del recurso de URP, compartido con la vista de escena: se acorta solo
+        /// mientras se dibuja esta cámara y se restaura al terminar, así el archivo nunca cambia. URP la
+        /// lee al preparar la cámara, después de beginCameraRendering.
+        /// </summary>
+        void LimitShadows(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera != cam || float.IsInfinity(shadowLimit)) return;
+            var asset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if (asset == null || asset.shadowDistance <= shadowLimit) return;
+            shadowAsset = asset;
+            savedShadowDistance = asset.shadowDistance;
+            asset.shadowDistance = shadowLimit;
+        }
+
+        void RestoreShadows(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == cam) RestoreShadowDistance();
+        }
+
+        void RestoreShadowDistance()
+        {
+            if (shadowAsset == null) return;
+            shadowAsset.shadowDistance = savedShadowDistance;
+            shadowAsset = null;
+        }
+
+        // ---------- utilidades ----------
+
+        float shakeAmplitude;
+        float shakeRemaining;
+        float shakeDuration;
+
+        /// <summary>Sacudida breve (impactos). Se escala con la opción de accesibilidad.</summary>
+        public void Shake(float amplitude, float seconds)
+        {
+            shakeAmplitude = Mathf.Max(shakeAmplitude * (shakeRemaining / Mathf.Max(shakeDuration, 1e-4f)), amplitude);
+            shakeDuration = shakeRemaining = seconds;
+        }
+
+        void ApplyShake(float dt)
+        {
+            if (shakeRemaining <= 0f) return;
+            shakeRemaining -= dt;
+            float strength = shakeAmplitude * shakeScale * Mathf.Clamp01(shakeRemaining / shakeDuration);
+            Vector2 offset = Random.insideUnitCircle * strength;
+            transform.position += transform.right * offset.x + transform.up * offset.y;
+        }
+
+        Vector2 LookDegrees(float dt)
+        {
+            // Ratón y stick se suman con su propia escala: usar los dos a la vez no cambia la sensibilidad.
+            Vector2 degrees = input.LookDelta * mouseSensitivity + input.LookStick * (stickDegreesPerSecond * dt);
+            if (invertY) degrees.y = -degrees.y;
+            return degrees;
+        }
+
+        /// <summary>En INS la cabeza y el cuerpo no tapan el objeto (§11.9).</summary>
+        void SetCatVisible(bool visible)
+        {
+            foreach (Renderer renderer in catRenderers) renderer.forceRenderingOff = !visible;
+        }
+    }
+}

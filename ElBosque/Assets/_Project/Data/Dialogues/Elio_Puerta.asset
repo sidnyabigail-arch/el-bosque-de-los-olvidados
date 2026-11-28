@@ -18,6 +18,9 @@ MonoBehaviour:
     - speaker: 
       text: "Pip ha ido a la plaza con flores. Si lo ves, recu\xE9rdale que vuelva
         antes de que oscurezca."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
     setFlag: 

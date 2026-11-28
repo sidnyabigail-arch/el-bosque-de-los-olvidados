@@ -135,6 +135,9 @@ namespace ElBosque.UI
         IEnumerator Continue()
         {
             yield return SceneManager.LoadSceneAsync(firstScene);
+            // Un fotograma para que pase el Start de esta escena: Load() la recarga, y si su Start aún no ha corrido
+            // gastaría aquí la posición guardada y la escena recargada arrancaría en el punto inicial.
+            yield return null;
             var saves = FindAnyObjectByType<SaveSystem>();
             if (saves != null) saves.Load();
             Destroy(gameObject);

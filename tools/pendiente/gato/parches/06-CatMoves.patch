@@ -1,0 +1,28 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/CatMoves.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/CatMoves.cs
+@@ -16,6 +16,7 @@
+     /// - Cadena: tres golpes (golpe, revés, remate); cada uno con su avance hacia el objetivo. Tras el remate la cadena
+     ///   vuelve a empezar: no hay bucle sin pausa, porque el remate tiene la recuperación más larga.
+     /// - Locomoción: arranque, paso a la carrera y frenada con aceleraciones distintas (antes 20 y 28 m/s² para todo).
++    /// - Remate: quita 2 (2026-11-26). Con la Corteza a 5 (Corteza.Hits) la cadena entera quita 4 y hace falta un segundo ciclo.
+     /// </summary>
+     public static class CatMoves
+     {
+@@ -82,7 +83,7 @@
+             new Attack
+             {
+                 Name = "remate", State = "Remate", Duration = F(20), ActiveStart = F(6), ActiveEnd = F(8), ChainOpen = F(20), CancelAt = F(20),
+-                MoveCancelAt = F(16), Lunge = 0.45f, LungeStart = F(1), LungeEnd = F(6), Reach = 0.95f, HalfWidth = 0.50f, Damage = 1,
++                MoveCancelAt = F(16), Lunge = 0.45f, LungeStart = F(1), LungeEnd = F(6), Reach = 0.95f, HalfWidth = 0.50f, Damage = 2,
+                 Knockback = 0.45f, HitStop = 0.10f, Trauma = 0.55f, Hand = Hand.Both, Trail = VfxKey.EstelaRemate, Impact = VfxKey.GolpeRemate,
+                 ImpactScale = 1f, GroundSlam = true,
+             },
+@@ -182,6 +183,8 @@
+             /// <summary>Sale del pivote ya andando en la dirección nueva.</summary>
+             public const float PivotExitSpeed = 1.6f;
+             public const string PivotState = "Giro";
++            /// <summary>La media vuelta hacia la derecha: el clip «Giro» (animado hacia la izquierda) en espejo.</summary>
++            public const string PivotRightState = "GiroDerecha";
+             /// <summary>Soltar el stick por encima de esta velocidad es una frenada (clip «Frenada», polvo).</summary>
+             public const float BrakeEventSpeed = 3.0f;
+             public const string BrakeState = "Frenada";

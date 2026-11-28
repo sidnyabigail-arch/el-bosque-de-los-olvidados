@@ -1,0 +1,25 @@
+--- a/ElBosque/Assets/_Project/Scripts/Player/CatAnimation.cs
++++ b/ElBosque/Assets/_Project/Scripts/Player/CatAnimation.cs
+@@ -16,8 +16,8 @@
+     /// - Golpes de la cadena, esquiva (adelante o atrás), golpe recibido y derrota: cada uno su estado (tabla de clips de
+     ///   <see cref="CatMoves"/>), puesto en el fotograma en que empieza; al terminar se vuelve a la locomoción. Con un
+     ///   controlador antiguo, sin esos estados, los disparadores de siempre (Ataque, Esquiva, Impacto).
+-    /// - Media vuelta corriendo («Giro»), frenada («Frenada») y arranque a la carrera («ArranqueCarrera»), si el
+-    ///   controlador los tiene.
++    /// - Media vuelta corriendo («Giro» hacia la izquierda y su espejo «GiroDerecha»), frenada («Frenada») y arranque a la
++    ///   carrera («ArranqueCarrera»), si el controlador los tiene.
+     /// - El cuerpo se inclina con la aceleración: adelante al arrancar, atrás al frenar y hacia dentro al girar corriendo; y
+     ///   un poco hacia el golpe en la cadena. Se inclina el modelo desde los pies.
+     /// - Empujar y alcanzar mientras duran; usar objeto, resonar, paso contextual y despertar, con sus disparadores.
+@@ -213,7 +213,10 @@
+ 
+         void OnPivoted()
+         {
+-            if (action == Action.None || action == Action.Brake) Play(CatMoves.Locomotion.PivotState, Action.Pivot, 0.05f, CatMoves.Locomotion.PivotSeconds);
++            if (action != Action.None && action != Action.Brake) return;
++            // «Giro» está animado hacia la izquierda; hacia la derecha, su espejo (si el controlador lo tiene).
++            string state = motor.PivotTurn > 0f && Has(CatMoves.Locomotion.PivotRightState) ? CatMoves.Locomotion.PivotRightState : CatMoves.Locomotion.PivotState;
++            Play(state, Action.Pivot, 0.05f, CatMoves.Locomotion.PivotSeconds);
+         }
+ 
+         void OnBraked()

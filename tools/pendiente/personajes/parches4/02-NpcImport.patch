@@ -1,0 +1,19 @@
+--- a/ElBosque/Assets/_Project/Editor/NpcImport.cs
++++ b/ElBosque/Assets/_Project/Editor/NpcImport.cs
+@@ -39,6 +39,7 @@
+         const string ModelFolder = "Assets/_Project/Art/Models";
+         const string AnimationFolder = "Assets/_Project/Art/Animations";
+         public const string ReelModel = ModelFolder + "/Carrete.fbx";
++        public const string BasketModel = ModelFolder + "/Cesta.fbx";
+         const string StepParameter = "Paso";
+         const string ArmsLayer = "Brazos";
+         /// <summary>Nombre del nodo del esqueleto en la escena.</summary>
+@@ -72,6 +73,8 @@
+                 BuildClips(character);
+             }
+             ConfigureProp(ReelModel);
++            // La cesta del corto de Pip: solo se importa, no se coloca.
++            if (AssetImporter.GetAtPath(BasketModel) is ModelImporter) ConfigureProp(BasketModel);
+             string report = Check();
+             if (report.StartsWith("OK"))
+                 foreach (string character in Characters) BuildController(character);

@@ -1,0 +1,75 @@
+--- a/ElBosque/Assets/_Project/Editor/NpcImport.cs
++++ b/ElBosque/Assets/_Project/Editor/NpcImport.cs
+@@ -32,7 +32,10 @@
+     /// </summary>
+     public static class NpcImport
+     {
+-        public static readonly string[] Characters = { "Mora", "Brumo", "Pip" };
++        /// <summary>Los que se importan si su FBX está en Art/Models; Elio, cuando llegue su modelo.</summary>
++        static readonly string[] Known = { "Mora", "Brumo", "Pip", "Corteza", "Elio" };
++        public static string[] Characters => Known.Where(HasModel).ToArray();
++        public static bool HasModel(string character) => AssetImporter.GetAtPath(ModelPath(character)) is ModelImporter;
+         const string ModelFolder = "Assets/_Project/Art/Models";
+         const string AnimationFolder = "Assets/_Project/Art/Animations";
+         public const string ReelModel = ModelFolder + "/Carrete.fbx";
+@@ -40,7 +43,7 @@
+         const string ArmsLayer = "Brazos";
+         /// <summary>Nombre del nodo del esqueleto en la escena.</summary>
+         public const string SkeletonName = "Esqueleto";
+-        static readonly string[] WalkClips = { "Caminar", "Llevar", "Correr" };
++        static readonly string[] WalkClips = { "Caminar", "Llevar", "Correr", "CorrerCarrete" };
+         // Medidas sacadas de los clips (zancada y brazo que señala); se vacían al volver a importar.
+         static readonly Dictionary<string, float> measured = new Dictionary<string, float>();
+         static readonly string[] ArmBones =
+@@ -107,7 +110,7 @@
+             if (importer == null) return false;
+             ModelImporterClipAnimation[] clips = importer.clipAnimations;
+             return importer.animationType == ModelImporterAnimationType.Generic && !importer.optimizeGameObjects
+-                && clips.Length > 0 && clips.Any(c => c.name == "Reposo" && c.loopTime) && clips.All(c => !c.name.Contains("|"));
++                && clips.Length > 0 && clips.Any(c => c.loopTime) && clips.All(c => !c.name.Contains("|"));
+         }
+ 
+         public static void Configure(string character)
+@@ -169,6 +172,7 @@
+             controller.AddParameter(new AnimatorControllerParameter { name = StepParameter, type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+ 
+             AnimatorStateMachine machine = controller.layers[0].stateMachine;
++            string entry = new[] { "Reposo", "Latente" }.FirstOrDefault(n => clips.Any(c => c.name == n));
+             for (int i = 0; i < clips.Length; i++)
+             {
+                 AnimatorState state = machine.AddState(clips[i].name, new Vector3(300f, 60f * i, 0f));
+@@ -178,7 +182,8 @@
+                     state.speedParameterActive = true;
+                     state.speedParameter = StepParameter;
+                 }
+-                if (clips[i].name == "Reposo") machine.defaultState = state;
++                // De entrada, Reposo; si no hay (la Corteza), Latente; si tampoco, el primero.
++                if (clips[i].name == entry || (i == 0 && entry == null)) machine.defaultState = state;
+             }
+ 
+             AnimationClip carry = clips.FirstOrDefault(c => c.name == "Llevar");
+@@ -423,7 +428,7 @@
+                     AnimationClip[] copies = GameClips(character);
+                     var still = new List<string>();
+                     int lost = 0;
+-                    float angle = 0f, offset = 0f;
++                    float angle = 0f, offset = 0f, movedMost = 0f;
+                     foreach (AnimationClip source in Clips(ModelPath(character)))
+                     {
+                         AnimationClip copy = copies.First(c => c.name == source.name);
+@@ -444,11 +449,13 @@
+                             second.Destroy();
+                         }
+                         if (moved < 0.5f) still.Add(source.name);
++                        movedMost = Mathf.Max(movedMost, moved);
+                     }
+-                    bool fine = lost == 0 && still.Count == 0 && angle < 0.5f && offset < 0.001f;
++                    // Un clip casi quieto (Latente) no invalida la prueba; que no se mueva ninguno, sí.
++                    bool fine = lost == 0 && movedMost >= 0.5f && angle < 0.5f && offset < 0.001f;
+                     good &= fine;
+                     detail.Append($" {character}: {copies.Length} clips, {lost} curvas sin hueso, diferencia máxima {angle:F3}° y {offset * 1000f:F2} mm"
+-                        + (still.Count > 0 ? $", sin moverse en la prueba: {string.Join(", ", still)}" : "") + (fine ? ";" : " — MAL;"));
++                        + (still.Count > 0 ? $", casi quietos en la prueba: {string.Join(", ", still)}" : "") + (fine ? ";" : " — MAL;"));
+                 }
+                 finally
+                 {

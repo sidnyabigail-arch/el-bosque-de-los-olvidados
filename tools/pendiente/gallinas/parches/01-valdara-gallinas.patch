@@ -1,0 +1,10 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -114,6 +114,7 @@
+             BuildForestBackdrop(world, GroundArea);
+             BuildWhiteHeart(world);
+             BuildDecor(world);
++            BuildGallinas(world);
+             // Hojas de otoño que caen de los árboles (SandboxBuilder.Hojas.cs).
+             BuildFallingLeaves(world);
+             BuildValdaraAmbience(world);

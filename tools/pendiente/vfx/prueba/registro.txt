@@ -1,0 +1,66 @@
+19:01:13 [ráfaga] espero el cerrojo
+19:02:08 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:02:08 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:02:16 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:02:17 [ráfaga] ráfaga puesta; gato en (-0.23, -0.35, -20.70)
+19:02:53 [ráfaga] estado: fin
+19:02:54 [ráfaga] consola:       1 "consoleErrors":0 
+19:02:54 [ráfaga] cierre
+19:03:02 [ráfaga]   Play: False
+19:03:02 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:03:05 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (59 s)
+19:03:37 [ráfaga] espero el cerrojo
+19:04:38 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:04:38 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:04:45 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:04:46 [ráfaga] error: line 65, col 115: error CS0117: 'UnityStats' does not contain a definition for 'batches'
+19:04:50 [ráfaga] estado: fin
+19:04:51 [ráfaga] consola:       1 "consoleErrors":0 
+19:04:51 [ráfaga] cierre
+19:04:59 [ráfaga]   Play: False
+19:04:59 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:05:02 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (27 s)
+19:05:18 [ráfaga] espero el cerrojo
+19:05:21 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:05:21 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:05:28 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:05:29 [ráfaga] ráfaga puesta; gato en (-0.23, -0.35, -20.70)
+19:06:04 [ráfaga] estado: fin
+19:06:06 [ráfaga] consola:       1 "consoleErrors":0 
+19:06:06 [ráfaga] cierre
+19:06:14 [ráfaga]   Play: False
+19:06:14 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:06:16 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (58 s)
+19:07:38 [ráfaga] espero el cerrojo
+19:07:41 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:07:41 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:07:48 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:07:50 [ráfaga] ráfaga puesta; gato en (-0.23, -0.35, -20.70)
+19:08:28 [ráfaga] estado: fin
+19:08:29 [ráfaga] consola:       1 "consoleErrors":0 
+19:08:29 [ráfaga] cierre
+19:08:37 [ráfaga]   Play: False
+19:08:37 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:08:40 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (62 s)
+19:10:07 [ráfaga] espero el cerrojo
+19:10:09 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:10:09 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:10:16 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:10:18 [ráfaga] ráfaga puesta; gato en (-0.23, -0.35, -20.70)
+19:10:54 [ráfaga] estado: fin
+19:10:55 [ráfaga] consola:       1 "consoleErrors":0 
+19:10:55 [ráfaga] cierre
+19:11:02 [ráfaga]   Play: False
+19:11:02 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:11:05 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (58 s)
+19:11:57 [ráfaga] espero el cerrojo
+19:11:59 [ráfaga] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · Play: False
+19:11:59 [ráfaga] partidas copiadas: 2 json, 7 claves
+19:12:06 [ráfaga] en Play: True · CorazonBlanco · efectos en reservas 0
+19:12:07 [ráfaga] ráfaga puesta; gato en (-0.23, -0.35, -20.70)
+19:12:44 [ráfaga] estado: fin
+19:12:45 [ráfaga] consola:       1 "consoleErrors":0 
+19:12:45 [ráfaga] cierre
+19:12:53 [ráfaga]   Play: False
+19:12:53 [ráfaga]   partidas restauradas (2 json); claves nuevas borradas: ninguna
+19:12:55 [ráfaga]   al soltar: Assets/_Project/Scenes/CorazonBlanco.unity · Play False (58 s)

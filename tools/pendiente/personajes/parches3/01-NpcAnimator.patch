@@ -1,0 +1,137 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
+@@ -29,9 +29,10 @@
+         const string WalkClip = "Caminar";
+         const string CarryClip = "Llevar";
+         const string RunClip = "Correr";
++        const string RunCarryClip = "CorrerCarrete";
+         const string ArmsLayer = "Brazos";
+         static readonly int StepRate = Animator.StringToHash("Paso");
+-        static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz" };
++        static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz", "Elio_Ramo" };
+ 
+         [SerializeField] Animator animator;
+         [Tooltip("Opcional: con él habla solo mientras su línea está en pantalla.")]
+@@ -62,6 +63,8 @@
+         [SerializeField] float runThreshold = 1.9f;
+         [Tooltip("Metros por segundo a los que Correr no patina; 0 = no tiene Correr.")]
+         [SerializeField] float runClipSpeed;
++        [Tooltip("Lo mismo para CorrerCarrete (correr con lo que lleva en las manos); 0 = no lo tiene.")]
++        [SerializeField] float runCarryClipSpeed;
+ 
+         [Header("Señalar")]
+         [Tooltip("Hacia dónde queda la mano que señala respecto a su frente, en grados (+ = a su derecha). Medido en el clip.")]
+@@ -75,6 +78,8 @@
+         [Tooltip("La pieza que regala (la cinta de Pip): se oculta al alcanzarse givenAwayKey, en cuanto acaba esa conversación.")]
+         [SerializeField] string givenAwayPart = "Cinta_Violeta";
+         [SerializeField] string givenAwayKey;
++        [Tooltip("Clips que ya traen las manos en la pieza que lleva: con ellos se ve sin la capa «Brazos».")]
++        [SerializeField] string[] holdingClips = { CarryClip, RunCarryClip, "Tropezar", "Oreja" };
+ 
+         [Header("Fundidos")]
+         [SerializeField] float loopFade = 0.2f;
+@@ -108,6 +113,7 @@
+         string played;
+         string playedDuring;
+         bool playedLoops;
++        bool playedHolds;
+         float playedAt;
+         float playedLength;
+         int armsLayer = -1;
+@@ -161,6 +167,16 @@
+         public void Play(string clip) => Play(clip, playFade);
+ 
+         /// <summary>
++        /// Como <see cref="Play(string)"/>, pero al acabar se queda en el último dibujo (Sobresalto de Elio) hasta <see cref="Stop"/>,
++        /// otro Play o hasta que cambie lo que toca.
++        /// </summary>
++        public void PlayAndHold(string clip)
++        {
++            Play(clip, playFade);
++            if (played == clip) playedHolds = true;
++        }
++
++        /// <summary>
+         /// Pone <paramref name="clip"/> ya, con fundido. Si no es un bucle (Senalar, Sorpresa), al acabar vuelve solo al bucle
+         /// que toque. Si es un bucle, sigue en él hasta <see cref="Stop"/>, otro Play o hasta que cambie lo que toca (empieza o
+         /// deja de hablar o de moverse).
+@@ -169,6 +185,7 @@
+         {
+             if (!HasClip(clip) || !animator.isActiveAndEnabled) return;
+             played = clip;
++            playedHolds = false;
+             playedDuring = Desired();
+             AnimationClip source = Clip(clip);
+             playedLoops = source != null && source.isLooping;
+@@ -216,11 +233,12 @@
+         public float LimitSpeed(float wanted)
+         {
+             if (wanted < runThreshold) return wanted;
+-            float natural = CanRun ? runClipSpeed : IsHolding && HasClip(CarryClip) ? carryClipSpeed : walkClipSpeed;
++            float natural = CanRunCarrying ? runCarryClipSpeed : CanRun ? runClipSpeed : IsHolding && HasClip(CarryClip) ? carryClipSpeed : walkClipSpeed;
+             return natural > 0f ? Mathf.Min(wanted, natural * maxStepRate) : wanted;
+         }
+ 
+         bool CanRun => runClipSpeed > 0f && HasClip(RunClip);
++        bool CanRunCarrying => IsHolding && runCarryClipSpeed > 0f && HasClip(RunCarryClip);
+ 
+         /// <summary>Habla aunque no haya una línea suya en pantalla (o deja de hacerlo, si no la hay).</summary>
+         public void SetTalking(bool talking) => talkingSet = talking;
+@@ -229,6 +247,15 @@
+         /// deduce de la velocidad; la velocidad real sigue marcando el ritmo del paso.</summary>
+         public void SetMoving(bool value) => movingSet = value;
+ 
++        /// <summary>Vuelve a deducir de la velocidad si camina (deja sin efecto el último <see cref="SetMoving"/>).</summary>
++        public void ClearMoving() => movingSet = null;
++
++        /// <summary>
++        /// Mantiene visible la pieza de las manos (el carrete) aunque el clip puesto no la sujete; mientras es false, solo se
++        /// ve con los clips de <c>holdingClips</c> (Llevar, CorrerCarrete, Tropezar, Oreja) o con la capa «Brazos».
++        /// </summary>
++        public bool KeepHeldVisible { get; set; }
++
+         /// <summary>La pieza por su nombre (Carrete, Cinta_Violeta, Brumo_Mazo, Brumo_Lapiz); null si este personaje no la tiene.</summary>
+         public Transform Part(string name) => Find(name)?.transform;
+ 
+@@ -335,7 +362,7 @@
+             dialogueTalking = UpdateConversation(out DialogueLine line);
+             string loop = Desired();
+             if (moving && hasStepRate)
+-                animator.SetFloat(StepRate, Mathf.Clamp(speed / (loop == RunClip ? runClipSpeed : loop == CarryClip ? carryClipSpeed : walkClipSpeed), 0.5f, maxStepRate));
++                animator.SetFloat(StepRate, Mathf.Clamp(speed / (loop == RunCarryClip ? runCarryClipSpeed : loop == RunClip ? runClipSpeed : loop == CarryClip ? carryClipSpeed : walkClipSpeed), 0.5f, maxStepRate));
+ 
+             // Gesto que pide la línea que acaba de aparecer, girándose antes hacia el sitio si lo trae.
+             if (dialogueTalking && line != lastLine && !string.IsNullOrEmpty(line.gesture))
+@@ -358,7 +385,7 @@
+ 
+         /// <summary>El bucle que toca: moverse, hablar, escuchar (Reposo) o su reposo propio.</summary>
+         string Desired() =>
+-            moving ? (speed >= runThreshold && CanRun ? RunClip : IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip)
++            moving ? (speed >= runThreshold && CanRunCarrying ? RunCarryClip : speed >= runThreshold && CanRun ? RunClip : IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip)
+             : IsTalking ? TalkClip
+             : partner ? RestClip
+             : idleClip;
+@@ -413,7 +440,7 @@
+ 
+         bool PlayFinished()
+         {
+-            if (playedLoops) return false;
++            if (playedLoops || playedHolds) return false;
+             // Respaldo por tiempo, por si el estado no llega a entrar (un fundido interrumpido).
+             if (Time.time - playedAt > playedLength + 0.5f) return true;
+             AnimatorStateInfo info = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) : animator.GetCurrentAnimatorStateInfo(0);
+@@ -453,11 +480,12 @@
+         {
+             Piece piece = Find(heldPart);
+             bool holding = IsHolding;
+-            bool carrying = loop == CarryClip && played == null;
++            // ¿El clip que suena ya sujeta la pieza? (el puesto con Play, o el bucle)
++            bool carrying = System.Array.IndexOf(holdingClips, played ?? loop) >= 0;
+             bool arms = holding && !carrying && played == null && armsLayer >= 0;
+             armsWeight = Mathf.MoveTowards(armsWeight, arms ? 1f : 0f, armsBlendSpeed * Time.deltaTime);
+             if (armsLayer >= 0) animator.SetLayerWeight(armsLayer, armsWeight);
+-            if (piece != null && piece.transform.parent == piece.bone) SetRenderers(piece, holding && (carrying || arms));
++            if (piece != null && piece.transform.parent == piece.bone) SetRenderers(piece, holding && (carrying || arms || KeepHeldVisible));
+         }
+ 
+         void UpdateGiven()

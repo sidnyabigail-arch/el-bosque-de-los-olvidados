@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Player;
 using ElBosque.Resonance;
 using UnityEngine;
@@ -76,12 +77,18 @@ namespace ElBosque.UI
         void Update()
         {
             if (!IsOpen) return;
-            if (input.CancelPressedThisFrame) Close();
-            else if (input.ConfirmPressedThisFrame && site.RequirementsMet)
+            if (input.CancelPressedThisFrame)
             {
-                site.Activate();
+                GameAudio.Play(SoundKeys.UiCancel);
                 Close();
             }
+            else if (input.ConfirmPressedThisFrame && site.RequirementsMet)
+            {
+                // La red acepta el soporte: la misma respuesta que en la caja de testigos y el molino (§14.3, §14.4).
+                if (site.Activate()) GameAudio.PlayAt(SoundKeys.BellAnswer, site.transform.position);
+                Close();
+            }
+            else if (input.ConfirmPressedThisFrame) GameAudio.Play(SoundKeys.UiBlocked);
         }
 
         void Close()

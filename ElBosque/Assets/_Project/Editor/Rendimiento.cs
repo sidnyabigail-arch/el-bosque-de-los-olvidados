@@ -30,7 +30,7 @@ namespace ElBosque.EditorTools
         public static void Apply(Transform world)
         {
             int decor = AssignDecorLayer(world);
-            int materials = DisableEmptyOutlinePass();
+            int materials = DisableEmptyOutlinePass(world);
             Debug.Log($"[El Bosque] Rendimiento: {decor} piezas en la capa «{DecorLayer}»; pase de contorno vacío apagado en {materials} materiales");
         }
 
@@ -84,14 +84,24 @@ namespace ElBosque.EditorTools
         /// <summary>
         /// Apaga el pase de contorno de Dibujo.shader en los materiales con grosor 0 (lo dibuja Bordes.shader en
         /// pantalla) y lo vuelve a encender si alguno lo usa. Mismo umbral que el clip() del pase.
+        /// Solo los materiales que dibuja esta escena: recorrer todo el proyecto reescribía los de otras regiones,
+        /// que pueden estar en obras de otra persona.
         /// </summary>
-        public static int DisableEmptyOutlinePass()
+        public static int DisableEmptyOutlinePass(Transform world)
         {
-            int changed = 0;
-            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Project" }))
+            var used = new System.Collections.Generic.HashSet<Material>();
+            foreach (Renderer renderer in world.GetComponentsInChildren<Renderer>(true))
             {
-                var material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
-                if (material == null || material.shader == null || material.shader.name != "ElBosque/Dibujo") continue;
+                foreach (Material shared in renderer.sharedMaterials)
+                {
+                    if (shared != null && AssetDatabase.Contains(shared)) used.Add(shared);
+                }
+            }
+
+            int changed = 0;
+            foreach (Material material in used)
+            {
+                if (material.shader == null || material.shader.name != "ElBosque/Dibujo") continue;
                 bool outline = material.HasProperty("_OutlineWidth") && material.GetFloat("_OutlineWidth") >= 0.01f;
                 if (material.GetShaderPassEnabled(OutlinePass) == outline) continue;
                 material.SetShaderPassEnabled(OutlinePass, outline);

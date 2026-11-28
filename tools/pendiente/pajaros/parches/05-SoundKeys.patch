@@ -1,0 +1,13 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
+@@ -90,7 +90,10 @@
+         public const string UiBlocked = "ui_bloqueado";
+ 
+         // ---------- Mundo ----------
++        /// <summary>Aleteo de una bandada que sale volando (<c>FleeOnApproach</c>): una vez por bandada, alcance corto.</summary>
+         public const string BirdsFlee = "aves_aleteo";
++        /// <summary>Reclamo de alarma («tsip») al echar a volar, con el aleteo; solo de día (de noche no se oye ningún pájaro).</summary>
++        public const string BirdAlarm = "ave_alarma";
+         /// <summary>Frases sueltas de pájaros (<see cref="AmbientScatter"/>): solo con el fondo de día, nunca de noche.</summary>
+         public const string BirdPhrase = "ave_frase";
+         /// <summary>Cacareo de una gallina: se llama desde cada gallina con <see cref="GameAudio.PlayAt(string, UnityEngine.Vector3, float)"/>. Alcance corto.</summary>

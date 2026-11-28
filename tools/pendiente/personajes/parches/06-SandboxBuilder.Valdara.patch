@@ -1,0 +1,72 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -680,7 +680,7 @@
+             }),
+             Node("valdara", next: "menu", lines: new[]
+             {
+-                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí."),
++                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí.", "Senalar"),
+                 Line("", "Si algo te sale al paso por el camino, no corras hacia ello. Míralo primero."),
+             }));
+ 
+@@ -735,7 +735,7 @@
+         static DialogueAsset MoraPlazaDialogue() => Dialogue("Mora_Plaza",
+             Node("inicio", next: "menu", lines: new[]
+             {
+-                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río."),
++                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río.", "Senalar"),
+             }),
+             Node("menu", choices: new[]
+             {
+@@ -749,7 +749,7 @@
+             // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
+             Node("arraigo", next: "menu", setFlag: "mora_vinculo", giveItem: Item("Soporte", "soporte", "soporte portátil", "soportes portátiles"), lines: new[]
+             {
+-                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito."),
++                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito.", "Senalar"),
+                 Line("", "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta por el puente de piedra. En el depósito guardo provisiones para las expediciones."),
+                 Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, lee su ficha testigo."),
+             }),
+@@ -794,7 +794,7 @@
+                 Node("inicio", next: "menu", setFlag: "brumo_conocido", giveItem: Item("Farol", "farol", "farol", "faroles"), lines: new[]
+                 {
+                     Line("", "Así que tú traes la campanilla. Pasa: la cama ya sirve y el techo aguanta."),
+-                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta."),
++                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta.", "Senalar"),
+                 }),
+                 Node("menu", choices: new[]
+                 {
+@@ -814,6 +814,9 @@
+                     Line("", "La firma es real. Lo que protegiste resistió. La raíz del este falló más allá de este soporte."),
+                     Line("", "Si alguien lo sacó de su sitio, el molino lo sabrá: guarda los caminos de la aldea. Te lo marco en el mapa, al norte."),
+                 })), runner);
++            // Martillea en su banco mientras no habla; al acabar la conversación vuelve a mirarlo.
++            NpcAnimator brumoAnimation = AnimateNpc(brumo, "Brumo", runner, idleClip: "Martillar");
++            if (brumoAnimation != null) Set(brumoAnimation, "returnToStartYaw", p => p.boolValue = true);
+ 
+             // Colocar el farol (C02.01): un gancho junto a la puerta.
+             Transform hook = Group("Gancho del farol", world);
+@@ -838,19 +841,13 @@
+ 
+         static Transform BuildBadger(Transform parent, string name, Vector3 position, float yaw)
+         {
+-            // Tejón robusto (§3: Brumo), un poco más alto que el gato.
+-            Material grey = Mat("Brumo pelaje", new Color(0.45f, 0.45f, 0.47f));
+-            Material white = Mat("Mora crema", new Color(0.95f, 0.88f, 0.75f));
+-            Material dark = Mat("Mora oscuro", new Color(0.18f, 0.12f, 0.1f));
++            // Tejón robusto (§3: Brumo), un poco más alto que el gato: el modelo de Blender (Art/Personajes/brumo,
++            // SandboxBuilder.Personajes.cs) con el mazo en la mano y su banco de trabajo delante.
+             Transform badger = Group(name, parent);
+             badger.localPosition = position;
+             badger.localRotation = Quaternion.Euler(0f, yaw, 0f);
+-            Part(PrimitiveType.Capsule, "Cuerpo", badger, new Vector3(0f, 0.42f, 0f), new Vector3(0.42f, 0.3f, 0.34f), grey);
+-            Part(PrimitiveType.Sphere, "Cabeza", badger, new Vector3(0f, 0.86f, 0.04f), new Vector3(0.28f, 0.24f, 0.3f), grey);
+-            Part(PrimitiveType.Cube, "Franja", badger, new Vector3(0f, 0.95f, 0.08f), new Vector3(0.07f, 0.05f, 0.28f), white);
+-            Part(PrimitiveType.Sphere, "Hocico", badger, new Vector3(0f, 0.82f, 0.2f), new Vector3(0.1f, 0.08f, 0.12f), white);
+-            Part(PrimitiveType.Sphere, "Nariz", badger, new Vector3(0f, 0.83f, 0.27f), new Vector3(0.04f, 0.04f, 0.04f), dark);
+-            Part(PrimitiveType.Cube, "Delantal", badger, new Vector3(0f, 0.4f, 0.17f), new Vector3(0.3f, 0.36f, 0.02f), Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f)));
++            NpcModel(badger, "Brumo");
++            BrumoBench(parent, position, yaw);
+             var capsule = badger.gameObject.AddComponent<CapsuleCollider>();
+             capsule.center = new Vector3(0f, 0.5f, 0f);
+             capsule.height = 1f;

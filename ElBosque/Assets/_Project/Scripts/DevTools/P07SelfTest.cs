@@ -51,6 +51,11 @@ namespace ElBosque.DevTools
         {
             Bind();
             BackUpPlayerSave();
+            // La bienvenida se prueba aparte: aquí se da por vista, o al cruzar el arco andando tomaría la cámara y el control.
+            GameState.TryConsume("bienvenida_valdara");
+            // Y con ella el corto de Pip y el carrete, que empieza al acabarla: queda su resultado.
+            foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
+                if (cutscene.PlayWhen == "bienvenida_valdara") cutscene.Resolve();
             try
             {
                 yield return CheckArrivalBridge();
@@ -126,8 +131,16 @@ namespace ElBosque.DevTools
             RepairSpot bridge = FindObjectsByType<RepairSpot>().First(r => r.PersistentId == "valdara.puente_arroyo");
             Teleport(new Vector3(bridge.InteractionPoint.x, 0f, bridge.InteractionPoint.z - 0.6f), 0f);
             yield return Frames(4);
+            // Desde el claro (la segunda tabla está dentro del encuentro de la Corteza) la cámara y el contexto tardan en volver.
+            yield return WaitFor(() => director.IsCameraSafe && Reader.IsGameplay && Same(Interactor.Current, bridge), 6f);
+            string before = $"{Describe(Interactor.Current)}, {director.Target}, {Reader.Context}{(director.CombatActive ? ", en combate" : "")}";
             yield return HoldState(new GamepadState().WithButton(GamepadButton.South), 1.4f);
-            Expect(GameState.IsConsumed("valdara.puente_arroyo"), $"Se repara el puente A ({Describe(Interactor.Current)})");
+            // Reparar es ahora el corto «Las tablas del puente» (C01.02, SandboxBuilder.Puente.cs): empieza al reparar y se
+            // deja verlo entero; el control vuelve al acabar.
+            Cutscene film = FindObjectsByType<Cutscene>(FindObjectsInactive.Include).FirstOrDefault(c => c.PersistentId == "valdara.corto_puente");
+            yield return WaitFor(() => GameState.IsConsumed("valdara.puente_arroyo") && (film == null || (film.HasPlayed && !film.IsPlaying)) && Reader.IsGameplay, 40f);
+            Expect(GameState.IsConsumed("valdara.puente_arroyo") && (film == null || (film.HasPlayed && !film.IsPlaying)),
+                $"Se repara el puente A con su corto (antes: {before}; corto {(film == null ? "no está" : film.HasPlayed ? (film.IsPlaying ? "en marcha" : "visto") : "sin ver")})");
 
             yield return Walk(Vector3.forward, 4.5f);
             Vector3 p = Motor.transform.position;
@@ -152,10 +165,13 @@ namespace ElBosque.DevTools
         {
             GameState.SetFlag("llegada_plaza");
             WitnessBox box = FindAnyObjectByType<WitnessBox>();
-            // En Valdara la cinta la da Pip al hablar: se toma la que espera la caja de testigos.
+            // En Valdara la cinta la da Pip al colgar el farol en la cabaña: se toma la que espera la caja de testigos.
             var ribbon = (ItemDefinition)typeof(WitnessBox).GetField("proofItem", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(box);
             Inventory.Add(ribbon, 1);
             box.Interact(Interactor);
+            // El corto de registrarla (C02.02) queda hecho sin verlo: la autoprueba sigue sin él.
+            foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
+                if (cutscene.PlayWhen == "prueba_cinta_preservada") cutscene.Resolve();
             string site = choice == "atajo" ? "valdara.ancla_atajo" : "valdara.ancla_deposito";
             AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == site));
             Expect(GameState.HasFlag("prueba_cinta_preservada") && AnchorNetwork.HasChoice, $"Tarde preparada: cinta registrada y {choice} elegido");
@@ -187,7 +203,8 @@ namespace ElBosque.DevTools
             Expect(nightEncounter.Current == EncounterController.State.Active && director.Target == CameraDirector.Mode.Iso,
                 "El combate de la noche es en ISO delante del porche");
             foreach (Corteza corteza in GameObject.Find("Cortezas de la noche").GetComponentsInChildren<Corteza>())
-                for (int i = 0; i < 3; i++)
+                // Hasta vencerla: aguanta Corteza.Hits (5 desde el 2026-11-26), no 3.
+                for (int i = 0; i < 4 * Corteza.Hits && corteza.Health.IsAlive; i++)
                 {
                     corteza.Health.TakeHit(new Hit { Amount = 1 });
                     yield return Wait(0.2f);
@@ -258,7 +275,8 @@ namespace ElBosque.DevTools
             yield return Wait(0.5f);
             GameObject flume = GameObject.Find("Agua del canal");
             Expect(Quaternion.Angle(before, wheel.localRotation) > 3f && flume == null, "Antes de restaurar, la rueda gira con el canal seco");
-            Examinable anomaly = FindAnyObjectByType<Examinable>();
+            // Hay otros detalles examinables (la marca de tiza del arco): se busca el de la rueda.
+            Examinable anomaly = FindObjectsByType<Examinable>().First(e => e.PersistentId == "valdara.molino.rueda_sin_agua");
             Vector3 spot = new Vector3(anomaly.InteractionPoint.x - 0.5f, 0f, anomaly.InteractionPoint.z + 0.5f);
             Teleport(spot, YawTowards(spot, anomaly.InteractionPoint));
             yield return Frames(4);
@@ -299,16 +317,19 @@ namespace ElBosque.DevTools
             saves.RequestSave("Prueba P07");
             yield return WaitFor(() => !saves.SavePending, 3f);
             string json = File.ReadAllText(saves.FilePath);
-            Expect(json.Contains("\"layout\": \"valdara-v4\""), "El guardado anota el plano de Valdara");
+            string layout = (string)typeof(SaveSystem).GetField("layout", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(saves);
+            Expect(!string.IsNullOrEmpty(layout) && json.Contains($"\"layout\": \"{layout}\""), $"El guardado anota el plano de Valdara ({layout})");
             // Una partida del plano anterior, con el gato en una posición que ahora es agua.
-            json = json.Replace("\"layout\": \"valdara-v4\"", "\"layout\": \"\"");
+            json = json.Replace($"\"layout\": \"{layout}\"", "\"layout\": \"\"");
             File.WriteAllText(saves.FilePath, Regex.Replace(json, "\"position\": \\{[^}]*\\}", "\"position\": { \"x\": -20.0, \"y\": 0.0, \"z\": 40.6 }"));
             Expect(saves.Load(), "Se carga una partida guardada con el plano anterior");
             yield return Frames(6);
             Bind();
             Vector3 p = Motor.transform.position;
-            Transform expected = GameObject.Find("Puntos seguros (otro plano)").transform.GetChild(7);
-            Expect((p - expected.position).magnitude < 0.5f, $"Reaparece en el punto seguro de su progreso, no en el agua ({p.x:0.0}, {p.z:0.0})");
+            // El punto seguro que toca: el último de la lista cuyo hito se alcanzó.
+            var fallbacks = (SaveSystem.Fallback[])typeof(SaveSystem).GetField("fallbacks", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(saves);
+            Transform expected = fallbacks.Last(f => f.point != null && (string.IsNullOrEmpty(f.flag) || GameState.Reached(f.flag))).point;
+            Expect((p - expected.position).magnitude < 0.5f, $"Reaparece en el punto seguro de su progreso ({expected.name}), no en el agua ({p.x:0.0}, {p.z:0.0})");
         }
 
         // ---------- movimiento ----------

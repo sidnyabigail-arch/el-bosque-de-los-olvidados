@@ -9,34 +9,30 @@ namespace ElBosque.Mission
 {
     /// <summary>
     /// Bienvenida a la aldea (C01.04): la primera vez que el gato cruza el arco, la pantalla se funde a negro, el gato
-    /// pasa a su sitio en el camino (sin que se vea) y la cámara recorre el pueblo como un dron: vuelo continuo hacia
-    /// delante por una curva suave, mirando hacia donde va y anticipando los giros, con un leve alabeo al virar, y
-    /// mirando a un detalle cuando se acerca a él. Lleva el rótulo de bienvenida y uno pequeño por lugar. Mientras vuela,
-    /// la cámara tiene cielo (un degradado con los colores de la hora); el fondo de penumbra del bosque vuelve al acabar.
-    /// Acaba bajando hacia el gato y fundiéndose con la isométrica, proyección incluida (la misma mezcla que usa el
-    /// director): el último fotograma del vuelo es el primero de juego. Se puede omitir con Confirmar o Cancelar:
-    /// entonces llega a ese mismo encuadre, más deprisa.
+    /// pasa a su sitio en el claro (sin que se vea) y la cámara recorre el pueblo como un dron por sus hitos, con el
+    /// rótulo de bienvenida y uno pequeño por lugar. Acaba bajando hacia el gato y fundiéndose con la isométrica,
+    /// proyección incluida (la misma mezcla que usa el director): el último fotograma del vuelo es el primero de juego.
+    /// Se puede omitir con Confirmar o Cancelar: entonces llega a ese mismo encuadre, más deprisa (en la mezcla final ya
+    /// no, y el HUD deja de ofrecerlo). Mientras vuela, la cámara tiene cielo (un degradado con los colores de la hora): el
+    /// fondo de penumbra del bosque se vería negro en los planos que asoman al horizonte; vuelve al acabar.
     /// Toma la cámara después del director (que sigue calculando su encuadre) y se la devuelve al acabar.
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
     [DefaultExecutionOrder(1000)]
     public class VillageFlyover : MonoBehaviour
     {
-        /// <summary>Punto del recorrido: por dónde pasa la cámara, en qué segundo y cómo mira.</summary>
+        /// <summary>Punto del recorrido: dónde está la cámara, adónde mira y en qué segundo del vuelo.</summary>
         [System.Serializable]
         public struct Waypoint
         {
             public Vector3 position;
-            [Tooltip("Detalle al que mira la cámara cuando «aim» es mayor que 0.")]
             public Vector3 lookAt;
             [Tooltip("Segundo del vuelo (contado desde que se ve la imagen) en que la cámara pasa por aquí.")]
             public float time;
-            [Tooltip("0 = mira hacia donde va, como un dron; 1 = mira el detalle «lookAt».")]
-            [Range(0f, 1f)] public float aim;
+            [Tooltip("1 = pasa sin frenar; 0 = se detiene un instante (un hito).")]
+            [Range(0f, 1f)] public float flow;
             [Tooltip("Campo visual vertical, en grados.")]
             public float fieldOfView;
-            [Tooltip("Grados que baja la mirada respecto a la dirección de avance.")]
-            public float tilt;
         }
 
         /// <summary>Rótulo pequeño de lugar mientras la cámara pasa por un hito.</summary>
@@ -52,10 +48,20 @@ namespace ElBosque.Mission
         public struct Frame
         {
             public CameraPose pose;
+            /// <summary>Este vuelo no alabea: siempre 0 (lo usa BienvenidaReview).</summary>
             public float roll;
         }
 
         enum Phase { Waiting, FadeOut, Flight, Skip, Done }
+
+        struct Key
+        {
+            public float time;
+            public float flow;
+            public Vector3 position;
+            /// <summary>Rumbo, inclinación hacia abajo, campo visual y distancia al foco.</summary>
+            public Vector4 view;
+        }
 
         [SerializeField] string eventId = "bienvenida_valdara";
         [SerializeField] CameraDirector director;
@@ -65,7 +71,7 @@ namespace ElBosque.Mission
         [Header("Recorrido")]
         [SerializeField] Waypoint[] waypoints = new Waypoint[0];
         [Tooltip("Duración del vuelo: en este segundo la vista ya es la isométrica.")]
-        [SerializeField] float seconds = 22f;
+        [SerializeField] float seconds = 17.3f;
         [Tooltip("Segundos finales en los que el vuelo se funde con la isométrica, proyección incluida.")]
         [SerializeField] float settleSeconds = 2f;
         [Tooltip("Último encuadre en perspectiva, mirando al gato: rumbo, inclinación, distancia y campo visual.")]
@@ -76,16 +82,6 @@ namespace ElBosque.Mission
         [Tooltip("Distancia máxima del foco en la mezcla final: un hito lejano no arrastra la cámara.")]
         [SerializeField] float maxFocusDistance = 40f;
         [SerializeField] float farClip = 400f;
-
-        [Header("Vuelo de dron")]
-        [Tooltip("Segundos que mira por delante en la curva: la cámara anticipa los giros.")]
-        [SerializeField] float lookAhead = 0.75f;
-        [Tooltip("Alabeo máximo al virar, en grados.")]
-        [SerializeField] float maxBank = 5f;
-        [Tooltip("Aceleración lateral (m/s²) que da unos tres cuartos del alabeo máximo.")]
-        [SerializeField] float bankAcceleration = 6f;
-        [Tooltip("Distancia del foco cuando mira hacia donde va (solo cuenta para la mezcla con la isométrica y para omitir).")]
-        [SerializeField] float travelFocus = 16f;
 
         [Header("Cielo durante el vuelo")]
         [Tooltip("Material de cielo panorámico (Skybox/Panoramic). Se le pone un degradado con los colores ambientales de la hora.")]
@@ -119,17 +115,10 @@ namespace ElBosque.Mission
         bool inside;
         float time;
         float skipTime;
-        float skipRoll;
         CameraPose skipFrom;
         CameraPose placed;
-        float placedRoll;
+        Key[] keys;
         Overlay overlay;
-
-        // Puntos del recorrido; el último es el acercamiento al gato y se recalcula cada fotograma.
-        Vector3[] positions;
-        Vector3[] velocities;
-        Vector3[] looks;
-        float[] times, aims, fovs, tilts;
 
         // Cielo del vuelo.
         Material skyInstance;
@@ -176,7 +165,7 @@ namespace ElBosque.Mission
                     time += dt;
                     overlay.Shade = Mathf.Clamp01(time / fadeOutSeconds);
                     if (time < fadeOutSeconds) return;
-                    // Con la pantalla en negro: el gato a su sitio, el cielo del vuelo y empieza el recorrido.
+                    // Con la pantalla en negro: el gato a su sitio y empieza el vuelo.
                     player.Teleport(landing, Quaternion.Euler(0f, landingYaw, 0f));
                     BuildKeys();
                     SkyOn();
@@ -202,7 +191,6 @@ namespace ElBosque.Mission
                         phase = Phase.Skip;
                         skipTime = 0f;
                         skipFrom = SkipStart();
-                        skipRoll = placedRoll;
                         Cinematics.SkipUnavailable = true;
                         Skip();
                         return;
@@ -227,10 +215,8 @@ namespace ElBosque.Mission
 
         void Skip()
         {
-            float s = Mathf.SmoothStep(0f, 1f, skipTime / skipSeconds);
-            CameraPose pose = director.Blend(skipFrom, 0f, director.IsoPose, 1f, s, out float mix);
-            // El alabeo que llevaba se endereza en el primer tercio: sin salto de horizonte.
-            Place(pose, mix, skipRoll * (1f - Mathf.SmoothStep(0f, 1f, skipTime / (skipSeconds * 0.35f))));
+            CameraPose pose = director.Blend(skipFrom, 0f, director.IsoPose, 1f, Mathf.SmoothStep(0f, 1f, skipTime / skipSeconds), out float mix);
+            Place(pose, mix);
             overlay.Tick(time, 1f - Mathf.Clamp01(skipTime / 0.35f));
             overlay.Shade = 1f - Mathf.Clamp01(time / fadeInSeconds);
         }
@@ -298,147 +284,75 @@ namespace ElBosque.Mission
         void Fly(float t)
         {
             UpdateApproach(director.IsoPose.Focus);
-            Frame frame = Sample(t);
+            CameraPose pose = Sample(t);
             float settleFrom = seconds - settleSeconds;
             if (t <= settleFrom)
             {
-                Place(frame.pose, 0f, frame.roll);
+                Place(pose, 0f);
                 return;
             }
             float s = Mathf.SmoothStep(0f, 1f, (t - settleFrom) / settleSeconds);
-            Place(director.Blend(frame.pose, 0f, director.IsoPose, 1f, s, out float mix), mix, 0f);
+            Place(director.Blend(pose, 0f, director.IsoPose, 1f, s, out float mix), mix);
         }
 
         void BuildKeys()
         {
-            int n = waypoints.Length + 1;
-            positions = new Vector3[n];
-            velocities = new Vector3[n];
-            looks = new Vector3[n];
-            times = new float[n];
-            aims = new float[n];
-            fovs = new float[n];
-            tilts = new float[n];
+            keys = new Key[waypoints.Length + 1];
+            float yaw = 0f;
             for (int i = 0; i < waypoints.Length; i++)
             {
                 Waypoint w = waypoints[i];
-                positions[i] = w.position;
-                looks[i] = w.lookAt;
-                times[i] = w.time;
-                aims[i] = w.aim;
-                fovs[i] = w.fieldOfView > 1f ? w.fieldOfView : 48f;
-                tilts[i] = w.tilt;
+                Vector3 d = w.lookAt - w.position;
+                float heading = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+                // Rumbo continuo: de 170° a −170° se gira 20°, no 340°.
+                yaw = i == 0 ? heading : yaw + Mathf.DeltaAngle(yaw, heading);
+                float pitch = -Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg;
+                keys[i] = new Key
+                {
+                    time = w.time,
+                    flow = w.flow,
+                    position = w.position,
+                    view = new Vector4(yaw, pitch, w.fieldOfView > 1f ? w.fieldOfView : 48f, Mathf.Min(d.magnitude, maxFocusDistance)),
+                };
             }
+            UpdateApproach(director != null ? director.IsoPose.Focus : landing);
         }
 
         /// <summary>
-        /// Último punto: mira al foco de la isométrica (el gato) desde arriba, quieto. Se recalcula cada fotograma porque
-        /// el foco del rig termina de alcanzar al gato después de llevarlo a su sitio.
+        /// Último punto: mira al foco de la isométrica (el gato) desde arriba. Se recalcula cada fotograma porque el
+        /// foco del rig termina de alcanzar al gato después de llevarlo a su sitio.
         /// </summary>
         void UpdateApproach(Vector3 focus)
         {
-            int last = positions.Length - 1;
+            int last = keys.Length - 1;
+            float before = last > 0 ? keys[last - 1].view.x : approachYaw;
             Quaternion rotation = Quaternion.Euler(approachPitch, approachYaw, 0f);
-            positions[last] = focus - rotation * Vector3.forward * approachDistance;
-            looks[last] = focus;
-            times[last] = seconds;
-            aims[last] = 1f;
-            fovs[last] = approachFieldOfView;
-            tilts[last] = 0f;
-            // En cada punto, la dirección de la parábola por él y sus vecinos (Bessel: sin bucles aunque los tramos duren
-            // distinto) con la rapidez media de los dos tramos: así la rapidez no se hunde en las curvas ni se dispara
-            // a mitad de tramo. Empieza ya volando y acaba parada.
-            velocities[0] = last > 0 ? (positions[1] - positions[0]) / Mathf.Max(times[1] - times[0], 1e-3f) : Vector3.zero;
-            for (int i = 1; i < last; i++)
+            keys[last] = new Key
             {
-                float h0 = Mathf.Max(times[i] - times[i - 1], 1e-3f), h1 = Mathf.Max(times[i + 1] - times[i], 1e-3f);
-                Vector3 d0 = (positions[i] - positions[i - 1]) / h0, d1 = (positions[i + 1] - positions[i]) / h1;
-                Vector3 direction = (d0 * h1 + d1 * h0) / (h0 + h1);
-                float speed = (d0.magnitude + d1.magnitude) * 0.5f;
-                velocities[i] = direction.sqrMagnitude > 1e-6f ? direction.normalized * speed : Vector3.zero;
-            }
-            velocities[last] = Vector3.zero;
-        }
-
-        int Segment(float t)
-        {
-            int i = 0;
-            while (i < times.Length - 2 && t > times[i + 1]) i++;
-            return i;
-        }
-
-        Vector3 PositionAt(float t)
-        {
-            int last = times.Length - 1;
-            if (t <= times[0]) return positions[0] + velocities[0] * (t - times[0]);
-            if (t >= times[last]) return positions[last];
-            int i = Segment(t);
-            float h = Mathf.Max(times[i + 1] - times[i], 1e-3f), u = Mathf.Clamp01((t - times[i]) / h);
-            float u2 = u * u, u3 = u2 * u;
-            return (2f * u3 - 3f * u2 + 1f) * positions[i] + (u3 - 2f * u2 + u) * h * velocities[i]
-                + (-2f * u3 + 3f * u2) * positions[i + 1] + (u3 - u2) * h * velocities[i + 1];
-        }
-
-        /// <summary>Valor de un punto a otro con arranque y frenado suaves (mirada, campo visual e inclinación).</summary>
-        float Ease(float[] values, float t)
-        {
-            int last = times.Length - 1;
-            if (t <= times[0]) return values[0];
-            if (t >= times[last]) return values[last];
-            int i = Segment(t);
-            float u = Mathf.Clamp01((t - times[i]) / Mathf.Max(times[i + 1] - times[i], 1e-3f));
-            return Mathf.Lerp(values[i], values[i + 1], u * u * (3f - 2f * u));
-        }
-
-        Vector3 EaseLook(float t)
-        {
-            int last = times.Length - 1;
-            if (t <= times[0]) return looks[0];
-            if (t >= times[last]) return looks[last];
-            int i = Segment(t);
-            float u = Mathf.Clamp01((t - times[i]) / Mathf.Max(times[i + 1] - times[i], 1e-3f));
-            return Vector3.Lerp(looks[i], looks[i + 1], u * u * (3f - 2f * u));
+                time = seconds,
+                flow = 0f,
+                position = focus - rotation * Vector3.forward * approachDistance,
+                view = new Vector4(before + Mathf.DeltaAngle(before, approachYaw), approachPitch, approachFieldOfView, approachDistance),
+            };
         }
 
         /// <summary>
-        /// Encuadre en el segundo <paramref name="t"/>: posición en la curva; mirada hacia el punto de la curva que viene
-        /// (anticipa los giros), bajada por la inclinación del punto y llevada hacia el detalle según «aim»; alabeo
-        /// según la aceleración lateral, que se endereza antes de la mezcla final.
+        /// Hermite cúbica en el tiempo por posición, rumbo, inclinación, campo visual y distancia al foco. La
+        /// velocidad en cada punto es la de Catmull-Rom escalada por su «flow»: 0 frena del todo, 1 pasa de largo.
         /// </summary>
-        Frame Sample(float t)
+        CameraPose Sample(float t)
         {
-            Vector3 p = PositionAt(t);
-            Vector3 ahead = PositionAt(t + lookAhead) - p;
-            if (ahead.sqrMagnitude < 0.01f) ahead = p - PositionAt(t - lookAhead);
-            if (ahead.sqrMagnitude < 0.01f) ahead = EaseLook(t) - p;
-            float heading = Mathf.Atan2(ahead.x, ahead.z) * Mathf.Rad2Deg;
-            float climb = -Mathf.Atan2(ahead.y, new Vector2(ahead.x, ahead.z).magnitude) * Mathf.Rad2Deg;
-            float pitch = Mathf.Clamp(climb + Ease(tilts, t), -20f, 80f);
-            Vector3 travel = Quaternion.Euler(pitch, heading, 0f) * Vector3.forward;
-
-            Vector3 look = EaseLook(t);
-            Vector3 toLook = look - p;
-            float aim = Ease(aims, t);
-            Vector3 forward = toLook.sqrMagnitude > 0.01f ? Vector3.Slerp(travel, toLook.normalized, aim) : travel;
-            Quaternion rotation = Quaternion.LookRotation(forward, Vector3.up);
-
-            // Alabeo: un dron se inclina hacia el lado al que gira, en proporción a la aceleración lateral, media de
-            // un segundo alrededor (sin vaivenes en las curvas cortas). Se endereza antes de la mezcla final.
-            Vector3 right = Vector3.Cross(Vector3.up, new Vector3(forward.x, 0f, forward.z)).normalized;
-            float lateral = 0f;
-            for (int k = -2; k <= 2; k++)
-            {
-                float c = t + k * 0.15f;
-                const float e = 0.4f;
-                lateral += Vector3.Dot(PositionAt(c + e) - 2f * PositionAt(c) + PositionAt(c - e), right) / (e * e);
-            }
-            lateral /= 5f;
-            float settleFrom = seconds - settleSeconds;
-            float straighten = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(settleFrom - 1.5f, settleFrom, t));
-            float roll = -maxBank * (float)System.Math.Tanh(lateral / Mathf.Max(bankAcceleration, 0.1f)) * straighten;
-
-            float focus = Mathf.Lerp(travelFocus, Mathf.Clamp(toLook.magnitude, 4f, maxFocusDistance), aim);
-            return new Frame { pose = CameraPose.Perspective(p + forward * focus, rotation, focus, Ease(fovs, t)), roll = roll };
+            int i = 0;
+            while (i < keys.Length - 2 && t > keys[i + 1].time) i++;
+            Key a = keys[i], b = keys[i + 1];
+            float span = Mathf.Max(b.time - a.time, 1e-3f);
+            float u = Mathf.Clamp01((t - a.time) / span);
+            float u2 = u * u, u3 = u2 * u;
+            float h00 = 2f * u3 - 3f * u2 + 1f, h10 = u3 - 2f * u2 + u, h01 = -2f * u3 + 3f * u2, h11 = u3 - u2;
+            Vector3 position = h00 * a.position + h10 * span * PositionVelocity(i) + h01 * b.position + h11 * span * PositionVelocity(i + 1);
+            Vector4 view = h00 * a.view + h10 * span * ViewVelocity(i) + h01 * b.view + h11 * span * ViewVelocity(i + 1);
+            Quaternion rotation = Quaternion.Euler(view.y, view.x, 0f);
+            return CameraPose.Perspective(position + rotation * Vector3.forward * view.w, rotation, view.w, view.z);
         }
 
         /// <summary>
@@ -449,7 +363,19 @@ namespace ElBosque.Mission
         {
             BuildKeys();
             UpdateApproach(isoFocus);
-            return Sample(t);
+            return new Frame { pose = Sample(t), roll = 0f };
+        }
+
+        Vector3 PositionVelocity(int i)
+        {
+            int lo = Mathf.Max(i - 1, 0), hi = Mathf.Min(i + 1, keys.Length - 1);
+            return keys[i].flow * (keys[hi].position - keys[lo].position) / Mathf.Max(keys[hi].time - keys[lo].time, 1e-3f);
+        }
+
+        Vector4 ViewVelocity(int i)
+        {
+            int lo = Mathf.Max(i - 1, 0), hi = Mathf.Min(i + 1, keys.Length - 1);
+            return keys[i].flow * (keys[hi].view - keys[lo].view) / Mathf.Max(keys[hi].time - keys[lo].time, 1e-3f);
         }
 
         /// <summary>
@@ -460,18 +386,16 @@ namespace ElBosque.Mission
         {
             Vector3 forward = placed.Rotation * Vector3.forward;
             float depth = Mathf.Clamp(Vector3.Dot(director.IsoPose.Focus - placed.Position, forward), 8f, maxFocusDistance);
-            return CameraPose.Perspective(placed.Position + forward * depth, Quaternion.LookRotation(forward, Vector3.up), depth, placed.FieldOfView);
+            return CameraPose.Perspective(placed.Position + forward * depth, placed.Rotation, depth, placed.FieldOfView);
         }
 
         /// <summary>Coloca la cámara. orthoMix: 0 = perspectiva, 1 = ortográfica (igual que el director).</summary>
-        void Place(CameraPose pose, float orthoMix, float roll)
+        void Place(CameraPose pose, float orthoMix)
         {
             // La interpolación esférica de la mezcla inclina el horizonte (hasta 1° al omitir desde lejos): se conserva
-            // la dirección de la mirada sin alabeo y se añade solo el del vuelo. Ni la posición ni el final cambian (la
-            // isométrica no tiene alabeo).
-            pose.Rotation = Quaternion.LookRotation(pose.Rotation * Vector3.forward, Vector3.up) * Quaternion.Euler(0f, 0f, roll);
+            // la dirección de la mirada sin alabeo. Ni la posición ni el final cambian (la isométrica no tiene alabeo).
+            pose.Rotation = Quaternion.LookRotation(pose.Rotation * Vector3.forward, Vector3.up);
             placed = pose;
-            placedRoll = roll;
             cam.transform.SetPositionAndRotation(pose.Position, pose.Rotation);
             cam.farClipPlane = farClip;
             if (orthoMix >= 1f)

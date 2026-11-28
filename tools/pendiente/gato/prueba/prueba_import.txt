@@ -1,0 +1,24 @@
+Avatar humanoide válido; brazos en cruz para el avatar: Left 52° desde la cruz Right 50° desde la cruz; límites de músculo ×2.5 los de Unity
+Alcanzar máscara CreateFromThisModel (39 rutas, 39 activas); ArranqueCarrera máscara CreateFromThisModel (39 rutas, 39 activas); Ataque máscara CreateFromThisModel (39 rutas, 39 activas); Ataque2 máscara CreateFromThisModel (39 rutas, 39 activas); Ataque3 máscara CreateFromThisModel (39 rutas, 39 activas); Caminar máscara CreateFromThisModel (39 rutas, 39 activas); Correr máscara CreateFromThisModel (39 rutas, 39 activas); Derrota máscara CreateFromThisModel (39 rutas, 39 activas); Despertar máscara CreateFromThisModel (39 rutas, 39 activas); Dormir máscara CreateFromThisModel (39 rutas, 39 activas); Empujar máscara CreateFromThisModel (39 rutas, 39 activas); Esquiva máscara CreateFromThisModel (39 rutas, 39 activas); EsquivaAtras máscara CreateFromThisModel (39 rutas, 39 activas); Frenada máscara CreateFromThisModel (39 rutas, 39 activas); Giro máscara CreateFromThisModel (39 rutas, 39 activas); Impacto máscara CreateFromThisModel (39 rutas, 39 activas); Reposo máscara CreateFromThisModel (39 rutas, 39 activas); Resonar máscara CreateFromThisModel (39 rutas, 39 activas); Subir máscara CreateFromThisModel (39 rutas, 39 activas); Usar máscara CreateFromThisModel (39 rutas, 39 activas); 
+Transform GatoH -8679921383154817045; Animator GatoH 5866666021909216657; SkinnedMeshRenderer Gato_Malla -3382042023680458526; LeftUpLeg 8083214695179537050 rot (0.9976, -0.0168, 0.0597, 0.0310); RightUpLeg -810153037937371275 rot (0.9976, 0.0168, -0.0597, 0.0310); malla Gato_Malla 20499 vért., 18908 triáng., 1 submallas, UV 20499, materiales 1 (Textura), padre GatoH, huesos 36
+avatar GatoHAvatar válido True humano True
+[curvas: cola 50, bufanda 40, otros huesos 60] Alcanzar (20 f): peor 0.6 cm en Oreja.L f9 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] ArranqueCarrera (6 f): peor 0.9 cm en RightToeBase f6 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Ataque (12 f): peor 0.5 cm en Oreja.R f5 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Ataque2 (12 f): peor 0.2 cm en Oreja.R f6 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Ataque3 (20 f): peor 0.8 cm en Oreja.R f12 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Caminar (8 f): peor 0.3 cm en LeftToeBase f5 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Correr (8 f): peor 4.8 cm en RightToeBase f1 · LeftToeBase 4.8 RightToeBase 4.8 · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Derrota (24 f): peor 1.0 cm en Oreja.R f3 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Despertar (45 f): peor 0.8 cm en Oreja.R f41 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Dormir (60 f): peor 0.5 cm en Oreja.R f26 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Empujar (16 f): peor 0.2 cm en Bufanda4 f7 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Esquiva (11 f): peor 0.6 cm en Oreja.R f5 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] EsquivaAtras (11 f): peor 0.6 cm en Oreja.R f8 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Frenada (9 f): peor 0.5 cm en Oreja.L f8 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Giro (7 f): peor 0.5 cm en Oreja.L f5 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Impacto (9 f): peor 0.8 cm en Oreja.R f3 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Reposo (60 f): peor 0.8 cm en Oreja.L f25 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Resonar (18 f): peor 0.8 cm en Oreja.R f11 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Subir (14 f): peor 0.7 cm en Oreja.R f6 · · Tail3 0.0°, Bufanda3 0.0° de diferencia
+[curvas: cola 50, bufanda 40, otros huesos 60] Usar (15 f): peor 0.5 cm en Oreja.R f2 · · Tail3 0.0°, Bufanda3 0.0° de diferencia

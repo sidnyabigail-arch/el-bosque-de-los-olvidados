@@ -1,0 +1,26 @@
+--- a/ElBosque/Assets/_Project/Editor/GameAudioInstaller.cs
++++ b/ElBosque/Assets/_Project/Editor/GameAudioInstaller.cs
+@@ -167,8 +167,9 @@
+             if (key.StartsWith("amb_"))
+             {
+                 e.category = SoundCategory.Ambience;
+-                // El río y la rueda suenan desde un AmbientEmitter, que pone sus propias distancias.
+-                Set(key == SoundKeys.AmbRiver || key == SoundKeys.AmbMillWheel ? 0.8f : 0.55f, 3f, 30f, 0f, 2, 0f, 0f);
++                // El río, la rueda y el mecanismo suenan desde un AmbientEmitter, que pone sus propias distancias.
++                bool emitter = key == SoundKeys.AmbRiver || key == SoundKeys.AmbMillWheel || key == SoundKeys.AmbMechanismDry || key == SoundKeys.AmbMechanismWater;
++                Set(emitter ? 0.8f : 0.55f, 3f, 30f, 0f, 2, 0f, 0f);
+                 return e;
+             }
+             if (key.StartsWith("ui_") || key.StartsWith("cuaderno_") || key == SoundKeys.EvidenceNoted)
+@@ -192,6 +193,11 @@
+             if (key == SoundKeys.BellRing) Set(0.85f, 6f, 50f, 0.2f, 2, 0f, 0f);
+             else if (key == SoundKeys.BellAnswer) Set(0.85f, 8f, 60f, 0.3f, 2, 0f, 0f);
+             else if (key == SoundKeys.BellNoAnswer) Set(0.75f, 6f, 40f, 0.3f, 1, 0.01f, 0.03f);
++            // Cada símbolo tiene su nota: ni tono al azar ni enfriamiento (la campanilla puede pedir la misma dos veces seguidas).
++            else if (key.StartsWith("simbolo_")) Set(0.75f, 4f, 30f, 0f, 4, 0f, 0.02f);
++            else if (key == SoundKeys.KnockAbove) Set(0.9f, 6f, 40f, 1f, 1, 0f, 0.03f);
++            else if (key == SoundKeys.MemoryWindow || key == SoundKeys.SupportArmed) Set(0.8f, 5f, 35f, 0.5f, 1, 0f, 0f);
++            else if (key == SoundKeys.HitDeflected) Set(0.75f, 4f, 30f, 0.1f, 2, 0.05f);
+             // Los pasos llevan su propio volumen por llamada; sin enfriamiento (al aterrizar suenan dos juntos).
+             else if (key.StartsWith("paso_")) Set(0.6f, 3f, 20f, 0f, 4, 0.06f, 0.15f);
+             else if (key == SoundKeys.CatHurt) Set(0.85f, 4f, 30f, 0.2f, 1);

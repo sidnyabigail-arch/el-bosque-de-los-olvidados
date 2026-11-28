@@ -1,0 +1,12 @@
+--- a/ElBosque/Assets/_Project/Scripts/DevTools/P06SelfTest.cs
++++ b/ElBosque/Assets/_Project/Scripts/DevTools/P06SelfTest.cs
+@@ -160,7 +160,8 @@
+             yield return WaitFor(() => encounter.Current == EncounterController.State.Active, 4f);
+             foreach (Corteza corteza in GameObject.Find("Cortezas de la noche").GetComponentsInChildren<Corteza>())
+             {
+-                for (int i = 0; i < 3; i++)
++                // Hasta vencerla: aguanta Corteza.Hits (5 desde el 2026-11-26), no 3.
++                for (int i = 0; i < 4 * Corteza.Hits && corteza.Health.IsAlive; i++)
+                 {
+                     corteza.Health.TakeHit(new Hit { Amount = 1 });
+                     yield return Wait(0.2f);

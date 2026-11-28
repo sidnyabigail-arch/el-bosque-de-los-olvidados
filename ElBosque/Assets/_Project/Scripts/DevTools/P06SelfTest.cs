@@ -135,6 +135,8 @@ namespace ElBosque.DevTools
                 catHealth.TakeHit(new Hit { Amount = 1 });
                 yield return Wait(0.65f);
             }
+            // La derrota se ve caer y se funde a negro antes de recolocar (CatMoves.Defeat).
+            yield return WaitFor(() => encounter.Retries > 0, 3f);
             yield return Frames(3);
             Expect(encounter.Retries == 1 && lockPoint.WasRead && NightSequence.Current == NightSequence.Step.Fight && !runner.IsRunning,
                 "Morir en el combate no repite la inspección ni el diálogo");
@@ -158,7 +160,8 @@ namespace ElBosque.DevTools
             yield return WaitFor(() => encounter.Current == EncounterController.State.Active, 4f);
             foreach (Corteza corteza in GameObject.Find("Cortezas de la noche").GetComponentsInChildren<Corteza>())
             {
-                for (int i = 0; i < 3; i++)
+                // Hasta vencerla: aguanta Corteza.Hits (5 desde el 2026-11-26), no 3.
+                for (int i = 0; i < 4 * Corteza.Hits && corteza.Health.IsAlive; i++)
                 {
                     corteza.Health.TakeHit(new Hit { Amount = 1 });
                     yield return Wait(0.2f);

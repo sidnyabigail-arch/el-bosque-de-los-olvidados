@@ -1,0 +1,127 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
+@@ -31,6 +31,9 @@
+             public int dropAt = -1;
+             [Tooltip("Marca que se activa al llegar al final del tramo.")]
+             public string arrivedFlag;
++            [Tooltip("Guía (con «guideKey»): en estos puntos (índices) se para, se vuelve hacia el gato y lo llama, y sigue cuando "
++                + "el gato se acerca o pasa «guideWait».")]
++            public int[] waitAt = new int[0];
+         }
+ 
+         [SerializeField] Leg[] legs = new Leg[0];
+@@ -48,6 +51,16 @@
+         [Tooltip("Hito en que se lo devuelven: vuelve a llevarlo.")]
+         [SerializeField] string returnedKey;
+ 
++        [Header("Guía")]
++        [Tooltip("Solo guía (espera en los puntos «waitAt» de cada tramo) desde este hito; sin él va de un tirón.")]
++        [SerializeField] string guideKey;
++        [Tooltip("Sigue cuando el gato está a menos de esto.")]
++        [SerializeField] float guideRadius = 4f;
++        [Tooltip("Lo que espera como mucho en cada punto: después sigue solo, así nunca se queda bloqueado si el gato se va.")]
++        [SerializeField] float guideWait = 12f;
++        [Tooltip("Lo que dura su gesto de llamar al pararse (habla).")]
++        [SerializeField] float callSeconds = 1.3f;
++
+         [Header("Paso")]
+         [Tooltip("Altura de los saltitos al caminar.")]
+         [SerializeField] float hop = 0.05f;
+@@ -67,6 +80,7 @@
+         Vector3 restPosition;
+         Quaternion restRotation;
+         float fallTime = -1f;
++        float waiting = -1f;
+         Vector3 fallFrom;
+         Quaternion fallRotation;
+ 
+@@ -89,6 +103,16 @@
+             targetYaw = transform.eulerAngles.y;
+         }
+ 
++        /// <summary>
++        /// Al volver a activarse tras un corto que lo movió (Cutscene lo apaga mientras dura) sigue desde donde está, y lo
++        /// que se le cayó en él ya no lo lleva.
++        /// </summary>
++        void OnEnable()
++        {
++            feet = transform.position;
++            if (!string.IsNullOrEmpty(droppedFlag) && GameState.Reached(droppedFlag)) hasDropped = true;
++        }
++
+         void Start()
+         {
+             // Lo ya ocurrido (al cargar una partida) no se vuelve a caminar: aparece al final del último tramo.
+@@ -140,7 +164,7 @@
+                 return;
+             }
+             Walk();
+-            IsMoving = walking;
++            IsMoving = walking && waiting < 0f;
+         }
+ 
+         bool Ready(Leg leg) => (!leg.waitForControl || input == null || input.IsGameplay) && AnyReached(leg);
+@@ -161,9 +185,20 @@
+             if (!walking) Arrive();
+         }
+ 
++        bool Guiding => !string.IsNullOrEmpty(guideKey) && GameState.Reached(guideKey);
++
+         void Walk()
+         {
+             Leg leg = legs[current];
++            if (waiting >= 0f)
++            {
++                if (!UpdateWait()) return;
++                if (point >= leg.points.Length)
++                {
++                    Arrive();
++                    return;
++                }
++            }
+             // Si el tramo siguiente ya toca, se da prisa.
+             float speed = leg.speed;
+             if (current + 1 < legs.Length && AnyReached(legs[current + 1])) speed = Mathf.Max(speed, legs[current + 1].speed);
+@@ -177,7 +212,14 @@
+             {
+                 feet = target;
+                 if (point == leg.dropAt) Drop(instant: false);
++                int reached = point;
+                 point++;
++                if (Guiding && leg.waitAt != null && System.Array.IndexOf(leg.waitAt, reached) >= 0)
++                {
++                    waiting = 0f;
++                    transform.position = feet;
++                    return;
++                }
+                 if (point >= leg.points.Length)
+                 {
+                     Arrive();
+@@ -194,6 +236,27 @@
+             transform.position = feet + Vector3.up * (Mathf.Abs(Mathf.Sin(hopTime * Mathf.PI)) * hop);
+         }
+ 
++        /// <summary>
++        /// Parado en un punto de guía: mira al gato, lo llama un momento y sigue cuando se acerca (siempre tras medio segundo,
++        /// el vistazo atrás) o cuando ya ha esperado bastante. Devuelve true cuando sigue.
++        /// </summary>
++        bool UpdateWait()
++        {
++            waiting += Time.deltaTime;
++            Transform cat = input != null ? input.transform : null;
++            if (cat != null)
++            {
++                Vector3 toCat = Vector3.ProjectOnPlane(cat.position - feet, Vector3.up);
++                if (toCat.sqrMagnitude > 0.01f) Turn(Mathf.Atan2(toCat.x, toCat.z) * Mathf.Rad2Deg);
++            }
++            bool near = cat == null || Vector3.ProjectOnPlane(cat.position - feet, Vector3.up).magnitude <= guideRadius;
++            if (animator != null) animator.SetTalking(!near && waiting < callSeconds);
++            if (waiting < 0.5f || (!near && waiting < guideWait)) return false;
++            waiting = -1f;
++            if (animator != null) animator.SetTalking(false);
++            return true;
++        }
++
+         void Arrive()
+         {
+             Leg leg = legs[current];

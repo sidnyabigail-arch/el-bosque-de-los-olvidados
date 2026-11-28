@@ -1,0 +1,11 @@
+clave CortezaDerrota capas 3 duración 5.30 s pico 0.000 s
+  capa Sello (informa) máx 1
+  capa Placas (adorna) máx 11
+  capa Polvo (adorna) máx 10
+0 ms: 1 partículas en 1 capas · reducido 1
+300 ms: 1 partículas en 1 capas · reducido 1
+700 ms: 1 partículas en 1 capas · reducido 1
+1000 ms: 6 partículas en 2 capas · reducido 0
+1400 ms: 9 partículas en 2 capas · reducido 0
+2100 ms: 6 partículas en 2 capas · reducido 0
+4400 ms: 4 partículas en 1 capas · reducido 0

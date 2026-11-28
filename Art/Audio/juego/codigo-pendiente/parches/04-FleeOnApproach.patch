@@ -1,0 +1,15 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/FleeOnApproach.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/FleeOnApproach.cs
+@@ -1,3 +1,4 @@
++using ElBosque.Audio;
+ using ElBosque.Player;
+ using UnityEngine;
+ 
+@@ -44,6 +45,7 @@
+                 transform.rotation = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.z));
+                 fleeing = 0f;
+                 Pose(true);
++                if (climb > 0f) GameAudio.PlayAt(SoundKeys.BirdsFlee, transform.position);
+                 return;
+             }
+ 

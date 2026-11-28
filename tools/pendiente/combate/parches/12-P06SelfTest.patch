@@ -1,0 +1,11 @@
+--- a/ElBosque/Assets/_Project/Scripts/DevTools/P06SelfTest.cs
++++ b/ElBosque/Assets/_Project/Scripts/DevTools/P06SelfTest.cs
+@@ -135,6 +135,8 @@
+                 catHealth.TakeHit(new Hit { Amount = 1 });
+                 yield return Wait(0.65f);
+             }
++            // La derrota se ve caer y se funde a negro antes de recolocar (CatMoves.Defeat).
++            yield return WaitFor(() => encounter.Retries > 0, 3f);
+             yield return Frames(3);
+             Expect(encounter.Retries == 1 && lockPoint.WasRead && NightSequence.Current == NightSequence.Step.Fight && !runner.IsRunning,
+                 "Morir en el combate no repite la inspección ni el diálogo");

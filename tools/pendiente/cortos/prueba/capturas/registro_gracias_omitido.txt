@@ -1,0 +1,18 @@
+s2_0000 | pip -0.72 0.00 -12.02 y335 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.76 fov 40 | cine True | t 46.41 fps 35
+s2_0026 | pip -0.72 0.00 -12.02 y72 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.75 fov 40 | cine True | t 46.91 fps 55
+s2_0055 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.75 fov 40 | cine True | t 47.44 fps 9
+s2_0076 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.74 fov 40 | cine True | t 47.88 fps 69
+s2_0100 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.73 fov 40 | cine True | t 48.35 fps 60
+s2_0125 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.71 fov 40 | cine True | t 48.84 fps 99
+s2_0151 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.70 fov 40 | cine True | t 49.33 fps 30
+s2_0176 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.69 fov 40 | cine True | t 49.81 fps 81
+s2_0200 | pip -0.72 0.00 -12.02 y88 clip - bucle Reposo lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam -0.25 0.64 -13.69 fov 40 | cine True | t 50.28 fps 101
+s2_0225 | pip -0.72 0.00 -12.02 y88 clip - bucle Hablar lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam 0.56 0.62 -12.48 fov 33 | cine True | t 50.81 fps 8
+s2_0251 | pip -0.72 0.00 -12.02 y88 clip - bucle Hablar lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam 0.56 0.62 -12.48 fov 33 | cine True | t 51.30 fps 35
+s2_0275 | pip -0.72 0.00 -12.02 y88 clip - bucle Hablar lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam 0.56 0.62 -12.48 fov 33 | cine True | t 51.77 fps 67
+s2_0306 | pip -0.72 0.00 -12.02 y88 clip - bucle Hablar lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam 0.55 0.62 -12.48 fov 33 | cine True | t 52.40 fps 7
+s2_0326 | pip -0.72 0.00 -12.02 y88 clip - bucle Hablar lleva | carrete oculto | gato 0.12 0.02 -12.00 y268 Cinematic | cam 0.55 0.62 -12.48 fov 33 | cine True sin omitir | t 52.84 fps 64
+s2_fin0 | pip -1.22 0.00 -9.20 y344 clip - bucle CorrerCarrete lleva | carrete oculto | gato 0.12 0.02 -12.00 y333 Exploration | cam -23.04 23.41 -35.17 orto | cine False | t 53.78 fps 98
+s2_fin1 | pip -1.48 0.00 -8.31 y344 clip - bucle CorrerCarrete lleva | carrete oculto | gato 0.12 0.02 -12.00 y333 Exploration | cam -23.04 23.41 -35.17 orto | cine False | t 54.44 fps 66
+s2_fin2 | pip -1.87 0.00 -6.96 y344 clip - bucle CorrerCarrete lleva | carrete oculto | gato 0.12 0.02 -12.00 y333 Exploration | cam -23.04 23.41 -35.17 orto | cine False | t 55.45 fps 153
+s2_fin3 | pip -2.37 0.00 -5.27 y344 clip - bucle CorrerCarrete lleva | carrete oculto | gato 0.12 0.02 -12.00 y333 Exploration | cam -23.04 23.41 -35.17 orto | cine False | t 56.71 fps 105

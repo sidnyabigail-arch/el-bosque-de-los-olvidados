@@ -1,0 +1,28 @@
+--- a/ElBosque/Assets/_Project/Scripts/UI/AnchorChoiceView.cs
++++ b/ElBosque/Assets/_Project/Scripts/UI/AnchorChoiceView.cs
+@@ -1,3 +1,4 @@
++using ElBosque.Audio;
+ using ElBosque.Player;
+ using ElBosque.Resonance;
+ using UnityEngine;
+@@ -76,12 +77,18 @@
+         void Update()
+         {
+             if (!IsOpen) return;
+-            if (input.CancelPressedThisFrame) Close();
++            if (input.CancelPressedThisFrame)
++            {
++                GameAudio.Play(SoundKeys.UiCancel);
++                Close();
++            }
+             else if (input.ConfirmPressedThisFrame && site.RequirementsMet)
+             {
+-                site.Activate();
++                // La red acepta el soporte: la misma respuesta que en la caja de testigos y el molino (§14.3, §14.4).
++                if (site.Activate()) GameAudio.PlayAt(SoundKeys.BellAnswer, site.transform.position);
+                 Close();
+             }
++            else if (input.ConfirmPressedThisFrame) GameAudio.Play(SoundKeys.UiBlocked);
+         }
+ 
+         void Close()

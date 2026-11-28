@@ -1,0 +1,693 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db5f0cbd851174e408329fa9d0baf8e2, type: 3}
+  m_Name: BancoSonidos
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.SoundBank
+  entries:
+  - key: amb_aldea
+    clips:
+    - {fileID: 8300000, guid: c65d3e6d1a4d6cdf9ba616c7eda68770, type: 3}
+    category: 1
+    volume: 0.55
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_bosque_dia
+    clips:
+    - {fileID: 8300000, guid: 6855aa77e6616df1b8529e6ae7dcb9be, type: 3}
+    category: 1
+    volume: 0.55
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_bosque_noche
+    clips:
+    - {fileID: 8300000, guid: c17ec4d51f3f87203b99c3dca0f9826d, type: 3}
+    category: 1
+    volume: 0.55
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_grillos
+    clips:
+    - {fileID: 8300000, guid: 113a28b00734a8cebadccca067cfed8c, type: 3}
+    category: 1
+    volume: 0.55
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_molino
+    clips:
+    - {fileID: 8300000, guid: 7e2e58c1351e67924b9783530d2fb771, type: 3}
+    category: 1
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_rio
+    clips:
+    - {fileID: 8300000, guid: da5687c4b43d8ee23b889fc67035fba0, type: 3}
+    category: 1
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: amb_viento
+    clips:
+    - {fileID: 8300000, guid: 0f5eae81a896b7d628f1cb3891157d53, type: 3}
+    category: 1
+    volume: 0.55
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 30
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: ave_alarma
+    clips:
+    - {fileID: 8300000, guid: 2c817ae4c4310897b99c93949960e042, type: 3}
+    - {fileID: 8300000, guid: 2b00b60b3e12a20a49b8d0ad4eeb4654, type: 3}
+    - {fileID: 8300000, guid: 999a9b09fdb6e2de8bf2afbe2f6d44fc, type: 3}
+    category: 0
+    volume: 0.55
+    volumeJitter: 0.1
+    pitchJitter: 0.05
+    minDistance: 2
+    maxDistance: 14
+    cooldown: 2.5
+    maxVoices: 1
+    linearRolloff: 1
+  - key: ave_frase
+    clips:
+    - {fileID: 8300000, guid: 8bf01b6cd8751cceea218366944617bc, type: 3}
+    - {fileID: 8300000, guid: 2e4839b2029514777a5d821a09121516, type: 3}
+    - {fileID: 8300000, guid: 9461ef559353e59fd83f966ab88e4f64, type: 3}
+    - {fileID: 8300000, guid: 934994b2315fcf2528a9c4be934d1522, type: 3}
+    - {fileID: 8300000, guid: e62d6565b34f47cc49999e2b2f69e892, type: 3}
+    - {fileID: 8300000, guid: c0e0eabd76370cc729923b0a5b874857, type: 3}
+    - {fileID: 8300000, guid: be127b5bdc4060bccafd2cfd94e42841, type: 3}
+    - {fileID: 8300000, guid: 78aef298ccda527e0a310639a8155faf, type: 3}
+    - {fileID: 8300000, guid: 1eb1613d259c76b708bd43f4b554de63, type: 3}
+    - {fileID: 8300000, guid: 21ebd0327cc16c4ca98ef8e860ea2693, type: 3}
+    category: 1
+    volume: 0.4
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 6
+    maxDistance: 40
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: aves_aleteo
+    clips:
+    - {fileID: 8300000, guid: 3a22e8dbfc5236bfc8efc8dd06d95fd2, type: 3}
+    - {fileID: 8300000, guid: 998c7fbc5b44f6137a9834e2c1a299bf, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.12
+    pitchJitter: 0.08
+    minDistance: 2
+    maxDistance: 14
+    cooldown: 2.5
+    maxVoices: 1
+    linearRolloff: 1
+  - key: campanilla_respuesta
+    clips:
+    - {fileID: 8300000, guid: 5c2528cd1733a398b9831b2493bd813b, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 8
+    maxDistance: 60
+    cooldown: 0.3
+    maxVoices: 2
+    linearRolloff: 0
+  - key: campanilla_sin_respuesta
+    clips:
+    - {fileID: 8300000, guid: d620aa3f9c52c40b49565c417fc9f93b, type: 3}
+    category: 0
+    volume: 0.75
+    volumeJitter: 0.03
+    pitchJitter: 0.01
+    minDistance: 6
+    maxDistance: 40
+    cooldown: 0.3
+    maxVoices: 1
+    linearRolloff: 0
+  - key: campanilla_toque
+    clips:
+    - {fileID: 8300000, guid: 4ca7130466007612990bd0095cdb8e0a, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 6
+    maxDistance: 50
+    cooldown: 0.2
+    maxVoices: 2
+    linearRolloff: 0
+  - key: casa_se_pliega
+    clips:
+    - {fileID: 8300000, guid: a3999b630e68b25228ba2c13ea9f707a, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 70
+    cooldown: 1
+    maxVoices: 1
+    linearRolloff: 0
+  - key: cerradura_abre
+    clips:
+    - {fileID: 8300000, guid: 514d0aa7145a44da7974055d4706e705, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: colocar
+    clips:
+    - {fileID: 8300000, guid: 1b0f663e2e61baca49b16dc9e839c2e2, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: corteza_aturdida
+    clips:
+    - {fileID: 8300000, guid: 3404a4b401f1e6f6aa039e90c14a662f, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_aviso
+    clips:
+    - {fileID: 8300000, guid: c6fce127bd687fca6b806696c77dd4ec, type: 3}
+    category: 0
+    volume: 0.7
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_cae
+    clips:
+    - {fileID: 8300000, guid: c0e766f02dfac19119349c0a3e7aeb27, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_emerge
+    clips:
+    - {fileID: 8300000, guid: 5b91efe52f0fa4b588560a210e69d1b8, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_golpe
+    clips:
+    - {fileID: 8300000, guid: 05b062924455f590cb05fa0004e745af, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_recibe
+    clips:
+    - {fileID: 8300000, guid: cf42422bb96964ae6a9835e0293ce9e5, type: 3}
+    - {fileID: 8300000, guid: cdfee1c88f60aca9e8887b252856b618, type: 3}
+    - {fileID: 8300000, guid: 2a1eebf7767b3d64d9bf66ba017e0c6d, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: cuaderno_abrir
+    clips:
+    - {fileID: 8300000, guid: 1f6d97ed0726e5c65bab0dfd91e3920b, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: cuaderno_cerrar
+    clips:
+    - {fileID: 8300000, guid: 6afacb90923633183bded616f4d178a9, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: cuaderno_hoja
+    clips:
+    - {fileID: 8300000, guid: f17d8214557e4fe748fbcc926963a74d, type: 3}
+    - {fileID: 8300000, guid: 45a2803157c6dff53aa4edb8e1377920, type: 3}
+    - {fileID: 8300000, guid: ed78b489a3f50fbe3b39d6a419de5324, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: dial_clic
+    clips:
+    - {fileID: 8300000, guid: 7df38f54c28daf427ab6317acbda008c, type: 3}
+    - {fileID: 8300000, guid: 620c575c79e91c2ffa3c69b1da5e3646, type: 3}
+    - {fileID: 8300000, guid: 39ed178ad7ff02d7694913dfd097c7e1, type: 3}
+    category: 0
+    volume: 0.7
+    volumeJitter: 0.08
+    pitchJitter: 0.03
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0.05
+    maxVoices: 2
+    linearRolloff: 0
+  - key: empujar
+    clips:
+    - {fileID: 8300000, guid: dec0994c3a58142a4a33788877971821, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 3
+    maxDistance: 25
+    cooldown: 0
+    maxVoices: 2
+    linearRolloff: 0
+  - key: empujar_tope
+    clips:
+    - {fileID: 8300000, guid: 0f3bcd8e9454f0733814bdeb23cce4bd, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: evidencia_anotada
+    clips:
+    - {fileID: 8300000, guid: 9df14b9e0ede48f229202b73c278d83e, type: 3}
+    category: 2
+    volume: 0.6
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.5
+    maxVoices: 1
+    linearRolloff: 0
+  - key: gallina_cacareo
+    clips:
+    - {fileID: 8300000, guid: fe299f540215158dc9c47232892b42bb, type: 3}
+    - {fileID: 8300000, guid: 484b72c9d798e02fa849b896719ae3fc, type: 3}
+    - {fileID: 8300000, guid: 145a84beed14269b7b158a301d545083, type: 3}
+    - {fileID: 8300000, guid: 19a846478ca68cc7fbc341c56061bf1a, type: 3}
+    - {fileID: 8300000, guid: 1941c679977ac3e54a05769530a15713, type: 3}
+    - {fileID: 8300000, guid: 05ef74b3092dba2ddaafb22c72e0f488, type: 3}
+    category: 0
+    volume: 0.7
+    volumeJitter: 0.12
+    pitchJitter: 0.06
+    minDistance: 1.5
+    maxDistance: 9
+    cooldown: 0.15
+    maxVoices: 2
+    linearRolloff: 1
+  - key: gato_dano
+    clips:
+    - {fileID: 8300000, guid: d298bb8a4554aa16aa870823610ac85f, type: 3}
+    - {fileID: 8300000, guid: 9067a3b8e227d1538b61a6ecf918d5f9, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.2
+    maxVoices: 1
+    linearRolloff: 0
+  - key: gato_esquiva
+    clips:
+    - {fileID: 8300000, guid: 5eb44e3156949d6e598834645fe0eef9, type: 3}
+    category: 0
+    volume: 0.65
+    volumeJitter: 0.08
+    pitchJitter: 0.07
+    minDistance: 3
+    maxDistance: 25
+    cooldown: 0.04
+    maxVoices: 3
+    linearRolloff: 0
+  - key: gato_impulso
+    clips:
+    - {fileID: 8300000, guid: c1f62bff4ee7e6cfaaf5b5d320da31c3, type: 3}
+    category: 0
+    volume: 0.65
+    volumeJitter: 0.08
+    pitchJitter: 0.07
+    minDistance: 3
+    maxDistance: 25
+    cooldown: 0.04
+    maxVoices: 3
+    linearRolloff: 0
+  - key: gato_zarpazo
+    clips:
+    - {fileID: 8300000, guid: 101349d4449f000eaa2e03c4e0c008b5, type: 3}
+    - {fileID: 8300000, guid: 0e776d3e6be928bafa6eb291bf54e6ba, type: 3}
+    - {fileID: 8300000, guid: 31ad79b29bb67b2eaa44a01cfa2c8b76, type: 3}
+    category: 0
+    volume: 0.65
+    volumeJitter: 0.08
+    pitchJitter: 0.07
+    minDistance: 3
+    maxDistance: 25
+    cooldown: 0.04
+    maxVoices: 3
+    linearRolloff: 0
+  - key: golpe_acierta
+    clips:
+    - {fileID: 8300000, guid: a977ba37f4021b35998f626099c86ef4, type: 3}
+    - {fileID: 8300000, guid: b9c77b72a701ab7e098b8d5f1c9d5d3f, type: 3}
+    - {fileID: 8300000, guid: da96c61e2b2fd92d6b3d0467369becff, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: golpes_puerta
+    clips:
+    - {fileID: 8300000, guid: b0ac036fb5e5d8b609f99c3a469901db, type: 3}
+    - {fileID: 8300000, guid: 7211bbf5796db1ea7a0174ef26d7966a, type: 3}
+    category: 0
+    volume: 0.9
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 12
+    maxDistance: 90
+    cooldown: 0.5
+    maxVoices: 1
+    linearRolloff: 0
+  - key: objeto_rompe
+    clips:
+    - {fileID: 8300000, guid: 96bae72c77c9df44998b57382074b13a, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: palanca
+    clips:
+    - {fileID: 8300000, guid: 2d731ce7161670a9c986cdf026212fe1, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: paso_madera
+    clips:
+    - {fileID: 8300000, guid: 72095f5ad42658506b5aa82e6e957601, type: 3}
+    - {fileID: 8300000, guid: b89782ee35868883bb61d1d653dcc56e, type: 3}
+    - {fileID: 8300000, guid: d76bcf76a2457e696a39a732e811f322, type: 3}
+    - {fileID: 8300000, guid: 763c7ad4bd083349385e5f43d14a0e61, type: 3}
+    - {fileID: 8300000, guid: 5f965f7beff865cfc855394da1521fbf, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0
+    maxVoices: 4
+    linearRolloff: 0
+  - key: paso_piedra
+    clips:
+    - {fileID: 8300000, guid: 90891ebed4e425fbba4186bb19d221df, type: 3}
+    - {fileID: 8300000, guid: 84c9b96658df963478363d69eecb29c5, type: 3}
+    - {fileID: 8300000, guid: 3ef1a8fb50388b91c809abcd2fc05bdb, type: 3}
+    - {fileID: 8300000, guid: e56813f1cf51dd0e58727953f366a0fd, type: 3}
+    - {fileID: 8300000, guid: 4201eaf74540ffbc7921c4d0d923cbe2, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0
+    maxVoices: 4
+    linearRolloff: 0
+  - key: paso_tierra
+    clips:
+    - {fileID: 8300000, guid: ed63343cb342a3196a038ee99e12feaa, type: 3}
+    - {fileID: 8300000, guid: 89581d012ac4e274fb57d8a7df81f6b9, type: 3}
+    - {fileID: 8300000, guid: a985112f8dad831f7a4aef9ac07154af, type: 3}
+    - {fileID: 8300000, guid: 0ce4e45d408029a3e96a9e6aa70579a6, type: 3}
+    - {fileID: 8300000, guid: 4c346bca1e76e312e9ca22a76b7efa13, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0
+    maxVoices: 4
+    linearRolloff: 0
+  - key: puerta_abrir
+    clips:
+    - {fileID: 8300000, guid: 33e8c78904cfb3e17b738f2be69e37ed, type: 3}
+    - {fileID: 8300000, guid: 29a89866562b56067a2fa8d3c8c6922c, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: puerta_cerrar
+    clips:
+    - {fileID: 8300000, guid: cf320fe0628a4d530a69b514441efeef, type: 3}
+    - {fileID: 8300000, guid: 80cdb040e76f3e476aff9c6af214b9f6, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: recoger
+    clips:
+    - {fileID: 8300000, guid: 43b8e0ec1289a9010ab3073515adab67, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: reparar
+    clips:
+    - {fileID: 8300000, guid: e01db66168d1a08c4b50eb19d3d3fb60, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: ui_avanzar
+    clips:
+    - {fileID: 8300000, guid: d513c2865ceec6e2da73ac5979068bc1, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: ui_bloqueado
+    clips:
+    - {fileID: 8300000, guid: b389a05c6db54a58e9919079d6091215, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.25
+    maxVoices: 2
+    linearRolloff: 0
+  - key: ui_cancelar
+    clips:
+    - {fileID: 8300000, guid: 3dcd88a9b8e0be6289d0358a6a5df5a1, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: ui_confirmar
+    clips:
+    - {fileID: 8300000, guid: 36c6ff77713242d769b5e07c2a314eee, type: 3}
+    category: 2
+    volume: 0.5
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: ui_mover
+    clips:
+    - {fileID: 8300000, guid: 35873462c8ffe74a8b34c13480f4bfb1, type: 3}
+    category: 2
+    volume: 0.35
+    volumeJitter: 0.05
+    pitchJitter: 0.02
+    minDistance: 1
+    maxDistance: 2
+    cooldown: 0.03
+    maxVoices: 2
+    linearRolloff: 0
+  - key: verja_baja
+    clips:
+    - {fileID: 8300000, guid: 0080420ba77619fae9a607c2db888728, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 6
+    maxDistance: 40
+    cooldown: 0.2
+    maxVoices: 1
+    linearRolloff: 0
+  sceneAmbience:
+  - scene: Valdara
+    day: amb_bosque_dia
+    night: amb_bosque_noche
+    dawn: 
+    volume: 1
+  - scene: Sandbox
+    day: amb_bosque_dia
+    night: amb_bosque_noche
+    dawn: 
+    volume: 1
+  - scene: JardinUltimo
+    day: amb_bosque_dia
+    night: amb_bosque_noche
+    dawn: 
+    volume: 0.7
+  - scene: AldeaSumergida
+    day: amb_viento
+    night: amb_bosque_noche
+    dawn: 
+    volume: 0.8
+  autoRig: 1
+  ambienceFadeSeconds: 2.5

@@ -1,0 +1,31 @@
+10:23:07 [recorrido2] espero el cerrojo
+10:23:07 [recorrido2] cerrojo tomado; tope 280 s
+10:23:09 [recorrido2] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:23:10 [recorrido2] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:23:11 [recorrido2] entro en Play
+10:23:16 [recorrido2] en Play; creado
+10:23:19 [recorrido2] gato al empezar: -0.23 -0.35 -20.70 en suelo
+10:23:30 [recorrido2] delante_del_refugio: ATASCADO a 2.88 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:23:37 [recorrido2] junto_a_la_ruina: ATASCADO a 6.43 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:23:45 [recorrido2] tramo_bajo: ATASCADO a 10.58 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:23:52 [recorrido2] tramo_bajo_curva: ATASCADO a 10.17 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:23:59 [recorrido2] pie_de_la_escalera: ATASCADO a 9.82 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:06 [recorrido2] cabeza_de_la_escalera: ATASCADO a 8.50 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:14 [recorrido2] sendero_curva_baja: ATASCADO a 7.60 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:21 [recorrido2] sendero_curva_media: ATASCADO a 5.54 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:28 [recorrido2] sendero_curva_alta: ATASCADO a 10.18 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:35 [recorrido2] punta_del_sendero: ATASCADO a 13.92 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:43 [recorrido2] vuelta_a_la_escalera: ATASCADO a 8.40 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:51 [recorrido2] bajando_la_escalera: ATASCADO a 10.09 m; y mínima -0.38; parado como mucho 4.0 s; en (4.0, -0.38, -10.2) · ocultas: ninguna
+10:24:59 [recorrido2] bucle del Editor 74 fotogramas/s (388 en 5.2 s); cámara de juego 4.0 ms por imagen a 1600×900
+10:25:00 [recorrido2] errores de consola:       1 "consoleErrors":0 
+10:25:01 [recorrido2] avisos más repetidos: 
+10:25:01 [recorrido2] pasos acabados (salida 0)
+10:25:01 [recorrido2] cierre
+10:25:10 [recorrido2]   Play: False
+10:25:12 [recorrido2]   mandos quitados: 1
+10:25:12 [recorrido2]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:25:18 [recorrido2]   claves: ninguna clave nueva 
+10:25:18 [recorrido2]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:25:20 [recorrido2]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:25:20 [recorrido2] cerrojo soltado (133 s)

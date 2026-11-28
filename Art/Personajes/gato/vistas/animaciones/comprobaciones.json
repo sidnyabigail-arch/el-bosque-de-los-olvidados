@@ -1,0 +1,1762 @@
+{
+ "Reposo": {
+  "dibujos": 60,
+  "bucle": true,
+  "segundos": 2.0,
+  "contacto": null,
+  "marcas": {
+   "tic de oreja": 45
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 61,
+    "planta_mm": [
+     -0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 61,
+    "planta_mm": [
+     0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.0,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.01,
+    "salto_vel_max_resto_mm_f": 0.05
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.01
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.01,
+    "salto_vel_max_resto_mm_f": 0.01
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.01,
+    "salto_vel_max_resto_mm_f": 8.85
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   }
+  },
+  "bajo_suelo_zona": "LeftFoot (f14)",
+  "estiradas_x2": 0,
+  "estiradas_donde": {},
+  "estiron_max": 1.96,
+  "estiron_max_f": 55,
+  "estiron_max_zona": "cabo",
+  "encogidas_x05": 19,
+  "encogidas_donde": {
+   "RightUpLeg": 6,
+   "LeftLeg": 5,
+   "LeftUpLeg": 5,
+   "RightLeg": 3
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {},
+  "giros_max_grados": {
+   "Campanita": 0.9,
+   "Bolso": 0.1,
+   "cabeza_total": 5.4
+  }
+ },
+ "Caminar": {
+  "dibujos": 8,
+  "bucle": true,
+  "segundos": 0.267,
+  "contacto": 0,
+  "marcas": {
+   "pisa izq.": 0,
+   "pisa der.": 4
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 5,
+    "planta_mm": [
+     -0.3,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 4,
+    "planta_mm": [
+     -0.3,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 1.71,
+  "recorrido_pie_m": 0.216,
+  "recorrido_pide_m": 0.293,
+  "velocidad_natural_m_s": 1.62,
+  "escala_en_juego": 1.36,
+  "resbala_en_juego": 0.054,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 39.28,
+    "salto_vel_max_resto_mm_f": 126.37
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 68.38,
+    "salto_vel_max_resto_mm_f": 110.64
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 24.49,
+    "salto_vel_max_resto_mm_f": 24.45
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 39.1,
+    "salto_vel_max_resto_mm_f": 57.21
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 55.68,
+    "salto_vel_max_resto_mm_f": 35.01
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 48.51,
+    "salto_vel_max_resto_mm_f": 47.66
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 47.66,
+    "salto_vel_max_resto_mm_f": 48.51
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 26.43,
+    "salto_vel_max_resto_mm_f": 31.13
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 20.9,
+    "salto_vel_max_resto_mm_f": 23.45
+   }
+  },
+  "bajo_suelo_zona": "LeftToeBase (f3)",
+  "estiradas_x2": 30,
+  "estiradas_donde": {
+   "RightUpLeg": 12,
+   "RightLeg": 5,
+   "LeftLeg": 5,
+   "LeftUpLeg": 5,
+   "Tail1": 1,
+   "cabo": 1,
+   "bolso": 1
+  },
+  "estiron_max": 2.69,
+  "estiron_max_f": 4,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 114,
+  "encogidas_donde": {
+   "RightLeg": 25,
+   "LeftLeg": 24,
+   "RightUpLeg": 21,
+   "LeftUpLeg": 17,
+   "Hips": 8,
+   "Bolso": 6
+  },
+  "bajo_suelo_mm": -0.3,
+  "atraviesa": {
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.8,
+    "f": 8,
+    "vertices_max": 1
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 23.4,
+    "f": 3,
+    "vertices_max": 3
+   },
+   "pierna.R en bolso": {
+    "max_mm": 21.9,
+    "f": 4,
+    "vertices_max": 7
+   },
+   "pierna.L en Hips": {
+    "max_mm": 13.3,
+    "f": 7,
+    "vertices_max": 1
+   },
+   "pierna.L en Spine": {
+    "max_mm": 3.1,
+    "f": 7,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 5.4,
+   "Bolso": 1.2,
+   "cabeza_total": 6.4
+  }
+ },
+ "Correr": {
+  "dibujos": 8,
+  "bucle": true,
+  "segundos": 0.267,
+  "contacto": 0,
+  "marcas": {
+   "pisa izq.": 0,
+   "pisa der.": 4
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 4,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 3,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 2.375,
+  "recorrido_pie_m": 0.231,
+  "recorrido_pide_m": 0.507,
+  "velocidad_natural_m_s": 1.73,
+  "escala_en_juego": 1.6,
+  "resbala_en_juego": 0.0,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 110.99,
+    "salto_vel_max_resto_mm_f": 150.58
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 55.72,
+    "salto_vel_max_resto_mm_f": 81.4
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 12.13,
+    "salto_vel_max_resto_mm_f": 33.91
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 67.58,
+    "salto_vel_max_resto_mm_f": 108.62
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 108.51,
+    "salto_vel_max_resto_mm_f": 67.56
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 18.84,
+    "salto_vel_max_resto_mm_f": 56.01
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 5.88,
+    "salto_vel_max_resto_mm_f": 56.01
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 18.14,
+    "salto_vel_max_resto_mm_f": 36.32
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 12.48,
+    "salto_vel_max_resto_mm_f": 34.26
+   }
+  },
+  "bajo_suelo_zona": "LeftToeBase (f2)",
+  "estiradas_x2": 85,
+  "estiradas_donde": {
+   "RightUpLeg": 17,
+   "RightLeg": 14,
+   "LeftLeg": 13,
+   "LeftUpLeg": 13,
+   "LeftToeBase": 8,
+   "RightToeBase": 8,
+   "cabo": 2,
+   "vuelta de la bufanda": 2,
+   "Tail1": 2,
+   "RightFoot": 1,
+   "Dedos.R": 1,
+   "RightForeArm": 1,
+   "Head": 1,
+   "LeftFoot": 1,
+   "bolso": 1
+  },
+  "estiron_max": 3.03,
+  "estiron_max_f": 2,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 223,
+  "encogidas_donde": {
+   "LeftLeg": 42,
+   "RightLeg": 39,
+   "RightUpLeg": 31,
+   "LeftUpLeg": 25,
+   "cabo": 11,
+   "RightArm": 8
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "pierna.R en Hips": {
+    "max_mm": 39.7,
+    "f": 1,
+    "vertices_max": 8
+   },
+   "pierna.L en Hips": {
+    "max_mm": 36.9,
+    "f": 5,
+    "vertices_max": 8
+   },
+   "pierna.R en Tail1": {
+    "max_mm": 32.3,
+    "f": 1,
+    "vertices_max": 2
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 31.5,
+    "f": 1,
+    "vertices_max": 7
+   },
+   "brazo.R en Spine1": {
+    "max_mm": 28.9,
+    "f": 7,
+    "vertices_max": 2
+   },
+   "cabo en Head": {
+    "max_mm": 26.7,
+    "f": 5,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 26.0,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 17.9,
+    "f": 3,
+    "vertices_max": 7
+   },
+   "brazo.R en bolso": {
+    "max_mm": 7.5,
+    "f": 7,
+    "vertices_max": 5
+   },
+   "pierna.L en Spine": {
+    "max_mm": 4.3,
+    "f": 6,
+    "vertices_max": 1
+   },
+   "cabo en RightHand": {
+    "max_mm": 1.4,
+    "f": 3,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.3,
+   "Bolso": 1.8,
+   "cabeza_total": 14.1
+  }
+ },
+ "Ataque": {
+  "dibujos": 12,
+  "bucle": false,
+  "segundos": 0.4,
+  "contacto": 3,
+  "marcas": {
+   "carga": 1,
+   "golpe": 3,
+   "fin activo": 5
+  },
+  "bajo_suelo_zona": "LeftFoot (f8)",
+  "estiradas_x2": 12,
+  "estiradas_donde": {
+   "cabo": 5,
+   "LeftUpLeg": 3,
+   "Dedos.R": 2,
+   "vuelta de la bufanda": 2
+  },
+  "estiron_max": 2.67,
+  "estiron_max_f": 3,
+  "estiron_max_zona": "vuelta de la bufanda",
+  "encogidas_x05": 130,
+  "encogidas_donde": {
+   "LeftUpLeg": 18,
+   "RightLeg": 18,
+   "LeftLeg": 18,
+   "RightUpLeg": 14,
+   "RightArm": 12,
+   "Spine1": 7
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 28.3,
+    "f": 1,
+    "vertices_max": 2
+   },
+   "brazo.R en Spine1": {
+    "max_mm": 20.2,
+    "f": 6,
+    "vertices_max": 1
+   },
+   "pierna.L en Hips": {
+    "max_mm": 7.2,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en RightForeArm": {
+    "max_mm": 1.4,
+    "f": 1,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.0,
+   "Bolso": 6.0,
+   "cabeza_total": 16.0
+  }
+ },
+ "Ataque2": {
+  "dibujos": 12,
+  "bucle": false,
+  "segundos": 0.4,
+  "contacto": 3,
+  "marcas": {
+   "carga": 1,
+   "golpe": 3,
+   "fin activo": 5
+  },
+  "bajo_suelo_zona": "LeftFoot (f5)",
+  "estiradas_x2": 16,
+  "estiradas_donde": {
+   "RightUpLeg": 5,
+   "LeftUpLeg": 3,
+   "Tail1": 2,
+   "Dedos.R": 2,
+   "bolso": 1,
+   "Spine1": 1,
+   "cabo": 1,
+   "Dedos.L": 1
+  },
+  "estiron_max": 2.76,
+  "estiron_max_f": 1,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 157,
+  "encogidas_donde": {
+   "RightUpLeg": 25,
+   "LeftLeg": 21,
+   "RightLeg": 18,
+   "LeftUpLeg": 16,
+   "RightArm": 11,
+   "Hips": 8
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 27.5,
+    "f": 2,
+    "vertices_max": 2
+   },
+   "brazo.L en Spine1": {
+    "max_mm": 25.1,
+    "f": 6,
+    "vertices_max": 4
+   },
+   "brazo.L en Spine": {
+    "max_mm": 23.0,
+    "f": 12,
+    "vertices_max": 1
+   },
+   "brazo.R en Spine1": {
+    "max_mm": 19.0,
+    "f": 0,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 17.5,
+    "f": 4,
+    "vertices_max": 4
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 12.4,
+    "f": 5,
+    "vertices_max": 1
+   },
+   "brazo.L en correa": {
+    "max_mm": 8.6,
+    "f": 4,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.0,
+   "Bolso": 6.0,
+   "cabeza_total": 16.0
+  }
+ },
+ "Ataque3": {
+  "dibujos": 20,
+  "bucle": false,
+  "segundos": 0.667,
+  "contacto": 6,
+  "marcas": {
+   "arriba": 4,
+   "golpe": 6,
+   "fin activo": 8,
+   "se incorpora": 16
+  },
+  "bajo_suelo_zona": "LeftToeBase (f1)",
+  "estiradas_x2": 38,
+  "estiradas_donde": {
+   "RightUpLeg": 9,
+   "RightLeg": 5,
+   "LeftLeg": 5,
+   "LeftUpLeg": 4,
+   "Head": 3,
+   "vuelta de la bufanda": 3,
+   "Tail1": 2,
+   "Dedos.R": 2,
+   "bolso": 1,
+   "Spine1": 1,
+   "campanita": 1,
+   "Dedos.L": 1,
+   "RightArm": 1
+  },
+  "estiron_max": 3.03,
+  "estiron_max_f": 4,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 186,
+  "encogidas_donde": {
+   "RightLeg": 27,
+   "LeftLeg": 26,
+   "RightUpLeg": 22,
+   "LeftUpLeg": 19,
+   "cabo": 10,
+   "Oreja.L": 9
+  },
+  "bajo_suelo_mm": -0.3,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 36.6,
+    "f": 11,
+    "vertices_max": 2
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.2,
+    "f": 5,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 23.7,
+    "f": 11,
+    "vertices_max": 5
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 23.4,
+    "f": 12,
+    "vertices_max": 1
+   },
+   "brazo.L en Spine": {
+    "max_mm": 23.0,
+    "f": 0,
+    "vertices_max": 1
+   },
+   "brazo.L en Spine1": {
+    "max_mm": 11.7,
+    "f": 0,
+    "vertices_max": 3
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 8.0,
+   "Bolso": 5.2,
+   "cabeza_total": 18.0
+  }
+ },
+ "Impacto": {
+  "dibujos": 9,
+  "bucle": false,
+  "segundos": 0.3,
+  "contacto": 1,
+  "marcas": {
+   "golpe recibido": 1
+  },
+  "bajo_suelo_zona": "LeftToeBase (f3)",
+  "estiradas_x2": 6,
+  "estiradas_donde": {
+   "Head": 3,
+   "Spine1": 1,
+   "campanita": 1,
+   "Tail3": 1
+  },
+  "estiron_max": 2.37,
+  "estiron_max_f": 1,
+  "estiron_max_zona": "Head",
+  "encogidas_x05": 87,
+  "encogidas_donde": {
+   "RightLeg": 15,
+   "Oreja.L": 13,
+   "Head": 11,
+   "Oreja.R": 8,
+   "RightUpLeg": 8,
+   "LeftUpLeg": 7
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "cabo en Head": {
+    "max_mm": 28.3,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.4,
+    "f": 4,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 8.2,
+   "Bolso": 4.3,
+   "cabeza_total": 19.0
+  }
+ },
+ "Esquiva": {
+  "dibujos": 11,
+  "bucle": false,
+  "segundos": 0.367,
+  "contacto": null,
+  "marcas": {
+   "sale": 0,
+   "pisa": 7,
+   "de pie": 11
+  },
+  "bajo_suelo_zona": "RightToeBase (f0)",
+  "estiradas_x2": 22,
+  "estiradas_donde": {
+   "RightLeg": 6,
+   "LeftUpLeg": 5,
+   "RightUpLeg": 4,
+   "vuelta de la bufanda": 2,
+   "LeftLeg": 2,
+   "Tail1": 1,
+   "Head": 1,
+   "cabo": 1
+  },
+  "estiron_max": 2.37,
+  "estiron_max_f": 6,
+  "estiron_max_zona": "RightLeg",
+  "encogidas_x05": 143,
+  "encogidas_donde": {
+   "RightLeg": 24,
+   "LeftLeg": 23,
+   "LeftUpLeg": 22,
+   "RightUpLeg": 19,
+   "Oreja.L": 10,
+   "Head": 8
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 39.6,
+    "f": 0,
+    "vertices_max": 3
+   },
+   "pierna.R en Hips": {
+    "max_mm": 36.7,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.9,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "cabo en Head": {
+    "max_mm": 25.2,
+    "f": 7,
+    "vertices_max": 1
+   },
+   "cabo en RightHand": {
+    "max_mm": 12.0,
+    "f": 9,
+    "vertices_max": 18
+   },
+   "cabo en Dedos.R": {
+    "max_mm": 7.3,
+    "f": 9,
+    "vertices_max": 2
+   },
+   "cabo en RightForeArm": {
+    "max_mm": 5.5,
+    "f": 9,
+    "vertices_max": 2
+   },
+   "brazo.R en cabo": {
+    "max_mm": 4.4,
+    "f": 9,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 7.5,
+   "Bolso": 4.9,
+   "cabeza_total": 15.0
+  }
+ },
+ "EsquivaAtras": {
+  "dibujos": 11,
+  "bucle": false,
+  "segundos": 0.367,
+  "contacto": null,
+  "marcas": {
+   "salta": 0,
+   "pisa": 7,
+   "de pie": 11
+  },
+  "bajo_suelo_zona": "LeftToeBase (f0)",
+  "estiradas_x2": 11,
+  "estiradas_donde": {
+   "RightUpLeg": 3,
+   "LeftUpLeg": 3,
+   "Tail1": 2,
+   "Tail4": 1,
+   "Tail3": 1,
+   "LeftLeg": 1
+  },
+  "estiron_max": 2.84,
+  "estiron_max_f": 3,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 129,
+  "encogidas_donde": {
+   "RightLeg": 21,
+   "LeftLeg": 21,
+   "RightUpLeg": 20,
+   "LeftUpLeg": 16,
+   "Hips": 9,
+   "cabo": 9
+  },
+  "bajo_suelo_mm": -0.6,
+  "atraviesa": {
+   "cabo en Head": {
+    "max_mm": 31.3,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.8,
+    "f": 7,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 16.2,
+    "f": 7,
+    "vertices_max": 3
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 12.5,
+    "f": 0,
+    "vertices_max": 1
+   },
+   "pierna.L en Hips": {
+    "max_mm": 2.9,
+    "f": 3,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 5.5,
+   "Bolso": 4.5,
+   "cabeza_total": 6.0
+  }
+ },
+ "Derrota": {
+  "dibujos": 24,
+  "bucle": false,
+  "segundos": 0.8,
+  "contacto": null,
+  "marcas": {
+   "de rodillas": 8,
+   "se desploma": 18,
+   "en el suelo": 22
+  },
+  "estiradas_x2": 10,
+  "estiradas_donde": {
+   "RightUpLeg": 3,
+   "LeftUpLeg": 3,
+   "RightLeg": 1,
+   "Head": 1,
+   "cabo": 1,
+   "LeftLeg": 1
+  },
+  "estiron_max": 2.21,
+  "estiron_max_f": 2,
+  "estiron_max_zona": "Head",
+  "encogidas_x05": 114,
+  "encogidas_donde": {
+   "RightUpLeg": 20,
+   "LeftUpLeg": 15,
+   "LeftLeg": 13,
+   "Oreja.L": 13,
+   "RightLeg": 12,
+   "Head": 11
+  },
+  "bajo_suelo_mm": 0.0,
+  "bajo_suelo_zona": null,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 39.5,
+    "f": 13,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.7,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en Head": {
+    "max_mm": 25.1,
+    "f": 2,
+    "vertices_max": 1
+   },
+   "cabo en RightHand": {
+    "max_mm": 15.7,
+    "f": 13,
+    "vertices_max": 8
+   },
+   "cabo en RightForeArm": {
+    "max_mm": 12.1,
+    "f": 13,
+    "vertices_max": 5
+   },
+   "cabo en Dedos.R": {
+    "max_mm": 7.8,
+    "f": 13,
+    "vertices_max": 3
+   },
+   "brazo.R en cabo": {
+    "max_mm": 5.0,
+    "f": 9,
+    "vertices_max": 2
+   },
+   "pierna.R en bolso": {
+    "max_mm": 3.4,
+    "f": 24,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 9.0,
+   "Bolso": 5.7,
+   "cabeza_total": 27.2
+  }
+ },
+ "Giro": {
+  "dibujos": 7,
+  "bucle": false,
+  "segundos": 0.233,
+  "contacto": null,
+  "marcas": {
+   "planta": 0,
+   "pivota": 2,
+   "sale": 7
+  },
+  "bajo_suelo_zona": "LeftFoot (f7)",
+  "estiradas_x2": 20,
+  "estiradas_donde": {
+   "RightLeg": 5,
+   "LeftLeg": 5,
+   "LeftUpLeg": 5,
+   "RightUpLeg": 3,
+   "Tail1": 1,
+   "Head": 1
+  },
+  "estiron_max": 2.36,
+  "estiron_max_f": 0,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 117,
+  "encogidas_donde": {
+   "LeftLeg": 28,
+   "RightLeg": 21,
+   "LeftUpLeg": 21,
+   "RightUpLeg": 18,
+   "Hips": 8,
+   "Oreja.R": 3
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 36.5,
+    "f": 2,
+    "vertices_max": 4
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.7,
+    "f": 6,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.5,
+   "Bolso": 6.0,
+   "cabeza_total": 20.9
+  }
+ },
+ "Frenada": {
+  "dibujos": 9,
+  "bucle": false,
+  "segundos": 0.3,
+  "contacto": null,
+  "marcas": {
+   "derrapa": 0,
+   "se endereza": 5
+  },
+  "bajo_suelo_zona": "LeftToeBase (f3)",
+  "estiradas_x2": 4,
+  "estiradas_donde": {
+   "Tail1": 2,
+   "bolso": 1,
+   "LeftUpLeg": 1
+  },
+  "estiron_max": 2.92,
+  "estiron_max_f": 2,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 75,
+  "encogidas_donde": {
+   "RightUpLeg": 23,
+   "LeftUpLeg": 15,
+   "RightLeg": 11,
+   "LeftLeg": 9,
+   "Hips": 9,
+   "Bolso": 3
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 7.9,
+    "f": 0,
+    "vertices_max": 1
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 6.2,
+    "f": 0,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 3.7,
+    "f": 0,
+    "vertices_max": 2
+   },
+   "cabo en RightForeArm": {
+    "max_mm": 3.1,
+    "f": 4,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.1,
+   "Bolso": 2.4,
+   "cabeza_total": 8.0
+  }
+ },
+ "ArranqueCarrera": {
+  "dibujos": 6,
+  "bucle": false,
+  "segundos": 0.2,
+  "contacto": null,
+  "marcas": {
+   "impulso": 1,
+   "como Correr f0": 6
+  },
+  "bajo_suelo_zona": "RightToeBase (f1)",
+  "estiradas_x2": 21,
+  "estiradas_donde": {
+   "LeftUpLeg": 6,
+   "RightLeg": 5,
+   "RightUpLeg": 3,
+   "Head": 1,
+   "vuelta de la bufanda": 1,
+   "LeftLeg": 1,
+   "Dedos.R": 1,
+   "Spine1": 1,
+   "RightForeArm": 1,
+   "RightFoot": 1
+  },
+  "estiron_max": 2.44,
+  "estiron_max_f": 3,
+  "estiron_max_zona": "vuelta de la bufanda",
+  "encogidas_x05": 130,
+  "encogidas_donde": {
+   "LeftLeg": 29,
+   "LeftUpLeg": 18,
+   "RightUpLeg": 16,
+   "RightLeg": 15,
+   "LeftArm": 8,
+   "RightArm": 5
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 39.1,
+    "f": 1,
+    "vertices_max": 2
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.4,
+    "f": 5,
+    "vertices_max": 1
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 15.4,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "brazo.R en bolso": {
+    "max_mm": 9.2,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "brazo.L en vuelta de la bufanda": {
+    "max_mm": 4.4,
+    "f": 3,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 2.7,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "pierna.L en Spine": {
+    "max_mm": 2.1,
+    "f": 2,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 5.1,
+   "Bolso": 3.1,
+   "cabeza_total": 14.1
+  }
+ },
+ "Usar": {
+  "dibujos": 15,
+  "bucle": false,
+  "segundos": 0.5,
+  "contacto": 6,
+  "marcas": {
+   "contacto": 6,
+   "suelta": 10
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 16,
+    "planta_mm": [
+     -0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 16,
+    "planta_mm": [
+     0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.0,
+  "bajo_suelo_zona": "LeftFoot (f5)",
+  "estiradas_x2": 1,
+  "estiradas_donde": {
+   "vuelta de la bufanda": 1
+  },
+  "estiron_max": 2.07,
+  "estiron_max_f": 7,
+  "estiron_max_zona": "vuelta de la bufanda",
+  "encogidas_x05": 13,
+  "encogidas_donde": {
+   "cabo": 8,
+   "RightArm": 3,
+   "RightForeArm": 2
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {},
+  "giros_max_grados": {
+   "Campanita": 6.0,
+   "Bolso": 0.5,
+   "cabeza_total": 8.9
+  }
+ },
+ "Alcanzar": {
+  "dibujos": 20,
+  "bucle": true,
+  "segundos": 0.667,
+  "contacto": 0,
+  "marcas": {
+   "contacto": 0
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 21,
+    "planta_mm": [
+     -0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 21,
+    "planta_mm": [
+     0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.0,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.09,
+    "salto_vel_max_resto_mm_f": 0.53
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.17,
+    "salto_vel_max_resto_mm_f": 0.3
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.1,
+    "salto_vel_max_resto_mm_f": 0.1
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.04,
+    "salto_vel_max_resto_mm_f": 0.03
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.1,
+    "salto_vel_max_resto_mm_f": 0.15
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.19,
+    "salto_vel_max_resto_mm_f": 0.19
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.05,
+    "salto_vel_max_resto_mm_f": 0.04
+   }
+  },
+  "bajo_suelo_zona": "LeftFoot (f2)",
+  "estiradas_x2": 1,
+  "estiradas_donde": {
+   "vuelta de la bufanda": 1
+  },
+  "estiron_max": 2.15,
+  "estiron_max_f": 10,
+  "estiron_max_zona": "vuelta de la bufanda",
+  "encogidas_x05": 5,
+  "encogidas_donde": {
+   "RightLeg": 2,
+   "LeftLeg": 1,
+   "LeftUpLeg": 1,
+   "RightUpLeg": 1
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {},
+  "giros_max_grados": {
+   "Campanita": 1.8,
+   "Bolso": 0.1,
+   "cabeza_total": 8.9
+  }
+ },
+ "Resonar": {
+  "dibujos": 18,
+  "bucle": false,
+  "segundos": 0.6,
+  "contacto": null,
+  "marcas": {
+   "toca la campanita": 3,
+   "suena": 6
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 19,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 19,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.0,
+  "bajo_suelo_zona": "LeftToeBase (f5)",
+  "estiradas_x2": 7,
+  "estiradas_donde": {
+   "cabo": 2,
+   "Head": 2,
+   "Tail1": 1,
+   "Tail4": 1,
+   "RightForeArm": 1
+  },
+  "estiron_max": 2.31,
+  "estiron_max_f": 7,
+  "estiron_max_zona": "Tail1",
+  "encogidas_x05": 88,
+  "encogidas_donde": {
+   "RightLeg": 13,
+   "LeftLeg": 13,
+   "RightUpLeg": 13,
+   "cabo": 10,
+   "LeftUpLeg": 10,
+   "RightArm": 5
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "cabo en bolso": {
+    "max_mm": 38.1,
+    "f": 12,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.8,
+    "f": 12,
+    "vertices_max": 1
+   },
+   "cabo en Head": {
+    "max_mm": 23.4,
+    "f": 7,
+    "vertices_max": 1
+   },
+   "brazo.L en Spine": {
+    "max_mm": 14.8,
+    "f": 3,
+    "vertices_max": 3
+   },
+   "brazo.R en Bolso": {
+    "max_mm": 13.3,
+    "f": 3,
+    "vertices_max": 1
+   },
+   "brazo.R en bolso": {
+    "max_mm": 5.5,
+    "f": 2,
+    "vertices_max": 2
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 7.7,
+   "Bolso": 1.1,
+   "cabeza_total": 16.0
+  }
+ },
+ "Empujar": {
+  "dibujos": 16,
+  "bucle": true,
+  "segundos": 0.533,
+  "contacto": null,
+  "marcas": {
+   "pisa izq.": 0,
+   "pisa der.": 8
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 12,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 12,
+    "planta_mm": [
+     -0.5,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.331,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 1.37,
+    "salto_vel_max_resto_mm_f": 4.58
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 2.45,
+    "salto_vel_max_resto_mm_f": 20.47
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.39,
+    "salto_vel_max_resto_mm_f": 0.55
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.46,
+    "salto_vel_max_resto_mm_f": 0.78
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.78,
+    "salto_vel_max_resto_mm_f": 0.59
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 16.22,
+    "salto_vel_max_resto_mm_f": 17.57
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 17.57
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.34,
+    "salto_vel_max_resto_mm_f": 0.54
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.41,
+    "salto_vel_max_resto_mm_f": 0.56
+   }
+  },
+  "bajo_suelo_zona": "LeftToeBase (f10)",
+  "estiradas_x2": 14,
+  "estiradas_donde": {
+   "RightLeg": 4,
+   "LeftLeg": 4,
+   "RightUpLeg": 3,
+   "LeftUpLeg": 2,
+   "Head": 1
+  },
+  "estiron_max": 2.19,
+  "estiron_max_f": 13,
+  "estiron_max_zona": "LeftLeg",
+  "encogidas_x05": 94,
+  "encogidas_donde": {
+   "LeftLeg": 21,
+   "RightLeg": 20,
+   "RightUpLeg": 18,
+   "LeftUpLeg": 14,
+   "Hips": 6,
+   "Bolso": 4
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "pierna.R en bolso": {
+    "max_mm": 20.6,
+    "f": 9,
+    "vertices_max": 5
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 20.6,
+    "f": 7,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 3.9,
+   "Bolso": 0.5,
+   "cabeza_total": 16.1
+  }
+ },
+ "Subir": {
+  "dibujos": 14,
+  "bucle": false,
+  "segundos": 0.467,
+  "contacto": 6,
+  "marcas": {
+   "apoyo en el borde": 6
+  },
+  "bajo_suelo_zona": "RightToeBase (f6)",
+  "estiradas_x2": 19,
+  "estiradas_donde": {
+   "LeftUpLeg": 10,
+   "RightUpLeg": 3,
+   "vuelta de la bufanda": 2,
+   "Head": 1,
+   "cabo": 1,
+   "LeftLeg": 1,
+   "Spine1": 1
+  },
+  "estiron_max": 2.42,
+  "estiron_max_f": 6,
+  "estiron_max_zona": "LeftUpLeg",
+  "encogidas_x05": 120,
+  "encogidas_donde": {
+   "LeftLeg": 27,
+   "LeftUpLeg": 24,
+   "RightUpLeg": 20,
+   "RightLeg": 19,
+   "Hips": 6,
+   "Bolso": 5
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "pierna.L en Hips": {
+    "max_mm": 39.6,
+    "f": 3,
+    "vertices_max": 2
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 25.4,
+    "f": 1,
+    "vertices_max": 1
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 22.9,
+    "f": 3,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 15.6,
+    "f": 4,
+    "vertices_max": 3
+   },
+   "brazo.R en bolso": {
+    "max_mm": 3.4,
+    "f": 3,
+    "vertices_max": 3
+   },
+   "pierna.L en Spine": {
+    "max_mm": 1.1,
+    "f": 6,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 7.0,
+   "Bolso": 3.6,
+   "cabeza_total": 14.0
+  }
+ },
+ "Dormir": {
+  "dibujos": 60,
+  "bucle": true,
+  "segundos": 2.0,
+  "contacto": null,
+  "marcas": {
+   "respira": 30
+  },
+  "pies": {
+   "L": {
+    "apoyo_f": 61,
+    "planta_mm": [
+     -0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   },
+   "R": {
+    "apoyo_f": 61,
+    "planta_mm": [
+     0.0,
+     0.0
+    ],
+    "patina_mm": 0.0
+   }
+  },
+  "cinta_m_s": 0.0,
+  "bucle_cierre_grados": 0.0,
+  "costura": {
+   "punta de la cola": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "punta del cabo": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.01
+   },
+   "campanita": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "mano izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "mano der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "pie izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "pie der.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   },
+   "oreja izq.": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.01,
+    "salto_vel_max_resto_mm_f": 0.01
+   },
+   "bolso": {
+    "pos_mm": 0.0,
+    "salto_vel_mm_f": 0.0,
+    "salto_vel_max_resto_mm_f": 0.0
+   }
+  },
+  "bajo_suelo_zona": "LeftFoot (f12)",
+  "estiradas_x2": 6,
+  "estiradas_donde": {
+   "LeftForeArm": 2,
+   "bolso": 1,
+   "Head": 1,
+   "vuelta de la bufanda": 1,
+   "RightForeArm": 1
+  },
+  "estiron_max": 2.15,
+  "estiron_max_f": 12,
+  "estiron_max_zona": "RightForeArm",
+  "encogidas_x05": 80,
+  "encogidas_donde": {
+   "RightUpLeg": 14,
+   "LeftUpLeg": 10,
+   "Hips": 7,
+   "LeftLeg": 7,
+   "RightLeg": 7,
+   "RightArm": 5
+  },
+  "bajo_suelo_mm": -0.0,
+  "atraviesa": {
+   "pierna.R en bolso": {
+    "max_mm": 23.6,
+    "f": 13,
+    "vertices_max": 5
+   },
+   "cola en RightLeg": {
+    "max_mm": 3.7,
+    "f": 34,
+    "vertices_max": 1
+   },
+   "pierna.R en Tail3": {
+    "max_mm": 3.6,
+    "f": 35,
+    "vertices_max": 2
+   },
+   "pierna.R en Tail4": {
+    "max_mm": 3.6,
+    "f": 34,
+    "vertices_max": 3
+   },
+   "cola en RightFoot": {
+    "max_mm": 1.3,
+    "f": 60,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 1.5,
+   "Bolso": 0.5,
+   "cabeza_total": 30.0
+  }
+ },
+ "Despertar": {
+  "dibujos": 45,
+  "bucle": false,
+  "segundos": 1.5,
+  "contacto": null,
+  "marcas": {
+   "se despereza": 26,
+   "se sacude": 37
+  },
+  "bajo_suelo_zona": "LeftToeBase (f33)",
+  "estiradas_x2": 16,
+  "estiradas_donde": {
+   "RightUpLeg": 3,
+   "Head": 3,
+   "LeftUpLeg": 3,
+   "LeftForeArm": 2,
+   "bolso": 1,
+   "Tail1": 1,
+   "vuelta de la bufanda": 1,
+   "Spine1": 1,
+   "RightForeArm": 1
+  },
+  "estiron_max": 2.73,
+  "estiron_max_f": 31,
+  "estiron_max_zona": "Spine1",
+  "encogidas_x05": 152,
+  "encogidas_donde": {
+   "LeftLeg": 21,
+   "RightUpLeg": 20,
+   "RightLeg": 19,
+   "LeftUpLeg": 15,
+   "RightArm": 14,
+   "LeftArm": 9
+  },
+  "bajo_suelo_mm": -0.5,
+  "atraviesa": {
+   "brazo.R en Spine1": {
+    "max_mm": 35.3,
+    "f": 13,
+    "vertices_max": 1
+   },
+   "cabo en vuelta de la bufanda": {
+    "max_mm": 26.3,
+    "f": 36,
+    "vertices_max": 1
+   },
+   "cabo en Head": {
+    "max_mm": 25.7,
+    "f": 34,
+    "vertices_max": 1
+   },
+   "pierna.R en bolso": {
+    "max_mm": 23.2,
+    "f": 2,
+    "vertices_max": 5
+   },
+   "pierna.R en Bolso": {
+    "max_mm": 22.1,
+    "f": 13,
+    "vertices_max": 1
+   },
+   "brazo.R en cabo": {
+    "max_mm": 11.4,
+    "f": 32,
+    "vertices_max": 3
+   },
+   "brazo.R en bolso": {
+    "max_mm": 8.3,
+    "f": 18,
+    "vertices_max": 5
+   },
+   "cabo en RightForeArm": {
+    "max_mm": 7.6,
+    "f": 42,
+    "vertices_max": 2
+   },
+   "cola en bolso": {
+    "max_mm": 4.7,
+    "f": 15,
+    "vertices_max": 1
+   },
+   "cabo en RightHand": {
+    "max_mm": 4.5,
+    "f": 42,
+    "vertices_max": 3
+   },
+   "cola en RightLeg": {
+    "max_mm": 4.3,
+    "f": 10,
+    "vertices_max": 1
+   },
+   "pierna.R en Tail4": {
+    "max_mm": 4.0,
+    "f": 10,
+    "vertices_max": 3
+   },
+   "pierna.R en Tail3": {
+    "max_mm": 3.4,
+    "f": 3,
+    "vertices_max": 2
+   },
+   "brazo.L en vuelta de la bufanda": {
+    "max_mm": 2.4,
+    "f": 31,
+    "vertices_max": 1
+   },
+   "cola en RightFoot": {
+    "max_mm": 1.8,
+    "f": 12,
+    "vertices_max": 1
+   }
+  },
+  "giros_max_grados": {
+   "Campanita": 6.0,
+   "Bolso": 1.2,
+   "cabeza_total": 30.0
+  }
+ }
+}

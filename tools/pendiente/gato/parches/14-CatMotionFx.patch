@@ -1,0 +1,12 @@
+--- a/ElBosque/Assets/_Project/Scripts/Player/CatMotionFx.cs
++++ b/ElBosque/Assets/_Project/Scripts/Player/CatMotionFx.cs
+@@ -121,7 +121,8 @@
+             Vector3 at = Foot(left);
+             Vector3 heading = motor.PlanarVelocity.sqrMagnitude > 1e-4f ? motor.PlanarVelocity.normalized : transform.forward;
+             if (speed >= RunDustSpeed) Vfx.Vfx.Play(VfxKey.PolvoCarrera, at, heading, 0.8f);
+-            else if (Ground() == Surface.Tierra) Vfx.Vfx.Play(VfxKey.PolvoPaso, at, heading, 0.5f);
++            // A ×0,5 las manchas medían 11–14 px desde la cámara de juego y casi no se veían.
++            else if (Ground() == Surface.Tierra) Vfx.Vfx.Play(VfxKey.PolvoPaso, at, heading, 0.8f);
+         }
+ 
+         Vector3 Foot(bool left)

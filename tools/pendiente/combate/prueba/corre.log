@@ -1,0 +1,264 @@
+15:58:10 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+15:58:26 [prepara] instalar: 4 Comprobado: todo compila con los cambios del combate. Instalado. Compilación de comprobación dentro del proyecto: 4 
+15:58:39 [prepara] recompila: listo True
+15:58:41 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+15:58:42 [prepara] controlador: rehecho
+15:58:42 [prepara] Locomoción: Caminar recorre 0.00 m/s a 1× → ×1.00 a 2.2 m/s; Correr 0.00 m/s → ×1.00 a 3.8 m/s Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+15:58:42 [prepara] Gato.controller conserva su GUID
+15:58:44 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+15:58:45 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:01:32 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:01:46 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/Combat/CatMoves.cs   Editor/CharacterImport.cs Actualizados: 2 Compilación de comprobación dentro del proyecto: 4 
+16:01:55 [prepara] recompila: listo True
+16:01:57 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:01:58 [prepara] controlador: rehecho
+16:01:58 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:01:58 [prepara] Gato.controller conserva su GUID
+16:02:00 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:02:01 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:02:57 [raiz] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:03:01 [raiz] escena: Assets/_Project/Scenes/Valdara.unity
+16:03:10 [raiz] ventana Game: ya abierta · 749×546
+16:03:11 [raiz] mando: creado
+16:03:16 [raiz] captureFramerate 30
+16:03:17 [raiz] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-160257
+16:03:18 [raiz] jugador raiz puesto (29 pasos)
+16:06:43 [raiz] jugador: SIN ACABAR: raiz paso 4/29 golpe · listo vida 3
+16:06:44 [raiz] volcado 1
+16:06:45 [raiz] jugador quitado
+16:06:46 [raiz] registrador quitado
+16:06:47 [raiz] reloj normal
+16:08:04 [raiz] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:08:08 [raiz] escena: Assets/_Project/Scenes/Valdara.unity
+16:08:13 [raiz] ventana Game: ya abierta · 749×546
+16:08:14 [raiz] mando: creado
+16:08:19 [raiz] cámara en el punto de control: Ter zona Zona TER del bosque
+16:08:20 [raiz] 4 zonas TER apagadas
+16:08:23 [raiz] cámara: Iso
+16:08:24 [raiz] captureFramerate 30
+16:08:25 [raiz] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-160804
+16:08:26 [raiz] jugador raiz puesto (29 pasos)
+16:08:34 [raiz] jugador: raiz paso 29/29 acabado · listo vida 3
+16:08:36 [raiz] volcado 42
+16:08:37 [raiz] jugador quitado
+16:08:38 [raiz] registrador quitado
+16:08:39 [raiz] reloj normal
+16:08:40 [raiz] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:08:40 [raiz] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-160804: 290
+16:11:35 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:11:49 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/Combat/HitStop.cs   Scripts/Camera/CameraDirector.cs Actualizados: 2 Compilación de comprobación dentro del proyecto: 4 
+16:12:02 [prepara] recompila: listo True
+16:12:03 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:12:05 [prepara] controlador: rehecho
+16:12:05 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:12:05 [prepara] Gato.controller conserva su GUID
+16:12:06 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:12:07 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:12:18 [corteza] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:12:22 [corteza] escena: Assets/_Project/Scenes/Valdara.unity
+16:12:29 [corteza] ventana Game: ya abierta · 749×546
+16:12:31 [corteza] mando: creado
+16:12:35 [corteza] cámara en el punto de control: Ter zona Zona TER del bosque
+16:12:36 [corteza] captureFramerate 30
+16:12:38 [corteza] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-161218
+16:12:39 [corteza] jugador corteza puesto (16 pasos)
+16:13:13 [corteza] jugador: corteza paso 16/16 acabado · listo vida 3
+16:13:14 [corteza] volcado 43
+16:13:15 [corteza] jugador quitado
+16:13:16 [corteza] registrador quitado
+16:13:17 [corteza] reloj normal
+16:13:19 [corteza] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:13:19 [corteza] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-161218: 178
+16:15:41 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:15:56 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/Combat/CortezaReaction.cs   Scripts/Combat/EncounterController.cs   Scripts/DevTools/P04SelfTest.cs   Scripts/Resonance/ResonancePulse.cs Actualizados: 4 Compilación de comprobación dentro del proyecto: 4 
+16:16:08 [prepara] recompila: listo True
+16:16:09 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:16:11 [prepara] controlador: rehecho
+16:16:11 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:16:11 [prepara] Gato.controller conserva su GUID
+16:16:12 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:16:13 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:16:23 [raiz] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:16:27 [raiz] escena: Assets/_Project/Scenes/Valdara.unity
+16:16:36 [raiz] ventana Game: ya abierta · 749×546
+16:16:38 [raiz] mando: creado
+16:16:42 [raiz] cámara en el punto de control: Ter zona Zona TER del bosque
+16:16:44 [raiz] 4 zonas TER apagadas
+16:16:46 [raiz] cámara: Iso
+16:16:47 [raiz] captureFramerate 30
+16:16:50 [raiz] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-161623
+16:16:51 [raiz] jugador raiz puesto (29 pasos)
+16:16:59 [raiz] jugador: raiz paso 29/29 acabado · listo vida 3
+16:17:00 [raiz] volcado 43
+16:17:02 [raiz] jugador quitado
+16:17:03 [raiz] registrador quitado
+16:17:04 [raiz] reloj normal
+16:17:05 [raiz] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:17:05 [raiz] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-161623: 261
+16:17:37 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:17:40 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+16:17:45 [p04] ventana Game: ya abierta · 749×546
+16:17:48 [p04] lanza: lanzada
+16:18:20 [p04] P04 terminada: True · P04 con 1 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (34 de 34 y 0 de 21 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara de
+16:18:21 [p04] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:18:46 [p06] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:18:48 [p06] escena: Assets/_Project/Scenes/Sandbox.unity
+16:18:54 [p06] ventana Game: ya abierta · 749×546
+16:18:57 [p06] lanza: lanzada
+16:19:13 [p06] P06 terminada: True · P06 OK OK    Pip no puede desaparecer antes de registrar la prueba: «Antes: registra la cinta en la caja de testigos» OK    Tarde preparada: cinta registrada y atajo elegido OK    Dormir guarda antes y empieza la noche (Night, guardado «Antes de la noche») OK    La luz pasa a la noche OK    Pip 
+16:19:14 [p06] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:21:57 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:22:13 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/Camera/CameraDirector.cs   Scripts/Combat/CatCombat.cs   Scripts/Player/CatMotor.cs Actualizados: 3 Compilación de comprobación dentro del proyecto: 4 
+16:22:25 [prepara] recompila: listo True
+16:22:26 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:22:28 [prepara] controlador: rehecho
+16:22:28 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:22:28 [prepara] Gato.controller conserva su GUID
+16:22:29 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:22:30 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:22:41 [corteza] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:22:44 [corteza] escena: Assets/_Project/Scenes/Valdara.unity
+16:22:52 [corteza] ventana Game: ya abierta · 749×546
+16:22:53 [corteza] mando: creado
+16:22:58 [corteza] cámara en el punto de control: Ter zona Zona TER del bosque
+16:22:59 [corteza] captureFramerate 30
+16:23:00 [corteza] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-162240
+16:23:02 [corteza] jugador corteza puesto (16 pasos)
+16:23:40 [corteza] jugador: corteza paso 16/16 acabado · listo vida 3
+16:23:41 [corteza] volcado 43
+16:23:42 [corteza] jugador quitado
+16:23:43 [corteza] registrador quitado
+16:23:44 [corteza] reloj normal
+16:23:45 [corteza] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:23:45 [corteza] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-162240: 178
+16:24:35 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:24:39 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+16:24:44 [p04] ventana Game: ya abierta · 749×546
+16:24:48 [p04] lanza: lanzada
+16:25:20 [p04] P04 terminada: True · P04 con 3 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (14 de 14 y 0 de 8 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara del
+16:25:21 [p04] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:26:26 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:27:11 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/DevTools/P04SelfTest.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+16:27:23 [prepara] recompila: listo True
+16:27:24 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:27:25 [prepara] controlador: rehecho
+16:27:25 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:27:25 [prepara] Gato.controller conserva su GUID
+16:27:27 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:27:28 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:27:38 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:27:41 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+16:27:46 [p04] ventana Game: ya abierta · 749×546
+16:27:49 [p04] lanza: lanzada
+16:28:21 [p04] P04 terminada: True · P04 con 1 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (14 de 14 y 0 de 9 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara del
+16:28:22 [p04] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:29:28 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:29:45 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/DevTools/P04SelfTest.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+16:29:57 [prepara] recompila: listo True
+16:29:58 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:30:00 [prepara] controlador: rehecho
+16:30:00 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:30:00 [prepara] Gato.controller conserva su GUID
+16:30:01 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:30:02 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:30:16 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:30:19 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+16:30:25 [p04] ventana Game: ya abierta · 749×546
+16:30:29 [p04] lanza: lanzada
+16:31:02 [p04] P04 terminada: True · P04 OK OK    Invulnerable al principio de la esquiva y no en la frenada (19 de 19 y 0 de 14 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara del muro en 19
+16:31:04 [p04] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:32:11 [prepara] consola al empezar:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:32:43 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/DevTools/P04SelfTest.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+16:32:53 [prepara] recompila: listo True
+16:32:54 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:32:56 [prepara] controlador: rehecho
+16:32:56 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+16:32:56 [prepara] Gato.controller conserva su GUID
+16:32:58 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+16:32:59 [prepara] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:33:12 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:33:15 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+16:33:21 [p04] ventana Game: ya abierta · 749×546
+16:33:24 [p04] lanza: lanzada
+16:34:02 [p04] P04 terminada: True · P04 con 3 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (18 de 18 y 0 de 14 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara de
+16:34:05 [p04] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+16:34:32 [p07] partidas copiadas: 09ba0d2b… · claves antes: 7
+16:34:36 [p07] escena: Assets/_Project/Scenes/Valdara.unity
+16:34:42 [p07] ventana Game: ya abierta · 749×546
+16:34:45 [p07] lanza: error: line 1, col 30: error CS7036: There is no argument given that corresponds to the required formal parameter 'protect' of 'P07SelfTest.Run(string)'
+16:34:52 [p07] P07 terminada: True · P04 con 3 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (18 de 18 y 0 de 14 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara de
+16:34:54 [p07] consola:       1 "consoleErrors":0       1 "message":"Shader error in 'ElBosque/Vfx/Dibujo': undeclared identifier 'SRGBToLinear' at Assets/_Project/Shaders/VfxDibujo.shader(96) (on glcore)\n\nCompiling Subshader: 0, Pass: VfxDibujo, Vertex program with <no keywords>\nPlatform defines: SHADER_ 
+18:51:56 [prepara] consola al empezar:       1 "consoleErrors":0 
+18:52:12 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/DevTools/P04SelfTest.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+18:52:27 [prepara] recompila: listo True
+18:52:28 [prepara] consola:       1 "consoleErrors":0 
+18:52:30 [prepara] controlador: rehecho
+18:52:30 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+18:52:30 [prepara] Gato.controller conserva su GUID
+18:52:31 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+18:52:32 [prepara] consola:       1 "consoleErrors":0 
+18:52:44 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+18:52:47 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+18:52:55 [p04] ventana Game: ya abierta · 749×545
+18:52:58 [p04] lanza: lanzada
+18:53:38 [p04] P04 terminada: True · P04 con 3 fallo(s) OK    Invulnerable al principio de la esquiva y no en la frenada (20 de 20 y 0 de 15 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara de
+18:53:40 [p04] consola:       1 "consoleErrors":0 
+18:54:07 [p07] partidas copiadas: 09ba0d2b… · claves antes: 7
+18:54:14 [p07] escena: Assets/_Project/Scenes/Valdara.unity
+18:54:23 [p07] ventana Game: ya abierta · 749×545
+18:54:26 [p07] lanza: lanzada
+18:55:24 [p07] P07 terminada: True · P07 Valdara (atajo) con 2 fallo(s) OK    Con el puente A roto no se cruza (z = -32.4) OK    Se recogen las dos tablas junto al río FALLO Se repara el puente A («Reparar puente») FALLO Reparado, se cruza el puente A y el arco a pie (z = -32.4, y = 0.10) OK    Por el puente B se llega de frente a l
+18:55:27 [p07] consola:       1 "consoleErrors":0 
+18:57:07 [prepara] consola al empezar:       1 "consoleErrors":0 
+18:57:38 [prepara] actualiza: 4 Comprobado: todo compila con los cambios del combate.   Scripts/DevTools/P04SelfTest.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+18:57:48 [prepara] recompila: listo True
+18:57:49 [prepara] consola:       1 "consoleErrors":0 
+18:57:51 [prepara] controlador: rehecho
+18:57:51 [prepara] Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %) Esquiva: Esquiva (11 f), definitivo Impacto: Impacto (9 f), definitivo Golpe: falta Ataque de 12 f → Ataque ×1.33 Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo Remate: falta Ataque3 de 20 f → Ataque ×0.67 EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82 Derrota: falta Derrota de 24 f → Dormir ×1.00 Giro: falta Giro de 7 f → Caminar ×2.00 Frenada: falta Frenada de 9 f → Reposo ×1.00 ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30 
+18:57:51 [prepara] Gato.controller conserva su GUID
+18:57:52 [prepara] estados: Locomoción Locomoción x1.00; Empujar Empujar x1.00; Alcanzar Alcanzar x1.00; Ataque Ataque x1.00; Esquiva Esquiva x1.00; Impacto Impacto x1.00; Usar Usar x1.00; Resonar Resonar x1.00; Subir Subir x1.00; Despertar Despertar x1.00; Golpe Ataque x1.33; Reves Ataque x1.33 espejo; Remate Ataque x0.67; EsquivaAtras Impacto x0.82; Derrota Dormir x1.00; Giro Caminar x2.00; Frenada Reposo x1.00; ArranqueCarrera Correr x1.30; 
+18:57:53 [prepara] consola:       1 "consoleErrors":0 
+18:58:05 [p04] partidas copiadas: 09ba0d2b… · claves antes: 7
+18:58:08 [p04] escena: Assets/_Project/Scenes/Sandbox.unity
+18:58:14 [p04] ventana Game: ya abierta · 749×545
+18:58:17 [p04] lanza: lanzada
+18:58:50 [p04] P04 terminada: True · P04 OK OK    Invulnerable al principio de la esquiva y no en la frenada (20 de 20 y 0 de 14 fotogramas) OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00) OK    Durante la recuperación no se encadena otra esquiva OK    Una pared detiene la esquiva (x = 19.10, cara del muro en 19
+18:58:52 [p04] consola:       1 "consoleErrors":0 
+18:59:53 [p06] partidas copiadas: 09ba0d2b… · claves antes: 7
+18:59:55 [p06] escena: Assets/_Project/Scenes/Sandbox.unity
+19:00:01 [p06] ventana Game: ya abierta · 749×545
+19:00:05 [p06] lanza: lanzada
+19:00:21 [p06] P06 terminada: True · P06 OK OK    Pip no puede desaparecer antes de registrar la prueba: «Antes: registra la cinta en la caja de testigos» OK    Tarde preparada: cinta registrada y atajo elegido OK    Dormir guarda antes y empieza la noche (Night, guardado «Antes de la noche») OK    La luz pasa a la noche OK    Pip 
+19:00:24 [p06] consola:       1 "consoleErrors":0 
+19:01:01 [raiz] partidas copiadas: 09ba0d2b… · claves antes: 7
+19:01:05 [raiz] escena: Assets/_Project/Scenes/Valdara.unity
+19:01:11 [raiz] ventana Game: ya abierta · 749×545
+19:01:13 [raiz] mando: creado
+19:01:18 [raiz] cámara en el punto de control: Ter zona Zona TER del bosque
+19:01:19 [raiz] 4 zonas TER apagadas
+19:01:22 [raiz] cámara: Iso
+19:01:23 [raiz] captureFramerate 30
+19:01:24 [raiz] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-190101
+19:01:26 [raiz] jugador raiz puesto (29 pasos)
+19:01:34 [raiz] jugador: raiz paso 29/29 acabado · listo vida 3
+19:01:35 [raiz] volcado 43
+19:01:37 [raiz] jugador quitado
+19:01:38 [raiz] registrador quitado
+19:01:39 [raiz] reloj normal
+19:01:40 [raiz] consola:       1 "consoleErrors":0 
+19:01:40 [raiz] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/raiz-190101: 261
+19:03:07 [corteza] partidas copiadas: 09ba0d2b… · claves antes: 7
+19:03:11 [corteza] escena: Assets/_Project/Scenes/Valdara.unity
+19:03:17 [corteza] ventana Game: ya abierta · 749×545
+19:03:18 [corteza] mando: creado
+19:03:24 [corteza] cámara en el punto de control: Ter zona Zona TER del bosque
+19:03:26 [corteza] captureFramerate 30
+19:03:27 [corteza] registrador puesto en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-190307
+19:03:28 [corteza] jugador corteza puesto (16 pasos)
+19:04:03 [corteza] jugador: corteza paso 16/16 acabado · listo vida 3
+19:04:04 [corteza] volcado 43
+19:04:05 [corteza] jugador quitado
+19:04:07 [corteza] registrador quitado
+19:04:08 [corteza] reloj normal
+19:04:09 [corteza] consola:       1 "consoleErrors":0 
+19:04:09 [corteza] imágenes en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/combate/rafagas/corteza-190307: 178

@@ -1,0 +1,42 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
+@@ -36,6 +36,8 @@
+         [SerializeField] Leg[] legs = new Leg[0];
+         [SerializeField] PlayerInputReader input;
+         [SerializeField] DialogueRunner runner;
++        [Tooltip("Su animación, si la tiene: Caminar mientras avanza (Llevar si lleva el carrete) y quieto si no.")]
++        [SerializeField] NpcAnimator animator;
+ 
+         [Header("Lo que se le cae")]
+         [Tooltip("Lo que lleva en la mano. Desaparece al soltarlo y vuelve con «returnedKey».")]
+@@ -72,6 +74,8 @@
+ 
+         public bool IsWalking => walking;
+         public int CurrentLeg => current;
++        /// <summary>Si en este fotograma ha avanzado (camina y no está parado por una conversación).</summary>
++        public bool IsMoving { get; private set; }
+ 
+         void Awake()
+         {
+@@ -109,6 +113,13 @@
+ 
+         void Update()
+         {
++            IsMoving = false;
++            Step();
++            if (animator != null) animator.SetMoving(IsMoving);
++        }
++
++        void Step()
++        {
+             if (fallTime >= 0f) UpdateFall();
+             RefreshCarried();
+ 
+@@ -129,6 +140,7 @@
+                 return;
+             }
+             Walk();
++            IsMoving = walking;
+         }
+ 
+         bool Ready(Leg leg) => (!leg.waitForControl || input == null || input.IsGameplay) && AnyReached(leg);

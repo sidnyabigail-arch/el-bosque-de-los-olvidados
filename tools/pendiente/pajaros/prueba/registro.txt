@@ -1,0 +1,133 @@
+09:59:49 [inspecciona] espero el cerrojo
+09:59:49 [inspecciona] cerrojo tomado; tope 270 s
+09:59:54 [inspecciona] escena al empezar: Assets/_Project/Scenes/Valdara.unity · en Play: False
+09:59:55 [inspecciona] consola al empezar:       1 "consoleErrors":0 
+09:59:58 [inspecciona] escena: Assets/_Project/Scenes/Valdara.unity
+10:00:04 [inspecciona] 15 pájaros; rejillas; sendero 4108 piezas; aldea 4530 piezas; 4 vistas · escena Assets/_Project/Scenes/Valdara.unity
+10:00:06 [inspecciona] escena: Assets/_Project/Scenes/Valdara.unity
+10:00:06 [inspecciona] pasos acabados (salida 0)
+10:00:06 [inspecciona] cierre
+10:00:09 [inspecciona]   Play: False · captureFramerate 0, timeScale 1
+10:00:10 [inspecciona]   ganchos y mando: quitados (mandos 0)
+10:00:11 [inspecciona]   ventana Game de las pruebas: no había
+10:00:13 [inspecciona]   escena: Assets/_Project/Scenes/Valdara.unity
+10:00:13 [inspecciona] cerrojo soltado (24 s)
+10:14:02 [sendero] espero el cerrojo
+10:14:02 [sendero] cerrojo tomado; tope 270 s
+10:14:04 [sendero] escena al empezar: Assets/_Project/Scenes/Valdara.unity · en Play: False
+10:14:04 [sendero] partidas copiadas: 09ba0d2b… · claves antes: 7
+10:14:06 [sendero] escena: Assets/_Project/Scenes/Valdara.unity
+10:14:16 [sendero] ventana Game: ya abierta · 748×546
+10:14:18 [sendero] mando: creado
+10:14:20 [sendero] bienvenida: dada
+10:14:25 [sendero] cámara: Ter zona Zona TER del bosque · fase Evening · fondo amb_bosque_dia
+10:14:27 [sendero] oído puesto: 15 pájaros, 15 poses de reposo · fase Evening · fondo amb_bosque_dia
+10:14:28 [sendero] paseante puesto: 26 puntos
+10:15:39 [sendero] paseo: acabado · 66.8 s · 139 m · en 1.0 -36.6 · saltados 0
+10:15:41 [sendero] oído quitado: 13 huidas, 647 sonidos
+10:15:42 [sendero] paseante quitado
+10:15:42 [sendero] registro en /tmp/claude-1000/-home-usuario-Projects-Game/d1b51e80-6f27-41d9-888a-92cdafa8a0e8/scratchpad/pajaros/rafagas/sendero-antes-101404: 14 líneas de huidas, 648 de sonidos
+10:15:43 [sendero] consola:       1 "consoleErrors":0 
+10:15:43 [sendero] pasos acabados (salida 0)
+10:15:43 [sendero] cierre
+10:15:54 [sendero]   Play: False · captureFramerate 0, timeScale 1
+10:15:55 [sendero]   ganchos y mando: quitados (mandos 1)
+10:15:56 [sendero]   ventana Game de las pruebas: no había
+10:15:56 [sendero]   partidas: 09ba0d2b… sandbox 8d2e28bd…
+10:16:02 [sendero]   claves: ninguna clave nueva 
+10:16:04 [sendero]   escena: Assets/_Project/Scenes/Valdara.unity
+10:16:04 [sendero] cerrojo soltado (122 s)
+10:19:45 [instala] espero el cerrojo
+10:19:45 [instala] cerrojo tomado; tope 270 s
+10:19:48 [instala] escena al empezar: Assets/_Project/Scenes/Valdara.unity · en Play: False
+10:19:49 [instala] consola al empezar:       1 "consoleErrors":0 
+10:20:15 [instala] instalar: 4 Avisos que ya estaban en esos archivos: 2; nuevos: 0 Comprobado: todo compila con los cambios de los pájaros. Instalado. Compilación de comprobación dentro del proyecto: 4 
+10:20:58 [instala] recompila: listo True
+10:20:59 [instala] consola:       1 "consoleErrors":0 
+10:21:01 [instala] sonido: ave_alarma_01.wav copiado: 0.157 s, 1 canal, DecompressOnLoad Vorbis mono True; ave_alarma_02.wav copiado: 0.168 s, 1 canal, DecompressOnLoad Vorbis mono True; ave_alarma_03.wav copiado: 0.050 s, 1 canal, DecompressOnLoad Vorbis mono True; ave_alarma: 3 clips, Effects, vol 0.55 ±0.1, tono ±0.05, 2–14 m lineal, enfriamiento 2.5 s, voces 1; aves_aleteo: 2 clips, Effects, vol 0.6 ±0.12, tono ±0.08, 2–14 m lineal, enfriamiento 2.5 s, voces 1; ave_frase: 10 clips, Ambience, vol 0.4 ±0.15, tono ±0.06, 6–40 m log, enfriamiento 0 s, voces 2; claves en el banco: 51
+10:21:02 [instala] cambiados (materiales, escenas, banco, modelos): Audio/Resources/BancoSonidos.asset 
+10:21:03 [instala] consola:       1 "consoleErrors":0 
+10:21:03 [instala] pasos acabados (salida 0)
+10:21:03 [instala] cierre
+10:21:06 [instala]   Play: False · captureFramerate 0, timeScale 1
+10:21:08 [instala]   ganchos y mando: quitados (mandos 0)
+10:21:09 [instala]   ventana Game de las pruebas: no había
+10:21:11 [instala]   escena: Assets/_Project/Scenes/Valdara.unity
+10:21:11 [instala] cerrojo soltado (86 s)
+10:21:20 [aplica] espero el cerrojo
+10:21:20 [aplica] cerrojo tomado; tope 270 s
+10:21:22 [aplica] escena al empezar: Assets/_Project/Scenes/Valdara.unity · en Play: False
+10:21:24 [aplica] copia: 3bdbae74… (escena ahora 3bdbae74…)
+10:21:26 [aplica] escena: Assets/_Project/Scenes/Valdara.unity
+10:21:31 [aplica] hecho
+10:21:31 [aplica]   Quitados 15 pájaros; puestos 17
+10:21:31 [aplica]   Pájaros: 5 bandadas, 11 pájaros
+10:21:31 [aplica]   Bandada del claro de la entrada: (15.20, 0.50, -124.40) sobre Roca_Media_B a 0.50 m; cuerpo libre; el gato llega a 0.50 m
+10:21:31 [aplica]   Bandada del claro de la entrada: (13.25, 0.00, -123.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del claro de la entrada: (13.75, 0.00, -124.50) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada de la orilla del sendero: (22.50, 0.00, -108.50) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada de la orilla del sendero: (22.00, 0.00, -107.75) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada de las raíces: (13.30, 0.16, -89.50) sobre Raiz_A a 0.16 m; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada de las raíces: (12.25, 0.00, -90.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del muro: (0.50, 0.00, -68.40) sobre el suelo (SIN «Muro_Bajo_B»); TOCA Muro_Bajo_B; el gato llega a 0.75 m
+10:21:31 [aplica]   Bandada del muro: (1.80, 0.00, -67.40) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del claro del puente: (8.40, 0.84, -36.60) sobre Roca_Media_A a 0.84 m; cuerpo libre; el gato llega a 0.75 m
+10:21:31 [aplica]   Bandada del claro del puente: (6.70, 0.00, -36.60) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Pájaros de la aldea: 3 bandadas, 6 pájaros
+10:21:31 [aplica]   Bandada del banco de la plaza: (3.90, 0.42, -7.30) sobre Banco a 0.42 m; cuerpo libre; el gato llega a 0.50 m
+10:21:31 [aplica]   Bandada del banco de la plaza: (3.00, 0.00, -8.60) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del huerto de Brumo: (-29.60, 0.05, -7.80) sobre Bancal a 0.05 m (INCLINADO 47°); cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del huerto de Brumo: (-31.00, 0.00, -6.70) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:31 [aplica]   Bandada del frutal: (0.80, 0.46, 32.90) sobre Cajas a 0.46 m; TOCA Cajas; el gato llega a 0.75 m
+10:21:31 [aplica]   Bandada del frutal: (1.75, 0.00, 32.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:21:33 [aplica] escena: Assets/_Project/Scenes/Valdara.unity guardada · da29e7f1…
+10:21:33 [aplica] cambiados (materiales, escenas, banco, modelos): Scenes/Valdara.unity 
+10:21:37 [aplica] cenitales: 17 pájaros; rejillas; sendero 4100 piezas; aldea 4542 piezas; 4 vistas · escena Assets/_Project/Scenes/Valdara.unity
+10:21:38 [aplica] consola:       1 "consoleErrors":0 
+10:21:38 [aplica] pasos acabados (salida 0)
+10:21:38 [aplica] cierre
+10:21:42 [aplica]   Play: False · captureFramerate 0, timeScale 1
+10:21:43 [aplica]   ganchos y mando: quitados (mandos 0)
+10:21:44 [aplica]   ventana Game de las pruebas: no había
+10:21:46 [aplica]   escena: Assets/_Project/Scenes/Valdara.unity
+10:21:46 [aplica] cerrojo soltado (26 s)
+10:23:14 [reaplica] espero el cerrojo
+10:23:14 [reaplica] cerrojo tomado; tope 270 s
+10:23:16 [reaplica] escena al empezar: Assets/_Project/Scenes/Valdara.unity · en Play: False
+10:23:37 [reaplica] actualiza: Comprobado: todo compila con los cambios de los pájaros.   Editor/SandboxBuilder.Pajaros.cs Actualizados: 1 Compilación de comprobación dentro del proyecto: 4 
+10:23:47 [reaplica] recompila: listo True
+10:23:48 [reaplica] consola:       1 "consoleErrors":0 
+10:23:49 [aplica] copia: 3bdbae74… (escena ahora da29e7f1…)
+10:23:51 [aplica] escena: Assets/_Project/Scenes/Valdara.unity
+10:23:55 [aplica] hecho
+10:23:55 [aplica]   Quitados 17 pájaros; puestos 17
+10:23:55 [aplica]   Pájaros: 5 bandadas, 11 pájaros
+10:23:55 [aplica]   Bandada del claro de la entrada: (15.20, 0.50, -124.40) sobre Roca_Media_B a 0.50 m; cuerpo libre; el gato llega a 0.50 m
+10:23:55 [aplica]   Bandada del claro de la entrada: (13.25, 0.00, -123.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del claro de la entrada: (13.75, 0.00, -124.50) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada de la orilla del sendero: (22.50, 0.00, -108.50) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada de la orilla del sendero: (22.00, 0.00, -107.75) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada de las raíces: (13.30, 0.16, -89.50) sobre Raiz_A a 0.16 m; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada de las raíces: (12.25, 0.00, -90.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del muro: (2.05, 0.00, -67.90) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del muro: (1.80, 0.00, -67.40) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del claro del puente: (8.40, 0.84, -36.60) sobre Roca_Media_A a 0.84 m; cuerpo libre; el gato llega a 0.75 m
+10:23:55 [aplica]   Bandada del claro del puente: (6.70, 0.00, -36.60) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Pájaros de la aldea: 3 bandadas, 6 pájaros
+10:23:55 [aplica]   Bandada del banco de la plaza: (3.90, 0.42, -7.30) sobre Banco a 0.42 m; cuerpo libre; el gato llega a 0.50 m
+10:23:55 [aplica]   Bandada del banco de la plaza: (3.00, 0.00, -8.60) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del huerto de Brumo: (-29.60, 0.00, -6.70) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del huerto de Brumo: (-31.00, 0.00, -6.70) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del frutal: (1.20, 0.00, 31.50) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:55 [aplica]   Bandada del frutal: (1.75, 0.00, 32.00) sobre el suelo; cuerpo libre; el gato llega a 0.25 m
+10:23:56 [aplica] escena: Assets/_Project/Scenes/Valdara.unity guardada · 7250811e…
+10:23:57 [aplica] cambiados (materiales, escenas, banco, modelos): Scenes/Valdara.unity 
+10:24:01 [aplica] cenitales: 17 pájaros; rejillas; sendero 4100 piezas; aldea 4542 piezas; 4 vistas · escena Assets/_Project/Scenes/Valdara.unity
+10:24:04 [aplica] consola:       1 "consoleErrors":0 
+10:24:04 [reaplica] pasos acabados (salida 0)
+10:24:04 [reaplica] cierre
+10:24:08 [reaplica]   Play: False · captureFramerate 0, timeScale 1
+10:24:09 [reaplica]   ganchos y mando: quitados (mandos 0)
+10:24:10 [reaplica]   ventana Game de las pruebas: no había
+10:24:12 [reaplica]   escena: Assets/_Project/Scenes/Valdara.unity
+10:24:12 [reaplica] cerrojo soltado (58 s)

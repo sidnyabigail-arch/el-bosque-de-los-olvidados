@@ -1,0 +1,47 @@
+p1_0000 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.02 -33.00 y0 Cinematic | cam -2.10 0.85 -36.10 fov 38 | cine True | t 17.53 fps 31
+p1_0026 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -33.00 y0 Cinematic | cam -2.10 0.85 -36.10 fov 38 | cine True | t 17.79 fps 26
+p1_0050 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -33.00 y0 Cinematic | cam -2.10 0.85 -36.10 fov 38 | cine True | t 18.03 fps 42
+p1_0077 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -33.00 y0 Cinematic | cam -2.10 0.85 -36.10 fov 38 | cine True | t 18.30 fps 39
+p1_0101 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -33.00 y0 Cinematic | cam -2.10 0.85 -36.10 fov 38 | cine True | t 18.54 fps 41
+p1_0126 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -32.92 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 18.79 fps 49
+p1_0150 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -32.67 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 19.03 fps 50
+p1_0176 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -32.38 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 19.29 fps 44
+p1_0202 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -32.10 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 19.55 fps 43
+p1_0225 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.84 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 19.78 fps 49
+p1_0251 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.55 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 20.04 fps 45
+p1_0276 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.40 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 20.29 fps 44
+p1_0301 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.40 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 20.54 fps 46
+p1_0325 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.40 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 20.78 fps 51
+p1_0350 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -31.40 y0 Cinematic | cam -5.00 1.55 -34.20 fov 40 | cine True | t 21.03 fps 49
+p1_0376 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.94 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 21.29 fps 46
+p1_0402 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.65 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 21.55 fps 41
+p1_0427 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.60 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 21.80 fps 39
+p1_0450 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.60 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 22.03 fps 40
+p1_0476 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.60 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 22.29 fps 39
+p1_0501 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.60 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 22.54 fps 41
+p1_0527 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.60 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 22.80 fps 39
+p1_0551 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.21 -30.41 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 23.04 fps 38
+p1_0576 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -6.70 1.20 -28.80 fov 44 | cine True | t 23.29 fps 41
+p1_0601 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 23.54 fps 42
+p1_0626 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 23.79 fps 40
+p1_0650 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 24.03 fps 40
+p1_0678 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 24.31 fps 22
+p1_0700 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 24.53 fps 45
+p1_0725 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 24.78 fps 45
+p1_0751 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 25.04 fps 46
+p1_0775 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 25.28 fps 45
+p1_0800 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 25.53 fps 44
+p1_0825 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 25.78 fps 46
+p1_0851 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 26.04 fps 44
+p1_0875 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 26.28 fps 44
+p1_0901 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 26.54 fps 44
+p1_0927 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.50 0.90 -33.40 fov 40 | cine True | t 26.80 fps 41
+p1_0950 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.84 0.95 -33.31 fov 41 | cine True sin omitir | t 27.03 fps 43
+p1_0976 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -5.92 1.19 -33.27 fov 45 | cine True sin omitir | t 27.29 fps 44
+p1_1002 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -6.35 1.58 -33.69 fov 50 | cine True sin omitir | t 27.55 fps 38
+p1_1026 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -5.65 1.96 -33.91 fov 53 | cine True sin omitir | t 27.79 fps 42
+p1_1050 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Cinematic | cam -4.99 2.15 -33.80 fov 55 | cine True sin omitir | t 28.03 fps 40
+p1_fin0 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Exploration | cam -4.98 2.15 -33.80 fov 55 | cine False | t 28.39 fps 42
+p1_fin1 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Exploration | cam -4.98 2.15 -33.80 fov 55 | cine False | t 29.30 fps 42
+p1_fin2 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Exploration | cam -4.98 2.15 -33.80 fov 55 | cine False | t 30.60 fps 43
+p1_fin3 | pip -5.20 0.00 -12.50 y90 clip - bucle Reposo lleva | carrete oculto | gato -5.00 0.10 -30.15 y0 Exploration | cam -4.98 2.15 -33.80 fov 55 | cine False | t 32.09 fps 42

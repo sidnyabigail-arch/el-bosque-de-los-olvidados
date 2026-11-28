@@ -1,0 +1,79 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/NpcAnimator.cs
+@@ -80,6 +80,8 @@
+         [SerializeField] string givenAwayKey;
+         [Tooltip("Clips que ya traen las manos en la pieza que lleva: con ellos se ve sin la capa «Brazos».")]
+         [SerializeField] string[] holdingClips = { CarryClip, RunCarryClip, "Tropezar", "Oreja" };
++        [Tooltip("La pieza de las manos se ve siempre que la lleva, con cualquier clip, y sin la capa «Brazos» (Pip v2 la sujeta de lado fuera de Llevar).")]
++        [SerializeField] bool heldAlwaysVisible;
+ 
+         [Header("Fundidos")]
+         [SerializeField] float loopFade = 0.2f;
+@@ -233,7 +235,9 @@
+         public float LimitSpeed(float wanted)
+         {
+             if (wanted < runThreshold) return wanted;
+-            float natural = CanRunCarrying ? runCarryClipSpeed : CanRun ? runClipSpeed : IsHolding && HasClip(CarryClip) ? carryClipSpeed : walkClipSpeed;
++            // Con clip de correr, solo lo que dé ese clip a la cadencia máxima; sin él, el de andar.
++            string fast = FastClip();
++            float natural = fast != null ? Natural(fast) : Natural(SlowClip());
+             return natural > 0f ? Mathf.Min(wanted, natural * maxStepRate) : wanted;
+         }
+ 
+@@ -362,7 +366,7 @@
+             dialogueTalking = UpdateConversation(out DialogueLine line);
+             string loop = Desired();
+             if (moving && hasStepRate)
+-                animator.SetFloat(StepRate, Mathf.Clamp(speed / (loop == RunCarryClip ? runCarryClipSpeed : loop == RunClip ? runClipSpeed : loop == CarryClip ? carryClipSpeed : walkClipSpeed), 0.5f, maxStepRate));
++                animator.SetFloat(StepRate, Natural(loop) > 0f ? Mathf.Clamp(speed / Natural(loop), 0.5f, maxStepRate) : 1f);
+ 
+             // Gesto que pide la línea que acaba de aparecer, girándose antes hacia el sitio si lo trae.
+             if (dialogueTalking && line != lastLine && !string.IsNullOrEmpty(line.gesture))
+@@ -385,7 +389,7 @@
+ 
+         /// <summary>El bucle que toca: moverse, hablar, escuchar (Reposo) o su reposo propio.</summary>
+         string Desired() =>
+-            moving ? (speed >= runThreshold && CanRunCarrying ? RunCarryClip : speed >= runThreshold && CanRun ? RunClip : IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip)
++            moving ? Locomotion()
+             : IsTalking ? TalkClip
+             : partner ? RestClip
+             : idleClip;
+@@ -401,6 +405,25 @@
+             return line != null && runner.Speaker == speaker;
+         }
+ 
++        /// <summary>
++        /// Andar o correr (con la pieza en las manos, Llevar o CorrerCarrete): el que menos tenga que acelerar o frenar su ciclo
++        /// para la velocidad real. El cambio está en la media geométrica de sus dos velocidades, con un 10 % de margen para que
++        /// no vaya y vuelva.
++        /// </summary>
++        string Locomotion()
++        {
++            string slow = SlowClip(), fast = FastClip();
++            if (fast == null || Natural(slow) <= 0f) return slow;
++            float edge = Mathf.Sqrt(Natural(slow) * Natural(fast)) * (currentLoop == fast ? 0.9f : 1.1f);
++            return speed >= edge ? fast : slow;
++        }
++
++        string SlowClip() => IsHolding && HasClip(CarryClip) ? CarryClip : WalkClip;
++        string FastClip() => CanRunCarrying ? RunCarryClip : CanRun ? RunClip : null;
++
++        float Natural(string clip) =>
++            clip == RunCarryClip ? runCarryClipSpeed : clip == RunClip ? runClipSpeed : clip == CarryClip ? carryClipSpeed : walkClipSpeed;
++
+         /// <summary>El giro hacia lo que va a señalar, el gesto cuando ya apunta y la vuelta cuando acaba.</summary>
+         void UpdateAim(string loop, float dt)
+         {
+@@ -482,10 +505,10 @@
+             bool holding = IsHolding;
+             // ¿El clip que suena ya sujeta la pieza? (el puesto con Play, o el bucle)
+             bool carrying = System.Array.IndexOf(holdingClips, played ?? loop) >= 0;
+-            bool arms = holding && !carrying && played == null && armsLayer >= 0;
++            bool arms = !heldAlwaysVisible && holding && !carrying && played == null && armsLayer >= 0;
+             armsWeight = Mathf.MoveTowards(armsWeight, arms ? 1f : 0f, armsBlendSpeed * Time.deltaTime);
+             if (armsLayer >= 0) animator.SetLayerWeight(armsLayer, armsWeight);
+-            if (piece != null && piece.transform.parent == piece.bone) SetRenderers(piece, holding && (carrying || arms || KeepHeldVisible));
++            if (piece != null && piece.transform.parent == piece.bone) SetRenderers(piece, holding && (carrying || arms || KeepHeldVisible || heldAlwaysVisible));
+         }
+ 
+         void UpdateGiven()

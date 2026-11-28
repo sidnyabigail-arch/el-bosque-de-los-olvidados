@@ -1,0 +1,10 @@
+--- a/ElBosque/Assets/_Project/Scripts/UI/PauseMenuView.cs
++++ b/ElBosque/Assets/_Project/Scripts/UI/PauseMenuView.cs
+@@ -362,6 +362,7 @@
+             AddSlider("Efectos", () => GameAudio.EffectsVolume, v => GameAudio.EffectsVolume = v);
+             AddSlider("Ambiente", () => GameAudio.AmbienceVolume, v => GameAudio.AmbienceVolume = v);
+             AddToggle("Pantalla completa", () => GameSettings.Fullscreen, v => GameSettings.Fullscreen = v);
++            AddSlider("Sacudidas de cámara", () => GameSettings.CameraShake, v => GameSettings.CameraShake = v);
+         }
+ 
+         void CloseOptions()

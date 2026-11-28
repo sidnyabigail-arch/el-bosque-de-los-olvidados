@@ -1,0 +1,78 @@
+--- a/ElBosque/Assets/_Project/Scripts/Interaction/SymbolDial.cs
++++ b/ElBosque/Assets/_Project/Scripts/Interaction/SymbolDial.cs
+@@ -1,3 +1,5 @@
++using System.Collections;
++using ElBosque.Audio;
+ using ElBosque.Core;
+ using UnityEngine;
+ 
+@@ -5,7 +7,8 @@
+ {
+     /// <summary>
+     /// Rueda de un símbolo: cada interacción pasa al siguiente. El indicador nombra el símbolo
+-    /// visible, así la pista no depende de la calidad del arte (P08). Se guarda en GameState.
++    /// visible, así la pista no depende de la calidad del arte (P08), y cada símbolo tiene su propio tono
++    /// (C03.04: formas y sonido; el color no es la única información). Se guarda en GameState.
+     /// </summary>
+     public class SymbolDial : PersistentInteractable
+     {
+@@ -14,12 +17,30 @@
+         [SerializeField] string[] symbols = { "gota", "rueda", "casa" };
+         [Tooltip("Un visual por símbolo, en el mismo orden.")]
+         [SerializeField] GameObject[] visuals;
++        [Tooltip("Disco que gira una posición con cada cambio; vacío = ninguno.")]
++        [SerializeField] Transform wheel;
++        [SerializeField] float spinSeconds = 0.18f;
++        [Tooltip("Segundos entre el clic y el tono del símbolo.")]
++        [SerializeField] float toneDelay = 0.09f;
++
++        Quaternion wheelRest;
+ 
+         public int Index => Mathf.RoundToInt(GameState.GetValue(PersistentId, 0f)) % symbols.Length;
+         public string Current => symbols[Index];
++        /// <summary>Clave del tono del símbolo visible.</summary>
++        public string ToneKey => SoundKeys.SymbolTone(Current);
+         public override string Prompt => $"Girar el {label} ({Current})";
+ 
+-        void Start() => Show();
++        void Awake()
++        {
++            if (wheel != null) wheelRest = wheel.localRotation;
++        }
++
++        void Start()
++        {
++            Show();
++            if (wheel != null) wheel.localRotation = WheelAt(Index);
++        }
+ 
+         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
+         {
+@@ -33,9 +54,27 @@
+         {
+             GameState.SetValue(PersistentId, (Index + 1) % symbols.Length);
+             Show();
++            GameAudio.PlayAt(ToneKey, InteractionPoint, toneDelay);
++            if (wheel != null)
++            {
++                StopAllCoroutines();
++                StartCoroutine(Spin(Index));
++            }
+             return null;
+         }
+ 
++        Quaternion WheelAt(float position) => wheelRest * Quaternion.AngleAxis(position * 360f / symbols.Length, Vector3.up);
++
++        IEnumerator Spin(int to)
++        {
++            for (float t = 0f; t < 1f; t += Time.deltaTime / Mathf.Max(0.01f, spinSeconds))
++            {
++                wheel.localRotation = WheelAt(Mathf.Lerp(to - 1f, to, Mathf.SmoothStep(0f, 1f, t)));
++                yield return null;
++            }
++            wheel.localRotation = WheelAt(to);
++        }
++
+         void Show()
+         {
+             for (int i = 0; i < visuals.Length; i++) visuals[i].SetActive(i == Index);

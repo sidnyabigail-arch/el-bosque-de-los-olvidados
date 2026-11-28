@@ -16,17 +16,13 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "\xBFT\xFA traes la campanilla? Mora dice que vienes de fuera."
-    - speaker: "T\xFA"
-      text: Busco a mi abuela, Nara.
-    - speaker: 
-      text: "No conozco a ninguna Nara\u2026 Pero toma: una cinta violeta. As\xED
-        me distinguir\xE1s entre los de la plaza."
-    - speaker: 
-      text: "Vivo con mi padre, Elio, en la casa de las flores, al este. Y Brumo
-        tiene una caba\xF1a para viajeros al oeste: dile que vas de mi parte."
+      text: "\xA1Mis flores, por todas partes! Y mi carrete\u2026 \xBFD\xF3nde habr\xE1
+        ido a parar?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
-    setFlag: pip_conocido
-    giveItem: {fileID: 11400000, guid: 07043da222b3eeb9694c6c19be3c3306, type: 2}
+    setFlag: 
+    giveItem: {fileID: 0}
     giveAmount: 1

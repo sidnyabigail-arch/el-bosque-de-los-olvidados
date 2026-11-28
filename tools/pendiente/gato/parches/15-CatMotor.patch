@@ -1,0 +1,20 @@
+--- a/ElBosque/Assets/_Project/Scripts/Player/CatMotor.cs
++++ b/ElBosque/Assets/_Project/Scripts/Player/CatMotor.cs
+@@ -62,6 +62,8 @@
+         public float RunSpeed => runSpeed;
+         /// <summary>Media vuelta corriendo en curso.</summary>
+         public bool IsPivoting => pivotTime >= 0f;
++        /// <summary>Grados de la última media vuelta, con signo: positivo, hacia la derecha (visto desde arriba).</summary>
++        public float PivotTurn { get; private set; }
+ 
+         /// <summary>Se suelta el stick corriendo: frenada.</summary>
+         public event Action Braked;
+@@ -171,6 +173,8 @@
+             pivotDirection = desired.normalized;
+             pivotFrom = transform.rotation;
+             pivotTo = Quaternion.LookRotation(pivotDirection, Vector3.up);
++            // El giro va por el lado más corto (Slerp): el mismo que da el ángulo con signo.
++            PivotTurn = Vector3.SignedAngle(Flat(transform.forward), pivotDirection, Vector3.up);
+             CombatLog.Add($"media vuelta corriendo a {planarVelocity.magnitude:0.00} m/s");
+             Pivoted?.Invoke();
+         }

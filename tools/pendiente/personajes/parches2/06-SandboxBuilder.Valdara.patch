@@ -1,0 +1,57 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -680,7 +680,7 @@
+             }),
+             Node("valdara", next: "menu", lines: new[]
+             {
+-                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí.", "Senalar"),
++                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí.", "Senalar", EntranceArch),
+                 Line("", "Si algo te sale al paso por el camino, no corras hacia ello. Míralo primero."),
+             }));
+ 
+@@ -735,7 +735,7 @@
+         static DialogueAsset MoraPlazaDialogue() => Dialogue("Mora_Plaza",
+             Node("inicio", next: "menu", lines: new[]
+             {
+-                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río.", "Senalar"),
++                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río.", "Senalar", Vector3.zero),
+             }),
+             Node("menu", choices: new[]
+             {
+@@ -749,7 +749,7 @@
+             // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
+             Node("arraigo", next: "menu", setFlag: "mora_vinculo", giveItem: Item("Soporte", "soporte", "soporte portátil", "soportes portátiles"), lines: new[]
+             {
+-                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito.", "Senalar"),
++                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito.", "Senalar", Vector3.zero),
+                 Line("", "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta por el puente de piedra. En el depósito guardo provisiones para las expediciones."),
+                 Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, lee su ficha testigo."),
+             }),
+@@ -794,7 +794,7 @@
+                 Node("inicio", next: "menu", setFlag: "brumo_conocido", giveItem: Item("Farol", "farol", "farol", "faroles"), lines: new[]
+                 {
+                     Line("", "Así que tú traes la campanilla. Pasa: la cama ya sirve y el techo aguanta."),
+-                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta.", "Senalar"),
++                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta.", "Senalar", LanternHook),
+                 }),
+                 Node("menu", choices: new[]
+                 {
+@@ -820,7 +820,7 @@
+ 
+             // Colocar el farol (C02.01): un gancho junto a la puerta.
+             Transform hook = Group("Gancho del farol", world);
+-            hook.localPosition = CabinCenter + new Vector3(2.05f, 0f, -2.6f);
++            hook.localPosition = LanternHook;
+             Material iron = Mat("Hierro", new Color(0.3f, 0.3f, 0.33f));
+             Primitive(PrimitiveType.Cylinder, "Poste", hook, new Vector3(0f, 0.55f, 0f), new Vector3(0.07f, 0.55f, 0.07f), iron);
+             Transform empty = Group("Gancho vacío", hook);
+@@ -839,6 +839,9 @@
+             return cabin;
+         }
+ 
++        /// <summary>Gancho del farol, junto a la puerta de la cabaña; Brumo lo señala.</summary>
++        static Vector3 LanternHook => CabinCenter + new Vector3(2.05f, 0f, -2.6f);
++
+         static Transform BuildBadger(Transform parent, string name, Vector3 position, float yaw)
+         {
+             // Tejón robusto (§3: Brumo), un poco más alto que el gato: el modelo de Blender (Art/Personajes/brumo,

@@ -1,0 +1,19 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
+@@ -37,6 +37,16 @@
+         public const string CortezaHurt = "corteza_recibe";
+         public const string CortezaStunned = "corteza_aturdida";
+         public const string CortezaFall = "corteza_cae";
++        // Claves preparadas para el ataque de raíces, el barrido y la derrota de la Corteza (v4). Aún sin archivo: hasta que
++        // lo tengan, CortezaSounds pone la de reserva que se indica (no avisa de que faltan).
++        /// <summary>Brotan las raíces del ataque. Reserva: corteza_golpe.</summary>
++        public const string CortezaRoots = "corteza_raices";
++        /// <summary>El brazo de raíz barre por delante (Cortezas de la noche). Reserva: corteza_golpe.</summary>
++        public const string CortezaSweep = "corteza_barrido";
++        /// <summary>El sello de una Corteza vencida parpadea y se apaga. Reserva: corteza_aturdida, bajo.</summary>
++        public const string CortezaSealOff = "corteza_sello_apaga";
++        /// <summary>Los restos de una Corteza vencida se hunden en la tierra. Reserva: corteza_emerge, bajo.</summary>
++        public const string CortezaSink = "corteza_se_hunde";
+         public const string ObjectBreak = "objeto_rompe";
+ 
+         // ---------- Interacción ----------

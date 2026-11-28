@@ -1,0 +1,17 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.P05.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.P05.cs
+@@ -112,12 +112,13 @@
+             SetString(witness, "persistentId", Id("caja_testigos.cinta"));
+             SetRef(witness, "proofItem", ribbon);
+             SetRef(witness, "evidence", Evidence("Cinta", "cinta_pip", "Cinta violeta de Pip",
+-                "Pip la regaló para distinguirlo entre los de la plaza. Su firma quedó registrada en la caja de testigos junto a la campanilla.",
++                "Pip la regaló para distinguirlo entre los de la plaza. Su firma quedó registrada en la caja de testigos junto a la campanilla: un lazo.",
+                 Provenance.WitnessBox));
+             SetString(witness, "where", "Caja de testigos de la cabaña");
+             SetString(witness, "objectiveAfter", objectiveAfter);
+             SetRef(witness, "proofVisual", proof);
+             SetRef(witness, "goldenThread", thread);
++            BuildRibbonSign(box);
+             SetRef(witness, "point", point);
+         }
+ 

@@ -1,0 +1,40 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/SoundKeys.cs
+@@ -80,6 +80,25 @@
+         /// <summary>Cacareo de una gallina: se llama desde cada gallina con <see cref="GameAudio.PlayAt(string, UnityEngine.Vector3, float)"/>. Alcance corto.</summary>
+         public const string HenCluck = "gallina_cacareo";
+ 
++        // ---------- Molino (C03) ----------
++        /// <summary>Tonos de los símbolos del soporte: uno por símbolo, siempre igual (<see cref="SymbolTone"/>).</summary>
++        public const string SymbolWheel = "simbolo_rueda";
++        public const string SymbolDrop = "simbolo_gota";
++        public const string SymbolHouse = "simbolo_casa";
++        public const string SymbolBow = "simbolo_lazo";
++        public const string SymbolBell = "simbolo_campana";
++        /// <summary>Un golpe seco en el piso de arriba (al cerrar el diario del molino, una sola vez).</summary>
++        public const string KnockAbove = "golpe_arriba";
++        /// <summary>Un zarpazo que rebota en una Corteza sujeta por su raíz (o en el nudo que no está a la vista).</summary>
++        public const string HitDeflected = "golpe_rebota";
++        /// <summary>El soporte del molino con sus tres componentes: vibra y se encienden los símbolos.</summary>
++        public const string SupportArmed = "soporte_vibra";
++        /// <summary>La ventana de memoria que abre la restauración (C03.04).</summary>
++        public const string MemoryWindow = "memoria_ventana";
++
++        /// <summary>Clave del tono de un símbolo por su nombre: «rueda» → «simbolo_rueda».</summary>
++        public static string SymbolTone(string symbol) => "simbolo_" + symbol;
++
+         // ---------- Ambientes en bucle ----------
+         public const string AmbForestDay = "amb_bosque_dia";
+         public const string AmbForestNight = "amb_bosque_noche";
+@@ -89,5 +108,11 @@
+         public const string AmbRiver = "amb_rio";
+         public const string AmbMillWheel = "amb_molino";
+         public const string AmbWind = "amb_viento";
++        /// <summary>Fondo de dentro del molino: sala de madera y el agua del foso amortiguada.</summary>
++        public const string AmbMillInterior = "amb_molino_interior";
++        /// <summary>Mecanismo del molino girando a tirones, sin agua (emisor, hasta «molino_restaurado»).</summary>
++        public const string AmbMechanismDry = "amb_mecanismo_seco";
++        /// <summary>El mismo mecanismo con el agua que le llega (emisor, desde «molino_restaurado»).</summary>
++        public const string AmbMechanismWater = "amb_mecanismo_agua";
+     }
+ }

@@ -1,0 +1,15 @@
+f2112 t27.2068 r29.4241 x1.00 | frenada desde 5.12 m/s
+f2520 t32.2029 r34.4202 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 2)
+f2539 t32.4063 r34.6236 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 1)
+f2558 t32.6130 r34.8303 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 0)
+f2577 t32.8195 r35.0368 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 2)
+f2595 t33.0237 r35.2410 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 1)
+f2614 t33.2307 r35.4480 x1.00 | Corteza encaja el golpe 1: retrocede 0.08 m, se inclina 7 grados (vida 0)
+f3485 t43.0651 r45.2824 x1.00 | frenada desde 3.80 m/s
+f3571 t44.0707 r46.2880 x1.00 | frenada desde 3.80 m/s
+f3725 t45.7803 r47.9976 x1.00 | frenada desde 3.80 m/s
+f3802 t46.6271 r48.8444 x1.00 | frenada desde 3.80 m/s
+f3965 t48.4684 r50.6857 x1.00 | frenada desde 3.80 m/s
+f4118 t50.0519 r52.2692 x1.00 | frenada desde 3.80 m/s
+f4246 t51.3864 r53.6037 x1.00 | frenada desde 3.80 m/s
+f4350 t52.5366 r54.7539 x1.00 | frenada desde 3.80 m/s

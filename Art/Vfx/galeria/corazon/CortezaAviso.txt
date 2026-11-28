@@ -1,0 +1,11 @@
+clave CortezaAviso capas 3 duración 0.92 s pico 0.800 s
+  capa Zona (informa) máx 1
+  capa Borde (informa) máx 1
+  capa Eco (informa) máx 1
+0 ms: 3 partículas en 3 capas · reducido 3
+200 ms: 3 partículas en 3 capas · reducido 3
+450 ms: 3 partículas en 3 capas · reducido 3
+650 ms: 3 partículas en 3 capas · reducido 3
+780 ms: 3 partículas en 3 capas · reducido 3
+800 ms: 3 partículas en 3 capas · reducido 3
+850 ms: 3 partículas en 3 capas · reducido 3

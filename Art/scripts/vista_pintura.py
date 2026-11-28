@@ -11,7 +11,7 @@ al recorte y superpuesta a él. A mano:
 - f, h0, altura, cam_x, cam_z: la cámara de la pintura (focal en px, fila del horizonte, altura y posición de la
   cámara en metros), la de la clase de revisión de Unity de la región (REGION_CAMARA en su .env).
 - ancho, alto: tamaño de la pintura en px. WxH+X+Y: el recorte, en px de la pintura. escala: aumento del recorte.
-- agua 1: lámina translúcida a y = 0 (regiones con agua). Sin ella el fondo sale transparente, para superponer.
+- agua 1: lámina a la cota ELBOSQUE_Y_AGUA (por defecto 0 m). Sin lámina, el fondo sale transparente.
 - pieza@px,py,h,giro: el píxel de la pintura en el que cae el origen de la pieza, la altura de ese origen (m) y su
   giro en grados de Unity; igual que el SBlock/SPx o el `SITIO` del constructor.
 
@@ -19,6 +19,7 @@ Convenciones del proyecto: los kits escriben en coordenadas de Unity (x este, y 
 y el FBX se reimporta en esas mismas coordenadas de Blender.
 """
 import math
+import os
 import sys
 
 import bpy
@@ -88,7 +89,9 @@ if agua:
     material = bpy.data.materials.new("_agua")
     material.diffuse_color = (0.05, 0.42, 0.42, 0.72)
     malla.materials.append(material)
-    escena.collection.objects.link(bpy.data.objects.new("_agua", malla))
+    lamina = bpy.data.objects.new("_agua", malla)
+    lamina.location.z = float(os.environ.get("ELBOSQUE_Y_AGUA", "0"))
+    escena.collection.objects.link(lamina)
 mundo_b = bpy.data.worlds.new("Fondo")
 mundo_b.color = (0.05, 0.3, 0.3)
 escena.world = mundo_b

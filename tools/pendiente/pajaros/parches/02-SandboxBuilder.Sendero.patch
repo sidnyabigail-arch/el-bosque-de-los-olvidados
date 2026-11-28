@@ -1,0 +1,28 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Sendero.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Sendero.cs
+@@ -1281,22 +1281,9 @@
+                 renderer.shadowCastingMode = ShadowCastingMode.Off;
+             }
+ 
+-            // Pájaros posados en la tierra y en las piedras: salen volando cuando el gato se acerca.
+-            var random = new System.Random(77);
+-            int birds = 0;
+-            for (int i = 20; i < spine.Count; i += 23, birds++)
+-            {
+-                Vector3 along = (spine[i] - spine[i - 1]).normalized;
+-                Vector3 p = spine[i] + new Vector3(along.z, 0f, -along.x) * ((float)random.NextDouble() * 2.4f - 1.2f);
+-                Transform bird = Group("Pájaro", life);
+-                bird.localPosition = new Vector3(p.x, GroundHeight(p), p.z);
+-                bird.localRotation = Quaternion.Euler(0f, (float)random.NextDouble() * 360f, 0f);
+-                GameObject resting = NKit(birds % 2 == 0 ? "Pajaro_Posado_A" : "Pajaro_Posado_B", bird, Vector3.zero, 0f, 1.7f);
+-                GameObject flying = NKit("Pajaro_Vuelo", bird, Vector3.zero, 0f, 1.7f);
+-                var flee = bird.gameObject.AddComponent<ElBosque.Mission.FleeOnApproach>();
+-                SetRef(flee, "resting", resting);
+-                SetRef(flee, "flying", flying);
+-            }
++            // Pájaros posados que salen volando cuando el gato se acerca: bandadas repartidas por los claros, las piedras y
++            // la orilla del camino (SandboxBuilder.Pajaros.cs).
++            BuildSenderoBirds(life);
+             // Caracoles en las rocas y los muros; no huyen.
+             foreach (Vector3 p in new[] { new Vector3(0.6f, 0.62f, -62.2f), new Vector3(8.9f, 0.02f, -58.2f), new Vector3(-9.2f, 0.02f, -71.2f), new Vector3(16.9f, 0.6f, -70.1f), new Vector3(3.6f, 0.02f, -117.6f) })
+                 NKit("Caracol", life, p, p.x * 53f, 1.6f);

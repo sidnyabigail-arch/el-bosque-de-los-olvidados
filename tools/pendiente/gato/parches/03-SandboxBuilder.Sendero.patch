@@ -1,0 +1,70 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Sendero.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Sendero.cs
+@@ -54,8 +54,18 @@
+         static readonly Vector3 SenderoArena = new Vector3(8.5f, 0f, -50.6f);
+         const float SenderoArenaYaw = 45f;
+         const float SenderoArenaSize = 9f;
+-        /// <summary>Raíz inmóvil para practicar el golpe: junto al ramal, antes de entrar en el encuentro.</summary>
+-        static readonly Vector3 SenderoArenaRoot = new Vector3(6f, 0f, -45.4f);
++        /// <summary>
++        /// Raíz inmóvil para practicar el golpe (C01.03: primero la raíz, después el ataque anunciado): junto al ramal, fuera
++        /// del encuentro y dentro del claro isométrico (<see cref="SenderoIsoGlade"/>), porque el golpe solo existe en ISO.
++        /// Antes, en (6, −45,4), quedaba en la tercera persona del sendero y el tutorial no se podía hacer (2026-11-26).
++        /// </summary>
++        static readonly Vector3 SenderoArenaRoot = new Vector3(7.1f, 0f, -44.9f);
++        /// <summary>
++        /// Hueco isométrico en la tercera persona del sendero: el claro del mojón, el ramal desde la raíz de práctica y el
++        /// encuentro (rectángulo del mundo, x y z). Deja fuera el sendero (borde este en x ≈ 5,1 a esa altura) con el margen
++        /// de salida de CameraZone (0,6 m): andar por el sendero no cambia de cámara.
++        /// </summary>
++        static readonly Rect SenderoIsoGlade = Rect.MinMaxRect(5.3f, -62f, 15f, -43f);
+         /// <summary>Punto de control tras una derrota: en el sendero, a la entrada del ramal, mirando al claro.</summary>
+         static readonly Vector3 SenderoArenaRetry = new Vector3(3.6f, 0f, -46.6f);
+         /// <summary>Segunda tabla del puente, al pie del mojón, detrás de la Corteza.</summary>
+@@ -1163,6 +1173,46 @@
+             var cameraZone = zone.gameObject.AddComponent<ElBosque.Cameras.CameraZone>();
+             SetString(cameraZone, "zoneId", Id("sendero.bosque"));
+             Set(cameraZone, "openAir", p => p.boolValue = true);
++            SetSenderoIsoGlade(cameraZone);
++        }
++
++        /// <summary>El hueco isométrico del claro del mojón (<see cref="SenderoIsoGlade"/>) en la zona TER del sendero.</summary>
++        static void SetSenderoIsoGlade(ElBosque.Cameras.CameraZone cameraZone)
++        {
++            Transform t = cameraZone.transform;
++            Vector3 center = t.InverseTransformPoint(new Vector3(SenderoIsoGlade.center.x, 3f, SenderoIsoGlade.center.y));
++            Vector3 size = new Vector3(SenderoIsoGlade.width, 10f, SenderoIsoGlade.height);
++            Set(cameraZone, "cutouts", p =>
++            {
++                p.arraySize = 1;
++                p.GetArrayElementAtIndex(0).boundsValue = new Bounds(center, size);
++            });
++        }
++
++        /// <summary>
++        /// Arreglo del tutorial «Golpea la raíz» en la escena abierta (Valdara), sin reconstruirla: lleva la raíz de práctica y
++        /// su ayuda a <see cref="SenderoArenaRoot"/> y abre el hueco isométrico del claro en la zona TER del sendero. Hay que
++        /// guardar la escena después. Devuelve lo que hizo.
++        /// </summary>
++        public static string ApplySenderoPracticeRoot()
++        {
++            GameObject arena = GameObject.Find("Claro del mojón (Corteza)");
++            if (arena == null) return "No está el claro del mojón en la escena abierta";
++            Transform root = arena.transform.Find("Raíz de práctica");
++            Transform hint = arena.transform.Find("Ayuda: golpear");
++            var zone = Object.FindObjectsByType<ElBosque.Cameras.CameraZone>(FindObjectsInactive.Include).FirstOrDefault(z => z.name == "Zona TER del bosque");
++            if (root == null || hint == null || zone == null) return $"Falta algo: raíz {root != null}, ayuda {hint != null}, zona {zone != null}";
++            Vector3 before = root.position;
++            Undo.RecordObjects(new Object[] { root, hint }, "Raíz de práctica");
++            Vector3 offset = hint.position - root.position;
++            root.position = SenderoArenaRoot;
++            hint.position = SenderoArenaRoot + offset;
++            SetSenderoIsoGlade(zone);
++            EditorUtility.SetDirty(root);
++            EditorUtility.SetDirty(hint);
++            EditorUtility.SetDirty(zone);
++            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(arena.scene);
++            return $"Raíz de práctica de ({before.x:0.0}, {before.z:0.0}) a ({SenderoArenaRoot.x:0.0}, {SenderoArenaRoot.z:0.0}); hueco isométrico {SenderoIsoGlade} en «{zone.name}»";
+         }
+ 
+         /// <summary>Vida del bosque: luciérnagas en lo umbrío y animalillos que huyen al acercarse el gato.</summary>

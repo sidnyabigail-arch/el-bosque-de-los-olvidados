@@ -1,0 +1,12 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.cs
+@@ -378,6 +378,9 @@
+         /// <summary>Versión dibujada de un material importado de Blender (personajes, mallas suaves).</summary>
+         static Material CharacterMat(string character, Material source)
+         {
++            // Los personajes con textura sobre su UV (el gato de Tripo: CharacterImport le cambia el material del FBX por
++            // «Gato Textura», con ElBosque/DibujoPersonaje) se quedan con el suyo.
++            if (source != null && source.shader != null && source.shader.name == "ElBosque/DibujoPersonaje") return source;
+             Color color = source.HasProperty("_BaseColor") ? source.GetColor("_BaseColor") : source.color;
+             bool emissive = source.HasProperty("_EmissionColor") && source.GetColor("_EmissionColor").maxColorComponent > 0.01f;
+             return Mat($"{character} {source.name}", color, emissive);

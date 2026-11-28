@@ -1,0 +1,130 @@
+{
+  "_nota": "Medidas de 07-corazon-blanco-v2.png (1536x1024) para tools/region/ajusta_camara.py. Círculos: el borde exterior de la albardilla del anillo (ajustado a 9 puntos del contorno visible: (358,495) (1192,500) (580,371) (1000,372) (470,600) (560,628) (600,637) (640,640) (850,635)), los cuatro discos de las zonas seguras (borde de arriba del disco) y dos piedras redondas del arroyo de abajo. El disco de arriba del sello (128x33 en la fila 446, 0,25) sale mucho más aplastado que todo lo demás y se deja fuera: pintado más plano. Gato: orejas 822, pies 887. Nara: orejas 650, pies 708. Hito del origen: el centro del anillo en el suelo de la arena cae en la fila 504, no en la 500 del centro de la elipse: la elipse es de la albardilla (0,35 m más alta) y en perspectiva el centro del círculo queda unos 10 px por encima del centro de la elipse. ajusta_camara.py da la altura sobre el suelo del gato (el de fuera, -0,40); sobre el suelo de la arena la cámara está a 53,43 - 0,40 = 53,03 m. REGION_CAMARA y plano_corazon.py usan 5899 -1666 53.03 -0.17 -144.16.",
+  "imagen": [
+    1536,
+    1024
+  ],
+  "circulos": [
+    {
+      "nombre": "anillo (albardilla, borde de fuera)",
+      "fila": 500,
+      "ancho": 834,
+      "alto": 298
+    },
+    {
+      "nombre": "zona segura NO",
+      "fila": 411,
+      "ancho": 58,
+      "alto": 21
+    },
+    {
+      "nombre": "zona segura NE",
+      "fila": 412,
+      "ancho": 52,
+      "alto": 18.5
+    },
+    {
+      "nombre": "zona segura SO",
+      "fila": 554,
+      "ancho": 48,
+      "alto": 18
+    },
+    {
+      "nombre": "zona segura SE",
+      "fila": 554,
+      "ancho": 54,
+      "alto": 20
+    },
+    {
+      "nombre": "piedra del arroyo (505,940)",
+      "fila": 940,
+      "ancho": 35,
+      "alto": 16
+    },
+    {
+      "nombre": "piedra del arroyo (553,952)",
+      "fila": 952,
+      "ancho": 37,
+      "alto": 16
+    }
+  ],
+  "tamanos": [
+    {
+      "nombre": "gato (orejas a pies)",
+      "fila_base": 887,
+      "pixeles": 65,
+      "metros": 0.85
+    }
+  ],
+  "muestras": [
+    {
+      "nombre": "Nara (orejas a pies)",
+      "fila_base": 708,
+      "pixeles": 58
+    },
+    {
+      "nombre": "farol de la zona NO",
+      "fila_base": 428,
+      "pixeles": 24
+    },
+    {
+      "nombre": "farol de la zona SE",
+      "fila_base": 582,
+      "pixeles": 25
+    },
+    {
+      "nombre": "nicho NO (ancho del arco)",
+      "fila_base": 487,
+      "pixeles": 83
+    },
+    {
+      "nombre": "nicho NE (ancho del arco)",
+      "fila_base": 485,
+      "pixeles": 75
+    },
+    {
+      "nombre": "nicho S (ancho del arco)",
+      "fila_base": 672,
+      "pixeles": 77
+    },
+    {
+      "nombre": "nicho NO (alto)",
+      "fila_base": 487,
+      "pixeles": 116
+    },
+    {
+      "nombre": "nicho S (alto)",
+      "fila_base": 672,
+      "pixeles": 110
+    }
+  ],
+  "escala": 1.6,
+  "origen": "centro del anillo",
+  "hitos": [
+    {
+      "nombre": "centro del anillo",
+      "px": 775,
+      "py": 504
+    },
+    {
+      "nombre": "gato",
+      "px": 765,
+      "py": 887
+    },
+    {
+      "nombre": "Nara",
+      "px": 335,
+      "py": 708
+    },
+    {
+      "nombre": "centro del arco de raíces",
+      "px": 757,
+      "py": 815
+    },
+    {
+      "nombre": "refugio del este (frente)",
+      "px": 1075,
+      "py": 700
+    }
+  ]
+}

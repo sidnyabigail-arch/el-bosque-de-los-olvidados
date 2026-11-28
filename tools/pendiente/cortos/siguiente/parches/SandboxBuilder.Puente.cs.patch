@@ -1,0 +1,26 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Puente.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Puente.cs
+@@ -65,8 +65,8 @@
+             s.Piece(0f, "La tabla, en sus patas", first, CutscenePieceAction.Show);
+             s.Animate(0f, "Lleva la tabla", player, "Sosteniendo").seconds = 2.75f;
+ 
+-            // S0. Por encima del hombro del gato: Mora se aparta un paso y señala el primer hueco.
+-            s.Shot(0f, "S0. Mora señala", CutsceneFrame.World, new Vector3(-5.3f, 0.9f, -32f), new Vector3(-2.75f, 0.55f, -34.7f), 40f);
++            // S0. Por detrás de Mora: se aparta un paso y señala el primer hueco; al fondo, el gato con la tabla en la orilla.
++            s.Shot(0f, "S0. Mora señala", CutsceneFrame.World, new Vector3(-2.1f, 0.85f, -36.1f), new Vector3(-4.3f, 0.4f, -33f), 38f);
+             CutsceneStep aside = s.Move(0f, "Mora se aparta", mora, 1f, 0.4f, OnGround(MoraAside));
+             aside.fromCurrent = true;
+             aside.faceMovement = false;
+@@ -74,9 +74,10 @@
+             s.Animate(0.7f, "Señala el hueco", mora, "Senalar");
+             s.Line(0.3f, mora, "Mora", "¡Ahí, donde falta!", 1.4f);
+ 
+-            // S1. Tres cuartos por encima del tablero, desde el sureste: el gato entra con la tabla y el hueco se ve abierto.
++            // S1. Desde la orilla sur, en alto y a lo largo del puente: el gato entra con la tabla (le sobresale por los lados)
++            //     hacia los huecos, que se ven abiertos; los postes quedan a los lados del cuadro.
+             const float s1 = 1.2f, walkPace = 1.1f;
+-            s.Shot(s1, "S1. La primera", CutsceneFrame.World, new Vector3(-3.3f, 1.3f, -33.3f), new Vector3(-5f, 0.3f, -31.3f), 42f);
++            s.Shot(s1, "S1. La primera", CutsceneFrame.World, new Vector3(-5f, 1.55f, -34.2f), new Vector3(-5f, 0.15f, -31.2f), 40f);
+             float walkIn = CutsceneScript.Seconds(walkPace, -1f, catFrom, catFirst);
+             Walk(s, s1, walkPace, player, catFrom, catFirst, true);
+             Walk(s, s1, walkPace, first, Held(catFrom), Held(catFirst), false);

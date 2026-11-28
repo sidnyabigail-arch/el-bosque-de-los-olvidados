@@ -1,0 +1,12 @@
+punto                  pintura           unity   dif (u - p)
+tronco_luz     (228,187,183) (231,184,181)     +3   -3   -2 ok
+tronco_media   (158,119,111) (169,129,122)    +11  +10  +11 ok
+tronco_sombra  ( 83, 63, 66) ( 84, 65, 67)     +1   +2   +1 ok
+raices_base    (134,102, 90) (127, 91, 85)     -7  -11   -5 ok
+copa_arriba    (233,199,211) (237,205,201)     +4   +6  -10 ok
+copa_centro    (248,216,194) (250,221,206)     +2   +5  +12   
+copa_borde     (193,166,202) (201,175,204)     +8   +9   +2 ok
+copa_sombra    (158,134,164) (166,140,158)     +8   +6   -6 ok
+luz_interior   (253,248,208) (254,254,222)     +1   +6  +14   
+copa_dorada    (250,231,179) (254,242,184)     +4  +11   +5 ok
+peor diferencia por canal: 14

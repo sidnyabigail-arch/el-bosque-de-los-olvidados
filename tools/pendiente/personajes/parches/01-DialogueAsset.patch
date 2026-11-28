@@ -1,0 +1,11 @@
+--- a/ElBosque/Assets/_Project/Scripts/Dialogue/DialogueAsset.cs
++++ b/ElBosque/Assets/_Project/Scripts/Dialogue/DialogueAsset.cs
+@@ -39,6 +39,8 @@
+         [Tooltip("Vacío = quien inicia la conversación.")]
+         public string speaker;
+         [TextArea(2, 4)] public string text;
++        [Tooltip("Gesto de un disparo de quien habla al aparecer la línea (estado de su Animator: «Senalar»); vacío = ninguno.")]
++        public string gesture;
+     }
+ 
+     [Serializable]

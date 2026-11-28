@@ -66,8 +66,8 @@ namespace ElBosque.EditorTools
 
             Transform enemies = Group("Cortezas de la noche", world);
             float yaw = sector.eulerAngles.y;
-            Corteza left = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(-1.9f, 0f, -4.8f)), yaw + 20f, Id("fragmento_noche_1"));
-            Corteza right = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(1.9f, 0f, -4.8f)), yaw - 20f, Id("fragmento_noche_2"));
+            Corteza left = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(-1.9f, 0f, -4.8f)), yaw + 20f, Id("fragmento_noche_1"), sweep: true);
+            Corteza right = BuildCorteza(enemies, director, sector.TransformPoint(new Vector3(1.9f, 0f, -4.8f)), yaw - 20f, Id("fragmento_noche_2"), sweep: true);
             enemies.gameObject.SetActive(false);
             EncounterController encounter = BuildNightEncounter(world, sector, cat, director, left, right);
 
@@ -207,8 +207,12 @@ namespace ElBosque.EditorTools
 
         static GameObject BuildPip(Transform sector, DialogueRunner runner)
         {
-            Transform pip = BuildRabbit(sector, "Pip", new Vector3(-0.8f, 0f, -2.1f), 30f,
-                Mat("Pip pelaje", new Color(0.72f, 0.6f, 0.5f)), Mat("Cinta violeta", new Color(0.55f, 0.3f, 0.75f), emissive: true));
+            // El modelo de Blender (SandboxBuilder.Personajes.cs), sin el carrete; la cinta, solo si aún no la ha regalado.
+            Transform pip = Group("Pip", sector);
+            pip.SetLocalPositionAndRotation(new Vector3(-0.8f, 0f, -2.1f), Quaternion.Euler(0f, 30f, 0f));
+            NpcModel(pip, "Pip");
+            GameObject reel = NpcPart(pip, "Carrete");
+            if (reel != null) reel.SetActive(false);
             var capsule = pip.gameObject.AddComponent<CapsuleCollider>();
             capsule.center = new Vector3(0f, 0.4f, 0f);
             capsule.height = 0.8f;
@@ -220,6 +224,8 @@ namespace ElBosque.EditorTools
             SetRef(talker, "dialogue", SimpleDialogue("Pip_Puerta", Line("", "¡Papá, abre!")));
             SetRef(talker, "runner", runner);
             SetRef(talker, "point", point);
+            NpcAnimator animation = AnimateNpc(pip, "Pip", runner);
+            if (animation != null) SetString(animation, "givenAwayKey", Id("pip_farol"));
             pip.gameObject.SetActive(false);
             return pip.gameObject;
         }

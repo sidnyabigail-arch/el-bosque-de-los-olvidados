@@ -64,7 +64,8 @@ namespace ElBosque.Core
         public int SavesWritten { get; private set; }
         public string LastLabel { get; private set; }
 
-        bool IsSafe => director.IsCameraSafe && input.IsGameplay && !director.CombatActive && !player.IsBusy && !player.IsLocked;
+        // Con el menú de pausa abierto cuenta el contexto de debajo: desde la pausa se guarda lo mismo que fuera (§12.5).
+        bool IsSafe => director.IsCameraSafe && input.IsGameplayIgnoringPause && !director.CombatActive && !player.IsBusy && !player.IsLocked;
 
         void Start()
         {
@@ -91,7 +92,7 @@ namespace ElBosque.Core
                 pendingLabel = null;
             }
 #if UNITY_EDITOR || DEBUG
-            // Atajos de desarrollo hasta que exista un menú de pausa.
+            // Atajos de desarrollo. El jugador guarda y carga desde el menú de pausa (UI/PauseMenuView).
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             if (keyboard == null) return;
             if (keyboard.f5Key.wasPressedThisFrame) RequestSave("Guardado manual");

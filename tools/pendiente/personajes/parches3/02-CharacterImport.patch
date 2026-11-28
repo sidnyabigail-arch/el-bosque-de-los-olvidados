@@ -1,0 +1,18 @@
+--- a/ElBosque/Assets/_Project/Editor/CharacterImport.cs
++++ b/ElBosque/Assets/_Project/Editor/CharacterImport.cs
+@@ -30,7 +30,14 @@
+         /// Ciclos (el resto son acciones de un disparo que vuelven a la locomoción). Hablar, Martillar y Llevar son de los
+         /// personajes de la aldea (NpcImport); su Senalar y la Sorpresa de Pip van una sola vez.
+         /// </summary>
+-        static readonly string[] Loops = { "Reposo", "Caminar", "Correr", "Alcanzar", "Empujar", "Dormir", "Hablar", "Martillar", "Llevar" };
++        static readonly string[] Loops =
++        {
++            "Reposo", "Caminar", "Correr", "Alcanzar", "Empujar", "Dormir",
++            // Personajes de la aldea (NpcImport): Pip corre con el carrete y lo recoge en bucle; Tropezar y Oreja, una vez.
++            "Hablar", "Martillar", "Llevar", "CorrerCarrete", "Recoger",
++            // La Corteza: Latente; Emerger, Cargar, Golpe, Recuperar, Aturdida y Desarmada, una vez.
++            "Latente",
++        };
+ 
+         /// <summary>Acciones de un disparo: disparador del Animator y clip.</summary>
+         static readonly (string trigger, string clip)[] OneShots =

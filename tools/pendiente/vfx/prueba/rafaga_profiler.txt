@@ -1,0 +1,28 @@
+base: 0 llamadas de dibujo, 0 lotes por fotograma (media de 20, sin efectos)
+calienta: reservas montadas 51 efectos
+tras calentar: vivos 0, partículas 0, en reservas 51
+clave | partículas máx | efectos máx | llamadas máx (base 0) | lotes máx | bytes en 20 Play | bytes en LateUpdate | GC del fotograma máx | al acabar
+GolpeLigero | 30 | 3 | 0 | 0 | 0 | 0 | 11325 | vivos 0, partículas 0 (0.38 s)
+GolpeRemate | 22 | 2 | 0 | 0 | 0 | 0 | 2943574 | vivos 0, partículas 0 (0.25 s)
+EstelaGolpe1 | 6 | 3 | 0 | 0 | 0 | 0 | 10037 | vivos 0, partículas 0 (0.19 s)
+EstelaGolpe2 | 6 | 3 | 0 | 0 | 0 | 0 | 10023 | vivos 0, partículas 0 (0.19 s)
+EstelaRemate | 12 | 2 | 0 | 0 | 0 | 0 | 11375 | vivos 0, partículas 0 (0.39 s)
+PolvoPaso | 18 | 6 | 0 | 0 | 0 | 0 | 10029 | vivos 0, partículas 0 (0.48 s)
+PolvoCarrera | 42 | 6 | 0 | 0 | 0 | 0 | 2940964 | vivos 0, partículas 0 (0.55 s)
+PolvoFrenada | 18 | 2 | 0 | 0 | 0 | 0 | 10041 | vivos 0, partículas 0 (0.63 s)
+PolvoEsquiva | 16 | 2 | 0 | 0 | 0 | 0 | 10029 | vivos 0, partículas 0 (0.62 s)
+PolvoAterrizaje | 16 | 2 | 0 | 0 | 0 | 0 | 10085 | vivos 0, partículas 0 (0.59 s)
+PulsoResonancia | 28 | 2 | 0 | 0 | 0 | 0 | 2944230 | vivos 0, partículas 0 (0.65 s)
+PulsoInterrumpe | 12 | 2 | 0 | 0 | 0 | 0 | 10053 | vivos 0, partículas 0 (0.94 s)
+GatoHerido | 20 | 2 | 0 | 0 | 0 | 0 | 12553 | vivos 0, partículas 0 (0.39 s)
+Recoger | 20 | 2 | 0 | 0 | 0 | 0 | 2946778 | vivos 0, partículas 0 (0.86 s)
+CortezaAviso | 6 | 2 | 0 | 0 | 0 | 0 | 10021 | vivos 0, partículas 0 (0.89 s)
+CortezaRaizSale | 66 | 3 | 0 | 0 | 0 | 0 | 10023 | vivos 0, partículas 0 (0.72 s)
+CortezaAstillas | 30 | 3 | 0 | 0 | 0 | 0 | 2947491 | vivos 0, partículas 0 (0.64 s)
+CortezaDerrota | 18 | 2 | 0 | 0 | 0 | 0 | 2944016 | vivos 0, partículas 0 (5.19 s)
+CortezaAvisoBarrido | 6 | 2 | 0 | 0 | 0 | 0 | 2948555 | vivos 0, partículas 0 (1.00 s)
+todas: una de cada clave a la vez → partículas máx 138, efectos máx 19, llamadas máx 0 (base 0), lotes máx 0; al acabar vivos 0
+todas reducido: una de cada clave a la vez → partículas máx 56, efectos máx 19, llamadas máx 0 (base 0), lotes máx 0; al acabar vivos 0
+attach: vivo tras 1 s False
+attach: tras Stop, vivo False a los 0.02 s; efectos vivos 0
+attach: el asa vieja tras reutilizar el objeto, vivo False (la nueva True)

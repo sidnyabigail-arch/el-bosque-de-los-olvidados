@@ -1,0 +1,17 @@
+1cdc427f23beeeb4c1b12d6b62d71445 Scripts/Player/CatLook.cs
+a55bd40bc5abc52f32e60431c12ebfe4 Shaders/DibujoPersonaje.shader
+f9c76447431e91c317fa03bc96f9676e Editor/CharacterImport.cs
+8f9d3841ffd5a7da812c766640f26fcd Editor/SandboxBuilder.cs
+7e719ad8e434de2b25f3a60a0db0302b Editor/SandboxBuilder.Sendero.cs
+2620794cb4ced656999f09d44bfa617c Scripts/Camera/CameraZone.cs
+58709ca02df686a497e4665399277a43 Scripts/Combat/CatCombat.cs
+2c4816ca106fad261ced828ef8601918 Scripts/Combat/CatMoves.cs
+d28576d93a4e7daa47c580cd5debb69d Scripts/Combat/Corteza.cs
+1b575e433b38f9be96e3e8687ead8a33 Scripts/Combat/CortezaReaction.cs
+fd312afe250effecc904a7760004528d Scripts/Combat/Health.cs
+41528530ebff0dc05ff5d38d36dd4f31 Scripts/Combat/HitFlash.cs
+876d016c1e100808dfccbecfa704d9aa Scripts/DevTools/P06SelfTest.cs
+563e5f3a5894fc4fbfad19d74fcf6c5a Scripts/DevTools/P07SelfTest.cs
+1d7c810d8dd1e1b58214b283019be0fc Scripts/Player/CatAnimation.cs
+27621841b342e777374b0ef5d5aabdee Scripts/Player/CatMotionFx.cs
+c99d160a16d93655e015fb0ee2df271a Scripts/Player/CatMotor.cs

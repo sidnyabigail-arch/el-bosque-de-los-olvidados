@@ -1,0 +1,38 @@
+10:11:53 [recorrido1] espero el cerrojo
+10:11:53 [recorrido1] cerrojo tomado; tope 280 s
+10:11:55 [recorrido1] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:11:57 [recorrido1] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:11:58 [recorrido1] entro en Play
+10:12:03 [recorrido1] en Play; creado
+10:12:06 [recorrido1] gato al empezar: -0.23 -0.35 -20.70 en suelo
+10:12:15 [recorrido1] bajo_el_arco: llegado a 0.40 m; y mínima -0.35; parado como mucho 0.4 s; en (-0.4, -0.35, -17.5) · ocultas: ninguna
+10:12:19 [recorrido1] detras_del_arco: llegado a 0.40 m; y mínima -0.35; parado como mucho 0.8 s; en (-0.4, -0.35, -15.9) · ocultas: ninguna
+10:12:24 [recorrido1] pie_de_la_escalinata: llegado a 0.39 m; y mínima -0.35; parado como mucho 0.8 s; en (-0.7, -0.35, -11.3) · ocultas: Arco_Raices; 
+10:12:28 [recorrido1] arriba_de_la_escalinata: llegado a 0.39 m; y mínima -0.35; parado como mucho 0.6 s; en (-0.6, 0.02, -8.8) · ocultas: ninguna
+10:12:34 [recorrido1] arena: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.4 s; en (-0.1, 0.02, -5.4) · ocultas: ninguna
+10:12:39 [recorrido1] grada_1: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.3 s; en (0.1, 0.22, -2.4) · ocultas: ninguna
+10:12:45 [recorrido1] disco_del_sello: llegado a 0.39 m; y mínima 0.22; parado como mucho 0.4 s; en (0.1, 0.82, 1.0) · ocultas: ninguna
+10:12:50 [recorrido1] bajando_al_sur: llegado a 0.49 m; y mínima 0.14; parado como mucho 0.5 s; en (0.0, 0.14, -2.9) · ocultas: ninguna
+10:12:58 [recorrido1] zona_SO: llegado a 0.50 m; y mínima 0.02; parado como mucho 0.3 s; en (-6.3, 0.11, -3.6) · ocultas: ninguna
+10:13:03 [recorrido1] escalera_nicho_NO: llegado a 0.38 m; y mínima 0.02; parado como mucho 0.9 s; en (-7.2, 0.02, 1.0) · ocultas: ninguna
+10:13:07 [recorrido1] saliendo_del_nicho_NO: llegado a 0.50 m; y mínima 0.02; parado como mucho 0.7 s; en (-6.0, 0.02, 0.6) · ocultas: ninguna
+10:13:13 [recorrido1] zona_NO_bajo_la_copa: llegado a 0.50 m; y mínima 0.02; parado como mucho 0.5 s; en (-4.4, 0.14, 5.5) · ocultas: Corazon_Arbol_Copa_O; 
+10:13:20 [recorrido1] vuelta_al_sur: llegado a 0.50 m; y mínima 0.02; parado como mucho 0.7 s; en (-4.5, 0.02, -2.8) · ocultas: ninguna
+10:13:27 [recorrido1] cruzando_la_arena: llegado a 0.49 m; y mínima 0.02; parado como mucho 0.7 s; en (4.0, 0.02, -3.3) · ocultas: ninguna
+10:13:38 [recorrido1] zona_NE_bajo_la_copa: ATASCADO a 1.09 m; y mínima 0.02; parado como mucho 4.0 s; en (4.3, 0.02, 4.9) · ocultas: Corazon_Arbol_Copa_E; 
+10:13:47 [recorrido1] escalera_nicho_NE: ATASCADO a 1.80 m; y mínima 0.02; parado como mucho 4.0 s; en (6.2, 0.02, 2.8) · ocultas: ninguna
+10:13:54 [recorrido1] zona_SE: llegado a 0.48 m; y mínima 0.02; parado como mucho 0.4 s; en (6.7, 0.11, -3.1) · ocultas: ninguna
+10:13:59 [recorrido1] nicho_S_lado_arena: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.8 s; en (4.3, 0.02, -6.6) · ocultas: ninguna
+10:14:07 [recorrido1] nicho_S_lado_antepatio: ATASCADO a 1.24 m; y mínima -0.02; parado como mucho 4.0 s; en (4.0, -0.02, -7.4) · ocultas: ninguna
+10:14:14 [recorrido1] bucle del Editor 69 fotogramas/s (349 en 5.1 s); cámara de juego 4.4 ms por imagen a 1600×900
+10:14:15 [recorrido1] errores de consola:       1 "consoleErrors":0 
+10:14:16 [recorrido1] avisos más repetidos: 
+10:14:16 [recorrido1] pasos acabados (salida 0)
+10:14:16 [recorrido1] cierre
+10:14:25 [recorrido1]   Play: False
+10:14:26 [recorrido1]   mandos quitados: 1
+10:14:26 [recorrido1]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:14:31 [recorrido1]   claves: ninguna clave nueva 
+10:14:31 [recorrido1]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:14:33 [recorrido1]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:14:33 [recorrido1] cerrojo soltado (160 s)

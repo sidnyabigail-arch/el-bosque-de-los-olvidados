@@ -1,0 +1,31 @@
+10:29:55 [recorrido3] espero el cerrojo
+10:29:55 [recorrido3] cerrojo tomado; tope 280 s
+10:29:57 [recorrido3] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:29:58 [recorrido3] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:30:00 [recorrido3] entro en Play
+10:30:06 [recorrido3] en Play; creado
+10:30:09 [recorrido3] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+10:30:18 [recorrido3] tramo_bajo: llegado a 0.50 m; y mínima -0.35; parado como mucho 0.0 s; en (7.2, -0.35, -20.1) · ocultas: ninguna
+10:30:25 [recorrido3] tramo_bajo_oeste: llegado a 0.49 m; y mínima -0.35; parado como mucho 0.0 s; en (3.7, -0.35, -21.5) · ocultas: ninguna
+10:30:29 [recorrido3] junto_a_la_entrada: llegado a 0.60 m; y mínima -0.35; parado como mucho 0.0 s; en (2.1, -0.35, -21.9) · ocultas: ninguna
+10:30:37 [recorrido3] antepatio: llegado a 0.60 m; y mínima -0.38; parado como mucho 0.0 s; en (-0.3, -0.35, -15.6) · ocultas: Arco_Raices; 
+10:30:45 [recorrido3] entrada_del_campanario: llegado a 0.50 m; y mínima -0.38; parado como mucho 0.0 s; en (-7.0, -0.38, -11.7) · ocultas: ninguna
+10:30:49 [recorrido3] umbral_del_campanario: llegado a 0.39 m; y mínima -0.38; parado como mucho 0.0 s; en (-8.0, -0.38, -11.2) · ocultas: ninguna
+10:30:53 [recorrido3] dentro_del_campanario: llegado a 0.40 m; y mínima -0.38; parado como mucho 0.0 s; en (-9.3, -0.38, -11.2) · ocultas: ninguna
+10:30:58 [recorrido3] saliendo_del_campanario: llegado a 0.50 m; y mínima -0.38; parado como mucho 0.0 s; en (-7.9, -0.38, -11.4) · ocultas: ninguna
+10:31:04 [recorrido3] claro_del_oeste: llegado a 0.59 m; y mínima -0.38; parado como mucho 0.0 s; en (-4.0, -0.38, -13.7) · ocultas: ninguna
+10:31:08 [recorrido3] orilla_del_arroyo: llegado a 0.49 m; y mínima -0.39; parado como mucho 0.0 s; en (-3.8, -0.31, -16.4) · ocultas: ninguna
+10:31:17 [recorrido3] camino_de_entrada_abajo: ATASCADO a 5.75 m; y mínima -0.39; parado como mucho 4.0 s; en (-2.5, -0.38, -18.5) · ocultas: ninguna
+10:31:30 [recorrido3] subida: ATASCADO a 11.86 m; y mínima -0.38; parado como mucho 5.2 s; en (-2.5, -0.38, -18.5) · ocultas: ninguna
+10:31:42 [recorrido3] bucle del Editor 71 fotogramas/s (512 en 7.2 s); cámara de juego 4.9 ms por imagen a 1600×900
+10:31:45 [recorrido3] errores de consola:       1 "consoleErrors":0 
+10:31:46 [recorrido3] avisos más repetidos: 
+10:31:46 [recorrido3] pasos acabados (salida 0)
+10:31:46 [recorrido3] cierre
+10:31:58 [recorrido3]   Play: False
+10:32:00 [recorrido3]   mandos quitados: 1
+10:32:00 [recorrido3]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:32:07 [recorrido3]   claves: ninguna clave nueva 
+10:32:07 [recorrido3]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:32:10 [recorrido3]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:32:10 [recorrido3] cerrojo soltado (135 s)

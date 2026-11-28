@@ -1,0 +1,43 @@
+--- a/Art/Audio/juego/LEEME.md
++++ b/Art/Audio/juego/LEEME.md
+@@ -9,10 +9,10 @@
+ 
+ | Qué | Dónde |
+ |---|---|
+-| 91 sonidos y 50 claves (16 MB), mono, 44,1 kHz, 16 bits, WAV | `sonidos/` |
++| 103 sonidos y 62 claves (21 MB), mono, 44,1 kHz, 16 bits, WAV | `sonidos/` |
+ | De dónde sale cada grabación (página, autor, licencia) | `fuentes.tsv` |
+ | Bajar y convertir las grabaciones | `bajar.sh <carpeta>` |
+-| Rehacer la biblioteca (cortes, mezclas, niveles) | `generar.sh <carpeta>`, o solo una parte: `solo_sintesis`, `solo_ambiente` |
++| Rehacer la biblioteca (cortes, mezclas, niveles) | `generar.sh <carpeta>`, o solo una parte: `solo_sintesis`, `solo_ambiente`, `solo_molino` |
+ | Código tal como se entregó en la fase 1 (lo vigente está en el proyecto) | `codigo-pendiente/` (ver «Código» abajo) |
+ 
+ ## Grabaciones y síntesis
+@@ -218,6 +218,27 @@
+ Además, los pasos: el suelo de Valdara es una sola malla de hierba y la plaza y las calles empedradas sonaban a tierra. Ahora
+ llevan zonas `FootstepSurface` de piedra (la plaza es un cilindro) y el puente D está marcado como piedra.
+ 
++## Molino (C03, 2026-11-24)
++
++Doce sonidos para el capítulo del molino, con `generar.sh <carpeta> solo_molino`. **Nadie los ha oído:** se midieron la
++sonoridad, los picos, la nota de cada símbolo y la costura de los bucles. No hay grabaciones nuevas: son síntesis o se
++hacen con sonidos ya hechos de esta biblioteca, así que su licencia es la de las fuentes de esas filas (dominio público o CC0).
++
++| Archivo | Dónde suena | Qué es y de dónde sale | LUFS |
++|---|---|---|---|
++| `simbolo_rueda`, `_gota`, `_casa`, `_lazo`, `_campana` | Al girar una rueda de símbolos (0,09 s tras el clic) y, en fila, al comprobarlos con la campanilla | Síntesis: piedra que suena (parciales 1 : 2,32 : 4,25) en sol3, re4, fa4, si4 y do♯5, y un gesto propio (dientes, gota que cae, golpe de madera, tirón, campana). El orden bueno da sol–re–si, el acorde de `campanilla_respuesta` | −20 |
++| `golpe_arriba` | Una vez, al cerrar el diario, desde el altillo | `empujar_tope` (−28 % de tono, 560 Hz) y `paso_madera_02` (−50 %, 700 Hz); polvo sintetizado. Sin eco | −19 |
++| `golpe_rebota` | Zarpazo a una Corteza sujeta por su raíz | `golpe_acierta_02` (+22 %) y un destello de vidrio sintetizado | −20 |
++| `soporte_vibra` | El soporte con sus tres componentes | `colocar` (−20 %) y un zumbido sintetizado que sube (sol grave, octava, re, si) | −20 |
++| `memoria_ventana` | Se abre la ventana de memoria | Síntesis: aire (ruido rosa) y acorde de sol alto de ataque lento | −22 |
++| `amb_molino_interior` | Fondo dentro del molino (`AmbienceZone`) | `amb_rio` por debajo de 340 Hz, aire de sala sintetizado y dos crujidos lejanos (`corteza_aviso`); bucle de 20 s | −33 I |
++| `amb_mecanismo_seco` | Emisor en el engranaje de la palanca y en el del eje, hasta la restauración | `dial_clic` (−52 %) a tirones en un dibujo que se repite idéntico, quejidos de `corteza_aviso`, roce de `empujar` y un hilo agudo sintetizado; bucle de 9,6 s | −27 I |
++| `amb_mecanismo_agua` | Los mismos emisores desde la restauración | `dial_clic` (−45 %) regular, dieciséis por cuatro vueltas, y `amb_molino` por debajo de 1300 Hz; bucle de 11 s | −28 I |
++
++Código: `InteriorAcoustics` cierra un paso bajo (700 Hz) sobre los emisores de fuera mientras el gato está dentro y
++tiene apagados los de detrás de la compuerta hasta que se abre. Los demás los piden `SymbolDial`, `SymbolLock`,
++`CortezaTether`, `StoryBeat` (campo `sound`), `MechanismFeedback` y `MemoryWindow`. Los pasos de la figura son `paso_madera`.
++
+ ## Fase 2
+ 
+ 1. `ELBOSQUE_TMP=<carpeta> codigo-pendiente/instalar.sh comprobar` sobre lo que haya entonces (aplica los parches a

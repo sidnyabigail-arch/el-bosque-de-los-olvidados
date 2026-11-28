@@ -1,0 +1,14 @@
+--- a/ElBosque/Assets/_Project/Scripts/Player/InputContext.cs
++++ b/ElBosque/Assets/_Project/Scripts/Player/InputContext.cs
+@@ -12,6 +12,11 @@
+         /// <summary>Secuencia breve sin control; E/A o Esc/B la omiten (§12.5).</summary>
+         Cinematic,
+         Transition,
++        /// <summary>
++        /// Menú de pausa: el mundo está parado y nada de él lee entrada; solo el menú (§10.1). Se entra y se sale
++        /// con PlayerInputReader.Pause/Resume, nunca con SetContext.
++        /// </summary>
++        Pause,
+     }
+ 
+     /// <summary>Dispositivo usado por última vez; decide qué glifo muestra la interfaz (§10.1).</summary>

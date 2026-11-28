@@ -31,6 +31,8 @@ namespace ElBosque.Dialogue
         public int Selected { get; private set; }
         public IReadOnlyList<DialogueChoice> Choices => visibleChoices;
         public string Speaker => string.IsNullOrEmpty(CurrentLine?.speaker) ? defaultSpeaker : CurrentLine.speaker;
+        /// <summary>Con quién es la conversación (el nombre que se pasó a <see cref="Begin"/>).</summary>
+        public string DefaultSpeaker => IsRunning ? defaultSpeaker : null;
         public DialogueLine CurrentLine => node != null && lineIndex < node.lines.Count ? node.lines[lineIndex] : null;
         public bool CanLeave => ShowingChoices && ExitIndex() >= 0;
 

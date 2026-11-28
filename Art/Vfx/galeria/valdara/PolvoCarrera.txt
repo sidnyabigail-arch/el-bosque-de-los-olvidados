@@ -1,0 +1,11 @@
+clave PolvoCarrera capas 3 duración 0.63 s pico 0.000 s
+  capa Polvo (informa) máx 2
+  capa Polvo de cola (adorna) máx 2
+  capa Piedrecitas (adorna) máx 3
+0 ms: 5 partículas en 2 capas · reducido 2
+30 ms: 5 partículas en 2 capas · reducido 2
+60 ms: 7 partículas en 3 capas · reducido 2
+120 ms: 7 partículas en 3 capas · reducido 2
+200 ms: 7 partículas en 3 capas · reducido 2
+350 ms: 4 partículas en 2 capas · reducido 2
+600 ms: 0 partículas en 0 capas · reducido 0

@@ -1,0 +1,116 @@
+--- a/ElBosque/Assets/_Project/Scripts/Interaction/InspectionPoint.cs
++++ b/ElBosque/Assets/_Project/Scripts/Interaction/InspectionPoint.cs
+@@ -1,5 +1,9 @@
++using System;
++using System.Collections.Generic;
++using ElBosque.Audio;
+ using ElBosque.Cameras;
+ using ElBosque.Core;
++using ElBosque.Player;
+ using UnityEngine;
+ using UnityEngine.Events;
+ 
+@@ -14,6 +18,21 @@
+     /// </summary>
+     public class InspectionPoint : PersistentInteractable
+     {
++        /// <summary>Hoja de una inspección que tiene varias (el diario del molino).</summary>
++        [Serializable]
++        public class Page
++        {
++            [TextArea(3, 8)] public string body;
++            [Tooltip("Símbolos del diagrama de la hoja, de izquierda a derecha (UI/MillGlyphs). Vacío = sin diagrama.")]
++            public string[] diagram = new string[0];
++            [Tooltip("Rótulo bajo cada símbolo.")]
++            public string[] diagramLabels = new string[0];
++            [Tooltip("Dibujo de la hoja en el mundo: se ve mientras está abierta.")]
++            public GameObject visual;
++        }
++
++        static readonly string[] NoDiagram = new string[0];
++
+         const float MaxLean = 0.3f;
+         // Al inclinarse la cabeza también baja, en proporción a lo que avanza.
+         const float LeanDrop = 0.4f;
+@@ -47,8 +66,21 @@
+         [SerializeField] EvidenceDefinition evidence;
+         [SerializeField] string evidenceWhere;
+ 
++        [Header("Hojas (opcional)")]
++        [Tooltip("Vacío = una sola hoja con el texto de arriba. Con varias, E/A o izquierda/derecha las pasan y la lectura solo cuenta si se ha llegado a la última.")]
++        [SerializeField] Page[] pages = new Page[0];
++
++        PlayerInputReader reader;
++        int page;
++        int furthestPage;
++        bool navigateHeld;
++
+         public string Title => title;
+-        public string Body => body;
++        public string Body => pages.Length > 0 ? pages[page].body : body;
++        public int PageCount => Mathf.Max(1, pages.Length);
++        public int CurrentPage => page;
++        public IReadOnlyList<string> Diagram => pages.Length > 0 && pages[page].diagram != null ? pages[page].diagram : NoDiagram;
++        public IReadOnlyList<string> DiagramLabels => pages.Length > 0 && pages[page].diagramLabels != null ? pages[page].diagramLabels : NoDiagram;
+         public Vector3 ActorPosition => actorPoint.position;
+         public Vector3 ActorForward => actorPoint.forward;
+         public float FieldOfView => fieldOfView;
+@@ -71,10 +103,48 @@
+ 
+         public override IInteractionSession Interact(Interactor interactor)
+         {
++            reader = interactor.Input;
++            furthestPage = 0;
++            OpenPage(0);
+             director.RequestInspection(this);
+             return null;
+         }
+ 
++        void Start() => OpenPage(0);
++
++        void Update()
++        {
++            if (pages.Length < 2 || reader == null) return;
++            if (director.ActiveInspection != this)
++            {
++                // Al salir, el libro queda por la primera hoja. La transición de salida aún lo enseña: se espera a que acabe.
++                if (page != 0 && director.IsCameraSafe) OpenPage(0);
++                // Lo que se traía pulsado al entrar (caminar) no pasa página: hay que soltarlo antes.
++                navigateHeld = true;
++                return;
++            }
++            float x = reader.Navigate.x;
++            bool held = Mathf.Abs(x) > 0.5f;
++            if (reader.ConfirmPressedThisFrame) TurnTo((page + 1) % pages.Length);
++            else if (held && !navigateHeld) TurnTo(Mathf.Clamp(page + (x > 0f ? 1 : -1), 0, pages.Length - 1));
++            navigateHeld = held;
++        }
++
++        void TurnTo(int index)
++        {
++            if (index == page) return;
++            OpenPage(index);
++            GameAudio.PlayAt(SoundKeys.NotebookPage, subject.position);
++        }
++
++        void OpenPage(int index)
++        {
++            page = Mathf.Clamp(index, 0, Mathf.Max(0, pages.Length - 1));
++            furthestPage = Mathf.Max(furthestPage, page);
++            for (int i = 0; i < pages.Length; i++)
++                if (pages[i].visual != null) pages[i].visual.SetActive(i == page);
++        }
++
+         /// <summary>Distancia total que se desplaza la cámara al inclinarse (avance y descenso).</summary>
+         public float LeanDistance => lean * Mathf.Sqrt(1f + LeanDrop * LeanDrop);
+ 
+@@ -114,7 +184,8 @@
+         /// <summary>Lo llama el director al cerrar la inspección.</summary>
+         public void NotifyClosed(float secondsInspected)
+         {
+-            if (secondsInspected < readSeconds || !GameState.TryConsume(PersistentId)) return;
++            // Con varias hojas, la lectura cuenta si se llegó a la última (el diagrama): cerrar antes no consume nada.
++            if (secondsInspected < readSeconds || furthestPage < PageCount - 1 || !GameState.TryConsume(PersistentId)) return;
+             if (evidence != null) Notebook.Record(evidence, evidenceWhere);
+             firstReadClosed.Invoke();
+         }

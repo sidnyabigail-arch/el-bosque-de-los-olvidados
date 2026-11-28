@@ -1,0 +1,156 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Capitulo1.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Capitulo1.cs
+@@ -22,8 +22,8 @@
+     /// C01.01 «una pared baja como primer paso contextual»: el borde contextual de P01 (ContextualStep) en el muro bajo
+     /// del sendero, por los dos lados, con su ayuda en pantalla. La ruta principal no pasa por él.
+     /// C01.03 el sello: tras vencer a la Corteza, al volver junto a Mora, ella dice su frase (StoryBeat con playWhen).
+-    /// C01.04 Pip y el carrete: al acabar la bienvenida Pip cruza el camino delante del gato, se le cae el carrete y
+-    /// sigue unos pasos (ScriptedWalk); se recoge como una tabla y se le devuelve hablando con él.
++    /// C01.04 Pip y el carrete: al acabar la bienvenida Pip cruza el camino delante del gato y se le cae el carrete, y al
++    /// devolvérselo da las gracias (dos cortos: SandboxBuilder.Cortos.cs); se recoge como una tabla.
+     /// C02.02 la cinta: Pip corre a la cabaña de Brumo cuando el gato habla con él, ayuda a sujetar el farol y entonces
+     /// regala la cinta violeta, antes de la caja de testigos.
+     /// </summary>
+@@ -38,13 +38,11 @@
+         static readonly Vector3 ChalkNormal = new Vector3(-0.55f, 0f, -0.835f);
+         const string ChalkTexturePath = Root + "/Art/Textures/Sendero/Marca_Tiza.png";
+ 
+-        // Pip cruza el camino delante del gato (que acaba la bienvenida en WelcomeLanding, mirando a la plaza): sale de
+-        // debajo del árbol del oeste, suelta el carrete sobre el camino y se para unos pasos más allá, en la orilla este.
+-        // Va de oeste a este porque en la isométrica la copa de ese árbol tapa todo lo que queda al oeste del camino: al
+-        // revés, Pip se volvía y recibía el carrete escondido bajo ella.
++        // Pip espera bajo el árbol del oeste y cruza el camino delante del gato (que acaba la bienvenida en WelcomeLanding,
++        // mirando a la plaza) en el corto «El carrete», que tiene sus sitios (SandboxBuilder.Cortos.cs). Va de oeste a este
++        // porque en la isométrica la copa de ese árbol tapa todo lo que queda al oeste del camino: al revés, Pip se volvía y
++        // recibía el carrete escondido bajo ella.
+         static readonly Vector3 PipCrossFrom = new Vector3(-5.2f, 0f, -12.5f);
+-        static readonly Vector3 PipDrop = new Vector3(-0.4f, 0f, -12.4f);
+-        static readonly Vector3 PipStop = new Vector3(2.3f, 0f, -12.4f);
+         /// <summary>Su sitio en la plaza por la tarde (era donde estaba siempre).</summary>
+         static readonly Vector3 PipPlazaSpot = new Vector3(-2.8f, 0f, -3.8f);
+         /// <summary>Junto al gancho del farol, al lado contrario de Brumo.</summary>
+@@ -271,12 +269,12 @@
+         // ---------- C01.04: Pip y el carrete ----------
+ 
+         /// <summary>
+-        /// Pip por la tarde: espera bajo el árbol del oeste con su carrete de cinta violeta y, cuando la bienvenida devuelve
+-        /// el control, cruza el camino delante del gato; el carrete se le cae sobre el camino y él sigue unos pasos antes
+-        /// de volverse. El carrete se recoge como una tabla y se le devuelve hablando con él (Devolver el carrete): dice
+-        /// su frase y queda «pip_conocido». Después sigue a su sitio de la plaza; si el gato pasa de largo y entra en la
+-        /// plaza, también, y el carrete se queda en el suelo. Cuando el gato habla con Brumo, corre a la cabaña a sujetar
+-        /// el farol (BuildLanternHook). Charlar con él (Elio, la casa de las flores, Brumo) ya no regala nada.
++        /// Pip por la tarde: espera bajo el árbol del oeste con su carrete de cinta violeta y, al acabar la bienvenida, un
++        /// corto lo trae corriendo por delante del gato: tropieza, el carrete rueda hacia un charco y él se queda recogiendo
++        /// sus flores (BuildPipCutscenes). El carrete se recoge como una tabla y se le devuelve (Devolver el carrete): otro
++        /// corto, que se avanza con A, con su frase del guion, dónde vive y por qué va a la cabaña; queda «pip_conocido» y
++        /// corre delante, por la plaza, hasta la cabaña de Brumo, a sujetar el farol (BuildLanternHook). Si el gato pasa de
++        /// largo y entra en la plaza, Pip va a su sitio y el carrete se queda en la orilla. Charlar con él es opcional.
+         /// </summary>
+         static void BuildPipEvening(Transform plaza, DialogueRunner runner, Transform player)
+         {
+@@ -289,10 +287,10 @@
+             NpcModel(pip, "Pip");
+             GameObject carried = NpcPart(pip, "Carrete");
+ 
+-            // El carrete del suelo: el mismo carrete suelto (Carrete.fbx, origen en su base), de pie en el camino. Aparece
+-            // cuando se cae y se recoge como las tablas del puente; el punto de interacción, a la altura del de antes.
++            // El carrete del suelo: el mismo carrete suelto (Carrete.fbx, origen en su base). Aparece cuando se cae y se
++            // recoge como las tablas del puente; el punto de interacción, a la altura del de antes. BuildPipCutscenes lo
++            // tumba para que ruede y lo pone al principio de su camino.
+             Transform ground = Group("Carrete (suelo)", plaza);
+-            ground.SetLocalPositionAndRotation(OnGround(PipDrop), Quaternion.Euler(0f, 35f, 0f));
+             ReelModel(ground);
+             var reelBox = ground.gameObject.AddComponent<BoxCollider>();
+             reelBox.isTrigger = true;
+@@ -307,14 +305,7 @@
+             Gate(plaza, ground.gameObject, shownFrom: "pip_carrete_caido", hiddenFrom: Id("carrete"));
+             ground.gameObject.SetActive(false);
+ 
+-            AddTalker(pip, "Pip", Dialogue("Pip_Plaza",
+-                Node("inicio", setFlag: "pip_conocido", lines: new[]
+-                {
+-                    Line("", "¿Tú traes la campanilla? Mora dice que vienes de fuera."),
+-                    Line("Tú", "Busco a mi abuela, Nara."),
+-                    Line("", "No conozco a ninguna Nara…"),
+-                    Line("", "Vivo con mi padre, Elio, en la casa de las flores, al este. Y Brumo tiene una cabaña para viajeros al oeste: dile que vas de mi parte."),
+-                })), runner);
++            // Charlar con él ya no es obligatorio: lo que contaba lo dice el corto de las gracias (BuildPipChats).
+ 
+             // Devolverle el carrete: solo mientras el gato lo lleva. La esfera es para la línea de visión del Interactor:
+             // con ella la encuentra antes que la cápsula de Pip.
+@@ -335,16 +326,7 @@
+             Gate(plaza, give.gameObject, shownFrom: Id("carrete"), hiddenFrom: Id("carrete_devuelto"));
+             give.gameObject.SetActive(false);
+ 
+-            var director = Object.FindAnyObjectByType<CameraDirector>();
+             var input = player.GetComponent<PlayerInputReader>();
+-            StoryBeat thanks = Beat(plaza, "Pip: gracias por el carrete", Id("pip_gracias"), "pip_conocido", director, input, runner,
+-                Dialogue("Pip_Carrete", Node("inicio", lines: new[]
+-                {
+-                    Line("Tú", "Se te ha caído esto."),
+-                    Line("", "¡Gracias! Si se moja, papá dice que se convierte en una sopa carísima."),
+-                })));
+-            UnityEventTools.AddPersistentListener(handOver.Repaired, thanks.Play);
+-            EditorUtility.SetDirty(handOver);
+ 
+             // Pasar de largo: al entrar en la plaza, Pip deja de buscar y va a su sitio.
+             Transform inside = Group("Dentro de la plaza", plaza);
+@@ -360,22 +342,25 @@
+             SetRef(walk, "input", input);
+             SetRef(walk, "runner", runner);
+             SetRef(walk, "carried", carried);
+-            SetRef(walk, "dropped", ground);
+             SetString(walk, "droppedFlag", "pip_carrete_caido");
+             SetString(walk, "returnedKey", Id("carrete_devuelto"));
+             Vector3 entry = new Vector3(-1.1f, 0f, -9.6f);
+             var legs = new (string[] when, bool waitForControl, Vector3[] points, float speed, float endYaw, int dropAt, string arrivedFlag)[]
+             {
+-                // Cruza al acabar la bienvenida (con el control ya devuelto), suelta el carrete en el camino y se vuelve.
+-                (new[] { "bienvenida_valdara" }, true, new[] { PipDrop, PipStop }, 1.6f, 250f, 0, ""),
+-                // A su sitio de la plaza, entre los estandartes: con el carrete devuelto, tras charlar o si el gato pasa de largo.
+-                (new[] { "pip_conocido", "plaza_cruzada", "brumo_conocido" }, false, new[] { entry, PipPlazaSpot }, 1.4f, 160f, -1, ""),
+-                // A la cabaña de Brumo, corriendo por el camino del oeste, para sujetar el farol.
+-                (new[] { "brumo_conocido" }, false, new[]
++                // Donde lo deja el corto «El carrete», ya sin el carrete: después del corto no camina; al cargar, aparece ahí.
++                (PipFirstLegWhen, true, new[] { PipGather }, 1.4f, PipGatherYaw, 0, ""),
++                // Hacia la plaza, corriendo: con el carrete devuelto es el principio del camino a la cabaña (sigue sin parar al
++                // tramo siguiente); si el gato pasa de largo o habla con Brumo, a su sitio entre los estandartes.
++                (new[] { "pip_conocido", "plaza_cruzada", "brumo_conocido" }, false, new[] { entry, PipPlazaSpot }, PipToPlazaSpeed, 160f, -1, ""),
++                // A la cabaña de Brumo, corriendo por el camino del oeste, para sujetar el farol: lo anuncia en el corto de las
++                // gracias (PipGuideFlag) y va delante; o, si el gato llegó antes, cuando habla con Brumo.
++                (PipCabinLegWhen, false, new[]
+                 {
+                     new Vector3(-6f, 0f, -0.9f), new Vector3(-9.6f, 0f, 0.6f), new Vector3(-13.5f, 0f, 2.4f), new Vector3(-17.5f, 0f, 3f),
+                     new Vector3(-22.5f, 0f, 2.4f), new Vector3(-25f, 0f, 1.3f), CabinCenter + new Vector3(2.2f, 0f, -4.1f), PipCabinSpot,
+-                }, 3.4f, 50f, -1, "pip_en_cabana"),
++                }, PipGuideSpeed, 50f, -1, "pip_en_cabana"),
++                // A casa, con su padre: lo deja allí el corto del farol (SandboxBuilder.Cabana.cs), así que no vuelve a caminar.
++                (new[] { Id("pip_farol") }, false, new[] { OnGround(PipHome) }, 3.4f, PipHomeYaw, -1, "pip_en_casa"),
+             };
+             Set(walk, "legs", p =>
+             {
+@@ -405,6 +390,7 @@
+                 // Regala la cinta al sujetar el farol (BuildLanternHook): se le quita de la muñeca al acabar esa charla.
+                 SetString(animation, "givenAwayKey", Id("pip_farol"));
+             }
++            BuildPipCutscenes(plaza, runner, player);
+             Gate(plaza, pip.gameObject, hiddenFrom: "noche");
+         }
+ 
+@@ -480,15 +466,7 @@
+             Gate(hook, hang.gameObject, shownFrom: "pip_en_cabana");
+             hang.gameObject.SetActive(false);
+ 
+-            GameObject cat = Object.FindAnyObjectByType<CatMotor>().gameObject;
+-            StoryBeat ribbon = Beat(hook, "Pip: la cinta violeta", Id("pip_farol"), "", Object.FindAnyObjectByType<CameraDirector>(),
+-                cat.GetComponent<PlayerInputReader>(), runner,
+-                Dialogue("Pip_Farol", Node("inicio", setFlag: "pip_conocido", giveItem: Item("Cinta", "cinta", "cinta violeta", "cintas violetas"), lines: new[]
+-                {
+-                    Line("", "Espera, que te lo sujeto… ¡Ya está!"),
+-                    Line("", "Toma: una cinta violeta. Así me distinguirás entre los de la plaza."),
+-                })));
+-            UnityEventTools.AddPersistentListener(spot.Repaired, ribbon.Play);
++            // Al colgarlo, el corto «El farol y la cinta» (C02.02, SandboxBuilder.Cabana.cs): Pip lo sujeta y le ata su cinta.
+             EditorUtility.SetDirty(spot);
+         }
+     }

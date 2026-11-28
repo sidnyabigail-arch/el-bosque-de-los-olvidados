@@ -1,0 +1,19 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/Corteza.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/Corteza.cs
+@@ -131,8 +131,16 @@
+         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+         static void ResetShared() => attacker = null;
+ 
++        /// <summary>
++        /// Impactos que aguanta (§10.3 decía 3 ataques ligeros; 2026-11-26: 5). Con 3, una sola cadena (golpe, revés y remate)
++        /// la vencía y el remate casi nunca se veía empujar; ahora la cadena quita 4 (el remate quita 2: CatMoves.Chain) y hace
++        /// falta un segundo ciclo. Se fija al despertar: vale para las Cortezas ya guardadas en las escenas con 3.
++        /// </summary>
++        public const int Hits = 5;
++
+         void Awake()
+         {
++            health.SetMaxHits(Hits);
+             Init();
+             homePosition = transform.position;
+             homeRotation = transform.rotation;

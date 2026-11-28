@@ -1,0 +1,14 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -108,6 +108,11 @@
+                 world.Find("Faroles").GetComponentsInChildren<Light>(), sector.Find("Casa de Pip/Farol de Pip").GetComponentsInChildren<Light>()));
+             SetRefs(night.GetComponent<TimeOfDay>(), "lamps", lamps);
+             BuildElio(world, sector, runner);
++            // C02.02: los cortos del farol y de la caja de testigos (SandboxBuilder.Cabana.cs), con Pip, Elio y Brumo ya puestos.
++            BuildCabinCutscenes(world, runner, cat.transform);
++            // C01.02: las tablas del puente A (SandboxBuilder.Puente.cs). Y cualquier conversación, en modo corto (Cortos.cs).
++            BuildBridgeCutscene(world, runner, cat.transform);
++            BuildDialogueStaging(world, runner, cat.transform);
+ 
+             BuildMill(world, cat, director, runner);
+             BuildVillage(world);

@@ -1,0 +1,36 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/CortezaReaction.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/CortezaReaction.cs
+@@ -25,6 +25,8 @@
+         const float Stiffness = 380f;
+         const float Damping = 11f;
+         const float KnockbackSeconds = 0.14f;
++        /// <summary>Escala de las astillas por golpe de la cadena (golpe, revés, remate).</summary>
++        static readonly float[] AstillasByChain = { 1f, 1.1f, 1.3f };
+ 
+         static readonly float[] TiltByChain = { 7f, 8f, 17f };
+         static readonly float[] TwistByChain = { 0f, 14f, 4f };
+@@ -100,7 +102,8 @@
+             twistSpeed = TwistByChain[chain] * side * 12f;
+ 
+             Vector3 point = hit.HasPoint ? hit.Point : transform.position + Vector3.up * 0.6f;
+-            Vfx.Vfx.Play(VfxKey.CortezaAstillas, point, direction, chain == 2 ? 1.8f : chain == 1 ? 1.2f : 1f);
++            // Astillas a la escala del gato (0,85 m): con ×1,8 el remate las sacaba de hasta 0,45 m.
++            Vfx.Vfx.Play(VfxKey.CortezaAstillas, point, direction, AstillasByChain[chain]);
+             CombatLog.Add($"{name} encaja el golpe {chain + 1}: retrocede {pushTotal:0.00} m, se inclina {peak:0} grados (vida {health.Current})");
+         }
+ 
+@@ -124,9 +127,12 @@
+                 switch (state)
+                 {
+                     case Corteza.State.Windup:
+-                        // Pegado a ella (en el aviso no se mueve) para poder apagarlo si el pulso corta el ataque.
++                        // Con la duración real del aviso, para que su borde se cierre en el momento del golpe (en el aviso no se
++                        // mueve); con el asa se apaga si el pulso corta el ataque. Raíces: centro de la franja; barrido: sus pies.
+                         warning.StopImmediately();
+-                        warning = Vfx.Vfx.Attach(VfxKey.CortezaAviso, transform, sweep ? Vector3.zero : new Vector3(0f, 0f, 0.9f));
++                        warning = sweep
++                            ? Vfx.Vfx.PlayFor(VfxKey.CortezaAvisoBarrido, transform.position, transform.forward, corteza.WindupDuration)
++                            : Vfx.Vfx.PlayFor(VfxKey.CortezaAviso, transform.position + transform.forward * 0.9f, transform.forward, corteza.WindupDuration);
+                         break;
+                     case Corteza.State.Strike:
+                         Vfx.Vfx.Play(VfxKey.CortezaRaizSale, front, transform.forward, sweep ? 1.2f : 1f);

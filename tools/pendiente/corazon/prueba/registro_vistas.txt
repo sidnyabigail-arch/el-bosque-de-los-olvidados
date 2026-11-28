@@ -1,0 +1,34 @@
+10:08:17 [vistas] espero el cerrojo
+10:08:32 [vistas] cerrojo tomado; tope 280 s
+10:08:34 [vistas] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:08:35 [vistas] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:08:36 [vistas] entro en Play
+10:08:42 [vistas] en Play; creado
+10:08:45 [vistas] gato al empezar: -0.23 -0.35 -20.70 en suelo
+10:08:52 [vistas] 01_camino_de_entrada: 0.20 -0.35 -24.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/01_camino_de_entrada.png
+10:08:59 [vistas] 02_arco_detras: -0.40 -0.35 -15.90 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/02_arco_detras.png
+10:09:06 [vistas] 03_arco_debajo: -0.40 -0.35 -17.10 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/03_arco_debajo.png
+10:09:13 [vistas] 04_escalinata: -0.70 -0.35 -11.00 en suelo · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/04_escalinata.png
+10:09:20 [vistas] 05_arena: 0.00 0.02 -5.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/05_arena.png
+10:09:27 [vistas] 06_sello: 0.15 0.82 1.70 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/06_sello.png
+10:09:34 [vistas] 07_nicho_NO: -7.26 0.15 1.36 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/07_nicho_NO.png
+10:09:41 [vistas] 08_nicho_NE: 7.49 0.16 1.50 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/08_nicho_NE.png
+10:09:48 [vistas] 09_nicho_S_arena: 4.03 0.00 -7.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/09_nicho_S_arena.png
+10:09:55 [vistas] 10_bajo_la_copa: -0.02 0.02 4.22 en suelo · ocultas: Corazon_Arbol_Tronco; Corazon_Arbol_Copa_C;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/10_bajo_la_copa.png
+10:10:01 [vistas] 11_campanario: -9.67 -0.38 -11.62 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/11_campanario.png
+10:10:08 [vistas] 12_refugio: 6.38 -0.38 -11.79 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/12_refugio.png
+10:10:15 [vistas] 13_camino_este: 9.60 0.13 -9.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/13_camino_este.png
+10:10:22 [vistas] 14_escalera_este: 10.50 -0.35 -18.30 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/14_escalera_este.png
+10:10:29 [vistas] 15_arroyo: -4.50 -0.40 -18.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/15_arroyo.png
+10:10:37 [vistas] bucle del Editor 79 fotogramas/s (402 en 5.1 s); cámara de juego 4.5 ms por imagen a 1600×900
+10:10:38 [vistas] errores de consola:       1 "consoleErrors":0 
+10:10:39 [vistas] avisos más repetidos: 
+10:10:39 [vistas] pasos acabados (salida 0)
+10:10:39 [vistas] cierre
+10:10:47 [vistas]   Play: False
+10:10:48 [vistas]   mandos quitados: 1
+10:10:48 [vistas]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:10:54 [vistas]   claves: ninguna clave nueva 
+10:10:54 [vistas]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:10:56 [vistas]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:10:56 [vistas] cerrojo soltado (144 s)

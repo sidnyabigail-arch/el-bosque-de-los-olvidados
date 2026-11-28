@@ -1,0 +1,48 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -973,7 +973,15 @@
+         static void BuildRouteProgress(GameObject cat)
+         {
+             GameObject systems = GameObject.Find("Sistemas");
+-            var route = systems.AddComponent<RouteProgress>();
++            SetRouteSteps(systems.AddComponent<RouteProgress>());
++
++            GameObject hud = systems.transform.Find("HUD").gameObject;
++            SetRef(hud.AddComponent<EndCardView>(), "input", cat.GetComponent<PlayerInputReader>());
++        }
++
++        /// <summary>Los hitos y objetivos del recorrido (también al rehacer solo el molino).</summary>
++        static void SetRouteSteps(RouteProgress route)
++        {
+             (string key, string label, string objective)[] steps =
+             {
+                 // La Corteza del claro del mojón guarda la segunda tabla: se vence antes de reparar el puente.
+@@ -997,11 +1005,14 @@
+                 ("noche_combate", "S06 combate", ""),
+                 ("pip_desplazado", "S06 desaparición", ""),
+                 ("amanecer", "S07 amanecer", ""),
+-                ("brumo_mapa", "S07 mapa del molino", "Ve al molino, al norte, en la otra orilla. Por el camino, comprueba qué resistió."),
+-                (Id("molino.puerta"), "S08 puerta del molino", "Busca cómo abrir el cuarto de mantenimiento."),
++                ("brumo_mapa", "S07 mapa del molino", "Ve al molino, al norte, en la otra orilla: sus marcas de mantenimiento salen de la explanada de Pip. Por el camino, comprueba qué resistió."),
++                (Id("molino.placas"), "C03.01 placas del molino", ""),
++                (PatioEncounterId, "C03.01 patio del molino", "Recoge el fragmento de soporte que dejó la Corteza del patio y entra en el molino."),
++                (Id("molino.puerta"), "S08 puerta del molino", "Sigue el sonido del mecanismo y busca cómo abrir el cuarto de mantenimiento."),
+                 (Id("molino.palanca"), "S08 palanca", "Lee el diario de la molinera en el cuarto de mantenimiento."),
+-                (Id("molino.diario"), "S08 diario", "Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama."),
+-                (Id("molino.simbolos"), "S08 símbolos", "Haz sonar la campanilla junto al soporte."),
++                (Id("molino.diario"), "S08 diario", "Arma el soporte como dice el diario (una pieza, un fragmento de soporte y la placa testigo), pon los tres símbolos como en el diagrama y haz sonar la campanilla."),
++                (Id("molino.soporte_armado"), "S08 soporte armado", "Pon los tres símbolos como en el diagrama del diario y haz sonar la campanilla junto al soporte."),
++                (Id("molino.simbolos"), "S08 símbolos", ""),
+                 ("molino_restaurado", "S08 restauración", "Recoge la copia de la placa y sal al patio: Mora te espera."),
+                 ("fin_vista_previa", "S09 fin", "Vista previa completada. Puedes seguir explorando Valdara."),
+             };
+@@ -1016,9 +1027,6 @@
+                     step.FindPropertyRelative("objective").stringValue = steps[i].objective;
+                 }
+             });
+-
+-            GameObject hud = systems.transform.Find("HUD").gameObject;
+-            SetRef(hud.AddComponent<EndCardView>(), "input", cat.GetComponent<PlayerInputReader>());
+         }
+ 
+         /// <summary>

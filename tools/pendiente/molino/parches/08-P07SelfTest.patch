@@ -1,0 +1,31 @@
+--- a/ElBosque/Assets/_Project/Scripts/DevTools/P07SelfTest.cs
++++ b/ElBosque/Assets/_Project/Scripts/DevTools/P07SelfTest.cs
+@@ -230,6 +230,7 @@
+         IEnumerator CheckMillRoutes()
+         {
+             GameState.SetFlag("brumo_mapa");
++            SkipPatioEncounter();
+             SectorVariant footbridge = GameObject.Find("Pasarela (variantes)").GetComponent<SectorVariant>();
+             bool shortcut = choice == "atajo";
+             Expect(footbridge.IsAffected != shortcut, shortcut ? "La pasarela protegida sigue abierta" : "Sin protegerla, las raíces cubren la pasarela");
+@@ -252,6 +253,20 @@
+             Expect((p - new Vector3(-14.4f, p.y, 47f)).magnitude < 1f, $"Por el puente D y la ribera se llega a la puerta del molino ({p.x:0.0}, {p.z:0.0})");
+         }
+ 
++        /// <summary>El combate del patio (C03.01) se juega a mano: aquí se da por ganado para recorrer las rutas.</summary>
++        static void SkipPatioEncounter()
++        {
++            foreach (EncounterController encounter in FindObjectsByType<EncounterController>(FindObjectsInactive.Include))
++            {
++                if (encounter.PersistentId != "valdara.molino.encuentro_patio") continue;
++                GameState.TryConsume(encounter.PersistentId);
++                encounter.gameObject.SetActive(false);
++            }
++            foreach (Corteza corteza in FindObjectsByType<Corteza>(FindObjectsInactive.Include))
++                if (corteza.name == "Corteza del patio") corteza.ForceDisarmed();
++            GameState.SetFlag("molino_patio_seguro");
++        }
++
+         IEnumerator CheckMill()
+         {
+             // C03.01: antes de restaurar, la rueda gira sin agua y el canal está seco.

@@ -1,0 +1,407 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/Corteza.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/Corteza.cs
+@@ -4,31 +4,41 @@
+ namespace ElBosque.Combat
+ {
+     /// <summary>
+-    /// Defensa automática de madera (C01.03, §3.6): se acerca despacio, anuncia un golpe frontal
+-    /// con una marca en el suelo y el sello encendido, golpea y se queda un buen rato desprotegida.
+-    /// Al vencerla se desarma: queda un mecanismo vacío, no un cuerpo.
+-    /// Mientras está preparada (antes de que el encuentro tenga la cámara estable) no hace daño.
++    /// Defensa automática de madera (C01.03, §3.6): se acerca despacio y ataca con un patrón anunciado; después se queda
++    /// un buen rato desprotegida. Mientras está preparada (antes de que el encuentro tenga la cámara estable) no hace daño.
+     /// Si el encuentro se suspende, vuelve andando a su sitio y recupera la sujeción.
++    /// - Raíces (todas, la única de la Corteza del tutorial): clava los brazos en el suelo con el sello encendido; la tierra
++    ///   se agrieta y asoman puntas en la franja que va a golpear (aviso, 0,8 s); brotan raíces gruesas que dañan esa franja
++    ///   (0,2 s) y se retiran mientras ella sigue atascada (recuperación, 1,3 s). La franja es la del golpe frontal de antes:
++    ///   1,6 m por delante y 0,9 m de ancho. Lo que se ve en el suelo lo pone <see cref="CortezaRoots"/>.
++    /// - Barrido (solo con <see cref="sweepEnabled"/>, las Cortezas de la noche): si el gato está pegado a ella al empezar
++    ///   el ataque, lleva el brazo de raíz atrás (aviso, 0,9 s, abanico de grietas en el suelo), barre su frente (0,27 s,
++    ///   1,45 m, ±110°) y queda desequilibrada (1,2 s). Se evita apartándose o con una esquiva a tiempo.
++    /// Nunca atacan dos a la vez: una Corteza no empieza su aviso mientras otra avisa o golpea (ningún golpe inevitable).
++    /// Al vencerla se desarma: el sello parpadea y se apaga, el modelo se desmonta (CortezaAnimator) y a los pocos segundos
++    /// los restos se hunden en la tierra y desaparecen; queda el fragmento de soporte. Si se carga la partida con ella ya
++    /// vencida, no queda nada.
+     /// </summary>
+     [RequireComponent(typeof(CharacterController))]
+     public class Corteza : MonoBehaviour, IResonant
+     {
+         public enum State { Dormant, Approach, Windup, Strike, Recovery, Stunned, Returning, Disarmed }
++        public enum Pattern { Roots, Sweep }
+ 
+         [SerializeField] Health health;
+         [Tooltip("Parte visual que se inclina al anunciar y al recuperarse.")]
+         [SerializeField] Transform body;
+         [Tooltip("Sello blanco que se enciende durante el aviso.")]
+         [SerializeField] Renderer seal;
+-        [Tooltip("Marca en el suelo con el área del golpe frontal (§14.3).")]
++        [Tooltip("Marca simple del área (§14.3) para la Corteza de primitivas. Con CortezaRoots, vacío: el suelo lo pone él.")]
+         [SerializeField] GameObject telegraph;
+         [Tooltip("Se activa al desarmarla (fragmento de soporte, C01.03).")]
+         [SerializeField] GameObject dropOnDisarm;
+ 
+-        [Header("Patrón")]
++        [Header("Patrón: raíces")]
+         [SerializeField] float moveSpeed = 1.1f;
+         [SerializeField] float turnSpeed = 200f;
+-        [Tooltip("Distancia a la que empieza a anunciar el golpe.")]
++        [Tooltip("Distancia a la que empieza a anunciar el ataque.")]
+         [SerializeField] float engageDistance = 1.3f;
+         [SerializeField] float windupSeconds = 0.8f;
+         [SerializeField] float strikeSeconds = 0.2f;
+@@ -40,6 +50,18 @@
+         [SerializeField] Color sealIdle = new Color(0.8f, 0.8f, 0.75f);
+         [SerializeField] Color sealCharged = new Color(1f, 0.95f, 0.8f);
+ 
++        [Header("Patrón: barrido (Cortezas de la noche)")]
++        [SerializeField] bool sweepEnabled;
++        [Tooltip("Barre si el gato está más cerca que esto al empezar el ataque; si no, raíces.")]
++        [SerializeField] float sweepCloseDistance = 0.95f;
++        [SerializeField] float sweepWindupSeconds = 0.9f;
++        [SerializeField] float sweepStrikeSeconds = 0.27f;
++        [SerializeField] float sweepRecoverySeconds = 1.2f;
++        [Tooltip("Alcance de las garras al barrer, desde su centro.")]
++        [SerializeField] float sweepRadius = 1.45f;
++        [Tooltip("Grados a cada lado del frente que cubre el barrido.")]
++        [SerializeField] float sweepHalfAngle = 110f;
++
+         [Header("Salida del mojón")]
+         [Tooltip("Espera dentro de su mojón, sin verse ni chocar, hasta que el encuentro la prepara; entonces sale de él (C01.03).")]
+         [SerializeField] bool emerges;
+@@ -47,7 +69,27 @@
+         [Tooltip("Metros que sube el cuerpo al salir.")]
+         [SerializeField] float emergeDepth = 1.2f;
+ 
++        [Header("Derrota")]
++        [Tooltip("Segundos que el sello parpadea antes de apagarse.")]
++        [SerializeField] float sealFlickerSeconds = 0.9f;
++        [Tooltip("Segundos desde que se desarma hasta que los restos empiezan a hundirse.")]
++        [SerializeField] float vanishDelay = 4.2f;
++        [SerializeField] float sinkSeconds = 1.4f;
++        [Tooltip("Metros que bajan los restos hasta perderse bajo la tierra.")]
++        [SerializeField] float sinkDepth = 0.8f;
++
++        // Brillo del sello al parpadear (inicio en fracción de sealFlickerSeconds, intensidad): cada vez más débil.
++        static readonly Vector2[] Flicker =
++        {
++            new Vector2(0f, 1f), new Vector2(0.09f, 0f), new Vector2(0.17f, 0.75f), new Vector2(0.25f, 0f), new Vector2(0.4f, 0.5f),
++            new Vector2(0.47f, 0f), new Vector2(0.62f, 0.3f), new Vector2(0.67f, 0f), new Vector2(0.8f, 0.14f), new Vector2(0.85f, 0f),
++        };
++
++        // La Corteza que está avisando o golpeando: las demás esperan su turno.
++        static Corteza attacker;
++
+         State state = State.Dormant;
++        Pattern pattern = Pattern.Roots;
+         float stateTime;
+         bool struckThisSwing;
+         Transform target;
+@@ -58,26 +100,59 @@
+         Quaternion homeRotation;
+         float returnLimit;
+         MaterialPropertyBlock sealBlock;
++        Color[] sealGlow;
++        bool sealOut;
++        bool vanished;
+         /// <summary>0 = dentro del mojón, 1 = fuera del todo. Sin salida del mojón, siempre 1.</summary>
+         float emerged = 1f;
+ 
+         public State Current => state;
+         public bool IsDisarmed => state == State.Disarmed;
+         public Health Health => health;
++        /// <summary>Patrón del ataque en curso (o del último): raíces o barrido.</summary>
++        public Pattern CurrentPattern => pattern;
++        /// <summary>Segundos en el estado actual.</summary>
++        public float StateTime => stateTime;
++        public float WindupDuration => pattern == Pattern.Sweep ? sweepWindupSeconds : windupSeconds;
++        public float StrikeDuration => pattern == Pattern.Sweep ? sweepStrikeSeconds : strikeSeconds;
++        public float RecoveryDuration => pattern == Pattern.Sweep ? sweepRecoverySeconds : recoverySeconds;
++        /// <summary>Puede barrer (Cortezas de la noche).</summary>
++        public bool SweepEnabled => sweepEnabled;
+         /// <summary>Momento del primer golpe desde la última activación (para comprobar camera_safe).</summary>
+         public float FirstStrikeTime { get; private set; } = -1f;
+         /// <summary>Todavía dentro del mojón o saliendo de él: no se mueve ni golpea.</summary>
+         public bool Emerging => emerged < 1f;
++        /// <summary>Vencida y con los restos hundiéndose en la tierra.</summary>
++        public bool Sinking => state == State.Disarmed && !vanished && stateTime >= vanishDelay;
++        /// <summary>Vencida y sin restos: ni se ve ni choca.</summary>
++        public bool Vanished => vanished;
++
++        // Sin recarga del dominio al entrar en Play, lo estático sobrevive: se vacía al empezar.
++        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
++        static void ResetShared() => attacker = null;
+ 
+         void Awake()
+         {
+-            controller = GetComponent<CharacterController>();
++            Init();
+             homePosition = transform.position;
+             homeRotation = transform.rotation;
+-            sealBlock = new MaterialPropertyBlock();
+             health.Died += Disarm;
+             SetTelegraph(false);
+-            if (emerges) Hide();
++            if (emerges && state != State.Disarmed) Hide();
++        }
++
++        /// <summary>Lo que hace falta aunque se llame antes de Awake (una Corteza vencida al cargar).</summary>
++        void Init()
++        {
++            if (controller == null) controller = GetComponent<CharacterController>();
++            if (sealBlock != null) return;
++            sealBlock = new MaterialPropertyBlock();
++            // La luz propia de las grietas del sello (sus materiales emisivos, después de la piedra): se apaga con él.
++            if (seal == null) return;
++            Material[] materials = seal.sharedMaterials;
++            sealGlow = new Color[materials.Length];
++            for (int i = 1; i < materials.Length; i++)
++                if (materials[i] != null && materials[i].HasProperty("_EmissionColor")) sealGlow[i] = materials[i].GetColor("_EmissionColor");
+         }
+ 
+         /// <summary>Queda visible y quieta, sin hacer daño, hasta <see cref="Activate"/>.</summary>
+@@ -101,13 +176,23 @@
+         /// <summary>Vuelve al estado inicial (reintento desde un punto de control, §12.4).</summary>
+         public void ResetToStart()
+         {
++            Init();
+             controller.enabled = false;
+             transform.SetPositionAndRotation(homePosition, homeRotation);
+             controller.enabled = true;
+             health.Restore();
+-            if (body != null) body.localRotation = Quaternion.identity;
+-            if (body != null) body.localScale = Vector3.one;
++            vanished = false;
++            sealOut = false;
++            SetSealCracks(1f);
++            if (body != null)
++            {
++                body.gameObject.SetActive(true);
++                body.localPosition = Vector3.zero;
++                body.localRotation = Quaternion.identity;
++                body.localScale = Vector3.one;
++            }
+             if (dropOnDisarm != null) dropOnDisarm.SetActive(false);
++            pattern = Pattern.Roots;
+             Enter(State.Dormant);
+             // Vuelve a meterse en su mojón: saldrá otra vez cuando el encuentro empiece de nuevo.
+             if (emerges) Hide();
+@@ -123,11 +208,20 @@
+             Enter(State.Returning);
+         }
+ 
+-        /// <summary>Restaura una Corteza ya vencida (encuentro completado en una partida cargada).</summary>
++        /// <summary>Restaura una Corteza ya vencida (encuentro completado en una partida cargada): sin restos.</summary>
+         public void ForceDisarmed()
+         {
++            Init();
+             health.SetEmpty();
+-            Disarm();
++            // Ni dentro del mojón ni saliendo: simplemente ya no está.
++            emerged = 1f;
++            Enter(State.Disarmed);
++            stateTime = vanishDelay + sinkSeconds;
++            sealOut = true;
++            SetSeal(Color.black);
++            SetSealCracks(0f);
++            if (dropOnDisarm != null) dropOnDisarm.SetActive(true);
++            Vanish();
+         }
+ 
+         void Update()
+@@ -144,12 +238,17 @@
+                     if (stateTime >= stunSeconds) Enter(State.Approach);
+                     break;
+                 case State.Returning: UpdateReturn(); break;
++                case State.Disarmed: UpdateDisarmed(); break;
+             }
+         }
+ 
+         void OnEnable() => Resonants.Register(this);
+ 
+-        void OnDisable() => Resonants.Unregister(this);
++        void OnDisable()
++        {
++            Resonants.Unregister(this);
++            if (attacker == this) attacker = null;
++        }
+ 
+         public float ResonanceDistance(Vector3 origin) => Vector3.Distance(origin, transform.position + Vector3.up * 0.5f) - controller.radius;
+ 
+@@ -165,10 +264,17 @@
+         {
+             state = next;
+             stateTime = 0f;
++            // El turno de atacar: se toma al avisar y se suelta al acabar el golpe (o si algo lo corta).
++            if (next == State.Windup) attacker = this;
++            else if (next != State.Strike && attacker == this) attacker = null;
+             SetTelegraph(next == State.Windup || next == State.Strike);
+-            SetSeal(next == State.Windup || next == State.Strike ? sealCharged * 2.5f : sealIdle * (next == State.Disarmed ? 0.15f : 0.6f));
++            SetSeal(next == State.Windup || next == State.Strike || next == State.Disarmed ? sealCharged * 2.5f : sealIdle * 0.6f);
+         }
+ 
++        /// <summary>Ninguna otra Corteza está avisando o golpeando.</summary>
++        bool MayAttack => attacker == null || attacker == this || !attacker.isActiveAndEnabled
++            || (attacker.state != State.Windup && attacker.state != State.Strike);
++
+         void UpdateApproach()
+         {
+             // No avanza hasta haber salido del todo del mojón.
+@@ -177,6 +283,9 @@
+             Face(toTarget);
+             if (toTarget.magnitude <= engageDistance && FacingTarget(toTarget))
+             {
++                // Espera su turno donde está, sin echarse encima del gato.
++                if (!MayAttack) return;
++                pattern = sweepEnabled && toTarget.magnitude < sweepCloseDistance ? Pattern.Sweep : Pattern.Roots;
+                 Enter(State.Windup);
+                 return;
+             }
+@@ -197,8 +306,9 @@
+ 
+         void UpdateWindup()
+         {
+-            // Se echa hacia atrás: el aviso se lee por la postura, el sello y la marca del suelo.
+-            float t = Mathf.Clamp01(stateTime / windupSeconds);
++            // Se echa hacia atrás: el aviso se lee por la postura, el sello y el suelo (la figura de primitivas; el modelo
++            // tiene sus clips y CortezaAnimator anula esta inclinación).
++            float t = Mathf.Clamp01(stateTime / WindupDuration);
+             if (body != null) body.localRotation = Quaternion.Euler(-18f * Mathf.SmoothStep(0f, 1f, t), 0f, 0f);
+             if (t >= 1f)
+             {
+@@ -209,13 +319,14 @@
+ 
+         void UpdateStrike()
+         {
+-            float t = Mathf.Clamp01(stateTime / strikeSeconds);
++            float t = Mathf.Clamp01(stateTime / StrikeDuration);
+             if (body != null) body.localRotation = Quaternion.Euler(Mathf.Lerp(-18f, 28f, t), 0f, 0f);
+-            if (!struckThisSwing && TargetInStrikeArea())
++            bool inArea = pattern == Pattern.Sweep ? TargetInSweepArea() : TargetInStrikeArea();
++            if (!struckThisSwing && inArea)
+             {
+                 struckThisSwing = true;
+                 if (FirstStrikeTime < 0f) FirstStrikeTime = Time.time;
+-                targetHealth.TakeHit(new Hit { Source = gameObject, Direction = transform.forward, Amount = 1 });
++                targetHealth.TakeHit(new Hit { Source = gameObject, Direction = HitDirection(), Amount = 1 });
+             }
+             if (t >= 1f) Enter(State.Recovery);
+         }
+@@ -223,7 +334,7 @@
+         void UpdateRecovery()
+         {
+             // Recuperación larga e inclinada hacia delante: el momento de golpear.
+-            float t = Mathf.Clamp01(stateTime / recoverySeconds);
++            float t = Mathf.Clamp01(stateTime / RecoveryDuration);
+             if (body != null) body.localRotation = Quaternion.Euler(Mathf.Lerp(28f, 0f, Mathf.SmoothStep(0.6f, 1f, t)), 0f, 0f);
+             if (t >= 1f) Enter(State.Approach);
+         }
+@@ -233,6 +344,7 @@
+             // Una Corteza vencida queda a la vista aunque se cargue la partida con ella aún dentro del mojón.
+             if (Emerging) Show(1f);
+             Enter(State.Disarmed);
++            sealOut = false;
+             if (body != null)
+             {
+                 body.localRotation = Quaternion.identity;
+@@ -241,6 +353,37 @@
+             if (dropOnDisarm != null) dropOnDisarm.SetActive(true);
+         }
+ 
++        /// <summary>El sello parpadea y se apaga; tras <see cref="vanishDelay"/> los restos se hunden y desaparecen.</summary>
++        void UpdateDisarmed()
++        {
++            if (vanished) return;
++            if (!sealOut)
++            {
++                float u = stateTime / Mathf.Max(0.01f, sealFlickerSeconds);
++                float level = 0f;
++                if (u < 1f)
++                    foreach (Vector2 step in Flicker)
++                        if (u >= step.x) level = step.y;
++                if (u >= 1f) sealOut = true;
++                SetSeal(sealCharged * (2.5f * level));
++                SetSealCracks(level);
++            }
++            if (stateTime < vanishDelay) return;
++            float s = Mathf.Clamp01((stateTime - vanishDelay) / Mathf.Max(0.01f, sinkSeconds));
++            // Arranca despacio y se acelera: se la traga la tierra.
++            if (body != null) body.localPosition = Vector3.down * (sinkDepth * s * s);
++            // Hundida a medias ya no estorba al gato.
++            if (s > 0.25f && controller.enabled) controller.enabled = false;
++            if (s >= 1f) Vanish();
++        }
++
++        void Vanish()
++        {
++            vanished = true;
++            if (body != null) body.gameObject.SetActive(false);
++            controller.enabled = false;
++        }
++
+         /// <summary>Dentro del mojón: sin cuerpo visible ni colisión (el gato no choca con nada invisible).</summary>
+         void Hide()
+         {
+@@ -281,6 +424,29 @@
+             return local.z > -radius && local.z < strikeReach + radius && Mathf.Abs(local.x) < strikeHalfWidth + radius;
+         }
+ 
++        /// <summary>El gato está en el abanico que barren las garras: a su alcance y a menos de sweepHalfAngle del frente.</summary>
++        bool TargetInSweepArea()
++        {
++            if (targetCollider == null) return false;
++            Vector3 local = transform.InverseTransformPoint(targetCollider.bounds.center);
++            float radius = targetCollider.bounds.extents.x;
++            float distance = new Vector2(local.x, local.z).magnitude;
++            if (distance > sweepRadius + radius) return false;
++            // Pegado a su cuerpo cuenta siempre; si no, el ángulo con el margen del tamaño del gato.
++            if (distance <= controller.radius + radius) return true;
++            float angle = Mathf.Abs(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg);
++            return angle <= sweepHalfAngle + Mathf.Asin(Mathf.Clamp01(radius / distance)) * Mathf.Rad2Deg;
++        }
++
++        /// <summary>Hacia dónde empuja el golpe: las raíces, de frente; el barrido, de lado (de su derecha a su izquierda).</summary>
++        Vector3 HitDirection()
++        {
++            if (pattern != Pattern.Sweep || targetCollider == null) return transform.forward;
++            Vector3 radial = Vector3.ProjectOnPlane(targetCollider.bounds.center - transform.position, Vector3.up).normalized;
++            Vector3 across = Vector3.Cross(Vector3.up, radial);
++            return (radial + across).normalized;
++        }
++
+         bool FacingTarget(Vector3 toTarget) => Vector3.Angle(transform.forward, toTarget) < 20f;
+ 
+         void Face(Vector3 direction)
+@@ -291,15 +457,32 @@
+ 
+         void SetTelegraph(bool visible)
+         {
+-            if (telegraph != null) telegraph.SetActive(visible);
++            // La marca simple solo sirve para el ataque de raíces (es su franja).
++            if (telegraph != null) telegraph.SetActive(visible && pattern == Pattern.Roots);
+         }
+ 
+         void SetSeal(Color emission)
+         {
+             if (seal == null) return;
++            Init();
+             seal.GetPropertyBlock(sealBlock, 0);
+             sealBlock.SetColor("_EmissionColor", emission);
+             seal.SetPropertyBlock(sealBlock, 0);
+         }
++
++        /// <summary>La luz de las grietas del sello (sus otros materiales emisivos), de 0 (apagada) a 1 (la suya).</summary>
++        void SetSealCracks(float level)
++        {
++            if (seal == null) return;
++            Init();
++            if (sealGlow == null) return;
++            for (int i = 1; i < sealGlow.Length; i++)
++            {
++                if (sealGlow[i].maxColorComponent <= 0.001f) continue;
++                seal.GetPropertyBlock(sealBlock, i);
++                sealBlock.SetColor("_EmissionColor", sealGlow[i] * level);
++                seal.SetPropertyBlock(sealBlock, i);
++            }
++        }
+     }
+ }

@@ -1,0 +1,66 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/CortezaAnimator.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/CortezaAnimator.cs
+@@ -4,14 +4,16 @@
+ {
+     /// <summary>
+     /// Anima la Corteza modelada (Art/Personajes/fbx/Corteza.fbx) a partir del estado público de <see cref="Corteza"/>, sin
+-    /// tocar su script: Latente (Dormant), Emerger al salir del mojón, Caminar (Approach y Returning), Cargar, Golpe,
+-    /// Recuperar, Aturdida y Desarmada, que se queda en su último dibujo. Los estados del Animator se llaman como los clips
+-    /// (EditorTools.NpcImport) y se eligen desde aquí: Golpe tras Cargar y Recuperar tras Golpe entran sin fundido, porque
+-    /// cada clip empieza en la última pose del anterior; el resto, con un fundido corto.
++    /// tocar su script: Latente (Dormant), Emerger al salir del mojón, Caminar (Approach y Returning), el ataque de raíces
++    /// (Cargar: clava los brazos; Golpe: el tirón con que brotan; Recuperar: atascada y los arranca), el barrido de las
++    /// Cortezas de la noche (CargarBarrido, Barrido, RecuperarBarrido; sin esos clips, los de raíces), Aturdida y Desarmada,
++    /// que se desmonta pieza a pieza y se queda en su último dibujo (Corteza.cs hunde después el «Cuerpo» y lo apaga). Los
++    /// estados del Animator se llaman como los clips (EditorTools.NpcImport) y se eligen desde aquí: dentro de un ataque,
++    /// cada clip entra sin fundido porque empieza en la última pose del anterior; el resto, con un fundido corto.
+     /// Corteza.cs sigue moviendo, inclinando, aplastando y ocultando «Cuerpo»; el modelo cuelga de él en «Visual», y aquí se
+     /// anula la inclinación y el aplastado (los clips ya traen esas posturas). La subida del mojón sí se conserva.
+-    /// Una Corteza ya vencida al cargar la partida (ForceDisarmed, que no avisa por Health.Died) aparece directamente en el
+-    /// último dibujo de Desarmada, sin animar. La pausa (timeScale 0) congela el Animator igual que la lógica.
++    /// Una Corteza ya vencida al cargar la partida (ForceDisarmed, que no avisa por Health.Died) no tiene restos: Corteza.cs
++    /// apaga el «Cuerpo». Si aun así se viera, saldría directamente en el último dibujo de Desarmada, sin animar. La pausa (timeScale 0) congela el Animator igual que la lógica.
+     /// </summary>
+     [DefaultExecutionOrder(100)]
+     [RequireComponent(typeof(Corteza))]
+@@ -23,6 +25,9 @@
+         public const string Windup = "Cargar";
+         public const string Strike = "Golpe";
+         public const string Recovery = "Recuperar";
++        public const string SweepWindup = "CargarBarrido";
++        public const string Sweep = "Barrido";
++        public const string SweepRecovery = "RecuperarBarrido";
+         public const string Stunned = "Aturdida";
+         public const string Disarmed = "Desarmada";
+         static readonly int StepRate = Animator.StringToHash("Paso");
+@@ -103,7 +108,8 @@
+             }
+             if (next == current) return;
+             if (next == Disarmed && !diedInPlay) Jump(Disarmed, 1f);
+-            else if ((current == Windup && next == Strike) || (current == Strike && next == Recovery) || next == Emerge) Jump(next, 0f);
++            else if ((current == Windup && next == Strike) || (current == Strike && next == Recovery) || next == Emerge
++                || (current == SweepWindup && next == Sweep) || (current == Sweep && next == SweepRecovery)) Jump(next, 0f);
+             else CrossFade(next);
+         }
+ 
+@@ -127,14 +133,17 @@
+                 case Corteza.State.Returning:
+                     if (hasStepRate) animator.SetFloat(StepRate, Mathf.Clamp(moveSpeed / Mathf.Max(0.05f, walkClipSpeed), 0.5f, 4f));
+                     return Walk;
+-                case Corteza.State.Windup: return Windup;
+-                case Corteza.State.Strike: return Strike;
+-                case Corteza.State.Recovery: return Recovery;
++                case Corteza.State.Windup: return ForPattern(SweepWindup, Windup);
++                case Corteza.State.Strike: return ForPattern(Sweep, Strike);
++                case Corteza.State.Recovery: return ForPattern(SweepRecovery, Recovery);
+                 case Corteza.State.Stunned: return Stunned;
+                 default: return Dormant;
+             }
+         }
+ 
++        /// <summary>El clip del barrido si ataca barriendo y el controlador lo tiene; si no, el de raíces.</summary>
++        string ForPattern(string sweep, string roots) => corteza.CurrentPattern == Corteza.Pattern.Sweep && Has(sweep) ? sweep : roots;
++
+         void Jump(string clip, float normalizedTime)
+         {
+             if (!Has(clip)) return;

@@ -1,0 +1,11 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/ScriptedWalk.cs
+@@ -167,6 +167,8 @@
+             // Si el tramo siguiente ya toca, se da prisa.
+             float speed = leg.speed;
+             if (current + 1 < legs.Length && AnyReached(legs[current + 1])) speed = Mathf.Max(speed, legs[current + 1].speed);
++            // Corriendo sin clip de Correr, no más deprisa de lo que dan sus pasos: si no, patina.
++            if (animator != null) speed = animator.LimitSpeed(speed);
+ 
+             Vector3 target = leg.points[point];
+             Vector3 flat = Vector3.ProjectOnPlane(target - feet, Vector3.up);

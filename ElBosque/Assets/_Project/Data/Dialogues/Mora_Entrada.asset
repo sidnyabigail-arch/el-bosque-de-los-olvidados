@@ -17,11 +17,20 @@ MonoBehaviour:
     lines:
     - speaker: 
       text: "Ayer jurar\xEDa que este puente era m\xE1s largo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: "T\xFA"
       text: "\xBFY hoy?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: "Hoy prefiero cruzarlo antes de discutir con \xE9l. La corriente se llev\xF3
         dos tablas; si las encuentras, encajan en su sitio."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: menu
     setFlag: mora_entrada
@@ -47,8 +56,14 @@ MonoBehaviour:
     lines:
     - speaker: "T\xFA"
       text: "Busco a Nara, mi abuela. \xBFLa conoces?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: "Nara\u2026 No me suena. Pero ese emblema de tu carta es de los campaneros."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: menu
     setFlag: pista_lira
@@ -59,9 +74,15 @@ MonoBehaviour:
     - speaker: 
       text: "Valdara. Pasado el arco de ra\xEDces y el claro est\xE1 la plaza; te
         espero all\xED."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -5, y: 0, z: -26.6}
     - speaker: 
       text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo
         primero."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: menu
     setFlag: 

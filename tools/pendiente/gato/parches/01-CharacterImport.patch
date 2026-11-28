@@ -1,0 +1,336 @@
+--- a/ElBosque/Assets/_Project/Editor/CharacterImport.cs
++++ b/ElBosque/Assets/_Project/Editor/CharacterImport.cs
+@@ -13,14 +13,28 @@
+     /// Importa los personajes chibi generados en Blender (Art/scripts) como Humanoid con un mapeo fijo
+     /// de sus huesos estilo Mixamo. El mapeo automático confunde las orejas con los ojos, y con un
+     /// mapeo común las animaciones se pueden compartir entre todos los personajes bípedos.
+-    /// Malla, esqueleto y clips viven en el mismo FBX (Art/scripts/gato_animaciones.py).
++    /// Malla, esqueleto y clips viven en el mismo FBX (Art/scripts/gato_animaciones_v2.py → Art/Personajes/fbx/Gato_Animado.fbx,
++    /// copiado aquí como Gato.fbx sin cambiar su .meta: tools/pendiente/gato/instalar.sh).
+     /// Tras exportar desde Blender: menú «El Bosque/Importar gato».
++    /// El gato de Tripo (2026-11-26) lleva una sola malla con un material y su textura pintada sobre la UV: el material del
++    /// FBX se cambia por <see cref="CatMaterial"/> (sombreador ElBosque/DibujoPersonaje, que lee la UV), que vive en una
++    /// carpeta Resources para que Player/CatLook lo ponga en las escenas guardadas con el gato antiguo. El avatar se crea
++    /// con los brazos en cruz (el reposo del modelo es una A) para que los límites de músculo no recorten los brazos
++    /// arriba, y los clips llevan todos los huesos que Humanoid no conoce (cola, orejas, bufanda, campanita, bolso, dedos).
+     /// </summary>
+     public static class CharacterImport
+     {
+         const string CatModel = "Assets/_Project/Art/Models/Gato.fbx";
+         const string CatController = "Assets/_Project/Art/Animations/Gato.controller";
+         const string TempController = "Assets/_Project/Art/Animations/Gato_rehaciendo.controller";
++        /// <summary>Material del gato con textura (Player/CatLook lo carga por su nombre de Resources).</summary>
++        public const string CatMaterial = "Assets/_Project/Materials/Personajes/Resources/Gato Textura.mat";
++        const string CatTextures = "Assets/_Project/Art/Textures/Personajes";
++        /// <summary>La textura de Tripo sin la luz naranja pintada (Art/scripts/gato_tripo_textura.py): la que se usa.</summary>
++        public const string CatTextureNeutral = CatTextures + "/gato_tripo_color_neutro.png";
++        /// <summary>La de Tripo tal cual, con su contraluz pintado.</summary>
++        public const string CatTextureOriginal = CatTextures + "/gato_tripo_color.png";
++        const string TexturedShader = "ElBosque/DibujoPersonaje";
+         const float WalkThreshold = 2.2f;
+         const float RunThreshold = 3.8f;
+         /// <summary>Marcha lenta (stick a medias): el mismo ciclo, más despacio, para que no resbale.</summary>
+@@ -61,15 +75,122 @@
+             ("Resonar", "Resonar"), ("Subir", "Subir"), ("Despertar", "Despertar"),
+         };
+ 
++        /// <summary>Lo que dijo la última importación del gato (material, avatar, brazos en cruz, clips y máscaras).</summary>
++        public static string LastImportSummary { get; private set; } = "";
++
+         [MenuItem("El Bosque/Importar gato")]
+         public static void ImportCat()
+         {
+-            ConfigureHumanoid(CatModel);
++            var summary = new StringBuilder();
++            AssetDatabase.ImportAsset(CatModel, ImportAssetOptions.ForceUpdate);
++            if (IsTexturedCat())
++            {
++                Material material = EnsureCatMaterial();
++                summary.AppendLine(RemapMaterials(CatModel, material));
++            }
++            else summary.AppendLine("Modelo con varios materiales (el gato antiguo): sin textura ni material nuevo.");
++            summary.AppendLine(ConfigureHumanoid(CatModel));
+             ConfigureClips(CatModel);
++            summary.AppendLine(DescribeClips(CatModel));
+             BuildCatController();
++            summary.Append(LastSummary);
++            LastImportSummary = summary.ToString();
++            Debug.Log("[El Bosque] Gato importado:\n" + LastImportSummary);
++        }
++
++        /// <summary>El FBX del gato es el de Tripo: una sola malla con un solo material (el antiguo tiene diez).</summary>
++        static bool IsTexturedCat()
++        {
++            var model = AssetDatabase.LoadAssetAtPath<GameObject>(CatModel);
++            SkinnedMeshRenderer renderer = model != null ? model.GetComponentInChildren<SkinnedMeshRenderer>(true) : null;
++            return renderer != null && renderer.sharedMesh != null && renderer.sharedMesh.subMeshCount == 1 && renderer.sharedMesh.uv.Length > 0;
++        }
++
++        [MenuItem("El Bosque/Gato: textura sin la luz pintada")]
++        static void UseNeutralTexture() => SetCatTexture(CatTextureNeutral);
++
++        [MenuItem("El Bosque/Gato: textura original de Tripo")]
++        static void UseOriginalTexture() => SetCatTexture(CatTextureOriginal);
++
++        /// <summary>Cambia la textura del material del gato (las dos están importadas igual).</summary>
++        public static void SetCatTexture(string texturePath)
++        {
++            Material material = EnsureCatMaterial();
++            ConfigureCatTexture(texturePath);
++            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath));
++            EditorUtility.SetDirty(material);
++            AssetDatabase.SaveAssets();
++            Debug.Log($"[El Bosque] Gato Textura usa {texturePath}");
++        }
++
++        /// <summary>
++        /// El material del gato con su textura (lo crea la primera vez; después solo comprueba el sombreador y que tenga
++        /// textura: los ajustes que se hagan a mano se conservan).
++        /// </summary>
++        public static Material EnsureCatMaterial()
++        {
++            Shader shader = Shader.Find(TexturedShader);
++            if (shader == null) throw new System.InvalidOperationException($"Falta el sombreador {TexturedShader} (Shaders/DibujoPersonaje.shader)");
++            string folder = Path.GetDirectoryName(CatMaterial).Replace('\\', '/');
++            if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(Path.GetDirectoryName(folder).Replace('\\', '/'), Path.GetFileName(folder));
++            var material = AssetDatabase.LoadAssetAtPath<Material>(CatMaterial);
++            if (material == null)
++            {
++                material = new Material(shader);
++                AssetDatabase.CreateAsset(material, CatMaterial);
++            }
++            else if (material.shader != shader) material.shader = shader;
++            if (material.GetTexture("_BaseMap") == null)
++            {
++                ConfigureCatTexture(CatTextureNeutral);
++                material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(CatTextureNeutral));
++            }
++            EditorUtility.SetDirty(material);
++            AssetDatabase.SaveAssets();
++            return material;
++        }
++
++        /// <summary>
++        /// La textura del atlas: color (sRGB), con mipmaps y filtro trilineal (el sombreador limita el mip), sin repetir y
++        /// con la compresión de más calidad (con la normal, los bloques de 4×4 mezclarían islas vecinas de otro color).
++        /// </summary>
++        static void ConfigureCatTexture(string path)
++        {
++            if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) return;
++            importer.textureType = TextureImporterType.Default;
++            importer.sRGBTexture = true;
++            importer.alphaSource = TextureImporterAlphaSource.None;
++            importer.mipmapEnabled = true;
++            importer.mipmapFilter = TextureImporterMipFilter.BoxFilter;
++            importer.ignoreMipmapLimit = true;
++            importer.filterMode = FilterMode.Trilinear;
++            importer.anisoLevel = 4;
++            importer.wrapMode = TextureWrapMode.Clamp;
++            importer.maxTextureSize = 2048;
++            importer.textureCompression = TextureImporterCompression.CompressedHQ;
++            importer.SaveAndReimport();
+         }
+ 
+-        public static void ConfigureHumanoid(string path)
++        /// <summary>Cada material del FBX pasa a ser el del gato (el de Tripo tiene uno, «Textura»).</summary>
++        static string RemapMaterials(string path, Material material)
++        {
++            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
++            importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
++            var names = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Material>().Select(m => m.name)
++                .Concat(importer.GetExternalObjectMap().Keys.Where(k => k.type == typeof(Material)).Select(k => k.name)).Distinct().ToArray();
++            foreach (string name in names)
++                importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), name), material);
++            importer.SaveAndReimport();
++            return $"Material: {string.Join(", ", names)} → {Path.GetFileName(CatMaterial)} ({TexturedShader}, {AssetDatabase.GetAssetPath(material.GetTexture("_BaseMap"))})";
++        }
++
++        /// <summary>
++        /// Humanoid con el mapeo fijo y el avatar de este modelo. La pose de referencia del avatar es la del modelo con los
++        /// brazos en cruz (<see cref="ArmsAcross"/>): los límites de músculo de Humanoid se miden desde esa cruz, y con el
++        /// reposo en A como referencia (el de Tripo cuelga los brazos a 48° de la vertical) los brazos arriba de Ataque3 y
++        /// Despertar se pasarían del tope. La malla y los clips no cambian: solo la referencia del avatar.
++        /// </summary>
++        public static string ConfigureHumanoid(string path)
+         {
+             var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+             importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+@@ -79,21 +200,114 @@
+             importer.animationType = ModelImporterAnimationType.Human;
+             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+ 
+-            // La pose de referencia es la del modelo tal como sale de Blender.
+-            var instance = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+-            SkeletonBone[] skeleton = instance.GetComponentsInChildren<Transform>(true)
+-                .Select(t => new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale })
+-                .ToArray();
+-            Object.DestroyImmediate(instance);
++            // La pose del modelo tal como sale de Blender, en una escena aparte (no ensucia la escena abierta), con los brazos
++            // llevados a la cruz. El nombre de la raíz, como siempre («Gato(Clone)»): no choca con el del esqueleto («Gato»).
++            var scene = EditorSceneManager.NewPreviewScene();
++            SkeletonBone[] skeleton;
++            string arms;
++            try
++            {
++                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(path), scene);
++                instance.name += "(Clone)";
++                instance.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
++                arms = ArmsAcross(instance.transform);
++                skeleton = instance.GetComponentsInChildren<Transform>(true)
++                    .Select(t => new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale })
++                    .ToArray();
++            }
++            finally
++            {
++                EditorSceneManager.ClosePreviewScene(scene);
++            }
+ 
+             HumanDescription description = importer.humanDescription;
+-            description.human = Map.Select(m => new HumanBone { boneName = m.bone, humanName = m.human, limit = new HumanLimit { useDefaultValues = true } }).ToArray();
++            description.human = Map.Select(m => new HumanBone { boneName = m.bone, humanName = m.human, limit = WideLimit(m.human) }).ToArray();
+             description.skeleton = skeleton;
+             importer.humanDescription = description;
+             importer.SaveAndReimport();
+ 
+             Avatar avatar = AvatarOf(path);
+-            Debug.Log($"[El Bosque] {path}: Avatar {(avatar != null && avatar.isValid && avatar.isHuman ? "humanoide válido" : "NO válido")}");
++            string result = $"Avatar {(avatar != null && avatar.isValid && avatar.isHuman ? "humanoide válido" : "NO válido")}; {arms}; límites de músculo ×{LimitScale} los de Unity";
++            Debug.Log($"[El Bosque] {path}: {result}");
++            return result;
++        }
++
++        /// <summary>
++        /// Cuántas veces los límites de músculo por defecto de Unity se dan a cada hueso. Los clips solo se reproducen en este
++        /// mismo avatar (no se pasan a otro), así que unos límites más anchos no cambian nada de lo que cabe y solo evitan
++        /// recortes: con los de Unity, Correr se pasaba en el pie (Up-Down 2,5 veces el tope, Twist 2,2; las puntas de los pies
++        /// quedaban a 4,8 cm de donde las pone Blender) y Derrota, Empujar, Esquiva y Ataque3 en rodillas, pies y manos.
++        /// </summary>
++        const float LimitScale = 2.5f;
++
++        static HumanLimit WideLimit(string humanName)
++        {
++            int bone = System.Array.IndexOf(HumanTrait.BoneName, humanName);
++            Vector3 min = Vector3.zero, max = Vector3.zero;
++            bool any = false;
++            for (int dof = 0; dof < 3; dof++)
++            {
++                int muscle = bone < 0 ? -1 : HumanTrait.MuscleFromBone(bone, dof);
++                if (muscle < 0) continue;
++                any = true;
++                min[dof] = Mathf.Max(-175f, HumanTrait.GetMuscleDefaultMin(muscle) * LimitScale);
++                max[dof] = Mathf.Min(175f, HumanTrait.GetMuscleDefaultMax(muscle) * LimitScale);
++            }
++            return any ? new HumanLimit { useDefaultValues = false, min = min, max = max, center = Vector3.zero } : new HumanLimit { useDefaultValues = true };
++        }
++
++        /// <summary>
++        /// Lleva brazo, antebrazo y mano de cada lado a la horizontal, hacia fuera (la cruz que Humanoid toma como referencia;
++        /// es lo que hace «Enforce T-Pose» en la ventana del avatar). Gira cada hueso en el mundo lo justo para que su hijo
++        /// quede en la línea del hombro; los hombros y lo demás no se tocan. Devuelve cuánto bajaban los brazos.
++        /// </summary>
++        static string ArmsAcross(Transform root)
++        {
++            var found = root.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
++            var report = new StringBuilder("brazos en cruz para el avatar:");
++            foreach (string side in new[] { "Left", "Right" })
++            {
++                if (!found.TryGetValue(side + "Arm", out Transform arm) || !found.TryGetValue(side + "ForeArm", out Transform fore) || !found.TryGetValue(side + "Hand", out Transform hand))
++                {
++                    report.Append($" falta el brazo {side}");
++                    continue;
++                }
++                Vector3 outward = new Vector3(Mathf.Sign(root.InverseTransformPoint(fore.position).x - root.InverseTransformPoint(arm.position).x), 0f, 0f);
++                outward = root.TransformDirection(outward);
++                float drop = Vector3.Angle(fore.position - arm.position, outward);
++                Transform tip = hand.childCount > 0 ? hand.GetChild(0) : null;
++                foreach ((Transform bone, Transform child) in new[] { (arm, fore), (fore, hand), (hand, tip) })
++                {
++                    if (child == null) continue;
++                    Vector3 along = child.position - bone.position;
++                    if (along.sqrMagnitude < 1e-8f) continue;
++                    bone.rotation = Quaternion.FromToRotation(along, outward) * bone.rotation;
++                }
++                report.Append($" {side} {drop:0}° desde la cruz");
++            }
++            return report.ToString();
++        }
++
++        /// <summary>Resumen de los clips: dibujos, bucle y si llevan las curvas de los huesos que Humanoid no conoce.</summary>
++        static string DescribeClips(string path)
++        {
++            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
++            Animator animator = model.GetComponentInChildren<Animator>();
++            var human = new System.Collections.Generic.HashSet<Transform>();
++            if (animator != null && animator.isHuman)
++                foreach (HumanBodyBones b in System.Enum.GetValues(typeof(HumanBodyBones)))
++                    if (b != HumanBodyBones.LastBone && animator.GetBoneTransform(b) != null) human.Add(animator.GetBoneTransform(b));
++            string[] extra = model.GetComponentsInChildren<Transform>(true)
++                .Where(t => t != model.transform && t.parent != model.transform && !human.Contains(t) && t.GetComponent<Renderer>() == null)
++                .Select(t => AnimationUtility.CalculateTransformPath(t, model.transform)).ToArray();
++            var sb = new StringBuilder($"Clips ({extra.Length} huesos fuera de Humanoid):");
++            foreach (AnimationClip clip in Clips(path).OrderBy(c => c.name))
++            {
++                var paths = new System.Collections.Generic.HashSet<string>(AnimationUtility.GetCurveBindings(clip).Select(b => b.path));
++                int with = extra.Count(p => paths.Contains(p));
++                sb.Append($" {clip.name} {Mathf.RoundToInt(clip.length * clip.frameRate)} f{(clip.isLooping ? " bucle" : "")} extra {with}/{extra.Length};");
++            }
++            return sb.ToString();
+         }
+ 
+         /// <summary>
+@@ -103,8 +317,22 @@
+         public static void ConfigureClips(string path)
+         {
+             var importer = (ModelImporter)AssetImporter.GetAtPath(path);
++            // Humanoid solo convierte en músculos sus huesos: los demás (cola, orejas, bufanda, campanita, bolso, dedos) entran
++            // como curvas de transformación si la máscara del clip los lleva. Máscara con todo el modelo, explícita.
++            AvatarMask mask = null;
++            if (importer.animationType == ModelImporterAnimationType.Human)
++            {
++                mask = new AvatarMask();
++                mask.AddTransformPath(AssetDatabase.LoadAssetAtPath<GameObject>(path).transform, true);
++            }
+             importer.clipAnimations = importer.defaultClipAnimations.Select(take =>
+             {
++                if (mask != null)
++                {
++                    // Sin «Create From This Model» la máscara no se guarda y el clip Humanoid queda solo con músculos.
++                    take.maskType = ClipAnimationMaskType.CreateFromThisModel;
++                    take.ConfigureClipFromMask(mask);
++                }
+                 string name = take.takeName.Contains("|") ? take.takeName.Substring(take.takeName.LastIndexOf('|') + 1) : take.takeName;
+                 take.name = name;
+                 take.loopTime = Loops.Contains(name);
+@@ -213,6 +441,18 @@
+                 exit.hasExitTime = true;
+                 exit.exitTime = 0.95f;
+                 exit.duration = 0.1f;
++                // La media vuelta está animada hacia la izquierda: hacia la derecha, el mismo clip en espejo (Humanoid
++                // espeja los músculos; la cola, el cabo y lo demás que no es Humanoid suenan igual que hacia la izquierda).
++                if (spec.State != CatMoves.Locomotion.PivotState) continue;
++                AnimatorState right = machine.AddState(CatMoves.Locomotion.PivotRightState);
++                right.motion = state.motion;
++                right.speed = state.speed;
++                right.mirror = !state.mirror;
++                AnimatorStateTransition rightExit = right.AddTransition(locomotion);
++                rightExit.hasExitTime = true;
++                rightExit.exitTime = 0.95f;
++                rightExit.duration = 0.1f;
++                summary.AppendLine($"{CatMoves.Locomotion.PivotRightState}: {(state.motion != null ? state.motion.name : "-")} en espejo{(right.mirror ? "" : " (el sustituto ya iba en espejo: sin espejo)")}");
+             }
+             AssetDatabase.SaveAssets();
+ 
+@@ -223,6 +463,13 @@
+                 AssetDatabase.DeleteAsset(TempController);
+                 AssetDatabase.ImportAsset(CatController, ImportAssetOptions.ForceUpdate);
+                 controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(CatController);
++                // Copiado del temporal, se llamaría «Gato_rehaciendo» por dentro.
++                if (controller.name != "Gato")
++                {
++                    controller.name = "Gato";
++                    EditorUtility.SetDirty(controller);
++                    AssetDatabase.SaveAssets();
++                }
+             }
+             LastSummary = summary.ToString();
+             return controller;

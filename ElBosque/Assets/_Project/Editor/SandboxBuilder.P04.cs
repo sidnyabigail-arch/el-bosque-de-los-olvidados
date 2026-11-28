@@ -105,12 +105,15 @@ namespace ElBosque.EditorTools
             Hint(arena, "Ayuda: golpear", TutorialHint.Action.Attack, "Golpea la raíz", root.localPosition + new Vector3(0f, 0.6f, 0f), new Vector3(3f, 1.2f, 3f));
         }
 
-        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId)
+        /// <summary>
+        /// Una Corteza con su colisión, vida, aviso en el suelo y fragmento. El cuerpo es el modelo de Art/Personajes/fbx/Corteza.fbx
+        /// (SandboxBuilder.Personajes.cs, NpcImport) animado por CortezaAnimator; si el modelo no está en el proyecto, el de
+        /// primitivas de antes. Corteza.cs mueve, inclina y oculta «Cuerpo» igual en los dos casos. Modelada, ataca con raíces
+        /// (y barre, con <paramref name="sweep"/>) con las piezas de CortezaRaices.fbx (SandboxBuilder.Corteza.cs); sin ellas,
+        /// la marca rectangular del golpe.
+        /// </summary>
+        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId, bool sweep = false)
         {
-            Material bark = Mat("Corteza enemiga", new Color(0.42f, 0.3f, 0.2f));
-            Material sealMaterial = Mat("Sello blanco", new Color(0.85f, 0.85f, 0.8f), emissive: true);
-            Material warning = Mat("Aviso de golpe", new Color(0.9f, 0.35f, 0.15f), emissive: true);
-
             Transform root = Group("Corteza", arena);
             root.localPosition = position;
             root.localRotation = Quaternion.Euler(0f, yaw, 0f);
@@ -120,15 +123,22 @@ namespace ElBosque.EditorTools
             controller.center = new Vector3(0f, 0.5f, 0f);
             controller.stepOffset = 0.1f;
 
-            // Tronco con dos raíces a modo de brazos y el sello blanco al frente (§3.6).
+            // El modelo (1,10 m, como el de primitivas) con el sello aparte, rígido, en el hueso Sello (§3.6).
             Transform body = Group("Cuerpo", root);
-            Part(PrimitiveType.Cylinder, "Tronco", body, new Vector3(0f, 0.45f, 0f), new Vector3(0.55f, 0.45f, 0.55f), bark);
-            Part(PrimitiveType.Sphere, "Nudo", body, new Vector3(0f, 0.95f, 0f), new Vector3(0.45f, 0.3f, 0.45f), bark);
-            Part(PrimitiveType.Capsule, "Raíz izq.", body, new Vector3(-0.3f, 0.5f, 0.16f), new Vector3(0.13f, 0.32f, 0.13f), bark, Quaternion.Euler(50f, 0f, 15f));
-            Part(PrimitiveType.Capsule, "Raíz der.", body, new Vector3(0.3f, 0.5f, 0.16f), new Vector3(0.13f, 0.32f, 0.13f), bark, Quaternion.Euler(50f, 0f, -15f));
-            GameObject seal = Part(PrimitiveType.Cylinder, "Sello", body, new Vector3(0f, 0.62f, 0.27f), new Vector3(0.22f, 0.015f, 0.22f), sealMaterial, Quaternion.Euler(90f, 0f, 0f));
-
-            GameObject telegraph = Part(PrimitiveType.Cube, "Marca del golpe", root, new Vector3(0f, 0.015f, 0.8f), new Vector3(0.9f, 0.01f, 1.6f), warning);
+            Animator animator = NpcImport.HasModel("Corteza") ? NpcModel(body, "Corteza") : null;
+            GameObject seal = animator != null ? NpcPart(body, "Corteza_Sello") : null;
+            if (seal == null)
+            {
+                // Tronco con dos raíces a modo de brazos y el sello blanco al frente.
+                Material bark = Mat("Corteza enemiga", new Color(0.42f, 0.3f, 0.2f));
+                Material sealMaterial = Mat("Sello blanco", new Color(0.85f, 0.85f, 0.8f), emissive: true);
+                Part(PrimitiveType.Cylinder, "Tronco", body, new Vector3(0f, 0.45f, 0f), new Vector3(0.55f, 0.45f, 0.55f), bark);
+                Part(PrimitiveType.Sphere, "Nudo", body, new Vector3(0f, 0.95f, 0f), new Vector3(0.45f, 0.3f, 0.45f), bark);
+                Part(PrimitiveType.Capsule, "Raíz izq.", body, new Vector3(-0.3f, 0.5f, 0.16f), new Vector3(0.13f, 0.32f, 0.13f), bark, Quaternion.Euler(50f, 0f, 15f));
+                Part(PrimitiveType.Capsule, "Raíz der.", body, new Vector3(0.3f, 0.5f, 0.16f), new Vector3(0.13f, 0.32f, 0.13f), bark, Quaternion.Euler(50f, 0f, -15f));
+                seal = Part(PrimitiveType.Cylinder, "Sello", body, new Vector3(0f, 0.62f, 0.27f), new Vector3(0.22f, 0.015f, 0.22f), sealMaterial, Quaternion.Euler(90f, 0f, 0f));
+                animator = null;
+            }
 
             var fragment = Box("Fragmento de soporte", root, new Vector3(0.5f, 0.05f, 0.4f), new Vector3(0.25f, 0.08f, 0.18f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
             fragment.GetComponent<BoxCollider>().isTrigger = true;
@@ -144,8 +154,14 @@ namespace ElBosque.EditorTools
             SetRef(corteza, "health", health);
             SetRef(corteza, "body", body);
             SetRef(corteza, "seal", seal.GetComponent<Renderer>());
-            SetRef(corteza, "telegraph", telegraph);
             SetRef(corteza, "dropOnDisarm", fragment);
+            if (animator != null) AnimateCorteza(corteza, animator, body);
+            if (animator == null || !AddCortezaAttack(corteza, sweep))
+            {
+                Material warning = Mat("Aviso de golpe", new Color(0.9f, 0.35f, 0.15f), emissive: true);
+                GameObject telegraph = Part(PrimitiveType.Cube, "Marca del golpe", root, new Vector3(0f, 0.015f, 0.8f), new Vector3(0.9f, 0.01f, 1.6f), warning);
+                SetRef(corteza, "telegraph", telegraph);
+            }
             return corteza;
         }
 

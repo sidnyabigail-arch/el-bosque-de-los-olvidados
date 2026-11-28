@@ -17,6 +17,9 @@ MonoBehaviour:
     lines:
     - speaker: 
       text: "\xA1Pap\xE1, abre!"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: 
     setFlag: 

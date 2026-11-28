@@ -18,8 +18,14 @@ MonoBehaviour:
     - speaker: 
       text: "As\xED que t\xFA traes la campanilla. Pasa: la cama ya sirve y el techo
         aguanta."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: "Cuelga este farol junto a la puerta. De noche te traer\xE1 de vuelta."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -27.45, y: 0, z: 2.9}
     choices: []
     next: menu
     setFlag: brumo_conocido
@@ -46,8 +52,14 @@ MonoBehaviour:
     - speaker: 
       text: "Una caja de testigos. El recuerdo de alguien puede fallar. Por eso guardamos
         tambi\xE9n una prueba."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: menu
     setFlag: 
@@ -57,14 +69,26 @@ MonoBehaviour:
     lines:
     - speaker: 
       text: "\xBFPip? No\u2026 No me suena."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: "T\xFA"
       text: "Mira la cinta. Est\xE1 registrada en tu caja."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: "La firma es real. Lo que protegiste resisti\xF3. La ra\xEDz del este
         fall\xF3 m\xE1s all\xE1 de este soporte."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
       text: "Si alguien lo sac\xF3 de su sitio, el molino lo sabr\xE1: guarda los
         caminos de la aldea. Te lo marco en el mapa, al norte."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
     choices: []
     next: menu
     setFlag: brumo_mapa

@@ -1,0 +1,15 @@
+Material: Textura → Gato Textura.mat (ElBosque/DibujoPersonaje, Assets/_Project/Art/Textures/Personajes/gato_tripo_color_neutro.png)
+Avatar humanoide válido; brazos en cruz para el avatar: Left 52° desde la cruz Right 50° desde la cruz; límites de músculo ×2.5 los de Unity
+Clips (15 huesos fuera de Humanoid): Alcanzar 20 f bucle extra 15/15; ArranqueCarrera 6 f extra 15/15; Ataque 12 f extra 15/15; Ataque2 12 f extra 15/15; Ataque3 20 f extra 15/15; Caminar 8 f bucle extra 15/15; Correr 8 f bucle extra 15/15; Derrota 24 f extra 15/15; Despertar 45 f extra 15/15; Dormir 60 f bucle extra 15/15; Empujar 16 f bucle extra 15/15; Esquiva 11 f extra 15/15; EsquivaAtras 11 f extra 15/15; Frenada 9 f extra 15/15; Giro 7 f extra 15/15; Impacto 9 f extra 15/15; Reposo 60 f bucle extra 15/15; Resonar 18 f extra 15/15; Subir 14 f extra 15/15; Usar 15 f extra 15/15;
+Locomoción: Caminar no resbala a 1.64 m/s a 1× → ×1.34 a 2.2 m/s (resbala 0 %); Correr a 1.76 m/s → ×1.60 a 3.8 m/s (resbala 26 %)
+Esquiva: Esquiva (11 f), definitivo
+Impacto: Impacto (9 f), definitivo
+Golpe: Ataque (12 f), definitivo
+Reves: Ataque2 (12 f), definitivo
+Remate: Ataque3 (20 f), definitivo
+EsquivaAtras: EsquivaAtras (11 f), definitivo
+Derrota: Derrota (24 f), definitivo
+Giro: Giro (7 f), definitivo
+GiroDerecha: Giro en espejo
+Frenada: Frenada (9 f), definitivo
+ArranqueCarrera: ArranqueCarrera (6 f), definitivo

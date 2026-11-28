@@ -1,3 +1,4 @@
+using ElBosque.Core;
 using ElBosque.Interaction;
 using ElBosque.Player;
 using UnityEngine;
@@ -49,8 +50,16 @@ namespace ElBosque.Cameras
         [SerializeField] float mouseSensitivity = 0.12f;
         [SerializeField] float stickDegreesPerSecond = 120f;
         [SerializeField] bool invertY;
-        [Tooltip("Intensidad de las sacudidas de cámara: 0 las desactiva (§10.7).")]
+        [Tooltip("Intensidad de las sacudidas de cámara: 0 las desactiva (§10.7). Se multiplica por la opción del jugador (menú de pausa).")]
         [SerializeField, Range(0f, 1f)] float shakeScale = 1f;
+        [Tooltip("Metros que se desplaza el encuadre con el trauma al máximo (la sacudida es trauma²).")]
+        [SerializeField] float shakeMaxOffset = 0.28f;
+        [Tooltip("Grados de giro sobre el eje de la vista con el trauma al máximo.")]
+        [SerializeField] float shakeMaxRoll = 0.8f;
+        [Tooltip("Trauma que se pierde por segundo real.")]
+        [SerializeField] float shakeDecay = 1.8f;
+        [Tooltip("Rapidez del ruido de la sacudida.")]
+        [SerializeField] float shakeFrequency = 18f;
 
         // En perspectiva el plano lejano de ISO (220 m en Valdara) mete en la vista todo el bosque, con sus
         // sombras: TER e INS costaban cuatro veces más que ISO. Las distancias se cuentan desde el foco, así
@@ -118,7 +127,14 @@ namespace ElBosque.Cameras
         public CameraRigTER Ter => ter;
         public float InspectionYaw => inspectionYaw;
         public float InspectionPitch => inspectionPitch;
-        public float FadeAlpha { get; private set; }
+        /// <summary>Negro sobre la vista (lo dibuja el HUD): el de las transiciones reducidas o el que pide alguien (<see cref="OverlayFade"/>).</summary>
+        public float FadeAlpha => Mathf.Max(transitionFade, OverlayFade);
+        /// <summary>Fundido pedido desde fuera, 0–1 (la derrota y el reintento, §12.4).</summary>
+        public float OverlayFade { get; set; }
+        /// <summary>Trauma de la sacudida, 0–1.</summary>
+        public float Trauma => trauma;
+        /// <summary>Metros que la sacudida movió el encuadre en el último fotograma (pruebas).</summary>
+        public float LastShakeOffset { get; private set; }
         public bool ReducedTransitions
         {
             get => reducedTransitions;
@@ -178,7 +194,7 @@ namespace ElBosque.Cameras
             CameraPose destination = PoseFor(target, isoPose, dt);
             if (transitioning) AdvanceTransition(destination, dt);
             else Apply(destination, target == Mode.Iso ? 1f : 0f);
-            ApplyShake(dt);
+            ApplyShake();
 
             occlusion.Tick(target != Mode.Ins);
         }
@@ -284,7 +300,7 @@ namespace ElBosque.Cameras
             {
                 // Encuadres estables con un fundido breve en lugar de un recorrido de cámara.
                 bool firstHalf = elapsed < fadeSeconds;
-                FadeAlpha = firstHalf ? elapsed / fadeSeconds : 1f - (elapsed - fadeSeconds) / fadeSeconds;
+                transitionFade = firstHalf ? elapsed / fadeSeconds : 1f - (elapsed - fadeSeconds) / fadeSeconds;
                 if (firstHalf) Apply(fromPose, fromOrthoMix);
                 else Apply(destination, destinationOrthoMix);
                 if (elapsed >= fadeSeconds * 2f) FinishTransition();
@@ -300,7 +316,7 @@ namespace ElBosque.Cameras
         void FinishTransition()
         {
             transitioning = false;
-            FadeAlpha = 0f;
+            transitionFade = 0f;
             motor.SpeedScale = 1f;
             if (target == Mode.Ins)
             {
@@ -469,24 +485,45 @@ namespace ElBosque.Cameras
 
         // ---------- utilidades ----------
 
-        float shakeAmplitude;
-        float shakeRemaining;
-        float shakeDuration;
+        float transitionFade;
+        float trauma;
+        float shakeClock;
 
-        /// <summary>Sacudida breve (impactos). Se escala con la opción de accesibilidad.</summary>
-        public void Shake(float amplitude, float seconds)
+        /// <summary>
+        /// Sacudida breve con la forma de antes (amplitud en metros): se convierte en el trauma que da ese desplazamiento
+        /// máximo. La duración ya no se usa: el trauma decae a su ritmo.
+        /// </summary>
+        public void Shake(float amplitude, float seconds) => AddTrauma(Mathf.Sqrt(Mathf.Clamp01(amplitude / Mathf.Max(1e-3f, shakeMaxOffset))));
+
+        /// <summary>Suma trauma (0–1). La sacudida es su cuadrado: los golpes leves apenas mueven, los fuertes sí.</summary>
+        public void AddTrauma(float amount)
         {
-            shakeAmplitude = Mathf.Max(shakeAmplitude * (shakeRemaining / Mathf.Max(shakeDuration, 1e-4f)), amplitude);
-            shakeDuration = shakeRemaining = seconds;
+            if (amount <= 0f) return;
+            trauma = Mathf.Clamp01(trauma + amount);
         }
 
-        void ApplyShake(float dt)
+        /// <summary>
+        /// Ruido suave (Perlin, no un valor al azar en cada fotograma) bajo un trauma que decae en tiempo real: sigue durante
+        /// la parada de golpe y vuelve exactamente al encuadre. En pausa (timeScale 0) no se mueve. Se escala con la opción
+        /// del director y con la del jugador (<see cref="GameSettings.CameraShake"/>): con cualquiera de las dos a 0, nada.
+        /// </summary>
+        void ApplyShake()
         {
-            if (shakeRemaining <= 0f) return;
-            shakeRemaining -= dt;
-            float strength = shakeAmplitude * shakeScale * Mathf.Clamp01(shakeRemaining / shakeDuration);
-            Vector2 offset = Random.insideUnitCircle * strength;
-            transform.position += transform.right * offset.x + transform.up * offset.y;
+            LastShakeOffset = 0f;
+            if (trauma <= 0f || Time.timeScale <= 0f) return;
+            // En tiempo real (o en los pasos del reloj fijo de las grabaciones): sigue durante la parada de golpe.
+            float dt = Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime;
+            trauma = Mathf.Max(0f, trauma - shakeDecay * dt);
+            shakeClock += dt * shakeFrequency;
+            float strength = trauma * trauma * shakeScale * GameSettings.CameraShake;
+            if (strength <= 0f) return;
+            float x = Mathf.PerlinNoise(shakeClock, 0.17f) * 2f - 1f;
+            float y = Mathf.PerlinNoise(0.53f, shakeClock) * 2f - 1f;
+            float r = Mathf.PerlinNoise(shakeClock * 0.7f, 3.1f) * 2f - 1f;
+            Vector3 offset = (transform.right * x + transform.up * y) * (shakeMaxOffset * strength);
+            transform.position += offset;
+            LastShakeOffset = offset.magnitude;
+            transform.rotation = Quaternion.AngleAxis(r * shakeMaxRoll * strength, transform.forward) * transform.rotation;
         }
 
         Vector2 LookDegrees(float dt)

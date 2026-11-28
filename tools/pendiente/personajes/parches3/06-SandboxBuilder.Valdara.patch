@@ -1,0 +1,34 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Valdara.cs
+@@ -949,10 +949,29 @@
+         static void BuildElio(Transform world, Transform sector, DialogueRunner runner)
+         {
+             // Elio aparece brevemente por la tarde, en el patio de su casa (§9.2).
+-            Transform elio = BuildRabbit(world, "Elio (tarde)", sector.TransformPoint(new Vector3(-1.7f, 0f, -2.6f)), 200f, Mat("Elio pelaje", new Color(0.6f, 0.5f, 0.42f)), null);
+-            elio.localScale = Vector3.one * 1.2f;
++            Vector3 at = sector.TransformPoint(new Vector3(-1.7f, 0f, -2.6f));
++            bool modeled = NpcImport.HasModel("Elio");
++            Transform elio;
++            if (modeled)
++            {
++                // El modelo de Blender (Art/Personajes/fbx/Elio.fbx, con Elio_Ramo en la mano), en Reposo. La cápsula, la de
++                // la figura de primitivas a 1,2.
++                elio = Group("Elio (tarde)", world);
++                elio.SetLocalPositionAndRotation(at, Quaternion.Euler(0f, 200f, 0f));
++                NpcModel(elio, "Elio");
++                var capsule = elio.gameObject.AddComponent<CapsuleCollider>();
++                capsule.center = new Vector3(0f, 0.48f, 0f);
++                capsule.height = 0.96f;
++                capsule.radius = 0.216f;
++            }
++            else
++            {
++                elio = BuildRabbit(world, "Elio (tarde)", at, 200f, Mat("Elio pelaje", new Color(0.6f, 0.5f, 0.42f)), null);
++                elio.localScale = Vector3.one * 1.2f;
++            }
+             AddTalker(elio, "Elio", SimpleDialogue("Elio_Puerta",
+                 Line("", "Pip ha ido a la plaza con flores. Si lo ves, recuérdale que vuelva antes de que oscurezca.")), runner);
++            if (modeled) AnimateNpc(elio, "Elio", runner);
+             Gate(world, elio.gameObject, hiddenFrom: "noche");
+         }
+ 

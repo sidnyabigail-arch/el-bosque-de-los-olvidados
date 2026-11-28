@@ -1,0 +1,22 @@
+--- a/ElBosque/Assets/_Project/Scripts/DevTools/P07SelfTest.cs
++++ b/ElBosque/Assets/_Project/Scripts/DevTools/P07SelfTest.cs
+@@ -53,6 +53,9 @@
+             BackUpPlayerSave();
+             // La bienvenida se prueba aparte: aquí se da por vista, o al cruzar el arco andando tomaría la cámara y el control.
+             GameState.TryConsume("bienvenida_valdara");
++            // Y con ella el corto de Pip y el carrete, que empieza al acabarla: queda su resultado.
++            foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
++                if (cutscene.PlayWhen == "bienvenida_valdara") cutscene.Resolve();
+             try
+             {
+                 yield return CheckArrivalBridge();
+@@ -158,6 +161,9 @@
+             var ribbon = (ItemDefinition)typeof(WitnessBox).GetField("proofItem", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(box);
+             Inventory.Add(ribbon, 1);
+             box.Interact(Interactor);
++            // El corto de registrarla (C02.02) queda hecho sin verlo: la autoprueba sigue sin él.
++            foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
++                if (cutscene.PlayWhen == "prueba_cinta_preservada") cutscene.Resolve();
+             string site = choice == "atajo" ? "valdara.ancla_atajo" : "valdara.ancla_deposito";
+             AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == site));
+             Expect(GameState.HasFlag("prueba_cinta_preservada") && AnchorNetwork.HasChoice, $"Tarde preparada: cinta registrada y {choice} elegido");

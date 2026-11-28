@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Cameras;
 using ElBosque.Combat;
 using ElBosque.Core;
@@ -123,6 +124,7 @@ namespace ElBosque.Mission
             player.Teleport(wakePoint.position, wakePoint.rotation);
             Notebook.SetObjective("Unos golpes te despiertan. Alguien llama a una puerta al este de la plaza.");
             Messages.Show("Unos golpes te despiertan…");
+            GameAudio.PlayAt(SoundKeys.Knock, lockPoint.transform.position, 0.4f);
         }
 
         void BeginDawn()
@@ -192,6 +194,7 @@ namespace ElBosque.Mission
             player.Lock(this);
             input.SetContext(InputContext.Cinematic);
             isoRig.OverrideFocus(houseFocus.position);
+            GameAudio.PlayAt(SoundKeys.HouseFolds, houseVisual.position, 0.5f);
         }
 
         void UpdateCinematic()

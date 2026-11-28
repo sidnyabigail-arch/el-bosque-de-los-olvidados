@@ -1,0 +1,16 @@
+--- a/ElBosque/Assets/_Project/Scripts/Resonance/ResonancePulse.cs
++++ b/ElBosque/Assets/_Project/Scripts/Resonance/ResonancePulse.cs
+@@ -1,4 +1,5 @@
+ using System.Collections.Generic;
++using ElBosque.Audio;
+ using ElBosque.Cameras;
+ using ElBosque.Combat;
+ using ElBosque.Player;
+@@ -52,6 +53,7 @@
+             readyAt = Time.time + cooldown;
+             PulsesFired++;
+             Vector3 origin = transform.position + Vector3.up * originHeight;
++            GameAudio.PlayAt(SoundKeys.BellRing, origin);
+             // Se copia la lista: responder a un pulso puede activar o desactivar objetos.
+             inRange.Clear();
+             foreach (IResonant resonant in Resonants.All)

@@ -67,10 +67,6 @@ namespace ElBosque.EditorTools
 
         static Transform BuildMora(Transform parent, DialogueRunner runner, Vector3 position, float yaw, DialogueAsset dialogue, string name = "Mora (provisional)")
         {
-            Material fur = Mat("Mora pelaje", new Color(0.86f, 0.45f, 0.18f));
-            Material cream = Mat("Mora crema", new Color(0.95f, 0.88f, 0.75f));
-            Material dark = Mat("Mora oscuro", new Color(0.18f, 0.12f, 0.1f));
-
             // En el sandbox, junto a la puerta de la casa: desde el mismo punto se alcanzan los dos objetivos.
             Transform mora = Group(name, parent);
             mora.localPosition = position;
@@ -80,18 +76,9 @@ namespace ElBosque.EditorTools
             capsule.height = 0.9f;
             capsule.radius = 0.2f;
 
-            Transform body = Group("Visual", mora);
-            Part(PrimitiveType.Capsule, "Piernas", body, new Vector3(0f, 0.16f, 0f), new Vector3(0.16f, 0.16f, 0.14f), dark);
-            Part(PrimitiveType.Capsule, "Torso", body, new Vector3(0f, 0.45f, 0f), new Vector3(0.24f, 0.18f, 0.2f), fur);
-            Part(PrimitiveType.Sphere, "Pecho", body, new Vector3(0f, 0.45f, 0.07f), new Vector3(0.15f, 0.2f, 0.1f), cream);
-            Part(PrimitiveType.Sphere, "Cabeza", body, new Vector3(0f, 0.74f, 0f), new Vector3(0.24f, 0.22f, 0.22f), fur);
-            Part(PrimitiveType.Cube, "Hocico", body, new Vector3(0f, 0.71f, 0.13f), new Vector3(0.09f, 0.08f, 0.12f), cream);
-            Part(PrimitiveType.Sphere, "Nariz", body, new Vector3(0f, 0.72f, 0.2f), new Vector3(0.035f, 0.035f, 0.035f), dark);
-            Part(PrimitiveType.Cube, "Oreja izq.", body, new Vector3(-0.08f, 0.88f, 0f), new Vector3(0.08f, 0.08f, 0.03f), fur, Quaternion.Euler(0f, 0f, 45f));
-            Part(PrimitiveType.Cube, "Oreja der.", body, new Vector3(0.08f, 0.88f, 0f), new Vector3(0.08f, 0.08f, 0.03f), fur, Quaternion.Euler(0f, 0f, 45f));
-            Part(PrimitiveType.Capsule, "Cola", body, new Vector3(0f, 0.3f, -0.2f), new Vector3(0.12f, 0.2f, 0.12f), fur, Quaternion.Euler(-60f, 0f, 0f));
-            Part(PrimitiveType.Sphere, "Punta de la cola", body, new Vector3(0f, 0.42f, -0.36f), new Vector3(0.1f, 0.1f, 0.1f), cream);
-            Part(PrimitiveType.Cube, "Mapa", body, new Vector3(0.15f, 0.42f, 0.1f), new Vector3(0.02f, 0.16f, 0.12f), Mat("Papel", new Color(0.92f, 0.86f, 0.7f)));
+            // Modelo de Blender (Art/Personajes/mora, SandboxBuilder.Personajes.cs): 0,9 m al cráneo; las orejas llegan a
+            // 1,07 m y la cola sobresale 0,37 m por detrás.
+            NpcModel(mora, "Mora");
 
             Transform point = Group("Punto de interacción", mora);
             point.localPosition = new Vector3(0f, 0.5f, 0f);
@@ -100,6 +87,7 @@ namespace ElBosque.EditorTools
             SetRef(talker, "dialogue", dialogue);
             SetRef(talker, "runner", runner);
             SetRef(talker, "point", point);
+            AnimateNpc(mora, "Mora", runner);
             return mora;
         }
 
@@ -135,7 +123,7 @@ namespace ElBosque.EditorTools
                 // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
                 Node("arraigo", next: "menu", setFlag: "mora_vinculo", giveItem: Item("Soporte", "soporte", "soporte portátil", "soportes portátiles"), lines: new[]
                 {
-                    Line("", "Este soporte puede sostener uno de dos lugares: el atajo del puente o el depósito."),
+                    Line("", "Este soporte puede sostener uno de dos lugares: el atajo del puente o el depósito.", "Senalar"),
                     Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, mira su ficha testigo."),
                 }),
                 Node("explanada", next: "menu", lines: new[]

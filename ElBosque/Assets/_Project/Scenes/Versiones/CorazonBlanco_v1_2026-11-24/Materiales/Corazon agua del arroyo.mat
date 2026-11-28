@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Corazon agua del arroyo
+  m_Shader: {fileID: 4800000, guid: 6ff4e4c278eba125baa1a525f436f4ea, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _BankFoam: 0.15
+    - _CascadeSpeed: 3.5
+    - _FlowSpeed: 0.6
+    - _LightAmount: 0.65
+    - _Sparkle: 0.3
+    - _StreakAmount: 0.5
+    m_Colors:
+    - _BaseColor: {r: 0.4, g: 0.47, b: 0.62, a: 1}
+    - _CrestColor: {r: 0.62, g: 0.7, b: 0.86, a: 1}
+    - _DarkColor: {r: 0.14, g: 0.18, b: 0.3, a: 1}
+    - _DeepColor: {r: 0.2, g: 0.25, b: 0.38, a: 1}
+    - _FoamColor: {r: 0.92, g: 0.95, b: 1, a: 1}
+    - _ShadeColor: {r: 0.55, g: 0.55, b: 0.78, a: 1}
+    - _SkyColor: {r: 0.42, g: 0.5, b: 0.66, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

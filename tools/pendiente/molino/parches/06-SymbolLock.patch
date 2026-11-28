@@ -1,0 +1,107 @@
+--- a/ElBosque/Assets/_Project/Scripts/Interaction/SymbolLock.cs
++++ b/ElBosque/Assets/_Project/Scripts/Interaction/SymbolLock.cs
+@@ -1,3 +1,4 @@
++using ElBosque.Audio;
+ using ElBosque.Core;
+ using ElBosque.UI;
+ using UnityEngine;
+@@ -7,7 +8,9 @@
+ {
+     /// <summary>
+     /// Tres símbolos que se ordenan según el diagrama del diario (§9.7, paso 10). Solo se pueden
+-    /// girar con el soporte reparado; equivocarse no penaliza y el orden correcto se comprueba solo.
++    /// girar con el soporte reparado y equivocarse no penaliza. El orden se comprueba solo o, si
++    /// <see cref="checkOnResonance"/>, con la campanilla: entonces hace falta además la prueba que lo registra
++    /// (C02.03: estructura, prueba y vínculo) y cada fallo da una ayuda algo más clara (§10.6).
+     /// </summary>
+     public class SymbolLock : MonoBehaviour
+     {
+@@ -20,7 +23,19 @@
+         [SerializeField] string solvedMessage = "Los símbolos encajan";
+         [SerializeField] UnityEvent solved = new UnityEvent();
+ 
++        [Header("Comprobación con la campanilla")]
++        [Tooltip("Sin marcar, el orden correcto se comprueba solo.")]
++        [SerializeField] bool checkOnResonance;
++        [Tooltip("Hito de la prueba que registra el orden (haber leído el diagrama); sin ella la campanilla no contesta. Vacío = no hace falta.")]
++        [SerializeField] string proofKey;
++        [SerializeField] string missingProofMessage = "Falta una prueba de lo que este soporte recuerda";
++        [Tooltip("Ayuda escalonada: una por intento fallido; la última se repite. También pasa al objetivo del cuaderno.")]
++        [SerializeField, TextArea(1, 3)] string[] failureHints = new string[0];
++        [Tooltip("Segundos entre los tonos de los símbolos.")]
++        [SerializeField] float toneSpacing = 0.3f;
++
+         public bool IsSolved => GameState.IsConsumed(persistentId);
++        public bool ChecksOnResonance => checkOnResonance;
+ 
+         /// <summary>Null si se pueden girar las ruedas; si no, qué falta.</summary>
+         public string BlockedReason()
+@@ -32,12 +47,64 @@
+ 
+         void Update()
+         {
+-            if (IsSolved) return;
+-            for (int i = 0; i < dials.Length; i++)
+-                if (dials[i].Index != solution[i]) return;
+-            if (BlockedReason() != null || !GameState.TryConsume(persistentId)) return;
++            if (IsSolved || checkOnResonance || !Matches || BlockedReason() != null) return;
++            Solve();
++        }
++
++        bool Matches
++        {
++            get
++            {
++                for (int i = 0; i < dials.Length; i++)
++                    if (dials[i].Index != solution[i]) return false;
++                return true;
++            }
++        }
++
++        /// <summary>
++        /// La campanilla comprueba el orden: suenan, uno tras otro, los tonos de lo que hay puesto y, si es el del diagrama
++        /// y la prueba está registrada, encaja. Si no, avisa de lo que falta. <paramref name="tonesEnd"/>: segundos hasta
++        /// que acaban los tonos.
++        /// </summary>
++        public bool CheckWithBell(Vector3 at, float delay, out float tonesEnd)
++        {
++            tonesEnd = delay;
++            if (IsSolved) return true;
++            string blocked = BlockedReason();
++            if (blocked != null)
++            {
++                Messages.Show(blocked);
++                return false;
++            }
++            foreach (SymbolDial dial in dials)
++            {
++                GameAudio.PlayAt(dial.ToneKey, at, tonesEnd);
++                tonesEnd += toneSpacing;
++            }
++            if (!string.IsNullOrEmpty(proofKey) && !GameState.Reached(proofKey))
++            {
++                Messages.Show(missingProofMessage);
++                return false;
++            }
++            if (Matches) return Solve();
++
++            string counter = persistentId + "/fallos";
++            int failures = Mathf.RoundToInt(GameState.GetValue(counter, 0f)) + 1;
++            GameState.SetValue(counter, failures);
++            if (failureHints.Length == 0) return false;
++            string hint = failureHints[Mathf.Min(failures, failureHints.Length) - 1];
++            Messages.Show(hint);
++            // El primer fallo solo avisa; desde el segundo la ayuda queda en el cuaderno para leerla con calma.
++            if (failures > 1) Notebook.SetObjective(hint);
++            return false;
++        }
++
++        bool Solve()
++        {
++            if (!GameState.TryConsume(persistentId)) return false;
+             Messages.Show(solvedMessage);
+             solved.Invoke();
++            return true;
+         }
+     }
+ }

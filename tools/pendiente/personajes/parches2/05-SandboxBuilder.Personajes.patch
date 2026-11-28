@@ -1,0 +1,166 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
+@@ -30,6 +30,8 @@
+             ["Pip"] = (0.5f, 0.4f),
+         };
+ 
++        const string NpcMaterialFolder = Root + "/Materials/Personajes";
++
+         /// <summary>Altura (m) del tablero del banco de Brumo: Martillar golpea a 0,325 m y 0,24 m por delante (personaje_brumo.py).</summary>
+         const float BrumoBenchTop = 0.325f;
+ 
+@@ -54,6 +56,7 @@
+                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m => NpcMat(name, m)).ToArray();
+             Animator animator = visual.GetComponent<Animator>();
+             if (animator == null) animator = visual.AddComponent<Animator>();
++            NpcImport.PrepareSkeleton(visual, name);
+             animator.runtimeAnimatorController = NpcImport.LoadController(name);
+             animator.applyRootMotion = false;
+             animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+@@ -61,9 +64,10 @@
+         }
+ 
+         /// <summary>
+-        /// Tras volver a copiar los FBX (instalar.sh modelos, NpcImport.ImportAll): vuelve a poner los materiales dibujados
+-        /// en las copias de los modelos de la escena abierta, sacados de los del FBX nuevo (colores y orden de las ranuras
+-        /// pueden haber cambiado), y la guarda. La malla, los huesos y los clips ya llegan solos con la reimportación.
++        /// Tras volver a copiar los FBX (instalar.sh modelos, NpcImport.ImportAll): vuelve a poner en las copias de los modelos
++        /// de la escena abierta los materiales dibujados, sacados de los del FBX nuevo (colores y orden de las ranuras pueden
++        /// haber cambiado), el nombre del esqueleto y las medidas de los clips (zancada, brazo que señala), y la guarda. La
++        /// malla y los huesos ya llegan solos con la reimportación.
+         /// </summary>
+         [MenuItem("El Bosque/Personajes: actualizar los modelos en la escena abierta")]
+         public static void RefreshNpcModels()
+@@ -79,6 +83,14 @@
+                 renderer.sharedMaterials = source.sharedMaterials.Select(m => NpcMat(character, m)).ToArray();
+                 count++;
+             }
++            foreach (NpcAnimator npc in Object.FindObjectsByType<NpcAnimator>(FindObjectsInactive.Include))
++            {
++                Transform visual = npc.transform.Find("Visual");
++                string character = visual != null ? NpcImport.CharacterOf(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(visual.gameObject)) : null;
++                if (character == null) continue;
++                NpcImport.PrepareSkeleton(visual.gameObject, character);
++                SetNpcMeasures(npc, character);
++            }
+             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+             EditorSceneManager.MarkSceneDirty(scene);
+             EditorSceneManager.SaveScene(scene);
+@@ -110,37 +122,103 @@
+             SetString(animation, "idleClip", idleClip);
+             var cat = Object.FindAnyObjectByType<CatMotor>();
+             if (cat != null) SetRef(animation, "listener", cat.transform);
+-            if (NpcStepSpeed.TryGetValue(speaker, out var step))
+-            {
+-                SetFloat(animation, "walkClipSpeed", step.walk);
+-                SetFloat(animation, "carryClipSpeed", step.carry);
+-            }
++            SetNpcMeasures(animation, speaker);
+             return animation;
+         }
+ 
++        /// <summary>Zancadas y brazo que señala, medidos en los clips del FBX (NpcImport); si no se pueden medir, los de Blender.</summary>
++        static void SetNpcMeasures(NpcAnimator animation, string character)
++        {
++            NpcStepSpeed.TryGetValue(character, out var blender);
++            float walk = NpcImport.ClipSpeed(character, "Caminar"), carry = NpcImport.ClipSpeed(character, "Llevar");
++            SetFloat(animation, "walkClipSpeed", walk > 0.05f ? walk : blender.walk);
++            SetFloat(animation, "carryClipSpeed", carry > 0.05f ? carry : blender.carry);
++            SetFloat(animation, "runClipSpeed", NpcImport.ClipSpeed(character, "Correr"));
++            SetFloat(animation, "pointAngle", NpcImport.PointingAngle(character));
++        }
++
+         /// <summary>
+-        /// Versión dibujada de un material del FBX, una por personaje («Mora Pelaje»), como CharacterMat. Unity no distingue
+-        /// mayúsculas en las rutas de los assets: si ya existe un material que solo cambia en ellas (los de las figuras de
+-        /// primitivas, «Mora pelaje»), se reutiliza ese en vez de crear un archivo que choque con él.
++        /// Versión dibujada de un material del FBX, propia de cada personaje («Mora Pelaje» en Materials/Personajes), con el
++        /// mismo sombreado que Mat. En su propia carpeta: no comparte ni pisa los de las figuras de primitivas («Mora pelaje»
++        /// de Greybox), que siguen en Sandbox.unity y en las versiones archivadas de Valdara.
+         /// </summary>
+         static Material NpcMat(string character, Material source)
+         {
+             if (source == null) return null;
+             string name = $"{character} {source.name}";
+-            string existing = Directory.Exists(MaterialFolder)
+-                ? Directory.GetFiles(MaterialFolder, "*.mat").Select(Path.GetFileNameWithoutExtension)
+-                    .FirstOrDefault(n => string.Equals(n, name, System.StringComparison.OrdinalIgnoreCase))
+-                : null;
+-            if (existing != null) name = existing;
+             Color color = source.HasProperty("_BaseColor") ? source.GetColor("_BaseColor") : source.color;
+             bool emissive = source.HasProperty("_EmissionColor") && source.GetColor("_EmissionColor").maxColorComponent > 0.01f;
+-            return Mat(name, color, emissive);
++            color = PixelArt.Recolor(name, color);
++            if (!AssetDatabase.IsValidFolder(NpcMaterialFolder)) AssetDatabase.CreateFolder(Root + "/Materials", "Personajes");
++            string path = $"{NpcMaterialFolder}/{name}.mat";
++            Shader shader = Shader.Find("ElBosque/Dibujo");
++            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
++            if (material == null)
++            {
++                material = new Material(shader);
++                AssetDatabase.CreateAsset(material, path);
++            }
++            else if (material.shader != shader)
++            {
++                material.shader = shader;
++            }
++            material.SetColor("_BaseColor", color);
++            material.SetColor("_EmissionColor", emissive ? color * 1.5f : Color.black);
++            PixelArt.ApplyTexture(material, name, color);
++            Viento.Configure(material, name);
++            EditorUtility.SetDirty(material);
++            return material;
++        }
++
++        /// <summary>
++        /// Una sola vez, DESPUÉS de reconstruir Valdara con los materiales propios: devuelve su color a los tres materiales de
++        /// las figuras de primitivas que la primera versión recoloreó (los usan Sandbox.unity y las versiones archivadas de
++        /// Valdara) y borra los «Personaje Clave» que dejó en Greybox, solo los que ya no usa ningún archivo del proyecto.
++        /// Devuelve lo que hizo.
++        /// </summary>
++        [MenuItem("El Bosque/Personajes: limpiar los materiales de la primera versión")]
++        public static string CleanupOldNpcMaterials()
++        {
++            Mat("Mora pelaje", new Color(0.86f, 0.45f, 0.18f));
++            Mat("Pip pelaje", new Color(0.72f, 0.6f, 0.5f));
++            Mat("Brumo pelaje", new Color(0.45f, 0.45f, 0.47f));
++            AssetDatabase.SaveAssets();
++
++            var candidates = new Dictionary<string, string>();
++            foreach (string character in NpcImport.Characters)
++            {
++                foreach (Material source in AssetDatabase.LoadAllAssetsAtPath(NpcImport.ModelPath(character)).OfType<Material>())
++                {
++                    string path = $"{MaterialFolder}/{character} {source.name}.mat";
++                    // Con mayúsculas exactas: «Mora pelaje» (primitivas) no es «Mora Pelaje».
++                    if (File.Exists(path) && Directory.GetFiles(MaterialFolder, "*.mat").Any(f => Path.GetFileName(f) == Path.GetFileName(path)))
++                        candidates[AssetDatabase.AssetPathToGUID(path)] = path;
++                }
++            }
++            var used = new HashSet<string>();
++            string[] extensions = { ".unity", ".prefab", ".asset", ".mat", ".controller", ".playable", ".meta" };
++            foreach (string file in Directory.EnumerateFiles("Assets", "*", SearchOption.AllDirectories).Where(f => extensions.Contains(Path.GetExtension(f))))
++            {
++                string text = File.ReadAllText(file);
++                foreach (var candidate in candidates)
++                    if (file.Replace('\\', '/') != candidate.Value + ".meta" && text.Contains(candidate.Key)) used.Add(candidate.Key);
++            }
++            foreach (var entry in candidates.Where(c => !used.Contains(c.Key))) AssetDatabase.DeleteAsset(entry.Value);
++            AssetDatabase.SaveAssets();
++            string report = $"3 materiales con su color de antes; {candidates.Count - used.Count} borrados de Greybox; siguen en uso: "
++                + (used.Count == 0 ? "ninguno" : string.Join(", ", used.Select(g => candidates[g])));
++            Debug.Log($"[El Bosque] Personajes: {report}");
++            return report;
+         }
+ 
+         /// <summary>Línea con un gesto de un disparo de quien habla (estado de su Animator: «Senalar»).</summary>
+         static DialogueLine Line(string speaker, string text, string gesture) =>
+             new DialogueLine { speaker = speaker, text = text, gesture = gesture };
+ 
++        /// <summary>Igual, girándose antes hacia <paramref name="target"/> (coordenadas de mundo) y volviendo después.</summary>
++        static DialogueLine Line(string speaker, string text, string gesture, Vector3 target) =>
++            new DialogueLine { speaker = speaker, text = text, gesture = gesture, aimGesture = true, gestureTarget = target };
++
+         /// <summary>
+         /// Banco de trabajo delante de Brumo, donde golpea con Martillar: el banco del kit a 0,775 (tablero a 0,325 m),
+         /// atravesado y con el borde a 0,2 m de su tripa, como el de la vista de Blender. Va aparte del personaje porque

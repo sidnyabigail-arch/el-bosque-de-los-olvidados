@@ -1,0 +1,100 @@
+--- a/ElBosque/Assets/_Project/Scripts/Resonance/ResonancePulse.cs
++++ b/ElBosque/Assets/_Project/Scripts/Resonance/ResonancePulse.cs
+@@ -3,6 +3,7 @@
+ using ElBosque.Cameras;
+ using ElBosque.Combat;
+ using ElBosque.Player;
++using ElBosque.Vfx;
+ using UnityEngine;
+ 
+ namespace ElBosque.Resonance
+@@ -11,6 +12,9 @@
+     /// Pulso de resonancia libre (H07, §10.3): radio de 2,5 m y 4 s de enfriamiento. Revela
+     /// conexiones activas e interrumpe sujeciones débiles; no es un detector universal de verdad.
+     /// Nunca se agota de forma permanente (invariante 7 de §12.6).
++    /// En combate es una acción más del gato: no sale en medio de un golpe (antes de su punto de corte), de una esquiva ni
++    /// de un golpe recibido; la pulsación se guarda 0,12 s y sale al acabar. Lo que interrumpe lo enseña cada Corteza
++    /// (CortezaReaction: efecto y tambaleo; CortezaSounds: su sonido).
+     /// </summary>
+     public class ResonancePulse : MonoBehaviour
+     {
+@@ -20,62 +24,59 @@
+         [SerializeField] CameraDirector director;
+         [SerializeField] float radius = 2.5f;
+         [SerializeField] float cooldown = 4f;
+-        [Tooltip("Anillo que se expande hasta el radio del pulso.")]
++        [Tooltip("Anillo de primitivas de los constructores antiguos: ya no se enciende, lo dibuja el efecto PulsoResonancia (ElBosque.Vfx).")]
+         [SerializeField] Transform ringVisual;
+-        [SerializeField] float ringSeconds = 0.35f;
+         [SerializeField] float originHeight = 0.5f;
+ 
+         float readyAt;
+-        float ringTime = -1f;
++        float pressedUntil = -1f;
++        CatCombat combat;
+         readonly List<IResonant> inRange = new List<IResonant>();
+ 
+         public float Radius => radius;
+         public float Cooldown => cooldown;
+         public float CooldownRemaining => Mathf.Max(0f, readyAt - Time.time);
+         public int PulsesFired { get; private set; }
++        /// <summary>Cuántas cosas respondieron al último pulso.</summary>
++        public int LastResponders { get; private set; }
+ 
+         bool CanPulse => input.IsGameplay && director.Target == CameraDirector.Mode.Iso && director.IsCameraSafe
+-            && !motor.IsBusy && health.IsAlive && Time.time >= readyAt;
++            && !motor.IsBusy && health.IsAlive && Time.time >= readyAt && (combat == null || !combat.BlocksPulse);
+ 
+         void Awake()
+         {
++            combat = GetComponent<CatCombat>();
+             if (ringVisual != null) ringVisual.gameObject.SetActive(false);
+         }
+ 
+         void Update()
+         {
+-            if (input.ResonatePressedThisFrame && CanPulse) Fire();
+-            AnimateRing();
++            if (input.ResonatePressedThisFrame)
++            {
++                pressedUntil = Time.time + CatMoves.Pulse.Buffer;
++                CombatLog.Add($"pulsa resonancia (enfriamiento {CooldownRemaining:0.00} s)");
++            }
++            if (Time.time <= pressedUntil && CanPulse) Fire();
+         }
+ 
+         void Fire()
+         {
++            pressedUntil = -1f;
+             readyAt = Time.time + cooldown;
+             PulsesFired++;
+             Vector3 origin = transform.position + Vector3.up * originHeight;
+             GameAudio.PlayAt(SoundKeys.BellRing, origin);
++            Vfx.Vfx.Play(VfxKey.PulsoResonancia, transform.position, transform.forward, radius / 2.5f);
+             // Se copia la lista: responder a un pulso puede activar o desactivar objetos.
+             inRange.Clear();
+             foreach (IResonant resonant in Resonants.All)
+             {
+                 if (resonant.ResonanceDistance(origin) <= radius) inRange.Add(resonant);
+             }
++            LastResponders = inRange.Count;
++            CombatLog.Add($"pulso de resonancia: {inRange.Count} en el radio");
+             foreach (IResonant resonant in inRange) resonant.Resonate(this);
+ 
+-            ringTime = 0f;
+-            if (ringVisual != null) ringVisual.gameObject.SetActive(true);
+-        }
+-
+-        void AnimateRing()
+-        {
+-            if (ringTime < 0f || ringVisual == null) return;
+-            ringTime += Time.deltaTime;
+-            float t = Mathf.Clamp01(ringTime / ringSeconds);
+-            float diameter = radius * 2f * Mathf.SmoothStep(0.1f, 1f, t);
+-            ringVisual.localScale = new Vector3(diameter, ringVisual.localScale.y, diameter);
+-            if (t < 1f) return;
+-            ringVisual.gameObject.SetActive(false);
+-            ringTime = -1f;
+         }
+     }
+ }

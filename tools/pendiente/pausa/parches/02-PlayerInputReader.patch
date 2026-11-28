@@ -1,0 +1,86 @@
+--- a/ElBosque/Assets/_Project/Scripts/Player/PlayerInputReader.cs
++++ b/ElBosque/Assets/_Project/Scripts/Player/PlayerInputReader.cs
+@@ -27,7 +27,11 @@
+         InputAction confirm;
+         InputAction cancel;
+         InputAction navigate;
++        InputAction pause;
+         InputAction[] buttons;
++        // Contexto de debajo de la pausa. Lo que otro sistema pida mientras el menú está abierto se guarda aquí y
++        // se aplica al reanudar: así nadie deja el juego en un contexto que ya no toca.
++        InputContext resumeContext = InputContext.Exploration;
+         readonly HashSet<InputAction> waitingRelease = new HashSet<InputAction>();
+         readonly Dictionary<(InputAction, InputDeviceKind), string> glyphs = new Dictionary<(InputAction, InputDeviceKind), string>();
+ 
+@@ -37,6 +41,12 @@
+         public event Action<InputDeviceKind> DeviceChanged;
+ 
+         public bool IsGameplay => Context == InputContext.Exploration || Context == InputContext.Combat;
++        /// <summary>Menú de pausa abierto (<see cref="Pause"/>): ninguna acción del juego se lee hasta <see cref="Resume"/>.</summary>
++        public bool IsPaused => Context == InputContext.Pause;
++        /// <summary>Contexto al que se vuelve al cerrar la pausa; fuera de ella, el actual.</summary>
++        public InputContext ResumeContext => IsPaused ? resumeContext : Context;
++        /// <summary>Exploración o combate contando lo que hay debajo de la pausa: es lo que mira el guardado.</summary>
++        public bool IsGameplayIgnoringPause => ResumeContext == InputContext.Exploration || ResumeContext == InputContext.Combat;
+         bool IsInteraction => Context == InputContext.Dialogue || Context == InputContext.Inspection
+             || Context == InputContext.Menu || Context == InputContext.Cinematic;
+         // En una transición de cámara se puede seguir caminando; los botones esperan (§11.4).
+@@ -60,6 +70,17 @@
+         public bool ConfirmPressedThisFrame => IsInteraction && Pressed(confirm);
+         public bool CancelPressedThisFrame => IsInteraction && Pressed(cancel);
+         public Vector2 Navigate => IsInteraction ? navigate.ReadValue<Vector2>() : Vector2.zero;
++        /// <summary>
++        /// Esc / Start (§10.1, «Esc cuando no hay otra interacción que cerrar»): abre la pausa en exploración y combate
++        /// (si llega en una transición de cámara, el menú la espera) y la cierra desde el propio menú. En diálogos,
++        /// inspecciones, paneles y cinemáticas no cuenta: allí Esc sigue siendo Cancelar.
++        /// </summary>
++        public bool PausePressedThisFrame => (IsGameplay || IsPaused || Context == InputContext.Transition) && Pressed(pause);
++        // Solo el menú de pausa lee con estas. Confirmar, Cancelar y Navegar siguen apagados para los demás lectores
++        // mientras está abierto: un diálogo o una cinemática no avanzan por lo que se pulsa en el menú.
++        public bool PauseConfirmPressedThisFrame => IsPaused && Pressed(confirm);
++        public bool PauseCancelPressedThisFrame => IsPaused && Pressed(cancel);
++        public Vector2 PauseNavigate => IsPaused ? navigate.ReadValue<Vector2>() : Vector2.zero;
+ 
+         public string InteractGlyph => Glyph(interact);
+         public string RunGlyph => Glyph(run);
+@@ -86,6 +107,7 @@
+             confirm = interaction.FindAction("Confirm", throwIfNotFound: true);
+             cancel = interaction.FindAction("Cancel", throwIfNotFound: true);
+             navigate = interaction.FindAction("Navigate", throwIfNotFound: true);
++            pause = player.FindAction("Pause", throwIfNotFound: true);
+ 
+             var list = new List<InputAction>();
+             foreach (InputActionMap map in actions.actionMaps)
+@@ -116,6 +138,32 @@
+ 
+         public void SetContext(InputContext context)
+         {
++            // A la pausa solo se entra con Pause(). Quien «vuelva al contexto anterior» y se encuentre la pausa vuelve a explorar.
++            if (context == InputContext.Pause) context = InputContext.Exploration;
++            if (IsPaused)
++            {
++                resumeContext = context;
++                return;
++            }
++            Apply(context);
++        }
++
++        /// <summary>Abre la pausa: guarda el contexto actual y deja apagadas todas las acciones del juego.</summary>
++        public void Pause()
++        {
++            if (IsPaused) return;
++            resumeContext = Context;
++            Apply(InputContext.Pause);
++        }
++
++        /// <summary>Cierra la pausa y vuelve al contexto guardado (o al último que otro sistema pidiera durante ella).</summary>
++        public void Resume()
++        {
++            if (IsPaused) Apply(resumeContext);
++        }
++
++        void Apply(InputContext context)
++        {
+             if (context == Context) return;
+             Context = context;
+             // Lo que estaba pulsado al cambiar pertenece al contexto anterior: no cuenta hasta soltarlo.

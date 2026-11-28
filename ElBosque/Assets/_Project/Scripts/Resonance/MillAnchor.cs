@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Core;
 using ElBosque.Interaction;
 using ElBosque.UI;
@@ -36,11 +37,13 @@ namespace ElBosque.Resonance
             if (!symbols.IsSolved)
             {
                 Messages.Show(symbols.BlockedReason() ?? "El soporte vibra, pero los símbolos no siguen el diagrama");
+                GameAudio.PlayAt(SoundKeys.BellNoAnswer, transform.position, SoundKeys.AnswerDelay);
                 return;
             }
             GameState.TryConsume(persistentId);
             Show();
             restored.Invoke();
+            GameAudio.PlayAt(SoundKeys.BellAnswer, transform.position, SoundKeys.AnswerDelay);
         }
 
         void Show()

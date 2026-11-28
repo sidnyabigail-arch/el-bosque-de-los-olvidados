@@ -1,0 +1,20 @@
+10:06:55 [vistas] espero el cerrojo
+10:07:10 [vistas] cerrojo tomado; tope 280 s
+10:07:12 [vistas] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:07:13 [vistas] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:07:14 [vistas] entro en Play
+10:07:19 [vistas] en Play; creado
+10:07:22 [vistas] gato al empezar: -0.23 -0.35 -20.70 en suelo
+10:07:29 [vistas] 01_camino_de_entrada: 0.20 -0.35 -24.00 en suelo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/01_camino_de_entrada.png
+10:07:37 [vistas] bucle del Editor 87 fotogramas/s (440 en 5.1 s); cámara de juego 3.7 ms por imagen a 1600×900
+10:07:38 [vistas] errores de consola:       1 "consoleErrors":0 
+10:07:39 [vistas] avisos más repetidos: 
+10:07:39 [vistas] pasos acabados (salida 0)
+10:07:39 [vistas] cierre
+10:07:47 [vistas]   Play: False
+10:07:49 [vistas]   mandos quitados: 1
+10:07:49 [vistas]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:07:54 [vistas]   claves: ninguna clave nueva 
+10:07:54 [vistas]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:07:56 [vistas]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:07:56 [vistas] cerrojo soltado (46 s)

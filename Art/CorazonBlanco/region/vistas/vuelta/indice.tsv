@@ -1,0 +1,99 @@
+# vuelta de Assets/_Project/Scenes/CorazonBlanco.unity · 2026-11-25 12:47 · huella mínima 2.5 m
+pieza	guid	fileid	huella	alto	objeto	vistas	camara
+Alfombra	4b11426eab89a6681a3702aeee94332b	6376407965769328614	1.82	0.04	Mundo/Fuera del anillo/Refugio del este/Alfombra	-	-
+Arbol_Bosque_A	da74c5474dea126aa8e777f43b233276	2320837390196283066	6.87	5.79	Mundo/Bosque/Primera fila/Arbol_Bosque_A/Arbol_Bosque_A	n,e,s,o	n:8.5 e:8.5 s:6.8 o:13.7
+Arbol_Bosque_B	da74c5474dea126aa8e777f43b233276	-4239003608618040575	7.29	6.94	Mundo/Bosque/Segundo anillo/Arbol_Bosque_B/Arbol_Bosque_B	n,e,s,o	-
+Arbol_Bosque_C	da74c5474dea126aa8e777f43b233276	-1177506907412079404	8.42	7.85	Mundo/Bosque/Árboles pintados/Arbol_Bosque_C (Árbol del noreste)/Arbol_Bosque_C	n,e,s,o	n:2.7 e:7.1 s:7.1 o:5.3
+Arbol_Fondo_A	da74c5474dea126aa8e777f43b233276	-1993782975074386190	10.42	7.07	Mundo/Bosque/Fondo/Arbol_Fondo_A/Arbol_Fondo_A	n,e,s,o	n:8.9 e:8.9 s:8.9 o:8.9
+Arbol_Fondo_B	da74c5474dea126aa8e777f43b233276	-3995479608226204289	9.97	7.19	Mundo/Bosque/Fondo/Arbol_Fondo_B/Arbol_Fondo_B	n,e,s,o	-
+Arco_Raices	4d7f7b1eedf730ef38a6fab7438820e6	-7253517313827895507	11.81	4.19	Mundo/Fuera del anillo/Arco_Raices	n,e,s,o	-
+Bastidor_Campanas	4b11426eab89a6681a3702aeee94332b	673509171516091138	3.60	1.60	Mundo/Fuera del anillo/Campanario de Nara/Bastidor_Campanas	n:tapada,e:tapada,s,o:tapada	-
+Bloques_A	92abae318cfee313a993851841a51559	971902097572839820	1.19	0.94	Mundo/Fuera del anillo/Piezas sueltas/Bloques_A (Bloques 3)	-	-
+Bloques_B	92abae318cfee313a993851841a51559	-6790575997591446107	1.00	0.40	Mundo/Fuera del anillo/Matas y flores/Bloques_B (pintada en 972, 1012)	-	-
+Bloques_C	92abae318cfee313a993851841a51559	3016321822403494629	1.09	1.05	Mundo/Fuera del anillo/Matas y flores/Bloques_C (pintada en 697, 960)	-	-
+Caja_Madera	4b11426eab89a6681a3702aeee94332b	-675671765842706416	0.74	0.54	Mundo/Fuera del anillo/Refugio del este/Caja_Madera	-	-
+Campana_A	4b11426eab89a6681a3702aeee94332b	-5586626837993136706	0.41	0.53	Mundo/Fuera del anillo/Campanario de Nara/Campana_A	-	-
+Campana_B	4b11426eab89a6681a3702aeee94332b	302372367206028532	0.50	0.58	Mundo/Fuera del anillo/Campanario de Nara/Campana_B	-	-
+Campana_Grande	4b11426eab89a6681a3702aeee94332b	5715657957723314321	0.71	0.59	Mundo/Fuera del anillo/Campanario de Nara/Campana_Grande	-	-
+Campanario_Nara	4b11426eab89a6681a3702aeee94332b	-76605450497982838	5.97	4.54	Mundo/Fuera del anillo/Campanario de Nara/Campanario_Nara	n,e,s,o	-
+Cascada_Labio_A	4d7f7b1eedf730ef38a6fab7438820e6	-3411544592158845487	3.57	0.89	Mundo/Fuera del anillo/Orillas del arroyo/Saltos/Cascada 3/Cascada_Labio_A	n:tapada,e:tapada,s,o	-
+Cascada_Labio_B	4d7f7b1eedf730ef38a6fab7438820e6	-3109759113182740717	3.25	0.90	Mundo/Fuera del anillo/Orillas del arroyo/Saltos/Cascada 5/Cascada_Labio_B	n,e,s,o	-
+Conducto_Boca	4d7f7b1eedf730ef38a6fab7438820e6	-4925794963179680084	1.17	0.79	Mundo/Conductos/Conducto NO/Conducto_Boca	-	-
+Conducto_Nacimiento	4d7f7b1eedf730ef38a6fab7438820e6	7982408053404760190	2.23	0.90	Mundo/Conductos/Conducto NO/Conducto_Nacimiento	-	-
+Conducto_Tramo_A	4d7f7b1eedf730ef38a6fab7438820e6	-4582788394602658436	2.08	0.43	Mundo/Conductos/Conducto NE/Conducto_Tramo_A	-	-
+Conducto_Tramo_B	4d7f7b1eedf730ef38a6fab7438820e6	1635982544956799603	2.13	0.43	Mundo/Conductos/Conducto NE/Conducto_Tramo_B	-	-
+Conducto_Tramo_C	4d7f7b1eedf730ef38a6fab7438820e6	3654610907924638670	2.26	0.45	Mundo/Conductos/Conducto NO/Conducto_Tramo_C	-	-
+Corazon_Arbol_Copa_C	5618c23d7647aa511af0a75506e74ea4	-7547368150581654312	11.64	6.54	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Copa_C	n,e,s,o	-
+Corazon_Arbol_Copa_E	5618c23d7647aa511af0a75506e74ea4	3938834598211865990	11.32	5.30	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Copa_E	n,e,s,o	-
+Corazon_Arbol_Copa_O	5618c23d7647aa511af0a75506e74ea4	-6643512047784982148	11.08	5.45	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Copa_O	n,e,s,o	-
+Corazon_Arbol_Enredadera	5618c23d7647aa511af0a75506e74ea4	9160625802585503781	4.36	3.77	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Enredadera	n:tapada,e,s,o:tapada	-
+Corazon_Arbol_Grieta	5618c23d7647aa511af0a75506e74ea4	6884632568652410435	14.54	4.94	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Grieta	n,e,s,o	-
+Corazon_Arbol_Luz	5618c23d7647aa511af0a75506e74ea4	-9008431184619576180	9.99	3.64	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Luz	n,e,s,o	-
+Corazon_Arbol_Raices_Fondo	5618c23d7647aa511af0a75506e74ea4	-8605186839351477347	14.41	3.64	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Raices_Fondo	n,e,s,o	-
+Corazon_Arbol_Tronco	5618c23d7647aa511af0a75506e74ea4	3824020590437105741	17.49	8.84	Mundo/Árbol del Corazón Blanco/Corazon_Arbol_Tronco	n,e,s,o	-
+Escalera_Sendero	92abae318cfee313a993851841a51559	3719930805411129064	2.00	0.68	Mundo/Fuera del anillo/Escalera_Sendero	-	-
+Escalinata_Entrada	92abae318cfee313a993851841a51559	-4762185542056225644	3.69	1.01	Mundo/Anillo/Escalinata_Entrada	n,e,s,o	-
+Espuma_A	4d7f7b1eedf730ef38a6fab7438820e6	3663634610119392968	1.84	0.37	Mundo/Fuera del anillo/Orillas del arroyo/Saltos/Cascada 3/Espuma_A	-	-
+Espuma_B	4d7f7b1eedf730ef38a6fab7438820e6	-7451446459922376680	1.80	0.35	Mundo/Fuera del anillo/Orillas del arroyo/Saltos/Cascada 5/Espuma_B	-	-
+Fardo_Mantas	4b11426eab89a6681a3702aeee94332b	-6826228497622525576	0.69	0.54	Mundo/Fuera del anillo/Refugio del este/Fardo_Mantas	-	-
+Farol	92abae318cfee313a993851841a51559	55732057439950896	0.32	0.63	Mundo/Zonas seguras/Zona segura NE/Farol	-	-
+Farol_Colgante	92abae318cfee313a993851841a51559	5295655592544195359	0.21	0.54	Mundo/Fuera del anillo/Refugio del este/Farol_Colgante	-	-
+Farol_Colgante_Vidrio	92abae318cfee313a993851841a51559	-3201073874130997534	0.15	0.10	Mundo/Fuera del anillo/Refugio del este/Farol_Colgante_Vidrio	-	-
+Farol_Grande	92abae318cfee313a993851841a51559	3452240856324424750	0.66	0.70	Mundo/Anillo/Pilares con farol/Pilar P04 (132°)/Farol_Grande	-	-
+Farol_Grande_Vidrio	92abae318cfee313a993851841a51559	-7155612185749570825	0.49	0.30	Mundo/Anillo/Pilares con farol/Pilar P04 (132°)/Farol_Grande_Vidrio	-	-
+Farol_Vidrio	92abae318cfee313a993851841a51559	-1175287397775172679	0.26	0.24	Mundo/Zonas seguras/Zona segura NE/Farol_Vidrio	-	-
+Hierba_Flores_A	da74c5474dea126aa8e777f43b233276	-7212868635634937781	0.81	0.34	Mundo/Fuera del anillo/Orillas del arroyo/Plantas de las orillas/Hierba_Flores_A	-	-
+Hierba_Flores_B	da74c5474dea126aa8e777f43b233276	-5139833238078864587	0.76	0.35	Mundo/Fuera del anillo/Orillas del arroyo/Plantas de las orillas/Hierba_Flores_B	-	-
+Jergon	4b11426eab89a6681a3702aeee94332b	-8658297091613501448	1.31	0.40	Mundo/Fuera del anillo/Refugio del este/Jergon	-	-
+Lavanda_A	da74c5474dea126aa8e777f43b233276	4360992299754617323	0.65	0.62	Mundo/Fuera del anillo/Matas y flores/Lavanda_A (pintada en 612, 880)	n,e,s,o	n:3.2 e:2.0 s:3.2 o:5.2
+Lavanda_B	da74c5474dea126aa8e777f43b233276	9062559603460044322	0.53	0.92	Mundo/Bosque/Suelo del bosque/Lavanda_B	-	-
+Losa_A	92abae318cfee313a993851841a51559	3828876929441043346	1.02	0.09	Mundo/Fuera del anillo/Losas de los bordes/Losa_A	-	-
+Losa_B	92abae318cfee313a993851841a51559	572144801124219675	0.75	0.09	Mundo/Fuera del anillo/Losas de los bordes/Losa_B	-	-
+Losa_C	92abae318cfee313a993851841a51559	-4333990836933479809	0.69	0.09	Mundo/Fuera del anillo/Losas de los bordes/Losa_C	-	-
+Margaritas_A	da74c5474dea126aa8e777f43b233276	7844081150078635701	0.85	0.36	Mundo/Fuera del anillo/Matas y flores/Margaritas_A (pintada en 850, 860)	-	-
+Margaritas_B	da74c5474dea126aa8e777f43b233276	9142258454995767759	0.71	0.35	Mundo/Fuera del anillo/Matas y flores/Margaritas_B (pintada en 672, 991, segundo corro)	-	-
+Mata_A	da74c5474dea126aa8e777f43b233276	9100125035072339610	1.46	0.77	Mundo/Fuera del anillo/Orillas del arroyo/Plantas de las orillas/Mata_A	n,e,s,o	n:2.0 e:2.0 s:0.6 o:0.6
+Mata_B	da74c5474dea126aa8e777f43b233276	9088934128414131512	1.72	0.69	Mundo/Bosque/Sotobosque de las esquinas/Mata_B	n,e,s,o	n:2.5 e:0.9 s:2.0 o:0.6
+Muro_Remate_A	92abae318cfee313a993851841a51559	1144294771650100519	1.54	0.97	Mundo/Anillo/Muro/Arco 1 (26°–40°)/Muro_Remate_A	-	-
+Muro_Remate_B	92abae318cfee313a993851841a51559	-5192407178962071122	1.02	0.98	Mundo/Anillo/Muro/Arco 5 (132°–146°)/Muro_Remate_B	-	-
+Muro_Tramo_A	92abae318cfee313a993851841a51559	-713956562519284385	2.09	0.97	Mundo/Anillo/Muro/Arco 10 (290°–322°)/Muro_Tramo_A	-	-
+Muro_Tramo_B	92abae318cfee313a993851841a51559	-9003977848517912970	1.77	0.97	Mundo/Anillo/Muro/Arco 5 (132°–146°)/Muro_Tramo_B	-	-
+Muro_Tramo_C	92abae318cfee313a993851841a51559	-5943856472967902936	1.41	0.96	Mundo/Anillo/Muro/Arco 10 (290°–322°)/Muro_Tramo_C	-	-
+Nenufares	da74c5474dea126aa8e777f43b233276	-7531388214415954243	1.11	0.13	Mundo/Fuera del anillo/Orillas del arroyo/Nenufares	-	-
+Nicho_Soporte_A	0f9f47df573ab3bb4b0bdbe3dfed3c75	4011325964982610060	4.78	3.14	Mundo/Nichos de los soportes/Nicho_Soporte_A (Nicho NO (soporte 1))	n,e,s,o	-
+Nicho_Soporte_B	0f9f47df573ab3bb4b0bdbe3dfed3c75	-3141476863309566280	4.84	3.20	Mundo/Nichos de los soportes/Nicho_Soporte_B (Nicho NE (soporte 2))	n,e,s,o	-
+Nicho_Soporte_C	0f9f47df573ab3bb4b0bdbe3dfed3c75	-6719322692013732508	3.70	2.96	Mundo/Nichos de los soportes/Nicho_Soporte_C (Nicho S (soporte 3))	n,e,s,o	-
+Peana_Farol	0f9f47df573ab3bb4b0bdbe3dfed3c75	-8403109174565606183	0.47	0.18	Mundo/Zonas seguras/Zona segura NE/Peana_Farol	-	-
+Pedestal_Campana	4b11426eab89a6681a3702aeee94332b	5348788243514776126	1.12	1.14	Mundo/Fuera del anillo/Campanario de Nara/Pedestal_Campana	-	-
+Piedra_Pasadera_A	da74c5474dea126aa8e777f43b233276	7745434358495660287	0.92	0.29	Mundo/Fuera del anillo/Orillas del arroyo/Piedra_Pasadera_A	-	-
+Piedra_Pasadera_B	da74c5474dea126aa8e777f43b233276	-1911848188248678871	0.87	0.29	Mundo/Fuera del anillo/Orillas del arroyo/Piedra_Pasadera_B	-	-
+Pilar_Anillo	92abae318cfee313a993851841a51559	-7635857251544220195	1.01	1.01	Mundo/Anillo/Pilares con farol/Pilar P04 (132°)/Pilar_Anillo	-	-
+Poste_Farol_Arco	92abae318cfee313a993851841a51559	-3658375482329832363	0.80	1.18	Mundo/Fuera del anillo/Poste del arco (derecho)/Poste_Farol_Arco	-	-
+Poste_Farol_Bajo	92abae318cfee313a993851841a51559	-8444676925632558224	0.71	0.91	Mundo/Anillo/Pilares con farol/Poste exento P09 (269°)/Poste_Farol_Bajo	-	-
+Raiz_Grada_A	4d7f7b1eedf730ef38a6fab7438820e6	-2250575954195523859	1.84	0.60	Mundo/Sello/Raíces de las gradas/Raiz_Grada_A (grada 2, 300°)	-	-
+Raiz_Grada_B	4d7f7b1eedf730ef38a6fab7438820e6	634116211172307278	1.43	0.37	Mundo/Sello/Raíces de las gradas/Raiz_Grada_B (grada 1, 226°)	-	-
+Raiz_Grada_C	4d7f7b1eedf730ef38a6fab7438820e6	8322038962944344467	2.54	0.78	Mundo/Sello/Raíces de las gradas/Raiz_Grada_C (grada 1, 285°)	n,e,s,o	-
+Raiz_Junta_A	4d7f7b1eedf730ef38a6fab7438820e6	-8268758469253531933	2.21	0.23	Mundo/Juntas de raíz/J3/Raiz_Junta_A	-	-
+Raiz_Junta_B	4d7f7b1eedf730ef38a6fab7438820e6	3684721508653916500	2.09	0.21	Mundo/Juntas de raíz/J2/Raiz_Junta_B	-	-
+Raiz_Junta_C	4d7f7b1eedf730ef38a6fab7438820e6	-4226050275824228731	1.73	0.40	Mundo/Juntas de raíz/J5/Raiz_Junta_C	-	-
+Raiz_Tendida_A	4d7f7b1eedf730ef38a6fab7438820e6	3605396172662973206	4.90	2.25	Mundo/Fuera del anillo/Raíces tendidas/Raiz_Tendida_A (Árbol, raíz del fondo 2°)	n,e,s,o	-
+Raiz_Tendida_B	4d7f7b1eedf730ef38a6fab7438820e6	5327940566084355995	4.04	0.76	Mundo/Fuera del anillo/Raíces tendidas/Raiz_Tendida_B (Nicho NO, rincón del pretil)	n,e,s,o	-
+Raiz_Tendida_C	4d7f7b1eedf730ef38a6fab7438820e6	-4683410305304692544	3.20	1.71	Mundo/Fuera del anillo/Raíces tendidas/Raiz_Tendida_C (Árbol, raíz del fondo 343°)	n,e,s,o	-
+Refugio_Piedra_A	4b11426eab89a6681a3702aeee94332b	-6779248524018679734	3.80	1.93	Mundo/Fuera del anillo/Refugio del este/Refugio_Piedra_A	n,e,s,o	-
+Roca_Gris_A	da74c5474dea126aa8e777f43b233276	4174593205779590867	1.66	1.02	Mundo/Fuera del anillo/Matas y flores/Roca_Gris_A (pintada en 1310, 594)	-	-
+Roca_Gris_B	da74c5474dea126aa8e777f43b233276	8580724177705061701	2.05	1.11	Mundo/Fuera del anillo/Piezas sueltas/Roca_Gris_B (Roca gris 2)	-	-
+Roca_Musgo_A	da74c5474dea126aa8e777f43b233276	818682348534483140	1.42	0.90	Mundo/Fuera del anillo/Orillas del arroyo/Peñas/Roca_Musgo_A (poza 5, orilla del bosque)	-	-
+Roca_Musgo_B	da74c5474dea126aa8e777f43b233276	4884087240422064871	2.37	1.36	Mundo/Bosque/Suelo del bosque/Roca_Musgo_B	-	-
+Ruina_Arco_Este	92abae318cfee313a993851841a51559	446417963024799916	3.00	1.97	Mundo/Fuera del anillo/Ruina_Arco_Este	n,e,s,o	-
+Ruina_Arco_Oeste	92abae318cfee313a993851841a51559	8271721718839022667	3.02	2.23	Mundo/Fuera del anillo/Ruina_Arco_Oeste	n,e,s,o	-
+Sello_Disco	0f9f47df573ab3bb4b0bdbe3dfed3c75	7424763548156730622	3.22	0.22	Mundo/Sello/Disco del sello/Sello_Disco	n,e,s,o	-
+Sello_Glifo	0f9f47df573ab3bb4b0bdbe3dfed3c75	-790684973628235897	1.60	0.03	Mundo/Sello/Disco del sello/Sello_Glifo	-	-
+Sello_Grada_1	0f9f47df573ab3bb4b0bdbe3dfed3c75	6046771718583749161	2.74	0.42	Mundo/Sello/Grada 1/Sello_Grada_1	n,e,s,o	-
+Sello_Grada_2	0f9f47df573ab3bb4b0bdbe3dfed3c75	332213546335923321	2.29	0.42	Mundo/Sello/Grada 2/Sello_Grada_2	-	-
+Sello_Grada_3	0f9f47df573ab3bb4b0bdbe3dfed3c75	-2399727138880617740	1.96	0.42	Mundo/Sello/Grada 3/Sello_Grada_3	-	-
+Soporte_Cristal	0f9f47df573ab3bb4b0bdbe3dfed3c75	5622150160937429881	0.89	0.81	Mundo/Nichos de los soportes/Nicho_Soporte_A (Nicho NO (soporte 1))/Soporte_Cristal	-	-
+Tinaja_Planta	4b11426eab89a6681a3702aeee94332b	4865396412071067559	0.61	0.63	Mundo/Fuera del anillo/Refugio del este/Tinaja_Planta	-	-
+Valla_A	4b11426eab89a6681a3702aeee94332b	2183352931776352027	1.56	0.88	Mundo/Fuera del anillo/Piezas sueltas/Valla_A (Barandilla del arroyo 1)	-	-
+Valla_B	4b11426eab89a6681a3702aeee94332b	-6956013007857196635	1.48	0.88	Mundo/Fuera del anillo/Piezas sueltas/Valla_B (Valla 2 (derecha))	-	-
+Zona_Segura	0f9f47df573ab3bb4b0bdbe3dfed3c75	-9176463988543885790	1.64	0.22	Mundo/Zonas seguras/Zona segura NE/Zona_Segura	-	-
+Zona_Segura_Glifo	0f9f47df573ab3bb4b0bdbe3dfed3c75	3953930535950943944	1.00	0.02	Mundo/Zonas seguras/Zona segura NE/Zona_Segura_Glifo	-	-

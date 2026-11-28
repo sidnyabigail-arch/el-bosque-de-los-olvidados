@@ -39,6 +39,12 @@ namespace ElBosque.Dialogue
         [Tooltip("Vacío = quien inicia la conversación.")]
         public string speaker;
         [TextArea(2, 4)] public string text;
+        [Tooltip("Gesto de un disparo de quien habla al aparecer la línea (estado de su Animator: «Senalar»); vacío = ninguno.")]
+        public string gesture;
+        [Tooltip("Antes del gesto se gira hacia gestureTarget y después vuelve (para señalar un sitio de verdad).")]
+        public bool aimGesture;
+        [Tooltip("Sitio de la escena al que señala, en coordenadas de mundo.")]
+        public Vector3 gestureTarget;
     }
 
     [Serializable]

@@ -1,0 +1,73 @@
+--- a/ElBosque/Assets/_Project/Scripts/UI/HudView.cs
++++ b/ElBosque/Assets/_Project/Scripts/UI/HudView.cs
+@@ -53,6 +53,10 @@
+         Label inspectionTitle;
+         Label inspectionBody;
+         Label inspectionCancelKey;
++        GlyphDiagram inspectionDiagram;
++        VisualElement inspectionPages;
++        Label inspectionPageKey;
++        Label inspectionPageText;
+         VisualElement fade;
+         VisualElement health;
+         VisualElement hint;
+@@ -63,6 +67,7 @@
+         VisualElement resonanceFill;
+         Label resonanceKey;
+         InspectionPoint shownInspection;
++        int shownPage;
+         float toastUntil;
+ 
+         public VisualElement Root { get; private set; }
+@@ -89,6 +94,7 @@
+             inspectionTitle = Root.Q<Label>("inspectionTitle");
+             inspectionBody = Root.Q<Label>("inspectionBody");
+             inspectionCancelKey = Root.Q<Label>("inspectionCancelKey");
++            BuildInspectionPages();
+             fade = Root.Q("fade");
+             health = Root.Q("health");
+             hint = Root.Q("hint");
+@@ -203,13 +209,42 @@
+         void UpdateInspection()
+         {
+             InspectionPoint active = director.ActiveInspection;
+-            if (active == shownInspection) return;
++            int page = active != null ? active.CurrentPage : -1;
++            if (active == shownInspection && page == shownPage) return;
+             shownInspection = active;
++            shownPage = page;
+             inspectionPanel.EnableInClassList(Hidden, active == null);
+             if (active == null) return;
+             inspectionTitle.text = active.Title;
+             inspectionBody.text = active.Body;
+             inspectionCancelKey.text = input.CancelGlyph;
++            inspectionDiagram.Show(active.Diagram, active.DiagramLabels);
++            inspectionPages.EnableInClassList(Hidden, active.PageCount < 2);
++            inspectionPageKey.text = input.ConfirmGlyph;
++            inspectionPageText.text = $"Pasar página ({page + 1}/{active.PageCount})";
++        }
++
++        /// <summary>Lo que solo usan las inspecciones con hojas: el diagrama bajo el texto y la tecla de pasar página.</summary>
++        void BuildInspectionPages()
++        {
++            // Si el árbol de la interfaz es el mismo de antes, se sustituye lo que se añadió entonces.
++            inspectionPanel.Q<GlyphDiagram>()?.RemoveFromHierarchy();
++            inspectionPanel.Q("inspectionPages")?.RemoveFromHierarchy();
++            inspectionDiagram = new GlyphDiagram();
++            inspectionPanel.Insert(inspectionPanel.IndexOf(inspectionBody) + 1, inspectionDiagram);
++            inspectionPages = new VisualElement { name = "inspectionPages", pickingMode = PickingMode.Ignore };
++            inspectionPages.AddToClassList("dialogue__group");
++            inspectionPages.AddToClassList(Hidden);
++            inspectionPageKey = new Label { pickingMode = PickingMode.Ignore };
++            inspectionPageKey.AddToClassList("keycap");
++            inspectionPageKey.AddToClassList("keycap--small");
++            inspectionPageText = new Label { pickingMode = PickingMode.Ignore };
++            inspectionPageText.AddToClassList("dialogue__hint");
++            inspectionPages.Add(inspectionPageKey);
++            inspectionPages.Add(inspectionPageText);
++            inspectionCancelKey.parent.Insert(0, inspectionPages);
++            shownInspection = null;
++            shownPage = -1;
+         }
+ 
+         void RefreshDialogue()

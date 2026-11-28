@@ -1,0 +1,46 @@
+--- a/ElBosque/Assets/_Project/Scripts/Audio/CatSounds.cs
++++ b/ElBosque/Assets/_Project/Scripts/Audio/CatSounds.cs
+@@ -17,7 +17,8 @@
+     ///   Correr apoyan en el dibujo 0 y en la mitad: Art/scripts/gato_animaciones.py); así coinciden con el dibujo
+     ///   también en ISO, donde la animación avanza a 12 dibujos por segundo. Sin ese estado (empujar, atacar
+     ///   andando) se cuentan por distancia, con la zancada de los mismos ciclos (0,44 m al paso, 0,63 m a la carrera).
+-    /// - Paso contextual: impulso al empezar y dos apoyos al llegar. Zarpazo, esquiva y daño, por sus cambios.
++    /// - Paso contextual: impulso al empezar y dos apoyos al llegar. Esquiva y daño, por sus cambios. El zarpazo lo pone
++    ///   CatCombat en el primer fotograma activo de cada golpe de la cadena (y el remate, el suyo).
+     /// - Interacciones (<see cref="Interactor.Interacted"/>, ya ejecutadas): puerta (abrir o cerrar según quedó),
+     ///   palanca, recoger, reparar (martillo con el verbo «Reparar»; colocar con los demás), rueda de símbolos y la
+     ///   caja de testigos (campanilla y respuesta de la red, §14.4: es una conexión válida). Pulsar sobre algo
+@@ -64,7 +65,6 @@
+         float travelled;
+         bool wasBusy;
+         bool wasDodging;
+-        int swings;
+         RailPushable pushed;
+         float pushedTravel;
+         bool pushedAtEnd;
+@@ -83,7 +83,6 @@
+         {
+             if (health != null) health.Damaged += OnDamaged;
+             if (interactor != null) interactor.Interacted += OnInteracted;
+-            if (combat != null) swings = combat.SwingsStarted;
+         }
+ 
+         void OnDisable()
+@@ -131,16 +130,11 @@
+             travelled = 0f;
+         }
+ 
+-        /// <summary>Zarpazo, esquiva, paso contextual y pulsar sobre algo bloqueado, por los cambios de estado.</summary>
++        /// <summary>Esquiva, paso contextual y pulsar sobre algo bloqueado, por los cambios de estado.</summary>
+         void UpdateActions()
+         {
+             if (combat != null)
+             {
+-                if (combat.SwingsStarted != swings)
+-                {
+-                    swings = combat.SwingsStarted;
+-                    GameAudio.PlayAt(SoundKeys.CatSwing, transform.position + transform.forward * 0.4f + Vector3.up * 0.45f);
+-                }
+                 if (combat.IsDodging && !wasDodging) GameAudio.PlayAt(SoundKeys.CatDodge, transform.position);
+                 wasDodging = combat.IsDodging;
+             }

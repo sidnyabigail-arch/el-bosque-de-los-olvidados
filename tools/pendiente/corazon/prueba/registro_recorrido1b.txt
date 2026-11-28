@@ -1,0 +1,29 @@
+10:16:57 [recorrido1b] espero el cerrojo
+10:16:57 [recorrido1b] cerrojo tomado; tope 280 s
+10:16:59 [recorrido1b] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:17:00 [recorrido1b] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:17:01 [recorrido1b] entro en Play
+10:17:07 [recorrido1b] en Play; creado
+10:17:10 [recorrido1b] gato al empezar: -0.23 -0.35 -20.70 en suelo
+10:17:20 [recorrido1b] frente_a_la_zona_NE: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (4.9, 0.02, 4.0) · ocultas: Corazon_Arbol_Copa_E; 
+10:17:24 [recorrido1b] zona_NE_bajo_la_copa: llegado a 0.34 m; y mínima 0.02; parado como mucho 0.0 s; en (4.9, 0.11, 5.7) · ocultas: Corazon_Arbol_Copa_E; 
+10:17:28 [recorrido1b] saliendo_de_la_zona_NE: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (4.9, 0.02, 4.4) · ocultas: Corazon_Arbol_Copa_E; 
+10:17:34 [recorrido1b] frente_al_nicho_NE: llegado a 0.40 m; y mínima 0.02; parado como mucho 0.0 s; en (6.5, 0.02, 0.2) · ocultas: ninguna
+10:17:37 [recorrido1b] escalera_nicho_NE: llegado a 0.34 m; y mínima 0.02; parado como mucho 0.0 s; en (7.3, 0.02, 1.2) · ocultas: ninguna
+10:17:43 [recorrido1b] zona_SE: llegado a 0.49 m; y mínima 0.02; parado como mucho 0.0 s; en (6.8, 0.11, -3.1) · ocultas: ninguna
+10:17:49 [recorrido1b] nicho_S_lado_arena: llegado a 0.40 m; y mínima 0.02; parado como mucho 0.0 s; en (4.3, 0.02, -6.6) · ocultas: ninguna
+10:17:56 [recorrido1b] nicho_S_lado_antepatio: ATASCADO a 1.24 m; y mínima -0.02; parado como mucho 4.0 s; en (4.0, -0.02, -7.4) · ocultas: ninguna
+10:18:03 [recorrido1b] antepatio_por_el_nicho_S: ATASCADO a 2.24 m; y mínima -0.02; parado como mucho 4.0 s; en (4.0, -0.02, -7.4) · ocultas: ninguna
+10:18:07 [recorrido1b] vuelta_por_el_nicho_S: llegado a 0.40 m; y mínima -0.02; parado como mucho 0.0 s; en (4.0, -0.02, -7.3) · ocultas: ninguna
+10:18:14 [recorrido1b] bucle del Editor 69 fotogramas/s (349 en 5.1 s); cámara de juego 4.6 ms por imagen a 1600×900
+10:18:15 [recorrido1b] errores de consola:       1 "consoleErrors":0 
+10:18:16 [recorrido1b] avisos más repetidos: 
+10:18:16 [recorrido1b] pasos acabados (salida 0)
+10:18:16 [recorrido1b] cierre
+10:18:25 [recorrido1b]   Play: False
+10:18:26 [recorrido1b]   mandos quitados: 1
+10:18:26 [recorrido1b]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:18:31 [recorrido1b]   claves: ninguna clave nueva 
+10:18:31 [recorrido1b]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:18:34 [recorrido1b]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:18:34 [recorrido1b] cerrojo soltado (97 s)

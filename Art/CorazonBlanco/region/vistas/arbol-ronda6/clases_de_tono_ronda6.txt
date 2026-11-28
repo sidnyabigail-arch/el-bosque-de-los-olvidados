@@ -1,0 +1,42 @@
+zona        clase   pintura          unity            dif (u − p)     clave
+cima        sombra  (178,149,174)   (173,145,165)     -5   -4   -9   Sombra↓
+cima        medio   (221,188,208)   (209,181,188)    -12   -7  -20   Lila
+cima        claro   (247,218,212)   (240,214,217)     -7   -4   +5   Blanca
+cima        luz     (253,245,226)   (249,223,226)     -4  -22   +0   Blanca
+cima        copa:  70 % de la zona en la pintura,  92 % en Unity
+arriba_izq  sombra  (147,126,159)   (170,143,161)    +23  +17   +2   Sombra↓
+arriba_izq  medio   (188,163,201)   (209,181,217)    +21  +18  +16   Lila
+arriba_izq  claro   (216,192,231)   (231,201,232)    +15   +9   +1   Blanca
+arriba_izq  luz     (236,214,229)   (246,219,218)    +10   +5  -11   Blanca
+arriba_izq  copa:  61 % de la zona en la pintura,  89 % en Unity
+arriba_der  sombra  (174,144,169)   (168,142,161)     -6   -2   -8   Sombra↓
+arriba_der  medio   (208,178,210)   (203,175,194)     -5   -3  -16   Lila
+arriba_der  claro   (241,214,228)   (240,215,211)     -1   +1  -17   Blanca
+arriba_der  luz     (253,249,242)   (253,231,192)     +0  -18  -50   Blanca
+arriba_der  copa:  60 % de la zona en la pintura,  84 % en Unity
+centro      sombra  (217,166,144)   (193,154,154)    -24  -12  +10   Sombra↓
+centro      medio   (245,201,177)   (221,181,175)    -24  -20   -2   Sombra↑
+centro      claro   (252,242,214)   (254,245,193)     +2   +3  -21   Calida
+centro      luz     (254,254,248)   (254,254,231)     +0   +0  -17   Dorada
+centro      copa:  67 % de la zona en la pintura,  92 % en Unity
+borde_izq   sombra  (142,122,154)   (139,117,136)     -3   -5  -18   Sombra↓
+borde_izq   medio   (169,148,181)   (146,127,147)    -23  -21  -34   Sombra↑
+borde_izq   claro   (204,182,231)   (202,176,216)     -2   -6  -15   Lila
+borde_izq   luz     (217,200,239)   (231,206,201)    +14   +6  -38   Lila
+borde_izq   copa:  61 % de la zona en la pintura,  77 % en Unity
+borde_der   sombra  (167,137,161)   (147,126,146)    -20  -11  -15   Sombra↓
+borde_der   medio   (198,164,183)   (185,156,182)    -13   -8   -1   Sombra↑
+borde_der   claro   (225,195,225)   (217,188,236)     -8   -7  +11   Lila
+borde_der   luz     (243,224,236)   (228,197,245)    -15  -27   +9   Lila
+borde_der   copa:  67 % de la zona en la pintura,  75 % en Unity
+bajo_izq    sombra  (207,164,148)   (196,159,155)    -11   -5   +7   Sombra↓
+bajo_izq    medio   (235,189,167)   (240,185,175)     +5   -4   +8   Sombra↑
+bajo_izq    claro   (249,226,181)   (250,235,187)     +1   +9   +6   Calida
+bajo_izq    luz     (254,251,215)   (252,245,206)     -2   -6   -9   Dorada
+bajo_izq    copa:  42 % de la zona en la pintura,  59 % en Unity
+bajo_der    sombra  (206,164,157)   (194,154,156)    -12  -10   -1   Sombra↓
+bajo_der    medio   (238,196,180)   (228,188,198)    -10   -8  +18   Sombra↑
+bajo_der    claro   (251,239,198)   (251,241,196)     +0   +2   -2   Calida
+bajo_der    luz     (254,253,244)   (254,252,224)     +0   -1  -20   Dorada
+bajo_der    copa:  51 % de la zona en la pintura,  54 % en Unity
+peor diferencia por canal: 50

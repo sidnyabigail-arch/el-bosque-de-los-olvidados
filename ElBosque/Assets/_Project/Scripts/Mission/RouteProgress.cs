@@ -42,7 +42,8 @@ namespace ElBosque.Mission
 
         void Update()
         {
-            GameState.SetValue(ClockKey, PlaySeconds + Time.unscaledDeltaTime);
+            // Con el juego en pausa (timeScale 0, menú de pausa) el reloj no avanza: pausar detiene la partida (§12.5).
+            if (Time.timeScale > 0f) GameState.SetValue(ClockKey, PlaySeconds + Time.unscaledDeltaTime);
             foreach (Step step in steps)
             {
                 if (reached.Contains(step.key) || !GameState.Reached(step.key)) continue;

@@ -1,0 +1,318 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Molino.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Molino.cs
+@@ -1,3 +1,4 @@
++using ElBosque.Audio;
+ using ElBosque.Cameras;
+ using ElBosque.Core;
+ using ElBosque.Dialogue;
+@@ -13,12 +14,15 @@
+ namespace ElBosque.EditorTools
+ {
+     /// <summary>
+-    /// El molino de Valdara (S08–S09, §9.7) acción por acción: el pulso en el patio revela una
+-    /// conexión bajo la puerta; la puerta y el vestíbulo están en TER; una caja guiada por un carril
+-    /// con tope sirve de peldaño para la palanca alta, que abre el cuarto de mantenimiento; el diario
+-    /// se lee en INS y al cerrarlo suena un golpe único; placa testigo, pieza, soporte y tres símbolos;
+-    /// la resonancia restaura el circuito (rueda, conexión del este, voces y copia de la placa) y
+-    /// Mora espera en el patio. El cuarto queda en ISO porque el pulso solo se usa en ISO (§11).
++    /// El molino de Valdara (S08–S09, §9.7) acción por acción: las marcas llevan al patio, donde una
++    /// Corteza sujeta por una raíz enseña para qué sirve el pulso (C03.01, SandboxBuilder.MolinoCamino.cs);
++    /// la puerta y el vestíbulo están en TER; una caja guiada por un carril con tope sirve de peldaño para
++    /// la palanca alta, que abre el cuarto de mantenimiento; el diario se lee en INS, hoja a hoja, y al
++    /// cerrarlo suena un golpe único arriba y cruza una figura; placa testigo, pieza y fragmento arman el
++    /// soporte; los tres símbolos se ordenan como en el diagrama y la campanilla los comprueba; la
++    /// resonancia restaura el circuito (rueda, conexión del este, voces, ventana de memoria y copia de la
++    /// placa) y Mora espera en el patio. El cuarto queda en ISO porque el pulso solo se usa en ISO (§11),
++    /// salvo el rincón del escritorio (SandboxBuilder.MolinoInterior.cs).
+     /// Origen local: el umbral de la puerta, mirando hacia dentro (+z local). En Valdara la puerta da al
+     /// oeste, al patio, y la rueda queda en el muro sur sobre el río; el canal elevado le trae el agua
+     /// del noreste (BuildMillRace). Hasta restaurar el circuito la rueda gira sin agua: la contradicción
+@@ -35,9 +39,14 @@
+             BuildMillShell(mill);
+             BuildMillDoor(mill);
+             BuildPatio(mill, runner);
++            BuildPatioEncounter(mill, cat, director);
+             BuildVestibule(mill);
+             BuildMaintenanceRoom(mill, director, input, runner);
++            BuildMillInterior(mill, cat, director);
+             BuildMillRace(world, mill);
++            BuildMillTrail(world);
++            // Las pruebas de este capítulo se crean aquí, después de que la noche llenara la base: se rehace.
++            Database();
+         }
+ 
+         // ---------- Edificio ----------
+@@ -133,8 +142,9 @@
+             SetRef(door, "hinge", hinge);
+             SetRef(door, "point", doorway);
+             SetString(door, "persistentId", Id("molino.puerta"));
+-            SetString(door, "requiredFlag", "amanecer");
+-            SetString(door, "lockedReason", "Está atrancada por dentro. De noche nadie entra en el molino");
++            // La raíz del umbral la suelta al ganar el encuentro del patio, que llega con el amanecer.
++            SetString(door, "requiredFlag", PatioSafeFlag);
++            SetString(door, "lockedReason", "Una raíz blanca la sujeta desde el umbral");
+         }
+ 
+         // ---------- Patio (pasos 1 y 14) ----------
+@@ -145,9 +155,8 @@
+             // Entre la orilla del río (+x local) y el linde del bosque; la pasarela C llega a su esquina.
+             Part(PrimitiveType.Cube, "Losas del patio", patio, new Vector3(-1.8f, 0.008f, -5.75f), new Vector3(12.4f, 0.006f, 10.5f), Mat("Losas", new Color(0.62f, 0.6f, 0.55f)));
+ 
+-            // Paso 1: el pulso revela una raíz que entra bajo la puerta. Es una pista, no una ruta.
+-            Material white = Mat("Raíz blanca", new Color(0.92f, 0.92f, 0.88f), emissive: true);
+-            Part(PrimitiveType.Capsule, "Raíz del patio", patio, new Vector3(-3.2f, 0.08f, -8.3f), new Vector3(0.14f, 0.4f, 0.14f), white, Quaternion.Euler(90f, 30f, 0f));
++            // Paso 1: el pulso revela una raíz que entra bajo la puerta. Es una pista, no una ruta. Nace en el nudo que sujeta
++            // a la Corteza del patio (BuildPatioEncounter).
+             var line = new GameObject("Conexión bajo la puerta").AddComponent<LineRenderer>();
+             line.transform.SetParent(patio, false);
+             line.useWorldSpace = true;
+@@ -160,19 +169,24 @@
+             line.gameObject.AddComponent<ResonantConnection>();
+             Transform hint = Hint(patio, "Ayuda: pulso en el patio", TutorialHint.Action.Resonate, "Haz sonar la campanilla cerca de la puerta",
+                 new Vector3(0f, 0.6f, -5f), new Vector3(10f, 1.2f, 8f));
+-            Gate(patio, hint.gameObject, shownFrom: "brumo_mapa", hiddenFrom: Id("molino.puerta"));
++            // Con el patio ya seguro: en el combate la campanilla tiene su propia ayuda.
++            Gate(patio, hint.gameObject, shownFrom: PatioSafeFlag, hiddenFrom: Id("molino.puerta"));
+ 
+             // Paso 14: Mora espera en el patio cuando el molino vuelve a girar.
+             Transform mora = Group("Mora (patio)", patio);
+             BuildMora(mora, runner, new Vector3(-3.5f, 0f, -6f), 30f, Dialogue("Mora_Patio",
+                 Node("inicio", setFlag: "fin_vista_previa", lines: new[]
+                 {
+-                    Line("", "He oído la rueda desde aquí. Hacía años que no giraba."),
+-                    Line("Tú", "Pip y Elio están vivos. El molino sabe dónde."),
+-                    Line("", "Entonces el camino del este existe de verdad. Lo seguiremos."),
++                    Line("", "He oído la rueda desde aquí. Hacía años que no giraba con agua."),
++                    Line("Tú", "Pip y Elio están vivos. El molino guarda el camino del este."),
++                    Line("", "Mira mi mapa. La marca que no recordaba haber hecho coincide con el camino. Es la primera vez.", "Senalar"),
++                    Line("", "No me has pedido que crea una historia. Me has mostrado cómo comprobarla."),
++                    Line("Tú", "Llevo una copia de la placa. ¿Quién sabría leerla?"),
++                    Line("", "Lira, en la biblioteca. Guarda registros de antes de que cambiaran los nombres."),
+                     Line("", "Pero antes, descansa. Valdara te debe una noche tranquila."),
+                 })), "Mora");
+             Gate(patio, mora.gameObject, shownFrom: "molino_restaurado");
++            BuildMoraMap(patio);
+ 
+             // C03.01: la rueda gira, pero el canal que la alimenta está seco. Se ve desde la esquina del patio.
+             Transform corner = Group("Rueda sin agua", patio);
+@@ -224,7 +238,8 @@
+             // Paso 6: en su tope, la caja es el peldaño hasta la palanca.
+             Transform step = Group("Peldaño", crate);
+             Transform edge = Group("Arista", step);
+-            edge.localPosition = new Vector3(0f, 0.5f, -0.3f);
++            // Un palmo fuera de la arista: justo en ella, la línea de visión roza la propia caja y el paso no se ofrece.
++            edge.localPosition = new Vector3(0f, 0.53f, -0.34f);
+             edge.localRotation = Quaternion.LookRotation(Vector3.back);
+             Transform landing = Group("Llegada", step);
+             landing.localPosition = new Vector3(0f, 0.5f, 0f);
+@@ -274,33 +289,40 @@
+             Material paper = Mat("Papel", new Color(0.92f, 0.86f, 0.7f));
+             Material stone = Mat("Piedra", new Color(0.55f, 0.55f, 0.58f));
+ 
+-            // Paso 7–8: el diario con el diagrama, y un golpe único al cerrarlo.
+-            var knock = Group("Golpe en la puerta", room).gameObject.AddComponent<StoryBeat>();
++            // Paso 7–8: el diario con el diagrama, y un golpe único al cerrarlo, que suena arriba, en el altillo. La figura que
++            // cruza después (reveal) la pone BuildMillInterior.
++            Transform above = Group("Golpe en el piso de arriba", room);
++            above.localPosition = new Vector3(-2.6f, 3f, 13.2f);
++            var knock = above.gameObject.AddComponent<StoryBeat>();
+             SetString(knock, "persistentId", Id("molino.golpe"));
+             SetRef(knock, "director", director);
+             SetRef(knock, "input", input);
+-            SetString(knock, "message", "¡Pum! Un golpe en la puerta del molino. Cuando miras, no hay nadie");
+-            SetFloat(knock, "shake", 0.25f);
++            SetString(knock, "message", "Un golpe seco en el piso de arriba");
++            SetFloat(knock, "shake", 0.12f);
++            SetString(knock, "sound", SoundKeys.KnockAbove);
++            SetFloat(knock, "delay", 0.5f);
++            // Si se guardara entre la lectura y el golpe, al cargar suena igual (una vez).
++            SetString(knock, "playWhen", Id("molino.diario"));
+ 
+             Transform desk = Group("Mesa", room);
+             desk.localPosition = new Vector3(2.6f, 0f, 13.2f);
+             Box("Tablero", desk, new Vector3(0f, DeskHeight - 0.025f, 0f), new Vector3(1f, 0.05f, 0.6f), wood);
+             foreach (Vector2 leg in new[] { new Vector2(-0.45f, -0.25f), new Vector2(0.45f, -0.25f), new Vector2(-0.45f, 0.25f), new Vector2(0.45f, 0.25f) })
+                 Box("Pata", desk, new Vector3(leg.x, (DeskHeight - 0.05f) / 2f, leg.y), new Vector3(0.05f, DeskHeight - 0.05f, 0.05f), wood);
+-            GameObject diary = Lectern(desk, wood, "Diario de la molinera", new Vector3(-0.1f, DeskHeight, 0f), new Vector3(0.2f, 0.03f, 0.15f), 10f);
++            GameObject diary = Lectern(desk, wood, "Diario de la molinera", new Vector3(-0.1f, DeskHeight, 0f), new Vector3(0.34f, 0.025f, 0.22f), 10f);
+             Transform reader = Group("Punto del gato (diario)", room);
+             reader.localPosition = new Vector3(2.5f, 0f, 12.6f);
+             var inspection = diary.AddComponent<InspectionPoint>();
+             SetString(inspection, "persistentId", Id("molino.diario"));
+             SetString(inspection, "label", "diario");
+             SetString(inspection, "title", "Diario de la molinera");
+-            SetString(inspection, "body", "«El mecanismo sigue la casa que recuerda, no la que está delante».\n\nDebajo, el diagrama del soporte: tres símbolos en orden, una gota, una rueda y una casa. Al margen: «Si el circuito se apaga, coloca la placa testigo y haz sonar la campanilla».");
++            BuildDiaryPages(desk, diary.transform, inspection);
+             SetRef(inspection, "director", director);
+             SetRef(inspection, "actorPoint", reader);
+             SetRef(inspection, "subject", diary.transform);
+             SetFloat(inspection, "lean", 0.1f);
+             SetRef(inspection, "evidence", Evidence("DiagramaMolino", "diagrama_molino", "Diagrama del soporte del molino",
+-                "Del diario de la molinera: el soporte ordena tres símbolos, primero la gota, después la rueda y al final la casa. Con la placa testigo colocada, la campanilla restaura el circuito.",
++                "Del diario de la molinera, de izquierda a derecha: soporte, la rueda; conexión, la gota; testigo del este, un lazo. «No es la casa: es su señal».",
+                 Provenance.ProtectedAnchor));
+             SetString(inspection, "evidenceWhere", "Cuarto de mantenimiento del molino");
+             UnityEventTools.AddPersistentListener(inspection.FirstReadClosed, knock.Play);
+@@ -327,7 +349,15 @@
+                 broken => { },
+                 fixedPart => Part(PrimitiveType.Cube, "Placa colocada", fixedPart, new Vector3(0f, 0.47f, -0.05f), new Vector3(0.25f, 0.14f, 0.02f), paper, Quaternion.Euler(-20f, 0f, 0f)));
+ 
+-            SymbolLock symbols = BuildSymbols(room, repair, placeSlot);
++            // El fragmento de soporte que dejan las Cortezas (C01.03: «útil para reparar un ancla»): son piezas del propio
++            // soporte. La del patio deja uno justo antes de entrar.
++            Box("Zócalo", support, new Vector3(0.75f, 0.06f, 0f), new Vector3(0.32f, 0.12f, 0.32f), stone);
++            RepairSpot baseSlot = MillRepair(support, "Base del soporte", new Vector3(0.75f, 0f, 0f), new Vector3(0f, 0.3f, -0.4f), "Encajar", "fragmento de soporte",
++                Item("Fragmento", "fragmento", "fragmento de soporte", "fragmentos de soporte"), Id("molino.base"),
++                broken => Part(PrimitiveType.Cube, "Hueco de la base", broken, new Vector3(0f, 0.125f, 0f), new Vector3(0.22f, 0.012f, 0.18f), Mat("Tierra oscura", new Color(0.25f, 0.2f, 0.15f))),
++                fixedPart => Part(PrimitiveType.Cube, "Fragmento encajado", fixedPart, new Vector3(0f, 0.15f, 0f), new Vector3(0.22f, 0.07f, 0.18f), honey));
++
++            SymbolLock symbols = BuildSymbols(room, repair, placeSlot, baseSlot);
+ 
+             // Pasos 11–13: la campanilla restaura el circuito y se guarda la prueba de vida.
+             var restoration = Group("Restauración", room).gameObject.AddComponent<StoryBeat>();
+@@ -344,12 +374,17 @@
+             SetRef(restoration, "dialogue", Dialogue("Molino_Restauracion",
+                 Node("inicio", lines: new[]
+                 {
+-                    Line("Voz de la molinera", "Circuito del molino: activo. La casa que recuerda vuelve a su sitio."),
+-                    Line("Mora, desde el patio", "¡La rueda! Desde aquí veo el camino del este. Es el de verdad."),
+-                    Line("Elio, a lo lejos", "Pip, quédate junto a la luz. Alguien vendrá."),
++                    Line("Voz de la molinera", "Molino de Valdara, ramal del este. Soporte, conexión y testigo, en su sitio."),
++                    Line("Voz de la molinera", "Esto guarda qué casa va en cada camino. Mientras lo mueva el agua, nadie podrá cambiarla sin que se note."),
++                    Line("Mora, desde el patio", "¡La rueda! Desde aquí veo el camino del este. Es el que yo uso, el de verdad."),
++                    Line("Elio, a lo lejos", "Pip, quédate junto a la luz."),
+                     Line("Tú", "Están vivos."),
+                 })));
+             SetString(restoration, "speaker", "Voz de la molinera");
++            // Cuando acaban los tonos y contesta la campanilla. Si se guardara en ese momento, al cargar se dispara igual.
++            SetFloat(restoration, "delay", 1.9f);
++            SetString(restoration, "playWhen", Id("molino.ancla"));
++            SetRef(restoration, "reveal", BuildMemoryWindow(room, runner));
+ 
+             GameObject glow = Part(PrimitiveType.Cylinder, "Circuito activo", support, new Vector3(0f, 0.02f, 0f), new Vector3(1.2f, 0.01f, 1.2f), honey);
+             var east = new GameObject("Conexión del este").AddComponent<LineRenderer>();
+@@ -377,44 +412,62 @@
+             EditorUtility.SetDirty(anchor);
+             Transform hint = Hint(room, "Ayuda: pulso en el soporte", TutorialHint.Action.Resonate, "Haz sonar la campanilla junto al soporte",
+                 new Vector3(-1.2f, 0.6f, 11.2f), new Vector3(4f, 1.2f, 4f));
+-            Gate(room, hint.gameObject, shownFrom: Id("molino.simbolos"), hiddenFrom: "molino_restaurado");
++            Gate(room, hint.gameObject, shownFrom: Id("molino.soporte_armado"), hiddenFrom: "molino_restaurado");
+ 
+             BuildAuxiliarySupport(room, director);
+         }
+ 
+         static SymbolLock BuildSymbols(Transform room, params RepairSpot[] requires)
+         {
+-            // Cada rueda empieza en un símbolo distinto del correcto; el indicador nombra el visible.
++            // Cinco símbolos por rueda: forma, nombre en el indicador y un tono propio. Cada una empieza en uno equivocado (la
++            // tercera, en la casa que está delante). El orden solo está en el diagrama y lo comprueba la campanilla.
+             Transform group = Group("Símbolos", room);
+             var symbolLock = group.gameObject.AddComponent<SymbolLock>();
+-            (string label, string[] order, int solution)[] dials =
++            (string label, int start, string solution)[] dials =
+             {
+-                ("primer símbolo", new[] { "rueda", "gota", "casa" }, 1),
+-                ("segundo símbolo", new[] { "casa", "gota", "rueda" }, 2),
+-                ("tercer símbolo", new[] { "gota", "rueda", "casa" }, 2),
++                ("primer símbolo", 2, "rueda"),
++                ("segundo símbolo", 4, "gota"),
++                ("tercer símbolo", 2, "lazo"),
+             };
+             var components = new SymbolDial[dials.Length];
+-            Material disc = Mat("Piedra", new Color(0.55f, 0.55f, 0.58f));
++            var solution = new int[dials.Length];
++            Material stone = Mat("Piedra", new Color(0.55f, 0.55f, 0.58f));
++            int count = MillSymbols.Length;
+             for (int i = 0; i < dials.Length; i++)
+             {
++                var order = new string[count];
++                for (int s = 0; s < count; s++) order[s] = MillSymbols[(dials[i].start + s) % count];
++                solution[i] = System.Array.IndexOf(order, dials[i].solution);
++
+                 Transform dial = Group($"Rueda de símbolo {i + 1}", group);
+                 dial.localPosition = new Vector3(-2.6f + i * 0.8f, 0.6f, 13.8f);
+-                Part(PrimitiveType.Cylinder, "Disco", dial, Vector3.zero, new Vector3(0.42f, 0.03f, 0.42f), disc, Quaternion.Euler(90f, 0f, 0f));
+-                var visuals = new GameObject[3];
+-                for (int s = 0; s < 3; s++) visuals[s] = SymbolVisual(dial, dials[i].order[s]);
++                // El disco gira con cada cambio; sus cinco muescas lo hacen visible.
++                Transform wheel = Group("Disco", dial);
++                wheel.localRotation = Quaternion.Euler(90f, 0f, 0f);
++                Part(PrimitiveType.Cylinder, "Piedra", wheel, Vector3.zero, new Vector3(0.48f, 0.03f, 0.48f), stone);
++                for (int s = 0; s < count; s++)
++                    Part(PrimitiveType.Cube, "Muesca", wheel, Quaternion.Euler(0f, s * 360f / count, 0f) * new Vector3(0f, 0f, 0.225f), new Vector3(0.05f, 0.07f, 0.06f), MillBrass,
++                        Quaternion.Euler(0f, s * 360f / count, 0f));
++                // Marcas fijas sobre cada rueda: una, dos y tres.
++                for (int m = 0; m <= i; m++)
++                    Part(PrimitiveType.Cube, "Marca de orden", dial, new Vector3((m - i / 2f) * 0.07f, 0.33f, 0f), new Vector3(0.03f, 0.07f, 0.03f), MillBrass);
++                var visuals = new GameObject[count];
++                for (int s = 0; s < count; s++)
++                {
++                    Transform face = Group(order[s], dial);
++                    face.localPosition = new Vector3(0f, 0f, -0.05f);
++                    SymbolGlyph(face, order[s], 0.28f, SymbolMat(order[s]));
++                    visuals[s] = face.gameObject;
++                }
+                 Transform point = Group("Punto de interacción", dial);
+                 point.localPosition = new Vector3(0f, 0f, -0.1f);
+                 var component = dial.gameObject.AddComponent<SymbolDial>();
+                 SetString(component, "persistentId", Id($"molino.simbolo_{i + 1}"));
+                 SetString(component, "label", dials[i].label);
+                 SetRef(component, "owner", symbolLock);
+-                string[] order = dials[i].order;
+-                Set(component, "symbols", p =>
+-                {
+-                    p.arraySize = order.Length;
+-                    for (int s = 0; s < order.Length; s++) p.GetArrayElementAtIndex(s).stringValue = order[s];
+-                });
++                Set(component, "symbols", p => Strings(p, order));
+                 SetRefs(component, "visuals", visuals);
++                SetRef(component, "wheel", wheel);
+                 SetRef(component, "point", point);
+                 components[i] = component;
+             }
+@@ -422,34 +475,22 @@
+             SetRefs(symbolLock, "dials", components);
+             Set(symbolLock, "solution", p =>
+             {
+-                p.arraySize = dials.Length;
+-                for (int i = 0; i < dials.Length; i++) p.GetArrayElementAtIndex(i).intValue = dials[i].solution;
++                p.arraySize = solution.Length;
++                for (int i = 0; i < solution.Length; i++) p.GetArrayElementAtIndex(i).intValue = solution[i];
+             });
+             SetRefs(symbolLock, "requires", requires);
++            SetString(symbolLock, "solvedMessage", "Los símbolos encajan: el soporte contesta");
++            Set(symbolLock, "checkOnResonance", p => p.boolValue = true);
++            // C02.03: la campanilla requiere estructura, prueba y vínculo. La prueba es el diagrama, leído y anotado.
++            SetString(symbolLock, "proofKey", Id("molino.diario"));
++            SetString(symbolLock, "missingProofMessage", "Suena, pero no contesta: falta una prueba de lo que este soporte recuerda");
++            Set(symbolLock, "failureHints", p => Strings(p,
++                "El soporte vibra, pero no contesta: los símbolos no siguen el diagrama",
++                "El orden está en el diario: mira «Diagrama del soporte» en el cuaderno",
++                "De izquierda a derecha: soporte, conexión y testigo. El testigo lleva el signo con el que la caja guardó la cinta"));
+             return symbolLock;
+         }
+ 
+-        static GameObject SymbolVisual(Transform dial, string symbol)
+-        {
+-            Transform visual = Group(symbol, dial);
+-            visual.localPosition = new Vector3(0f, 0f, -0.05f);
+-            switch (symbol)
+-            {
+-                case "gota":
+-                    Part(PrimitiveType.Sphere, "Gota", visual, Vector3.zero, new Vector3(0.12f, 0.18f, 0.04f), Mat("Símbolo gota", new Color(0.3f, 0.55f, 0.85f), emissive: true));
+-                    break;
+-                case "rueda":
+-                    Part(PrimitiveType.Cylinder, "Rueda", visual, Vector3.zero, new Vector3(0.22f, 0.01f, 0.22f), Mat("Símbolo rueda", new Color(0.85f, 0.6f, 0.3f), emissive: true), Quaternion.Euler(90f, 0f, 0f));
+-                    break;
+-                default:
+-                    Material house = Mat("Símbolo casa", new Color(0.9f, 0.9f, 0.85f), emissive: true);
+-                    Part(PrimitiveType.Cube, "Casa", visual, new Vector3(0f, -0.03f, 0f), new Vector3(0.14f, 0.11f, 0.03f), house);
+-                    Part(PrimitiveType.Cube, "Tejado", visual, new Vector3(0f, 0.05f, 0f), new Vector3(0.1f, 0.1f, 0.03f), house, Quaternion.Euler(0f, 0f, 45f));
+-                    break;
+-            }
+-            return visual.gameObject;
+-        }
+-
+         static void BuildAuxiliarySupport(Transform room, CameraDirector director)
+         {
+             // Opcional (§9.6): el lote del depósito repara un soporte auxiliar y revela una anotación.

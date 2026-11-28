@@ -1,0 +1,70 @@
+# vuelta de Assets/_Project/Scenes/AldeaSumergida.unity · 2026-11-24 13:12 · huella mínima 2.5 m
+pieza	guid	fileid	huella	alto	objeto	vistas	camara
+Acueducto_A	9883b57b670f6de0d91d08a9ded6c5a7	6318405015414145125	6.01	4.25	Mundo/Edificios/Acueducto A/Acueducto_A	n,e,s,o:tapada	n:3.6 e:3.0 s:2.2 o:4.8*
+Acueducto_B	9883b57b670f6de0d91d08a9ded6c5a7	542231297324175569	3.76	3.89	Mundo/Edificios/Acueducto B/Acueducto_B	n,e,s,o	n:2.3 e:1.4 s:2.3 o:2.3
+Arbol_Frondoso_A	ee46eef4aded72a9ebcfff7ef54a4ae5	9185249668056154412	13.48	9.59	Mundo/Vegetación/Árboles/Arbol_Frondoso_A/Arbol_Frondoso_A	n,e,s,o	n:8.9 e:7.1 s:14.3 o:11.1
+Arbol_Frondoso_B	ee46eef4aded72a9ebcfff7ef54a4ae5	-4590916783569598747	12.05	9.09	Mundo/Vegetación/Árboles/Arbol_Frondoso_B/Arbol_Frondoso_B	n,e,s:tapada,o	n:2.7 e:11.1 s:4.0* o:2.7
+Arbusto_Verde_A	ee46eef4aded72a9ebcfff7ef54a4ae5	-5876232502156738663	3.10	1.62	Mundo/Vegetación/Arbolado del fondo/Arbusto_Verde_A	n,e,s,o:tapada	n:1.6 e:2.0 s:1.6 o:2.0*
+Arbusto_Verde_B	ee46eef4aded72a9ebcfff7ef54a4ae5	-2533351978244219833	2.75	2.30	Mundo/Vegetación/Arbolado del fondo/Arbusto_Verde_B	n:tapada,e,s,o	n:1.0* e:2.2 s:2.2 o:2.2
+Arco_Ruina_Oeste	9883b57b670f6de0d91d08a9ded6c5a7	-5214342761960205869	4.79	3.89	Mundo/Edificios/Arco del oeste/Arco_Ruina_Oeste	n,e,s,o	n:2.9 e:2.3 s:2.9 o:2.3
+Baranda_Madera	ad68669566f97e9e4b4340c583663d22	7186078882985715494	1.67	0.75	Mundo/Mobiliario/Baranda_Madera	-	-
+Barca	ad68669566f97e9e4b4340c583663d22	-3224316804613882953	3.88	1.97	Mundo/Edificios/Barca/Barca	n,e,s,o	n:2.3 e:2.0 s:2.3 o:2.0
+Barril	ad68669566f97e9e4b4340c583663d22	5406791406776542442	0.79	0.78	Mundo/Mobiliario/Barril	-	-
+Cabana_Refugio	bc0fdb893bbbce5de8092d12c701a2e2	6714725080692448737	3.71	2.61	Mundo/Edificios/Cabaña del refugio/Cabana_Refugio	n,e,s,o	n:2.8 e:2.8 s:2.8 o:0.8
+Caja_A	ad68669566f97e9e4b4340c583663d22	4353311909837594476	1.07	0.59	Mundo/Mobiliario/Caja_A	-	-
+Caja_B	ad68669566f97e9e4b4340c583663d22	-4269001783567255695	0.74	0.54	Mundo/Mobiliario/Caja_B	-	-
+Casa_Baja_A	bc0fdb893bbbce5de8092d12c701a2e2	1719308067710050892	4.07	4.22	Mundo/Edificios/Casa bajo el relojero A/Casa_Baja_A	n,e,s,o	n:2.9 e:2.9 s:2.9 o:1.8
+Casa_Baja_B	bc0fdb893bbbce5de8092d12c701a2e2	5318218689141634564	3.53	4.00	Mundo/Edificios/Casa bajo el relojero B/Casa_Baja_B	n,e,s,o	n:3.2 e:3.2 s:2.5 o:2.5
+Casa_Central	bc0fdb893bbbce5de8092d12c701a2e2	-8983777732330631463	6.86	5.28	Mundo/Edificios/Casa central/Casa_Central	n,e,s,o	n:4.9 e:6.1 s:6.1 o:4.9
+Casa_Chimenea	bc0fdb893bbbce5de8092d12c701a2e2	4339988427303512174	6.83	4.36	Mundo/Edificios/Casa de la chimenea/Casa_Chimenea	n,e,s,o	n:4.1 e:6.5 s:6.6 o:1.8
+Casa_Este	bc0fdb893bbbce5de8092d12c701a2e2	-1766385837670844305	4.34	3.78	Mundo/Edificios/Casa del este/Casa_Este	n,e,s,o	n:2.6 e:2.1 s:2.6 o:2.6
+Casa_Norte	bc0fdb893bbbce5de8092d12c701a2e2	-916985470598231596	4.70	3.44	Mundo/Edificios/Casa del norte/Casa_Norte	n,e,s,o	n:2.8 e:3.5 s:2.8 o:2.8
+Casa_Oeste_A	bc0fdb893bbbce5de8092d12c701a2e2	-3390192169512305923	2.48	3.17	Mundo/Edificios/Casa del oeste A/Casa_Oeste_A	-	-
+Casa_Oeste_B	bc0fdb893bbbce5de8092d12c701a2e2	-6292566246987927910	3.85	3.08	Mundo/Edificios/Casa del oeste B/Casa_Oeste_B	n,e,s,o	n:1.0 e:2.3 s:2.3 o:2.3
+Casa_Piedra	bc0fdb893bbbce5de8092d12c701a2e2	-5563435535412430854	5.22	4.26	Mundo/Edificios/Casa de piedra/Casa_Piedra	n,e,s,o	n:3.1 e:1.9 s:3.1 o:1.4
+Casa_Relojero	d831fc71efa13e1a39a7217037b0768d	7601949005558182753	7.64	7.40	Mundo/Edificios/Casa del relojero/Casa_Relojero	n,e:tapada,s,o	n:2.6 e:10.9* s:5.2 o:7.0
+Casa_Relojero_Engranaje	d831fc71efa13e1a39a7217037b0768d	-464179678309753484	1.17	1.15	Mundo/Edificios/Casa del relojero/Casa_Relojero_Engranaje	-	-
+Casa_Sur	bc0fdb893bbbce5de8092d12c701a2e2	6035604313726983183	5.49	3.81	Mundo/Edificios/Casa del sur/Casa_Sur	n,e,s,o	n:2.0 e:1.9 s:2.6 o:3.2
+Coles	ee46eef4aded72a9ebcfff7ef54a4ae5	8301208759493508333	1.83	0.31	Mundo/Vegetación/Huerto/Coles	-	-
+Compuerta	d831fc71efa13e1a39a7217037b0768d	-397705257783650004	8.26	6.24	Mundo/Edificios/Compuerta/Compuerta	n,e:tapada,s,o	n:2.0 e:17.2* s:6.6 o:6.6
+Compuerta_Mecanismo	d831fc71efa13e1a39a7217037b0768d	8771193893387540925	3.89	4.32	Mundo/Edificios/Compuerta/Compuerta_Mecanismo	n,e:tapada,s,o	n:0.9 e:3.1* s:3.1 o:0.9
+Compuerta_Porton	d831fc71efa13e1a39a7217037b0768d	-6368140478696159707	1.91	2.71	Mundo/Edificios/Compuerta/Compuerta_Porton	-	-
+Cuerda_Tramo	ad68669566f97e9e4b4340c583663d22	1512878615495985572	1.74	0.26	Mundo/Carpintería/Pasarela alta/Cuerda_Tramo	-	-
+Deposito_Agua	ad68669566f97e9e4b4340c583663d22	6669919954456382791	2.08	3.57	Mundo/Edificios/Depósito de agua/Deposito_Agua	-	-
+Escalera_Central	ad68669566f97e9e4b4340c583663d22	-1672238765200243400	2.70	3.49	Mundo/Carpintería/Escalera_Central	n,e,s,o	n:1.6 e:2.0 s:2.0 o:0.6
+Escalera_Relojero	ad68669566f97e9e4b4340c583663d22	3793760508344031929	2.28	3.57	Mundo/Carpintería/Escalera_Relojero	-	-
+Escalera_Risco	9883b57b670f6de0d91d08a9ded6c5a7	8924141135572988212	13.37	10.95	Mundo/Edificios/Escalera_Risco	n:tapada,e,s,o	n:5.3* e:8.9 s:5.3 o:7.1
+Estandarte	ad68669566f97e9e4b4340c583663d22	-2973567543644804212	1.00	2.68	Mundo/Mobiliario/Estandarte	-	-
+Flores_Blancas	ee46eef4aded72a9ebcfff7ef54a4ae5	-1774123389095801895	1.20	0.47	Mundo/Vegetación/Matas y flores/Flores_Blancas	-	-
+Larguero	ad68669566f97e9e4b4340c583663d22	5716399211134057328	1.56	0.26	Mundo/Carpintería/Pasarela alta/Larguero	-	-
+Lavanda	ee46eef4aded72a9ebcfff7ef54a4ae5	-5835001522520334212	1.33	1.03	Mundo/Vegetación/Matas y flores/Lavanda	-	-
+Muelle	9883b57b670f6de0d91d08a9ded6c5a7	-6530630894320425818	8.46	3.29	Mundo/Edificios/Muelle	n,e,s,o	n:2.3 e:5.1 s:5.1 o:2.3
+Nasa	ad68669566f97e9e4b4340c583663d22	4229670463352597332	0.63	0.62	Mundo/Mobiliario/Nasa	-	-
+Nenufares_Aldea	ee46eef4aded72a9ebcfff7ef54a4ae5	4729230590633745553	1.65	0.17	Mundo/Vegetación/Matas y flores/Nenufares_Aldea	-	-
+Pino_A	ee46eef4aded72a9ebcfff7ef54a4ae5	-8026439022885571376	3.32	4.46	Mundo/Vegetación/Arbolado del fondo/Pino_A/Pino_A	n,e,s,o	n:6.1 e:9.8 s:3.7 o:3.7
+Pino_B	ee46eef4aded72a9ebcfff7ef54a4ae5	-4084667079365131738	5.02	6.50	Mundo/Vegetación/Arbolado del fondo/Pino_B/Pino_B	n,e,s:tapada,o:tapada	n:4.0 e:8.9 s:11.1* o:5.3*
+Pino_C	ee46eef4aded72a9ebcfff7ef54a4ae5	2202691811598944805	6.30	8.95	Mundo/Vegetación/Arbolado del fondo/Pino_C/Pino_C	n,e,s,o:tapada	n:4.0 e:8.9 s:8.9 o:2.7*
+Plataforma_Compuerta	9883b57b670f6de0d91d08a9ded6c5a7	-5664767617481445964	5.17	2.83	Mundo/Edificios/Plataforma_Compuerta	n,e,s,o	n:2.7 e:1.9 s:2.7 o:2.5
+Poste_Farol	ad68669566f97e9e4b4340c583663d22	-2765480866569022308	1.41	4.11	Mundo/Mobiliario/Poste_Farol	-	-
+Poste_Pasarela_A	ad68669566f97e9e4b4340c583663d22	2410454568819163021	0.49	2.33	Mundo/Carpintería/Pasarela del oeste/Poste_Pasarela_A	-	-
+Poste_Pasarela_B	ad68669566f97e9e4b4340c583663d22	-6448625683415542371	0.52	2.31	Mundo/Carpintería/Pasarela del oeste/Poste_Pasarela_B	-	-
+Puesto_Mercader	ad68669566f97e9e4b4340c583663d22	5394655413320488513	3.50	3.89	Mundo/Edificios/Puesto del mercader/Puesto_Mercader	n,e,s,o	n:2.9 e:3.6 s:2.9 o:2.9
+Refugio_Escaleras	9883b57b670f6de0d91d08a9ded6c5a7	-2642012921341224196	3.05	1.36	Mundo/Edificios/Refugio_Escaleras	n,e,s,o	n:2.0 e:1.6 s:2.0 o:0.9
+Refugio_Terrazas	9883b57b670f6de0d91d08a9ded6c5a7	-8273843791550545072	13.07	4.58	Mundo/Edificios/Refugio_Terrazas	n,e,s,o	n:3.6 e:7.8 s:4.8 o:4.7
+Risco_B	ee46eef4aded72a9ebcfff7ef54a4ae5	7269518663436826741	9.17	8.79	Mundo/Vegetación/Peñas/Risco_B	n,e,s:tapada,o:tapada	n:8.9 e:11.1 s:8.9* o:4.0*
+Risco_C	ee46eef4aded72a9ebcfff7ef54a4ae5	-8745475479763991658	10.92	8.30	Mundo/Vegetación/Peñas/Risco_C	n,e,s:tapada,o	n:8.9 e:2.7 s:7.1* o:8.9
+Roca_Orilla_A	ee46eef4aded72a9ebcfff7ef54a4ae5	8016531085648141060	7.88	6.49	Mundo/Vegetación/Peñascos del risco/Roca_Orilla_A	n,e,s,o:tapada	n:17.8 e:8.9 s:8.9 o:8.9*
+Roca_Orilla_B	ee46eef4aded72a9ebcfff7ef54a4ae5	5986125754958360998	6.13	7.99	Mundo/Vegetación/Peñascos del risco/Roca_Orilla_B	n,e,s,o:tapada	n:8.9 e:8.9 s:7.1 o:11.1*
+Roca_Orilla_C	ee46eef4aded72a9ebcfff7ef54a4ae5	7458997400505437787	3.60	5.18	Mundo/Vegetación/Peñascos del risco/Roca_Orilla_C	n,e,s,o	n:7.4 e:7.4 s:2.2 o:11.9
+Rollo_Cuerda	ad68669566f97e9e4b4340c583663d22	-8094307747741082856	1.02	0.29	Mundo/Mobiliario/Rollo_Cuerda	-	-
+Tablon_A	ad68669566f97e9e4b4340c583663d22	1571463674668820825	1.99	0.14	Mundo/Carpintería/Pasarela del oeste/Tablon_A	-	-
+Tablon_B	ad68669566f97e9e4b4340c583663d22	6736084439251496855	1.92	0.10	Mundo/Carpintería/Pasarela del oeste/Tablon_B	-	-
+Tablon_C	ad68669566f97e9e4b4340c583663d22	-6309456440826996755	2.33	0.21	Mundo/Carpintería/Embarcadero/Tablon_C	-	-
+Toldo_Refugio	ad68669566f97e9e4b4340c583663d22	-2411575977127398928	3.15	2.58	Mundo/Mobiliario/Toldo_Refugio	n,e,s,o	n:1.2 e:2.7 s:2.7 o:2.7
+Tomatera	ee46eef4aded72a9ebcfff7ef54a4ae5	-8748440334566589443	1.56	1.75	Mundo/Vegetación/Huerto/Tomatera	-	-
+Torno_Compuerta	ad68669566f97e9e4b4340c583663d22	7152857641464873109	0.98	0.90	Mundo/Mobiliario/Torno_Compuerta	-	-
+Torre_Campana	d831fc71efa13e1a39a7217037b0768d	-5620820064362235089	0.89	1.11	Mundo/Edificios/Torre del reloj/Torre_Campana	-	-
+Torre_Reloj	d831fc71efa13e1a39a7217037b0768d	2570174265241932589	3.43	8.22	Mundo/Edificios/Torre del reloj/Torre_Reloj	n,e,s,o	n:8.9 e:5.3 s:7.1 o:2.7
+Torre_Reloj_Esfera	d831fc71efa13e1a39a7217037b0768d	540946001754482148	1.39	1.40	Mundo/Edificios/Torre del reloj/Torre_Reloj_Esfera	-	-
+Travesano	ad68669566f97e9e4b4340c583663d22	-7374238385970665829	1.74	0.17	Mundo/Carpintería/Pasarela del oeste/Travesano	-	-
+Valla_Huerto	ad68669566f97e9e4b4340c583663d22	-7220858134486522589	1.99	0.55	Mundo/Mobiliario/Valla_Huerto	-	-

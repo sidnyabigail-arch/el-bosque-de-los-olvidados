@@ -1,3 +1,4 @@
+using ElBosque.Audio;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
@@ -26,7 +27,7 @@ namespace ElBosque.EditorTools
     {
         const string ValdaraPath = Root + "/Scenes/Valdara.unity";
         /// <summary>Versión del plano: una partida guardada con otro plano reaparece en un punto seguro.</summary>
-        const string ValdaraLayout = "valdara-v6-combate-mojon";
+        const string ValdaraLayout = "valdara-v7-capitulo1";
 
         static readonly Vector3 ValdaraSpawn = new Vector3(21.6f, 0f, -141.4f);
         /// <summary>
@@ -107,14 +108,23 @@ namespace ElBosque.EditorTools
                 world.Find("Faroles").GetComponentsInChildren<Light>(), sector.Find("Casa de Pip/Farol de Pip").GetComponentsInChildren<Light>()));
             SetRefs(night.GetComponent<TimeOfDay>(), "lamps", lamps);
             BuildElio(world, sector, runner);
+            // C02.02: los cortos del farol y de la caja de testigos (SandboxBuilder.Cabana.cs), con Pip, Elio y Brumo ya puestos.
+            BuildCabinCutscenes(world, runner, cat.transform);
+            // C01.02: las tablas del puente A (SandboxBuilder.Puente.cs). Y cualquier conversación, en modo corto (Cortos.cs).
+            BuildBridgeCutscene(world, runner, cat.transform);
+            BuildDialogueStaging(world, runner, cat.transform);
 
             BuildMill(world, cat, director, runner);
             BuildVillage(world);
             BuildForestBackdrop(world, GroundArea);
             BuildWhiteHeart(world);
             BuildDecor(world);
+            BuildGallinas(world);
+            // Pájaros posados de la aldea (SandboxBuilder.Pajaros.cs; los del sendero los pone BuildSenderoLife).
+            BuildVillageBirds(world);
             // Hojas de otoño que caen de los árboles (SandboxBuilder.Hojas.cs).
             BuildFallingLeaves(world);
+            BuildValdaraAmbience(world);
             BuildRouteProgress(cat);
             BuildSaveLayout(night.GetComponent<SaveSystem>(), world, cabin, sector);
             BuildReviewCamera(world);
@@ -125,6 +135,121 @@ namespace ElBosque.EditorTools
             RegisterScenes();
             AssetDatabase.SaveAssets();
             Debug.Log($"[El Bosque] Valdara construida en {ValdaraPath}");
+        }
+
+        /// <summary>
+        /// Sonido de la aldea (§14.4): zona de ambiente del arco de raíces hacia el norte, el río como un emisor a lo
+        /// largo de todo su cauce y la rueda del molino, que solo suena a agua desde que se restaura el circuito (antes
+        /// gira «por magia», sin agua). El bosque del sendero lo pone <see cref="BuildSenderoAmbience"/>.
+        /// </summary>
+        static void BuildValdaraAmbience(Transform world)
+        {
+            // Se puede volver a ejecutar sobre la escena ya construida (ApplyValdaraSound).
+            Transform previous = world.Find("Sonido");
+            if (previous != null) Object.DestroyImmediate(previous.gameObject);
+            Transform sound = Group("Sonido", world);
+
+            const float west = -58f, east = 46f, north = 64f;
+            VillageAmbienceZone("Ambiente de la aldea", sound, new Vector3((west + east) / 2f, 10f, (EntranceArch.z + north) / 2f), 0f,
+                new Vector3(east - west, 40f, north - EntranceArch.z));
+
+            // La orilla norte al este del arco queda al sur de la z del arco: una segunda caja, girada, con su borde sur
+            // dentro del cauce. Así la frontera con el bosque del sendero es el río y no una recta que corte la orilla.
+            Vector3 bankFrom = new Vector3(2f, 0f, -30.5f), bankTo = new Vector3(42f, 0f, -46.6f), along = bankTo - bankFrom;
+            float bankYaw = -Mathf.Atan2(along.z, along.x) * Mathf.Rad2Deg;
+            const float bankDepth = 22f;
+            Vector3 bankCenter = (bankFrom + bankTo) / 2f + Quaternion.Euler(0f, bankYaw, 0f) * Vector3.forward * (bankDepth / 2f) + Vector3.up * 10f;
+            VillageAmbienceZone("Ambiente de la aldea (orilla este)", sound, bankCenter, bankYaw, new Vector3(along.magnitude, 40f, bankDepth));
+
+            var riverLine = new Vector3[River.Length];
+            for (int i = 0; i < River.Length; i++) riverLine[i] = River[i] + Vector3.up * (BaseHeight(River[i]) + WaterLevel);
+            Group("Río (emisor)", sound).gameObject.AddComponent<AmbientEmitter>().Configure(SoundKeys.AmbRiver, 1f, 2f, 11f, riverLine);
+
+            Transform wheel = Group("Rueda del molino (emisor)", sound);
+            wheel.position = WheelCenter + Vector3.up * MillWheelLocal.y;
+            wheel.gameObject.AddComponent<AmbientEmitter>().Configure(SoundKeys.AmbMillWheel, 1f, 2f, 13f, null, "molino_restaurado");
+            BuildValdaraFootsteps(world, sound);
+        }
+
+        /// <summary>
+        /// Lo que se pisa y no se deduce de la colisión: el suelo de Valdara es una sola malla de hierba, con las losas y
+        /// el empedrado dibujados encima sin colisión. Zonas de piedra para la plaza y para cada tramo de calle empedrada
+        /// (material «Camino» o «Losas»; «Sendero» es tierra), y el puente D, de piedra aunque su colisión sea un tablero.
+        /// </summary>
+        static void BuildValdaraFootsteps(Transform world, Transform sound)
+        {
+            Transform steps = Group("Superficies de los pasos", sound);
+            Transform plaza = Group("Losas de la plaza", steps);
+            plaza.position = Vector3.up * 0.5f;
+            plaza.gameObject.AddComponent<FootstepSurface>().Configure(Surface.Piedra, true, new Vector3(1f, 3f, 1f), 1, 9.5f);
+            foreach (MeshRenderer strip in world.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (strip.name != "Camino" || strip.sharedMaterial == null) continue;
+                string material = strip.sharedMaterial.name;
+                if (material != "Camino" && material != "Losas") continue;
+                Transform zone = Group("Calle empedrada", steps);
+                zone.SetPositionAndRotation(strip.transform.position + Vector3.up * 0.5f, strip.transform.rotation);
+                Vector3 scale = strip.transform.lossyScale;
+                zone.gameObject.AddComponent<FootstepSurface>().Configure(Surface.Piedra, true, new Vector3(scale.x, 3f, scale.z));
+            }
+            Transform stoneBridge = world.Find("Puentes/Puente de piedra (D)");
+            if (stoneBridge != null && stoneBridge.GetComponent<FootstepSurface>() == null)
+                stoneBridge.gameObject.AddComponent<FootstepSurface>().Configure(Surface.Piedra);
+        }
+
+        /// <summary>
+        /// Rehace solo el grupo «Sonido» en la escena de Valdara abierta y la guarda. Reconstruir la región entera también
+        /// reescribe materiales de otras regiones (Rendimiento.DisableEmptyOutlinePass); para ajustar el sonido basta esto.
+        /// </summary>
+        public static string ApplyValdaraSound()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath) return "La escena abierta no es Valdara: " + scene.path;
+            GameObject root = GameObject.Find("Mundo");
+            if (root == null) return "Falta «Mundo»";
+            BuildValdaraAmbience(root.transform);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            return "Sonido de Valdara rehecho: " + root.transform.Find("Sonido").GetComponentsInChildren<FootstepSurface>().Length + " zonas de pasos";
+        }
+
+        /// <summary>Caja de ambiente de la aldea. Prioridad 1: donde se solapa con el bosque del sendero, manda la aldea.</summary>
+        static void VillageAmbienceZone(string name, Transform parent, Vector3 center, float yaw, Vector3 size)
+        {
+            Transform zone = Group(name, parent);
+            zone.SetPositionAndRotation(center, Quaternion.Euler(0f, yaw, 0f));
+            zone.gameObject.AddComponent<AmbienceZone>().Configure(SoundKeys.AmbVillage, SoundKeys.AmbForestNight, null, size, 0f, 1);
+        }
+
+        /// <summary>
+        /// Rehace solo las gallinas en la escena de Valdara abierta y la guarda, con el pase de contorno apagado solo en sus
+        /// materiales. Reconstruir la región entera también reescribe materiales de otras regiones.
+        /// </summary>
+        public static string ApplyValdaraGallinas()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath) return "La escena abierta no es Valdara: " + scene.path;
+            GameObject root = GameObject.Find("Mundo");
+            if (root == null) return "Falta «Mundo»";
+            Transform previous = root.transform.Find("Gallinas");
+            if (previous != null) Object.DestroyImmediate(previous.gameObject);
+            DefineChannels();
+            BuildGallinas(root.transform);
+            Transform hens = root.transform.Find("Gallinas");
+            if (hens == null) return "No se colocaron gallinas";
+            var materials = new System.Collections.Generic.HashSet<Material>();
+            foreach (MeshRenderer renderer in hens.GetComponentsInChildren<MeshRenderer>(true))
+                foreach (Material material in renderer.sharedMaterials)
+                    if (material != null) materials.Add(material);
+            foreach (Material material in materials)
+            {
+                material.SetShaderPassEnabled("SRPDEFAULTUNLIT", material.HasProperty("_OutlineWidth") && material.GetFloat("_OutlineWidth") >= 0.01f);
+                EditorUtility.SetDirty(material);
+                AssetDatabase.SaveAssetIfDirty(material);
+            }
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            return "Gallinas colocadas: " + hens.GetComponentsInChildren<Gallina>(true).Length + ", " + materials.Count + " materiales";
         }
 
         /// <summary>Escenas jugables que Unity incluye en el build. Las regiones se regeneran desde sus builders.</summary>
@@ -350,6 +475,8 @@ namespace ElBosque.EditorTools
             Transform mora = Group("Mora (entrada)", entrance);
             BuildMora(mora, runner, new Vector3(-2.6f, 0f, -34.9f), 215f, MoraEntranceDialogue(), "Mora");
             Gate(entrance, mora.gameObject, hiddenFrom: "llegada_plaza");
+            // C01.03: al volver junto a ella tras vencer a la Corteza, Mora habla del sello (SandboxBuilder.Capitulo1.cs).
+            BuildMoraSeal(entrance, new Vector3(-2.6f, 0f, -34.9f), runner);
 
             Hint(entrance, "Ayuda: correr", TutorialHint.Action.Run, "Mantén para correr", new Vector3(20.5f, 0.6f, -136f), new Vector3(7f, 1.2f, 8f));
             Hint(entrance, "Ayuda: cuaderno", TutorialHint.Action.Notebook, "Cuaderno: objetivo y carta de Nara", new Vector3(1.5f, 0.6f, -38.5f), new Vector3(7f, 1.2f, 7f));
@@ -400,10 +527,9 @@ namespace ElBosque.EditorTools
 
         /// <summary>
         /// Bienvenida (C01.04): al cruzar el arco, la pantalla se funde a negro, el gato pasa a su sitio en el camino y
-        /// la cámara recorre la aldea como un dron (VillageFlyover): bajo el arco de raíces, entre los estandartes de la
-        /// plaza, junto al pozo y rozando el toldo del puesto de frutas; entre la casa comunal y la casita, a ras del río
-        /// junto a la rueda del molino; sube por encima del molino, rodea en espiral el árbol de la biblioteca hasta
-        /// asomar por encima de su copa y vuelve sobre la aldea hasta el gato, fundiéndose con la isométrica sin corte.
+        /// la cámara recorre la aldea (plaza y pozo, puesto de frutas, molino con su rueda, árbol de la biblioteca) con
+        /// sus rótulos; acaba bajando al gato y fundiéndose con la isométrica, sin corte (VillageFlyover). Mientras vuela
+        /// tiene cielo (FlightSkyMaterial).
         /// </summary>
         static void BuildWelcome(Transform entrance)
         {
@@ -438,87 +564,39 @@ namespace ElBosque.EditorTools
         static readonly Vector3 WelcomeLanding = new Vector3(-2f, 0f, -15f);
 
         /// <summary>
-        /// Recorrido del dron: cada punto con su velocidad (los segundos salen de la distancia y de la velocidad media del
-        /// tramo, así acelera y frena sin tirones), cuánto mira a su detalle, el campo visual y cuánto baja la mirada. El
-        /// último tramo, hasta el encuadre que mira al gato (24 m, rumbo 55°, 38° hacia abajo), frena hasta parar.
-        /// Comprobado contra la geometría dibujada con BienvenidaReview.CheckFlight.
-        /// </summary>
-        static (Vector3 at, float speed, float aim, Vector3 look, float fov, float tilt)[] WelcomeRoute()
-        {
-            // Hitos con las posiciones del constructor: el pozo en el origen, el puesto de frutas (BuildPlazaProps), la
-            // rueda del molino (WheelCenter) y el árbol de la biblioteca (LibraryCenter).
-            Vector3 well = new Vector3(0f, 1.3f, 0f);
-            Vector3 stall = new Vector3(-8.1f, 1.0f, 3.8f);
-            Vector3 wheel = WheelCenter + new Vector3(0f, 1.6f, 0.4f);
-            // La puerta de la biblioteca mira al suroeste (LibraryYaw): se mira a ella y al tronco por debajo de la copa.
-            Vector3 door = LibraryCenter + Quaternion.Euler(0f, LibraryYaw, 0f) * new Vector3(0f, 2.6f, -3.2f);
-            Vector3 trunk = LibraryCenter + new Vector3(0f, 5f, 0f);
-            // Al subir junto a la copa se mira al sureste, a través de ella: al asomar aparece la aldea detrás.
-            Vector3 beyond = new Vector3(-22f, 12f, 28f);
-            Vector3 crownTop = new Vector3(-30f, 21f, 33f);
-            Vector3 village = new Vector3(-12f, 4f, 8f);
-            Vector3 cat = WelcomeLanding + new Vector3(0f, 0.5f, 0f);
-            Vector3 none = Vector3.zero;
-            return new[]
-            {
-                // Bajo el arco de raíces, a la altura de un gato que levanta la vista, y por el camino hasta la plaza,
-                // pasando junto al gato (ya en su sitio).
-                (new Vector3(-5f, 1.9f, -34.6f), 5.5f, 0f, none, 56f, 4f),
-                (new Vector3(-5f, 1.95f, -31.2f), 5.8f, 0f, none, 56f, 4f),
-                (new Vector3(-5f, 1.78f, -28.4f), 6.5f, 0f, none, 56f, 2f),
-                (new Vector3(-5f, 1.45f, -26.6f), 7f, 0f, none, 56f, 0f),
-                (new Vector3(-3.9f, 2.3f, -19.5f), 9.5f, 0f, none, 52f, 6f),
-                (new Vector3(-3.4f, 2.4f, -14.6f), 9.5f, 0f, none, 52f, 6f),
-                // Entre los dos estandartes de la entrada de la plaza.
-                (new Vector3(0.2f, 2.25f, -10.4f), 8f, 0.2f, well, 50f, 6f),
-                // Junto al pozo, por su lado oeste, mirándolo.
-                (new Vector3(-3f, 2.9f, -3.6f), 7f, 0.6f, well, 48f, 10f),
-                // El puesto de frutas de cerca, rozando el toldo.
-                (new Vector3(-4.9f, 2.5f, 0.7f), 6.5f, 0.8f, stall, 46f, 10f),
-                (new Vector3(-6f, 2.25f, 4.6f), 7f, 0.7f, stall, 46f, 8f),
-                // Sube hacia el norte entre la casa comunal y la casita del noroeste, y por encima del frutal.
-                (new Vector3(-7.4f, 3.9f, 10.4f), 10f, 0.1f, stall, 50f, 6f),
-                (new Vector3(-10.2f, 5.4f, 19f), 13f, 0f, wheel, 52f, 6f),
-                (new Vector3(-5.6f, 7.4f, 30f), 13f, 0f, wheel, 52f, 10f),
-                (new Vector3(3.2f, 4.6f, 36.2f), 11f, 0.25f, wheel, 50f, 12f),
-                // Vira a la izquierda y baja al río; pasa a ras del agua junto a la rueda del molino, que queda a la derecha.
-                (new Vector3(2.6f, 1.65f, 39.9f), 8f, 0.6f, wheel, 48f, 0f),
-                (new Vector3(-1.9f, 1.5f, 39.7f), 7.5f, 0.15f, wheel, 50f, 0f),
-                // Sube por encima del árbol del río, apartándose del molino, hacia la biblioteca.
-                (new Vector3(-6.2f, 2.4f, 38.8f), 9f, 0f, door, 52f, 0f),
-                (new Vector3(-11f, 6.2f, 37f), 11f, 0f, door, 52f, 4f),
-                (new Vector3(-19f, 7.4f, 35.5f), 13f, 0.15f, door, 52f, 6f),
-                // Biblioteca: por debajo de la copa, alrededor del tronco y su puerta...
-                (new Vector3(-31f, 5.4f, 31f), 11f, 0.5f, door, 50f, 4f),
-                (new Vector3(-38.5f, 4.5f, 33f), 8.5f, 0.8f, door, 48f, 2f),
-                (new Vector3(-46.2f, 4.6f, 35.8f), 8f, 0.85f, trunk, 48f, 2f),
-                // ...sale por el oeste y sube junto a la copa hasta asomar por encima: detrás, la aldea entera.
-                (new Vector3(-52.5f, 7.5f, 39.5f), 8f, 0.85f, crownTop, 48f, 2f),
-                (new Vector3(-53.5f, 14.5f, 44.5f), 9f, 0.92f, crownTop, 50f, 2f),
-                (new Vector3(-47.5f, 22.5f, 46.5f), 9.5f, 0.8f, beyond, 52f, 4f),
-                (new Vector3(-37.5f, 24f, 38f), 13f, 0.4f, village, 52f, 14f),
-                // Vista de conjunto: vuelve sobre el oeste de la aldea, con el pueblo a la izquierda, y baja hacia el gato.
-                (new Vector3(-30f, 22f, 20f), 18f, 0f, cat, 52f, 10f),
-                (new Vector3(-22f, 18f, -15f), 16f, 0.45f, cat, 46f, 12f),
-            };
-        }
-
-        /// <summary>
-        /// Pone el recorrido, los segundos y los rótulos en la bienvenida. Se puede volver a aplicar a la escena abierta
-        /// (sin reconstruir Valdara) para probar cambios del recorrido: SandboxBuilder.ApplyWelcomeRoute().
+        /// Recorrido de la bienvenida (puntos con su mirada, segundo y pausa), los segundos y los rótulos. Se puede volver
+        /// a aplicar a la escena abierta, sin reconstruir Valdara, con SandboxBuilder.ApplyWelcomeRoute().
         /// </summary>
         static void ApplyWelcomeRoute(VillageFlyover flyover)
         {
-            var route = WelcomeRoute();
-            const float approachDistance = 24f, approachYaw = 55f, approachPitch = 38f;
-            var times = new float[route.Length];
-            for (int i = 1; i < route.Length; i++)
-                times[i] = times[i - 1] + Vector3.Distance(route[i - 1].at, route[i].at) / ((route[i - 1].speed + route[i].speed) / 2f);
-            // Último tramo: frena de su velocidad a cero (velocidad media, la mitad).
-            Vector3 focus = OnGround(WelcomeLanding) + new Vector3(0f, 0.5f, 0f);
-            Vector3 approach = focus - Quaternion.Euler(approachPitch, approachYaw, 0f) * Vector3.forward * approachDistance;
-            var last = route[route.Length - 1];
-            float seconds = times[route.Length - 1] + Vector3.Distance(last.at, approach) / (last.speed / 2f);
+            // Hitos, con las posiciones del constructor: el pozo en el origen, el puesto de frutas (BuildPlazaProps),
+            // la rueda del molino (WheelCenter) y el árbol de la biblioteca (LibraryCenter), al otro lado del río.
+            Vector3 stall = new Vector3(-8.3f, 0.9f, 3.6f);
+            Vector3 wheel = WheelCenter + new Vector3(-1.3f, 2.2f, 1.1f);
+            // El árbol entero, con su puerta (mira al suroeste): se le mira desde el sur-suroeste, a unos 27 m y a la
+            // altura del primer tercio del tronco, con la copa entera dentro del cuadro.
+            Vector3 library = LibraryCenter + new Vector3(0f, 9f, 0f);
+            Vector3 libraryView = new Vector3(-45.6f, 10.6f, 14.6f);
+            var route = new (Vector3 at, Vector3 look, float time, float flow, float fov)[]
+            {
+                // Detrás del arco, a la altura del gato: el claro y la plaza al fondo, enmarcados por las raíces.
+                (new Vector3(-5f, 3.6f, -31f), new Vector3(-3.8f, 0f, -14f), 0f, 0.5f, 48f),
+                // Sale por encima del arco.
+                (new Vector3(-4.2f, 8.6f, -23f), new Vector3(-1f, 0.2f, -3.5f), 2.2f, 1f, 48f),
+                // La plaza con el pozo.
+                (new Vector3(1.4f, 11f, -11f), new Vector3(0f, 0.6f, 0.5f), 4.3f, 0.35f, 46f),
+                // Parada breve ante el puesto de frutas, en el borde oeste de la plaza.
+                (stall + new Vector3(3.9f, 2.9f, -4.4f), stall, 6.2f, 0f, 44f),
+                (stall + new Vector3(3.4f, 2.75f, -3.95f), stall + new Vector3(0f, 0f, 0.1f), 7f, 0f, 44f),
+                // Al norte entre la plaza y la casa comunal, por encima de los tejados.
+                (new Vector3(-7.6f, 8.6f, 11.5f), new Vector3(-11f, 2.5f, 36f), 8.6f, 1f, 42f),
+                // El molino y su rueda, desde la orilla sur del río.
+                (new Vector3(-9.5f, 11f, 25.5f), wheel, 10f, 0f, 38f),
+                (new Vector3(-9f, 10.7f, 26.5f), wheel + new Vector3(0.2f, 0f, 0f), 10.8f, 0f, 38f),
+                // Se aparta hacia el oeste, por encima de los tejados, y se para ante el árbol de la biblioteca.
+                (libraryView, library, 13.8f, 0f, 48f),
+                (libraryView + new Vector3(0.25f, 0.1f, 0.8f), library + new Vector3(0f, 0.2f, 0f), 14.6f, 0f, 47f),
+            };
             Set(flyover, "waypoints", prop =>
             {
                 prop.arraySize = route.Length;
@@ -526,27 +604,21 @@ namespace ElBosque.EditorTools
                 {
                     SerializedProperty w = prop.GetArrayElementAtIndex(i);
                     w.FindPropertyRelative("position").vector3Value = route[i].at;
-                    w.FindPropertyRelative("lookAt").vector3Value = route[i].aim > 0f ? route[i].look : route[i].at + Vector3.forward;
-                    w.FindPropertyRelative("time").floatValue = times[i];
-                    w.FindPropertyRelative("aim").floatValue = route[i].aim;
+                    w.FindPropertyRelative("lookAt").vector3Value = route[i].look;
+                    w.FindPropertyRelative("time").floatValue = route[i].time;
+                    w.FindPropertyRelative("flow").floatValue = route[i].flow;
                     w.FindPropertyRelative("fieldOfView").floatValue = route[i].fov;
-                    w.FindPropertyRelative("tilt").floatValue = route[i].tilt;
                 }
             });
-            SetFloat(flyover, "seconds", seconds);
+            // Después baja al gato (último encuadre: rumbo 35°, 38° hacia abajo, a 36 m) y se funde con la isométrica.
+            SetFloat(flyover, "seconds", 19f);
             SetFloat(flyover, "settleSeconds", 2f);
-            SetFloat(flyover, "approachDistance", approachDistance);
-            SetFloat(flyover, "approachYaw", approachYaw);
-            SetFloat(flyover, "approachPitch", approachPitch);
-            SetFloat(flyover, "approachFieldOfView", 34f);
 
-            // Rótulos de lugar: cuando la cámara llega a cada sitio (segundos del punto que lo enseña).
-            float T(int i) => times[i];
             var captions = new (string text, float from, float to)[]
             {
-                ("La plaza", T(6) - 0.2f, T(9) + 0.4f),
-                ("El molino", T(13) - 0.2f, T(16) + 0.6f),
-                ("La biblioteca", T(19) - 0.3f, T(24)),
+                ("La plaza", 4.4f, 7.6f),
+                ("El molino", 9f, 11.3f),
+                ("La biblioteca", 12.9f, 15.5f),
             };
             Set(flyover, "places", prop =>
             {
@@ -615,7 +687,7 @@ namespace ElBosque.EditorTools
             }),
             Node("valdara", next: "menu", lines: new[]
             {
-                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí."),
+                Line("", "Valdara. Pasado el arco de raíces y el claro está la plaza; te espero allí.", "Senalar", EntranceArch),
                 Line("", "Si algo te sale al paso por el camino, no corras hacia ello. Míralo primero."),
             }));
 
@@ -637,8 +709,13 @@ namespace ElBosque.EditorTools
             Solid(Primitive(PrimitiveType.Cylinder, "Soporte de la aldea", plaza, new Vector3(0f, 1f, 0f), new Vector3(1.7f, 1f, 1.7f), null));
             Kit("Pozo", plaza, Vector3.zero);
             Part(PrimitiveType.Sphere, "Piedra del ancla", plaza, new Vector3(0f, 1.15f, 0f), new Vector3(0.4f, 0.4f, 0.4f), white);
-            Strip("Raíz hacia la pasarela", plaza, new Vector3(-0.4f, 0f, 0.4f), new Vector3(-5.6f, 0f, 7.6f), 0.12f, white, 0.03f);
-            Strip("Raíz hacia el depósito", plaza, new Vector3(0.4f, 0f, 0.4f), new Vector3(6.2f, 0f, 5.6f), 0.12f, white, 0.03f);
+            // Las dos raíces solo existen desde que Mora presenta el soporte y los dos lugares (C02.03, «mora_vinculo»):
+            // antes se veían desde la llegada como dos líneas blancas que salían del pozo (también en la bienvenida).
+            Transform roots = Group("Raíces del soporte", plaza);
+            Strip("Raíz hacia la pasarela", roots, new Vector3(-0.4f, 0f, 0.4f), new Vector3(-5.6f, 0f, 7.6f), 0.12f, white, 0.03f);
+            Strip("Raíz hacia el depósito", roots, new Vector3(0.4f, 0f, 0.4f), new Vector3(6.2f, 0f, 5.6f), 0.12f, white, 0.03f);
+            Gate(plaza, roots.gameObject, shownFrom: "mora_vinculo");
+            roots.gameObject.SetActive(false);
             // Acceso cerrado bajo el pozo (C10.05): una tapa que todavía no se abre.
             Kit("Tapa_Pozo", plaza, new Vector3(0f, 0f, -1.75f), 15f);
 
@@ -657,27 +734,15 @@ namespace ElBosque.EditorTools
             Gate(plaza, mora.gameObject, shownFrom: "llegada_plaza", hiddenFrom: "molino_restaurado");
             Prop(plaza, "Mesa_Mapas", new Vector3(8.3f, 0f, 1.2f), 90f, new Vector3(1.3f, 0.55f, 0.8f));
 
-            // Pip lleva flores a la plaza por la tarde (C01.04, C02.02).
-            Transform pip = BuildRabbit(plaza, "Pip (tarde)", new Vector3(-2.8f, 0f, -3.8f), 160f,
-                Mat("Pip pelaje", new Color(0.72f, 0.6f, 0.5f)), Mat("Cinta violeta", new Color(0.55f, 0.3f, 0.75f), emissive: true));
-            Material petals = Mat("Flores", new Color(0.95f, 0.75f, 0.3f), emissive: true);
-            for (int i = 0; i < 3; i++)
-                Part(PrimitiveType.Sphere, "Flor", pip, new Vector3(0.14f + i * 0.05f, 0.45f + i * 0.04f, 0.12f), new Vector3(0.07f, 0.07f, 0.07f), petals);
-            AddTalker(pip, "Pip", Dialogue("Pip_Plaza",
-                Node("inicio", setFlag: "pip_conocido", giveItem: Item("Cinta", "cinta", "cinta violeta", "cintas violetas"), lines: new[]
-                {
-                    Line("", "¿Tú traes la campanilla? Mora dice que vienes de fuera."),
-                    Line("Tú", "Busco a mi abuela, Nara."),
-                    Line("", "No conozco a ninguna Nara… Pero toma: una cinta violeta. Así me distinguirás entre los de la plaza."),
-                    Line("", "Vivo con mi padre, Elio, en la casa de las flores, al este. Y Brumo tiene una cabaña para viajeros al oeste: dile que vas de mi parte."),
-                })), runner);
-            Gate(plaza, pip.gameObject, hiddenFrom: "noche");
+            // Pip por la tarde: cruza con su carrete al acabar la bienvenida, charla en la plaza y sujeta el farol en la
+            // cabaña, donde regala la cinta (C01.04, C02.02; SandboxBuilder.Capitulo1.cs).
+            BuildPipEvening(plaza, runner, player);
         }
 
         static DialogueAsset MoraPlazaDialogue() => Dialogue("Mora_Plaza",
             Node("inicio", next: "menu", lines: new[]
             {
-                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río."),
+                Line("", "Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río.", "Senalar", Vector3.zero),
             }),
             Node("menu", choices: new[]
             {
@@ -691,7 +756,7 @@ namespace ElBosque.EditorTools
             // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
             Node("arraigo", next: "menu", setFlag: "mora_vinculo", giveItem: Item("Soporte", "soporte", "soporte portátil", "soportes portátiles"), lines: new[]
             {
-                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito."),
+                Line("", "Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito.", "Senalar", Vector3.zero),
                 Line("", "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta por el puente de piedra. En el depósito guardo provisiones para las expediciones."),
                 Line("", "Yo uso los dos, así que cuenta conmigo para confirmarlo. Antes de elegir, lee su ficha testigo."),
             }),
@@ -736,7 +801,7 @@ namespace ElBosque.EditorTools
                 Node("inicio", next: "menu", setFlag: "brumo_conocido", giveItem: Item("Farol", "farol", "farol", "faroles"), lines: new[]
                 {
                     Line("", "Así que tú traes la campanilla. Pasa: la cama ya sirve y el techo aguanta."),
-                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta."),
+                    Line("", "Cuelga este farol junto a la puerta. De noche te traerá de vuelta.", "Senalar", LanternHook),
                 }),
                 Node("menu", choices: new[]
                 {
@@ -756,10 +821,13 @@ namespace ElBosque.EditorTools
                     Line("", "La firma es real. Lo que protegiste resistió. La raíz del este falló más allá de este soporte."),
                     Line("", "Si alguien lo sacó de su sitio, el molino lo sabrá: guarda los caminos de la aldea. Te lo marco en el mapa, al norte."),
                 })), runner);
+            // Martillea en su banco mientras no habla; al acabar la conversación vuelve a mirarlo.
+            NpcAnimator brumoAnimation = AnimateNpc(brumo, "Brumo", runner, idleClip: "Martillar");
+            if (brumoAnimation != null) Set(brumoAnimation, "returnToStartYaw", p => p.boolValue = true);
 
             // Colocar el farol (C02.01): un gancho junto a la puerta.
             Transform hook = Group("Gancho del farol", world);
-            hook.localPosition = CabinCenter + new Vector3(2.05f, 0f, -2.6f);
+            hook.localPosition = LanternHook;
             Material iron = Mat("Hierro", new Color(0.3f, 0.3f, 0.33f));
             Primitive(PrimitiveType.Cylinder, "Poste", hook, new Vector3(0f, 0.55f, 0f), new Vector3(0.07f, 0.55f, 0.07f), iron);
             Transform empty = Group("Gancho vacío", hook);
@@ -773,35 +841,23 @@ namespace ElBosque.EditorTools
             glow.color = new Color(1f, 0.72f, 0.4f);
             glow.range = 5f;
             glow.intensity = 2.5f;
-            Transform point = Group("Punto de interacción", hook);
-            point.localPosition = new Vector3(0f, 0.6f, 0f);
-            var spot = hook.gameObject.AddComponent<RepairSpot>();
-            SetString(spot, "persistentId", Id("gancho_farol"));
-            SetString(spot, "verb", "Colgar");
-            SetString(spot, "label", "farol");
-            SetRef(spot, "requiredItem", Item("Farol", "farol", "farol", "faroles"));
-            SetFloat(spot, "holdSeconds", 0.3f);
-            SetRef(spot, "brokenVisual", empty.gameObject);
-            SetRef(spot, "repairedVisual", lit.gameObject);
-            SetRef(spot, "point", point);
+            // Se cuelga con Pip sujetándolo, y entonces regala la cinta (C02.02, SandboxBuilder.Capitulo1.cs).
+            BuildLanternHook(hook, empty.gameObject, lit.gameObject, runner);
             return cabin;
         }
 
+        /// <summary>Gancho del farol, junto a la puerta de la cabaña; Brumo lo señala.</summary>
+        static Vector3 LanternHook => CabinCenter + new Vector3(2.05f, 0f, -2.6f);
+
         static Transform BuildBadger(Transform parent, string name, Vector3 position, float yaw)
         {
-            // Tejón robusto (§3: Brumo), un poco más alto que el gato.
-            Material grey = Mat("Brumo pelaje", new Color(0.45f, 0.45f, 0.47f));
-            Material white = Mat("Mora crema", new Color(0.95f, 0.88f, 0.75f));
-            Material dark = Mat("Mora oscuro", new Color(0.18f, 0.12f, 0.1f));
+            // Tejón robusto (§3: Brumo), un poco más alto que el gato: el modelo de Blender (Art/Personajes/brumo,
+            // SandboxBuilder.Personajes.cs) con el mazo en la mano y su banco de trabajo delante.
             Transform badger = Group(name, parent);
             badger.localPosition = position;
             badger.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            Part(PrimitiveType.Capsule, "Cuerpo", badger, new Vector3(0f, 0.42f, 0f), new Vector3(0.42f, 0.3f, 0.34f), grey);
-            Part(PrimitiveType.Sphere, "Cabeza", badger, new Vector3(0f, 0.86f, 0.04f), new Vector3(0.28f, 0.24f, 0.3f), grey);
-            Part(PrimitiveType.Cube, "Franja", badger, new Vector3(0f, 0.95f, 0.08f), new Vector3(0.07f, 0.05f, 0.28f), white);
-            Part(PrimitiveType.Sphere, "Hocico", badger, new Vector3(0f, 0.82f, 0.2f), new Vector3(0.1f, 0.08f, 0.12f), white);
-            Part(PrimitiveType.Sphere, "Nariz", badger, new Vector3(0f, 0.83f, 0.27f), new Vector3(0.04f, 0.04f, 0.04f), dark);
-            Part(PrimitiveType.Cube, "Delantal", badger, new Vector3(0f, 0.4f, 0.17f), new Vector3(0.3f, 0.36f, 0.02f), Mat("MaderaCalida", new Color(0.55f, 0.36f, 0.22f)));
+            NpcModel(badger, "Brumo");
+            BrumoBench(parent, position, yaw);
             var capsule = badger.gameObject.AddComponent<CapsuleCollider>();
             capsule.center = new Vector3(0f, 0.5f, 0f);
             capsule.height = 1f;
@@ -900,10 +956,29 @@ namespace ElBosque.EditorTools
         static void BuildElio(Transform world, Transform sector, DialogueRunner runner)
         {
             // Elio aparece brevemente por la tarde, en el patio de su casa (§9.2).
-            Transform elio = BuildRabbit(world, "Elio (tarde)", sector.TransformPoint(new Vector3(-1.7f, 0f, -2.6f)), 200f, Mat("Elio pelaje", new Color(0.6f, 0.5f, 0.42f)), null);
-            elio.localScale = Vector3.one * 1.2f;
+            Vector3 at = sector.TransformPoint(new Vector3(-1.7f, 0f, -2.6f));
+            bool modeled = NpcImport.HasModel("Elio");
+            Transform elio;
+            if (modeled)
+            {
+                // El modelo de Blender (Art/Personajes/fbx/Elio.fbx, con Elio_Ramo en la mano), en Reposo. La cápsula, la de
+                // la figura de primitivas a 1,2.
+                elio = Group("Elio (tarde)", world);
+                elio.SetLocalPositionAndRotation(at, Quaternion.Euler(0f, 200f, 0f));
+                NpcModel(elio, "Elio");
+                var capsule = elio.gameObject.AddComponent<CapsuleCollider>();
+                capsule.center = new Vector3(0f, 0.48f, 0f);
+                capsule.height = 0.96f;
+                capsule.radius = 0.216f;
+            }
+            else
+            {
+                elio = BuildRabbit(world, "Elio (tarde)", at, 200f, Mat("Elio pelaje", new Color(0.6f, 0.5f, 0.42f)), null);
+                elio.localScale = Vector3.one * 1.2f;
+            }
             AddTalker(elio, "Elio", SimpleDialogue("Elio_Puerta",
                 Line("", "Pip ha ido a la plaza con flores. Si lo ves, recuérdale que vuelva antes de que oscurezca.")), runner);
+            if (modeled) AnimateNpc(elio, "Elio", runner);
             Gate(world, elio.gameObject, hiddenFrom: "noche");
         }
 
@@ -934,10 +1009,15 @@ namespace ElBosque.EditorTools
                 ("mora_entrada", "S00 Mora en la entrada", "Busca dos tablas para el puente: una junto al río y otra en el claro del mojón, camino atrás."),
                 (Id("encuentro_corteza"), "S02 Corteza desarmada", "Recoge las tablas que falten y repara el puente."),
                 (Id("puente_arroyo"), "S01 puente reparado", "Cruza el puente y el arco de raíces: Valdara está al norte."),
-                ("llegada_plaza", "S03 llegada a la plaza", "Conoce a la gente de la plaza."),
-                ("pip_conocido", "S03 cinta de Pip", "Busca la cabaña de Brumo, al oeste de la plaza."),
-                ("brumo_conocido", "S03 Brumo", "Cuelga el farol junto a la puerta y guarda la cinta de Pip en la caja de testigos."),
+                // Los hitos que pueden llegar en cualquier orden (Pip, el camino de fuera) no cambian el objetivo: solo
+                // anotan su minuto. Así un hito tardío no devuelve el cuaderno a un objetivo ya cumplido.
+                (LostRoadFlag, "C01.01 camino de fuera perdido", ""),
+                ("bienvenida_valdara", "C01.04 bienvenida", ""),
+                ("pip_conocido", "C01.04 Pip conocido", ""),
+                ("llegada_plaza", "S03 llegada a la plaza", "Busca la cabaña de Brumo, al oeste de la plaza."),
+                ("brumo_conocido", "S03 Brumo", "Cuelga el farol junto a la puerta de la cabaña."),
                 (Id("gancho_farol"), "S03 farol colgado", ""),
+                (Id("pip_farol"), "S03 cinta de Pip", "Guarda la cinta de Pip en la caja de testigos de la cabaña."),
                 ("prueba_cinta_preservada", "S03 cinta registrada", ""),
                 ("mora_vinculo", "S04 soporte de Mora", "Lee las fichas testigo de la pasarela y del depósito, y elige cuál proteger."),
                 ("ancla/activada", "S04 lugar protegido", ""),
@@ -985,6 +1065,8 @@ namespace ElBosque.EditorTools
                 ("mora_entrada", new Vector3(1f, 0f, -37.4f), 180f),
                 (Id("encuentro_corteza"), SenderoArenaRetry, 125f),
                 (Id("puente_arroyo"), new Vector3(-3.2f, 0f, -24.6f), 0f),
+                // Tras la bienvenida: donde queda el gato al acabar, en el camino del arco a la plaza.
+                ("bienvenida_valdara", OnGround(new Vector3(-2f, 0f, -15f)), 8f),
                 ("llegada_plaza", new Vector3(0f, 0f, -7f), 0f),
                 ("brumo_conocido", cabin.TransformPoint(new Vector3(0f, 0f, -3.4f)), 0f),
                 ("noche", sector.TransformPoint(new Vector3(0f, 0f, -4f)), 0f),

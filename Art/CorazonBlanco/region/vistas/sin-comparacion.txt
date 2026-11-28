@@ -1,0 +1,3 @@
+Farol_Vidrio: vidrio del farol (pieza aparte, emisiva); se compara montado con él en cmp_Farol
+Farol_Grande_Vidrio: vidrio del farol grande; se compara montado con él en cmp_Farol_Grande, cmp_Pilar_Anillo y cmp_Poste_Farol_Arco
+Farol_Colgante_Vidrio: vidrio del farol colgante; se compara montado con él en cmp_Farol_Colgante

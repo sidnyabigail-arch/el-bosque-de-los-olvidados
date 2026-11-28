@@ -1,0 +1,47 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.P04.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.P04.cs
+@@ -106,14 +106,14 @@
+         }
+ 
+         /// <summary>
+-        /// Una Corteza con su colisión, vida, marca del golpe y fragmento. El cuerpo es el modelo de Art/Personajes/fbx/Corteza.fbx
++        /// Una Corteza con su colisión, vida, aviso en el suelo y fragmento. El cuerpo es el modelo de Art/Personajes/fbx/Corteza.fbx
+         /// (SandboxBuilder.Personajes.cs, NpcImport) animado por CortezaAnimator; si el modelo no está en el proyecto, el de
+-        /// primitivas de antes. Corteza.cs mueve, inclina y oculta «Cuerpo» igual en los dos casos.
++        /// primitivas de antes. Corteza.cs mueve, inclina y oculta «Cuerpo» igual en los dos casos. Modelada, ataca con raíces
++        /// (y barre, con <paramref name="sweep"/>) con las piezas de CortezaRaices.fbx (SandboxBuilder.Corteza.cs); sin ellas,
++        /// la marca rectangular del golpe.
+         /// </summary>
+-        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId)
++        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId, bool sweep = false)
+         {
+-            Material warning = Mat("Aviso de golpe", new Color(0.9f, 0.35f, 0.15f), emissive: true);
+-
+             Transform root = Group("Corteza", arena);
+             root.localPosition = position;
+             root.localRotation = Quaternion.Euler(0f, yaw, 0f);
+@@ -140,8 +140,6 @@
+                 animator = null;
+             }
+ 
+-            GameObject telegraph = Part(PrimitiveType.Cube, "Marca del golpe", root, new Vector3(0f, 0.015f, 0.8f), new Vector3(0.9f, 0.01f, 1.6f), warning);
+-
+             var fragment = Box("Fragmento de soporte", root, new Vector3(0.5f, 0.05f, 0.4f), new Vector3(0.25f, 0.08f, 0.18f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
+             fragment.GetComponent<BoxCollider>().isTrigger = true;
+             var pickup = fragment.AddComponent<Pickup>();
+@@ -156,9 +154,14 @@
+             SetRef(corteza, "health", health);
+             SetRef(corteza, "body", body);
+             SetRef(corteza, "seal", seal.GetComponent<Renderer>());
+-            SetRef(corteza, "telegraph", telegraph);
+             SetRef(corteza, "dropOnDisarm", fragment);
+             if (animator != null) AnimateCorteza(corteza, animator, body);
++            if (animator == null || !AddCortezaAttack(corteza, sweep))
++            {
++                Material warning = Mat("Aviso de golpe", new Color(0.9f, 0.35f, 0.15f), emissive: true);
++                GameObject telegraph = Part(PrimitiveType.Cube, "Marca del golpe", root, new Vector3(0f, 0.015f, 0.8f), new Vector3(0.9f, 0.01f, 1.6f), warning);
++                SetRef(corteza, "telegraph", telegraph);
++            }
+             return corteza;
+         }
+ 

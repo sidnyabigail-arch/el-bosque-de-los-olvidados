@@ -1,0 +1,54 @@
+--- a/ElBosque/Assets/_Project/Scripts/Core/GameSettings.cs
++++ b/ElBosque/Assets/_Project/Scripts/Core/GameSettings.cs
+@@ -3,14 +3,17 @@
+ namespace ElBosque.Core
+ {
+     /// <summary>
+-    /// Opciones del jugador que cambia el menú de pausa: volumen general y pantalla completa. Se guardan en
+-    /// PlayerPrefs y se aplican al arrancar, antes de la primera escena (también valen para el cómic de Inicio).
++    /// Opciones del jugador que cambia el menú de pausa: volumen general, pantalla completa y sacudidas de cámara. Se
++    /// guardan en PlayerPrefs y se aplican al arrancar, antes de la primera escena (también valen para el cómic de Inicio).
+     /// El volumen general es <see cref="AudioListener.volume"/>: multiplica todo el sonido del juego.
+     /// </summary>
+     public static class GameSettings
+     {
+         const string MasterVolumeKey = "opciones/volumen_general";
+         const string FullscreenKey = "opciones/pantalla_completa";
++        const string CameraShakeKey = "opciones/sacudida_camara";
++
++        static float cameraShake = -1f;
+ 
+         public static float MasterVolume
+         {
+@@ -36,12 +39,31 @@
+             }
+         }
+ 
++        /// <summary>
++        /// Intensidad de las sacudidas de cámara, 0–1 (§10.7: «se pueden reducir o desactivar»). La lee CameraDirector en
++        /// cada sacudida; 0 las apaga. Por defecto, 1.
++        /// </summary>
++        public static float CameraShake
++        {
++            get
++            {
++                if (cameraShake < 0f) cameraShake = Mathf.Clamp01(PlayerPrefs.GetFloat(CameraShakeKey, 1f));
++                return cameraShake;
++            }
++            set
++            {
++                cameraShake = Mathf.Clamp01(value);
++                PlayerPrefs.SetFloat(CameraShakeKey, cameraShake);
++            }
++        }
++
+         /// <summary>Escribe las opciones en disco (PlayerPrefs también lo hace al salir).</summary>
+         public static void Save() => PlayerPrefs.Save();
+ 
+         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+         static void ApplySaved()
+         {
++            cameraShake = -1f;
+             AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));
+             if (PlayerPrefs.HasKey(FullscreenKey) && Screen.fullScreen != Fullscreen) ApplyFullscreen(Fullscreen);
+         }

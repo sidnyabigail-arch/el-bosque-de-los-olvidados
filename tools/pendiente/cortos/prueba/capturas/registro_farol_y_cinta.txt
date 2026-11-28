@@ -1,0 +1,45 @@
+k1_0000 | pip -28.20 0.00 2.30 y50 clip - bucle Reposo lleva | carrete oculto | gato -27.40 0.02 1.88 y354 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 40.29 fps 51
+k1_0051 | pip -27.38 0.00 2.41 y82 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y295 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 40.81 fps 46
+k1_0100 | pip -27.10 0.00 2.45 y322 clip Llevar bucle - lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 41.30 fps 47
+k1_0150 | pip -27.10 0.00 2.45 y322 clip Llevar bucle - lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 41.80 fps 46
+k1_0201 | pip -27.10 0.00 2.45 y322 clip Llevar bucle - lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 42.31 fps 46
+k1_0251 | pip -27.10 0.00 2.45 y322 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 42.81 fps 39
+k1_0301 | pip -27.10 0.00 2.45 y322 clip Recoger bucle - lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 43.31 fps 41
+k1_0350 | pip -27.10 0.00 2.45 y322 clip Recoger bucle - lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 43.80 fps 49
+k1_0401 | pip -27.10 0.00 2.45 y322 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y20 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 44.31 fps 41
+k1_0452 | pip -27.10 0.00 2.45 y237 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y57 Cinematic | cam -27.05 0.80 0.55 fov 40 | cine True | t 44.82 fps 48
+k1_0461d01 | pip -27.10 0.00 2.45 y237 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y57 Dialogue | cam -29.62 0.66 3.49 fov 35 | cine True sin omitir | dice Tú: ¿Y tu padre? ¿No te espera? | t 45.39 fps 40
+k1_0461d02 | pip -27.10 0.00 2.45 y237 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y57 Dialogue | cam -29.62 0.82 2.72 fov 35 | cine True sin omitir | dice Pip: Papá hace los ramos de toda la plaza. Siempre tiene las manos llenas de tierra. | t 48.12 fps 41
+k1_0461d03 | pip -27.10 0.00 2.45 y237 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y57 Dialogue | cam -29.50 0.82 2.74 fov 35 | cine True sin omitir | dice Pip: Dice que cada ramo es para acordarse de alguien. | t 53.63 fps 43
+k1_0461d04 | pip -27.10 0.00 2.45 y237 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y57 Dialogue | cam -29.50 0.82 2.74 fov 35 | cine True sin omitir | dice Pip: ¡Uy, que oscurece! Me espera en la puerta. ¡Hasta mañana! | t 59.15 fps 45
+k1_0500 | pip -26.98 0.00 1.81 y169 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y68 Cinematic | cam -28.90 0.85 1.60 fov 40 | cine True | t 64.57 fps 43
+k1_0551 | pip -26.35 0.00 1.28 y102 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y95 Cinematic | cam -28.90 0.85 1.60 fov 40 | cine True | t 65.09 fps 43
+k1_0600 | pip -25.45 0.00 1.09 y102 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam -28.90 0.85 1.60 fov 40 | cine True | t 65.57 fps 22
+k1_0651 | pip -24.60 0.00 0.90 y102 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam -28.90 0.85 1.60 fov 40 | cine True | t 66.08 fps 42
+k1_0701 | pip 27.80 0.00 -0.39 y342 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 66.58 fps 47
+k1_0750 | pip 27.59 0.00 0.25 y342 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 67.07 fps 45
+k1_0801 | pip 27.43 0.00 0.75 y342 clip - bucle CorrerCarrete lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 67.58 fps 43
+k1_0851 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 68.08 fps 49
+k1_0902 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 68.59 fps 35
+k1_0950 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 69.08 fps 49
+k1_1000 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 69.58 fps 44
+k1_1050 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 70.07 fps 45
+k1_1101 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 70.59 fps 48
+k1_1152 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 71.09 fps 46
+k1_1200 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 71.57 fps 45
+k1_1250 | pip 27.35 0.00 1.00 y342 clip - bucle Hablar lleva | carrete oculto | gato -27.76 0.02 2.02 y112 Cinematic | cam 26.35 0.95 -2.05 fov 34 | cine True | t 72.07 fps 47
+k1_1302 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y91 Cinematic | cam -27.20 0.95 0.60 fov 38 | cine True | t 72.59 fps 44
+k1_1337d05 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y80 Dialogue | cam -28.53 0.89 0.79 fov 35 | cine True sin omitir | dice Brumo: Esa campanilla es de campanero. No sé qué te trae, pero sé lo que se hace con ella. | t 73.41 fps 43
+k1_1337d06 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y80 Dialogue | cam -28.56 0.88 1.00 fov 35 | cine True sin omitir | dice Brumo: He sacado de la cabaña mi caja de testigos. | t 76.00 fps 41
+k1_1337d07 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.76 0.02 2.02 y80 Dialogue | cam -28.52 0.88 1.05 fov 35 | cine True sin omitir | dice Brumo: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla. | t 81.65 fps 46
+k1_1351 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.69 0.02 2.15 y29 Cinematic | cam -29.00 0.75 1.70 fov 40 | cine True | t 86.76 fps 41
+k1_1400 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y15 Cinematic | cam -29.00 0.75 1.70 fov 40 | cine True | t 87.25 fps 44
+k1_1450 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Cinematic | cam -29.00 0.75 1.70 fov 40 | cine True | t 87.75 fps 45
+k1_1502 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Cinematic | cam -29.00 0.75 1.70 fov 40 | cine True | t 88.27 fps 40
+k1_1550 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Cinematic | cam -29.41 0.92 1.41 fov 37 | cine True sin omitir | t 88.75 fps 42
+k1_1601 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Cinematic | cam -37.75 6.41 -5.60 fov 17 | cine True sin omitir | t 89.26 fps 48
+k1_1651 | pip 27.35 0.00 1.00 y342 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Cinematic | cam -49.70 22.18 -19.64 fov 14 | cine True sin omitir | t 89.76 fps 50
+k1_fin0 | pip 27.35 0.00 1.00 y230 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Exploration | cam -50.72 23.41 -20.77 orto | cine False | t 90.14 fps 46
+k1_fin1 | pip 27.35 0.00 1.00 y230 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Exploration | cam -50.72 23.41 -20.77 orto | cine False | t 91.04 fps 40
+k1_fin2 | pip 27.35 0.00 1.00 y230 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Exploration | cam -50.72 23.41 -20.77 orto | cine False | t 92.34 fps 53
+k1_fin3 | pip 27.35 0.00 1.00 y230 clip - bucle Reposo lleva | carrete oculto | gato -27.55 0.02 2.40 y11 Exploration | cam -50.72 23.41 -20.77 orto | cine False | t 93.84 fps 54

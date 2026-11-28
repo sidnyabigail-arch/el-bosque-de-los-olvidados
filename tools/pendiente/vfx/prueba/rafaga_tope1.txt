@@ -1,0 +1,30 @@
+base: 2806 llamadas de dibujo, 2 lotes dinámicos, 85 SetPass por fotograma (media de 20, sin efectos; vista Game)
+calienta: reservas montadas 51 efectos
+tras calentar: vivos 0, partículas 0, en reservas 51
+clave | partículas máx | efectos máx | llamadas máx (base 2806) | lotes dinámicos máx (base 2) | SetPass máx (base 85) | bytes en 20 Play | bytes en LateUpdate | GC del fotograma máx | al acabar
+GolpeLigero | 30 | 3 | 2815 | 4 | 89 | 0 | 0 | 2886778 | vivos 0, partículas 0 (0.43 s)
+GolpeRemate | 22 | 2 | 2812 | 3 | 88 | 0 | 0 | 11101 | vivos 0, partículas 0 (0.24 s)
+EstelaGolpe1 | 6 | 3 | 2812 | 3 | 88 | 0 | 0 | 10105 | vivos 0, partículas 0 (0.20 s)
+EstelaGolpe2 | 6 | 3 | 2812 | 3 | 88 | 0 | 0 | 10103 | vivos 0, partículas 0 (0.19 s)
+EstelaRemate | 12 | 2 | 2812 | 4 | 88 | 0 | 0 | 10103 | vivos 0, partículas 0 (0.38 s)
+PolvoPaso | 18 | 6 | 2818 | 4 | 89 | 0 | 0 | 2881434 | vivos 0, partículas 0 (0.47 s)
+PolvoCarrera | 42 | 6 | 2824 | 4 | 89 | 0 | 0 | 11997 | vivos 0, partículas 0 (0.58 s)
+PolvoFrenada | 18 | 2 | 2812 | 3 | 88 | 0 | 0 | 10109 | vivos 0, partículas 0 (0.63 s)
+PolvoEsquiva | 16 | 2 | 2812 | 3 | 88 | 0 | 0 | 10109 | vivos 0, partículas 0 (0.59 s)
+PolvoAterrizaje | 16 | 2 | 2810 | 3 | 86 | 0 | 0 | 2885270 | vivos 0, partículas 0 (0.59 s)
+PulsoResonancia | 28 | 2 | 2812 | 3 | 88 | 0 | 0 | 10133 | vivos 0, partículas 0 (0.65 s)
+PulsoInterrumpe | 12 | 2 | 2812 | 3 | 88 | 0 | 0 | 10121 | vivos 0, partículas 0 (0.94 s)
+GatoHerido | 20 | 2 | 2812 | 3 | 88 | 0 | 0 | 2883512 | vivos 0, partículas 0 (0.42 s)
+Recoger | 20 | 2 | 2812 | 3 | 88 | 0 | 0 | 37466 | vivos 0, partículas 0 (0.83 s)
+CortezaAviso | 6 | 2 | 2812 | 3 | 88 | 0 | 0 | 10089 | vivos 0, partículas 0 (0.89 s)
+CortezaRaizSale | 66 | 3 | 2815 | 4 | 89 | 0 | 0 | 2890582 | vivos 0, partículas 0 (0.68 s)
+CortezaAstillas | 30 | 3 | 2815 | 4 | 89 | 0 | 0 | 10423 | vivos 0, partículas 0 (0.65 s)
+CortezaDerrota | 18 | 2 | 2810 | 3 | 88 | 0 | 0 | 2889400 | vivos 0, partículas 0 (5.18 s)
+CortezaAvisoBarrido | 6 | 2 | 2812 | 3 | 88 | 0 | 0 | 10129 | vivos 0, partículas 0 (0.99 s)
+todas: una de cada clave a la vez → partículas máx 139, efectos máx 19, llamadas máx 2856 (base 2806), lotes dinámicos máx 8 (base 2), SetPass máx 89; al acabar vivos 0
+todas reducido: una de cada clave a la vez → partículas máx 57, efectos máx 19, llamadas máx 2834 (base 2806), lotes dinámicos máx 6 (base 2), SetPass máx 89; al acabar vivos 0
+saturado: 51 disparos; capacidad viva 336 (tope 300)
+saturado → partículas máx 317, efectos máx 51, llamadas máx 2928 (base 2806); al acabar vivos 0, capacidad 0
+attach: vivo tras 1 s False
+attach: tras Stop, vivo False a los 0.02 s; efectos vivos 0
+attach: el asa vieja tras reutilizar el objeto, vivo False (la nueva True)

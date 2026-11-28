@@ -1,0 +1,16 @@
+--- a/ElBosque/Assets/_Project/Scripts/Mission/StoryBeat.cs
++++ b/ElBosque/Assets/_Project/Scripts/Mission/StoryBeat.cs
+@@ -1,3 +1,4 @@
++using ElBosque.Audio;
+ using ElBosque.Cameras;
+ using ElBosque.Core;
+ using ElBosque.Dialogue;
+@@ -53,6 +54,8 @@
+             if (!GameState.TryConsume(persistentId)) return;
+             if (!string.IsNullOrEmpty(setFlag)) GameState.SetFlag(setFlag);
+             if (shake > 0f) director.Shake(shake, 0.35f);
++            // Hoy el único momento con sacudida es el golpe en la puerta al cerrar el diario del molino.
++            if (shake > 0f) GameAudio.PlayAt(SoundKeys.Knock, transform.position);
+             if (!string.IsNullOrEmpty(message)) Messages.Show(message);
+             if (evidence != null) Notebook.Record(evidence, evidenceWhere);
+             if (reveal != null) reveal.SetActive(true);

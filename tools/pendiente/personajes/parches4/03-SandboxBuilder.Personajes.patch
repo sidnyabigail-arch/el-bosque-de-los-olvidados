@@ -1,0 +1,11 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
+@@ -163,6 +163,8 @@
+             SetFloat(animation, "runClipSpeed", NpcImport.ClipSpeed(character, "Correr"));
+             SetFloat(animation, "runCarryClipSpeed", NpcImport.ClipSpeed(character, "CorrerCarrete"));
+             SetFloat(animation, "pointAngle", NpcImport.PointingAngle(character));
++            // Pip v2 sujeta el carrete de lado con la mano derecha fuera de Llevar: se ve siempre que lo lleva.
++            Set(animation, "heldAlwaysVisible", p => p.boolValue = character == "Pip");
+         }
+ 
+         /// <summary>

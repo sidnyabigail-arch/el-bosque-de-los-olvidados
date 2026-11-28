@@ -1,0 +1,139 @@
+10:32:43 [subida] espero el cerrojo
+10:32:43 [subida] cerrojo tomado; tope 280 s
+10:32:49 [subida] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+10:32:53 [subida] partidas copiadas: valdara 09ba0d2b…, 7 claves
+10:32:55 [subida] entro en Play
+10:33:02 [subida] en Play; creado
+10:33:05 [subida] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+10:33:10 [subida] camino_de_entrada_abajo: llegado a 0.60 m; y mínima -0.35; parado como mucho 0.0 s; en (0.1, -0.35, -23.4) · ocultas: ninguna
+10:33:18 [subida] arranque_de_la_subida: llegado a 0.59 m; y mínima -0.44; parado como mucho 0.0 s; en (0.3, -0.44, -28.4) · ocultas: ninguna
+10:33:26 [subida] subida_1: llegado a 0.59 m; y mínima -0.66; parado como mucho 0.0 s; en (-0.6, -0.66, -31.4) · ocultas: ninguna
+10:33:36 [subida] claro_A: llegado a 0.79 m; y mínima -1.35; parado como mucho 0.0 s; en (-2.8, -1.35, -39.2) · ocultas: ninguna
+10:33:47 [subida] subida_2: llegado a 0.59 m; y mínima -1.64; parado como mucho 0.0 s; en (0.0, -1.64, -46.9) · ocultas: ninguna
+10:34:16 [subida] claro_B: llegado a 0.79 m; y mínima -2.58; parado como mucho 0.1 s; en (3.8, -2.55, -54.2) · ocultas: ninguna
+10:34:27 [subida] subida_3: llegado a 0.60 m; y mínima -3.03; parado como mucho 0.1 s; en (2.7, -3.03, -61.9) · ocultas: ninguna
+10:34:34 [subida] acceso_del_Subbosque: llegado a 0.60 m; y mínima -3.77; parado como mucho 0.0 s; en (0.2, -3.77, -67.9) · ocultas: ninguna
+10:34:36 [subida] al final: 0.22 -3.77 -67.95 en suelo · contexto Exploration · motor activo · controlador activo · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/16_subida_final.png
+10:34:48 [subida] bucle del Editor 108 fotogramas/s (570 en 5.3 s); cámara de juego 3.1 ms por imagen a 1600×900
+10:34:49 [subida] errores de consola:       1 "consoleErrors":0 
+10:34:55 [subida] avisos más repetidos: 
+10:34:56 [subida] pasos acabados (salida 0)
+10:34:56 [subida] cierre
+10:35:06 [subida]   Play: False
+10:35:07 [subida]   mandos quitados: 1
+10:35:07 [subida]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+10:35:15 [subida]   claves: ninguna clave nueva 
+10:35:15 [subida]   claves de volumen en prefs: 0; claves de juego nuevas: 
+10:35:17 [subida]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+10:35:17 [subida] cerrojo soltado (154 s)
+12:34:26 [copa] espero el cerrojo
+12:34:54 [copa] cerrojo tomado; tope 280 s
+12:34:57 [copa] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+12:34:58 [copa] partidas copiadas: valdara 09ba0d2b…, 7 claves
+12:34:59 [copa] entro en Play
+12:35:07 [copa] en Play; creado
+12:35:11 [copa] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+12:35:19 [copa] 10_bajo_la_copa: -0.01 0.02 4.16 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Tronco;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_10_bajo_la_copa.png
+12:35:27 [copa] junto_al_hueco: -0.50 0.02 5.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_C;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_junto_al_hueco.png
+12:35:34 [copa] zona_NO_bajo_la_copa: -4.40 0.14 5.50 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_O;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_zona_NO_bajo_la_copa.png
+12:35:43 [copa] costado_oeste_del_tronco: -3.00 0.02 7.50 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_C; Corazon_Arbol_Copa_O; Corazon_Arbol_Tronco;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_costado_oeste_del_tronco.png
+12:35:51 [copa] costado_este_del_tronco: 4.00 0.02 7.50 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_E;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_costado_este_del_tronco.png
+12:35:59 [copa] arco_rozando_la_pata: -1.50 -0.38 -17.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_arco_rozando_la_pata.png
+12:36:07 [copa] arco_detras_3m: 0.00 -0.35 -14.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/antes_juego_arco_detras_3m.png
+12:36:08 [copa] errores de consola:       1 "consoleErrors":0 
+12:36:09 [copa] avisos más repetidos: 
+12:36:09 [copa] pasos acabados (salida 0)
+12:36:09 [copa] cierre
+12:36:18 [copa]   Play: False
+12:36:19 [copa]   mandos quitados: 1
+12:36:20 [copa]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+12:36:26 [copa]   claves: ninguna clave nueva 
+12:36:26 [copa]   claves de volumen en prefs: 0; claves de juego nuevas: 
+12:36:28 [copa]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+12:36:28 [copa] cerrojo soltado (94 s)
+12:51:49 [copa] espero el cerrojo
+12:51:55 [copa] cerrojo tomado; tope 280 s
+12:51:57 [copa] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+12:51:58 [copa] partidas copiadas: valdara 09ba0d2b…, 7 claves
+12:51:59 [copa] entro en Play
+12:52:05 [copa] en Play; creado
+12:52:08 [copa] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+12:52:15 [copa] 10_bajo_la_copa: -0.02 0.02 4.22 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_10_bajo_la_copa.png
+12:52:22 [copa] junto_al_hueco: -0.29 0.00 5.68 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_E; Corazon_Arbol_Luz; Pétalos que caen 2; Corazon_Arbol_Copa_C; Corazon_Arbol_Copa_O; Motas del tronco; Corazon_Arbol_Grieta; Corazon_Arbol_Tronco; Motas bajo la copa; Pétalos que caen 1; Corazon_Arbol_Enredadera;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_junto_al_hueco.png
+12:52:29 [copa] zona_NO_bajo_la_copa: -4.40 0.14 5.50 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Luz; Corazon_Arbol_Copa_O;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_zona_NO_bajo_la_copa.png
+12:52:35 [copa] costado_oeste_del_tronco: -4.08 0.02 2.63 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_costado_oeste_del_tronco.png
+12:52:42 [copa] costado_este_del_tronco: 4.00 0.02 7.50 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Corazon_Arbol_Copa_E; Corazon_Arbol_Luz; Pétalos que caen 2; Corazon_Arbol_Copa_C; Corazon_Arbol_Copa_O; Motas del tronco; Corazon_Arbol_Grieta; Corazon_Arbol_Tronco; Motas bajo la copa; Pétalos que caen 1; Corazon_Arbol_Enredadera;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_costado_este_del_tronco.png
+12:52:49 [copa] arco_rozando_la_pata: -1.50 -0.38 -17.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_arco_rozando_la_pata.png
+12:52:56 [copa] arco_detras_3m: 0.00 -0.35 -14.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/../arreglos-2026-11-25b/despues_juego_arco_detras_3m.png
+12:52:57 [copa] errores de consola:       1 "consoleErrors":0 
+12:52:59 [copa] avisos más repetidos: 
+12:52:59 [copa] pasos acabados (salida 0)
+12:52:59 [copa] cierre
+12:53:07 [copa]   Play: False
+12:53:08 [copa]   mandos quitados: 1
+12:53:08 [copa]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+12:53:14 [copa]   claves: ninguna clave nueva 
+12:53:14 [copa]   claves de volumen en prefs: 0; claves de juego nuevas: 
+12:53:16 [copa]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+12:53:16 [copa] cerrojo soltado (81 s)
+12:57:52 [andando] espero el cerrojo
+12:57:52 [andando] cerrojo tomado; tope 280 s
+12:57:55 [andando] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+12:57:56 [andando] partidas copiadas: valdara 09ba0d2b…, 7 claves
+12:57:57 [andando] entro en Play
+12:58:03 [andando] en Play; creado
+12:58:06 [andando] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+12:58:21 [andando] 17_andando_bajo_la_copa: ATASCADO a 0.90 m; y mínima 0.11; parado como mucho 4.0 s; en (0.1, 0.82, 3.1) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/17_andando_bajo_la_copa.png
+12:58:30 [andando] 18_andando_costado_oeste_del_tronco: ATASCADO a 4.58 m; y mínima 0.82; parado como mucho 4.0 s; en (-0.7, 0.82, 2.9) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/18_andando_costado_oeste_del_tronco.png
+12:58:42 [andando] 19_andando_zona_NO: ATASCADO a 4.51 m; y mínima 0.82; parado como mucho 4.0 s; en (-0.9, 0.82, 2.6) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/19_andando_zona_NO.png
+12:58:52 [andando] 20_andando_zona_NE: ATASCADO a 4.79 m; y mínima 0.82; parado como mucho 4.0 s; en (1.2, 0.82, 2.6) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/20_andando_zona_NE.png
+12:59:02 [andando] 21_andando_costado_este_del_tronco: ATASCADO a 5.07 m; y mínima 0.82; parado como mucho 4.0 s; en (0.8, 0.82, 2.9) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/21_andando_costado_este_del_tronco.png
+12:59:12 [andando] 22_andando_bajo_el_arco: llegado a 0.35 m; y mínima -0.35; parado como mucho 0.0 s; en (-0.4, -0.35, -17.4) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/22_andando_bajo_el_arco.png
+12:59:19 [andando] pasado el arco: llegado a 0.39 m; y mínima -0.35; parado como mucho 0.0 s; en (0.0, -0.35, -14.4) · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/23_andando_pasado_el_arco.png
+12:59:27 [andando] arena: bucle del Editor 79 fotogramas/s (404 en 5.1 s); cámara de juego 5.0 ms por imagen a 1600×900
+12:59:34 [andando] 25_arbol_desde_el_sello: 0.15 0.82 1.70 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/25_arbol_desde_el_sello.png
+12:59:41 [andando] 26_arbol_desde_la_arena: 0.00 0.02 -5.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/26_arbol_desde_la_arena.png
+12:59:48 [andando] 27_arbol_desde_la_escalinata: -0.70 -0.35 -11.00 en suelo · contexto Exploration · motor activo · controlador activo · ocultas: Arco_Raices;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/27_arbol_desde_la_escalinata.png
+12:59:56 [andando] bosque_este_curva_alta: llegado a 0.40 m; y mínima 0.13; parado como mucho 0.0 s; en (11.1, 0.13, -3.4)
+13:00:00 [andando] bosque_este_punta: llegado a 0.49 m; y mínima 0.13; parado como mucho 0.0 s; en (10.7, 0.13, 1.5)
+13:00:09 [andando] bosque del este: bucle del Editor 52 fotogramas/s (266 en 5.1 s); cámara de juego 5.4 ms por imagen a 1600×900 · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/24_bosque_del_este.png
+13:00:13 [andando] tras el teletransporte a (4,0, −10,2): 4.00 -0.38 -10.20 en suelo · contexto Exploration · motor activo · controlador activo
+13:00:19 [andando] del teletransporte al refugio: llegado a 0.49 m; y mínima -0.38; parado como mucho 0.0 s; en (5.9, -0.29, -11.6) · 5.94 -0.30 -11.65 en suelo · contexto Exploration · motor activo · controlador activo
+13:00:20 [andando] errores de consola:       1 "consoleErrors":0 
+13:00:21 [andando] avisos más repetidos: 
+13:00:21 [andando] pasos acabados (salida 0)
+13:00:21 [andando] cierre
+13:00:30 [andando]   Play: False
+13:00:31 [andando]   mandos quitados: 1
+13:00:31 [andando]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+13:00:36 [andando]   claves: ninguna clave nueva 
+13:00:36 [andando]   claves de volumen en prefs: 0; claves de juego nuevas: 
+13:00:39 [andando]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+13:00:39 [andando] cerrojo soltado (167 s)
+13:01:47 [andando2] espero el cerrojo
+13:01:47 [andando2] cerrojo tomado; tope 280 s
+13:01:49 [andando2] escena al empezar: Assets/_Project/Scenes/CorazonBlanco.unity · en Play: False
+13:01:50 [andando2] partidas copiadas: valdara 09ba0d2b…, 7 claves
+13:01:51 [andando2] entro en Play
+13:01:56 [andando2] en Play; creado
+13:02:00 [andando2] gato al empezar: -0.23 -0.35 -20.70 en suelo · contexto Exploration · motor activo · controlador activo
+13:02:10 [andando2] frente_a_la_zona_NE: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (4.9, 0.02, 4.0) · ocultas: ninguna
+13:02:15 [andando2] 20_andando_zona_NE: llegado a 0.34 m; y mínima 0.02; parado como mucho 0.0 s; en (4.9, 0.11, 5.7) · ocultas: Corazon_Arbol_Luz; Corazon_Arbol_Copa_E;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/20_andando_zona_NE.png
+13:02:21 [andando2] 21_andando_costado_este_del_tronco: llegado a 0.40 m; y mínima 0.06; parado como mucho 0.0 s; en (3.9, 0.16, 6.5) · ocultas: Corazon_Arbol_Luz; Corazon_Arbol_Copa_C; Pétalos que caen 2; Corazon_Arbol_Enredadera; Motas del tronco; Corazon_Arbol_Copa_O; Corazon_Arbol_Copa_E; Pétalos que caen 1; Corazon_Arbol_Grieta; Motas bajo la copa; Corazon_Arbol_Tronco;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/21_andando_costado_este_del_tronco.png
+13:02:26 [andando2] delante_del_hueco_este: llegado a 0.40 m; y mínima 0.02; parado como mucho 0.0 s; en (2.9, 0.02, 3.8) · ocultas: ninguna
+13:02:33 [andando2] 17_andando_bajo_la_copa: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (0.4, 0.02, 4.1) · ocultas: ninguna · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/17_andando_bajo_la_copa.png
+13:02:37 [andando2] delante_del_contrafuerte: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (-1.4, 0.02, 4.0) · ocultas: ninguna
+13:02:44 [andando2] 18_andando_costado_oeste_del_tronco: llegado a 0.39 m; y mínima 0.00; parado como mucho 0.0 s; en (-3.2, 0.02, 6.0) · ocultas: Corazon_Arbol_Luz; Corazon_Arbol_Copa_C; Pétalos que caen 2; Corazon_Arbol_Copa_O; Pétalos que caen 1; Motas bajo la copa;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/18_andando_costado_oeste_del_tronco.png
+13:02:49 [andando2] 19_andando_zona_NO: llegado a 0.39 m; y mínima 0.02; parado como mucho 0.0 s; en (-4.0, 0.13, 5.7) · ocultas: Corazon_Arbol_Luz; Corazon_Arbol_Copa_O;  · /home/usuario/Projects/Game/Art/CorazonBlanco/region/vistas/juego/19_andando_zona_NO.png
+13:02:57 [andando2] bajo el árbol: bucle del Editor 64 fotogramas/s (327 en 5.1 s); cámara de juego 4.8 ms por imagen a 1600×900
+13:02:58 [andando2] errores de consola:       1 "consoleErrors":0 
+13:02:59 [andando2] avisos más repetidos: 
+13:02:59 [andando2] pasos acabados (salida 0)
+13:02:59 [andando2] cierre
+13:03:07 [andando2]   Play: False
+13:03:09 [andando2]   mandos quitados: 1
+13:03:09 [andando2]   partidas: valdara 09ba0d2b…; nuevas apartadas: 
+13:03:14 [andando2]   claves: ninguna clave nueva 
+13:03:14 [andando2]   claves de volumen en prefs: 0; claves de juego nuevas: 
+13:03:16 [andando2]   escena: Assets/_Project/Scenes/CorazonBlanco.unity sin cambios
+13:03:16 [andando2] cerrojo soltado (89 s)

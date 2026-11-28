@@ -1,0 +1,11 @@
+Locomoción: Caminar no resbala a 0.75 m/s a 1× → ×1.60 a 2.2 m/s (resbala 46 %); Correr a 1.11 m/s → ×1.60 a 3.8 m/s (resbala 53 %)
+Esquiva: Esquiva (11 f), definitivo
+Impacto: Impacto (9 f), definitivo
+Golpe: falta Ataque de 12 f → Ataque ×1.33
+Reves: falta Ataque2 de 12 f → Ataque ×1.33 en espejo
+Remate: falta Ataque3 de 20 f → Ataque ×0.67
+EsquivaAtras: falta EsquivaAtras de 11 f → Impacto ×0.82
+Derrota: falta Derrota de 24 f → Dormir ×1.00
+Giro: falta Giro de 7 f → Caminar ×2.00
+Frenada: falta Frenada de 9 f → Reposo ×1.00
+ArranqueCarrera: falta ArranqueCarrera de 6 f → Correr ×1.30

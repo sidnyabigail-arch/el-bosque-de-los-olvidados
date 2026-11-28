@@ -1,0 +1,33 @@
+--- a/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
++++ b/ElBosque/Assets/_Project/Editor/SandboxBuilder.Personajes.cs
+@@ -33,6 +33,19 @@
+ 
+         const string NpcMaterialFolder = Root + "/Materials/Personajes";
+ 
++        /// <summary>
++        /// Velocidad (m/s) de los clips de correr que da quien los modeló. La medida por el recorrido del pie solo vale para
++        /// andar: corriendo hay fase de vuelo y sale corta (Correr de Pip medía 0,86 frente a 2,85, y Paso se iba al tope).
++        /// </summary>
++        static readonly Dictionary<string, float> AuthoredRunSpeed = new Dictionary<string, float>
++        {
++            ["Pip/Correr"] = 2.85f,
++            ["Pip/CorrerCarrete"] = 1.29f,
++        };
++
++        static float RunSpeed(string character, string clip) =>
++            AuthoredRunSpeed.TryGetValue($"{character}/{clip}", out float speed) ? speed : NpcImport.ClipSpeed(character, clip);
++
+         /// <summary>Altura (m) del tablero del banco de Brumo: Martillar golpea a 0,325 m y 0,24 m por delante (personaje_brumo.py).</summary>
+         // Brumo v2: el canto del mazo baja hasta 0,315 m (la testa, a 0,325 m e inclinada): el canto toca el tablero.
+         const float BrumoBenchTop = 0.315f;
+@@ -160,8 +173,8 @@
+             // Sin medida ni dato de Blender (Elio) se queda el valor por defecto del componente.
+             if (walk > 0.05f || blender.walk > 0f) SetFloat(animation, "walkClipSpeed", walk > 0.05f ? walk : blender.walk);
+             if (carry > 0.05f || blender.carry > 0f) SetFloat(animation, "carryClipSpeed", carry > 0.05f ? carry : blender.carry);
+-            SetFloat(animation, "runClipSpeed", NpcImport.ClipSpeed(character, "Correr"));
+-            SetFloat(animation, "runCarryClipSpeed", NpcImport.ClipSpeed(character, "CorrerCarrete"));
++            SetFloat(animation, "runClipSpeed", RunSpeed(character, "Correr"));
++            SetFloat(animation, "runCarryClipSpeed", RunSpeed(character, "CorrerCarrete"));
+             SetFloat(animation, "pointAngle", NpcImport.PointingAngle(character));
+             // Pip v2 sujeta el carrete de lado con la mano derecha fuera de Llevar: se ve siempre que lo lleva.
+             Set(animation, "heldAlwaysVisible", p => p.boolValue = character == "Pip");

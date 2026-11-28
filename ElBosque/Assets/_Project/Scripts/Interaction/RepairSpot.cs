@@ -26,6 +26,8 @@ namespace ElBosque.Interaction
         [SerializeField] UnityEvent repaired = new UnityEvent();
 
         public bool IsRepaired => GameState.IsConsumed(PersistentId);
+        /// <summary>Se avisa al completar la reparación (una sola vez).</summary>
+        public UnityEvent Repaired => repaired;
         public override string Prompt => $"{verb} {label}";
         public override float HoldSeconds => holdSeconds;
 

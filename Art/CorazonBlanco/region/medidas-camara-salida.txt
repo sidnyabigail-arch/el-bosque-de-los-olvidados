@@ -1,0 +1,51 @@
+# Salida de: python3 tools/region/ajusta_camara.py Art/CorazonBlanco/region/medidas-camara.json (2026-11-24).
+# OJO: ajusta_camara.py toma y = 0 en el suelo que pisa el gato (el de fuera del anillo, -0,40 en el plano) y pone
+# los hitos a esa altura. El plano y REGION_CAMARA toman y = 0 en el suelo de la arena: la MISMA cámara queda en
+# 5899 -1666 53.03 -0.17 -144.16. Usar siempre esta (plano_corazon.py), no la última línea de abajo.
+
+Círculos del suelo (alto / ancho medido y el que da la cámara ajustada):
+  anillo (albardilla, borde de fuera) fila    500   medido 0.357   cámara 0.367   +2.8 %
+  zona segura NO               fila    411   medido 0.362   cámara 0.352   -2.7 %
+  zona segura NE               fila    412   medido 0.356   cámara 0.352   -1.0 %
+  zona segura SO               fila    554   medido 0.375   cámara 0.376   +0.4 %
+  zona segura SE               fila    554   medido 0.370   cámara 0.376   +1.6 %
+  piedra del arroyo (505,940)  fila    940   medido 0.457   cámara 0.442   -3.4 %
+  piedra del arroyo (553,952)  fila    952   medido 0.432   cámara 0.444   +2.6 %
+
+Objetos de tamaño conocido (altura de cámara que da cada uno, a escala literal):
+  gato (orejas a pies)         fila    887     76.5 px/m   H = 33.39 m
+
+Cámara de la pintura:  f = 5899 px    h0 = -1666 px    H = 33.39 m (literal)  →  53.43 m con escala 1.6
+  d = 315177 / (py + 1666)        metros al norte de la cámara
+  x = (px − 768) · d / 5899       metros a la derecha de su eje
+  para un punto a la altura h:  d = 5899 · (53.43 − h) / (py + 1666)
+  Lo que abarca la pintura:
+    borde de arriba  d =  189.1 m   ancho =  49.2 m    31.2 px/m
+    centro           d =  144.7 m   ancho =  37.7 m    40.8 px/m
+    borde de abajo   d =  117.1 m   ancho =  30.5 m    50.4 px/m
+
+Objetos que deberían medir lo mismo (tamaño real que les da la cámara, a escala literal):
+  Nara (orejas a pies)         fila    708   0.82 m
+  farol de la zona NO          fila    428   0.38 m
+  farol de la zona SE          fila    582   0.37 m
+  nicho NO (ancho del arco)    fila    487   1.29 m
+  nicho NE (ancho del arco)    fila    485   1.16 m
+  nicho S (ancho del arco)     fila    672   1.10 m
+  nicho NO (alto)              fila    487   1.80 m
+  nicho S (alto)               fila    672   1.57 m
+
+Hitos en el plano (x = derecha de la pantalla, z = fondo; origen en «centro del anillo»):
+  centro del anillo            píxel ( 775,  504)   x =   +0.0   z =   +0.0
+  gato                         píxel ( 765,  887)   x =   -0.2   z =  -21.8
+  Nara                         píxel ( 335,  708)   x =   -9.9   z =  -12.5
+  centro del arco de raíces    píxel ( 757,  815)   x =   -0.4   z =  -18.2
+  refugio del este (frente)    píxel (1075,  700)   x =   +6.8   z =  -12.0
+
+Para la clase de revisión de Unity (copia de JardinReview.cs):
+  const float Focal = 5899f, Horizon = -1666f, ConceptWidth = 1536f, ConceptHeight = 1024f;
+  posición de la cámara = new Vector3(-0.17f, 53.43f, -145.21f)   // mira al norte en horizontal
+
+Para tools/region/regiones/<región>.env (pieza_en_pintura.sh pone cada pieza en su sitio con esta cámara):
+  REGION_CAMARA="5899 -1666 53.43 -0.17 -145.21"
+
+Es una estimación: compruébala construyendo una caja en cada hito y superponiendo la captura a la pintura.

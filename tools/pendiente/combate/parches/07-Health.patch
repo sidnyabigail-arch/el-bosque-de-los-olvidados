@@ -1,0 +1,22 @@
+--- a/ElBosque/Assets/_Project/Scripts/Combat/Health.cs
++++ b/ElBosque/Assets/_Project/Scripts/Combat/Health.cs
+@@ -24,6 +24,11 @@
+         public int Current => current;
+         public int Max => maxHits;
+         public bool IsAlive => current > 0;
++        /// <summary>Golpes aceptados desde el arranque (quien golpea sabe así si el suyo contó).</summary>
++        public int HitsTaken { get; private set; }
++        /// <summary>Segundos de protección que quedan tras el último impacto.</summary>
++        public float ProtectionRemaining => Mathf.Max(0f, protectedUntil - Time.time);
++        public float ProtectionSeconds => hitProtection;
+ 
+         void Awake() => current = maxHits;
+ 
+@@ -32,6 +37,7 @@
+             if (!IsAlive || Time.time < protectedUntil || (Invulnerable?.Invoke() ?? false)) return;
+             current = Mathf.Max(0, current - Mathf.Max(1, hit.Amount));
+             protectedUntil = Time.time + hitProtection;
++            HitsTaken++;
+             Damaged?.Invoke(hit);
+             if (current == 0) Died?.Invoke();
+         }
