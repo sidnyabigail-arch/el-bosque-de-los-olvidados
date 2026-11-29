@@ -1,0 +1,38 @@
+{
+  "ISOBase": {
+    "p50_ms": 0.001,
+    "p95_ms": 0.001,
+    "n": 60,
+    "pixeles_diferentes": 0
+  },
+  "ISOPantalla": {
+    "p50_ms": 0.1976,
+    "p95_ms": 0.1997,
+    "n": 60,
+    "pixeles_diferentes": 57289
+  },
+  "ISOPlano": {
+    "p50_ms": 0.0461,
+    "p95_ms": 0.0461,
+    "n": 60,
+    "pixeles_diferentes": 881506
+  },
+  "TERBase": {
+    "p50_ms": 0.0,
+    "p95_ms": 0.001,
+    "n": 60,
+    "pixeles_diferentes": 0
+  },
+  "TERPantalla": {
+    "p50_ms": 0.2335,
+    "p95_ms": 0.2355,
+    "n": 60,
+    "pixeles_diferentes": 131486
+  },
+  "TERPlano": {
+    "p50_ms": 0.0399,
+    "p95_ms": 0.041,
+    "n": 60,
+    "pixeles_diferentes": 739946
+  }
+}

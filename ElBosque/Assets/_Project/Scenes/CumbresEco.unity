@@ -81623,6 +81623,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 565977414}
   m_Mesh: {fileID: 8318583191264463597, guid: f13ab5719539a103a91286d1b4cec651, type: 3}
+--- !u!1001 &566640474
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 62019251, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_Name
+      value: Clima
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 62019252, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a9c0b3843aff498bac82e11c305be3cc, type: 3}
 --- !u!1 &566900345
 GameObject:
   m_ObjectHideFlags: 0
@@ -112250,6 +112307,138 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 776030720}
   m_Mesh: {fileID: 8318583191264463597, guid: f13ab5719539a103a91286d1b4cec651, type: 3}
+--- !u!1 &776645354
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 776645358}
+  - component: {fileID: 776645357}
+  - component: {fileID: 776645356}
+  - component: {fileID: 776645355}
+  m_Layer: 0
+  m_Name: Vida
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &776645355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776645354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb0aa8b6230d4cfd8d3ddb189089be42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Ambient.VidaAmbiental
+  dibujo: {fileID: 4800000, guid: ce5b9fde8aab4bb7b85b806a5e925034, type: 3}
+  habitats:
+  - especie: 11
+    horario: 0
+    centro: {x: 6.0004997, y: 6.75, z: 14.5697}
+    radio: 0.95
+    altura: 0.35
+    tamano: 0.43
+    cantidad: 3
+  - especie: 11
+    horario: 0
+    centro: {x: 27.4105, y: 8.98, z: 30.9019}
+    radio: 0.95
+    altura: 0.35
+    tamano: 0.43
+    cantidad: 3
+  - especie: 11
+    horario: 0
+    centro: {x: 6.5907, y: 8.8, z: 40.8994}
+    radio: 0.95
+    altura: 0.35
+    tamano: 0.43
+    cantidad: 3
+  dia: {fileID: 0}
+  gato: {fileID: 619619121}
+  farolPip: {fileID: 0}
+  bocanadasAnteriores: []
+  luciernagasDelSendero: []
+  hojasYPetalos: []
+--- !u!23 &776645356
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776645354}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &776645357
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776645354}
+  m_Mesh: {fileID: 0}
+--- !u!4 &776645358
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 776645354}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &777091276
 GameObject:
   m_ObjectHideFlags: 0
@@ -164882,6 +165071,51 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1146680913}
   m_Mesh: {fileID: -3687089401691972464, guid: 26b4b127fe0e8c630a31bc2efb4f5825, type: 3}
+--- !u!1 &1147084676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147084678}
+  - component: {fileID: 1147084677}
+  m_Layer: 0
+  m_Name: Reflejos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1147084677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147084676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2f42505cf84b8bbbda61cfbd104b93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.ReflectionSurface
+  intensity: 1
+--- !u!4 &1147084678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147084676}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1147982843
 GameObject:
   m_ObjectHideFlags: 0
@@ -321970,3 +322204,6 @@ SceneRoots:
   - {fileID: 619619120}
   - {fileID: 1012184505}
   - {fileID: 2062777202}
+  - {fileID: 776645358}
+  - {fileID: 566640474}
+  - {fileID: 1147084678}

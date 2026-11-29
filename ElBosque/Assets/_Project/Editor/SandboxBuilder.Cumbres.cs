@@ -120,6 +120,12 @@ namespace ElBosque.EditorTools
             CumbresEntorno(mundo,plano);
             CumbresMontarArte(mundo,plano,final,gato,modelos);
             Group(final ? "Estado con piezas" : "Estado de trazado", mundo);
+            if (final)
+            {
+                MontaReflejos(escena, "CumbresEco");
+                MontaVida(escena, "CumbresEco");
+                MontarClima(escena, "CumbresEco");
+            }
             AssetDatabase.SaveAssets();
             if (!EditorSceneManager.SaveScene(escena,CumbresEscena)) throw new IOException("No se pudo guardar "+CumbresEscena);
             if (final && !EditorBuildSettings.scenes.Any(item=>item.path==CumbresEscena))

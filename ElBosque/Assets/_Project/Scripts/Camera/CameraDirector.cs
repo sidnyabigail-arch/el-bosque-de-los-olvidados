@@ -121,6 +121,10 @@ namespace ElBosque.Cameras
             set => shakeScale = Mathf.Clamp01(value);
         }
         public InspectionPoint ActiveInspection => target == Mode.Ins && !transitioning ? inspection : null;
+        /// <summary>Encuadre aplicado en el último fotograma, foco incluido (sin la sacudida). Lo lee el desenfoque de maqueta.</summary>
+        public CameraPose AppliedPose => lastPose;
+        /// <summary>El gato al que sigue la cámara (el desenfoque de maqueta lo mantiene nítido).</summary>
+        public Transform Subject => motor != null ? motor.transform : null;
         /// <summary>Encuadre isométrico que propone el rig ahora (el del primer fotograma de juego al volver a ISO).</summary>
         public CameraPose IsoPose => iso.Pose;
         public CameraZone Zone => zone;

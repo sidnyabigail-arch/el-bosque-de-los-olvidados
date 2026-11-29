@@ -30,6 +30,7 @@ Shader "ElBosque/Cumbres/Río de deshielo"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Deep, _Pool, _Glint, _Chute, _White;
                 float _Current, _Torrent;
@@ -134,7 +135,8 @@ Shader "ElBosque/Cumbres/Río de deshielo"
                 #endif
                 Light sun=GetMainLight(shadowUV);
                 // La luz del cielo sigue iluminando el agua bajo ambos arcos.
-                water*=lerp(half3(.78,.85,.95),half3(1.03,1.025,1.03),sun.shadowAttenuation);
+                water*=lerp(ElBosqueTonoDeSombra(half3(.78,.85,.95)),half3(1.03,1.025,1.03),sun.shadowAttenuation*ElBosqueSombraDeNubes(v.world));
+                water = ReflejoBrillo(water, v.world, float3(0,1,0), sun, (1 - fall) * (1 - saturate(foam)));
                 return half4(MixFog(water,v.fog),1);
             }
             ENDHLSL

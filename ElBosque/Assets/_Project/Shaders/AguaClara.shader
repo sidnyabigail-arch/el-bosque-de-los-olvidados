@@ -60,7 +60,11 @@ Shader "ElBosque/AguaClara"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+
+            TEXTURE2D_X_FLOAT(_ElBosqueFondoLago);
+            float _ElBosqueUsaFondoLago;
 
             struct Attributes
             {
@@ -95,7 +99,9 @@ Shader "ElBosque/AguaClara"
             // Profundidad de lo que hay detrás del agua, en metros desde la cámara (vale en perspectiva y en ortográfica).
             float SceneEyeDepth(float2 uv)
             {
-                float raw = SampleSceneDepth(uv);
+                float raw = _ElBosqueUsaFondoLago > .5
+                    ? SAMPLE_TEXTURE2D_X_LOD(_ElBosqueFondoLago, sampler_PointClamp, UnityStereoTransformScreenSpaceTex(uv), 0).r
+                    : SampleSceneDepth(uv);
                 if (unity_OrthoParams.w > 0.5)
                 {
                     #if UNITY_REVERSED_Z
@@ -142,9 +148,9 @@ Shader "ElBosque/AguaClara"
                 albedo = lerp(albedo, lerp(_RippleColor.rgb, half3(1, 1, 1), 0.45), foam);
 
                 Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
-                half shadow = mainLight.shadowAttenuation;
+                half shadow = mainLight.shadowAttenuation * ElBosqueSombraDeNubes(input.positionWS);
                 half lit = smoothstep(-0.4h, 0.5h, abs(mainLight.direction.y)) * shadow;
-                half3 light = lerp(_ShadeColor.rgb, half3(1, 1, 1), lit) * mainLight.color + SampleSH(half3(0, 1, 0)) * 0.45h;
+                half3 light = lerp(ElBosqueTonoDeSombra(_ShadeColor.rgb), half3(1, 1, 1), lit) * mainLight.color + SampleSH(half3(0, 1, 0)) * 0.45h;
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
@@ -168,10 +174,42 @@ Shader "ElBosque/AguaClara"
 
                 light = lerp(half3(1, 1, 1), light, _LightAmount);
                 half3 color = albedo * light + sparkle * shadow * mainLight.color * 0.7h + glints * 1.6h;
+                color = ReflejoBrillo(color, input.positionWS, float3(0,1,0), mainLight, .62);
                 half alpha = saturate(lerp(_ShallowAlpha, 1.0h, saturate(depth / max(_Clarity, 0.05))) + crest * 0.25 + foam * 0.5 + sparkle
                     + dot(glints, half3(0.3h, 0.5h, 0.2h)) * 1.2h);
                 return half4(color, alpha);
             }
+            ENDHLSL
+        }
+        UsePass "ElBosque/Agua/DepthOnly"
+        UsePass "ElBosque/Agua/DepthNormals"
+
+        // URP omite la cola transparente en el previo. El pase geométrico del lago conserva el fondo
+        // y añade la superficie al mismo previo que reciben Bordes, la bruma y el desenfoque.
+        Pass
+        {
+            Name "Lámina del lago"
+            Tags { "LightMode"="ElBosqueLagoProfundidad" }
+            ZWrite On Blend Off
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex LagoVert
+            #pragma fragment LagoNormals
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #include "Luz/ReflejoLago.hlsl"
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "Lámina del lago (profundidad R32)"
+            Tags { "LightMode"="ElBosqueLagoProfundidadColor" }
+            ZWrite Off Blend Off
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex LagoVert
+            #pragma fragment LagoMrt
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #include "Luz/ReflejoLago.hlsl"
             ENDHLSL
         }
     }

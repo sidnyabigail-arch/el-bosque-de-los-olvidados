@@ -1,0 +1,12 @@
+iso_clima	iso-clima	unica	iso	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	2.7	clip 8 fotogramas cada 6 pasos de 1/30 s (1.40 s)
+ter_clima	ter-clima	unica	ter	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	5.3	clip 8 fotogramas cada 6 pasos de 1/30 s (1.40 s)
+iso_vida	iso-vida	unica	iso	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	8.0	clip 8 fotogramas cada 6 pasos de 1/30 s (1.40 s)
+ter_vida	ter-vida	unica	ter	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	10.6	clip 8 fotogramas cada 6 pasos de 1/30 s (1.40 s)
+iso_foto_base	iso-foto	unica	iso	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	11.8	
+iso_foto_sin_C	iso-foto	unica	iso	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	13.0	
+iso_foto_todo	iso-foto	unica	iso	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	14.2	
+ter_foto_base	ter-foto	unica	ter	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	15.4	
+ter_foto_sin_C	ter-foto	unica	ter	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	16.7	
+ter_foto_todo	ter-foto	unica	ter	-	-	-	0	0	-	-	-	1920x1080	5.59,3.82,37.29	17.9	
+ter_foto_abrigo	abrigo	unica	ter	-	-	-	0	0	-	-	-	1920x1080	29.58,4.00,32.71	19.1	
+ter_foto_pausa	pausa	unica	ter	-	-	-	0	0	-	-	-	1920x1080	29.58,4.00,32.71	19.3	

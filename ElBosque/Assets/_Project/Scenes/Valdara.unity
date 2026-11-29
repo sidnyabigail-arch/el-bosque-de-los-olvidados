@@ -696145,6 +696145,51 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 886701074}
   m_Mesh: {fileID: -1774123389095801895, guid: 4b0be38ca37e277ddb6ba2c194af0ebf, type: 3}
+--- !u!1 &886748131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 886748133}
+  - component: {fileID: 886748132}
+  m_Layer: 0
+  m_Name: Reflejos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &886748132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886748131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2f42505cf84b8bbbda61cfbd104b93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.ReflectionSurface
+  intensity: 1
+--- !u!4 &886748133
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886748131}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &886921147
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214876,6 +1214921,932 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1538132842}
   m_Mesh: {fileID: -3780899091355874907, guid: cef482fb582a7fc228b61c90783174c1, type: 3}
+--- !u!1 &1538239975
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1538239979}
+  - component: {fileID: 1538239978}
+  - component: {fileID: 1538239977}
+  - component: {fileID: 1538239976}
+  m_Layer: 0
+  m_Name: Vida
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1538239976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538239975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb0aa8b6230d4cfd8d3ddb189089be42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Ambient.VidaAmbiental
+  dibujo: {fileID: 4800000, guid: ce5b9fde8aab4bb7b85b806a5e925034, type: 3}
+  habitats:
+  - especie: 3
+    horario: 2
+    centro: {x: 5.1, y: 1.7, z: -8.9}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -7.3, y: 1.7, z: -7.3}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -8.9, y: 1.7, z: 5.2}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -3.2, y: 1.7, z: 9.8}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 4.4, y: 1.7, z: 9.3}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 10, y: 1.7, z: 2.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -20, y: 1.7, z: 1}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -11.6, y: 1.7, z: 14.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -25.6, y: 1.7, z: 25.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -16.1, y: 1.7, z: 36}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -14.4, y: 1.7, z: 44}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -22.6, y: 1.7, z: 50.5}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 7.6, y: 1.7, z: 49.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -3.5, y: 1.7, z: 55.7}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 12.9, y: 1.7, z: 13.4}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 23.2, y: 1.7, z: 33.4}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 26.6, y: 1.7, z: 41.4}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 15.8, y: 1.7, z: -0.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: 21.3, y: 1.7, z: -1.2}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -40.4, y: 1.7, z: 35.2}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -45.8, y: 1.7, z: 35.6}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 3
+    horario: 2
+    centro: {x: -7.4, y: 1.7, z: -42}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.063
+    cantidad: 4
+  - especie: 4
+    horario: 0
+    centro: {x: -28.3, y: 4.3, z: 6.25}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 4
+    centro: {x: 29.35, y: 3.68, z: 4.1}
+    radio: 0.035
+    altura: 0
+    tamano: 0.29
+    cantidad: 8
+  - especie: 3
+    horario: 3
+    centro: {x: 29.9, y: 1.05, z: 1.75}
+    radio: 0.14
+    altura: 0.18
+    tamano: 0.072
+    cantidad: 5
+  - especie: 4
+    horario: 0
+    centro: {x: -3.8400002, y: 7.32, z: 22.08}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 0
+    centro: {x: 3.8400002, y: 7.32, z: 22.08}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 0
+    centro: {x: -20.86, y: 4.9800005, z: 9.72}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 0
+    centro: {x: 15.94, y: 5.64, z: 29.1}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 0
+    centro: {x: 32.41, y: 5.5249996, z: 21.45}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 4
+    horario: 0
+    centro: {x: 32.45, y: 4.875, z: 35.17}
+    radio: 0.04
+    altura: 0
+    tamano: 0.37
+    cantidad: 9
+  - especie: 0
+    horario: 1
+    centro: {x: -33.9, y: 0.43, z: -8}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: -33.9, y: 0.35, z: -8}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: -30.2, y: 0.43, z: -8}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: -30.2, y: 0.35, z: -8}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: -9.09436, y: 0.43, z: 4.8355575}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: -9.09436, y: 0.35, z: 4.8355575}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 4.3529673, y: 0.43, z: -9.33497}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 4.3529673, y: 0.35, z: -9.33497}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 20.6, y: 0.43, z: 3.2}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 20.6, y: 0.35, z: 3.2}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 23, y: 0.43, z: 7.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 23, y: 0.35, z: 7.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 27.3, y: 0.43, z: 17}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 27.3, y: 0.35, z: 17}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 32, y: 0.43, z: -9.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 32, y: 0.35, z: -9.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 35.6, y: 0.43, z: -9.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 35.6, y: 0.35, z: -9.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: -4.3529673, y: 0.43, z: -9.33497}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: -4.3529673, y: 0.35, z: -9.33497}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 9.678834, y: 0.43, z: 3.5228074}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 9.678834, y: 0.35, z: 3.5228074}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 21.6, y: 0.43, z: -9.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 21.6, y: 0.35, z: -9.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 25.2, y: 0.43, z: -9.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 25.2, y: 0.35, z: -9.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 27.3, y: 0.43, z: 22}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 27.3, y: 0.35, z: 22}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 35.4, y: 0.43, z: 7.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 35.4, y: 0.35, z: 7.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 0
+    horario: 1
+    centro: {x: 37.4, y: 0.43, z: 0.6}
+    radio: 0.7
+    altura: 0.34
+    tamano: 0.117
+    cantidad: 3
+  - especie: 1
+    horario: 1
+    centro: {x: 37.4, y: 0.35, z: 0.6}
+    radio: 2.7
+    altura: 1.55
+    tamano: 0.043
+    cantidad: 11
+  - especie: 2
+    horario: 2
+    centro: {x: -41.09024, y: 0.060000002, z: 5.9889836}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -39.151375, y: 0.09572321, z: -4.985175}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -38.303246, y: 0.08908692, z: 15.521014}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -36.93731, y: 0.060000002, z: 11.373817}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -32.809532, y: 0.060000002, z: 20.30177}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -30.39322, y: 0.08296156, z: -23.979551}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -24.75837, y: 0.12157154, z: -24.207008}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -23.51059, y: 0.060000002, z: 39.872444}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -18.304392, y: 0.060000002, z: -27.146727}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -10.53186, y: 0.060000002, z: -29.289938}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -6.844036, y: 0.12600002, z: 40.914246}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 4.722737, y: 0.13144648, z: -29.706955}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 7.3968534, y: 0.060000002, z: -33.142864}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 10.3048525, y: 0.060000002, z: 42.688034}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 18.876844, y: 0.060000002, z: -34.729576}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 27.163408, y: 0.08133501, z: -38.524307}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 32.302452, y: 0.060000002, z: -41.260426}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 36.35234, y: 0.060000002, z: -43.17526}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 40.892006, y: 0.12600002, z: -46.625957}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -40.17714, y: 0.09575391, z: 9.606411}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -38.329193, y: 0.060000002, z: -8.691825}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -36.467712, y: 0.12600002, z: -16.040014}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -34.001038, y: 0.12600002, z: -18.59638}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -25.907263, y: 0.12600002, z: 36.03519}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -22.197168, y: 0.060000002, z: -25.93999}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -14.160548, y: 0.12600002, z: -30.043526}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: -10.004305, y: 0.06947529, z: 39.854965}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 2
+    horario: 2
+    centro: {x: 1.0843265, y: 0.060000002, z: -31.76809}
+    radio: 1.4
+    altura: 0.65
+    tamano: 0.085
+    cantidad: 7
+  - especie: 1
+    horario: 1
+    centro: {x: 15, y: 0.8, z: -124}
+    radio: 3.1
+    altura: 1.35
+    tamano: 0.049
+    cantidad: 16
+  - especie: 1
+    horario: 1
+    centro: {x: 12, y: 0.8, z: -89}
+    radio: 3.1
+    altura: 1.35
+    tamano: 0.049
+    cantidad: 16
+  - especie: 1
+    horario: 1
+    centro: {x: 8, y: 0.8, z: -36}
+    radio: 3.1
+    altura: 1.35
+    tamano: 0.049
+    cantidad: 16
+  dia: {fileID: 1697318274}
+  gato: {fileID: 1736479522}
+  farolPip: {fileID: 1911823984}
+  bocanadasAnteriores:
+  - {fileID: 774962319}
+  - {fileID: 2046979607}
+  - {fileID: 1235757901}
+  - {fileID: 864106398}
+  - {fileID: 422555055}
+  - {fileID: 464190720}
+  - {fileID: 383790115}
+  - {fileID: 1396609993}
+  - {fileID: 1114335920}
+  - {fileID: 989381498}
+  luciernagasDelSendero:
+  - {fileID: 275355959}
+  - {fileID: 911157442}
+  - {fileID: 1434157385}
+  - {fileID: 1612430176}
+  - {fileID: 1710780173}
+  - {fileID: 1810961630}
+  - {fileID: 1611316203}
+  - {fileID: 630464086}
+  - {fileID: 1670226250}
+  - {fileID: 1412168569}
+  hojasYPetalos:
+  - {fileID: 67420967}
+  - {fileID: 2093870307}
+  - {fileID: 115127648}
+  - {fileID: 984213717}
+  - {fileID: 45516408}
+  - {fileID: 378669748}
+  - {fileID: 1405778244}
+  - {fileID: 682159742}
+  - {fileID: 823508615}
+  - {fileID: 1970101059}
+  - {fileID: 1790156979}
+  - {fileID: 1061639893}
+  - {fileID: 322640326}
+  - {fileID: 750031429}
+  - {fileID: 714876136}
+  - {fileID: 151326046}
+  - {fileID: 1088282289}
+  - {fileID: 1260213960}
+  - {fileID: 12728120}
+  - {fileID: 320206154}
+  - {fileID: 1886337071}
+  - {fileID: 380359416}
+  - {fileID: 799495257}
+  - {fileID: 1900395260}
+  - {fileID: 572269238}
+  - {fileID: 1463793260}
+  - {fileID: 4063148}
+  - {fileID: 1806552287}
+  - {fileID: 2087812287}
+  - {fileID: 232332538}
+  - {fileID: 251718695}
+  - {fileID: 1602818191}
+  - {fileID: 1595110939}
+  - {fileID: 833526046}
+  - {fileID: 650408675}
+  - {fileID: 1469276394}
+  - {fileID: 1662028916}
+  - {fileID: 795862987}
+  - {fileID: 1799616166}
+  - {fileID: 529094106}
+  - {fileID: 1966225414}
+  - {fileID: 1467096573}
+  - {fileID: 969433839}
+  - {fileID: 989949488}
+  - {fileID: 1286410149}
+  - {fileID: 301356814}
+  - {fileID: 2108744674}
+  - {fileID: 1548247635}
+  - {fileID: 1922836485}
+  - {fileID: 1650875525}
+  - {fileID: 419896005}
+  - {fileID: 2137494432}
+  - {fileID: 1169220836}
+  - {fileID: 979450161}
+  - {fileID: 1739055943}
+  - {fileID: 900565599}
+  - {fileID: 1532661360}
+  - {fileID: 195663794}
+  - {fileID: 1178504902}
+  - {fileID: 1056410427}
+  - {fileID: 2113545976}
+  - {fileID: 765304218}
+  - {fileID: 2103765720}
+  - {fileID: 754228998}
+  - {fileID: 614854647}
+  - {fileID: 197631969}
+  - {fileID: 646150678}
+  - {fileID: 1159960946}
+  - {fileID: 1695806400}
+  - {fileID: 688485926}
+  - {fileID: 1246634741}
+  - {fileID: 2052959548}
+  - {fileID: 1063547521}
+  - {fileID: 1073703168}
+  - {fileID: 815399817}
+  - {fileID: 1635533725}
+  - {fileID: 1791266499}
+  - {fileID: 125342685}
+  - {fileID: 466061946}
+  - {fileID: 1155799823}
+  - {fileID: 267308719}
+  - {fileID: 398436122}
+  - {fileID: 1263554142}
+  - {fileID: 558253861}
+  - {fileID: 1013024627}
+  - {fileID: 1956919120}
+  - {fileID: 1086133474}
+  - {fileID: 1424243316}
+  - {fileID: 1682659947}
+  - {fileID: 946619939}
+  - {fileID: 1548450525}
+  - {fileID: 31663596}
+  - {fileID: 1717426356}
+  - {fileID: 2060863294}
+  - {fileID: 1902799646}
+  - {fileID: 274435059}
+  - {fileID: 1809630796}
+  - {fileID: 100302201}
+  - {fileID: 1965091940}
+  - {fileID: 1814850224}
+  - {fileID: 192800919}
+  - {fileID: 924728586}
+  - {fileID: 2009467475}
+  - {fileID: 2013781901}
+  - {fileID: 704224562}
+  - {fileID: 1019372716}
+  - {fileID: 1658860237}
+  - {fileID: 1316698471}
+  - {fileID: 416986431}
+  - {fileID: 211895644}
+  - {fileID: 1886248611}
+  - {fileID: 836185957}
+  - {fileID: 1211477004}
+  - {fileID: 312418298}
+  - {fileID: 1398385437}
+  - {fileID: 2132426891}
+  - {fileID: 406820992}
+  - {fileID: 833718852}
+  - {fileID: 881256155}
+  - {fileID: 1543127535}
+  - {fileID: 1061961545}
+  - {fileID: 1824264266}
+  - {fileID: 1571230751}
+  - {fileID: 1605303122}
+  - {fileID: 617162718}
+  - {fileID: 898450387}
+  - {fileID: 603911051}
+  - {fileID: 1410692907}
+  - {fileID: 146411382}
+  - {fileID: 2063375611}
+  - {fileID: 1367493100}
+  - {fileID: 1631330905}
+  - {fileID: 1880651230}
+  - {fileID: 394247438}
+  - {fileID: 812967717}
+  - {fileID: 2001951721}
+  - {fileID: 1918745559}
+--- !u!23 &1538239977
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538239975}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1538239978
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538239975}
+  m_Mesh: {fileID: 0}
+--- !u!4 &1538239979
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538239975}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1538259827
 GameObject:
   m_ObjectHideFlags: 0
@@ -1772597,3 +1773568,5 @@ SceneRoots:
   - {fileID: 289117206}
   - {fileID: 1697318272}
   - {fileID: 1389666964}
+  - {fileID: 886748133}
+  - {fileID: 1538239979}

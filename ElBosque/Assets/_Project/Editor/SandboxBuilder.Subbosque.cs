@@ -87,6 +87,11 @@ namespace ElBosque.EditorTools
             }
             SubAgruparObras(world);
             foreach(var light in Object.FindObjectsByType<Light>())light.GetUniversalAdditionalLightData();
+            if (finishedArt)
+            {
+                MontaReflejos(scene, "Subbosque");
+                MontaVida(scene, "Subbosque");
+            }
             EditorSceneManager.SaveScene(scene,SubScene);
             if (finishedArt && !EditorBuildSettings.scenes.Any(entry => entry.path == SubScene))
                 EditorBuildSettings.scenes = EditorBuildSettings.scenes.Concat(new[] {new EditorBuildSettingsScene(SubScene, true)}).ToArray();

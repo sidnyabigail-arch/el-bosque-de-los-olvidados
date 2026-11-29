@@ -1,0 +1,9 @@
+# Puntos de vista de CumbresEco.unity (región de Codex: solo se abre y se captura, nunca se guarda) para tools/luz.
+# Columnas: ver valdara.tsv. Estaciones de Art/CumbresEco/plano-datos.json (las de CumbresLayoutCheck, 2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+inicio	0.3	-14.41	0	0	-	inicio: el camino de entrada
+atril1	-0.97	-0.45	0	1.1	-	primer atril
+nudo_raices	2.92	8.02	0	1.75	-	nudo de raíces: vegetación
+atril2	1.12	16.59	0	3.1	-	segundo atril, terrazas
+puente_alto	5.59	37.29	90	3.8	-	inicio del puente alto: estructura y río
+puerta_nara	23.89	29.26	0	3.98	-	puerta del taller de Nara

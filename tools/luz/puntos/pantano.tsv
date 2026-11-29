@@ -1,0 +1,9 @@
+# Puntos de vista de PantanoOlvido.unity (región de Codex: solo se abre y se captura, nunca se guarda) para tools/luz.
+# Columnas: ver valdara.tsv. Agua a −0,34. Sitios de PantanoLayoutCheck (SandboxBuilder.PantanoPx, 2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+entrada	-6.07	-16.08	0	0	-	entrada del gato: el recorrido
+caseta_te	-5.94	-2.64	0	0	-	caseta del té: estructura
+taller	3.05	-8.8	0	0	-	taller y grúa
+pasarela	2.27	2.37	0	0	-	pasarela de observación del tocón: agua
+laboratorio	7.1	10.62	0	0.78	-	rellano del laboratorio
+coro	-4.55	23.55	0	0.89	-	mosaico del coro, al fondo

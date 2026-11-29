@@ -1,0 +1,9 @@
+# Puntos de vista de JardinUltimo.unity para tools/luz. Columnas: ver valdara.tsv. Cámara ISO con azimut 0 (mira al norte).
+# Sitios de JardinLayoutCheck (2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+arco_entrada	-1.65	-9.4	0	0	-	arco de entrada, el recorrido hacia la fuente
+fuente	0	-4.2	0	0	-	frente de la fuente: agua
+invernadero	-6	2.6	-90	0.3	-	escalera del invernadero: estructura
+terraza	2.6	12	0	0.6	-	centro de la terraza, la Guardiana al lado
+santuario	3.4	-8.3	90	0.22	-	santuario de los cristales
+mirador	10.2	5.7	0	0.22	-	mirador: setos y macizos

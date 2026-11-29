@@ -1,0 +1,22 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti/PCIe/SSE2",
+  "tamaño": [
+    96,
+    96
+  ],
+  "prueba": "Diagnóstico OpenGL externo. Pases de AguaClara frente a un muro y un fondo sumergido. Control algebraico independiente.",
+  "D32": {
+    "pixeles_de_lago": 4608,
+    "pixeles_esperados": 4608,
+    "errores_mascarilla": 0,
+    "max_error_profundidad": 5.960464477539063e-08,
+    "cambios_z_opaco": 0
+  },
+  "R32": {
+    "pixeles_de_lago": 4608,
+    "pixeles_esperados": 4608,
+    "errores_mascarilla": 0,
+    "max_error_profundidad": 0.0,
+    "cambios_z_opaco": 0
+  }
+}

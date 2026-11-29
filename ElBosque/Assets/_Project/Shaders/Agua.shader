@@ -66,6 +66,7 @@ Shader "ElBosque/Agua"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
 
             struct Attributes
             {
@@ -191,10 +192,10 @@ Shader "ElBosque/Agua"
 
                 float3 normal = normalize(input.normalWS);
                 Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
-                half shadow = mainLight.shadowAttenuation;
+                half shadow = mainLight.shadowAttenuation * ElBosqueSombraDeNubes(input.positionWS);
                 half lit = smoothstep(-0.4h, 0.5h, dot(normal, mainLight.direction)) * shadow;
                 half3 ambient = SampleSH(half3(0, 1, 0));
-                half3 light = lerp(_ShadeColor.rgb, half3(1, 1, 1), lit) * mainLight.color + ambient * 0.45h;
+                half3 light = lerp(ElBosqueTonoDeSombra(_ShadeColor.rgb), half3(1, 1, 1), lit) * mainLight.color + ambient * 0.45h;
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
@@ -214,6 +215,7 @@ Shader "ElBosque/Agua"
                 half fresnel = pow(1.0h - saturate(dot(normal, GetWorldSpaceNormalizeViewDir(input.positionWS))), 4.0h);
                 color = lerp(color, _SkyColor.rgb, fresnel * 0.5h);
                 color += sparkle * shadow * mainLight.color * 0.6h;
+                color = ReflejoBrillo(color, input.positionWS, normal, mainLight, 1 - saturate(input.flow.w));
                 color = MixFog(color, input.fog);
                 return half4(color, 1);
             }

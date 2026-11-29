@@ -1,0 +1,16 @@
+# Valdara: tarde, noche y amanecer con los valores de partida del frente V (tools/luz/volumetrica/prueba.sh).
+vol	intensity=1;density=0.025;baseHeight=0;heightFalloff=3.5;maxOpacity=0.45;sunStrength=1.2;sunTint=1,0.9,0.75;anisotropy=0.35;ambientStrength=0.5;ambientTint=1,1,1;ambientInShadow=0.45;noiseStrength=0.45;noiseSize=9;wind=0.24,0.18;localLightStrength=1;localLightDensity=0.04;localLightCore=0.35	Evening	0|-6|0	High
+espera	3
+foto	tarde_plaza.png	1
+vol	intensity=1;density=0.025;baseHeight=0;heightFalloff=3.5;maxOpacity=0.45;sunStrength=1.2;sunTint=1,0.9,0.75;anisotropy=0.35;ambientStrength=0.5;ambientTint=1,1,1;ambientInShadow=0.45;noiseStrength=0.45;noiseSize=9;wind=0.24,0.18;localLightStrength=1;localLightDensity=0.04;localLightCore=0.35	-	1.6|-65.4|0	-
+espera	3
+foto	tarde_sendero.png
+vol	intensity=1;density=0.035;baseHeight=0;heightFalloff=2.5;maxOpacity=0.5;sunStrength=0.8;sunTint=0.9,0.95,1;anisotropy=0.2;ambientStrength=0.35;ambientTint=1,1,1;ambientInShadow=0.6;noiseStrength=0.45;noiseSize=9;wind=0.24,0.18;localLightStrength=1.5;localLightDensity=0.06;localLightCore=0.3	Night	0|-6|0	-
+espera	3
+foto	noche_plaza.png
+vol	intensity=1;density=0.06;baseHeight=0;heightFalloff=1.3;maxOpacity=0.55;sunStrength=1.3;sunTint=1,0.85,0.85;anisotropy=0.4;ambientStrength=0.7;ambientTint=1,0.9,0.95;ambientInShadow=0.6;noiseStrength=0.6;noiseSize=7;wind=0.2,0.15;localLightStrength=1;localLightDensity=0.04;localLightCore=0.35	Dawn	-5|-33|0	-
+espera	3
+foto	amanecer_rio.png
+vol	intensity=1;density=0.025;baseHeight=0;heightFalloff=3.5;maxOpacity=0.45;sunStrength=1.2;sunTint=1,0.9,0.75;anisotropy=0.35;ambientStrength=0.5;ambientTint=1,1,1;ambientInShadow=0.45;noiseStrength=0.45;noiseSize=9;wind=0.24,0.18;localLightStrength=1;localLightDensity=0.04;localLightCore=0.35	Evening	0|-6|0	-
+espera	2
+mide	150

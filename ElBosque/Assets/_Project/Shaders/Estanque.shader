@@ -57,6 +57,7 @@ Shader "ElBosque/Estanque"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
 
             struct Attributes
             {
@@ -117,9 +118,9 @@ Shader "ElBosque/Estanque"
 
                 float3 normal = normalize(input.normalWS);
                 Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
-                half shadow = mainLight.shadowAttenuation;
+                half shadow = mainLight.shadowAttenuation * ElBosqueSombraDeNubes(input.positionWS);
                 half lit = lerp(smoothstep(-0.4h, 0.5h, abs(dot(normal, mainLight.direction))), 1.0h, _Fall) * shadow;
-                half3 light = lerp(_ShadeColor.rgb, half3(1, 1, 1), lit) * mainLight.color + SampleSH(half3(0, 1, 0)) * 0.45h;
+                half3 light = lerp(ElBosqueTonoDeSombra(_ShadeColor.rgb), half3(1, 1, 1), lit) * mainLight.color + SampleSH(half3(0, 1, 0)) * 0.45h;
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
@@ -134,6 +135,7 @@ Shader "ElBosque/Estanque"
 
                 light = lerp(half3(1, 1, 1), light, _LightAmount);
                 half3 color = albedo * light + sparkle * shadow * mainLight.color * 0.7h;
+                color = ReflejoBrillo(color, input.positionWS, normal, mainLight, 1 - _Fall);
                 return half4(color, 1);
             }
             ENDHLSL

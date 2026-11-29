@@ -26,6 +26,7 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Fondo, _Agua, _Luz, _Espuma;
                 float4 _Impacto;
@@ -170,8 +171,9 @@ Shader "ElBosque/Subbosque/Agua de los manantiales"
                 }
                 Light light=GetMainLight(i.shadowCoord);
                 half incidence=abs(dot(normalize(i.normal),light.direction));
-                half3 lit=SampleSH(half3(0,1,0)) + light.color*(.15h+.32h*incidence)*light.shadowAttenuation;
+                half3 lit=ElBosqueTonoDeSombra(SampleSH(half3(0,1,0))) + light.color*(.15h+.32h*incidence)*light.shadowAttenuation*ElBosqueSombraDeNubes(i.world);
                 color*=lerp(half3(1,1,1),clamp(lit,.40h,1.14h),_Modo>4.5?.18h:.49h);
+                color = ReflejoBrillo(color, i.world, normalize(i.normal), light, saturate(i.normal.y));
                 return half4(MixFog(color,i.fog),1);
             }
             ENDHLSL

@@ -31,6 +31,7 @@ Shader "ElBosque/Pantano/AguaPintada"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Luz/ReflejoComun.hlsl"
             TEXTURE2D(_BrushMap); SAMPLER(sampler_BrushMap);
             TEXTURE2D(_BanksMap); SAMPLER(sampler_BanksMap);
             CBUFFER_START(UnityPerMaterial)
@@ -66,10 +67,11 @@ Shader "ElBosque/Pantano/AguaPintada"
                 half reach = saturate((-p.y - 1.5) / 9.0);
                 ink *= lerp(half3(.89,.91,.94),half3(1.19,1.15,1.10),reach);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.world));
-                ink = lerp(ink, _ShadowInk.rgb, saturate(banks.r * .88 + (1 - sun.shadowAttenuation) * .52));
+                ink = lerp(ink, ElBosqueTonoDeSombra(_ShadowInk.rgb), saturate(banks.r * .88 + (1 - sun.shadowAttenuation * ElBosqueSombraDeNubes(i.world)) * .52));
                 ink = lerp(ink, _LampInk.rgb, banks.g * (.69 + .15 * wave));
                 half3 crest = half3(.35,.58,.61);
                 ink = lerp(ink, crest, banks.b * (.75 + .13 * wave));
+                ink = ReflejoBrillo(ink, i.world, float3(0,1,0), sun, .74);
                 return half4(MixFog(ink, i.fog), 1);
             }
             ENDHLSL

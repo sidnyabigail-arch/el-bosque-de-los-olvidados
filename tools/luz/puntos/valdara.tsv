@@ -1,0 +1,16 @@
+# Puntos de vista de Valdara.unity para tools/luz (album.sh, clip.sh, mide.sh). Columnas separadas por tabuladores:
+# nombre, x, z, giro (grados, el gato mira hacia allí; en TER la cámara va detrás), altura (y del suelo pedida; el gato
+# se deja sobre el suelo más cercano a esa altura, por un rayo; «auto» = el más alto), modo esperado (iso, ter o «-»
+# para no comprobarlo), nota. Quien adapte la región puede añadir los suyos al final; no cambiar los de arriba, que son
+# los de la línea base (Art/Luz/album/valdara/00-base).
+# Sitios sacados de P07SelfTest, ValdaraLayoutCheck, las zonas de cámara y la escena (2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+sendero_entrada	21.6	-141.4	0	0	ter	donde aparece el gato, bajo el arco de dos árboles; bosque del sendero
+claro_mojon	3.6	-46.6	130	0	ter	punto de control del combate; mira al claro del mojón (8,5, −50,6)
+puente_llegada	-5	-34	0	0	ter	orilla sur del puente A (roto al empezar), río y arco de la entrada
+plaza	0	-6	0	0	iso	borde sur de la plaza, el pozo delante (fuera de los disparadores de llegada)
+rio_puente_piedra	13.8	45.6	90	0	iso	lado oeste del puente de piedra D, río y loma
+molino_rueda	-3	37	30	0	iso	orilla sur frente a la rueda del molino (−1,9, 42,4)
+casa_pip_farol	25	-1.5	45	0	iso	delante de la casa de Pip, faroles en (21,3, −1,2) y (15,8, −0,6)
+biblioteca_arbol	-36.5	32	-60	0	iso	pasado el puente B, la biblioteca en su árbol al noroeste
+interior_cabana	-29.5	4.6	0	0	ter	dentro de la cabaña de Brumo (zona TER), mirando al fondo

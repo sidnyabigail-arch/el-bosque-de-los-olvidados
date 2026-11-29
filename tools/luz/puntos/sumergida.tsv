@@ -1,0 +1,9 @@
+# Puntos de vista de AldeaSumergida.unity para tools/luz. Columnas: ver valdara.tsv. Agua en y = 0; cámara ISO con azimut 0.
+# Sitios de SumergidaLayoutCheck (píxeles de la pintura pasados por SandboxBuilder.SPx, 2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+muelle	-3.64	-14.4	0	0.78	-	muelle de llegada
+embarcadero	2.09	-13.43	0	0.6	-	embarcadero junto a la barca: agua
+pasarela_baja	-0.51	-1.73	0	0.75	-	pasarela baja entre casas: el recorrido
+pasarela_alta	2.15	3.48	0	1.35	-	pasarela alta
+relojero	8.15	7.36	0	2	-	terraza del relojero: estructura
+huerto_refugio	-8.51	9.35	0	1.75	-	huerto del refugio: vegetación

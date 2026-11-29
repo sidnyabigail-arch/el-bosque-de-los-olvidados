@@ -1,0 +1,9 @@
+# Puntos de vista de Subbosque.unity (región de Codex: solo se abre y se captura, nunca se guarda) para tools/luz.
+# Columnas: ver valdara.tsv. Sitios de SubbosqueLayoutCheck (SandboxBuilder.SubPixel, 2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+mercado	-7.06	-15.21	0	0	-	mercado junto al pozo: el recorrido
+pilon	-2.36	-14.88	0	0	-	pilón: agua
+mosaico	0	0	0	1.4	-	mosaico de la calle media
+refugio	2.94	8.22	0	1.4	-	refugio oriental: estructura
+lector	8.66	-8.19	0	2.4	-	lector de los tres testimonios
+archivo	-6.85	11.84	0	2.7	-	archivo histórico

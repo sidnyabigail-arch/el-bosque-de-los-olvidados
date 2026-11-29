@@ -1,0 +1,1 @@
+Componentes vida=180 shader=ElBosque/Vida pintada errores=0

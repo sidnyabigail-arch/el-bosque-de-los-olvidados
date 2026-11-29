@@ -1,0 +1,8 @@
+# Puntos de vista de CorazonBlanco.unity para tools/luz. Columnas: ver valdara.tsv. Cámara ISO con azimut 0.
+# Sitios de CorazonLayoutCheck (píxeles de la pintura v2 pasados por SandboxBuilder.CPx; suelo de fuera a −0,40, 2026-11-28).
+nombre	x	z	giro	altura	modo	nota
+plaza_arco	-0.23	-20.7	0	-0.4	-	plaza del arco, sitio del gato pintado
+antepatio	-0.41	-12.89	0	-0.4	-	antepatio: el recorrido hacia la arena
+arena	0	-5	0	0	-	arena delante del sello, el árbol grande detrás
+campanario	-9.67	-11.62	0	-0.4	-	campanario de Nara: estructura
+refugio_este	6.38	-11.79	0	-0.4	-	delante del refugio del este
