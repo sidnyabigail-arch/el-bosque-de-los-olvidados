@@ -3,6 +3,7 @@ using ElBosque.Combat;
 using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
+using ElBosque.Mission;
 using ElBosque.Player;
 using ElBosque.Resonance;
 using UnityEngine;
@@ -53,6 +54,7 @@ namespace ElBosque.UI
         Label inspectionTitle;
         Label inspectionBody;
         Label inspectionCancelKey;
+        Label bookControls;
         VisualElement fade;
         VisualElement health;
         VisualElement hint;
@@ -64,12 +66,31 @@ namespace ElBosque.UI
         Label resonanceKey;
         InspectionPoint shownInspection;
         float toastUntil;
+        float promptVisibleAfter;
+        ObjectiveNotice objective;
+        EncounterController defensaNocturna, defensaDelCanal, defensaDelMojon;
+        Health raizDePractica;
+        MuescasDeSujecion[] muescas;
 
         public VisualElement Root { get; private set; }
 
         void OnEnable()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
+            foreach (var encuentro in FindObjectsByType<EncounterController>(FindObjectsInactive.Include))
+            {
+                if (encuentro.gameObject.scene != gameObject.scene) continue;
+                if (encuentro.EsDefensaNocturna) defensaNocturna = encuentro;
+                else if (encuentro.PersistentId == "valdara.molino.defensa") defensaDelCanal = encuentro;
+                else if (encuentro.PersistentId == ValdaraGuide.ClaroDelMojon)
+                {
+                    defensaDelMojon = encuentro;
+                    var raiz = encuentro.transform.parent.GetComponentInChildren<Breakable>(true);
+                    if (raiz) raizDePractica = raiz.GetComponent<Health>();
+                }
+            }
+            if (gameObject.scene.name == "Valdara" || gameObject.scene.name == GardenPassage.Garden)
+                objective = new ObjectiveNotice(Root.Q("hud"), interactor.transform, worldCamera);
             prompt = Root.Q("prompt");
             promptHold = Root.Q("promptHold");
             promptHoldFill = Root.Q("promptHoldFill");
@@ -89,6 +110,7 @@ namespace ElBosque.UI
             inspectionTitle = Root.Q<Label>("inspectionTitle");
             inspectionBody = Root.Q<Label>("inspectionBody");
             inspectionCancelKey = Root.Q<Label>("inspectionCancelKey");
+            bookControls = Root.Q<Label>("bookControls");
             fade = Root.Q("fade");
             health = Root.Q("health");
             hint = Root.Q("hint");
@@ -115,6 +137,13 @@ namespace ElBosque.UI
 
         void OnDisable()
         {
+            if (muescas != null)
+            {
+                foreach (var marca in muescas) marca.RemoveFromHierarchy();
+                muescas = null;
+            }
+            objective?.RemoveFromHierarchy();
+            objective = null;
             dialogue.Changed -= RefreshDialogue;
             input.DeviceChanged -= OnDeviceChanged;
             Inventory.Changed -= ShowInventoryChange;
@@ -123,9 +152,11 @@ namespace ElBosque.UI
 
         void LateUpdate()
         {
+            objective?.Tick(input.IsGameplay && !Cinematics.Playing, director);
             UpdatePrompt();
             UpdateInspection();
             UpdateHealth();
+            UpdateSujeciones();
             UpdateHint();
             UpdateResonance();
             fade.style.opacity = director.FadeAlpha;
@@ -139,7 +170,9 @@ namespace ElBosque.UI
         void UpdatePrompt()
         {
             IInteractable target = interactor.Current;
-            bool visible = target != null && !dialogue.IsRunning;
+            // Al salir de una charla otro plano puede tomar la cámara tras una breve transición.
+            if (Cutscene.AnyPlaying) promptVisibleAfter = Time.unscaledTime + .25f;
+            bool visible = target != null && input.IsGameplay && !dialogue.IsRunning && Time.unscaledTime >= promptVisibleAfter;
             prompt.EnableInClassList(Hidden, !visible);
             if (!visible) return;
 
@@ -147,18 +180,43 @@ namespace ElBosque.UI
             prompt.EnableInClassList("prompt--blocked", blocked);
             promptKey.text = input.InteractGlyph;
             promptText.text = target.Prompt;
-            promptReason.text = interactor.BlockedReason;
-            promptReason.EnableInClassList(Hidden, !blocked);
-
             bool showHold = target.HoldSeconds > 0f && !blocked;
+            promptReason.text = showHold ? "Mantén pulsado hasta llenar la barra." : interactor.BlockedReason;
+            promptReason.EnableInClassList(Hidden, !blocked && !showHold);
             promptHold.EnableInClassList(Hidden, !showHold);
             if (showHold) promptHoldFill.style.width = Length.Percent(interactor.HoldProgress * 100f);
 
             // Posición dinámica: el indicador flota sobre el objeto, no sobre el gato.
             Vector3 world = target.InteractionPoint + Vector3.up * promptHeight;
             Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(prompt.panel, world, worldCamera);
+            if (target is GardenFountainLoop && director.Target == CameraDirector.Mode.Iso)
+            {
+                // Deja a la vista el brocal, las flores y la losa mientras el jugador observa el ciclo.
+                var area = Root.contentRect;
+                position = new Vector2(area.width * .74f, area.height * .81f);
+            }
             prompt.style.left = position.x;
             prompt.style.top = position.y;
+        }
+
+        void UpdateSujeciones()
+        {
+            if (!defensaNocturna || defensaNocturna.PersistentId != "valdara.encuentro_noche") return;
+            bool visible = defensaNocturna.Current == EncounterController.State.Active && input.IsGameplay
+                && !director.CinematicActive && director.FadeAlpha <= .05f;
+            if (muescas == null)
+            {
+                if (!visible) return;
+                var defensas = defensaNocturna.Defensas;
+                var hud = Root.Q("hud");
+                muescas = new MuescasDeSujecion[defensas.Count];
+                for (int i = 0; i < defensas.Count; i++)
+                {
+                    muescas[i] = new MuescasDeSujecion(defensas[i], i + 1);
+                    hud.Insert(0, muescas[i]);
+                }
+            }
+            foreach (var marca in muescas) marca.Situar(worldCamera, visible);
         }
 
         void UpdateHealth()
@@ -188,10 +246,55 @@ namespace ElBosque.UI
                 hintKey.text = input.ConfirmGlyph;
                 return;
             }
+            if (MostrarAyudaDelMojon()) return;
+            bool enElCanal = defensaDelCanal && defensaDelCanal.Current == EncounterController.State.Active;
+            Corteza atacante = enElCanal && defensaDelCanal.Defensas.Count == 1 ? defensaDelCanal.Defensas[0]
+                : defensaNocturna ? defensaNocturna.AmenazaNocturna : null;
+            if (input.Context == InputContext.Combat && atacante && !atacante.IsDisarmed)
+            {
+                bool aviso = atacante.Current == Corteza.State.Windup;
+                bool expuesta = atacante.SelloExpuesto;
+                bool enAlcance = atacante.AlAlcanceDelZarpazo(interactor.transform.position);
+                if (atacante.MuestraPrimeraReplica)
+                {
+                    hint.RemoveFromClassList(Hidden);
+                    hintKey.text = input.AttackGlyph;
+                    hintText.text = "Golpea el sello desde el arco";
+                    return;
+                }
+                if (enElCanal && (atacante.Current == Corteza.State.Approach || expuesta && !enAlcance))
+                {
+                    hint.RemoveFromClassList(Hidden);
+                    hintKey.text = input.LastDevice == InputDeviceKind.Gamepad ? "L" : "WASD";
+                    hintText.text = expuesta ? "Acércate para golpear el sello" : "Acércate y espera el brillo del sello";
+                    return;
+                }
+                if (!enElCanal && defensaNocturna.PersistentId == "valdara.encuentro_noche" &&
+                    ((expuesta && !enAlcance) || atacante.Current == Corteza.State.Approach))
+                {
+                    hint.RemoveFromClassList(Hidden);
+                    hintKey.text = input.LastDevice == InputDeviceKind.Gamepad ? "L" : "WASD";
+                    hintText.text = expuesta ? "Entra en el arco junto al sello" : enAlcance ? "Rodéala hasta que se abra el sello" : "Acércate a la Corteza del rombo";
+                    return;
+                }
+                if (aviso || expuesta)
+                {
+                    bool puedeInterrumpir = aviso && pulse.CooldownRemaining <= 0f
+                        && atacante.ResonanceDistance(pulse.transform.position + Vector3.up * .5f) <= pulse.Radius;
+                    hint.RemoveFromClassList(Hidden);
+                    hintKey.text = expuesta ? input.AttackGlyph : puedeInterrumpir ? input.ResonateGlyph : input.DodgeGlyph;
+                    hintText.text = expuesta ? "Golpea el sello expuesto" : puedeInterrumpir ? "Interrumpe el sello" : "Esquiva las grietas";
+                    return;
+                }
+            }
             TutorialHint active = dialogue.IsRunning || director.ActiveInspection != null ? null : TutorialHint.At(interactor.transform.position + Vector3.up * 0.4f);
+            bool practicaDelMojon = active && defensaDelMojon && active.Kind == TutorialHint.Action.Attack
+                && active.transform.parent == defensaDelMojon.transform.parent;
+            if (practicaDelMojon && (defensaDelMojon.Current == EncounterController.State.Completed
+                || (raizDePractica && !raizDePractica.IsAlive))) active = null;
             hint.EnableInClassList(Hidden, active == null);
             if (active == null) return;
-            hintText.text = active.Text;
+            hintText.text = practicaDelMojon ? "Practica con la raíz junto al camino" : active.Text;
             hintKey.text = active.Kind == TutorialHint.Action.Attack ? input.AttackGlyph
                 : active.Kind == TutorialHint.Action.Dodge ? input.DodgeGlyph
                 : active.Kind == TutorialHint.Action.Resonate ? input.ResonateGlyph
@@ -200,12 +303,61 @@ namespace ElBosque.UI
                 : input.InteractGlyph;
         }
 
+        bool MostrarAyudaDelMojon()
+        {
+            if (!defensaDelMojon) return false;
+            var estado = defensaDelMojon.Current;
+            if (estado == EncounterController.State.Idle || estado == EncounterController.State.Completed) return false;
+
+            // La indicación del combate tiene prioridad sobre los volúmenes de práctica y esquiva.
+            if (estado != EncounterController.State.Active || input.Context != InputContext.Combat
+                || !playerHealth.IsAlive || defensaDelMojon.Defensas.Count != 1)
+            {
+                hint.AddToClassList(Hidden);
+                return true;
+            }
+            var corteza = defensaDelMojon.Defensas[0];
+            if (!corteza || corteza.Emerging || !corteza.Health.IsAlive)
+            {
+                hint.AddToClassList(Hidden);
+                return true;
+            }
+            hint.RemoveFromClassList(Hidden);
+            if (corteza.Current == Corteza.State.Windup || corteza.Current == Corteza.State.Strike)
+            {
+                hintKey.text = input.DodgeGlyph;
+                hintText.text = "Esquiva las raíces del suelo";
+            }
+            else if ((corteza.Current != Corteza.State.Approach && !corteza.SelloExpuesto)
+                || corteza.Health.ProtectionRemaining > 0f)
+            {
+                hint.AddToClassList(Hidden);
+            }
+            else if (corteza.AlAlcanceDelZarpazo(interactor.transform.position))
+            {
+                hintKey.text = input.AttackGlyph;
+                hintText.text = "Golpea a la Corteza";
+            }
+            else
+            {
+                hintKey.text = input.LastDevice == InputDeviceKind.Gamepad ? "L" : "WASD";
+                hintText.text = "Acércate a la Corteza";
+            }
+            return true;
+        }
+
         void UpdateInspection()
         {
             InspectionPoint active = director.ActiveInspection;
+            BookReading book = director.Reading;
+            var witness = active as WitnessInspection;
+            bool onObject = book || witness;
+            bookControls.EnableInClassList(Hidden, !onObject || input.IsPaused);
+            if (onObject && !input.IsPaused) bookControls.text = witness ? witness.Controls(input) : book.Controls(input);
             if (active == shownInspection) return;
             shownInspection = active;
-            inspectionPanel.EnableInClassList(Hidden, active == null);
+            toast.style.visibility = onObject ? new StyleEnum<Visibility>(Visibility.Hidden) : StyleKeyword.Null;
+            inspectionPanel.EnableInClassList(Hidden, active == null || onObject);
             if (active == null) return;
             inspectionTitle.text = active.Title;
             inspectionBody.text = active.Body;

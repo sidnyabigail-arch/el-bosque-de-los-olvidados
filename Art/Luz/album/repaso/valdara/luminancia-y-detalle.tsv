@@ -1,0 +1,13 @@
+punto	zona	ROI_en_480x270_x0_y0_x1_y1	fase	mediana_Y_sRGB	gradiente_contraste_medio
+claro_mojon	hierba en sombra	379,166,416,194	antes	0.0252	0.00337
+claro_mojon	hierba en sombra	379,166,416,194	despues	0.0743	0.00603
+claro_mojon	centro del camino	254,224,312,256	antes	0.1631	0.00465
+claro_mojon	centro del camino	254,224,312,256	despues	0.2356	0.00591
+molino_rueda	rueda	117,15,164,62	antes	0.0900	0.01389
+molino_rueda	rueda	117,15,164,62	despues	0.2467	0.03172
+molino_rueda	agua junto a rueda	131,90,161,109	antes	0.2488	0.01085
+molino_rueda	agua junto a rueda	131,90,161,109	despues	0.2961	0.01598
+plaza	bosque frontal	80,238,210,263	antes	0.0729	0.00214
+plaza	bosque frontal	80,238,210,263	despues	0.0718	0.00338
+casa_pip_farol	bosque frontal	275,226,360,259	antes	0.0567	0.00193
+casa_pip_farol	bosque frontal	275,226,360,259	despues	0.0552	0.00322

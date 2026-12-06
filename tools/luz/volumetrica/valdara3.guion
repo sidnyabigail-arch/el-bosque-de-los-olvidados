@@ -1,0 +1,13 @@
+# Tercera toma: TER (sendero en perspectiva e interior de la cabaña de Brumo) y coste.
+vol	intensity=1;density=0.012;baseHeight=0;heightFalloff=3.5;maxOpacity=0.3;sunStrength=1.6;sunTint=1,0.88,0.7;anisotropy=0.4;ambientStrength=0.25;ambientTint=1,1,1;ambientInShadow=0.3;noiseStrength=0.5;noiseSize=9;wind=0.24,0.18;localLightStrength=1;localLightDensity=0.04;localLightCore=0.35	Evening	1.6|-65.4|0	High
+espera	3
+foto	tarde_sendero_ter.png	1
+vol	intensity=1	-	-29.5|5.5|0|0.05	-
+espera	4
+foto	tarde_ter_cabana.png	1
+vol	intensity=1	-	0|-6|0	-
+espera	3
+mide	40
+vol	intensity=1	-	1.6|-65.4|0	-
+espera	3
+mide	40

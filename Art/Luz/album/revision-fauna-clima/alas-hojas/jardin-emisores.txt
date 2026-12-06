@@ -1,0 +1,21 @@
+Escena JardinUltimo
+Malla de ambiente modelada: 42152 vértices, 65516 triángulos
+Shader ElBosque/Ambiente/Alas del jardín compatible: sí
+Pétalos | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje
+Hojas que caen | 2 mallas | PigmentoFollaje

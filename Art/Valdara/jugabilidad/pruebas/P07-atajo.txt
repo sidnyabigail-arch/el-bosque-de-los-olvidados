@@ -1,0 +1,31 @@
+P07 Valdara (atajo) OK
+OK    Con el puente A roto no se cruza (z = -32.4)
+OK    Se recogen las dos tablas junto al río
+OK    Se repara el puente A con su corto (antes: «Reparar puente», Ter, Exploration; corto visto)
+OK    Reparado, se cruza el puente A y el arco a pie (z = -21.3, y = 0.02)
+OK    Por el puente B se llega de frente a los escalones de la biblioteca (-42.3, 37.0)
+OK    Tarde preparada: cinta registrada y atajo elegido
+OK    Dormir arranca el corto de los tres golpes
+OK    Despertar devuelve el control en TER
+OK    En la cabaña se duerme y empieza la noche (Night)
+OK    Se despierta dentro de la cabaña (refugio)
+OK    En el porche de Pip (TER) se ofrece la cerradura: «Examinar cerradura»
+OK    La cerradura se mira en INS
+OK    Tras el diálogo empieza el combate (Fight)
+OK    El combate de la noche es en ISO delante del porche
+OK    La casa entera (con su ala) se convierte en explanada y Pip desaparece
+OK    Al volver a la cabaña amanece y se aplica el arraigo
+OK    En la explanada hay una marca investigable: «Examinar marca»
+OK    La pasarela protegida sigue abierta
+OK    Por la pasarela C se llega al patio del molino (z = 46.2)
+OK    Por el puente D y la ribera se llega a la puerta del molino (-14.4, 47.4)
+OK    Antes de restaurar, la rueda gira con el canal seco
+OK    Desde el patio se puede examinar la rueda: «Examinar la rueda»
+OK    Examinarla deja una anotación en el cuaderno
+OK    Dentro del vestíbulo la cámara pasa a TER (x = -10.8)
+OK    Al salir al patio vuelve ISO
+OK    Restaurado: el agua corre por el canal, cae sobre la rueda y esta gira sin raíces
+OK    La compuerta de la toma se abre
+OK    El guardado anota el plano de Valdara (valdara-v7-capitulo1)
+OK    Se carga una partida guardada con el plano anterior
+OK    Reaparece en el punto seguro de su progreso (Punto seguro 10), no en el agua (-18.5, 50.0)

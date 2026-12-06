@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Registro_NotaPropia
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: elegir
+    lines:
+    - speaker: "T\xFA"
+      text: "\xBFQu\xE9 quiero dejar escrito de mi propia mano?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices:
+    - text: Vi la puerta de la casa de Pip dibujarse en el aire.
+      target: nota_casa
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "Cont\xE9 dos puntadas en la cinta de Pip."
+      target: nota_cinta
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "Guardar el l\xE1piz por ahora."
+      target: 
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nota_casa
+    lines:
+    - speaker: "T\xFA"
+      text: "\xABVi la puerta de la casa de Pip dibujarse en el aire\xBB."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: lapiz
+    setFlag: ceremonia_nota_casa
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nota_cinta
+    lines:
+    - speaker: "T\xFA"
+      text: "\xABCont\xE9 dos puntadas en la cinta de Pip\xBB."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: lapiz
+    setFlag: ceremonia_nota_cinta
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: lapiz
+    lines:
+    - speaker: "T\xFA"
+      text: "Al margen escribo d\xF3nde dejo el l\xE1piz: junto a la campanilla."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: Lira
+      text: "Ya tiene tu letra. Acerca la pata al soporte de cera bajo la caja de
+        testigos. A\xFAn podr\xE1s pensarlo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

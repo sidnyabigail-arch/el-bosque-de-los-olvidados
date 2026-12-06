@@ -11,11 +11,11 @@ using UnityEngine.Playables;
 namespace ElBosque.EditorTools
 {
     /// <summary>
-    /// Importa los personajes de la aldea modelados en Blender (Art/Personajes: Mora, Brumo y Pip, más el carrete suelto)
+    /// Importa los personajes de la aldea modelados en Blender (Art/Personajes: Mora, Brumo, Pip, Elio, Lira, Timo, Nara y Alma, más el carrete suelto)
     /// y les hace su controlador. A diferencia del gato van como Generic: sus clips son suyos (no se prestan) y así el
     /// Animator reproduce exactamente las poses de Blender, sin los límites de músculo del Humanoid, que recortarían el
     /// giro de muñeca de Martillar o la postura de las dos manos en el carrete. Los objetos colgados de huesos (mazo y
-    /// lápiz de Brumo, carrete y cinta de Pip) quedan como GameObjects bajo su hueso: sin optimizar la jerarquía.
+    /// lápiz de Brumo, carrete y cinta de Pip, bastón de Nara) quedan como GameObjects bajo su hueso: sin optimizar la jerarquía.
     /// Los clips se nombran y se ponen en bucle con CharacterImport.ConfigureClips.
     /// El controlador tiene un estado por clip y ninguna transición: los elige NpcAnimator con fundidos. «Paso» acelera
     /// Caminar y Llevar con la velocidad real. Si hay «Llevar» (Pip) añade la capa «Brazos»: los brazos de Llevar quietos
@@ -32,8 +32,8 @@ namespace ElBosque.EditorTools
     /// </summary>
     public static class NpcImport
     {
-        /// <summary>Los que se importan si su FBX está en Art/Models; Elio, cuando llegue su modelo.</summary>
-        static readonly string[] Known = { "Mora", "Brumo", "Pip", "Corteza", "Elio" };
+        /// <summary>Los que se importan si su FBX está en Art/Models.</summary>
+        static readonly string[] Known = { "Mora", "Brumo", "Pip", "Corteza", "Elio", "Lira", "Timo", "Nara", "Alma" };
         public static string[] Characters => Known.Where(HasModel).ToArray();
         public static bool HasModel(string character) => AssetImporter.GetAtPath(ModelPath(character)) is ModelImporter;
         const string ModelFolder = "Assets/_Project/Art/Models";
@@ -96,6 +96,17 @@ namespace ElBosque.EditorTools
             bool missing = Clips(ModelPath(character)).Any(c => AssetDatabase.LoadAssetAtPath<AnimationClip>(ClipPath(character, c.name)) == null);
             if (missing) BuildClips(character);
             if (missing || AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(character)) == null) BuildController(character);
+        }
+
+        /// <summary>Al sustituir una malla o sus animaciones, actualiza también las copias de los clips que usa el juego.</summary>
+        public static void RefreshCharacter(string character)
+        {
+            if (!HasModel(character)) throw new System.InvalidOperationException("No se encuentra el modelo de " + character);
+            measured.Clear();
+            Configure(character);
+            BuildClips(character);
+            BuildController(character);
+            AssetDatabase.SaveAssets();
         }
 
         public static void EnsureReelImported()

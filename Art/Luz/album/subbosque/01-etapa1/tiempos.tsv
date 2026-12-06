@@ -1,0 +1,7 @@
+archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
+mercado_unica	mercado	unica	iso	6.31	6.94	7.30	150	0	3993	1189875	52	1920x1080	-7.06,0.02,-15.21	4.2	
+pilon_unica	pilon	unica	iso	6.54	7.18	7.69	150	0	4180	1192914	53	1920x1080	-2.36,0.02,-14.88	8.4	
+mosaico_unica	mosaico	unica	iso	7.64	8.66	11.43	150	2	6015	1405399	67	1920x1080	0.00,1.42,0.00	12.8	
+refugio_unica	refugio	unica	iso	8.07	10.54	20.66	150	2	6435	1430222	66	1920x1080	2.94,1.42,8.22	17.3	
+lector_unica	lector	unica	iso	6.31	6.87	7.15	150	2	3821	945839	57	1920x1080	8.66,2.42,-8.19	21.5	
+archivo_unica	archivo	unica	iso	7.77	8.50	8.93	150	2	5777	1161713	62	1920x1080	-6.47,2.72,12.10	25.9	

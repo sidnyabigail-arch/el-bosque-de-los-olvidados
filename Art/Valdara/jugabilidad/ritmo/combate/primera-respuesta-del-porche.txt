@@ -1,0 +1,10 @@
+OK Mismo texto durante toda la respuesta, sin aviso simultáneo. Caso 0.
+OK Relevo al terminar la respuesta natural, 2.502 s.
+OK Desplazamiento horizontal de la primera mientras ofrecía el sello: 0.000 m.
+OK Recuperación posterior de la segunda 1.207 s, prevista 1.20 s.
+OK El botón del mando interrumpe el primer ataque.
+OK Un zarpazo real reduce las muescas en la réplica posterior al pulso.
+OK Mismo texto durante toda la respuesta, sin aviso simultáneo. Caso 1.
+OK Relevo al terminar la respuesta iniciada por pulso, 2.106 s.
+OK Aturdimiento físico del pulso antes de pasar a recuperación: 0.805 s.
+OK Recuperación posterior de la segunda 1.207 s, prevista 1.20 s.

@@ -7,8 +7,8 @@ namespace ElBosque.Rendering
 {
     /// <summary>
     /// Luz volumétrica (frente V del plan «Luz viva», docs/PLAN-LUZ-VIVA.md): bruma con altura que recoge la luz
-    /// del sol con su sombra (haces entre copas y casas), la luz del cielo y un halo de las luces puntuales
-    /// cercanas (faroles). La pinta <see cref="VolumetricLightFeature"/> antes del posprocesado.
+    /// del sol con su sombra (haces entre copas y casas), la luz del cielo y un halo de las luces locales
+    /// cercanas (faroles y ventanas). La pinta <see cref="VolumetricLightFeature"/> antes del posprocesado.
     ///
     /// Con <see cref="intensity"/> a 0 (el valor por defecto) el pase ni siquiera se encola: una escena que no lo
     /// pida se ve exactamente igual que sin la feature.
@@ -42,6 +42,23 @@ namespace ElBosque.Rendering
         [Tooltip("Tope de lo que la bruma puede tapar (1 - transmitancia). Mantiene legible lo jugable con niebla espesa.")]
         [DisplayInfo(name = "Opacidad máxima")]
         public ClampedFloatParameter maxOpacity = new ClampedFloatParameter(0.5f, 0f, 1f);
+
+        [Header("Bruma baja (río, hondonadas)")]
+        [Tooltip("Densidad (extinción por metro) de una segunda capa, fina y pegada al suelo, que se calcula sin pasos (sin ruido). 0 = no hay. 0,3–1 = niebla de cauce.")]
+        [DisplayInfo(name = "Bruma baja: densidad")]
+        public MinFloatParameter groundFogDensity = new MinFloatParameter(0f, 0f);
+
+        [Tooltip("Altura del mundo (m) donde la bruma baja es más densa: la lámina de agua o el fondo de la hondonada.")]
+        [DisplayInfo(name = "Bruma baja: altura (m)")]
+        public FloatParameter groundFogHeight = new FloatParameter(0f);
+
+        [Tooltip("Metros por encima de esa altura en que la bruma baja cae a 1/e (37 %). Corta = solo dentro del cauce.")]
+        [DisplayInfo(name = "Bruma baja: caída (m)")]
+        public MinFloatParameter groundFogFalloff = new MinFloatParameter(0.3f, 0.05f);
+
+        [Tooltip("Difunde la luz del cielo en la bruma baja del río y suaviza las sombras que atraviesan la corriente.")]
+        [DisplayInfo(name = "Bruma baja: iluminación difusa")]
+        public BoolParameter groundFogDiffuse = new BoolParameter(false);
 
         [Header("Sol (haces)")]
         [Tooltip("Cuánta luz del sol (la luz principal, con su sombra) recoge la bruma.")]
@@ -83,7 +100,7 @@ namespace ElBosque.Rendering
         public Vector2Parameter wind = new Vector2Parameter(new Vector2(0.24f, 0.18f));
 
         [Header("Luces locales (halos)")]
-        [Tooltip("Fuerza del halo de las luces puntuales (faroles) en la bruma. Se calcula sin pasos: sin ruido.")]
+        [Tooltip("Fuerza del halo de las luces locales en la bruma. Se calcula sin pasos: sin ruido.")]
         [DisplayInfo(name = "Fuerza de los halos")]
         public MinFloatParameter localLightStrength = new MinFloatParameter(1f, 0f);
 
@@ -94,6 +111,10 @@ namespace ElBosque.Rendering
         [Tooltip("Radio del núcleo del halo (m): más grande = halo más suave y menos puntual.")]
         [DisplayInfo(name = "Núcleo del halo (m)")]
         public MinFloatParameter localLightCore = new MinFloatParameter(0.35f, 0.05f);
+
+        [Tooltip("Radio máximo del halo en metros, independiente del alcance de la luz sobre las superficies. 0 conserva el alcance de la luz.")]
+        [DisplayInfo(name = "Alcance máximo del halo (m)")]
+        public MinFloatParameter localLightRange = new MinFloatParameter(0f, 0f);
 
         public bool IsActive() => intensity.value > 0f;
     }

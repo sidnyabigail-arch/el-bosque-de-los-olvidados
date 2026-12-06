@@ -17,7 +17,13 @@ namespace ElBosque.UI
     public class EndCardView : MonoBehaviour
     {
         const string Hidden = "hidden";
-        const string SeenEvent = "fin/visto";
+        string SeenEvent => endFlag switch
+        {
+            "protagonista_registrado" => "fin/registro_visto",
+            "refugio_entregado" => "fin/refugio_visto",
+            "biblioteca_concluida" => "fin/biblioteca_vista",
+            _ => "fin/visto"
+        };
 
         [SerializeField] PlayerInputReader input;
         [SerializeField] string endFlag = "fin_vista_previa";
@@ -43,7 +49,8 @@ namespace ElBosque.UI
         {
             if (!IsOpen)
             {
-                if (GameState.HasFlag(endFlag) && !GameState.IsConsumed(SeenEvent) && input.IsGameplay) Open();
+                if (GameState.HasFlag(endFlag) && !GameState.IsConsumed(SeenEvent) && input.IsGameplay
+                    && !Cutscene.AnyPlaying && !Cinematics.Playing) Open();
                 return;
             }
             if (input.ConfirmPressedThisFrame || input.CancelPressedThisFrame) Close();
@@ -59,7 +66,15 @@ namespace ElBosque.UI
             if (chosen != null) Add($"Protegiste el {chosen.Label} y resistió la noche.");
             if (GameState.HasFlag(ribbonFlag)) Add("La cinta de Pip conservó su firma en la caja de testigos: nadie pudo borrarla.");
             Add("Pip y Elio siguen vivos, en un refugio al este. El molino recuerda el camino.");
-            Add("Nara sigue sin aparecer. La torre de campanas espera.");
+            if (endFlag == "protagonista_registrado")
+            {
+                panel.Q<Label>(className: "inspection__title").text = "Tu cuaderno está enlazado";
+                Add("Mora, Brumo y Lira reconocieron la casa de Pip. Su contorno volvió un instante al solar.");
+                Add("Tu anotación quedó enlazada con la caja y la campanilla. Puedes volver a leerla en el atril. Lira tiene otra hoja para comparar con tu carta.");
+            }
+            else Add(endFlag == "refugio_entregado" ? "La ficha guardada con Lira demuestra que llegaron víveres al refugio de mantenimiento. Mora ha visto la prueba." : endFlag == "biblioteca_concluida"
+                ? "Con Lira encontraste el nombre de Elio, el sector este y la torre de campanas en el registro anterior."
+                : "Nara sigue sin aparecer. La torre de campanas espera.");
             time.text = $"Tiempo jugado: {RouteProgress.Format(RouteProgress.PlaySeconds)}";
             confirmKey.text = input.ConfirmGlyph;
             panel.RemoveFromClassList(Hidden);

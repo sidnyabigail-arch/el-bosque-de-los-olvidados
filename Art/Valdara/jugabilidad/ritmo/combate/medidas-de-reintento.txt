@@ -1,0 +1,7 @@
+OK Derrota y reintento nocturno en el mismo control exterior, encuentro=Active salud=3
+OK Retirada voluntaria con huellas y objetivo al empedrado
+OK Pulso real, arco y glifo de zarpazo dentro de su alcance
+OK contacto-neutro distancia al iniciar=0.610 m, golpes=0→1, HP objetivo=5→4, inició=True, golpe 1=True, activo=True, todavía aturdida=True, stick recibido=True, dot activo=1.000, estado final=golpe recuperación
+OK direccion-opuesta distancia al iniciar=0.610 m, golpes=1→2, HP objetivo=5→5, inició=True, golpe 1=True, activo=True, todavía aturdida=True, stick recibido=True, dot activo=1.000, estado final=golpe recuperación
+OK Borde del arco abierto y zarpazo habilitado a 0.950 m de la superficie
+OK borde-neutro distancia al iniciar=0.950 m, golpes=2→3, HP objetivo=5→4, inició=True, golpe 1=True, activo=True, todavía aturdida=True, stick recibido=True, dot activo=1.000, estado final=golpe recuperación

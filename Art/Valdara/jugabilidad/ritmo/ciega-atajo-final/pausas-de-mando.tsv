@@ -1,0 +1,14 @@
+tramo	primer JPEG con PAUSA desde Nueva partida (s)	primer JPEG sin PAUSA (s)	entre primeras muestras (s)	último JPEG sin el menú antes de la pausa (s)	último JPEG con el menú antes del cierre (s)	orden de apertura	orden de cierre	JPEG de origen
+S06	1824.153	1832.594	8.441	1823.758	1832.054	tap Start	tap B	p-01840353
+S06	1833.808	1842.605	8.797	1833.506	1842.298	tap Start	tap B	p-01850008
+S06	1844.429	1851.084	6.655	1844.123	1850.797	tap Start	tap Start	p-01860629
+S06	1853.222	1861.422	8.200	1852.917	1861.122	tap Start	tap Start	p-01869422
+S06	1863.852	1873.564	9.712	1863.550	1873.258	tap Start	tap Start	p-01880052
+S06	1875.404	1882.381	6.977	1875.097	1882.079	tap Start	tap Start	p-01891604
+S08	2288.652	2294.731	6.079	2288.350	2294.426	tap Start	tap B	p-02304852
+S08	2296.251	2301.723	5.472	2295.945	2301.418	tap Start	tap B	p-02312451
+S08	2304.154	2309.923	5.769	2303.853	2309.618	tap Start	tap B	p-02320354
+S08	2314.169	2318.730	4.561	2313.866	2318.428	tap Start	tap B	p-02330369
+S08	2321.158	2329.050	7.892	2320.857	2328.749	tap Start	tap B	p-02337358
+S08	2332.381	2339.662	7.281	2332.080	2339.361	tap Start	tap B	p-02348581
+S08	2342.067	2348.154	6.087	2341.781	2347.848	tap Start	tap B	t-02358267

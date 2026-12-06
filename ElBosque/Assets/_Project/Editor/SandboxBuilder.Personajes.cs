@@ -180,6 +180,34 @@ namespace ElBosque.EditorTools
             Set(animation, "heldAlwaysVisible", p => p.boolValue = character == "Pip");
         }
 
+        [MenuItem("El Bosque/Sandbox/Mostrar a Nara junto a la entrada")]
+        public static void AplicarNaraSandbox()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ScenePath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Sandbox en edición.");
+            var world = scene.GetRootGameObjects().Single(g => g.name == "Mundo").transform;
+            if (PrepararNaraSandbox(world, Object.FindAnyObjectByType<DialogueRunner>()))
+                EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        static bool PrepararNaraSandbox(Transform world, DialogueRunner runner)
+        {
+            const string puesto = "Nara (muestra del reparto)";
+            if (world.Find(puesto) != null) return false;
+            var actor = Group(puesto, world);
+            actor.localPosition = new Vector3(-2.35f, 0f, -6.35f);
+            actor.localRotation = Quaternion.Euler(0f, 145f, 0f);
+            NpcModel(actor, "Nara");
+            var saludo = Dialogue("Nara_Sandbox", Node("inicio", lines: new[]
+            {
+                Line("", "Qué piedra tan lisa. Mi bastón resbala si lo apoyo justo aquí.", "Senalar")
+            }));
+            AddTalker(actor, "Nara", saludo, runner);
+            AnimateNpc(actor, "Nara", runner);
+            return true;
+        }
+
         /// <summary>
         /// Versión dibujada de un material del FBX, propia de cada personaje («Mora Pelaje» en Materials/Personajes), con el
         /// mismo sombreado que Mat. En su propia carpeta: no comparte ni pisa los de las figuras de primitivas («Mora pelaje»
@@ -194,7 +222,8 @@ namespace ElBosque.EditorTools
             color = PixelArt.Recolor(name, color);
             if (!AssetDatabase.IsValidFolder(NpcMaterialFolder)) AssetDatabase.CreateFolder(Root + "/Materials", "Personajes");
             string path = $"{NpcMaterialFolder}/{name}.mat";
-            Shader shader = Shader.Find("ElBosque/Dibujo");
+            bool atlasNara = character == "Nara" && source.name == "NaraTripo";
+            Shader shader = Shader.Find(atlasNara ? "ElBosque/DibujoPersonaje" : "ElBosque/Dibujo");
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
             {
@@ -205,10 +234,22 @@ namespace ElBosque.EditorTools
             {
                 material.shader = shader;
             }
-            material.SetColor("_BaseColor", color);
-            material.SetColor("_EmissionColor", emissive ? color * 1.5f : Color.black);
-            PixelArt.ApplyTexture(material, name, color);
-            Viento.Configure(material, name);
+            if (atlasNara)
+            {
+                const string atlasPath = Root + "/Art/Textures/Personajes/NaraTripo.png";
+                var atlas = AssetDatabase.LoadAssetAtPath<Texture2D>(atlasPath);
+                if (atlas == null)
+                    throw new System.InvalidOperationException($"Falta el atlas de Nara en {atlasPath}.");
+                material.SetTexture("_BaseMap", atlas);
+                material.SetColor("_BaseColor", Color.white);
+            }
+            else
+            {
+                material.SetColor("_BaseColor", color);
+                material.SetColor("_EmissionColor", emissive ? color * 1.5f : Color.black);
+                PixelArt.ApplyTexture(material, name, color);
+                Viento.Configure(material, name);
+            }
             EditorUtility.SetDirty(material);
             return material;
         }

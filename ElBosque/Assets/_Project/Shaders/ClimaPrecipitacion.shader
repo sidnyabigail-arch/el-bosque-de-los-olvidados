@@ -27,7 +27,7 @@ Shader "ElBosque/Clima/Precipitación regional"
             TEXTURE2D(_Carta);
             SAMPLER(sampler_Carta);
             struct Semilla { float3 azar : POSITION; float2 esquina : TEXCOORD0; float4 mezcla : COLOR; };
-            struct Trazo { float4 posicion : SV_POSITION; float2 uv : TEXCOORD0; half4 tinte : TEXCOORD1; };
+            struct Trazo { float4 posicion : SV_POSITION; float2 uv : TEXCOORD0; half4 tinte : TEXCOORD1; half copo : TEXCOORD2; };
             float Altura(float2 sitio)
             {
                 float2 uv = (sitio - _Rectangulo.xy) * _Rectangulo.zw;
@@ -74,10 +74,19 @@ Shader "ElBosque/Clima/Precipitación regional"
                 float opacidad;
                 if (nieve)
                 {
-                    float cara = .68 + .32 * sin(t * 2 + v.mezcla.b * 32);
-                    radio = lerp(.015, .046, v.mezcla.b) * float2(cara, 1);
-                    color = lerp(half3(.69,.77,.83), half3(1.17,1.18,1.12), v.mezcla.b);
-                    opacidad = .76;
+                    float fase = v.azar.y * 38.7;
+                    float giro = fase + t * lerp(.54,1.65,v.mezcla.r) * _Ajuste.z;
+                    float inclina = fase * .53 + t * (.65 + 1.38*v.mezcla.b) * _Ajuste.z + .33*sin(t*1.24+fase);
+                    float sg,cg,si,ci; sincos(giro,sg,cg); sincos(inclina,si,ci);
+                    derecha = float3(cg,0,sg); arriba = float3(-sg*ci,si,cg*ci);
+                    float agregada=step(.84,v.mezcla.b);
+                    float tamano=lerp(.026,.069,v.mezcla.r) + agregada*.020;
+                    radio=float2(tamano,tamano*(.85+.17*v.azar.x));
+                    centro.xz+=float2(sin(giro*1.4),cos(giro*1.24))*(.085+.10*v.mezcla.r)*_Ajuste.z;
+                    centro.y+=.10*sin(giro*2.1)*_Ajuste.z;
+                    color=lerp(half3(.65,.76,.87),half3(1.02,1.04,1.02),.28+.68*abs(si));
+                    opacidad=lerp(.64,.87,v.mezcla.b);
+                    o.copo = 1.0 + floor(v.mezcla.b * 3.999);
                 }
                 else if (v.mezcla.b < .21)
                 {
@@ -126,8 +135,44 @@ Shader "ElBosque/Clima/Precipitación regional"
                 o.tinte = half4(color,opacidad);
                 return o;
             }
+            float Placa(float2 p,float r,float borde)
+            {
+                float d=max(abs(p.x),dot(abs(p),float2(.5,.866)));
+                return 1-smoothstep(r-borde,r+borde,d);
+            }
+            float Rama(float2 p, float borde)
+            {
+                // Plegado a un sector de sesenta grados: nervio central, dos ramas y un núcleo hexagonal.
+                float angulo=atan2(p.y,p.x);
+                float a=abs(frac(angulo*0.95492966+.5)-.5)*1.04719755;
+                float2 q=length(p)*float2(cos(a),sin(a));
+                float brazo=1-smoothstep(.060-borde,.060+borde,q.y+max(0.,q.x-.84)*1.8);
+                float ramita=abs(q.y - (q.x-.43)*.67);
+                float ramita2=abs(q.y - (q.x-.63)*.71);
+                float ramas=(1-smoothstep(.037-borde,.037+borde,min(ramita,ramita2)))*smoothstep(.40,.47,q.x)*(1-smoothstep(.73,.84,q.x));
+                return max(Placa(p,.19,borde),max(brazo,ramas));
+            }
             half4 Frag(Trazo i) : SV_Target
             {
+                if(i.copo>.5)
+                {
+                    float2 p=i.uv;
+                    float borde=clamp(max(fwidth(p.x),fwidth(p.y))*.46,.012,.26);
+                    float cobertura, luz;
+                    if(i.copo<1.5){
+                        cobertura=Placa(p,.72,borde); luz=.77+.19*Placa(p,.54,borde)+.09*step(0,p.y+.52*p.x);
+                    } else if(i.copo<3.5){
+                        cobertura=Rama(p,borde); luz=.88+.14*Placa(p,.25,borde);
+                    } else {
+                        float2 a=(p+float2(.18,-.03))*1.35;
+                        float2 b=(p-float2(.27,.16))*1.93;
+                        float2 girado=float2(.87*b.x-.49*b.y,.49*b.x+.87*b.y);
+                        float ramificado=Rama(a,borde), segundo=Rama(girado,borde);
+                        cobertura=max(ramificado,segundo*.86);
+                        luz=.80+.13*ramificado+.10*segundo+.05*Placa(girado,.30,borde);
+                    }
+                    return half4(i.tinte.rgb*luz,cobertura*i.tinte.a);
+                }
                 float d = dot(i.uv,i.uv);
                 half alfa = (1.0h - smoothstep(.16h, 1.0h, d)) * i.tinte.a;
                 return half4(i.tinte.rgb, alfa);

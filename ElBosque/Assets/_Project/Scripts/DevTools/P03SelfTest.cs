@@ -206,6 +206,11 @@ namespace ElBosque.DevTools
                     yield return HoldState(new GamepadState { rightStick = Vector2.right }, 0.8f);
                     if (Mathf.Abs(director.InspectionYaw - diary.YawLimit) > 0.5f) problem = $"mirada INS sin límite ({director.InspectionYaw:0.0}°)";
                 }
+                if (read)
+                {
+                    yield return WaitFor(() => director.Reading && director.Reading.Settled, 2f);
+                    yield return Press(GamepadButton.DpadRight);
+                }
                 yield return Wait(read ? 1.4f : 0.1f);
                 if (i == 0 && diary.WasRead) problem ??= "cancelar antes de leer consumió la lectura";
 
@@ -234,7 +239,8 @@ namespace ElBosque.DevTools
             float fromEyes = DistanceFromEyes();
             if (Mathf.Abs(fromEyes - diary.LeanDistance) > 0.01f) return $"la cámara no sale de los ojos del gato ({fromEyes:0.00} m; inclinación {diary.LeanDistance:0.00} m)";
             var root = FindAnyObjectByType<HudView>().Root;
-            if (root.Q("inspection").ClassListContains("hidden")) return "no se muestra el texto legible";
+            if (!director.Reading || !root.Q("inspection").ClassListContains("hidden")
+                || root.Q("bookControls").ClassListContains("hidden")) return "el diario no muestra los folios en primera persona";
             return null;
         }
 

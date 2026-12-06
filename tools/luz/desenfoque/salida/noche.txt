@@ -1,0 +1,4 @@
+== noche 2026-11-29 03:27:30
+foco 40.00 gato 40.03 nitido 36.43..43.63 pesos (1.00, 0.00, 0.00) director True
+tira: /home/usuario/Projects/Game/Art/Luz/desenfoque/noche_faroles.jpg (sin, con, con brillos 1.5)
+consola:      30 "message":"UnityException: TagToID is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead. Called from MonoBehaviour 'IsoOccluder' on game 

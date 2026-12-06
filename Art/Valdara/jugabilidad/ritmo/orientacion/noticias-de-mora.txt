@@ -1,0 +1,4 @@
+OK Mora anuncia el tema diurno con el gato cerca · disponible=Ready, hay tema=True, anuncia=True, visible=Flex
+OK Las noticias opcionales de Mora dejan paso a los golpes del este · disponible=Ready, hay tema=True, anuncia=False, visible=None
+OK Al amanecer vuelven a anunciarse sus noticias · disponible=Ready, hay tema=True, anuncia=True, visible=Flex
+OK Sigue siendo posible hablar voluntariamente con Mora de noche · disponible=Hidden, hay tema=False, anuncia=False, visible=None

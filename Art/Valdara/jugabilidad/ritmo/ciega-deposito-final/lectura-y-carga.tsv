@@ -1,0 +1,6 @@
+parte	desde Nueva partida (s)	hasta Nueva partida (s)	duración (s)	criterio
+Respuesta a Nueva partida	0.000	0.718	0.718	Hasta la primera viñeta que se puede identificar.
+Viñetas y cartelas	0.718	119.880	119.162	25 entradas físicas entre la primera viñeta y el título. Incluye lectura, movimiento del encuadre y esperas de la persona.
+Salida del cómic e inicio de la escena	119.880	122.641	2.761	Desde el primer JPEG de título que sustituye a la última viñeta hasta el primer JPEG del sendero. Incluye la transición visual.
+Entrada de la cámara	122.641	123.262	0.621	Desde el primer JPEG del mundo hasta el primer encuadre jugable del gato.
+Total de apertura	0.000	123.262	123.262	Incluido íntegro en S00.

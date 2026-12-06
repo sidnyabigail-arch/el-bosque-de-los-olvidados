@@ -24,6 +24,8 @@ namespace ElBosque.Dialogue
         public string id;
         public List<DialogueLine> lines = new List<DialogueLine>();
         public List<DialogueChoice> choices = new List<DialogueChoice>();
+        [Tooltip("En cada visita comienza por la primera respuesta disponible, aunque el jugador ya la haya elegido.")]
+        public bool focusFirstChoice;
         [Tooltip("Nodo siguiente si no hay preguntas. Vacío = fin.")]
         public string next;
         [Tooltip("Marca de GameState que se activa al entrar (avance de misión).")]
@@ -45,6 +47,10 @@ namespace ElBosque.Dialogue
         public bool aimGesture;
         [Tooltip("Sitio de la escena al que señala, en coordenadas de mundo.")]
         public Vector3 gestureTarget;
+        [Tooltip("Desplazamiento desde el objeto señalado hasta la cámara del plano de detalle. Cero conserva el plano de conversación.")]
+        public Vector3 detailCameraOffset;
+        [Tooltip("Si el jugador ya recogió el objeto, conserva el plano de quien habla.")]
+        public string hideDetailAfter;
     }
 
     [Serializable]
@@ -55,5 +61,11 @@ namespace ElBosque.Dialogue
         public string target;
         [Tooltip("Solo aparece si esta marca de GameState está activa.")]
         public string requiresFlag;
+        public string alsoRequiresFlag;
+        public string hiddenAfter;
+
+        public bool Available => (string.IsNullOrEmpty(requiresFlag) || ElBosque.Core.GameState.Reached(requiresFlag))
+            && (string.IsNullOrEmpty(alsoRequiresFlag) || ElBosque.Core.GameState.Reached(alsoRequiresFlag))
+            && (string.IsNullOrEmpty(hiddenAfter) || !ElBosque.Core.GameState.Reached(hiddenAfter));
     }
 }

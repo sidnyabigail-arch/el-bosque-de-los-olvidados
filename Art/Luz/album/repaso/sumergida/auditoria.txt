@@ -1,0 +1,29 @@
+Auditoría de «sumergida» (AldeaSumergida.unity)
+  ✓ recortes de detalle                51                     (mínimo: 25)  · uno por pieza importante, ampliado ×3
+  ✓ rejillas numeradas (100 y 50 px)   6                      (mínimo: 2)  · pintura.sh <región> rejillas
+  ✓ piezas sin cmp_                    0 de 77                (mínimo: 0)
+  ✓ familias de variantes iguales      0                      (mínimo: 0)  · una variante es otra forma
+  ✓ piezas grandes comparadas en su sitio 24                     (mínimo: 10)  · pieza_en_pintura.sh: recorte | en su sitio | superpuesta
+  ✓ plano                              28 KB                  (mínimo: 12 KB)  · Art/AldeaSumergida/PLANO-SUMERGIDA.md
+  ✓ piezas que el plano nombra         77 de 77               (mínimo: 80 %)  · catálogo: recorte, medidas, rasgos, tope
+  ✓ líneas de los kits de Blender     11561                  (mínimo: 3000)  · Art/scripts/sumergida_*.py
+  ✓ cubos, cilindros y cápsulas       3                      (mínimo: ≤ 8)  · 2 cubos, 1 cilindros, 0 cápsulas
+  ✓ píxeles magenta                   0.000 %                (mínimo: ≤ 0,02 %)  · material sin traducir
+  ✗ gris medio frente a la pintura     -63.6 %                (mínimo: ± 5 %)
+  ✗ contraste frente a la pintura      -29.0 %                (mínimo: ± 15 %)
+  ✗ distancia del color medio          102.3                  (mínimo: ≤ 12)  · en 0–255
+  ✓ zonas comparadas guardadas         5                      (mínimo: 4)  · zonas.sh y copia en vistas/escena/zona_<nombre>.jpg
+  estructura:
+  ✓ FBX sin integrar                   0                      (mínimo: 0)  · las cifras miden los FBX de Unity (ElBosque/Assets/_Project/Art/Models/Sumergida)
+  ✓ piezas rectas con el giro en la malla 0 de 32 (0 %)          (mínimo: ≤ 20 %)  · paredes a más de 5° de los ejes de su pieza: girada para la vista de la pintura
+  ✗ edificios con paredes fuera de escuadra 1                      (mínimo: 0)  · paredes que no forman 90°: cizallados o trapecios para imitar la perspectiva
+        Casa_Relojero                  29 % de la pared a 41° de la escuadra  (Sumergida_Hitos.fbx)
+    ! edificios de menos de 1,5 m de fondo (arcos, portones, muros o fachadas sin cuerpo): mira en la vuelta que tengan dorso: Compuerta_Porton 2.0×0.4
+  ✓ mallas fundidas                    0                      (mínimo: 0)  · generadas con ≥ 8000 vértices o ≥ 25 m de huella que no son REGION_TERRENO
+    · piezas de FBX colocadas: 575 (68 distintas) · mallas generadas por código: 5 (5 distintas)
+    · mallas generadas con el pivote a más de 3 m de su geometría: 5 de 5 (5 con el objeto en el origen)
+    · objetos con colisión y sin nada que se vea (ni ellos ni sus hijos): 198
+  ✓ vuelta a pie                       38 de 38 piezas        (mínimo: todas las piezas ≥ 2,5 m)  · 13 hojas en Art/AldeaSumergida/vistas/vuelta; 16 vistas sin sitio limpio (_tapada)
+    · la escena se guardó después de la última vuelta: si cambió algo que se ve, repítela
+
+4 cifras por debajo del listón.

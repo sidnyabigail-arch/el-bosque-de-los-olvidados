@@ -21,7 +21,10 @@ MonoBehaviour:
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: 
     giveItem: {fileID: 0}
@@ -29,24 +32,42 @@ MonoBehaviour:
   - id: menu
     lines: []
     choices:
+    - text: "Ayer aqu\xED viv\xEDan Pip y Elio."
+      target: explanada
+      requiresFlag: valdara.marca_explanada
+      alsoRequiresFlag: amanecer
+      hiddenAfter: 
     - text: Quiero proteger un lugar.
       target: arraigo
-      requiresFlag: 
+      requiresFlag: prueba_cinta_preservada
+      alsoRequiresFlag: 
+      hiddenAfter: ancla/activada
     - text: "\xBFConoces a Nara?"
       target: nara
       requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
     - text: "\xBFResisti\xF3 lo que proteg\xED?"
       target: atajo
       requiresFlag: ancla/eleccion/valdara.ancla_atajo
+      alsoRequiresFlag: amanecer
+      hiddenAfter: 
     - text: "\xBFResisti\xF3 lo que proteg\xED?"
       target: deposito
       requiresFlag: ancla/eleccion/valdara.ancla_deposito
-    - text: "Ayer aqu\xED viv\xEDan Pip y Elio."
-      target: explanada
+      alsoRequiresFlag: amanecer
+      hiddenAfter: 
+    - text: "\xBFQu\xE9 pas\xF3 con la casa de Pip?"
+      target: buscar_marca
       requiresFlag: amanecer
+      alsoRequiresFlag: 
+      hiddenAfter: valdara.marca_explanada
     - text: "Nada m\xE1s, gracias."
       target: 
       requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
     next: 
     setFlag: 
     giveItem: {fileID: 0}
@@ -54,27 +75,34 @@ MonoBehaviour:
   - id: arraigo
     lines:
     - speaker: 
-      text: "Este soporte puede sostener uno de dos lugares esta noche: la pasarela
-        del molino o el dep\xF3sito."
+      text: El fragmento cabe en la ranura de bronce junto al pozo. Solo alcanza
+        para proteger un lugar.
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "La pasarela es el paso corto al molino; sin ella hay que dar la vuelta
-        por el puente de piedra. En el dep\xF3sito guardo provisiones para las expediciones."
+      text: Al norte, la pasarela de la izquierda acorta el viaje al molino. A la
+        derecha, junto al puente de piedra, guardo cuerda y provisiones.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "Yo uso los dos, as\xED que cuenta conmigo para confirmarlo. Antes de
-        elegir, lee su ficha testigo."
+      text: "Uso los dos lugares. Dej\xE9 las fichas firmadas en el soporte del pozo.
+        All\xED eliges."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: mora_vinculo
-    giveItem: {fileID: 11400000, guid: 4bfebdf9e24f08bb2a15e3c08afe2bc6, type: 2}
+    giveItem: {fileID: 0}
     giveAmount: 1
   - id: nara
     lines:
@@ -84,7 +112,10 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: pista_lira
     giveItem: {fileID: 0}
@@ -97,7 +128,10 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: 
     giveItem: {fileID: 0}
@@ -105,31 +139,62 @@ MonoBehaviour:
   - id: deposito
     lines:
     - speaker: 
-      text: "El dep\xF3sito aguant\xF3. Hay un lote de provisiones esper\xE1ndote
-        dentro: \xFAsalo bien."
+      text: "El dep\xF3sito aguant\xF3. Lleva sus provisiones y la cuerda con gancho.
+        Con ella podr\xE1s apartar las ra\xEDces al volver del molino."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: buscar_marca
+    lines:
+    - speaker: 
+      text: "Al este de la plaza hay una marca en el suelo. M\xEDrala y la compararemos
+        con mi mapa."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: 28.5, y: 0, z: 3.5}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
     setFlag: 
     giveItem: {fileID: 0}
     giveAmount: 1
   - id: explanada
     lines:
     - speaker: "T\xFA"
-      text: "Ayer, al este de la plaza, hab\xEDa una casa."
+      text: "Ayer estaban aqu\xED."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "Yo no lo recuerdo. Pero en mi mapa hay una marca que no s\xE9 de qui\xE9n
-        es."
+      text: Yo no lo recuerdo. Pero esta marca la hice yo.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Pasa el puesto de rayas, al oeste del pozo. Brumo guarda el registro
+        en su caba\xF1a. Ens\xE9\xF1ale la cinta para comprobar la firma."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -27.45, y: 0, z: 2.9}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
-    next: menu
-    setFlag: 
+    focusFirstChoice: 0
+    next: 
+    setFlag: mora_explanada
     giveItem: {fileID: 0}
     giveAmount: 1

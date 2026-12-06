@@ -1,0 +1,8 @@
+Unity no está disponible: COMPILA (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+Unity no está disponible: Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed. (Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed.).
+10:33:50   panel: Juego en la vista existente
+Resolución de Play: 939x135
+10:34:07   panel: Panel original restituido
+10:34:08   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+10:34:09   escenas: igual
+Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

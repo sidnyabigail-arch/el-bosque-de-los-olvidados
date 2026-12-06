@@ -195,15 +195,13 @@ namespace ElBosque.EditorTools
         /// <summary>Agua del lago: turquesa clara por arriba y honda entre las casas, medida en la pintura.</summary>
         static Material SumergidaWaterMaterial() => SumergidaSpecialMaterial("Agua clara del lago", "ElBosque/AguaClara", m =>
         {
-            // Medido en la pintura: agua abierta (45, 128, 132), honda o en sombra (30, 100, 112) y crestas
-            // (60, 175, 188); aquí van divididos por la luz del sol de la escena, que es cálida.
-            // (Subidos un punto tras medir la captura: con el fondo oscuro debajo y el contraste del posprocesado, el agua
-            // abierta salía en (32, 88, 95).)
-            m.SetColor("_BaseColor", new Color(0.19f, 0.56f, 0.63f));
-            m.SetColor("_DeepColor", new Color(0.08f, 0.35f, 0.45f));
-            m.SetColor("_RippleColor", new Color(0.21f, 0.645f, 0.77f));
+            // El agua abierta de la pintura tiene matiz 182°. Estos tonos compensan la luz de la escena
+            // y su gradación; el shader conserva los reflejos, las crestas y la transparencia junto al muelle.
+            m.SetColor("_BaseColor", new Color(0.359f, 0.666f, 0.674f));
+            m.SetColor("_DeepColor", new Color(0.259f, 0.430f, 0.483f));
+            m.SetColor("_RippleColor", new Color(0.323f, 0.722f, 0.765f));
             // Pinceladas claras del agua abierta: (42, 168, 184) en la pintura.
-            m.SetColor("_SkyColor", new Color(0.26f, 0.72f, 0.82f));
+            m.SetColor("_SkyColor", new Color(0.354f, 0.801f, 0.835f));
             m.SetFloat("_Speed", 0.4f);
             m.SetFloat("_Scale", 1f);
             // Deja ver lo hundido hasta 1,6 m de fondo, como la pintura.

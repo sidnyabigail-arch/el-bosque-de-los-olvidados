@@ -32,7 +32,7 @@ namespace ElBosque.Mission
             [Tooltip("Marca que se activa al llegar al final del tramo.")]
             public string arrivedFlag;
             [Tooltip("Guía (con «guideKey»): en estos puntos (índices) se para, se vuelve hacia el gato y lo llama, y sigue cuando "
-                + "el gato se acerca o pasa «guideWait».")]
+                + "el gato se acerca. Pip también sigue si el gato se adelanta hacia Brumo.")]
             public int[] waitAt = new int[0];
         }
 
@@ -56,7 +56,7 @@ namespace ElBosque.Mission
         [SerializeField] string guideKey;
         [Tooltip("Sigue cuando el gato está a menos de esto.")]
         [SerializeField] float guideRadius = 4f;
-        [Tooltip("Lo que espera como mucho en cada punto: después sigue solo, así nunca se queda bloqueado si el gato se va.")]
+        [Tooltip("Espera máxima para recorridos sin reagrupamiento. En el camino de Pip decide la posición del gato.")]
         [SerializeField] float guideWait = 12f;
         [Tooltip("Lo que dura su gesto de llamar al pararse (habla).")]
         [SerializeField] float callSeconds = 1.3f;
@@ -119,6 +119,11 @@ namespace ElBosque.Mission
             int done = -1;
             for (int i = 0; i < legs.Length; i++)
                 if (AnyReached(legs[i])) done = i;
+            // El carrete dispara la salida hacia Brumo. Al cargar antes de la llegada real,
+            // se retoma el paseo desde la plaza; «pip_en_cabana» distingue una llegada ya guardada.
+            if (done >= 0 && GuiaDePip && legs[done].arrivedFlag == LlegadaDePip
+                && !GameState.Reached(LlegadaDePip) && !GameState.Reached("brumo_conocido"))
+                done--;
             for (int i = 0; i <= done; i++)
             {
                 if (legs[i].dropAt >= 0) Drop(instant: true);
@@ -185,6 +190,8 @@ namespace ElBosque.Mission
             if (!walking) Arrive();
         }
 
+        const string LlegadaDePip = "pip_en_cabana";
+        bool GuiaDePip => guideKey == "pip_guia_cabana" && GameState.Reached(guideKey);
         bool Guiding => !string.IsNullOrEmpty(guideKey) && GameState.Reached(guideKey);
 
         void Walk()
@@ -236,9 +243,27 @@ namespace ElBosque.Mission
             transform.position = feet + Vector3.up * (Mathf.Abs(Mathf.Sin(hopTime * Mathf.PI)) * hop);
         }
 
+        // Un atajo del jugador vale igual que seguir al guía: se le puede adelantar en
+        // cualquiera de los puntos que restan del camino, incluido el porche de Brumo.
+        bool GatoPorDelante(Vector3 gato)
+        {
+            float radio2 = guideRadius * guideRadius;
+            for (int i = current; i < legs.Length; i++)
+            {
+                var tramo = legs[i];
+                for (int j = i == current ? point : 0; j < tramo.points.Length; j++)
+                {
+                    Vector3 delta = gato - tramo.points[j];
+                    if (delta.x * delta.x + delta.z * delta.z <= radio2) return true;
+                }
+                if (tramo.arrivedFlag == LlegadaDePip) break;
+            }
+            return false;
+        }
+
         /// <summary>
-        /// Parado en un punto de guía: mira al gato, lo llama un momento y sigue cuando se acerca (siempre tras medio segundo,
-        /// el vistazo atrás) o cuando ya ha esperado bastante. Devuelve true cuando sigue.
+        /// En un punto de guía mira al gato y lo llama. Pip reanuda la marcha al reagruparse o si el gato se adelanta.
+        /// Los demás recorridos conservan su espera máxima.
         /// </summary>
         bool UpdateWait()
         {
@@ -251,7 +276,11 @@ namespace ElBosque.Mission
             }
             bool near = cat == null || Vector3.ProjectOnPlane(cat.position - feet, Vector3.up).magnitude <= guideRadius;
             if (animator != null) animator.SetTalking(!near && waiting < callSeconds);
-            if (waiting < 0.5f || (!near && waiting < guideWait)) return false;
+            if (GuiaDePip && cat != null)
+            {
+                if (!near && !GameState.Reached("brumo_conocido") && !GatoPorDelante(cat.position)) return false;
+            }
+            else if (waiting < 0.5f || (!near && waiting < guideWait)) return false;
             waiting = -1f;
             if (animator != null) animator.SetTalking(false);
             return true;

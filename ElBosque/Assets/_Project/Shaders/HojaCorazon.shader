@@ -75,6 +75,7 @@ Shader "ElBosque/Corazon/Hoja"
                 float _WindHeight;
                 float _WindCeiling;
                 float _WindRadius;
+                float _GhostOpacity;
             CBUFFER_END
 
             // El viento de Dibujo.shader, copiado tal cual: las normales tienen que caer donde caen las hojas mecidas.

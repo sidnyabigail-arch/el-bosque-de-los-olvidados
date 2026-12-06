@@ -51,11 +51,11 @@ namespace ElBosque.Rendering
 
         [Header("INS (inspección en primera persona)")]
         public MinFloatParameter insNearSharp = new MinFloatParameter(0.25f, 0f);
-        public MinFloatParameter insFarSharp = new MinFloatParameter(0.35f, 0f);
+        public MinFloatParameter insFarSharp = new MinFloatParameter(0.25f, 0f);
         public MinFloatParameter insNearRamp = new MinFloatParameter(0.3f, 0.05f);
-        public MinFloatParameter insFarRamp = new MinFloatParameter(1.2f, 0.05f);
+        public MinFloatParameter insFarRamp = new MinFloatParameter(0.8f, 0.05f);
         public ClampedFloatParameter insNearRadius = new ClampedFloatParameter(0.5f, 0f, 3f);
-        public ClampedFloatParameter insFarRadius = new ClampedFloatParameter(1.8f, 0f, 3f);
+        public ClampedFloatParameter insFarRadius = new ClampedFloatParameter(2.4f, 0f, 3f);
 
         [Header("Brillos (faroles y ventanas de noche)")]
         [Tooltip("Valor HDR (canal mayor) a partir del cual un punto pesa más en el desenfoque y abre en un disco.")]

@@ -21,6 +21,9 @@ namespace ElBosque.Mission
     {
         public enum Step { Evening, Night, LockSeen, Fight, Displaced, Dawn }
 
+        public const string RetreatObjective = "Retírate por el camino hasta la plaza.";
+        public const string RetreatPointName = "Retirada a la plaza";
+
         const string StepKey = "noche/paso";
 
         [SerializeField] PlayerInputReader input;
@@ -49,14 +52,24 @@ namespace ElBosque.Mission
         [SerializeField] Transform houseFocus;
         [Tooltip("Dónde despierta el gato.")]
         [SerializeField] Transform wakePoint;
+        [Tooltip("Punto de la puerta donde Pip espera al despertar.")]
+        [SerializeField] Transform pipWakePoint;
         [SerializeField] float cinematicSeconds = 3.2f;
         [SerializeField] string dawnObjective = "Encuentra una prueba de dónde está la casa de Pip.";
+        [Tooltip("En Valdara la cama permanece bloqueada aunque la elección exista mientras la fase siga siendo tarde.")]
+        [SerializeField] bool requireNightBeforeRest;
 
         [Header("Marcas")]
         [SerializeField] string nightFlag = "noche";
         [SerializeField] string fightFlag = "noche_combate";
         [SerializeField] string displacedFlag = "pip_desplazado";
         [SerializeField] string dawnFlag = "amanecer";
+
+        [Header("Cortos de Valdara")]
+        [SerializeField] Cutscene sleepCutscene;
+        [SerializeField] Cutscene foldCutscene;
+        bool sleepRequested;
+        bool foldRequested;
 
         bool dialoguePending;
         bool dialogueRunning;
@@ -65,7 +78,7 @@ namespace ElBosque.Mission
         float cinematicTime;
 
         public static Step Current => (Step)Mathf.RoundToInt(GameState.GetValue(StepKey, 0f));
-        public bool IsPlayingCinematic => cinematic;
+        public bool IsPlayingCinematic => cinematic || (foldCutscene != null && foldCutscene.IsPlaying);
 
         void Awake()
         {
@@ -77,9 +90,10 @@ namespace ElBosque.Mission
         {
             Step step = Current;
             timeOfDay.Apply(step >= Step.Dawn ? TimeOfDay.Phase.Dawn : step >= Step.Night ? TimeOfDay.Phase.Night : TimeOfDay.Phase.Evening);
-            pip.SetActive(step >= Step.Night && step < Step.Displaced);
+            pip.SetActive(GameState.HasFlag("pip_urgente") && step < Step.Displaced);
             isolatingRoots.SetActive(step == Step.Fight);
             if (step >= Step.Displaced) pipSector.Apply(true);
+            if (step == Step.Displaced) Notebook.SetObjective(RetreatObjective);
             lockPoint.FirstReadClosed.AddListener(OnLockRead);
             // En el mismo fotograma en que termina el combate, antes de que la cámara vuelva a las zonas.
             encounter.Completed += OnEncounterCompleted;
@@ -95,8 +109,12 @@ namespace ElBosque.Mission
             switch (Current)
             {
                 case Step.Evening:
+                    if (requireNightBeforeRest && !GameState.HasFlag(nightFlag))
+                        return "Todavía es de día. Registra la cinta para que caiga la tarde antes de elegir y descansar.";
+                    goto case Step.Night;
+                case Step.Night:
                     if (!GameState.HasFlag(requiredFlag)) return "Antes: registra la cinta en la caja de testigos";
-                    if (!AnchorNetwork.HasChoice) return "Antes: elige qué proteger";
+                    if (!AnchorNetwork.HasChoice) return "Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.";
                     return null;
                 case Step.Displaced:
                     return null;
@@ -107,35 +125,75 @@ namespace ElBosque.Mission
 
         public bool RestHidden => Current == Step.Dawn;
 
-        public void Rest()
+        public void Rest(string requiredFlag = "prueba_cinta_preservada")
         {
-            if (Current == Step.Evening) BeginNight();
-            else if (Current == Step.Displaced) BeginDawn();
+            if ((Current == Step.Evening || Current == Step.Night) && !sleepRequested && RestBlockedReason(requiredFlag) == null) BeginNight();
+            else if (Current == Step.Displaced) FinishDawn();
         }
 
         void BeginNight()
         {
             // Guardado previo (§12.2): cargar aquí vuelve a la tarde con todo preparado.
             saves.RequestSave("Antes de la noche");
-            SetStep(Step.Night);
-            GameState.SetFlag(nightFlag);
-            timeOfDay.Apply(TimeOfDay.Phase.Night);
-            pip.SetActive(true);
-            player.Teleport(wakePoint.position, wakePoint.rotation);
-            Notebook.SetObjective("Unos golpes te despiertan. Alguien llama a una puerta al este de la plaza.");
-            Messages.Show("Unos golpes te despiertan…");
+            if (sleepCutscene != null && !sleepCutscene.HasPlayed)
+            {
+                sleepRequested = true;
+                sleepCutscene.Play();
+                return;
+            }
+            NightFalls();
+            FinishWake();
             GameAudio.PlayAt(SoundKeys.Knock, lockPoint.transform.position, 0.4f);
         }
 
-        void BeginDawn()
+        // Pasos del corto, incluidos en la resolución al omitir.
+        public void NightFalls()
         {
+            if (Current >= Step.Night) return;
+            SetStep(Step.Night);
+            GameState.SetFlag(nightFlag);
+            timeOfDay.TransitionTo(TimeOfDay.Phase.Night);
+        }
+
+        /// <summary>
+        /// Hace caer la tarde antes de la elección del arraigo. Se llama al registrar la cinta, cuando el
+        /// jugador ya ha visto qué prueba queda protegida. Es idempotente para partidas antiguas en las
+        /// que la cama aún conserva el evento de cambio de fase.
+        /// </summary>
+        public void BeginNightForChoice()
+        {
+            if (Current >= Step.Night || !GameState.HasFlag("prueba_cinta_preservada")) return;
+            NightFalls();
+        }
+
+        public void FinishWake()
+        {
+            sleepRequested = false;
+            player.Teleport(wakePoint.position, wakePoint.rotation);
+            if (pip != null)
+            {
+                if (pipWakePoint != null) pip.transform.SetPositionAndRotation(pipWakePoint.position, pipWakePoint.rotation);
+                pip.SetActive(true);
+            }
+            GameState.SetFlag("pip_urgente");
+            Notebook.SetObjective("Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.");
+            Messages.Show("Unos golpes te despiertan…");
+        }
+
+        public void LightDawn() => timeOfDay.TransitionTo(TimeOfDay.Phase.Dawn);
+
+        public void FinishDawn()
+        {
+            if (Current != Step.Displaced) return;
             SetStep(Step.Dawn);
             GameState.SetFlag(dawnFlag);
             AnchorNetwork.ResolveDawn();
-            timeOfDay.Apply(TimeOfDay.Phase.Dawn);
+            if (timeOfDay.Current != TimeOfDay.Phase.Dawn) LightDawn();
             Notebook.SetObjective(dawnObjective);
-            Messages.Show("Amanece. Comprueba qué resistió.");
-            saves.RequestSave("Amanecer");
+            string confirmation = AnchorNetwork.Chosen != null
+                ? "Partida guardada. Al amanecer " + AnchorNetwork.Chosen.Benefit
+                : "Amanecer guardado. Comprueba qué resistió.";
+            saves.RequestSave("Amanecer", confirmation);
         }
 
         // ---------- cerradura, diálogo y combate ----------
@@ -162,7 +220,7 @@ namespace ElBosque.Mission
                 BeginFight();
             }
 
-            if (Current == Step.Fight && !cinematic && encounter.Current == EncounterController.State.Completed) BeginCinematic();
+            if (Current == Step.Fight && !foldRequested && !cinematic && encounter.Current == EncounterController.State.Completed) BeginCinematic();
             if (cinematic) UpdateCinematic();
         }
 
@@ -181,11 +239,17 @@ namespace ElBosque.Mission
 
         void OnEncounterCompleted()
         {
-            if (Current == Step.Fight && !cinematic) BeginCinematic();
+            if (Current == Step.Fight && !foldRequested && !cinematic) BeginCinematic();
         }
 
         void BeginCinematic()
         {
+            if (foldCutscene != null && !foldCutscene.HasPlayed)
+            {
+                foldRequested = true;
+                foldCutscene.Play();
+                return;
+            }
             cinematic = true;
             displacementApplied = false;
             cinematicTime = 0f;
@@ -217,13 +281,17 @@ namespace ElBosque.Mission
             if (cinematicTime >= cinematicSeconds) EndCinematic();
         }
 
-        void ApplyDisplacement()
+        public void MoveOutOfHouse()
+        {
+            if (houseVolume.bounds.Contains(player.transform.position + Vector3.up * 0.4f))
+                player.Teleport(safePoint.position, safePoint.rotation);
+        }
+
+        public void ApplyDisplacement()
         {
             if (displacementApplied) return;
             displacementApplied = true;
-            // Antes de sustituir el sector el gato debe quedar fuera de su volumen (§12.3).
-            if (houseVolume.bounds.Contains(player.transform.position + Vector3.up * 0.4f))
-                player.Teleport(safePoint.position, safePoint.rotation);
+            MoveOutOfHouse();
             houseVisual.localScale = Vector3.one;
             houseVisual.localRotation = Quaternion.identity;
             pip.SetActive(false);
@@ -242,7 +310,13 @@ namespace ElBosque.Mission
             isoRig.OverrideFocus(null);
             player.Unlock(this);
             input.SetContext(InputContext.Exploration);
-            Notebook.SetObjective("Vuelve a la cabaña y descansa hasta el amanecer.");
+            FinishDisplacement();
+        }
+
+        public void FinishDisplacement()
+        {
+            foldRequested = false;
+            Notebook.SetObjective(RetreatObjective);
             saves.RequestSave("Tras la desaparición");
         }
 
@@ -252,7 +326,9 @@ namespace ElBosque.Mission
         /// <summary>Atajo de pruebas: resuelve la noche sin jugarla (para comprobar otras partes).</summary>
         public void DebugSkipNight()
         {
+            if (sleepRequested && sleepCutscene != null) sleepCutscene.Resolve();
             if (Current < Step.Night || Current >= Step.Displaced) return;
+            if (foldRequested && foldCutscene != null) { foldCutscene.Resolve(); return; }
             ApplyDisplacement();
         }
 #endif

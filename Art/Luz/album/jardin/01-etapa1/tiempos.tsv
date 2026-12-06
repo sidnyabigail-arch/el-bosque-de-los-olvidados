@@ -1,0 +1,7 @@
+archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
+arco_entrada_unica	arco_entrada	unica	iso	6.49	10.03	22.12	150	2	3168	1022651	119	1920x1080	-1.65,0.02,-9.40	4.3	
+fuente_unica	fuente	unica	iso	7.04	7.77	8.86	150	2	4205	1129075	115	1920x1080	0.00,0.02,-4.20	8.6	
+invernadero_unica	invernadero	unica	iso	6.77	7.89	8.42	150	2	3453	955057	116	1920x1080	-6.00,0.34,2.60	12.9	
+terraza_unica	terraza	unica	iso	5.97	6.44	6.93	150	2	2345	922810	98	1920x1080	2.60,0.62,12.00	17.0	
+santuario_unica	santuario	unica	iso	6.52	7.96	8.46	150	2	3136	900929	115	1920x1080	3.40,0.24,-8.30	21.3	
+mirador_unica	mirador	unica	iso	6.58	7.26	8.78	150	2	2886	889984	108	1920x1080	10.20,0.24,5.70	25.5	

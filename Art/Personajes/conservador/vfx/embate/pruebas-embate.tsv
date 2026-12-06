@@ -1,0 +1,53 @@
+Caso	Estado	Comprobación	Medición
+Carril e impacto	OK	La trayectoria queda comprometida al dar el aviso	0.000 m de cambio de destino, 0.000 m de salida lateral
+Carril e impacto	OK	El cuerpo espera a que acabe la preparación	0.733 s hasta el movimiento
+Carril e impacto	OK	Termina en la marca dentro del anillo	5.989 m de radio máximo; error 0.000 m
+Carril e impacto	OK	Sólo daña al cruzar y quita un corazón	1 impactos; t=1.033 s; salud 2
+Carril e impacto	OK	El tramo central supera la velocidad de arranque y de frenada	primer tramo 14.257 m/s; tramo central 17.721; frenada 11.995; pico 17.722
+Carril e impacto	OK	El asentamiento mantiene al jefe en recuperación	0.300 s tras la fase de carrera
+Carril e impacto	OK	La máscara se inclina durante el gesto importado	Embate; altura de la cabeza 1.701–2.693 m
+Carril e impacto	OK	La alta calidad dibuja huella y dos fibras junto a las partículas	70 partículas simultáneas; fibras True/True; huella True
+Carril e impacto	OK	El surco coincide con el recorrido físico y queda fijo en el suelo	20 lecturas; error del frente 0.000 m; deriva de la marca 0.000 m; shader válido True
+Carril e impacto	OK	El gesto de Blender acompaña las tres fases físicas	tiempo normalizado al salir del aviso, de carrera y de la recuperación 0.365 / 0.790 / 0.991
+Carril e impacto	OK	La orden vuelve a reposo	fin 1.602 s; recorrido 8.027 m
+Cambio de dirección	OK	La trayectoria queda comprometida al dar el aviso	0.000 m de cambio de destino, 0.000 m de salida lateral
+Cambio de dirección	OK	El cuerpo espera a que acabe la preparación	0.733 s hasta el movimiento
+Cambio de dirección	OK	Termina en la marca dentro del anillo	5.989 m de radio máximo; error 0.000 m
+Cambio de dirección	OK	Cambiar de rumbo con el mando esquiva el carril	4.808 m de distancia lateral; salud 3
+Cambio de dirección	OK	La orden vuelve a reposo	fin 1.600 s; recorrido 8.027 m
+Límite en presión alta	OK	La trayectoria queda comprometida al dar el aviso	0.000 m de cambio de destino, 0.000 m de salida lateral
+Límite en presión alta	OK	El cuerpo espera a que acabe la preparación	0.633 s hasta el movimiento
+Límite en presión alta	OK	Termina en la marca dentro del anillo	8.800 m de radio máximo; error 0.000 m
+Límite en presión alta	OK	El recorrido largo respeta el borde	10.799 m; radio 8.800
+Límite en presión alta	OK	Calidad baja mantiene una fibra y reduce las partículas	alta 70; baja 37; fibras True/False
+Límite en presión alta	OK	La orden vuelve a reposo	fin 1.500 s; recorrido 10.799 m
+Pausa y salida	OK	La pausa conserva posición y reloj en plena carrera	0.000 s, 0.000 m
+Pausa y salida	OK	Salir cancela surco, estela y daño	visibles 0; partículas 0
+Movimiento reducido	OK	La trayectoria queda comprometida al dar el aviso	0.000 m de cambio de destino, 0.000 m de salida lateral
+Movimiento reducido	OK	El cuerpo espera a que acabe la preparación	0.733 s hasta el movimiento
+Movimiento reducido	OK	Termina en la marca dentro del anillo	5.989 m de radio máximo; error 0.000 m
+Movimiento reducido	OK	Movimiento reducido mantiene aviso y daño con partículas secundarias suprimidas	marca 1; partículas 0; impactos 1
+Movimiento reducido	OK	La orden vuelve a reposo	fin 1.602 s; recorrido 8.027 m
+Caída y reintento	OK	El contacto letal cancela la estela y la orden	salud 0; emisores dibujados 0
+Caída y reintento	OK	Reintento recupera al gato y libera el embate	vidas 3; residuos 0
+Anticipación en carrera	OK	La marca corta por delante el recorrido sostenido del gato	3.800 m/s; 0.377 m de adelanto lateral proyectado
+Anticipación en carrera	OK	La trayectoria queda comprometida al dar el aviso	0.000 m de cambio de destino, 0.000 m de salida lateral
+Anticipación en carrera	OK	El cuerpo espera a que acabe la preparación	0.733 s hasta el movimiento
+Anticipación en carrera	OK	Termina en la marca dentro del anillo	8.800 m de radio máximo; error 0.000 m
+Anticipación en carrera	OK	La orden vuelve a reposo	fin 1.733 s; recorrido 10.089 m
+Entrar y quedarse sobre la grieta	OK	La grieta queda detrás del cuerpo con el mismo radio que el aviso térmico	radio 0.450 m; lecturas adelantadas 0
+Entrar y quedarse sobre la grieta	OK	Las placas se dibujan con relieve y comparten geometría y material en los cuatro surcos	4 tramos; 1 malla; 2240 triángulos; 1 material; placas visibles True
+Entrar y quedarse sobre la grieta	OK	Cruzar con el mando tras la frenada causa una quemadura de la grieta	fin 1.600 s, cruce 2.200 s, primer daño 2.200 s; impactos del cuerpo 0
+Entrar y quedarse sobre la grieta	OK	Permanecer sobre la lava daña con pulsos espaciados	2 quemaduras, intervalo 1.102 s; vidas 1
+Entrar y quedarse sobre la grieta	OK	El gato vuelve a cruzar la misma junta fría con el mando	1.433 s tras enfriarse; cruce completo True; vidas 1 → 1
+Entrar y quedarse sobre la grieta	OK	Apertura y enfriamiento local a 1.204 m	0.133 s tras el paso; caliente 2.235 s
+Entrar y quedarse sobre la grieta	OK	Apertura y enfriamiento local a 6.421 m	0.133 s tras el paso; caliente 2.237 s
+Entrar y quedarse sobre la grieta	OK	El extremo final se enfría después del origen	3.202 / 3.504 s
+Contacto corporal y quemadura	OK	El centro distingue el choque de la quemadura posterior	golpe 1.033 s, primera quemadura 2.135 s; separación 1.102 s
+Pausa, movimiento reducido y salida	OK	Pausar tras la carrera congela los dos extremos de la grieta	0.000 / 0.000 m
+Pausa, movimiento reducido y salida	OK	El aviso térmico permanece en baja con movimiento reducido	radio 0.450 m; shader válido True
+Pausa, movimiento reducido y salida	OK	Salir después de frenar cancela la grieta que aún estaba caliente	trazos visibles 0
+Orilla segura	OK	La grieta queda detrás del cuerpo con el mismo radio que el aviso térmico	radio 0.450 m; lecturas adelantadas 0
+Orilla segura	OK	La franja junto al rastro permite quedarse de pie sin quemarse	mínimo lateral durante calor 1.083 m; salud 3
+Dos secciones de una misma orilla	OK	La orilla oscura se puede pisar a 0,44 m del eje en el recodo angosto	posición longitudinal 2,80 m; salud 3; contacto durante 0.333 s
+Dos secciones de una misma orilla	OK	A la misma distancia lateral, la sección roja de la curva sí quema	posición longitudinal 4,20 m; daños de lava 1; salud 2

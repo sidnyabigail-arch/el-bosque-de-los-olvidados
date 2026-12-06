@@ -1,5 +1,49 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7252935789802655803
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef325a3a58bdf29297c831111573385, type: 3}
+  m_Name: Tinta de los libros
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.BookInkFeature
+  m_Active: 1
+--- !u!114 &-4384263325061103894
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d89378720c16af5a7cdd228e695520, type: 3}
+  m_Name: Desenfoque
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.FocusBlurFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: 5b1c278fa3edad77daa4a29784a7a870, type: 3}
+--- !u!114 &-1709101004454700349
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1746f7d3aab44756185e636a5df15cd0, type: 3}
+  m_Name: Fantasmas
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.GhostFeature
+  m_Active: 1
+  surface: {fileID: 4800000, guid: 4611a96ad558c2d1b958adf1704475ff, type: 3}
+  ink: {fileID: 2100000, guid: 6c109d52f52b1115bbf6fe0da4f79d27, type: 2}
+  ambientOcclusion: {fileID: 7833122117494664109}
+  contact: {x: 0.35, y: 1.2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +71,11 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 5462340655172248152}
-  m_RendererFeatureMap: ad6b866f10d7b46c5862b799e221ce4b
+  - {fileID: -1709101004454700349}
+  - {fileID: 1402964231362463486}
+  - {fileID: -4384263325061103894}
+  - {fileID: -7252935789802655803}
+  m_RendererFeatureMap: ad6b866f10d7b46c5862b799e221ce4bc3da3610b10d48e8fe46f00289547813eabef513bcf727c3c56f18ae5365589b
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -56,6 +104,20 @@ MonoBehaviour:
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
+--- !u!114 &1402964231362463486
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67328524e17a2bcd28dbaa0f62bf9aac, type: 3}
+  m_Name: "Luz volum\xE9trica"
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.VolumetricLightFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: e7f570b599e6b31bab21818ee55fcef6, type: 3}
 --- !u!114 &5462340655172248152
 MonoBehaviour:
   m_ObjectHideFlags: 1

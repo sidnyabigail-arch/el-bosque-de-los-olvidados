@@ -1,0 +1,7 @@
+variante	tronco_luminancia_mediana_sRGB_0_255	tronco_pct_caliente(R>=238,G>=195,B<220,R-B>32)	tronco_RGB_MAE_frente_a_base	raices_pct_madera_oscura_Y<=145	copa_Y_mediana	portico_izq_Y_mediana	farol_del_pretil_Y_p90
+Halos de origen · 0,30	231.80	54.90	0.00	19.01	174.51	172.37	197.59
+Halos · 0,12	198.81	42.20	31.22	54.45	168.65	157.99	195.38
+Halos · 0,06	181.46	23.61	46.51	63.34	166.46	153.56	194.95
+Halos · 0,03	171.84	15.35	55.51	67.09	165.39	151.13	194.45
+Halos a cero	160.72	8.67	65.60	70.79	164.03	148.60	194.45
+Sin V	161.69	9.27	64.86	70.35	165.03	149.52	195.38

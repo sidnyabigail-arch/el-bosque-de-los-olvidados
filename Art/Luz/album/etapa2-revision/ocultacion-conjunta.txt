@@ -1,0 +1,9 @@
+ScreenSpaceAmbientOcclusion=True
+Fantasmas=True
+Bordes=True
+Luz volumétrica=True
+Desenfoque=True
+Corteza: copia del cuerpo Cuerpo · renderizadores 2 · posición (15.094, 0.000, 10.566)
+copa-todos · cam (-7.27, 23.41, -13.41) gato (15.90, 0.02, 9.76) madera 1 copa 0.3 intensidad V 1 D 1
+copa-sinO · cam (-7.27, 23.41, -13.41) gato (15.90, 0.02, 9.76) madera 1 copa 1 intensidad V 1 D 1
+copa-sinVD · cam (-7.27, 23.41, -13.41) gato (15.90, 0.02, 9.76) madera 1 copa 0.3 intensidad V 0 D 0

@@ -217,6 +217,102 @@ MonoBehaviour:
     cooldown: 0.04
     maxVoices: 4
     linearRolloff: 0
+  - key: conservador_barrido_aviso
+    clips:
+    - {fileID: 8300000, guid: f0d8c284241f57899791be982c22c52d, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 1
+    linearRolloff: 1
+  - key: conservador_barrido_golpe
+    clips:
+    - {fileID: 8300000, guid: 28c24fd5e85a5731a081747d27fbe95a, type: 3}
+    category: 0
+    volume: 0.84
+    volumeJitter: 0.04
+    pitchJitter: 0.025
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 2
+    linearRolloff: 1
+  - key: conservador_cerco_aviso
+    clips:
+    - {fileID: 8300000, guid: 210793d814ef521aafba7378a67a12c9, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 1
+    linearRolloff: 1
+  - key: conservador_cerco_golpe
+    clips:
+    - {fileID: 8300000, guid: 07d1fc3756575bafbcde70803113b1dd, type: 3}
+    category: 0
+    volume: 0.84
+    volumeJitter: 0.04
+    pitchJitter: 0.025
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 2
+    linearRolloff: 1
+  - key: conservador_embate_aviso
+    clips:
+    - {fileID: 8300000, guid: 867b36c6c35c5fc9a6b0928838610ca6, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 1
+    linearRolloff: 1
+  - key: conservador_embate_salida
+    clips:
+    - {fileID: 8300000, guid: 39637d4c02195220a90ae4a907d75ba8, type: 3}
+    category: 0
+    volume: 0.84
+    volumeJitter: 0.04
+    pitchJitter: 0.025
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 2
+    linearRolloff: 1
+  - key: conservador_irrupcion_aviso
+    clips:
+    - {fileID: 8300000, guid: a07b8d336e1955cd8408644e7e3a5d83, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 1
+    linearRolloff: 1
+  - key: conservador_irrupcion_golpe
+    clips:
+    - {fileID: 8300000, guid: c6a1973dfa435b6184f7873d2928ba1e, type: 3}
+    category: 0
+    volume: 0.84
+    volumeJitter: 0.04
+    pitchJitter: 0.025
+    minDistance: 10
+    maxDistance: 34
+    cooldown: 0.06
+    maxVoices: 2
+    linearRolloff: 1
   - key: corteza_aturdida
     clips:
     - {fileID: 8300000, guid: 3404a4b401f1e6f6aa039e90c14a662f, type: 3}
@@ -329,6 +425,18 @@ MonoBehaviour:
     cooldown: 0.03
     maxVoices: 2
     linearRolloff: 0
+  - key: dial_casa
+    clips:
+    - {fileID: 8300000, guid: 7ddcb33650076a79aa0708c84f038e38, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
   - key: dial_clic
     clips:
     - {fileID: 8300000, guid: 7df38f54c28daf427ab6317acbda008c, type: 3}
@@ -342,6 +450,30 @@ MonoBehaviour:
     maxDistance: 20
     cooldown: 0.05
     maxVoices: 2
+    linearRolloff: 0
+  - key: dial_gota
+    clips:
+    - {fileID: 8300000, guid: b20000e36b9728a9caf480519a2b5a7d, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
+    linearRolloff: 0
+  - key: dial_rueda
+    clips:
+    - {fileID: 8300000, guid: e21fa99e26a6c506aaa38773696f2bdc, type: 3}
+    category: 0
+    volume: 0.8
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 4
+    maxDistance: 30
+    cooldown: 0.04
+    maxVoices: 4
     linearRolloff: 0
   - key: empujar
     clips:
@@ -505,6 +637,38 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d76bcf76a2457e696a39a732e811f322, type: 3}
     - {fileID: 8300000, guid: 763c7ad4bd083349385e5f43d14a0e61, type: 3}
     - {fileID: 8300000, guid: 5f965f7beff865cfc855394da1521fbf, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0
+    maxVoices: 4
+    linearRolloff: 0
+  - key: paso_mojado
+    clips:
+    - {fileID: 8300000, guid: 906e2872b6e159f0b6d8d2538a1266ed, type: 3}
+    - {fileID: 8300000, guid: 4773e1c349295500a7a7ef4c00b181fc, type: 3}
+    - {fileID: 8300000, guid: 590b46505ba753fda20c70b6e6d856a9, type: 3}
+    - {fileID: 8300000, guid: 22360d9de30a53659d703006381f6fe8, type: 3}
+    - {fileID: 8300000, guid: 0f6864893afe5110b846b83b4a3fa39e, type: 3}
+    category: 0
+    volume: 0.6
+    volumeJitter: 0.15
+    pitchJitter: 0.06
+    minDistance: 3
+    maxDistance: 20
+    cooldown: 0
+    maxVoices: 4
+    linearRolloff: 0
+  - key: paso_nieve
+    clips:
+    - {fileID: 8300000, guid: 4f37c5192a4d59c3b60508e4b0a999af, type: 3}
+    - {fileID: 8300000, guid: c688fcc7425057be8c286f598bde2e02, type: 3}
+    - {fileID: 8300000, guid: 1daa299229fa5ac382c002afd7b33047, type: 3}
+    - {fileID: 8300000, guid: fc0a0a8a3e11527885715a5c51b6dd3d, type: 3}
+    - {fileID: 8300000, guid: 1605ece4f9cd576c8d4a3664d5131c86, type: 3}
     category: 0
     volume: 0.6
     volumeJitter: 0.15

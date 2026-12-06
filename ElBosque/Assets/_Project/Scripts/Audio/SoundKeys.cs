@@ -22,6 +22,8 @@ namespace ElBosque.Audio
         public const string StepEarth = "paso_tierra";
         public const string StepWood = "paso_madera";
         public const string StepStone = "paso_piedra";
+        public const string StepWet = "paso_mojado";
+        public const string StepSnow = "paso_nieve";
         /// <summary>Impulso al empezar un paso contextual (subir a un borde). Al llegar suenan dos pasos.</summary>
         public const string CatHop = "gato_impulso";
         public const string CatDodge = "gato_esquiva";
@@ -66,6 +68,9 @@ namespace ElBosque.Audio
         /// <summary>Colgar, colocar o devolver algo (las demás reparaciones contextuales).</summary>
         public const string Place = "colocar";
         public const string DialClick = "dial_clic";
+        public const string DialWater = "dial_gota";
+        public const string DialWheel = "dial_rueda";
+        public const string DialHouse = "dial_casa";
         public const string LockOpen = "cerradura_abre";
         /// <summary>Bucle mientras la caja avanza por su carril (<see cref="GameAudio.Sustain"/>).</summary>
         public const string PushLoop = "empujar";

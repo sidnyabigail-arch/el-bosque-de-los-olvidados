@@ -10,6 +10,7 @@ using ElBosque.Core;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
 using ElBosque.Mission;
+using ElBosque.Player;
 using ElBosque.Resonance;
 using ElBosque.UI;
 using UnityEngine;
@@ -107,33 +108,49 @@ namespace ElBosque.DevTools
 
         IEnumerator CheckArrivalBridge()
         {
-            // Antes de repararlo, el hueco no deja pasar.
-            Teleport(new Vector3(-5f, 0f, -34f), 0f);
-            yield return Frames(3);
+            // Esta orilla ya está dentro del disparador del sendero que se borra.
+            // Hay que recuperar el mando para probar la colisión y pulsar ante la primera tabla.
+            var disappearance = FindObjectsByType<Cutscene>().Single(c => c.PersistentId == "valdara.corto_camino_borrado");
+            var approach = new Vector3(-5f, 0f, -34f);
+            Teleport(approach, 0f);
+            yield return WaitFor(() => disappearance.HasPlayed && !Cutscene.AnyPlaying && Reader.IsGameplay, 14f);
+            Expect(disappearance.HasPlayed && !Cutscene.AnyPlaying && Reader.IsGameplay,
+                "El camino se borra y devuelve el mando antes de probar el puente");
             yield return Walk(Vector3.forward, 2.5f);
-            Expect(Motor.transform.position.z < -30f, $"Con el puente A roto no se cruza (z = {Motor.transform.position.z:0.0})");
+            float stoppedAt = Motor.transform.position.z;
+            Expect(stoppedAt > approach.z + .5f && stoppedAt < -30f,
+                $"El gato avanza hasta el hueco del puente A roto y no atraviesa la colisión (z = {stoppedAt:0.0})");
 
             // La segunda tabla aparece después de hablar con Mora y está dentro del encuentro de la Corteza del claro
             // del mojón: al llegar, la cámara pasa a isométrica y hasta que acaba la transición no se puede recoger.
             GameState.SetFlag("mora_entrada");
+            // Esta regresión mide la colisión de las tablas; la primera partida cubre la presentación del mojón.
+            var introduction = FindObjectsByType<Cutscene>(FindObjectsInactive.Include)
+                .First(c => c.PersistentId == "valdara.corto_sale_corteza");
+            introduction.Resolve();
             yield return Frames(2);
             foreach (string id in new[] { "valdara.tabla_1", "valdara.tabla_2" })
             {
                 Pickup plank = FindObjectsByType<Pickup>().First(p => p.PersistentId == id);
                 Teleport(plank.transform.position + Vector3.back * 0.6f, 0f);
                 yield return Frames(4);
-                yield return WaitFor(() => director.IsCameraSafe && Reader.IsGameplay, 3f);
-                yield return Press(GamepadButton.South);
+                yield return WaitFor(() => director.IsCameraSafe && Reader.IsGameplay
+                    && Same(Interactor.Current, plank) && Interactor.CurrentAvailability == Availability.Ready, 4f);
+                var prompt = Describe(Interactor.Current);
+                var availability = Interactor.CurrentAvailability;
+                var context = Reader.Context;
+                if (Same(Interactor.Current, plank) && availability == Availability.Ready)
+                    yield return Press(GamepadButton.South);
                 yield return Frames(2);
+                Expect(GameState.IsConsumed(id), $"Se recoge {id} con el mando (foco {prompt}, {availability}, {context})");
             }
-            Expect(GameState.IsConsumed("valdara.tabla_1") && GameState.IsConsumed("valdara.tabla_2"), "Se recogen las dos tablas junto al río");
 
             RepairSpot bridge = FindObjectsByType<RepairSpot>().First(r => r.PersistentId == "valdara.puente_arroyo");
             Teleport(new Vector3(bridge.InteractionPoint.x, 0f, bridge.InteractionPoint.z - 0.6f), 0f);
             yield return Frames(4);
             // Desde el claro (la segunda tabla está dentro del encuentro de la Corteza) la cámara y el contexto tardan en volver.
             yield return WaitFor(() => director.IsCameraSafe && Reader.IsGameplay && Same(Interactor.Current, bridge), 6f);
-            string before = $"{Describe(Interactor.Current)}, {director.Target}, {Reader.Context}{(director.CombatActive ? ", en combate" : "")}";
+            string before = $"{Describe(Interactor.Current)}, {Interactor.CurrentAvailability} {Interactor.BlockedReason}, {director.Target}, {Reader.Context}";
             yield return HoldState(new GamepadState().WithButton(GamepadButton.South), 1.4f);
             // Reparar es ahora el corto «Las tablas del puente» (C01.02, SandboxBuilder.Puente.cs): empieza al reparar y se
             // deja verlo entero; el control vuelve al acabar.
@@ -153,10 +170,21 @@ namespace ElBosque.DevTools
             Teleport(new Vector3(-25.9f, 0f, 26.8f), -60f);
             yield return Frames(3);
             yield return WalkTo(new Vector3(-33.2f, 0f, 30.7f), 6f);
+            yield return WalkTo(new Vector3(-37f, 0f, 31.4f), 5f);
             yield return WalkTo(new Vector3(-41.5f, 0f, 33.2f), 5f);
-            yield return WalkTo(new Vector3(-42.5f, 0f, 37.3f), 4f);
-            Vector3 p = Motor.transform.position;
-            Expect((p - new Vector3(-42.5f, p.y, 37.3f)).magnitude < 1f, $"Por el puente B se llega de frente a los escalones de la biblioteca ({p.x:0.0}, {p.z:0.0})");
+            // El sendero llega de lado al árbol. Rodear la barandilla por el pie de escalera,
+            // como en la partida, antes de pedir subir el tramo central en dirección a la puerta.
+            var entry = FindObjectsByType<LibraryPassage>().Single(p => p.PersistentId == "valdara.biblioteca.entrada");
+            var threshold = entry.transform;
+            yield return WalkTo(threshold.TransformPoint(new Vector3(0f, 0f, -5.45f)), 5f);
+            yield return WalkTo(threshold.TransformPoint(new Vector3(0f, 0f, -2.75f)), 5f);
+            var landing = threshold.TransformPoint(new Vector3(0f, 0f, -1f));
+            yield return WalkTo(landing, 4f);
+            yield return WaitFor(() => Same(Interactor.Current, entry), 2f);
+            Vector3 position = Motor.transform.position;
+            Expect(Vector2.Distance(new Vector2(landing.x, landing.z), new Vector2(position.x, position.z)) < 1f
+                && Same(Interactor.Current, entry),
+                $"Por el puente B se sube al descansillo y se ofrece entrar a la biblioteca ({position}, foco {Describe(Interactor.Current)})");
         }
 
         // ---------- tarde, noche y amanecer ----------
@@ -172,9 +200,29 @@ namespace ElBosque.DevTools
             // El corto de registrarla (C02.02) queda hecho sin verlo: la autoprueba sigue sin él.
             foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
                 if (cutscene.PlayWhen == "prueba_cinta_preservada") cutscene.Resolve();
-            string site = choice == "atajo" ? "valdara.ancla_atajo" : "valdara.ancla_deposito";
-            AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == site));
-            Expect(GameState.HasFlag("prueba_cinta_preservada") && AnchorNetwork.HasChoice, $"Tarde preparada: cinta registrada y {choice} elegido");
+            // Se prepara el fragmento que deja la Corteza; desde aquí se usa la misma interacción que en partida.
+            var fragment = FindObjectsByType<Pickup>(FindObjectsInactive.Include).Single(p => p.PersistentId == "valdara.fragmento_corteza");
+            fragment.Interact(Interactor);
+            var station = FindAnyObjectByType<SoporteDeLaPlaza>();
+            var panel = FindAnyObjectByType<AnchorChoiceView>();
+            var siteId = "valdara.ancla_" + choice;
+            var film = FindObjectsByType<Cutscene>(FindObjectsInactive.Include).Single(c => c.PersistentId == siteId + ".corto");
+            yield return Approach(station.InteractionPoint, CameraDirector.Mode.Iso, .82f);
+            yield return WaitFor(() => Reader.IsGameplay && !Cutscene.AnyPlaying && Same(Interactor.Current, station), 5f);
+            yield return Press(GamepadButton.South);
+            Expect(panel.IsOpen && !AnchorNetwork.HasChoice && Inventory.Count(fragment.Item) == 1,
+                "El pozo muestra las dos fichas y abrirlas conserva el fragmento");
+            yield return Press(GamepadButton.East);
+            Expect(!panel.IsOpen && !AnchorNetwork.HasChoice, "Se puede volver sin elegir");
+            yield return Press(GamepadButton.South);
+            if (choice == "deposito") yield return Press(GamepadButton.DpadDown);
+            Expect(panel.Site != null && panel.Site.PersistentId == siteId, "El mando selecciona el destino en el pozo");
+            yield return Press(GamepadButton.South);
+            yield return WaitFor(() => film.HasPlayed && !Cutscene.AnyPlaying && Reader.IsGameplay, 15f);
+            Expect(film.HasPlayed && AnchorNetwork.Chosen != null && AnchorNetwork.Chosen.PersistentId == siteId
+                && Inventory.Count(fragment.Item) == 0, $"El fragmento se coloca una vez y el corto de {choice} devuelve el mando");
+            Expect(GameState.HasFlag("prueba_cinta_preservada") && station.GetAvailability(Interactor, out _) == Availability.Hidden,
+                $"Tarde preparada: cinta registrada y {choice} elegido");
             yield return Frames(2);
         }
 
@@ -183,6 +231,10 @@ namespace ElBosque.DevTools
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
             yield return Press(GamepadButton.South);
             yield return Frames(3);
+            yield return WaitFor(() => Cinematics.Playing, 3f);
+            Expect(Cinematics.Playing, "Dormir arranca el corto de los tres golpes");
+            yield return WaitFor(() => !Cinematics.Playing, 28f);
+            Expect(director.Target == CameraDirector.Mode.Ter && director.IsCameraSafe && Reader.Context == InputContext.Exploration, "Despertar devuelve el control en TER");
             Expect(NightSequence.Current == NightSequence.Step.Night, $"En la cabaña se duerme y empieza la noche ({NightSequence.Current})");
             Transform cabin = GameObject.Find("Cabaña de Brumo").transform;
             Expect(cabin.InverseTransformPoint(Motor.transform.position).magnitude < 2.4f, "Se despierta dentro de la cabaña (refugio)");
@@ -210,21 +262,43 @@ namespace ElBosque.DevTools
                     yield return Wait(0.2f);
                 }
             yield return WaitFor(() => Cinematics.Playing, 2f);
-            yield return Wait(0.5f);
+            var fold = FindObjectsByType<Cutscene>().First(c => c.PersistentId == "valdara.corto_casa_plegada");
+            yield return WaitFor(() => fold.CurrentTime > .55f, 4f);
             yield return Press(GamepadButton.South);
-            yield return Frames(3);
+            yield return WaitFor(() => !Cinematics.Playing, 5f);
             SectorVariant sector = GameObject.Find("Sector de Pip").GetComponent<SectorVariant>();
             Expect(sector.IsAffected && GameObject.Find("Casa de Pip") == null && GameObject.Find("Ala de la casa") == null
                 && NightSequence.Current == NightSequence.Step.Displaced, "La casa entera (con su ala) se convierte en explanada y Pip desaparece");
 
-            yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
-            yield return Press(GamepadButton.South);
-            yield return Frames(3);
-            Expect(NightSequence.Current == NightSequence.Step.Dawn && AnchorNetwork.DawnResolved, "Al volver a la cabaña amanece y se aplica el arraigo");
+            yield return WaitFor(() => !saves.SavePending, 4f);
+            Expect(saves.LastLabel == "Tras la desaparición" && saves.Load(), "Se recarga el guardado posterior al pliegue");
+            yield return Frames(6);
+            Bind();
+            Expect(Notebook.Objective == NightSequence.RetreatObjective, "El objetivo de retirada sobrevive a la carga");
+            Teleport(GameObject.Find(NightSequence.RetreatPointName).transform.position, 270f);
+            yield return WaitFor(() => Cinematics.Playing, 4f);
+            Expect(Cinematics.Playing && NightSequence.Current == NightSequence.Step.Displaced, "Corto al retirarse a la plaza");
+            yield return Wait(.8f);
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(() => !Cinematics.Playing && !saves.SavePending, 6f);
+            Expect(NightSequence.Current == NightSequence.Step.Dawn && AnchorNetwork.DawnResolved && saves.LastLabel == "Amanecer",
+                "Omitir el amanecer en la plaza guarda y aplica el arraigo");
 
             InspectionPoint mark = FindObjectsByType<InspectionPoint>().First(p => p.PersistentId == "valdara.marca_explanada");
             yield return Approach(mark.InteractionPoint, CameraDirector.Mode.Iso);
             Expect(Same(Interactor.Current, mark), $"En la explanada hay una marca investigable: {Describe(Interactor.Current)}");
+            var mora = FindObjectsByType<Talker>().First(t => t.Conversation != null && t.Conversation.name == "Mora_Plaza");
+            var temas = mora.Conversation.Find("menu").choices;
+            var solar = temas.First(c => c.target == "explanada");
+            var buscar = temas.First(c => c.target == "buscar_marca");
+            Expect(buscar.Available && !solar.Available, "Mora manda buscar la marca antes de verla");
+            yield return Press(GamepadButton.South);
+            yield return WaitFor(() => director.Target == CameraDirector.Mode.Ins && director.IsCameraSafe, 3f);
+            yield return Wait(1.5f);
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(() => mark.WasRead, 3f);
+            Expect(mark.WasRead && solar.Available && !buscar.Available, "Al cerrar la inspección, Mora ofrece cotejar el solar y la cinta");
+
         }
 
         IEnumerator SkipNight()
@@ -232,6 +306,11 @@ namespace ElBosque.DevTools
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
             yield return Press(GamepadButton.South);
             yield return Frames(3);
+            var sleep = FindObjectsByType<Cutscene>().First(c => c.PersistentId == "valdara.corto_tres_golpes");
+            yield return WaitFor(() => sleep.CurrentTime > .55f, 5f);
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(() => !Cinematics.Playing, 5f);
+            Expect(NightSequence.Current == NightSequence.Step.Night && director.Target == CameraDirector.Mode.Ter && Reader.Context == InputContext.Exploration, "Omitir el despertar devuelve el mismo control en TER");
             FindAnyObjectByType<NightSequence>().DebugSkipNight();
             yield return Frames(3);
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
@@ -269,6 +348,26 @@ namespace ElBosque.DevTools
 
         IEnumerator CheckMill()
         {
+            var millDoor = FindObjectsByType<Door>().Single(d => d.PersistentId == "valdara.molino.puerta");
+            Expect(millDoor.GetAvailability(Interactor, out _) == Availability.Blocked,
+                "Al amanecer, la puerta espera a que el mapa sitúe el canal");
+            GameState.SetFlag("brumo_mapa");
+            yield return Frames(3);
+            var defense = FindObjectsByType<EncounterController>().Single(c => c.PersistentId == "valdara.molino.defensa");
+            Teleport(defense.transform.position + Vector3.left * .85f, 90f);
+            yield return WaitFor(() => defense.Current == EncounterController.State.Active, 4f);
+            var root = GameObject.Find("Conexión bajo la puerta").GetComponent<ResonantConnection>();
+            yield return Press(GamepadButton.North);
+            Expect(root.IsRevealed && GameState.Reached("valdara.molino.raiz_del_canal") &&
+                   !GameState.Reached("valdara.molino.defensa"), "El pulso muestra las raíces del canal y la defensa sigue en pie");
+            var guardian = GameObject.Find("Corteza del canal").GetComponent<Corteza>();
+            for (int n = 0; n < Corteza.Hits * 4 && guardian.Health.IsAlive; n++)
+            {
+                guardian.Health.TakeHit(new Hit { Amount = 1 });
+                yield return Wait(.2f);
+            }
+            yield return WaitFor(() => GameState.Reached("valdara.molino.defensa") && !director.CombatActive, 5f);
+            Expect(GameState.Reached("valdara.molino.defensa"), "La victoria abre el acceso al molino");
             // C03.01: antes de restaurar, la rueda gira sin agua y el canal está seco.
             Transform wheel = GameObject.Find("Molino/Rueda").transform;
             Quaternion before = wheel.localRotation;

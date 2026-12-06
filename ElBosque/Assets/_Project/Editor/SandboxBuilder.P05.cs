@@ -66,7 +66,7 @@ namespace ElBosque.EditorTools
             var seed = systems.AddComponent<NotebookSeed>();
             SetRefs(seed, "initialEvidence",
                 Evidence("Carta", "carta_nara", "Carta de Nara",
-                    "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre». Lleva el emblema de los campaneros.",
+                    "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre. He intentado volver. No quiero olvidarte antes de que sepas por qué me quedé. Mamá». Lleva el emblema de los campaneros.",
                     Provenance.Exterior),
                 Evidence("Fotografia", "foto_alma_nara", "Fotografía de Alma con Nara",
                     "Venía dentro del sobre. Alma, muy joven, junto a Nara delante de una torre de campanas.",

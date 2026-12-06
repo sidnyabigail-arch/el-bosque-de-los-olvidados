@@ -40,6 +40,7 @@ Shader "Hidden/ElBosque/Desenfoque"
 
         // Tope del color HDR que entra en el desenfoque: evita que un valor desbocado llene un disco entero.
         #define DESENFOQUE_TOPE 64.0
+        #define DESENFOQUE_ESCALA_HDR 3.0
 
         // Profundidad a lo largo de la vista, en metros, de un valor del búfer de profundidad.
         float ProfundidadDeVista(float raw)
@@ -67,11 +68,30 @@ Shader "Hidden/ElBosque/Desenfoque"
             return CirculoDeConfusion(ProfundidadDeVista(LOAD_TEXTURE2D_X(_DesenfoqueProfundidad, p).r));
         }
 
-        // Peso extra de los puntos brillantes: abren en discos en lugar de diluirse.
-        float PesoDeBrillo(float3 c)
+        // Comprimir antes de promediar limita cuánto invade un vidrio HDR su marco o un reflejo las juntas.
+        // La misma escala en los tres canales conserva el tono. Se recupera el HDR justo antes de Bloom.
+        float3 ComprimirColor(float3 c)
         {
-            float l = max(c.r, max(c.g, c.b));
-            return 1.0 + _DesenfoqueBrillos.y * saturate((l - _DesenfoqueBrillos.x) * 0.5);
+            return c / (DESENFOQUE_ESCALA_HDR + Max3(c.r, c.g, c.b));
+        }
+
+        float3 RecuperarColor(float3 c)
+        {
+            return DESENFOQUE_ESCALA_HDR * c / max(1e-5, 1.0 - Max3(c.r, c.g, c.b));
+        }
+
+        // Convertir una vez por disco el intervalo HDR del perfil al mismo espacio que las muestras.
+        float2 IntervaloDeBrillo()
+        {
+            float umbral = _DesenfoqueBrillos.x;
+            float inicio = umbral / (DESENFOQUE_ESCALA_HDR + umbral);
+            float fin = (umbral + 2.0) / (DESENFOQUE_ESCALA_HDR + umbral + 2.0);
+            return float2(inicio, rcp(max(fin - inicio, 1e-5)));
+        }
+
+        float PesoDeBrillo(float3 c, float2 intervalo)
+        {
+            return 1.0 + _DesenfoqueBrillos.y * saturate((Max3(c.r, c.g, c.b) - intervalo.x) * intervalo.y);
         }
 
         struct Capas
@@ -98,10 +118,10 @@ Shader "Hidden/ElBosque/Desenfoque"
                 int2 p2 = min(base + int2(0, 1), tope);
                 int2 p3 = min(base + int2(1, 1), tope);
 
-                float3 c0 = min(LOAD_TEXTURE2D_X(_BlitTexture, p0).rgb, DESENFOQUE_TOPE);
-                float3 c1 = min(LOAD_TEXTURE2D_X(_BlitTexture, p1).rgb, DESENFOQUE_TOPE);
-                float3 c2 = min(LOAD_TEXTURE2D_X(_BlitTexture, p2).rgb, DESENFOQUE_TOPE);
-                float3 c3 = min(LOAD_TEXTURE2D_X(_BlitTexture, p3).rgb, DESENFOQUE_TOPE);
+                float3 c0 = ComprimirColor(clamp(LOAD_TEXTURE2D_X(_BlitTexture, p0).rgb, 0.0, DESENFOQUE_TOPE));
+                float3 c1 = ComprimirColor(clamp(LOAD_TEXTURE2D_X(_BlitTexture, p1).rgb, 0.0, DESENFOQUE_TOPE));
+                float3 c2 = ComprimirColor(clamp(LOAD_TEXTURE2D_X(_BlitTexture, p2).rgb, 0.0, DESENFOQUE_TOPE));
+                float3 c3 = ComprimirColor(clamp(LOAD_TEXTURE2D_X(_BlitTexture, p3).rgb, 0.0, DESENFOQUE_TOPE));
                 float4 k = float4(CocEnPixel(p0), CocEnPixel(p1), CocEnPixel(p2), CocEnPixel(p3));
 
                 // El bloque toma el CoC de mayor tamaño; su color, la media de los píxeles del mismo lado del foco. Así
@@ -129,6 +149,7 @@ Shader "Hidden/ElBosque/Desenfoque"
                 float2 uv = input.texcoord;
                 float2 texel = _DesenfoqueTexel.xy;
                 int n = (int)_DesenfoqueMuestras;
+                float2 intervaloBrillo = IntervaloDeBrillo();
                 float4 centro = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_PointClamp, uv, 0);
 
                 Capas o;
@@ -137,6 +158,9 @@ Shader "Hidden/ElBosque/Desenfoque"
 
                 // Campo lejano: el núcleo se escala al CoC del centro. Cada muestra cuenta con el menor de los dos CoC
                 // (lo nítido y lo cercano no se reparten sobre el fondo) y solo si ese radio llega hasta el centro.
+                // Lectura bilineal donde los texeles vecinos tienen el mismo CoC (fondo continuo: suave, sin bloques) y
+                // puntual en los bordes de profundidad: la bilineal mezclaría allí un texel nítido con uno del fondo antes
+                // de comparar sus CoC y dejaría un rastro del color del sujeto en el fondo (revisión de Codex, 2026-11-29).
                 float r = centro.a;
                 UNITY_BRANCH
                 if (r > 0.25)
@@ -146,8 +170,11 @@ Shader "Hidden/ElBosque/Desenfoque"
                     for (int i = 0; i < n; i++)
                     {
                         float3 nk = _DesenfoqueNucleo[i].xyz;
-                        float4 s = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, uv + nk.xy * (r * texel), 0);
-                        float w = saturate(min(r, s.a) - nk.z * r + 1.0) * PesoDeBrillo(s.rgb);
+                        float2 at = uv + nk.xy * (r * texel);
+                        float4 s = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, at, 0);
+                        float4 sp = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_PointClamp, at, 0);
+                        s = abs(s.a - sp.a) < 0.25 ? s : sp;
+                        float w = saturate(min(r, s.a) - nk.z * r + 1.0) * PesoDeBrillo(s.rgb, intervaloBrillo);
                         suma += float4(s.rgb, 1.0) * w;
                     }
                     float presencia = smoothstep(0.25, 1.0, r);
@@ -170,7 +197,7 @@ Shader "Hidden/ElBosque/Desenfoque"
                         float4 s = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, uv + nk.xy * (rc * texel), 0);
                         float cs = -s.a;
                         float w = saturate(cs - nk.z * rc + 1.0) * saturate(cs * 2.0 - 1.0);
-                        suma += float4(s.rgb, 1.0) * (w * PesoDeBrillo(s.rgb));
+                        suma += float4(s.rgb, 1.0) * (w * PesoDeBrillo(s.rgb, intervaloBrillo));
                         cubre += w;
                         radios += w * cs;
                     }
@@ -239,10 +266,11 @@ Shader "Hidden/ElBosque/Desenfoque"
                 // Capa lejana solo donde este píxel está detrás del foco y la capa tiene algo: los píxeles nítidos se
                 // quedan con su propio color y su contorno.
                 float mezcla = smoothstep(0.25, 1.0, coc) * saturate(lejos.a * 8.0);
-                float3 color = lerp(nitido.rgb, lejos.rgb / max(lejos.a, 1e-4), mezcla);
+                if (mezcla == 0.0 && cerca.a == 0.0) return nitido;
+                float3 color = lerp(ComprimirColor(max(nitido.rgb, 0.0)), lejos.rgb / max(lejos.a, 1e-4), mezcla);
                 // Capa cercana encima de todo (premultiplicada).
                 color = color * (1.0 - cerca.a) + cerca.rgb;
-                return float4(color, nitido.a);
+                return float4(RecuperarColor(color), nitido.a);
             }
             ENDHLSL
         }

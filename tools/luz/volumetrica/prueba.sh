@@ -9,8 +9,9 @@
 #   espera <segundos>
 #   foto   <archivo.png relativo a la salida>  [1 = prueba de imagen idéntica con intensidad 0]
 #   mide   <fotogramas por lado>
+#   cs     <archivo.cs de esta carpeta>   (se ejecuta tal cual y se anota lo que devuelve; p. ej. muro.cs)
 # Las líneas vacías y las que empiezan por # no cuentan.
-source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/comun.sh"
 VOL_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 GUION=${1:?Uso: prueba.sh <guion> [salida]}
 GUION=$(cd "$(dirname "$GUION")" && pwd)/$(basename "$GUION")
@@ -34,7 +35,7 @@ EOF
 
 luz_pasos(){
   local inicio=$4 accion a b c d f r t
-  while IFS=$'\t' read -r accion a b c d; do
+  while IFS=$'\t' read -r accion a b c d <&3; do
     [ -z "$accion" ] && continue
     [[ "$accion" == \#* ]] && continue
     if [ $(( $(date +%s) - inicio )) -gt $(( LUZ_TOPE - 45 )) ]; then
@@ -50,8 +51,12 @@ luz_pasos(){
       foto)
         f=$(plantilla foto.cs @@W@@ "$LUZ_W" @@H@@ "$LUZ_H" @@ARCHIVO@@ "$SALIDA/$a" @@IDENTICO@@ "${b:-0}")
         luz_log "  $(evf "$f" 120)" ;;
+      cs)
+        r=$(evf "$VOL_DIR/$a" 120)
+        luz_log "  $a: $r"
+        echo "$(date +%F\ %T)	$a	$r" >> "$SALIDA/controles.txt" ;;
       mide)
-        f=$(plantilla mide.cs @@N@@ "$a")
+        f=$(plantilla mide.cs @@N@@ "$a" @@W@@ "$LUZ_W" @@H@@ "$LUZ_H")
         luz_log "  $(evf "$f" 60)"
         for t in $(seq 1 60); do
           sleep 3
@@ -62,7 +67,7 @@ luz_pasos(){
         echo "$(date +%F\ %T)	$r" >> "$SALIDA/tiempos.txt" ;;
       *) luz_log "  acción desconocida: $accion" ;;
     esac
-  done < "$GUION"
+  done 3< "$GUION"
   return 0
 }
 

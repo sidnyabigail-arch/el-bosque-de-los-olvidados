@@ -18,17 +18,23 @@
 #
 # Variables: LUZ_TOPE (s por toma), LUZ_ESPERA (s de espera máxima del cerrojo, 5400), LUZ_W y LUZ_H (1920×1080),
 # LUZ_ASIENTO (s tras llevar al gato, 3), LUZ_ASIENTO_FASE (s tras cambiar la fase, 1,2), LUZ_MUESTRAS (fotogramas
-# medidos por toma, 150), LUZ_ALBUM (carpeta del álbum, Art/Luz/album), ELBOSQUE_TMP (carpeta de trabajo, la de comun.sh).
+# medidos por toma, 150), LUZ_EFECTOS (off/on: apaga o enciende reflejos, vida y clima de la etapa 1), LUZ_ALBUM (carpeta del álbum, Art/Luz/album), ELBOSQUE_TMP (carpeta de trabajo, la de comun.sh).
 
 LUZ_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 # La CLI de unity solo encuentra el Editor por la ruta con la que se abrió (-projectpath, /home/… aunque el disco sea
 # /mnt/…). Se toma esa ruta si apunta a este mismo repositorio.
+# El Editor de este proyecto: el PID de Library/EditorInstance.json, si ese proceso existe y se abrió con -projectpath (el
+# hilo principal se llama «Unity Main Thre», así que pgrep -x Unity no lo ve).
+_luz_pid_editor(){
+  local pid
+  pid=$(sed -n 's/.*"process_id" *: *\([0-9][0-9]*\).*/\1/p' "$1/ElBosque/Library/EditorInstance.json" 2>/dev/null | head -1)
+  [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | grep -qx -- '-projectpath' && echo "$pid"
+}
 _luz_ruta_editor(){
   local pid
-  for pid in $(pgrep -x Unity 2>/dev/null); do
-    tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | awk 'p { print; exit } $0 == "-projectpath" { p = 1 }'
-  done | head -1
+  pid=$(_luz_pid_editor "$_luz_fisica")
+  [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | awk 'p { print; exit } $0 == "-projectpath" { p = 1 }'
 }
 _luz_fisica=$(cd "$LUZ_DIR/../.." && pwd -P)
 _luz_pe=$(_luz_ruta_editor)
@@ -51,6 +57,7 @@ LUZ_W=${LUZ_W:-1920}; LUZ_H=${LUZ_H:-1080}
 LUZ_ASIENTO=${LUZ_ASIENTO:-3}
 LUZ_ASIENTO_FASE=${LUZ_ASIENTO_FASE:-1.2}
 LUZ_MUESTRAS=${LUZ_MUESTRAS:-150}
+LUZ_EFECTOS=${LUZ_EFECTOS:-}
 
 luz_log(){ echo "$(date +%H:%M:%S) $*" >&2; }
 
@@ -59,7 +66,7 @@ evl(){ ev "$@" 9>&-; }
 ucmd(){ ( cd "$PROYECTO" && timeout "${UCMD_T:-120}" unity command "$@" 2>&1 | grep -v "claude-code-hint" ) 9>&-; }
 evf(){ ( cd "$PROYECTO" && timeout "$(( ${2:-60} + 10 ))" unity command script eval --timeout "${2:-60}" --file "$1" 2>&1 \
          | grep -v "claude-code-hint" | grep -vE "^\s+at " | tail -1 ) 9>&-; }
-editor_abierto(){ pgrep -x Unity >/dev/null 2>&1; }
+editor_abierto(){ [ -n "$(_luz_pid_editor "$RAIZ")" ]; }
 
 # ---------- Regiones y puntos ----------
 
@@ -107,8 +114,11 @@ toma_turno(){
     luz_log "  cerrojo de Unity ocupado: espero ($t s)"
     [ "$t" -ge "$LUZ_ESPERA" ] && { luz_log "  sigue ocupado tras $t s: no hago nada"; exec 9>&-; return 1; }
   done
+  return 0
 }
-suelta_turno(){ flock -u 9 2>/dev/null; exec 9>&- 2>/dev/null; }
+# Ojo: «exec 9>&- 2>/dev/null» dejaría el error estándar del guion cerrado para siempre (exec sin orden aplica sus
+# redirecciones al propio intérprete).
+suelta_turno(){ flock -u 9 2>/dev/null; exec 9>&-; }
 
 # Estado del Editor: «PLAY», «COMPILA», «LIBRE|escena activa|limpia|sucia» o lo que conteste si no responde.
 estado_editor(){
@@ -177,7 +187,34 @@ restaura_partidas(){
   rm -f "$TOMA_COPIA/.copiadas"
 }
 
-# Ventana Game a LUZ_W×LUZ_H y sin sincronía vertical; guarda lo que había para devolverlo. Imprime «ok|ancho×alto».
+# Juego en el panel que se ve (técnica de Codex, tools/luz/ter/panel.cs): sin ventana Game las tomas salían a 640×480
+# y vacías, y con Game flotante se dibujaba además la vista Scene en cada fotograma (tiempos falseados).
+# ter/medir.sh trae la suya (define fija_tamano_f0): ahí no se repite.
+TOMA_PANEL=""
+_luz_panel(){
+  local f r
+  f=$(mktemp "${LUZ_TMP:-/tmp}/panel-XXXXXX.cs") || return 1
+  sed "s/@@ACCION@@/$1/g" "$RAIZ/tools/luz/ter/panel.cs" > "$f"
+  r=$(evf "$f" 20)
+  rm -f "$f"
+  echo "$r"
+}
+prepara_panel(){
+  declare -F fija_tamano_f0 >/dev/null && return 0
+  local r
+  r=$(_luz_panel preparar)
+  if [[ $r == Hay\ una\ restauraci* ]]; then _luz_panel restaurar >/dev/null; r=$(_luz_panel preparar); fi
+  luz_log "  panel: $r"
+  if [[ $r == Juego* ]]; then TOMA_PANEL=1; fi
+}
+devuelve_panel(){
+  [ -n "$TOMA_PANEL" ] || return 0
+  luz_log "  panel: $(_luz_panel restaurar)"
+  TOMA_PANEL=""
+}
+
+# Ventana Game a LUZ_W×LUZ_H y sin sincronía vertical; deja en TOMA_VISTA lo que había («ok|índice|vsync|ancho×alto»)
+# para devolverlo. Se llama sin $(…): una subshell perdería TOMA_VISTA.
 fija_vista(){
   local r
   r=$(evl "var asm = typeof(UnityEditor.EditorWindow).Assembly; var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
@@ -193,7 +230,6 @@ fija_vista(){
     System.AppDomain.CurrentDomain.SetData(\"luzVistaPrevia\", idx + \"|\" + v);
     return \"ok|\" + idx + \"|\" + v + \"|\" + a + \"x\" + b;" 30)
   TOMA_VISTA=$r
-  echo "$r"
 }
 
 devuelve_vista(){
@@ -235,6 +271,30 @@ sal_play(){
   TOMA_MIA_PLAY=0
 }
 
+# Efectos de la etapa 1 (reflejos, vida y clima de Codex): LUZ_EFECTOS=off los apaga y LUZ_EFECTOS=on los enciende para la
+# toma (vacío: como estén). Son estáticos y el proyecto entra en Play sin recargar el dominio: sobreviven a Play, así que
+# se guardan los valores previos (TOMA_EFECTOS) y el cierre los devuelve. Por reflexión, por si alguno no existe.
+_luz_efectos_codigo='var tR = System.Type.GetType("ElBosque.Rendering.ReflectionSurface, ElBosque.Runtime"); var tV = System.Type.GetType("ElBosque.Ambient.VidaAmbiental, ElBosque.Runtime"); var tC = System.Type.GetType("ElBosque.Weather.ClimaRegional, ElBosque.Runtime");
+    var pR = tR == null ? null : tR.GetProperty("Quality"); var pV = tV == null ? null : tV.GetProperty("Activada"); var pC = tC == null ? null : tC.GetProperty("Activo");
+    string antes = (pR == null ? "-" : pR.GetValue(null).ToString()) + "|" + (pV == null ? "-" : pV.GetValue(null).ToString()) + "|" + (pC == null ? "-" : pC.GetValue(null).ToString());
+    if (pR != null && q[0] != "-") pR.SetValue(null, System.Enum.Parse(pR.PropertyType, q[0]));
+    if (pV != null && q[1] != "-") pV.SetValue(null, bool.Parse(q[1]));
+    if (pC != null && q[2] != "-") pC.SetValue(null, bool.Parse(q[2]));
+    return "efectos|" + antes;'
+TOMA_EFECTOS=""
+pon_efectos(){
+  local q r
+  case "$1" in off) q="Off|False|False" ;; on) q="High|True|True" ;; *) return 0 ;; esac
+  r=$(evl "var q = \"$q\".Split('|'); $_luz_efectos_codigo" 30)
+  [[ "$r" == efectos\|* ]] && TOMA_EFECTOS=${r#efectos|}
+  luz_log "  efectos de la etapa 1: $1 (antes reflejos|vida|clima = ${TOMA_EFECTOS:-?})"
+}
+devuelve_efectos(){
+  [ -n "$TOMA_EFECTOS" ] || return 0
+  evl "var q = \"$TOMA_EFECTOS\".Split('|'); $_luz_efectos_codigo" 30 >/dev/null
+  TOMA_EFECTOS=""
+}
+
 quita_gancho(){
   evl 'var d = System.AppDomain.CurrentDomain; var cb = d.GetData("luzTomaCb") as UnityEngine.Events.UnityAction; if (cb != null) UnityEngine.Application.onBeforeRender -= cb;
     var c = d.GetData("luzTomaCarga") as System.AssemblyLoadEventHandler; if (c != null) d.AssemblyLoad -= c;
@@ -272,7 +332,9 @@ cierra_toma(){
   luz_log "  cierre de la toma"
   quita_gancho
   sal_play
+  devuelve_efectos
   devuelve_vista
+  devuelve_panel
   restaura_partidas
   devuelve_escenas
   local fin
@@ -313,10 +375,11 @@ toma(){
   trap 'cierra_toma; exit 1' TERM INT HUP
   if ! abre_region "$escena"; then cierra_toma; return 3; fi
   copia_partidas
-  local vista
-  vista=$(fija_vista)
-  luz_log "  ventana Game: $vista"
+  prepara_panel
+  fija_vista
+  luz_log "  ventana Game: $TOMA_VISTA"
   if ! entra_play; then cierra_toma; return 1; fi
+  [ -n "$LUZ_EFECTOS" ] && pon_efectos "$LUZ_EFECTOS"
 
   local hecho=0
   if declare -F luz_pasos >/dev/null; then

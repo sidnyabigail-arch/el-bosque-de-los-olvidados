@@ -1,3 +1,4 @@
+using ElBosque.Core;
 using UnityEngine;
 
 namespace ElBosque.Resonance
@@ -14,10 +15,14 @@ namespace ElBosque.Resonance
         [SerializeField] GameObject present;
         [SerializeField] GameObject affected;
 
+        [Tooltip("Si se recupera la variante afectada, también al cargar reaparece la presente.")]
+        [SerializeField] string clearedBy;
+
         public bool IsAffected { get; private set; }
 
         public void Apply(bool affectedVariant)
         {
+            affectedVariant &= string.IsNullOrEmpty(clearedBy) || !GameState.Reached(clearedBy);
             IsAffected = affectedVariant;
             if (pending != null) pending.SetActive(false);
             if (present != null) present.SetActive(!affectedVariant);

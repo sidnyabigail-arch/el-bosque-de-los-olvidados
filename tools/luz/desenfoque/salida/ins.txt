@@ -1,0 +1,16 @@
+== ins 2026-11-29 03:50:09
+ins Diario de la molinera
+pedida True
+modo Ins transicion False | foco 0.37 gato NaN nitido 0.12..0.62 pesos (0.00, 0.00, 1.00) director True
+ter Zona TER
+modo Ter transicion False | foco 1.61 gato 1.79 nitido 0.19..3.89 pesos (0.00, 1.00, 0.00) director True
+tiras: /home/usuario/Projects/Game/Art/Luz/desenfoque/ins_sin_con.jpg y /home/usuario/Projects/Game/Art/Luz/desenfoque/ter_sin_con.jpg (izquierda sin, derecha con)
+consola:      30 "message":"UnityException: TagToID is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead. Called from MonoBehaviour 'IsoOccluder' on game 
+== ins 2026-11-29 03:58:24
+ins Diario de la molinera
+pedida True
+modo Ins transicion False | foco 0.37 gato NaN nitido 0.12..0.62 pesos (0.00, 0.00, 1.00) director True
+ter Zona TER
+modo Ter transicion False | foco 1.61 gato 1.79 nitido 0.19..3.89 pesos (0.00, 1.00, 0.00) director True
+tiras: /home/usuario/Projects/Game/Art/Luz/desenfoque/ins_sin_con.jpg y /home/usuario/Projects/Game/Art/Luz/desenfoque/ter_sin_con.jpg (izquierda sin, derecha con)
+consola:      30 "message":"UnityException: TagToID is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead. Called from MonoBehaviour 'IsoOccluder' on game 

@@ -1,0 +1,87 @@
+escena	objeto del emisor	material o recurso	cantidad
+Valdara	Hojas que caen	_Project/Materials/Hojas que caen.mat	137
+Valdara	Luciérnagas	_Project/Materials/Sendero/Sendero luciérnaga.mat	10
+Valdara	Niebla del arco	_Project/Materials/Sendero/Sendero niebla.mat	1
+Valdara	Polvo de la primera	_Project/Materials/Sendero/Sendero niebla.mat	1
+Valdara	Polvo de la segunda	_Project/Materials/Sendero/Sendero niebla.mat	1
+JardinUltimo	Chispas del santuario	_Project/Materials/Jardin/Resplandor.mat	1
+JardinUltimo	Chispas	_Project/Materials/Jardin/Resplandor.mat	1
+JardinUltimo	Halo	_Project/Materials/Jardin/Halo.mat	10
+JardinUltimo	Hojas que caen	_Project/Materials/Hojas que caen.mat	17
+JardinUltimo	Pétalos	_Project/Materials/Hojas que caen.mat	1
+CorazonBlanco	Hilo dorado 1: nudo	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Hilo dorado 2: nudo	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Hilo dorado 3: nudo	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Pedestal de la campana: resplandor de la anilla	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Cristal 1 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Cristal 2 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Cristal 3 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 12 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 13 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 14 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 15 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 16 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 17 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 18 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 19 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 20 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 21 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 22 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 23 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 24 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 25 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 26 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol 27 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Colgante 30 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Colgante 31 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 1 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 10 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 11 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 2 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 28 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 29 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 3 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 4 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 5 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 6 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 7 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 8 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Farol_Grande 9 (halo)	_Project/Materials/Jardin/Halo.mat	1
+CorazonBlanco	Gotas	_Project/Materials/Jardin/Resplandor.mat	6
+CorazonBlanco	Motas bajo la copa	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Motas del cristal 1	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Motas del cristal 2	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Motas del cristal 3	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Motas del tronco	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Motas sobre la arena	_Project/Materials/Jardin/Resplandor.mat	1
+CorazonBlanco	Pétalos que caen 1	_Project/Materials/Corazon/Corazon pétalos.mat	1
+CorazonBlanco	Pétalos que caen 2	_Project/Materials/Corazon/Corazon pétalos.mat	1
+CumbresEco	Humo de la casa de Nara	_Project/Materials/Cumbres/Humo del obrador.mat	1
+CumbresEco	Rocío de la caída 1	_Project/Materials/Cumbres/Agua pulverizada.mat	1
+CumbresEco	Rocío de la caída 2	_Project/Materials/Cumbres/Agua pulverizada.mat	1
+CumbresEco	Rocío de la caída 3	_Project/Materials/Cumbres/Agua pulverizada.mat	1
+CumbresEco	Rocío de la caída 4	_Project/Materials/Cumbres/Agua pulverizada.mat	1
+CumbresEco	Rocío de la caída 5	_Project/Materials/Cumbres/Agua pulverizada.mat	1
+AldeaSumergida	Farol de cabaña del refugio (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de casa central (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la barca (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la compuerta (derecha) (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la compuerta (izquierda) (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la escalera (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la pasarela (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol de la salida (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol del muelle (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol del puesto (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol del relojero (derecha) (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol del relojero (izquierda) (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Farol del toldo (halo)	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de cabaña del refugio	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa bajo el relojero b	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa central	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa de la chimenea	_Project/Materials/Jardin/Halo.mat	2
+AldeaSumergida	Ventana de casa de piedra	_Project/Materials/Jardin/Halo.mat	2
+AldeaSumergida	Ventana de casa del este	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa del norte	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa del oeste b	_Project/Materials/Jardin/Halo.mat	1
+AldeaSumergida	Ventana de casa del sur	_Project/Materials/Jardin/Halo.mat	1
+PantanoOlvido	Aureola del candil	_Project/Materials/Pantano/Aureola de miel.mat	8

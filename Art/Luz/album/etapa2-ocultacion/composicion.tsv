@@ -1,0 +1,2 @@
+features_activas	postprocesado	V_calidad	V_intensidad	D_calidad	D_intensidad	opacidad_madera	opacidad_copa	modelo_enemigo
+ScreenSpaceAmbientOcclusion,Fantasmas,Bordes,Luz volumétrica,Desenfoque	True	High	0.65	High	0.8	1	0.3	Corteza de prueba (modelo del encuentro)

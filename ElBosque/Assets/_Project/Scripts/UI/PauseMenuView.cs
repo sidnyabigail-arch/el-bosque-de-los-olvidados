@@ -352,9 +352,11 @@ namespace ElBosque.UI
 
         /// <summary>
         /// Filas del panel de opciones. Cada control nuevo es una línea: <c>AddSlider(etiqueta, leer, escribir)</c> para un
-        /// valor 0–1 (se muestra en %) o <c>AddToggle(etiqueta, leer, escribir)</c> para sí/no. Quien escribe guarda su
+        /// valor 0–1 (se muestra en %), <c>AddToggle(etiqueta, leer, escribir)</c> para sí/no o
+        /// <c>AddChoice(etiqueta, nombres, leer, escribir)</c> para elegir entre unos pocos niveles. Quien escribe guarda su
         /// valor; al salir del panel se llama a <see cref="GameSettings.Save"/>. Los volúmenes de efectos y de ambiente
-        /// del servicio de sonido (ElBosque.Audio) van aquí, debajo del general.
+        /// del servicio de sonido (ElBosque.Audio) van aquí, debajo del general. Las tres gráficas cambian estáticos que
+        /// los efectos leen en cada fotograma: con la pausa abierta ya se ven detrás del velo.
         /// </summary>
         void AddOptionRows()
         {
@@ -363,7 +365,15 @@ namespace ElBosque.UI
             AddSlider("Ambiente", () => GameAudio.AmbienceVolume, v => GameAudio.AmbienceVolume = v);
             AddToggle("Pantalla completa", () => GameSettings.Fullscreen, v => GameSettings.Fullscreen = v);
             AddSlider("Sacudidas de cámara", () => GameSettings.CameraShake, v => GameSettings.CameraShake = v);
+            AddToggle("Mostrar objetivo", () => GameSettings.ShowObjective, GameSettings.SetShowObjective);
+            AddChoice("Calidad gráfica", GraphicsLevelNames, () => (int)GameSettings.GraphicsQuality,
+                v => GameSettings.GraphicsQuality = (GameSettings.GraphicsLevel)v);
+            AddToggle("Desenfoque", () => GameSettings.FocusBlurEnabled, v => GameSettings.FocusBlurEnabled = v);
+            AddToggle("Luz volumétrica", () => GameSettings.VolumetricLightEnabled, v => GameSettings.VolumetricLightEnabled = v);
         }
+
+        /// <summary>Nombres de <see cref="GameSettings.GraphicsLevel"/>, en su orden.</summary>
+        static readonly string[] GraphicsLevelNames = { "Baja", "Media", "Alta" };
 
         void CloseOptions()
         {
@@ -540,6 +550,32 @@ namespace ElBosque.UI
             row.valueText = () => get() ? "Sí" : "No";
             row.step = _ => set(!get());
             row.choose = () => set(!get());
+            row.element = OptionLine();
+            row.label = Text(text, textFont, 36f, Idle);
+            row.label.style.flexGrow = 1f;
+            row.element.Add(row.label);
+            row.value = Text("", textFont, 36f, Idle);
+            row.value.style.width = 110f;
+            row.value.style.unityTextAlign = TextAnchor.MiddleRight;
+            row.element.Add(row.value);
+            AddRow(row);
+        }
+
+        /// <summary>
+        /// Un nivel entre <paramref name="names"/> (índices 0…n-1, de menos a más). Izquierda y derecha bajan y suben sin
+        /// dar la vuelta; Elegir (o pulsar con el ratón) pasa al siguiente y del último vuelve al primero.
+        /// </summary>
+        void AddChoice(string text, string[] names, Func<int> get, Action<int> set)
+        {
+            var row = new Row { text = text };
+            int Current() => Mathf.Clamp(get(), 0, names.Length - 1);
+            row.valueText = () => names[Current()];
+            row.step = direction =>
+            {
+                int next = Mathf.Clamp(Current() + direction, 0, names.Length - 1);
+                if (next != Current()) set(next);
+            };
+            row.choose = () => set((Current() + 1) % names.Length);
             row.element = OptionLine();
             row.label = Text(text, textFont, 36f, Idle);
             row.label.style.flexGrow = 1f;

@@ -1,0 +1,6 @@
+10:25:11   panel: Juego en la vista existente
+Resolución de Play: 1920x1080
+10:25:42   panel: Panel original restituido
+10:25:43   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+10:25:46   escenas: devueltas
+Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

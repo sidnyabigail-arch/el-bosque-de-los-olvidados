@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Uso: mide.sh <región> <punto> [fase] [--muestras 240] [--sin 'C#'] [--con 'C#'] [--rondas 2] [--nota texto]
+#              [--sin-efectos | --con-efectos]   (reflejos, vida y clima de la etapa 1 apagados o en alto; ver album.sh)
 #
 # Coste de un punto en Play (sección 9 del plan «Luz viva»): tiempo de fotograma (mediana y percentil 95 de
 # Time.unscaledDeltaTime, recogido en Application.onBeforeRender, sin los fotogramas que se comen los script eval),
@@ -31,11 +32,14 @@ while [ $# -gt 0 ]; do
     --con) con=$2; shift 2 ;;
     --rondas) rondas=$2; shift 2 ;;
     --nota) nota=$2; shift 2 ;;
+    --sin-efectos) LUZ_EFECTOS=off; shift ;;
+    --con-efectos) LUZ_EFECTOS=on; shift ;;
     *) echo "No entiendo «$1»"; exit 2 ;;
   esac
 done
 region_valida "$region" || exit 2
 [ -n "$fase" ] || { [ "$region" = valdara ] && fase=tarde || fase=unica; }
+[ -n "$LUZ_EFECTOS" ] && nota="${nota:+$nota; }efectos etapa 1 $LUZ_EFECTOS"
 if [ "$region" != valdara ] && [ "$fase" != unica ]; then echo "Aviso: $region no tiene fases; fase «unica»."; fase=unica; fi
 case "$fase" in tarde|noche|amanecer|unica) ;; *) echo "Fase desconocida «$fase»"; exit 2 ;; esac
 [[ "$muestras" =~ ^[0-9]+$ ]] && [ "$muestras" -ge 120 ] || { echo "--muestras: 120 o más"; exit 2; }

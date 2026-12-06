@@ -1,0 +1,11 @@
+== iso 2026-11-29 03:08:14
+fotograma 0 (gato a -5.5 m del foco a lo largo del suelo): caja 81x106+602+547: 31.4837 (0.00366686) píxeles distintos con/sin | foco 40.00 gato 35.49 nitido 31.89..43.00 pesos (1.00, 0.00, 0.00) director True
+fotograma 1 (gato a -4 m del foco a lo largo del suelo): caja 81x106+602+481: 0.00130719 (1.52247e-07) píxeles distintos con/sin | foco 40.00 gato 36.72 nitido 33.12..43.00 pesos (1.00, 0.00, 0.00) director True
+fotograma 2 (gato a -2.5 m del foco a lo largo del suelo): caja 81x106+602+416: 0 (0) píxeles distintos con/sin | foco 40.00 gato 37.95 nitido 34.35..43.00 pesos (1.00, 0.00, 0.00) director True
+fotograma 3 (gato a -1 m del foco a lo largo del suelo): caja 81x106+602+351: 0 (0) píxeles distintos con/sin | foco 40.00 gato 39.18 nitido 35.58..43.00 pesos (1.00, 0.00, 0.00) director True
+fotograma 4 (gato a 0.5 m del foco a lo largo del suelo): caja 81x106+602+286: 0 (0) píxeles distintos con/sin | foco 40.00 gato 40.41 nitido 36.81..44.01 pesos (1.00, 0.00, 0.00) director True
+fotograma 5 (gato a 2 m del foco a lo largo del suelo): caja 81x106+602+221: 0.00784314 (9.1348e-07) píxeles distintos con/sin | foco 40.00 gato 41.64 nitido 37.00..45.24 pesos (1.00, 0.00, 0.00) director True
+fotograma 6 (gato a 3.5 m del foco a lo largo del suelo): caja 81x106+602+155: 0 (0) píxeles distintos con/sin | foco 40.00 gato 42.87 nitido 37.00..46.47 pesos (1.00, 0.00, 0.00) director True
+fotograma 7 (gato a 5 m del foco a lo largo del suelo): caja 81x106+602+90: 0 (0) píxeles distintos con/sin | foco 40.00 gato 44.10 nitido 37.00..47.70 pesos (1.00, 0.00, 0.00) director True
+tiras: /home/usuario/Projects/Game/Art/Luz/desenfoque/iso_gato_cruza_con.jpg y _sin.jpg
+consola:      30 "message":"UnityException: TagToID is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead. Called from MonoBehaviour 'IsoOccluder' on game 

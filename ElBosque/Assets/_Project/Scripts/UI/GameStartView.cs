@@ -19,6 +19,7 @@ namespace ElBosque.UI
     {
         [SerializeField] PlayerInputReader input;
         [SerializeField] ComicView comicView;
+        [SerializeField] GameDatabase database;
         [SerializeField] ComicAsset opening;
         [SerializeField] string firstScene = "Valdara";
         [SerializeField] string saveFile = "valdara_guardado.json";
@@ -27,10 +28,12 @@ namespace ElBosque.UI
 
         VisualElement root;
         Label[] options;
+        Label loadStatus;
         string[] actions;
         readonly PanelNavigation navigation = new PanelNavigation();
         int selected;
         bool busy;
+        AsyncOperation senderoPreparado;
 
         bool HasSave => File.Exists(Path.Combine(Application.persistentDataPath, saveFile));
 
@@ -80,6 +83,11 @@ namespace ElBosque.UI
                 options[i] = option;
                 root.Add(option);
             }
+            loadStatus = new Label();
+            loadStatus.style.display = DisplayStyle.None;
+            loadStatus.style.color = new Color(.98f, .83f, .60f);
+            loadStatus.style.fontSize = 25;
+            root.Add(loadStatus);
             Select(0);
         }
 
@@ -114,12 +122,22 @@ namespace ElBosque.UI
                 case "nueva":
                     busy = true;
                     root.style.display = DisplayStyle.None;
-                    comicView.Play(opening, () => SceneManager.LoadScene(firstScene), keepBlack: true);
+                    if (Application.CanStreamedLevelBeLoaded(firstScene))
+                    {
+                        senderoPreparado = SceneManager.LoadSceneAsync(firstScene);
+                        if (senderoPreparado != null) senderoPreparado.allowSceneActivation = false;
+                    }
+                    comicView.Play(opening, () => StartCoroutine(CargarSendero()));
                     break;
                 case "continuar":
                     busy = true;
-                    DontDestroyOnLoad(gameObject);
-                    StartCoroutine(Continue());
+                    string path = Path.Combine(Application.persistentDataPath, saveFile);
+                    if (!SaveSystem.LoadFile(path, firstScene, database))
+                    {
+                        busy = false;
+                        loadStatus.text = "No se pudo leer la partida guardada.";
+                        loadStatus.style.display = DisplayStyle.Flex;
+                    }
                     break;
                 default:
 #if UNITY_EDITOR
@@ -131,16 +149,31 @@ namespace ElBosque.UI
             }
         }
 
-        /// <summary>La partida la carga el SaveSystem de la escena de juego: se abre esa escena y se le pide.</summary>
-        IEnumerator Continue()
+        IEnumerator CargarSendero()
         {
-            yield return SceneManager.LoadSceneAsync(firstScene);
-            // Un fotograma para que pase el Start de esta escena: Load() la recarga, y si su Start aún no ha corrido
-            // gastaría aquí la posición guardada y la escena recargada arrancaría en el punto inicial.
+            root.style.display = DisplayStyle.Flex;
+            foreach (var option in options) option.style.display = DisplayStyle.None;
+            loadStatus.text = "Cargando el sendero de Valdara…";
+            loadStatus.style.display = DisplayStyle.Flex;
+            // Pintar el aviso antes de que la activación de la escena ocupe el hilo de Unity.
             yield return null;
-            var saves = FindAnyObjectByType<SaveSystem>();
-            if (saves != null) saves.Load();
-            Destroy(gameObject);
+            yield return new WaitForEndOfFrame();
+            if (senderoPreparado != null)
+            {
+                senderoPreparado.allowSceneActivation = true;
+                yield return senderoPreparado;
+                yield break;
+            }
+            foreach (var option in options) option.style.display = DisplayStyle.Flex;
+            loadStatus.text = "No se ha podido abrir el sendero de Valdara.";
+            busy = false;
+        }
+
+        void OnDestroy()
+        {
+            // Si se cierra la escena de título desde el Editor, se libera la cola de cargas pendientes.
+            if (senderoPreparado != null && !senderoPreparado.isDone)
+                senderoPreparado.allowSceneActivation = true;
         }
 
         static string Name(string action) => action == "nueva" ? "Nueva partida" : action == "continuar" ? "Continuar" : "Salir";

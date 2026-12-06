@@ -12,8 +12,7 @@ namespace ElBosque.UI
     /// las viñetas en su sitio (rectángulos, polígonos inclinados, a sangre, giradas y por capas, con personajes
     /// recortados que pisan los marcos); la cámara encuadra una viñeta, la hace aparecer, deja leer sus textos y
     /// viaja a la siguiente. Al acabar una página se abre a la página entera y pasa a la siguiente; al final, el
-    /// rótulo de cierre sobre negro. Confirmar (o un clic) avanza; sin pulsar nada no avanza solo. Cancelar dos
-    /// veces seguidas lo salta entero.
+    /// rótulo de cierre sobre negro. Confirmar (o un clic) avanza; sin pulsar nada no avanza solo. Cancelar abre las opciones para omitir una página o el cómic.
     /// Todo se construye por código sobre el UIDocument del mismo objeto. Las viñetas se dibujan con mallas
     /// (<see cref="ComicShape"/>), porque UI Toolkit solo recorta rectángulos. Las cajas de texto viven dentro de la
     /// viñeta, en unidades de página, con un tamaño calculado para que en pantalla, con su viñeta encuadrada, salgan
@@ -32,23 +31,19 @@ namespace ElBosque.UI
         const float OverviewMargin = 0.035f;
         const float MaxScale = 3.2f;
         // Tiempos (segundos, tiempo real)
-        const float OpeningFade = 0.9f;
-        const float OverviewMove = 0.9f;    // solo al final: la última página entera antes del rótulo
-        const float OverviewHold = 1.6f;
-        const float PageTurnMove = 1.25f;
+        const float OpeningFade = 0.35f;
+        const float OverviewMove = 0.45f;    // solo al final: la última página entera antes del rótulo
+        const float OverviewHold = 0.65f;
+        const float PageTurnMove = 0.55f;
         const float PageTurnArc = 0.12f;    // cuánto se curva el viaje entre páginas (fracción de la distancia)
         const float PageTurnView = 0.72f;   // a mitad del viaje se ven unas 0,72 alturas de página
         const float LeftPageDim = 0.45f;    // atenuado de la hoja que queda atrás
-        const float EntranceSeconds = 0.6f;
-        const float RiderDelay = 0.18f;     // los recortes aparecen un poco después que su viñeta
-        const float CutSeconds = 0.5f;
-        const float CaptionFade = 0.3f;
-        const float CharsPerSecond = 46f;
-        const float SkipWindow = 2.5f;
-        const float TitleBlackout = 1.1f;
-        const float TitleIn = 1.5f;
-        const float TitleHold = 3.4f;
-        const float ClosingFade = 0.9f;
+        const float EntranceSeconds = 0.28f;
+        const float RiderDelay = 0.07f;     // los recortes aparecen un poco después que su viñeta
+        const float CutSeconds = 0.24f;
+        const float TitleBlackout = 0.35f;
+        const float TitleIn = 0.55f;
+        const float TitleHold = 1.5f;
         const float AmbienceFade = 1.8f;
         // Tamaños EN PANTALLA (unidades del panel de UI: 1 = 1 px a 1920×1080). Letra redonda (Alegreya) en minúsculas,
         // con mayúscula solo donde la lleva el texto; las líneas, de unas 30–34 letras. El ancho de la caja sale del
@@ -89,7 +84,8 @@ namespace ElBosque.UI
         [SerializeField, Range(0f, 1f)] float effectsVolume = 0.6f;
         [SerializeField, Range(0f, 1f)] float ambienceVolume = 0.35f;
 
-        enum Phase { Idle, Opening, Travel, Entering, Reading, OverviewHold, Title, Closing }
+        enum Phase { Idle, Opening, Travel, Entering, Reading, OverviewHold, Title }
+        enum SkipMenu { Closed, Choices, Page, Comic }
 
         struct Cam
         {
@@ -107,8 +103,6 @@ namespace ElBosque.UI
             public ComicBalloon balloon; // globos: el propio contenedor, que dibuja el globo
             public Label[] lines;        // una por frase: el texto partido por sus saltos de línea
             public string[] sentences;   // las frases tal como vienen
-            public string[] parts;       // las mismas, con los saltos de línea elegidos (ver BreakLines)
-            public int[] starts;         // dónde empieza cada frase en el texto
             public Color ink;            // tinta y papel: el atenuado acerca la una al otro
             public Color paper;
             public Color edge;
@@ -118,9 +112,7 @@ namespace ElBosque.UI
             public float lineChars;      // el mismo, en letras
             public bool balanced;        // ya tiene el ancho que reparte sus líneas por igual
             public int narrowed;         // veces que se ha estrechado para caber donde ha quedado
-            public float time = -1f; // < 0: aún no ha salido
-            public float typed;
-            public bool Done => typed >= data.text.Length;
+            public bool visible;
         }
 
         class PanelView
@@ -151,6 +143,8 @@ namespace ElBosque.UI
             public float shadeValue;
             public PanelView host;       // recortes: la viñeta con la que aparecen
             public Vector2 pageSize;
+            public bool lecturaPorEncuadres;
+            public readonly List<CaptionView> lectura = new List<CaptionView>();
             public readonly List<PanelView> riders = new List<PanelView>();
             public bool EntranceDone => entrance >= EntranceSeconds;
         }
@@ -165,6 +159,14 @@ namespace ElBosque.UI
         Label promptKey;
         Label promptArrow;
         Label skipHint;
+        VisualElement skipOverlay;
+        Label skipQuestion;
+        readonly Label[] skipOptions = new Label[3];
+        readonly PanelNavigation skipNavigation = new PanelNavigation();
+        SkipMenu skipMenu;
+        int skipSelected;
+        int skipPointer = -1;
+        bool requestOptions;
         ComicParticles particles;
         AudioSource effects;
         readonly AudioSource[] ambience = new AudioSource[2];
@@ -177,10 +179,10 @@ namespace ElBosque.UI
         bool holdBlack;
         InputContext returnContext;
         readonly List<PanelView> views = new List<PanelView>();   // paradas de la cámara, en orden de lectura
-        readonly List<PanelView> cutouts = new List<PanelView>();
         int[] pageStart = Array.Empty<int>();
         int current;
         int captionIndex = -1;
+        bool textosJuntos;
         Phase phase = Phase.Idle;
         float phaseTime;
         Vector2 viewport;
@@ -206,7 +208,6 @@ namespace ElBosque.UI
         float shakeTime = -1f;
         float shakeDuration;
         float shakeAmplitude;
-        float skipUntil;
         bool clicked;
         bool titleFadingOut;
         float titleOutTime;
@@ -224,7 +225,7 @@ namespace ElBosque.UI
         /// <summary>Qué está haciendo el reproductor, para pruebas.</summary>
         public string Stage => phase.ToString();
         /// <summary>Textos de la viñeta actual, para pruebas.</summary>
-        public int CaptionCount => views.Count > 0 ? views[current].captions.Length : 0;
+        public int CaptionCount => views.Count > 0 ? views[current].lectura.Count : 0;
         /// <summary>Cuántos textos de la viñeta actual se ven ya enteros (aparecidos, escritos y con el atenuado de
         /// los anteriores terminado), para pruebas y capturas.</summary>
         public int CaptionsShown
@@ -232,13 +233,13 @@ namespace ElBosque.UI
             get
             {
                 if (views.Count == 0 || phase != Phase.Reading) return 0;
-                CaptionView[] captions = views[current].captions;
+                List<CaptionView> captions = views[current].lectura;
                 int shown = 0;
-                for (int i = 0; i < captions.Length && i <= captionIndex; i++)
+                for (int i = 0; i < captions.Count; i++)
                 {
                     CaptionView caption = captions[i];
-                    float dim = i < captionIndex ? 1f : 0f;
-                    if (caption.time >= CaptionFade && caption.Done && Mathf.Abs(caption.dim - dim) < 0.01f) shown++;
+                    float dim = !comic.lecturaPorEncuadres && i < captionIndex ? 1f : 0f;
+                    if (caption.visible && Mathf.Abs(caption.dim - dim) < 0.01f) shown++;
                 }
                 return shown;
             }
@@ -334,15 +335,106 @@ namespace ElBosque.UI
             prompt.Add(promptArrow);
             root.Add(prompt);
 
-            skipHint = Text(24, new Color(1f, 1f, 1f, 0.75f));
+            skipHint = Text(22f, new Color(.98f, .93f, .82f));
+            skipHint.name = "comic-omitir";
+            skipHint.pickingMode = PickingMode.Position;
             SetFont(skipHint, LabelFont);
             skipHint.style.position = Position.Absolute;
-            skipHint.style.right = 48f;
-            skipHint.style.top = 32f;
-            skipHint.style.display = DisplayStyle.None;
+            skipHint.style.right = 32f;
+            skipHint.style.top = 20f;
+            Pad(skipHint, 4f, 12f);
+            skipHint.style.backgroundColor = new Color(.07f, .055f, .08f, .85f);
+            skipHint.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (e.button == 0) requestOptions = true;
+                e.StopPropagation();
+            });
             root.Add(skipHint);
 
-            root.RegisterCallback<PointerDownEvent>(_ => clicked = true);
+            skipOverlay = Fill(new VisualElement { name = "comic-saltos" });
+            skipOverlay.style.alignItems = Align.Center;
+            skipOverlay.style.justifyContent = Justify.Center;
+            skipOverlay.style.backgroundColor = new Color(.045f, .035f, .055f, .78f);
+            skipOverlay.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
+            var card = new VisualElement();
+            Pad(card, 22f, 32f);
+            card.style.backgroundColor = new Color(.12f, .10f, .14f);
+            Border(card, 1.5f, new Color(.68f, .52f, .29f), 5f);
+            skipOverlay.Add(card);
+            skipQuestion = Text(33f, new Color(.98f, .94f, .85f));
+            SetFont(skipQuestion, captionFont);
+            skipQuestion.style.marginBottom = 14f;
+            card.Add(skipQuestion);
+            for (int i = 0; i < skipOptions.Length; i++)
+            {
+                int index = i;
+                Label option = Text(26f, Color.white);
+                option.name = $"comic-opcion-{i}";
+                SetFont(option, captionFont);
+                Pad(option, 5f, 12f);
+                option.pickingMode = PickingMode.Position;
+                option.RegisterCallback<PointerDownEvent>(e =>
+                {
+                    if (e.button == 0) skipPointer = index;
+                    e.StopPropagation();
+                });
+                card.Add(option);
+                skipOptions[i] = option;
+            }
+            root.Add(skipOverlay);
+            SetSkipMenu(SkipMenu.Closed);
+            root.RegisterCallback<PointerDownEvent>(e => { if (e.button == 0) clicked = true; });
+        }
+
+        void SetSkipMenu(SkipMenu menu)
+        {
+            skipMenu = menu;
+            skipSelected = 0;
+            skipPointer = -1;
+            bool open = menu != SkipMenu.Closed;
+            skipOverlay.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            skipHint.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+            if (!open) return;
+            bool choices = menu == SkipMenu.Choices;
+            bool page = menu == SkipMenu.Page;
+            string number = $"{PageIndex + 1}/{pageStart.Length}";
+            skipQuestion.text = choices ? $"Página {number}" : page ? $"¿Omitir el resto de la página {number}?" : "¿Omitir todo el cómic?";
+            skipOptions[0].text = "Seguir leyendo";
+            skipOptions[1].text = choices ? "Omitir esta página…" : page ? "Sí, omitir la página" : "Sí, ir al sendero";
+            skipOptions[2].text = "Omitir todo el cómic…";
+            skipOptions[2].style.display = choices ? DisplayStyle.Flex : DisplayStyle.None;
+            SelectSkip(0);
+        }
+
+        void SelectSkip(int index)
+        {
+            skipSelected = index;
+            for (int i = 0; i < skipOptions.Length; i++)
+            {
+                bool selected = i == index;
+                skipOptions[i].style.backgroundColor = selected ? new Color(.92f, .71f, .33f) : Color.clear;
+                skipOptions[i].style.color = selected ? new Color(.12f, .08f, .07f) : new Color(.95f, .91f, .82f);
+            }
+        }
+
+        void ChooseSkip(int index)
+        {
+            if (index == 0) { SetSkipMenu(SkipMenu.Closed); return; }
+            if (skipMenu == SkipMenu.Choices)
+            {
+                SetSkipMenu(index == 1 ? SkipMenu.Page : SkipMenu.Comic);
+                return;
+            }
+            bool page = skipMenu == SkipMenu.Page;
+            SetSkipMenu(SkipMenu.Closed);
+            if (!page || phase == Phase.Title) { Finish(); return; }
+            if (PageIndex + 1 < pageStart.Length)
+            {
+                JumpTo(PageIndex + 1, 0);
+                FinishEntrance(views[current]);
+                BeginReading();
+            }
+            else LeavePage();
         }
 
         void OnDisable()
@@ -367,7 +459,9 @@ namespace ElBosque.UI
             finished = onFinished;
             holdBlack = keepBlack;
             titleFadingOut = false;
-            skipUntil = 0f;
+            requestOptions = false;
+            clicked = false;
+            SetSkipMenu(SkipMenu.Closed);
             shakeTime = -1f;
             showingPage = false;
             targetPage = -1;
@@ -405,13 +499,10 @@ namespace ElBosque.UI
                 bool before = i < target;
                 SetSeen(view, before);
                 foreach (PanelView rider in view.riders) SetSeen(rider, before);
-                foreach (CaptionView caption in view.captions)
+                foreach (CaptionView caption in view.lectura)
                 {
-                    caption.time = before ? CaptionFade : -1f;
-                    caption.typed = before ? caption.data.text.Length : 0f;
+                    caption.visible = before;
                     caption.wrap.style.opacity = before ? 1f : 0f;
-                    caption.wrap.style.translate = new Translate(0f, 0f);
-                    ShowTyped(caption, before ? caption.data.text.Length : 0f);
                     caption.dim = 0f;
                     ApplyDim(caption);
                 }
@@ -454,8 +545,12 @@ namespace ElBosque.UI
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.1f) * Mathf.Max(0f, Speed);
             bool confirm = clicked || (input != null && input.ConfirmPressedThisFrame);
             bool cancel = input != null && input.CancelPressedThisFrame;
+            if (!ViewportReady())
+            {
+                clicked = confirm;
+                return;
+            }
             clicked = false;
-            if (!ViewportReady()) return;
 
             Vector2 size = root.layout.size;
             if (size != viewport)
@@ -465,22 +560,26 @@ namespace ElBosque.UI
                 if (phase != Phase.Opening && phase != Phase.Travel) cam = TargetCam();
             }
 
+            skipHint.text = $"{(input != null ? input.CancelGlyph : "Clic")}  Omitir…";
+            if (cancel || requestOptions)
+            {
+                requestOptions = false;
+                SetSkipMenu(skipMenu == SkipMenu.Closed ? SkipMenu.Choices : SkipMenu.Closed);
+                return;
+            }
+            if (skipMenu != SkipMenu.Closed)
+            {
+                int count = skipMenu == SkipMenu.Choices ? 3 : 2;
+                int step = input == null ? 0 : skipNavigation.Step(input.Navigate).y;
+                if (step != 0) SelectSkip((skipSelected + step + count) % count);
+                if (skipPointer >= 0 || confirm) ChooseSkip(skipPointer >= 0 ? skipPointer : skipSelected);
+                return;
+            }
+
             phaseTime += dt;
             UpdateAudio(dt);
             UpdatePanels(dt);
             if (shakeTime >= 0f) shakeTime += dt;
-
-            if (cancel && phase != Phase.Closing)
-            {
-                if (Time.unscaledTime < skipUntil)
-                {
-                    BeginClosing();
-                    return;
-                }
-                skipUntil = Time.unscaledTime + SkipWindow;
-                skipHint.text = $"{(input != null ? input.CancelGlyph : "Esc")}  otra vez para saltar";
-            }
-            skipHint.style.display = Time.unscaledTime < skipUntil && phase != Phase.Closing ? DisplayStyle.Flex : DisplayStyle.None;
 
             bool waiting = false;
             switch (phase)
@@ -495,20 +594,36 @@ namespace ElBosque.UI
                         StartEntrance(current);
                     }
                     curtain.style.opacity = 1f - Smooth(phaseTime / OpeningFade);
-                    if (phaseTime >= OpeningFade) SetPhase(Phase.Entering);
+                    if (confirm)
+                    {
+                        curtain.style.opacity = 0f;
+                        FinishEntrance(views[current]);
+                        BeginReading();
+                    }
+                    else if (phaseTime >= OpeningFade) SetPhase(Phase.Entering);
                     break;
 
                 case Phase.Travel:
-                    UpdateMove(dt);
+                    UpdateMove(confirm ? moveDuration : dt);
+                    if (confirm && phase == Phase.Entering)
+                    {
+                        FinishEntrance(views[current]);
+                        BeginReading();
+                    }
                     break;
 
                 case Phase.Entering:
                     if (confirm) FinishEntrance(views[current]);
-                    if (views[current].EntranceDone && phaseTime > 0.15f) BeginReading();
+                    if (confirm || views[current].EntranceDone) BeginReading();
                     break;
 
                 case Phase.Reading:
-                    waiting = UpdateReading(confirm);
+                    if (confirm)
+                    {
+                        if (captionIndex + 1 < views[current].lectura.Count) ShowNextCaption();
+                        else NextPanel();
+                    }
+                    waiting = phase == Phase.Reading;
                     break;
 
                 case Phase.OverviewHold:
@@ -520,17 +635,6 @@ namespace ElBosque.UI
                     if (comic == null) return;
                     break;
 
-                case Phase.Closing:
-                    float closing = Mathf.Clamp01(phaseTime / ClosingFade);
-                    curtain.style.opacity = Mathf.Max(curtain.resolvedStyle.opacity, closing);
-                    titleGroup.style.opacity = Mathf.Min(titleGroup.resolvedStyle.opacity, 1f - closing);
-                    prompt.style.opacity = 0f;
-                    if (closing >= 1f)
-                    {
-                        Finish();
-                        return;
-                    }
-                    break;
             }
 
             ApplyCamera();
@@ -549,39 +653,41 @@ namespace ElBosque.UI
         {
             SetPhase(Phase.Reading);
             captionIndex = -1;
-            ShowNextCaption();
+            var lectura = views[current].lectura;
+            textosJuntos = comic.lecturaPorEncuadres && !SeSuperponen(lectura);
+            if (textosJuntos)
+            {
+                foreach (CaptionView caption in lectura) SetCaptionVisible(caption, true);
+                captionIndex = lectura.Count - 1;
+            }
+            else ShowNextCaption();
         }
 
-        /// <summary>Devuelve true si está esperando a que se pulse Confirmar.</summary>
-        bool UpdateReading(bool confirm)
+        static void SetCaptionVisible(CaptionView caption, bool visible)
         {
-            PanelView view = views[current];
-            CaptionView caption = captionIndex >= 0 && captionIndex < view.captions.Length ? view.captions[captionIndex] : null;
-            bool typing = caption != null && !caption.Done;
-            if (!confirm) return !typing;
-            if (typing)
+            caption.visible = visible;
+            caption.wrap.style.opacity = visible ? 1f : 0f;
+        }
+
+        // Incluye rotación y las cartelas de los dibujos contiguos del mismo encuadre.
+        static bool SeSuperponen(List<CaptionView> lectura)
+        {
+            for (int i = 1; i < lectura.Count; i++)
             {
-                caption.typed = caption.data.text.Length;
-                caption.time = Mathf.Max(caption.time, CaptionFade);
-                caption.wrap.style.opacity = 1f;
-                caption.wrap.style.translate = new Translate(0f, 0f);
-                ShowTyped(caption, caption.data.text.Length);
-                return true;
+                Rect caja = lectura[i].wrap.worldBound;
+                if (caja.width <= 1f || caja.height <= 1f) continue;
+                for (int j = 0; j < i; j++)
+                    if (caja.Overlaps(lectura[j].wrap.worldBound)) return true;
             }
-            if (captionIndex + 1 < view.captions.Length) ShowNextCaption();
-            else NextPanel();
             return false;
         }
 
         void ShowNextCaption()
         {
-            PanelView view = views[current];
+            var lectura = views[current].lectura;
+            if (comic.lecturaPorEncuadres && captionIndex >= 0) SetCaptionVisible(lectura[captionIndex], false);
             captionIndex++;
-            if (captionIndex >= view.captions.Length) return;
-            CaptionView caption = view.captions[captionIndex];
-            caption.time = 0f;
-            caption.typed = 0f;
-            ShowTyped(caption, 0f);
+            if (captionIndex < lectura.Count) SetCaptionVisible(lectura[captionIndex], true);
         }
 
         void NextPanel()
@@ -630,8 +736,7 @@ namespace ElBosque.UI
             movePageSound = pageTurn;
             moveCut = reducedMotion;
             moveEntrance = entrancePanel;
-            // Al pasar de página la primera viñeta empieza a entrar al 45 % del viaje: su entrada (0,6–0,7 s) acaba
-            // justo cuando la cámara se posa, y la hoja nueva no se ve vacía.
+            // La primera viñeta de la hoja nueva empieza a entrar durante el viaje de cámara.
             moveEntranceAt = moveCut ? 0.45f : pageTurn ? 0.45f : 0.5f;
             if (pageTurn)
             {
@@ -711,18 +816,18 @@ namespace ElBosque.UI
         static float TravelSeconds(Cam a, Cam b)
         {
             float reach = (b.center - a.center).magnitude * 0.5f * (a.scale + b.scale);
-            return Mathf.Lerp(0.55f, 0.8f, Mathf.Clamp01(reach / 1500f));
+            return Mathf.Lerp(0.30f, 0.48f, Mathf.Clamp01(reach / 1500f));
         }
 
         void UpdateTitle(bool confirm, float dt)
         {
+            if (confirm) { Finish(); return; }
             if (!titleFadingOut)
             {
                 curtain.style.opacity = Mathf.Max(curtain.resolvedStyle.opacity, Smooth(phaseTime / TitleBlackout));
                 bool empty = string.IsNullOrEmpty(title.text);
                 titleGroup.style.opacity = empty ? 0f : Smooth((phaseTime - TitleBlackout) / TitleIn);
-                bool canSkip = phaseTime > TitleBlackout + TitleIn * 0.6f;
-                if (phaseTime >= TitleBlackout + TitleIn + TitleHold || (confirm && canSkip) || (empty && phaseTime >= TitleBlackout))
+                if (phaseTime >= TitleBlackout + TitleIn + TitleHold || (empty && phaseTime >= TitleBlackout))
                 {
                     titleFadingOut = true;
                     titleOutTime = 0f;
@@ -730,18 +835,10 @@ namespace ElBosque.UI
                 return;
             }
             titleOutTime += dt;
-            float fade = Mathf.Clamp01(titleOutTime / 1.3f);
+            float fade = Mathf.Clamp01(titleOutTime / 0.45f);
             titleGroup.style.opacity = 1f - Smooth(fade);
             curtain.style.opacity = 1f;
             if (fade >= 1f) Finish();
-        }
-
-        void BeginClosing()
-        {
-            if (phase == Phase.Closing) return;
-            SetPhase(Phase.Closing);
-            skipHint.style.display = DisplayStyle.None;
-            FadeAmbienceOut(ClosingFade);
         }
 
         void Finish()
@@ -750,6 +847,8 @@ namespace ElBosque.UI
             comic = null;
             finished = null;
             phase = Phase.Idle;
+            skipHint.style.display = DisplayStyle.None;
+            skipOverlay.style.display = DisplayStyle.None;
             particles.Configure(ComicParticleKind.None, 1f, null);
             particles.RemoveFromHierarchy();
             StopAudio();
@@ -867,9 +966,22 @@ namespace ElBosque.UI
                     // oculta), los textos de la viñeta que se mira se colocan en cada fotograma; si ya están en su
                     // sitio no cambia nada.
                     LayoutCaptions(view);
+                    foreach (PanelView rider in view.riders) LayoutCaptions(rider);
+                    // Si cambia la relación de aspecto durante la lectura, ninguna cartela tapa otra.
+                    if (phase == Phase.Reading && comic.lecturaPorEncuadres && view.lectura.Count > 1
+                        && (textosJuntos || captionIndex == 0))
+                    {
+                        bool caben = !SeSuperponen(view.lectura);
+                        if (caben != textosJuntos)
+                        {
+                            textosJuntos = caben;
+                            for (int c = 0; c < view.lectura.Count; c++) SetCaptionVisible(view.lectura[c], caben || c == 0);
+                            captionIndex = caben ? view.lectura.Count - 1 : 0;
+                        }
+                    }
                     view.motion += dt;
                     ShowMotion(view);
-                    for (int c = 0; c < view.captions.Length; c++) UpdateCaption(view.captions[c], view, dt, c < captionIndex && phase == Phase.Reading);
+                    for (int c = 0; c < view.captions.Length; c++) UpdateCaption(view.captions[c], dt, !comic.lecturaPorEncuadres && c < captionIndex && phase == Phase.Reading);
                 }
             }
             if (particles.parent != null) particles.Tick(dt);
@@ -939,12 +1051,12 @@ namespace ElBosque.UI
 
         void FinishEntrance(PanelView view)
         {
-            if (view.entrance < 0f || view.EntranceDone) return;
-            view.entrance = EntranceSeconds;
+            if (!view.visited) return;
+            view.entrance = EntranceSeconds + 0.4f;
             ShowEntrance(view, view.entrance);
             foreach (PanelView rider in view.riders)
             {
-                rider.entrance = EntranceSeconds;
+                rider.entrance = view.entrance;
                 ShowEntrance(rider, rider.entrance);
             }
         }
@@ -1038,39 +1150,15 @@ namespace ElBosque.UI
 
         // ---------------------------------------------------------------- textos
 
-        void UpdateCaption(CaptionView caption, PanelView view, float dt, bool older)
+        void UpdateCaption(CaptionView caption, float dt, bool older)
         {
-            if (caption.time < 0f) return;
+            if (!caption.visible) return;
             float dim = older ? 1f : 0f;
             if (!Mathf.Approximately(caption.dim, dim))
             {
                 caption.dim = Mathf.MoveTowards(caption.dim, dim, dt / CaptionDimSeconds);
                 ApplyDim(caption);
             }
-            if (caption.time < CaptionFade)
-            {
-                caption.time += dt;
-                float u = Smooth(caption.time / CaptionFade);
-                caption.wrap.style.opacity = u;
-                caption.wrap.style.translate = new Translate(0f, (1f - u) * 8f / view.frameScale);
-            }
-            if (caption.Done) return;
-            if (caption.time > CaptionFade * 0.4f) caption.typed = Mathf.Min(caption.data.text.Length, caption.typed + CharsPerSecond * dt);
-            ShowTyped(caption, caption.typed);
-        }
-
-        /// <summary>Texto con lo aún no escrito en transparente: la caja ya tiene su tamaño final desde el principio.</summary>
-        static string Reveal(string text, float typed)
-        {
-            int shown = Mathf.Clamp(Mathf.FloorToInt(typed), 0, text.Length);
-            if (shown >= text.Length) return text;
-            int alpha = Mathf.Clamp(Mathf.RoundToInt((typed - shown) * 255f), 0, 255);
-            var builder = new StringBuilder(text.Length + 32);
-            builder.Append(text, 0, shown);
-            builder.Append("<alpha=#").Append(alpha.ToString("X2")).Append('>').Append(text[shown]);
-            builder.Append("<alpha=#00>");
-            builder.Append(text, shown + 1, text.Length - shown - 1);
-            return builder.ToString();
         }
 
         /// <summary>Atenuado de un texto que ya no es el último de su viñeta: la tinta y el filete se acercan al papel
@@ -1098,7 +1186,6 @@ namespace ElBosque.UI
             canvas?.RemoveFromHierarchy();
             particles.RemoveFromHierarchy();
             views.Clear();
-            cutouts.Clear();
             int pages = comic.pages.Length;
             canvas = new VisualElement { name = "comic-canvas", pickingMode = PickingMode.Ignore };
             canvas.style.position = Position.Absolute;
@@ -1150,21 +1237,22 @@ namespace ElBosque.UI
                 {
                     PanelView view = BuildPanel(panel, p, data.time, area.position);
                     onPage.Add(view);
-                    if (panel.Rides) cutouts.Add(view);
-                    else views.Add(view);
+                    if (!panel.ComparteEncuadre(comic.lecturaPorEncuadres)) views.Add(view);
                 }
                 foreach (PanelView cutout in onPage)
                 {
-                    if (!cutout.data.Rides) continue;
-                    PanelView host = onPage.Find(v => !v.data.Rides && v.data.id == cutout.data.with);
+                    if (!cutout.data.ComparteEncuadre(comic.lecturaPorEncuadres)) continue;
+                    PanelView host = onPage.Find(v => !v.data.ComparteEncuadre(comic.lecturaPorEncuadres) && v.data.id == cutout.data.with);
                     if (host == null)
                     {
                         Debug.LogWarning($"[El Bosque] El recorte {cutout.data.id} dice aparecer con «{cutout.data.with}», que no está en su página: sale con la primera parada.");
-                        host = onPage.Find(v => !v.data.Rides);
+                        host = onPage.Find(v => !v.data.ComparteEncuadre(comic.lecturaPorEncuadres));
                     }
                     cutout.host = host;
                     host?.riders.Add(cutout);
                 }
+                // Orden de lectura de los globos si el ancho de pantalla obliga a mostrarlos uno por uno.
+                foreach (PanelView dibujo in onPage) (dibujo.host ?? dibujo).lectura.AddRange(dibujo.captions);
                 // Orden de dibujo: por capa y, a igual capa, el de la lista (como la maqueta).
                 var order = new List<PanelView>(onPage);
                 order.Sort((a, b) =>
@@ -1183,7 +1271,7 @@ namespace ElBosque.UI
 
         PanelView BuildPanel(ComicAsset.Panel data, int page, ComicTime time, Vector2 origin)
         {
-            var view = new PanelView { data = data, page = page, pageSize = comic.pageSize };
+            var view = new PanelView { data = data, page = page, pageSize = comic.pageSize, lecturaPorEncuadres = comic.lecturaPorEncuadres };
             float w = Mathf.Max(1f, data.rect.width);
             float h = Mathf.Max(1f, data.rect.height);
             view.rect = new Rect(data.rect.x + origin.x, data.rect.y + origin.y, w, h);
@@ -1258,23 +1346,26 @@ namespace ElBosque.UI
                 box.Add(view.placeholderNote);
                 panel.Add(box);
             }
-            if (data.Rides) return view;
-
-            if (!data.cutout)
+            // El dibujo asociado lleva el mismo marco y atenuado que el resto de la página.
+            // Los efectos y las cartelas pertenecen solo a las paradas de lectura.
+            if (!data.Rides || data.captions?.Length > 0)
             {
-                view.fx = Fill(new VisualElement { name = "fx", pickingMode = PickingMode.Ignore });
-                panel.Add(view.fx);
-            }
+                if (!data.cutout)
+                {
+                    view.fx = Fill(new VisualElement { name = "fx", pickingMode = PickingMode.Ignore });
+                    panel.Add(view.fx);
+                }
 
-            view.captionHost = Fill(new VisualElement { name = "captions", pickingMode = PickingMode.Ignore });
-            panel.Add(view.captionHost);
-            view.captions = new CaptionView[data.captions.Length];
-            for (int i = 0; i < data.captions.Length; i++)
-            {
-                CaptionView caption = BuildCaption(data.captions[i], time, new Vector2(w, h));
-                view.captionHost.Add(caption.wrap);
-                caption.wrap.RegisterCallback<GeometryChangedEvent>(_ => LayoutCaptions(view));
-                view.captions[i] = caption;
+                view.captionHost = Fill(new VisualElement { name = "captions", pickingMode = PickingMode.Ignore });
+                panel.Add(view.captionHost);
+                view.captions = new CaptionView[data.captions.Length];
+                for (int i = 0; i < data.captions.Length; i++)
+                {
+                    CaptionView caption = BuildCaption(data.captions[i], time, new Vector2(w, h));
+                    view.captionHost.Add(caption.wrap);
+                    caption.wrap.RegisterCallback<GeometryChangedEvent>(_ => LayoutCaptions(view));
+                    view.captions[i] = caption;
+                }
             }
             if (data.cutout) return view;
 
@@ -1399,36 +1490,25 @@ namespace ElBosque.UI
         /// Una etiqueta por frase (el texto trae un salto de línea entre frases, puesto a propósito): así cada frase
         /// empieza en su línea, con algo de aire antes, y reparte sus palabras por igual entre sus líneas sin dejar una
         /// sola al final (ver <see cref="LayoutCaptions"/>). Desde el principio llevan todo el texto, en transparente:
-        /// la caja tiene ya su tamaño final y los textos de la viñeta se colocan una sola vez, sin moverse cuando sale
+        /// el contenedor tiene ya su tamaño final y los textos de la viñeta se colocan una sola vez, sin moverse cuando sale
         /// el siguiente.
         /// </summary>
         static void BuildLines(CaptionView caption, VisualElement host, Color ink, TextAnchor align, Font font, bool italic)
         {
             caption.sentences = caption.data.text.Split('\n');
-            caption.parts = (string[])caption.sentences.Clone();
-            caption.lines = new Label[caption.parts.Length];
-            caption.starts = new int[caption.parts.Length];
-            int at = 0;
-            for (int i = 0; i < caption.parts.Length; i++)
+            caption.lines = new Label[caption.sentences.Length];
+            for (int i = 0; i < caption.sentences.Length; i++)
             {
-                caption.starts[i] = at;
-                at += caption.parts[i].Length + 1;
                 Label line = Text(CaptionFontPx, ink);
                 line.enableRichText = true;
                 line.style.unityTextAlign = align;
                 line.style.flexShrink = 0f;
                 SetFont(line, font);
                 if (italic) line.style.unityFontStyleAndWeight = FontStyle.Italic;
-                line.text = Reveal(caption.parts[i], 0f);
+                line.text = caption.sentences[i];
                 host.Add(line);
                 caption.lines[i] = line;
             }
-        }
-
-        /// <summary>Escribe el texto hasta <paramref name="typed"/> letras (contando los saltos de línea).</summary>
-        static void ShowTyped(CaptionView caption, float typed)
-        {
-            for (int i = 0; i < caption.lines.Length; i++) caption.lines[i].text = Reveal(caption.parts[i], typed - caption.starts[i]);
         }
 
         /// <summary>Recalcula lo que depende del tamaño de pantalla: el aumento de cada viñeta y los textos.</summary>
@@ -1443,6 +1523,12 @@ namespace ElBosque.UI
                 foreach (PanelView rider in view.riders)
                 {
                     rider.frameScale = view.frameScale;
+                    if (comic.lecturaPorEncuadres)
+                    {
+                        rider.box = view.box;
+                        rider.tight = view.tight;
+                        foreach (CaptionView caption in rider.captions) SizeCaption(caption, rider, px);
+                    }
                     SizePlaceholder(rider, px);
                 }
             }
@@ -1522,8 +1608,7 @@ namespace ElBosque.UI
         /// la forma (en una viñeta inclinada, el borde que cuenta es el del polígono), de la página o de lo que encuadra
         /// la cámara. Además se leen en el orden en que salen, de arriba abajo: ninguna caja empieza más arriba que el
         /// final de la anterior, así que dos textos nunca quedan a la misma altura uno al lado del otro ni se pisan. Si
-        /// la pila no cabe por abajo, sube entera. Las cajas tienen su tamaño final desde el principio (el texto aún no
-        /// escrito va en transparente), así que la colocación no cambia cuando sale el texto siguiente.
+        /// la pila no cabe por abajo, sube entera. Las cajas tienen su tamaño final desde el principio, incluso ocultas.
         /// </summary>
         static void LayoutCaptions(PanelView view)
         {
@@ -1561,50 +1646,63 @@ namespace ElBosque.UI
                     string sentence = caption.sentences[i];
                     float single = label.MeasureTextSize(sentence, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
                     bool keep = single <= room - 1.5f && sentence.Length <= caption.lineChars * ShortSentenceSlack;
-                    caption.parts[i] = keep ? sentence : BreakLines(label, sentence, line);
+                    label.text = keep ? sentence : BreakLines(label, sentence, line);
                     label.style.maxWidth = room;
                 }
-                ShowTyped(caption, caption.typed);
                 resized = true;
             }
             if (resized) return;
 
-            // De arriba abajo, en el orden de salida: cada caja lo más cerca posible de su ancla, pero empezando por
-            // debajo de la anterior.
-            var anchors = new Vector2[n];
-            for (int i = 0; i < n; i++)
-            {
-                anchors[i] = boxes[i].position;
-                Vector2 want = anchors[i];
-                if (i > 0) want.y = Mathf.Max(want.y, boxes[i - 1].yMax + gap);
-                Rect box = boxes[i];
-                Place(view, ref box, inset, want);
-                boxes[i] = box;
-            }
-            // Si la última se sale por abajo, la pila sube lo justo, sin pasar del borde de arriba.
-            for (int i = n - 1; i >= 0; i--)
-            {
-                Rect box = boxes[i];
-                Vector2 down = Down(view, box);
-                float lowest = down.y - inset - box.height;
-                if (i < n - 1) lowest = Mathf.Min(lowest, boxes[i + 1].y - gap - box.height);
-                if (box.y <= lowest + 0.01f) break;
-                box.y = Mathf.Max(lowest, down.x + inset);
-                Across(view, ref box, inset, anchors[i].x);
-                boxes[i] = box;
-            }
-
+            // Respetar primero los espacios que dejó el dibujo para cada globo: dos globos a la misma
+            // altura, uno a cada lado de una cara, no necesitan una pila vertical.
             bool crowded = false;
-            for (int i = 1; i < n; i++) crowded |= boxes[i].y < boxes[i - 1].yMax + gap * 0.5f;
-            if (crowded)
+            if (view.lecturaPorEncuadres)
             {
-                // No caben uno debajo de otro: cada caja vuelve a su ancla (recolocada dentro), que en esas viñetas
-                // las escalona en diagonal, de arriba a la izquierda hacia abajo a la derecha. Lo avisa Crowded.
                 for (int i = 0; i < n; i++)
                 {
+                    Rect caja = boxes[i];
+                    Place(view, ref caja, inset, caja.position);
+                    for (int j = 0; j < i; j++) crowded |= caja.Overlaps(boxes[j]);
+                    boxes[i] = caja;
+                }
+            }
+            if (!view.lecturaPorEncuadres || crowded)
+            {
+                var anchors = new Vector2[n];
+                for (int i = 0; i < n; i++)
+                {
+                    anchors[i] = boxes[i].position;
+                    Vector2 want = anchors[i];
+                    if (i > 0) want.y = Mathf.Max(want.y, boxes[i - 1].yMax + gap);
                     Rect box = boxes[i];
-                    Place(view, ref box, inset, anchors[i]);
+                    Place(view, ref box, inset, want);
                     boxes[i] = box;
+                }
+                // Si la última se sale por abajo, la pila sube lo justo, sin pasar del borde de arriba.
+                for (int i = n - 1; i >= 0; i--)
+                {
+                    Rect box = boxes[i];
+                    Vector2 down = Down(view, box);
+                    float lowest = down.y - inset - box.height;
+                    if (i < n - 1) lowest = Mathf.Min(lowest, boxes[i + 1].y - gap - box.height);
+                    if (box.y <= lowest + 0.01f) break;
+                    box.y = Mathf.Max(lowest, down.x + inset);
+                    Across(view, ref box, inset, anchors[i].x);
+                    boxes[i] = box;
+                }
+
+                crowded = false;
+                for (int i = 1; i < n; i++) crowded |= boxes[i].y < boxes[i - 1].yMax + gap * 0.5f;
+                if (crowded)
+                {
+                    // No caben uno debajo de otro: cada caja vuelve a su ancla (recolocada dentro), que en esas viñetas
+                    // las escalona en diagonal, de arriba a la izquierda hacia abajo a la derecha. Lo avisa Crowded.
+                    for (int i = 0; i < n; i++)
+                    {
+                        Rect box = boxes[i];
+                        Place(view, ref box, inset, anchors[i]);
+                        boxes[i] = box;
+                    }
                 }
             }
             view.crowded = crowded;

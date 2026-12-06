@@ -65,6 +65,7 @@ namespace ElBosque.EditorTools
                 throw new System.InvalidOperationException("Faltan mallas del Pantano: " + string.Join(", ", pantanoMissing));
             MontaReflejos(scene, "PantanoOlvido");
             MontaVida(scene, "PantanoOlvido");
+            MontaLuz(scene, "PantanoOlvido");
             MontarClima(scene, "PantanoOlvido");
             EditorSceneManager.SaveScene(scene, PantanoPath);
             PantanoReview.FrameSceneView();

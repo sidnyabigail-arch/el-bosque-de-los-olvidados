@@ -161,7 +161,8 @@ namespace ElBosque.EditorTools
 
         static DialogueLine Line(string speaker, string text) => new DialogueLine { speaker = speaker, text = text };
 
-        static DialogueChoice Choice(string text, string target, string requiresFlag = "") => new DialogueChoice { text = text, target = target, requiresFlag = requiresFlag };
+        static DialogueChoice Choice(string text, string target, string requiresFlag = "", string alsoRequiresFlag = "", string hiddenAfter = "") =>
+            new DialogueChoice { text = text, target = target, requiresFlag = requiresFlag, alsoRequiresFlag = alsoRequiresFlag, hiddenAfter = hiddenAfter };
 
         // ---------- Área de interacciones ----------
 

@@ -39,7 +39,7 @@ namespace ElBosque.EditorTools
         public const string Desenfoque = "Desenfoque";
 
         /// <summary>Orden canónico de las features conocidas (contrato 2 del plan).</summary>
-        public static readonly string[] Orden = { OclusionAmbiental, Reflejos, Fantasmas, Bordes, LuzVolumetrica, Desenfoque };
+        public static readonly string[] Orden = { OclusionAmbiental, Reflejos, Bordes, Fantasmas, LuzVolumetrica, Desenfoque };
 
         /// <summary>Nombre con el que SandboxBuilder.SetupOcclusion crea la oclusión si falta.</summary>
         const string OclusionAmbientalAlternativa = "Oclusión ambiental";

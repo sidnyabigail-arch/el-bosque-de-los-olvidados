@@ -1,0 +1,7 @@
+punto	ensayo	media |delta Y| /255	p95 |delta Y| /255	p99 |delta Y| /255	porcentaje >4/255
+inicio	50m_4	0.000	0.000	0.000	0.000
+inicio	48m_4	1.364	8.924	28.613	8.141
+inicio	48m_2	1.341	8.779	28.142	8.073
+nudo_raices	50m_4	0.000	0.000	0.000	0.000
+nudo_raices	48m_4	1.847	9.996	48.598	6.930
+nudo_raices	48m_2	1.853	10.209	48.661	6.907

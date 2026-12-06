@@ -26,6 +26,11 @@ namespace ElBosque.UI
         Label confirmKey;
         Label cancelKey;
         AnchorSite site;
+        AnchorSite first;
+        AnchorSite second;
+        readonly PanelNavigation navigation = new PanelNavigation();
+        int frameOpened;
+        Vector3 soundOrigin;
         InputContext returnContext;
 
         public bool IsOpen { get; private set; }
@@ -43,13 +48,28 @@ namespace ElBosque.UI
             cancelKey = root.Q<Label>("anchorCancelKey");
         }
 
-        public void Open(AnchorSite target)
+        public void Open(AnchorSite target, AnchorSite alternativeAtStation = null, Transform station = null)
         {
             if (IsOpen) return;
-            site = target;
+            first = site = target;
+            second = alternativeAtStation;
+            soundOrigin = station != null ? station.position : target.transform.position;
+            frameOpened = Time.frameCount;
             IsOpen = true;
             returnContext = input.Context;
             input.SetContext(InputContext.Menu);
+
+            confirmKey.text = input.ConfirmGlyph;
+            cancelKey.text = input.CancelGlyph;
+            panel.RemoveFromClassList(Hidden);
+            if (second != null)
+            {
+                title.text = "¿Adónde envías el fragmento?";
+                benefit.text = "Mora firma ambas fichas: «Cruzo la pasarela al molino y guardo el lote en el depósito».";
+                other.text = "Una pieza, un lugar. Elige con ↑ o ↓.";
+                ShowDestinations();
+                return;
+            }
 
             title.text = $"Proteger el {site.Label}";
             benefit.text = $"Si lo proteges: {site.Benefit}";
@@ -69,14 +89,39 @@ namespace ElBosque.UI
                 requirements.Add(line);
             }
             panel.EnableInClassList("choice-panel--blocked", !site.RequirementsMet);
-            confirmKey.text = input.ConfirmGlyph;
-            cancelKey.text = input.CancelGlyph;
-            panel.RemoveFromClassList(Hidden);
+        }
+
+        void ShowDestinations()
+        {
+            requirements.Clear();
+            AddOption(first, "Pasarela", "Conservas el atajo al molino. Las raíces alcanzan las provisiones del depósito.");
+            AddOption(second, "Depósito", "Salvas las provisiones y la cuerda. Vas por el puente de piedra y podrás despejar el atajo al volver.");
+            panel.EnableInClassList("choice-panel--blocked", !site.RequirementsMet);
+        }
+
+        void AddOption(AnchorSite destination, string heading, string consequence)
+        {
+            var card = new Label(heading + "\n" + consequence) { pickingMode = PickingMode.Ignore };
+            card.AddToClassList("choice");
+            card.AddToClassList("anchor-destination");
+            card.EnableInClassList("choice--selected", destination == site);
+            requirements.Add(card);
         }
 
         void Update()
         {
-            if (!IsOpen) return;
+            if (!IsOpen || Time.frameCount == frameOpened) return;
+            if (second != null)
+            {
+                int step = navigation.Step(input.Navigate).y;
+                AnchorSite highlighted = step < 0 ? first : step > 0 ? second : site;
+                if (highlighted != site)
+                {
+                    site = highlighted;
+                    GameAudio.Play(SoundKeys.UiMove);
+                    ShowDestinations();
+                }
+            }
             if (input.CancelPressedThisFrame)
             {
                 GameAudio.Play(SoundKeys.UiCancel);
@@ -85,7 +130,7 @@ namespace ElBosque.UI
             else if (input.ConfirmPressedThisFrame && site.RequirementsMet)
             {
                 // La red acepta el soporte: la misma respuesta que en la caja de testigos y el molino (§14.3, §14.4).
-                if (site.Activate()) GameAudio.PlayAt(SoundKeys.BellAnswer, site.transform.position);
+                if (site.Activate()) GameAudio.PlayAt(SoundKeys.BellAnswer, soundOrigin);
                 Close();
             }
             else if (input.ConfirmPressedThisFrame) GameAudio.Play(SoundKeys.UiBlocked);

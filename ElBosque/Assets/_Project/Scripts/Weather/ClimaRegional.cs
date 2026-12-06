@@ -1,7 +1,10 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using ElBosque.Audio;
 using ElBosque.Cameras;
+using ElBosque.Rendering;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.Rendering;
@@ -38,9 +41,14 @@ namespace ElBosque.Weather
         Material material;
         Mesh semillas;
         Texture2D alturas;
-        public Texture2D CartaDeAlturas => alturas;
         bool nieve;
-        float reloj;
+        float reloj, edad;
+        float humedad, deposito;
+        ReflectionSurface reflejos;
+        OndasPisadas ondas;
+        readonly Dictionary<Collider, bool> suelosNevables = new();
+        MantoNieve manto;
+        public Texture2D CartaDeAlturas => alturas;
 
         public static bool TieneClima(Scene escena) => (escena.name == "PantanoOlvido" || escena.name == "CumbresEco") &&
             escena.path == "Assets/_Project/Scenes/" + escena.name + ".unity";
@@ -83,6 +91,7 @@ namespace ElBosque.Weather
             nieve = escena.name == "CumbresEco";
             foreach (var raiz in escena.GetRootGameObjects())
             {
+                if (!nieve && !reflejos) raiz.TryGetComponent(out reflejos);
                 var rig = raiz.GetComponentInChildren<CameraRigISO>();
                 if (rig != null) { iso = rig; camara = rig.GetComponent<Camera>(); }
             }
@@ -115,23 +124,43 @@ namespace ElBosque.Weather
         void LateUpdate()
         {
             if (trazos == null) return;
-            bool activa = Activo && Nivel != CalidadClima.Apagada && gameObject.scene == SceneManager.GetActiveScene();
+            bool enEstaRegion = gameObject.scene == SceneManager.GetActiveScene();
+            bool activa = Activo && Nivel != CalidadClima.Apagada && enEstaRegion;
             if (!activa)
             {
-                if (trazos.enabled) Apaga();
+                if (dueña == this || trazos.enabled) Apaga();
+                if (!enEstaRegion && edad > 0f)
+                {
+                    edad = reloj = 0f;
+                    manto?.Reiniciar();
+                }
                 return;
             }
             if (alturas == null) PreparaCarta();
-            if (!trazos.enabled)
+            if (dueña != this)
             {
-                trazos.enabled = true;
                 dueña = this;
-                Shader.SetGlobalFloat(Mojado, nieve ? 0f : .82f);
-                if (sonido != null) sonido.Play();
+                Shader.SetGlobalFloat(Mojado, 0f);
             }
-            if (sonido != null) sonido.volume = .34f * GameAudio.AmbienceVolume;
-            if (Time.deltaTime <= 0f) return;
-
+            float dt = Time.deltaTime;
+            edad += dt;
+            float intensidad = nieve ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(6f, 16f, edad));
+            humedad = nieve ? 0f : .82f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, edad));
+            Shader.SetGlobalFloat(Mojado, humedad);
+            trazos.enabled = intensidad > 0f;
+            if (sonido)
+            {
+                sonido.volume = .34f * intensidad * GameAudio.AmbienceVolume;
+                if (intensidad > 0f && !sonido.isPlaying && dt > 0f) sonido.Play();
+            }
+            if (nieve)
+            {
+                deposito = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edad / 92f));
+                manto ??= new MantoNieve(transform, alturas);
+                manto.Actualizar(edad, deposito);
+            }
+            ondas?.Actualizar(dt);
+            if (dt <= 0f || !trazos.enabled) return;
             Profiler.BeginSample("ClimaRegional.Actualizar");
             // El foco ISO también sigue al gato durante TER/INS; en perspectiva se adelanta la
             // caja para cubrir el fondo y conservar precipitación cercana al objetivo.
@@ -149,10 +178,79 @@ namespace ElBosque.Weather
             reloj += Time.deltaTime * (reducido ? .62f : 1f);
             float densidad = Nivel == CalidadClima.Alta ? 1f : Nivel == CalidadClima.Media ? .62f : .32f;
             material.SetVector(Foco, new Vector4(foco.x, foco.y, foco.z, reloj));
-            material.SetVector(Ajuste, new Vector4(nieve ? 1f : 0f, densidad * (reducido ? .30f : 1f),
+            material.SetVector(Ajuste, new Vector4(nieve ? 1f : 0f, densidad * intensidad * (reducido ? .30f : 1f),
                 reducido ? .35f : 1f, 0f));
             trazos.transform.position = foco;
             Profiler.EndSample();
+        }
+
+        // Una capa fina ya admite una huella; el crujido domina sólo cuando el depósito gana espesor.
+        internal float MezclaDePisada(float capa, bool charco) => nieve
+            ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.12f, .78f, capa))
+            : capa * (charco ? 1f : .77f);
+
+        internal string SonidoPisada => nieve ? SoundKeys.StepSnow : SoundKeys.StepWet;
+
+        internal static ClimaRegional EnEscena(Scene escena) =>
+            Activo && Nivel != CalidadClima.Apagada && dueña && dueña.gameObject.scene == escena &&
+            escena == SceneManager.GetActiveScene() ? dueña : null;
+
+        // El horneado dibuja estas piezas. La rampa transitable de cada escalera cuelga de su pieza visible.
+        public static bool RecibeManto(string nombre) =>
+            nombre.StartsWith("Cumbres_Risco_Ladera_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cumbres_Risco_Asiento_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cumbres_Terraza_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cumbres_Sendero_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cumbres_Encuentro_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cumbres_Borde_", StringComparison.Ordinal) ||
+            nombre.StartsWith("Cornisa_De_Granito", StringComparison.Ordinal) ||
+            nombre.StartsWith("Laja_De_Cornisa", StringComparison.Ordinal) ||
+            nombre.StartsWith("Bloque_Rodado", StringComparison.Ordinal) || nombre.StartsWith("Piedra_De_Poza", StringComparison.Ordinal) ||
+            nombre == "Cumbres_Acceso_Sobre_El_Umbral" || nombre == "Cumbres_Banqueta_Del_Patio_Medio" ||
+            nombre == "Cumbres_Risco_Basamento_De_Terrazas" || nombre == "Escalera_Al_Taller" ||
+            nombre == "Puente_Bajo" || nombre == "Puente_Alto";
+
+        bool TieneManto(Collider suelo)
+        {
+            if (suelosNevables.TryGetValue(suelo, out bool recibe)) return recibe;
+            for (var pieza = suelo.transform; pieza && !recibe; pieza = pieza.parent)
+                recibe = RecibeManto(pieza.name);
+            suelosNevables.Add(suelo, recibe);
+            return recibe;
+        }
+
+        internal float CapaEn(RaycastHit apoyo, out bool charco)
+        {
+            charco = false;
+            if (!alturas || apoyo.normal.y < .45f || (nieve ? deposito : humedad) <= .002f) return 0f;
+            Vector3 sitio = apoyo.point;
+            Vector4 rect = RectanguloCarta(nieve);
+            float u = (sitio.x - rect.x) * rect.z, v = (sitio.z - rect.y) * rect.w;
+            if (u < 0f || u >= 1f || v < 0f || v >= 1f) return 0f;
+            float cota = alturas.GetPixel((int)(u * alturas.width), (int)(v * alturas.height)).r * 128f - 60f;
+            float techo = cota - sitio.y;
+            if (nieve)
+            {
+                if (Mathf.Abs(techo) > .27f || !TieneManto(apoyo.collider)) return 0f;
+                float cielo = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.10f, .27f, techo));
+                return cielo * deposito * (manto == null ? 1f : manto.NieveEnSenda(sitio, rect));
+            }
+            // En las juntas el atlas puede ver el agua más abajo. Sólo una cubierta superior intercepta la lluvia.
+            float expuesto = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.13f, .42f, techo));
+            if (expuesto <= 0f) return 0f;
+            charco = reflejos && reflejos.EsCharcoDeLluvia(sitio);
+            return expuesto * (humedad / .82f);
+        }
+
+        internal void Pisar(RaycastHit apoyo, Vector3 direccion, float velocidad, float cantidad, bool charco)
+        {
+            if (nieve)
+                manto?.ImprimirPaso(edad, apoyo.point, direccion);
+            else
+            {
+                ondas ??= new OndasPisadas(transform);
+                ondas.Emitir(apoyo.point, apoyo.normal, direccion, velocidad, cantidad, charco);
+            }
         }
 
         public static Vector4 RectanguloCarta(bool nieve) => nieve
@@ -186,7 +284,7 @@ namespace ElBosque.Weather
                 wrapMode = TextureWrapMode.Clamp
             };
             alturas.LoadRawTextureData(datos);
-            alturas.Apply(false, true);
+            alturas.Apply(false, false);
             material.SetVector(Rectangulo, RectanguloCarta(nieve));
             material.SetTexture(Carta, alturas);
         }
@@ -222,6 +320,8 @@ namespace ElBosque.Weather
         {
             if (trazos) trazos.enabled = false;
             if (sonido) sonido.Stop();
+            manto?.Ocultar();
+            ondas?.Limpiar();
             if (dueña == this) { Shader.SetGlobalFloat(Mojado, 0f); dueña = null; }
         }
 
@@ -229,6 +329,8 @@ namespace ElBosque.Weather
 
         void OnDestroy()
         {
+            manto?.Liberar();
+            ondas?.Liberar();
             if (alturas) Destroy(alturas);
             if (material) Destroy(material);
             if (semillas) Destroy(semillas);

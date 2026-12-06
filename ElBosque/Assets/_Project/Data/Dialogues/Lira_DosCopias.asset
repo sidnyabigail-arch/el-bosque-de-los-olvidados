@@ -1,0 +1,627 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Lira_DosCopias
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: "T\xFA"
+      text: "Mora reconoci\xF3 esta marca. Viene del molino."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Esta es la marca de los repartos. Ayer le\xED un nombre aqu\xED. Hoy
+        este registro deja el espacio vac\xEDo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: armario
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: armario
+    lines:
+    - speaker: 
+      text: "Trae la copia antigua del armario con apoyos de cer\xE1mica. En la mesa
+        podr\xE1s cotejarla con el registro de la ra\xEDz."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -42.160637, y: -22.928, z: 42.790085}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: lira_placa
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: hallazgos
+    lines:
+    - speaker: "T\xFA"
+      text: "La copia guardaba el nombre de Elio. El env\xEDo iba al sector este.
+        Y alguien deb\xEDa hacer el relevo en la torre de campanas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "No s\xE9 cu\xE1l cuenta toda la verdad. S\xED s\xE9 que una cambi\xF3
+        despu\xE9s de que la guardara."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: acuerdo
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: recibo
+    lines:
+    - speaker: 
+      text: "La ficha ya est\xE1 a salvo. Mora conoce los repartos. La encontrar\xE1s
+        en el patio del molino."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: constancia
+    lines:
+    - speaker: 
+      text: "Guardamos el env\xEDo tal como lleg\xF3. Si el archivo lo corrige ma\xF1ana,
+        tendremos con qu\xE9 compararlo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: cajones
+    lines:
+    - speaker: 
+      text: "Cuando oigas la campanilla, mira c\xF3mo la ra\xEDz recorre los tiradores.
+        Cambia las etiquetas. El sello grabado en cada ficha permanece."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: Trae las tres a la mesa y busca el mismo sello y cierre que lleva la
+        cinta de Pip. Marca su estante y guarda la ficha en la caja.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: acuerdo
+    lines:
+    - speaker: 
+      text: "Guardemos ambas. Si alguien vuelve a cambiar un nombre, quedar\xE1 otra
+        mano que pueda se\xF1alarlo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: cajones
+    setFlag: biblioteca_concluida
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_propuesta
+    lines:
+    - speaker: Lira
+      text: Viste la casa porque tres personas sostuvieron el mismo recuerdo. Podemos
+        dejarte unido a esa red.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Hasta hoy el archivo no sab\xEDa leerte. Si te registras, podr\xE1 corregir
+        tambi\xE9n tus recuerdos. Lo que fijemos en tu cuaderno quedar\xE1 a salvo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: registro_preguntas
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_preguntas
+    lines: []
+    choices:
+    - text: "\xBFPodr\xE9 dejar de recordar?"
+      target: registro_precio
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "\xBFQu\xE9 conserva la caja?"
+      target: registro_testigos
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "Quiero preparar mi anotaci\xF3n."
+      target: registro_preparar
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "Necesito pensarlo. Volver\xE9."
+      target: 
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_precio
+    lines:
+    - speaker: "T\xFA"
+      text: "\xBFPodr\xE9 dejar de recordar?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "S\xED. Por eso no vamos a confiar solo en tu memoria."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Brumo
+      text: "Esta vez habr\xE1 m\xE1s de un testigo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: registro_preguntas
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_testigos
+    lines:
+    - speaker: Lira
+      text: "Guardar\xE1 lo que anotes. Si ma\xF1ana una palabra cambia en el archivo,
+        podremos compararla con la tuya."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Brumo
+      text: "Y yo estar\xE9 aqu\xED para dar fe de que la escribiste t\xFA."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: registro_preguntas
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_preparar
+    lines:
+    - speaker: Lira
+      text: "El atril est\xE1 junto a Brumo, frente a la caja. Toma el l\xE1piz y
+        escribe algo que t\xFA mismo hayas visto."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "La \xFAltima palabra la tendr\xE1s cuando toques la campanilla. Puedes
+        marcharte y volver."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: ceremonia_preparada
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_anotado
+    lines:
+    - speaker: Lira
+      text: "Ahora toca el soporte de cera en el frente de la caja. A\xFAn puedes
+        dejarlo aqu\xED y volver m\xE1s tarde."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_listo
+    lines:
+    - speaker: Lira
+      text: "Vuelve a la campanilla del atril cuando est\xE9s listo. La decisi\xF3n
+        es tuya."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_hecho
+    lines:
+    - speaker: Lira
+      text: Tu letra permanece en el atril. La caja responde cuando la tocas. Ya
+        podemos sostener un arraigo entre varios.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_presenta
+    lines:
+    - speaker: Lira
+      text: "Encontr\xE9 esta nota entre los turnos de la fuente. Llevaba a\xF1os
+        guardada en el armario aislado."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: Pon la carta que trajiste de casa junto a esta nota del armario. Te las
+        dejo en la carpeta de la mesa de cotejo, junto al ramo.
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -41.503315, y: -23.208, z: 39.92689}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Mi abuela casi nunca cerraba la o. \xBFY esa se\xF1al debajo de la despedida?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "M\xEDralas juntas. En el primer pliego est\xE1 la letra. En el segundo,
+        las marcas que dejaba quien firmaba."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: nara_nota_ofrecida
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_mesa
+    lines:
+    - speaker: Lira
+      text: "La carpeta est\xE1 en la mesa de cotejo, junto al ramo. Compara c\xF3mo
+        acaba \xABcamino\xBB y luego mira el badajo al pie de cada hoja."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_rutas
+    lines:
+    - speaker: "T\xFA"
+      text: "La misma o abierta. Y esas dos muescas bajo el badajo\u2026 La nota
+        es de Nara."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Tu abuela no dej\xF3 una respuesta. Dej\xF3 una forma de comprobarla."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Un testimonio de Cambio en el Jard\xEDn y otro de Memoria en el Pantano.
+        Quiero ver esa fuente."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "En el librero bajo, junto a la puerta, hay un mapa con una flor dorada.
+        Desde ah\xED parte el camino al Jard\xEDn."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: nara_rutas_leidas
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_mapa
+    lines:
+    - speaker: Lira
+      text: "El mapa con la flor dorada est\xE1 en el librero bajo de la puerta.
+        Tu cuaderno conserva las dos pistas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_soportes
+    lines:
+    - speaker: "T\xFA"
+      text: "La tiza sigue en la fuente. En la terraza encontr\xE9 la flor, las gotas
+        y el sol tallados en tres piedras."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Ya sabemos qu\xE9 sostiene el atardecer. \xBFQu\xE9 repite la figura
+        sobre el agua? Vuelve por el mapa y obs\xE9rvala desde el brocal."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: nara_soportes_anotados
+    setFlag: jardin_fuente_compartida
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_soportes_anotados
+    lines: []
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: jardin_soportes_compartidos
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_soportes_recuerdo
+    lines:
+    - speaker: Lira
+      text: "Tus dibujos est\xE1n en el cuaderno. El mapa de la flor dorada te lleva
+        de vuelta a la fuente."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_fuente
+    lines:
+    - speaker: "T\xFA"
+      text: "Dibuj\xE9 mi huella con tiza junto a la fuente. Vi caer las mismas tres
+        gotas otra vez, cada una en su sitio."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "\xBFY tu huella?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Segu\xEDa en la losa. Las flores volvieron a abrirse, pero la tiza segu\xEDa
+        all\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Entonces alguien puede dejar algo nuevo en ese jard\xEDn. Guarda ese
+        dibujo. Queda por averiguar qu\xE9 hace volver al agua."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: nara_fuente_cierre
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_fuente_cierre
+    lines: []
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: jardin_fuente_compartida
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_fuente_recordada
+    lines:
+    - speaker: Lira
+      text: "Al volver a tu marca, mira qu\xE9 flores se abren despu\xE9s de las
+        del brocal. Te mostrar\xE1n por d\xF3nde seguir."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: eco_fuente_familia
+    lines:
+    - speaker: "T\xFA"
+      text: "Ni mi pregunta ni el guijarro cambiaron su espera. El cilindro repiti\xF3
+        hasta el momento en que alz\xF3 la cara."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Su familia dej\xF3 escrito que la hab\xEDan perdido antes de que apareciera
+        la figura."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: 'Entonces podemos detener esa espera. Busca la estela del mismo sello
+        que el cilindro: las tres gotas.'
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: jardin_cervatilla_contada_a_lira
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: eco_fuente_conducto
+    lines:
+    - speaker: "T\xFA"
+      text: "Dej\xE9 un guijarro en la concha. La figura sigui\xF3 esperando y el
+        cilindro repiti\xF3 su gesto. Su familia la hab\xEDa perdido antes."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Segu\xED las ra\xEDces de la estela que lleva el sello del cilindro.
+        Entran en el invernadero."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Entonces ya sabes ad\xF3nde lleva el conducto de las tres gotas. Anota
+        d\xF3nde termina, junto al testimonio de su familia."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: jardin_cervatilla_contada_a_lira
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: eco_fuente_regreso
+    lines:
+    - speaker: Lira
+      text: "El mapa de la flor dorada te devuelve al Jard\xEDn. Ll\xE9vate lo que
+        averiguaste sobre la ni\xF1a y las tres gotas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

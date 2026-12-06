@@ -86,6 +86,7 @@ namespace ElBosque.EditorTools
             BuildCorazonWorld(world);
             BuildCorazonReviewCamera(world);
 
+            MontaAmbienteRegional(scene, "CorazonBlanco");
             EditorSceneManager.SaveScene(scene, CorazonPath);
             RegisterScenes();
             // RegisterScenes (SandboxBuilder.Valdara.cs) todavía no conoce esta escena: se añade aquí sin tocar ese archivo.

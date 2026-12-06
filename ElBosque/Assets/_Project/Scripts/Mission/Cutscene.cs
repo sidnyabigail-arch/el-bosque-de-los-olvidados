@@ -107,6 +107,11 @@ namespace ElBosque.Mission
         [SerializeField] Material skyMaterial;
         [Tooltip("Segundos en que entran y salen las barras negras.")]
         [SerializeField] float barSeconds = 0.45f;
+        [Header("Fundido narrativo")]
+        [Tooltip("Inicio del fundido a negro dentro del corto. Menor que 0 = desactivado.")]
+        [SerializeField] float blackoutStart = -1f;
+        [Tooltip("Final del fundido a negro dentro del corto. Durante este tramo la pantalla permanece negra.")]
+        [SerializeField] float blackoutEnd = -1f;
         [SerializeField] Font nameFont;
         [SerializeField] Font textFont;
 
@@ -142,6 +147,7 @@ namespace ElBosque.Mission
         CameraPose talkFrom;
         float talkFromMix;
         TalkShots.Axes talkAxes;
+        Transform puestoDeConversacion;
         bool returning;
         float returnTime;
         float returnTotal;
@@ -186,6 +192,7 @@ namespace ElBosque.Mission
         public bool HasPlayed => GameState.IsConsumed(persistentId);
         public bool IsPlaying => phase != Phase.Idle;
         /// <summary>Segundo del corto (las pruebas sincronizan con él sus capturas).</summary>
+        public bool ShowingSteps => phase == Phase.Playing;
         public float CurrentTime => IsPlaying ? time : 0f;
         /// <summary>Los pasos, para el constructor.</summary>
         public List<CutsceneStep> Steps => steps;
@@ -244,7 +251,7 @@ namespace ElBosque.Mission
         /// Control del jugador y cámara quieta (§11.7), en isométrica o en una zona TER (sin marcar la cinemática al director:
         /// ver <see cref="holdsDirector"/>). No durante una inspección.
         /// </summary>
-        bool CanStart() => input.IsGameplay && director.IsCameraSafe && director.Target != CameraDirector.Mode.Ins
+        bool CanStart() => !AnyPlaying && input.IsGameplay && director.IsCameraSafe && director.Target != CameraDirector.Mode.Ins
             && !director.CombatActive && !director.CinematicActive && !Cinematics.Playing
             && (runner == null || !runner.IsRunning) && !player.IsBusy && !player.IsLocked;
 
@@ -323,6 +330,7 @@ namespace ElBosque.Mission
             bars = Mathf.MoveTowards(bars, returning || phase == Phase.SkipIn || !withBars ? 0f : 1f, dt / Mathf.Max(barSeconds, 0.01f));
             overlay.Bars = Mathf.SmoothStep(0f, 1f, bars);
             overlay.Tick(dt);
+            if (phase == Phase.Playing) overlay.Shade = NarrativeShade(time);
 
             switch (phase)
             {
@@ -359,6 +367,15 @@ namespace ElBosque.Mission
                     if (fadeTime >= skipFadeIn) leave = true;
                     return;
             }
+        }
+
+        float NarrativeShade(float at)
+        {
+            if (blackoutStart < 0f || blackoutEnd <= blackoutStart || at < blackoutStart || at > blackoutEnd) return 0f;
+            const float edge = .42f;
+            if (at < blackoutStart + edge) return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(blackoutStart, blackoutStart + edge, at));
+            if (at > blackoutEnd - edge) return Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(blackoutEnd - edge, blackoutEnd, at));
+            return 1f;
         }
 
         void Proceed(float dt)
@@ -612,6 +629,9 @@ namespace ElBosque.Mission
                 run.done = true;
                 return;
             }
+            // La charla tiene su propia caja; el reloj del corto queda detenido mientras se lee.
+            overlay.HideLine(immediately: true);
+            lineShown = -1;
             talk = i;
             talkSince = 0f;
             talkFrom = placed;
@@ -621,7 +641,13 @@ namespace ElBosque.Mission
             talkLines = 0;
             talkLine = null;
             wasBoth = step.twoShotFirst;
-            if (step.target2 != null) talkAxes = TalkShots.Make(player.transform, step.target2, gameCamera);
+            puestoDeConversacion = null;
+            if (step.target2 != null)
+            {
+                talkAxes = TalkShots.Make(player.transform, step.target2, gameCamera);
+                if (staged && step.target2.TryGetComponent<DialogueStage>(out var escenario))
+                    puestoDeConversacion = escenario.PuestoDeCamara(talkAxes);
+            }
             if (!staged) Cinematics.SkipUnavailable = true;
             if (!attach) runner.Begin(step.dialogue, step.speaker);
         }
@@ -654,6 +680,13 @@ namespace ElBosque.Mission
                 if (talkLine != null) talkLines++;
                 talkLine = runner.CurrentLine;
             }
+            if (!runner.ShowingChoices && talkLine != null && talkLine.aimGesture
+                && talkLine.detailCameraOffset.sqrMagnitude > .01f
+                && (string.IsNullOrEmpty(talkLine.hideDetailAfter) || !GameState.Reached(talkLine.hideDetailAfter)))
+            {
+                Vector3 offset = talkLine.detailCameraOffset;
+                return CameraPose.Perspective(talkLine.gestureTarget, Quaternion.LookRotation(-offset), offset.magnitude, 48f);
+            }
             bool both = step.twoShotFirst && talkLines == 0;
             // Cada cambio de plano es un corte, salvo el primero, que se mezcla desde el plano de antes (o el del juego).
             bool changed = both != wasBoth || (!both && other != talkerSpeaking);
@@ -665,7 +698,18 @@ namespace ElBosque.Mission
             talkerSpeaking = other;
             wasBoth = both;
             talkSince += Time.deltaTime;
-            CameraPose pose = both ? TalkShots.TwoShot(talkAxes) : TalkShots.Pose(talkAxes, other, Mathf.SmoothStep(0f, 1f, talkSince / TalkPush));
+            CameraPose pose;
+            if (puestoDeConversacion != null)
+            {
+                Vector3 gato = talkAxes.catAt + Vector3.up * (.5f * talkAxes.catHeight);
+                Vector3 vecino = talkAxes.otherAt + Vector3.up * (.5f * talkAxes.otherHeight);
+                float peso = both || runner.ShowingChoices ? .5f : (other ? .68f : .32f);
+                Vector3 centro = Vector3.Lerp(gato, vecino, peso);
+                Vector3 vista = centro - puestoDeConversacion.position;
+                pose = CameraPose.Perspective(centro, Quaternion.LookRotation(vista), vista.magnitude, both ? 39f : 35f);
+            }
+            else
+                pose = both ? TalkShots.TwoShot(talkAxes) : TalkShots.Pose(talkAxes, other, Mathf.SmoothStep(0f, 1f, talkSince / TalkPush));
             if (!talkOpening || talkSince >= TalkBlend) return pose;
             return director.Blend(talkFrom, talkFromMix, pose, 0f, Mathf.SmoothStep(0f, 1f, talkSince / TalkBlend), out mix);
         }
@@ -932,7 +976,6 @@ namespace ElBosque.Mission
             leave = false;
             overlay?.Hide();
             SkyOff();
-            if (cam != null && savedLayerDistances != null) cam.layerCullDistances = savedLayerDistances;
             ReleaseActors();
             ResumeBehaviours();
             playing = Mathf.Max(0, playing - 1);
@@ -988,7 +1031,11 @@ namespace ElBosque.Mission
         {
             // La escena se descarga (o se carga otra partida): se suelta el control sin aplicar resultados a un estado que
             // puede ser ya el de otra partida.
-            if (phase != Phase.Idle) Release();
+            if (phase != Phase.Idle)
+            {
+                if (director) director.RestoreGameplayDepth();
+                Release();
+            }
         }
 
         void OnDestroy()
@@ -1161,8 +1208,7 @@ namespace ElBosque.Mission
             cam.orthographic = mix >= 1f;
             if (cam.orthographic) cam.orthographicSize = pose.OrthographicSize;
             else cam.fieldOfView = pose.FieldOfView;
-            cam.farClipPlane = isoFar;
-            cam.layerCullDistances = savedLayerDistances;
+            director.RestoreGameplayDepth();
             placed = pose;
             placedMix = mix;
         }

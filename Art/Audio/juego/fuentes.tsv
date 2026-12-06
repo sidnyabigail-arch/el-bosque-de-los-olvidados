@@ -73,3 +73,7 @@ k_cloth1	kenney:rpg-audio	cloth1.ogg	https://kenney.nl/assets/rpg-audio	Kenney	C
 k_cloth2	kenney:rpg-audio	cloth2.ogg	https://kenney.nl/assets/rpg-audio	Kenney	CC0
 k_cloth3	kenney:rpg-audio	cloth3.ogg	https://kenney.nl/assets/rpg-audio	Kenney	CC0
 k_cloth4	kenney:rpg-audio	cloth4.ogg	https://kenney.nl/assets/rpg-audio	Kenney	CC0
+# Paquetes de las pisadas de clima. La séptima columna fija el SHA-256 de la descarga.
+agua.zip	opengameart	water-splash-slime-sfx.zip	https://opengameart.org/content/40-cc0-water-splash-slime-sfx	rubberduck	CC0	7cd39abb49d4362a37ba18dc0e454c7dc1d08029d4e5b683149046bc237b2eba
+barro.zip	opengameart	25-CC0-mud-sfx.zip	https://opengameart.org/content/25-cc0-mud-sfx	rubberduck	CC0	3f3dccc202c0a010053e1775ec257d0038b69291fc10fc49e8488a9355d4cfdf
+nieve.7z	opengameart	corsica_s-walking_in_snow.7z	https://opengameart.org/content/42-snow-and-gravel-footsteps	Corsica_S (grabación), Iwan Gabovitch (edición)	CC0	206306b51f8eeedf82043d6628174ec8ff9b16230dffb5192a5c74688e62abd4

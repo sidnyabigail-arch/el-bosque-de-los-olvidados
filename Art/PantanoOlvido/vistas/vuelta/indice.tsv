@@ -1,0 +1,57 @@
+# vuelta de Assets/_Project/Scenes/PantanoOlvido.unity · 2026-11-29 10:27 · huella mínima 2.5 m
+pieza	guid	fileid	huella	alto	objeto	vistas	camara
+Banco_De_Pizarras	ae9deb8a7d670c874bb9080e423d255b	5117262465169294606	3.16	1.61	Mundo/Orillas plantadas/Banco_De_Pizarras	n:tapada,e:tapada,s:tapada,o	n:2.0* e:5.2* s:3.2* o:2.0
+Bobina_Baja	476eb8306ff7605abacc74dc0a5d7a31	-688831615472861681	0.75	1.19	Mundo/Hitos y construcciones/Bobina_Baja	-	-
+Bobina_De_Junco	bb88c83fd9bec7c47b3fe533908f600c	3672519390292226117	0.89	2.15	Mundo/Hitos y construcciones/Bobina_De_Junco	-	-
+Candil_De_Orilla	bb88c83fd9bec7c47b3fe533908f600c	2983088250997449963	0.90	2.78	Mundo/Hitos y construcciones/Candil_De_Orilla	-	-
+Caseta_Herbolaria	12f6fecc65f30120ca18811fcef8696f	-7634171545600000868	4.30	3.94	Mundo/Hitos y construcciones/Caseta_Herbolaria	n,e,s,o	n:3.2 e:3.2 s:3.2 o:3.2
+Cipres_Lejano_A	12f6fecc65f30120ca18811fcef8696f	-4855700363419798428	10.56	9.66	Mundo/Cipresal/Cipres_Lejano_A	n,e,s,o	n:23.2 e:8.9 s:2.7 o:8.9
+Cipres_Lejano_B	12f6fecc65f30120ca18811fcef8696f	-609350792513826870	10.68	10.95	Mundo/Orillas exteriores/Cipres_Lejano_B	n,e,s,o	n:8.9 e:8.9 s:5.3 o:8.9
+Cipres_Ribera_Alta	12f6fecc65f30120ca18811fcef8696f	468623224774409685	9.93	9.00	Mundo/Orillas exteriores/Cipres_Ribera_Alta	n,e,s,o	n:14.3 e:8.9 s:8.9 o:8.9
+Cipres_Ribera_Bifurcada	12f6fecc65f30120ca18811fcef8696f	-5665957131776331748	8.68	7.60	Mundo/Cipresal/Cipres_Ribera_Bifurcada	n,e,s,o	n:4.0 e:17.8 s:7.1 o:4.0
+Cipres_Ribera_Inclinada	12f6fecc65f30120ca18811fcef8696f	-1310850165060602094	7.24	6.72	Mundo/Cipresal/Cipres_Ribera_Inclinada	n,e,s,o	n:8.9 e:7.1 s:7.1 o:8.9
+Cordon_De_Canamo	bb88c83fd9bec7c47b3fe533908f600c	2871076897788310369	2.29	0.74	Mundo/Pisable/meandro-oeste/Cordon_De_Canamo	-	-
+Coro_Ruina	3c8f40ec298e5716dbda6964ab944c52	-8352171103972390497	13.26	4.02	Mundo/Hitos y construcciones/Coro_Ruina	n,e,s,o	n:8.0 e:6.9 s:8.0 o:5.5
+Durmiente	bb88c83fd9bec7c47b3fe533908f600c	-3463885217451555643	2.44	0.85	Mundo/Pisable/meandro-oeste/Durmiente	-	-
+Enea_A	bb88c83fd9bec7c47b3fe533908f600c	-4661525548031746611	2.80	2.03	Mundo/Orillas plantadas/Enea_A	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Enea_B	bb88c83fd9bec7c47b3fe533908f600c	8499578054119985110	2.94	2.08	Mundo/Orillas plantadas/Enea_B	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Espuma_De_Cantil	ae9deb8a7d670c874bb9080e423d255b	-6168193879663566359	1.81	0.01	Mundo/Orillas plantadas/Espuma_De_Cantil	-	-
+Estribo_Hendido_Este	476eb8306ff7605abacc74dc0a5d7a31	7086768909573558244	2.46	1.13	Mundo/Hitos y construcciones/Estribo_Hendido_Este	-	-
+Estribo_Hendido_Oeste	476eb8306ff7605abacc74dc0a5d7a31	4759738346169170049	2.02	1.14	Mundo/Hitos y construcciones/Estribo_Hendido_Oeste	-	-
+Grua_De_Marea	12f6fecc65f30120ca18811fcef8696f	-3161605810026783063	1.51	1.72	Mundo/Hitos y construcciones/Grua_De_Marea	-	-
+Hoja_Chica	ded3d7beb9890709a9eebc47418d3275	-8204237970617275282	0.43	0.03	Mundo/Orillas plantadas/Hoja_Chica	-	-
+Hoja_Grande	ded3d7beb9890709a9eebc47418d3275	749171245434991576	0.72	0.03	Mundo/Orillas plantadas/Hoja_Grande	-	-
+Hoja_Hundida	ded3d7beb9890709a9eebc47418d3275	-8913841198311504415	0.60	0.03	Mundo/Orillas exteriores/Hoja_Hundida	-	-
+Hoja_Moteada	ded3d7beb9890709a9eebc47418d3275	-113833039318583413	0.63	0.03	Mundo/Orillas plantadas/Hoja_Moteada	-	-
+Iris_De_Agua	bb88c83fd9bec7c47b3fe533908f600c	-6534398028617217389	1.27	0.92	Mundo/Orillas plantadas/Iris_De_Agua	-	-
+Islote_Raices	12f6fecc65f30120ca18811fcef8696f	-7753930619397375670	5.30	0.99	Mundo/Hitos y construcciones/Islote_Raices	n,e,s,o	n:1.4 e:3.1 s:3.2 o:3.9
+Laboratorio_Cristales	3c8f40ec298e5716dbda6964ab944c52	8643982173525582120	6.05	2.60	Mundo/Hitos y construcciones/Laboratorio_Cristales	n,e,s,o	n:2.7 e:3.6 s:6.6 o:1.6
+Laboratorio_Humedal	3c8f40ec298e5716dbda6964ab944c52	2238778436892431325	11.48	6.17	Mundo/Hitos y construcciones/Laboratorio_Humedal	n,e,s,o	n:8.9 e:8.9 s:7.1 o:8.9
+Laja_Sumergida	ae9deb8a7d670c874bb9080e423d255b	4034611819009752247	1.00	0.62	Mundo/Orillas exteriores/Laja_Sumergida	-	-
+Lintel_Del_Paso	bb88c83fd9bec7c47b3fe533908f600c	2713720451610430273	2.70	3.57	Mundo/Hitos y construcciones/Lintel_Del_Paso	n,e,s,o	n:3.2 e:3.2 s:3.2 o:1.4
+Loto_Abierto	ded3d7beb9890709a9eebc47418d3275	-8595137103543546363	0.51	0.24	Mundo/Orillas exteriores/Loto_Abierto	-	-
+Loto_Capullo	ded3d7beb9890709a9eebc47418d3275	-8967019622691623734	0.17	0.18	Mundo/Orillas exteriores/Loto_Capullo	-	-
+Loto_Copa	ded3d7beb9890709a9eebc47418d3275	-7446419320519823634	0.39	0.22	Mundo/Orillas exteriores/Loto_Copa	-	-
+Musgo_De_Amarre	ae9deb8a7d670c874bb9080e423d255b	676340612713676720	0.46	0.16	Mundo/Pisable/entrada/Musgo_De_Amarre	-	-
+Neumatoforo_A	bb88c83fd9bec7c47b3fe533908f600c	-4567831362372557337	2.21	1.69	Mundo/Orillas exteriores/Neumatoforo_A	-	-
+Neumatoforo_B	bb88c83fd9bec7c47b3fe533908f600c	5681761992956973218	1.58	1.25	Mundo/Orillas plantadas/Neumatoforo_B	-	-
+Pabellon_De_Carga	12f6fecc65f30120ca18811fcef8696f	-4249394784984932475	4.24	3.18	Mundo/Hitos y construcciones/Pabellon_De_Carga	n,e,s,o	n:2.0 e:1.1 s:2.0 o:2.5
+Pena_A	bb88c83fd9bec7c47b3fe533908f600c	3940186502844554421	1.97	1.90	Mundo/Orillas plantadas/Pena_A	-	-
+Pena_B	bb88c83fd9bec7c47b3fe533908f600c	-3869334058685059590	3.30	1.80	Mundo/Orillas plantadas/Pena_B (1)	n:tapada,e,s,o	n:5.2* e:1.6 s:2.0 o:3.2
+Pilote_Atado	bb88c83fd9bec7c47b3fe533908f600c	8501066367072661850	0.45	2.44	Mundo/Pisable/meandro-coro/Pilote_Atado (5)	-	-
+Raiz_De_Cantil	c0fa1cb85853573cf8f08041fb220553	-5280581965256692014	3.10	2.01	Mundo/Orillas plantadas/Raiz_De_Cantil	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Risco_De_Entrada	ae9deb8a7d670c874bb9080e423d255b	486141733761017769	4.18	1.95	Mundo/Orillas exteriores/Risco_De_Entrada	n,e,s,o	n:2.5 e:1.1 s:2.5 o:1.5
+Sauce_Del_Islote	12f6fecc65f30120ca18811fcef8696f	503825169487596413	4.33	2.67	Mundo/Hitos y construcciones/Sauce_Del_Islote	n,e,s,o	n:3.6 e:2.8 s:3.6 o:2.8
+Tabla_Ponton_A	bb88c83fd9bec7c47b3fe533908f600c	1078860638971228601	1.99	0.14	Mundo/Pisable/entrada/Tabla_Ponton_A	-	-
+Tabla_Ponton_B	bb88c83fd9bec7c47b3fe533908f600c	-229977362675592613	1.68	0.28	Mundo/Pisable/escalera-laboratorio/Tabla_Ponton_B	-	-
+Tabla_Ponton_C	bb88c83fd9bec7c47b3fe533908f600c	-5596002046405720922	1.67	0.27	Mundo/Pisable/escalera-laboratorio/Tabla_Ponton_C	-	-
+Talla_Eco	3c8f40ec298e5716dbda6964ab944c52	8843459812791909262	1.10	1.26	Mundo/Hitos y construcciones/Talla_Eco	-	-
+Talla_Escucha	3c8f40ec298e5716dbda6964ab944c52	5712037527527498864	1.12	1.21	Mundo/Hitos y construcciones/Talla_Escucha	-	-
+Talla_Madre	3c8f40ec298e5716dbda6964ab944c52	-1270727389331560645	1.17	1.91	Mundo/Hitos y construcciones/Talla_Madre	-	-
+Taller_Polea	12f6fecc65f30120ca18811fcef8696f	5641027137426166414	3.51	2.72	Mundo/Hitos y construcciones/Taller_Polea	n,e,s,o	n:5.5 e:2.0 s:2.1 o:2.5
+Timo_Explorador	6e9234f47361c29dda9bffa274368d70	-3063798206248137445	0.50	0.75	Mundo/Hitos y construcciones/Timo_Explorador	-	-
+Tocon_Astillado	c0fa1cb85853573cf8f08041fb220553	293972034797384989	0.77	0.44	Mundo/Orillas plantadas/Tocon_Astillado	-	-
+Tocon_De_Contrafuertes	c0fa1cb85853573cf8f08041fb220553	-5401843350506513668	3.11	1.59	Mundo/Orillas exteriores/Tocon_De_Contrafuertes	n,e,s,o	n:2.0 e:2.0 s:2.0 o:2.0
+Tocon_Hendido	c0fa1cb85853573cf8f08041fb220553	550466033924547508	1.33	1.00	Mundo/Orillas exteriores/Tocon_Hendido	-	-
+Umbral_De_Cauce	8a4f9464ab66195299db5ef6108cd18b	-7220792832327849620	3.50	0.66	Mundo/Hitos y construcciones/Umbral_De_Cauce	n,e,s,o	n:2.1 e:2.0 s:2.1 o:2.0
+Verdin_De_Travesano	ae9deb8a7d670c874bb9080e423d255b	-1921526806124976421	0.96	0.16	Mundo/Pisable/entrada/Verdin_De_Travesano	-	-

@@ -1,0 +1,75 @@
+Del molino al archivo OK
+OK    En el vestíbulo la guía señala la caja del mecanismo
+OK    Interacción disponible · Examinar diario (en foco: «Examinar diario»)
+OK    Texto en las hojas con el panel lateral oculto · Diario de la molinera
+OK    El libro devuelve el mando y libera su malla
+OK    Cerrar el diario en el primer pliego conserva la pista y el golpe para después
+OK    Interacción disponible · Examinar diario (en foco: «Examinar diario»)
+OK    Texto en las hojas con el panel lateral oculto · Diario de la molinera
+OK    La flecha derecha del teclado llega al diagrama del segundo pliego
+OK    El libro devuelve el mando y libera su malla
+OK    El diagrama leído consume la primera lectura
+OK    La restauración real activa la copia de la placa y las voces
+OK    Interacción disponible · Hablar con Mora (en foco: «Hablar con Mora»)
+OK    Mora pide la copia ausente
+OK    Sin placa no se adelanta el fin ni se convoca a Lira
+OK    Interacción disponible · Recoger copia de la placa (en foco: «Recoger copia de la placa»)
+OK    Interacción disponible · Hablar con Mora (en foco: «Hablar con Mora»)
+OK    Mora deriva a la biblioteca después de ver la copia
+OK    Lira tiene modelo animado en su puesto
+OK    Interacción disponible · Entrar en la biblioteca (en foco: «Entrar en la biblioteca»)
+OK    La puerta del árbol lleva al archivo en tercera persona
+OK    Interacción disponible · Hablar con Lira (en foco: «Hablar con Lira»)
+OK    Lira reconoce la marca y ofrece el armario
+OK    Interacción disponible · Recoger copia antigua del registro (en foco: «Recoger copia antigua del registro»)
+OK    La copia aislada se retira una vez
+OK    Interacción disponible · Examinar las dos copias (en foco: «Examinar las dos copias»)
+OK    Texto en las hojas con el panel lateral oculto · Mesa de cotejo
+OK    Una coincidencia no cuenta como diferencia
+OK    El libro devuelve el mando y libera su malla
+OK    El guardado del cotejo se vuelve a cargar
+OK    Interacción disponible · Examinar las dos copias (en foco: «Examinar las dos copias»)
+OK    Texto en las hojas con el panel lateral oculto · Mesa de cotejo
+OK    Se conserva el cotejo al volver a abrir la mesa
+OK    Elio, el sector este y la torre quedan anotados
+OK    El libro devuelve el mando y libera su malla
+OK    Interacción disponible · Hablar con Lira (en foco: «Hablar con Lira»)
+OK    La investigación termina al volver con Lira
+OK    El cotejo abre la búsqueda de envíos
+OK    La pulsación cambia primero la etiqueta que alcanza
+OK    La última etiqueta cambia al terminar el recorrido
+OK    Interacción disponible · Retirar ficha III · torre (en foco: «Retirar ficha III · torre»)
+OK    Se puede empezar por el estante III
+OK    Interacción disponible · Salir a Valdara (en foco: «Salir a Valdara»)
+OK    Interacción disponible · Entrar en la biblioteca (en foco: «Entrar en la biblioteca»)
+OK    Salir y regresar conserva la ficha separada
+OK    Interacción disponible · Retirar ficha I · rueda (en foco: «Retirar ficha I · rueda»)
+OK    Interacción disponible · Retirar ficha II · casa (en foco: «Retirar ficha II · casa»)
+OK    Tres fichas distintas quedan en la mesa
+OK    Interacción disponible · Cotejar las fichas con la cinta (en foco: «Cotejar las fichas con la cinta»)
+OK    Texto en las hojas con el panel lateral oculto · Mesa de cotejo
+OK    El libro devuelve el mando y libera su malla
+OK    Interacción disponible · Marcar estante I · rueda (en foco: «Marcar estante I · rueda»)
+OK    Un envío equivocado no consume la ficha ni fija el estante
+OK    Interacción disponible · Cotejar las fichas con la cinta (en foco: «Cotejar las fichas con la cinta»)
+OK    Texto en las hojas con el panel lateral oculto · Mesa de cotejo
+OK    El libro devuelve el mando y libera su malla
+OK    Interacción disponible · Marcar estante III · torre (en foco: «Marcar estante III · torre»)
+OK    La signatura del tirador debe coincidir con la elegida
+OK    Interacción disponible · Marcar estante II · casa (en foco: «Marcar estante II · casa»)
+OK    La ficha y el tirador II coinciden con la cinta
+OK    Interacción disponible · Cotejar las fichas con la cinta (en foco: «Cotejar las fichas con la cinta»)
+OK    Texto en las hojas con el panel lateral oculto · Mesa de cotejo
+OK    Releer otro envío conserva la ficha del estante marcado
+OK    El libro devuelve el mando y libera su malla
+OK    Se recarga la partida con el estante marcado
+OK    Fichas, selección y marca se recuperan de disco
+OK    Interacción disponible · Fijar la ficha en la caja (en foco: «Fijar la ficha en la caja»)
+OK    La caja guarda un único registro con procedencia
+OK    Interacción disponible · Salir a Valdara (en foco: «Salir a Valdara»)
+OK    Interacción disponible · Hablar con Mora (en foco: «Hablar con Mora»)
+OK    Al entregar el recibo comienza la reunión de testigos en la plaza
+OK    Tras la entrega se puede seguir explorando
+OK    Se puede cargar después de la entrega
+OK    La prueba se recupera del catálogo y el resumen no se repite
+OK    La partida reanuda la invitación a la plaza con el recibo conservado

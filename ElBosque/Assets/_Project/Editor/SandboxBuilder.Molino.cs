@@ -74,6 +74,7 @@ namespace ElBosque.EditorTools
             Box("Tramo este", divider, new Vector3(1.25f, h / 2, split), new Vector3(5.1f, h, t), stone);
             Box("Dintel del cuarto", divider, new Vector3(-2f, 2.6f, split), new Vector3(1.4f, 1.2f, t), stone);
 
+            SenalarVueltaAlPatio(mill);
             // Tejados: el del anexo y el de la casa alta con su chimenea (sin torre: el molino de la referencia).
             Transform top = Occluder("Tejados", mill);
             Solid(Box("Tejado del anexo", top, new Vector3(0f, h + 0.12f, 3.74f), new Vector3(8.6f, 0.25f, 8.3f), null));
@@ -139,6 +140,20 @@ namespace ElBosque.EditorTools
 
         // ---------- Patio (pasos 1 y 14) ----------
 
+        public static void ApplyAvisoDeLaRaizDelCanal()
+        {
+            var escena = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (escena.path != ValdaraPath || UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Valdara en edición para aplicar el aviso del canal.");
+            var mundo = System.Array.Find(escena.GetRootGameObjects(), o => o.name == "Mundo").transform;
+            var fase = mundo.Find("Molino/Patio/Fase: Ayuda: pulso en el patio").GetComponent<FlagGate>();
+            var datos = new UnityEditor.SerializedObject(fase);
+            datos.FindProperty("shownFrom").stringValue = "valdara.molino.defensa";
+            datos.FindProperty("hiddenFrom").stringValue = "valdara.molino.raiz_del_canal";
+            if (datos.ApplyModifiedPropertiesWithoutUndo())
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(escena);
+        }
+
         static void BuildPatio(Transform mill, DialogueRunner runner)
         {
             Transform patio = Group("Patio", mill);
@@ -160,7 +175,7 @@ namespace ElBosque.EditorTools
             line.gameObject.AddComponent<ResonantConnection>();
             Transform hint = Hint(patio, "Ayuda: pulso en el patio", TutorialHint.Action.Resonate, "Haz sonar la campanilla cerca de la puerta",
                 new Vector3(0f, 0.6f, -5f), new Vector3(10f, 1.2f, 8f));
-            Gate(patio, hint.gameObject, shownFrom: "brumo_mapa", hiddenFrom: Id("molino.puerta"));
+            Gate(patio, hint.gameObject, shownFrom: "valdara.molino.defensa", hiddenFrom: "valdara.molino.raiz_del_canal");
 
             // Paso 14: Mora espera en el patio cuando el molino vuelve a girar.
             Transform mora = Group("Mora (patio)", patio);
@@ -198,7 +213,9 @@ namespace ElBosque.EditorTools
             volume.isTrigger = true;
             volume.center = new Vector3(0f, 1.5f, 3.85f);
             volume.size = new Vector3(7.3f, 3f, 7.1f);
-            SetString(zone.gameObject.AddComponent<CameraZone>(), "zoneId", Id("molino.vestibulo"));
+            var camaraVestibulo = zone.gameObject.AddComponent<CameraZone>();
+            SetString(camaraVestibulo, "zoneId", Id("molino.vestibulo"));
+            Set(camaraVestibulo, "encuadrarSegunUmbral", p => p.boolValue = true);
 
             // Carril de 2,2 m pegado al muro divisorio; el tope deja libre el vano del cuarto.
             Material iron = Mat("Hierro", new Color(0.3f, 0.3f, 0.33f));
@@ -266,6 +283,67 @@ namespace ElBosque.EditorTools
 
         // ---------- Cuarto de mantenimiento (pasos 7–13) ----------
 
+        public static void ApplyMesaDelDiarioVisible()
+        {
+            var escena = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (escena.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Valdara en edición.");
+            foreach (var raiz in escena.GetRootGameObjects())
+                foreach (var diario in raiz.GetComponentsInChildren<InspectionPoint>(true))
+                    if (diario.PersistentId == "valdara.molino.diario")
+                    {
+                        var sala = diario.transform.parent.parent;
+                        SituarMesaDelDiario(diario.transform, sala.Find("Punto del gato (diario)"));
+                        SituarGrapaEnElUmbral(sala.Find("Pieza de reparación"));
+                        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(escena);
+                        return;
+                    }
+            throw new System.InvalidOperationException("Falta el diario del molino.");
+        }
+
+        static void SituarGrapaEnElUmbral(Transform pieza)
+        {
+            // En la jamba interior, fuera de la proyección de la rueda. La placa se sigue recogiendo en su estante.
+            pieza.localPosition = new Vector3(-2.90f, .05f, 8.55f);
+            const string nombre = "Patillas de la grapa";
+            Remove(pieza, nombre);
+            var patillas = Group(nombre, pieza);
+            var cobre = Mat("Cobre viejo del cierre", new Color(.52f,.28f,.09f));
+            foreach (float lado in new[] { -.36f, .36f })
+                Part(PrimitiveType.Cube,"Patilla de cobre",patillas,new Vector3(lado,.68f,0),
+                     new Vector3(.18f,.84f,.67f),cobre);
+        }
+
+        static void SituarMesaDelDiario(Transform libro, Transform lector)
+        {
+            Transform mesa = libro.parent;
+            // La rueda exterior se proyectaba sobre la esquina derecha del cuarto en ISO.
+            mesa.localPosition = new Vector3(-2.68f, 0f, 12.84f);
+            lector.localPosition = mesa.localPosition + new Vector3(-.1f, 0f, -.69f);
+            const string nombre = "Puesto de lectura de la molinera";
+            Transform previo = mesa.Find(nombre);
+            if (previo) Object.DestroyImmediate(previo.gameObject);
+            Transform puesto = Group(nombre, mesa);
+            Transform hojas = Group("Diario abierto", puesto);
+            hojas.localPosition = libro.localPosition + libro.localRotation * Vector3.up * .021f;
+            hojas.localRotation = libro.localRotation;
+            var lectura = libro.GetComponent<BookReading>() ?? libro.gameObject.AddComponent<BookReading>();
+            SetRef(lectura, "foliosEnMesa", hojas.gameObject);
+            for (int i = 0; i < 2; i++)
+                Part(PrimitiveType.Quad, i == 0 ? "Folio izquierdo" : "Folio derecho", hojas,
+                    new Vector3(i == 0 ? -.085f : .085f, 0, 0), new Vector3(.167f, .22f, 1f),
+                    TestimonyPage(i == 0 ? "Diario01a" : "Diario01b"), Quaternion.Euler(90f, 0, 0));
+            Transform farol = Kit("Farol", puesto, new Vector3(.31f, DeskHeight, .06f), 14f, .60f).transform;
+            var mecha = Group("Mecha de lectura", farol);
+            mecha.localPosition = Vector3.up * .32f;
+            var luz = mecha.gameObject.AddComponent<Light>();
+            luz.type = LightType.Point;
+            luz.color = new Color(1f, .76f, .45f);
+            luz.range = 1.5f;
+            luz.intensity = .85f;
+            luz.shadows = LightShadows.None;
+        }
+
         static void BuildMaintenanceRoom(Transform mill, CameraDirector director, PlayerInputReader input, DialogueRunner runner)
         {
             Transform room = Group("Cuarto de mantenimiento", mill);
@@ -283,13 +361,12 @@ namespace ElBosque.EditorTools
             SetFloat(knock, "shake", 0.25f);
 
             Transform desk = Group("Mesa", room);
-            desk.localPosition = new Vector3(2.6f, 0f, 13.2f);
             Box("Tablero", desk, new Vector3(0f, DeskHeight - 0.025f, 0f), new Vector3(1f, 0.05f, 0.6f), wood);
             foreach (Vector2 leg in new[] { new Vector2(-0.45f, -0.25f), new Vector2(0.45f, -0.25f), new Vector2(-0.45f, 0.25f), new Vector2(0.45f, 0.25f) })
                 Box("Pata", desk, new Vector3(leg.x, (DeskHeight - 0.05f) / 2f, leg.y), new Vector3(0.05f, DeskHeight - 0.05f, 0.05f), wood);
             GameObject diary = Lectern(desk, wood, "Diario de la molinera", new Vector3(-0.1f, DeskHeight, 0f), new Vector3(0.2f, 0.03f, 0.15f), 10f);
             Transform reader = Group("Punto del gato (diario)", room);
-            reader.localPosition = new Vector3(2.5f, 0f, 12.6f);
+            SituarMesaDelDiario(diary.transform, reader);
             var inspection = diary.AddComponent<InspectionPoint>();
             SetString(inspection, "persistentId", Id("molino.diario"));
             SetString(inspection, "label", "diario");
@@ -311,7 +388,9 @@ namespace ElBosque.EditorTools
             ItemDefinition plate = Item("PlacaTestigo", "placa_testigo", "placa testigo", "placas testigo");
             ItemDefinition piece = Item("Pieza", "pieza", "pieza de reparación", "piezas de reparación");
             MillPickup(room, "Placa testigo", Id("molino.placa"), plate, new Vector3(-3.45f, 0.32f, 9.6f), new Vector3(0.25f, 0.03f, 0.18f), paper);
-            MillPickup(room, "Pieza de reparación", Id("molino.pieza"), piece, new Vector3(3.2f, 0.04f, 8.5f), new Vector3(0.25f, 0.08f, 0.18f), honey);
+            GameObject pieza = MillPickup(room, "Pieza de reparación", Id("molino.pieza"), piece, Vector3.zero,
+                new Vector3(.25f, .08f, .18f), honey);
+            SituarGrapaEnElUmbral(pieza.transform);
             // La pieza que mantiene unida la rueda no se toca (§9.7): solo se ve.
             Part(PrimitiveType.Cube, "Pieza instalada en el eje", room, new Vector3(-3.7f, 1.7f, 9f), new Vector3(0.15f, 0.3f, 0.3f), honey);
 

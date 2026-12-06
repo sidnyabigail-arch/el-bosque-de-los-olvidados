@@ -8,7 +8,9 @@ using UnityEngine.Rendering.Universal;
 namespace ElBosque.Rendering
 {
     /// <summary>
-    /// Pase de la luz volumétrica, en cuatro pasadas de RenderGraph:
+    /// Pase de la luz volumétrica, en seis pasadas de RenderGraph:
+    /// 0. «Lamparas» (16 × 16) y su suma (16 × 1): cuánto tapa la escena a cada luz con halo, midiendo la profundidad
+    ///    en un disco alrededor de su núcleo. Sin ella, el farol de detrás de una pared brillaba por delante.
     /// 1. «Integra» (media resolución): para cada píxel, el rayo de la cámara se recorta a la capa de bruma y se
     ///    integra por pasos con la sombra en cascada del sol, las nubes del contrato de luz y la luz del cielo; los
     ///    halos de las luces puntuales se suman con una integral analítica (sin pasos, sin ruido). Escribe la luz
@@ -25,15 +27,18 @@ namespace ElBosque.Rendering
     sealed class VolumetricLightPass : ScriptableRenderPass
     {
         const int MaxLights = 16;
-        const int PassIntegrate = 0, PassBlurH = 1, PassBlurV = 2, PassComposite = 3;
+        const int PassIntegrate = 0, PassBlurH = 1, PassBlurV = 2, PassComposite = 3, PassLamps = 4, PassSumLamps = 5;
         // Distancia máxima que se integra a lo largo del rayo (m): el cielo de TER no acumula bruma sin fin.
         const float MaxDistance = 150f;
         // Lado del cubo de ruido (vóxeles); se repite en las tres direcciones.
         const int NoiseSize = 32;
 
         static readonly int InvViewProjId = Shader.PropertyToID("_VolInvVP");
+        static readonly int ViewProjId = Shader.PropertyToID("_VolVP");
         static readonly int SizeId = Shader.PropertyToID("_VolTamano");
         static readonly int LayerId = Shader.PropertyToID("_VolCapa");
+        static readonly int DiffuseGroundFogId = Shader.PropertyToID("_VolBrumaDifusa");
+        static readonly int GroundFogId = Shader.PropertyToID("_VolBaja");
         static readonly int SunId = Shader.PropertyToID("_VolSol");
         static readonly int SunDirId = Shader.PropertyToID("_VolSolDir");
         static readonly int SkyId = Shader.PropertyToID("_VolCielo");
@@ -43,7 +48,9 @@ namespace ElBosque.Rendering
         static readonly int HaloId = Shader.PropertyToID("_VolHalo");
         static readonly int LightPositionsId = Shader.PropertyToID("_VolLucesPos");
         static readonly int LightColorsId = Shader.PropertyToID("_VolLucesColor");
+        static readonly int LightDirectionsId = Shader.PropertyToID("_VolLucesDir");
         static readonly int NoiseTextureId = Shader.PropertyToID("_VolRuidoTex");
+        static readonly int VisibilityTextureId = Shader.PropertyToID("_VolVisTex");
         static readonly int LightTextureId = Shader.PropertyToID("_VolLuzTex");
         static readonly int DistanceTextureId = Shader.PropertyToID("_VolDistTex");
         static readonly int CameraDepthId = Shader.PropertyToID("_CameraDepthTexture");
@@ -63,20 +70,25 @@ namespace ElBosque.Rendering
         static int noiseOffsetFrame = -1;
         static Texture3D noiseTexture;
 
-        /// <summary>Valores del fotograma para el sombreador; los comparten las cuatro pasadas de una cámara.</summary>
+        /// <summary>Valores del fotograma para el sombreador; los comparten las pasadas de una cámara.</summary>
         sealed class Parameters
         {
-            public Matrix4x4 invViewProj;
-            public Vector4 size, layer, sun, sunDir, sky, noise, noiseOffset, steps, halo;
+            public Matrix4x4 invViewProj, viewProj;
+            public float diffuseGroundFog;
+            public Vector4 size, layer, groundFog, sun, sunDir, sky, noise, noiseOffset, steps, halo;
             public readonly Vector4[] lightPositions = new Vector4[MaxLights];
             public readonly Vector4[] lightColors = new Vector4[MaxLights];
+            public readonly Vector4[] lightDirections = new Vector4[MaxLights];
             public Texture3D noiseTexture;
 
             public void Apply(MaterialPropertyBlock block)
             {
                 block.SetMatrix(InvViewProjId, invViewProj);
+                block.SetMatrix(ViewProjId, viewProj);
                 block.SetVector(SizeId, size);
                 block.SetVector(LayerId, layer);
+                block.SetVector(GroundFogId, groundFog);
+                block.SetFloat(DiffuseGroundFogId, diffuseGroundFog);
                 block.SetVector(SunId, sun);
                 block.SetVector(SunDirId, sunDir);
                 block.SetVector(SkyId, sky);
@@ -86,6 +98,7 @@ namespace ElBosque.Rendering
                 block.SetVector(HaloId, halo);
                 block.SetVectorArray(LightPositionsId, lightPositions);
                 block.SetVectorArray(LightColorsId, lightColors);
+                block.SetVectorArray(LightDirectionsId, lightDirections);
                 if (noiseTexture != null) block.SetTexture(NoiseTextureId, noiseTexture);
             }
         }
@@ -97,12 +110,14 @@ namespace ElBosque.Rendering
             public Parameters parameters;
             public TextureHandle depth;
             public TextureHandle shadows;
+            public TextureHandle visibility;
             public TextureHandle light;
             public TextureHandle distance;
         }
 
         readonly Parameters parameters = new Parameters();
         readonly float[] lightScores = new float[MaxLights];
+        readonly Plane[] lightFrustum = new Plane[6];
         Material material;
         VolumetricLight settings;
         VolumetricLightQuality quality;
@@ -179,6 +194,37 @@ namespace ElBosque.Rendering
             desc.name = "_VolDist";
             TextureHandle distance = renderGraph.CreateTexture(desc);
 
+            // 0. Visibilidad de las lámparas con halo (solo si hay alguna).
+            TextureHandle visibility = TextureHandle.nullHandle;
+            if (parameters.steps.z > 0f)
+            {
+                desc.width = MaxLights;
+                // Cada fila integra 16 de los 256 puntos del disco en paralelo.
+                desc.height = 16;
+                desc.format = GraphicsFormat.R32G32_SFloat;
+                desc.name = "_VolVisParcial";
+                TextureHandle partialVisibility = renderGraph.CreateTexture(desc);
+                using (var builder = renderGraph.AddRasterRenderPass<PassData>("Luz volumétrica: lámparas", out var data, profilingSampler))
+                {
+                    InitData(data, PassLamps, resourceData.cameraDepthTexture, TextureHandle.nullHandle, TextureHandle.nullHandle);
+                    builder.UseTexture(resourceData.cameraDepthTexture, AccessFlags.Read);
+                    builder.SetRenderAttachment(partialVisibility, 0, AccessFlags.WriteAll);
+                    builder.SetRenderFunc(static (PassData d, RasterGraphContext context) => Draw(d, context));
+                }
+                desc.height = 1;
+                desc.format = GraphicsFormat.R16G16_SFloat;
+                desc.name = "_VolVis";
+                visibility = renderGraph.CreateTexture(desc);
+                using (var builder = renderGraph.AddRasterRenderPass<PassData>("Luz volumétrica: sumar muestras del halo", out var data, profilingSampler))
+                {
+                    InitData(data, PassSumLamps, TextureHandle.nullHandle, TextureHandle.nullHandle, TextureHandle.nullHandle);
+                    data.visibility = partialVisibility;
+                    builder.UseTexture(partialVisibility, AccessFlags.Read);
+                    builder.SetRenderAttachment(visibility, 0, AccessFlags.WriteAll);
+                    builder.SetRenderFunc(static (PassData d, RasterGraphContext context) => Draw(d, context));
+                }
+            }
+
             // 1. Integración.
             using (var builder = renderGraph.AddRasterRenderPass<PassData>("Luz volumétrica: integra", out var data, profilingSampler))
             {
@@ -189,6 +235,11 @@ namespace ElBosque.Rendering
                     // Se declara para que RenderGraph no libere ni reutilice el mapa de sombras antes de este pase.
                     data.shadows = shadows;
                     builder.UseTexture(shadows, AccessFlags.Read);
+                }
+                if (visibility.IsValid())
+                {
+                    data.visibility = visibility;
+                    builder.UseTexture(visibility, AccessFlags.Read);
                 }
                 builder.SetRenderAttachment(light, 0, AccessFlags.WriteAll);
                 builder.SetRenderAttachment(distance, 1, AccessFlags.WriteAll);
@@ -220,7 +271,8 @@ namespace ElBosque.Rendering
                 builder.UseTexture(resourceData.cameraDepthTexture, AccessFlags.Read);
                 builder.UseTexture(lightV, AccessFlags.Read);
                 builder.UseTexture(distance, AccessFlags.Read);
-                builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.Write);
+                // Blend One SrcAlpha conserva parte del color y todo el alfa de destino.
+                builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.ReadWrite);
                 builder.SetRenderFunc(static (PassData d, RasterGraphContext context) => Draw(d, context));
             }
         }
@@ -233,6 +285,7 @@ namespace ElBosque.Rendering
             data.parameters = parameters;
             data.depth = depth;
             data.shadows = TextureHandle.nullHandle;
+            data.visibility = TextureHandle.nullHandle;
             data.light = light;
             data.distance = distance;
         }
@@ -244,6 +297,7 @@ namespace ElBosque.Rendering
             data.parameters.Apply(block);
             if (data.depth.IsValid()) block.SetTexture(CameraDepthId, (Texture)data.depth);
             if (data.shadows.IsValid()) block.SetTexture(ShadowmapId, (Texture)data.shadows);
+            block.SetTexture(VisibilityTextureId, data.visibility.IsValid() ? (Texture)data.visibility : Texture2D.whiteTexture);
             if (data.light.IsValid()) block.SetTexture(LightTextureId, (Texture)data.light);
             if (data.distance.IsValid()) block.SetTexture(DistanceTextureId, (Texture)data.distance);
             // Todas las texturas que se leen y escriben aquí son intermedias (origen abajo a la izquierda): sin volteo.
@@ -260,12 +314,19 @@ namespace ElBosque.Rendering
             // Inversa de vista-proyección de la GPU para una textura intermedia, con la multiplicación completa
             // (CameraDirector mezcla ortográfica y perspectiva y las multiplicaciones abreviadas no valen).
             Matrix4x4 projection = GL.GetGPUProjectionMatrix(cameraData.GetProjectionMatrix(), true);
-            p.invViewProj = (projection * cameraData.GetViewMatrix()).inverse;
+            p.viewProj = projection * cameraData.GetViewMatrix();
+            p.invViewProj = p.viewProj.inverse;
             p.size = new Vector4(fullWidth, fullHeight, halfWidth, halfHeight);
 
             float falloff = Mathf.Max(0.1f, v.heightFalloff.value);
             float baseHeight = v.baseHeight.value;
             p.layer = new Vector4(v.density.value, baseHeight, 1f / falloff, baseHeight + falloff * 4.5f);
+
+            // Bruma baja: segunda capa, fina y sin pasos.
+            float groundFalloff = Mathf.Max(0.05f, v.groundFogFalloff.value);
+            float groundHeight = v.groundFogHeight.value;
+            p.diffuseGroundFog = v.groundFogDiffuse.value ? 1f : 0f;
+            p.groundFog = new Vector4(v.groundFogDensity.value, groundHeight, 1f / groundFalloff, groundHeight + groundFalloff * 4.5f);
 
             // Sol: la luz principal visible de la cámara (color lineal por intensidad) y la dirección hacia ella.
             Vector3 toSun = Vector3.up;
@@ -301,15 +362,20 @@ namespace ElBosque.Rendering
             p.noiseOffset = new Vector4(noiseOffset.x, noiseOffset.y, noiseOffset.z, v.intensity.value);
             p.noiseTexture = GetNoiseTexture();
 
-            // Luces puntuales con halo: las más fuertes de las visibles.
-            int count = SelectLights(lightData, VolumetricLightSettings.MaxLights(quality));
+            // Selecciona por el tamaño del halo. Una luz con mucho alcance directo puede quedar fuera de la toma.
+            int count = 0;
+            if (v.localLightStrength.value > 0f)
+            {
+                GeometryUtility.CalculateFrustumPlanes(cameraData.GetProjectionMatrix() * cameraData.GetViewMatrix(), lightFrustum);
+                count = SelectLights(lightData, VolumetricLightSettings.MaxLights(quality), v.localLightRange.value);
+            }
             int steps = VolumetricLightSettings.Steps(quality);
             p.steps = new Vector4(steps, 1f / steps, count, MaxDistance);
             float core = Mathf.Max(0.05f, v.localLightCore.value);
             p.halo = new Vector4(v.localLightStrength.value, v.localLightDensity.value, core * core, 0f);
         }
 
-        int SelectLights(UniversalLightData lightData, int max)
+        int SelectLights(UniversalLightData lightData, int max, float maxRange)
         {
             Parameters p = parameters;
             int count = 0;
@@ -318,9 +384,14 @@ namespace ElBosque.Rendering
             {
                 if (i == lightData.mainLightIndex) continue;
                 VisibleLight light = lights[i];
-                if (light.lightType != LightType.Point || light.range <= 0.01f) continue;
-                Color c = light.finalColor;
-                float score = (c.r * 0.2126f + c.g * 0.7152f + c.b * 0.0722f) * light.range;
+                bool spot = light.lightType == LightType.Spot;
+                if (!spot && light.lightType != LightType.Point) continue;
+                float range = maxRange > 0f ? Mathf.Min(light.range, maxRange) : light.range;
+                if (range <= 0.01f) continue;
+                Vector3 position = light.localToWorldMatrix.GetColumn(3);
+                if (!GeometryUtility.TestPlanesAABB(lightFrustum, new Bounds(position, Vector3.one * (range * 2f)))) continue;
+                Color c = light.finalColor * (spot ? 0.55f : 1f);
+                float score = (c.r * 0.2126f + c.g * 0.7152f + c.b * 0.0722f) * range;
                 if (score <= 0f) continue;
                 // Inserción ordenada (de mayor a menor) en las listas fijas, sin reservar memoria.
                 int at = count;
@@ -332,17 +403,14 @@ namespace ElBosque.Rendering
                     lightScores[k] = lightScores[k - 1];
                     p.lightPositions[k] = p.lightPositions[k - 1];
                     p.lightColors[k] = p.lightColors[k - 1];
+                    p.lightDirections[k] = p.lightDirections[k - 1];
                 }
-                Vector3 position = light.localToWorldMatrix.GetColumn(3);
                 lightScores[at] = score;
-                p.lightPositions[at] = new Vector4(position.x, position.y, position.z, light.range);
+                p.lightPositions[at] = new Vector4(position.x, position.y, position.z, range);
                 p.lightColors[at] = new Vector4(c.r, c.g, c.b, 0f);
+                Vector3 direction = spot ? ((Vector3)light.localToWorldMatrix.GetColumn(2)).normalized : Vector3.zero;
+                p.lightDirections[at] = new Vector4(direction.x, direction.y, direction.z, spot ? Mathf.Cos(.5f * light.spotAngle * Mathf.Deg2Rad) : -1f);
                 if (count < max) count++;
-            }
-            for (int i = count; i < MaxLights; i++)
-            {
-                p.lightPositions[i] = Vector4.zero;
-                p.lightColors[i] = Vector4.zero;
             }
             return count;
         }

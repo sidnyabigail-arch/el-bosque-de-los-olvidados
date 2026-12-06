@@ -20,9 +20,9 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 137
   m_LinearFogEnd: 280
-  m_AmbientSkyColor: {r: 0.7882353, g: 0.8, b: 0.8627451, a: 1}
-  m_AmbientEquatorColor: {r: 0.67058825, g: 0.61960787, b: 0.61960787, a: 1}
-  m_AmbientGroundColor: {r: 0.4745098, g: 0.42745098, b: 0.4117647, a: 1}
+  m_AmbientSkyColor: {r: 0.67, g: 0.75, b: 0.86, a: 1}
+  m_AmbientEquatorColor: {r: 0.44, g: 0.5, b: 0.63, a: 1}
+  m_AmbientGroundColor: {r: 0.31, g: 0.36, b: 0.47, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
@@ -12764,6 +12764,7 @@ GameObject:
   m_Component:
   - component: {fileID: 97407161}
   - component: {fileID: 97407162}
+  - component: {fileID: 97407163}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r07
   m_TagString: Untagged
@@ -12808,6 +12809,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: d10fae192d27df21a9a47b24244508ea, type: 2}
+--- !u!114 &97407163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97407160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &98081564
 GameObject:
   m_ObjectHideFlags: 0
@@ -60236,6 +60257,7 @@ GameObject:
   m_Component:
   - component: {fileID: 389723703}
   - component: {fileID: 389723704}
+  - component: {fileID: 389723705}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r02
   m_TagString: Untagged
@@ -60280,6 +60302,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: beefd3c9881c6a1c68a362f8b1c3cfd8, type: 2}
+--- !u!114 &389723705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389723702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &390759733
 GameObject:
   m_ObjectHideFlags: 0
@@ -71515,6 +71557,7 @@ GameObject:
   m_Component:
   - component: {fileID: 485513759}
   - component: {fileID: 485513760}
+  - component: {fileID: 485513761}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r06
   m_TagString: Untagged
@@ -71559,6 +71602,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 4f17132567cef7fe4939247f27c029eb, type: 2}
+--- !u!114 &485513761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485513758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &486481961
 GameObject:
   m_ObjectHideFlags: 0
@@ -71756,6 +71819,7 @@ GameObject:
   m_Component:
   - component: {fileID: 487528530}
   - component: {fileID: 487528531}
+  - component: {fileID: 487528532}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r05
   m_TagString: Untagged
@@ -71800,6 +71864,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 41c50d12b6b5fc2f9b33145ef3074e46, type: 2}
+--- !u!114 &487528532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 487528529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &487990774
 GameObject:
   m_ObjectHideFlags: 0
@@ -88972,9 +89056,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Player.CatMotor
   walkSpeed: 2.2
   runSpeed: 3.8
-  acceleration: 20
-  deceleration: 28
-  turnSpeed: 720
   gravity: -20
   runToggle: 0
   input: {fileID: 619619119}
@@ -88998,7 +89079,6 @@ MonoBehaviour:
   radius: 2.5
   cooldown: 4
   ringVisual: {fileID: 32905134}
-  ringSeconds: 0.35
   originHeight: 0.5
 --- !u!114 &619619123
 MonoBehaviour:
@@ -89056,6 +89136,7 @@ MonoBehaviour:
   interactor: {fileID: 619619124}
   director: {fileID: 1012184501}
   visual: {fileID: 106261659}
+  steppedInIso: 0
   drawingsPerSecond: 12
   facingStep: 45
   speedDamping: 0.08
@@ -89079,17 +89160,9 @@ MonoBehaviour:
   health: {fileID: 619619123}
   director: {fileID: 1012184501}
   slashVisual: {fileID: 1098591011}
-  attackSeconds: 0.3
-  attackActive: {x: 0.08, y: 0.14}
-  attackReach: 0.8
-  attackHalfWidth: 0.4
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  dodgeDistance: 1.2
-  dodgeSeconds: 0.35
-  dodgeRecovery: 0.35
-  inputBuffer: 0.12
 --- !u!114 &619619127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113060,6 +113133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 780227252}
   - component: {fileID: 780227253}
+  - component: {fileID: 780227254}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r09
   m_TagString: Untagged
@@ -113104,6 +113178,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: f9eaa9b5d49b02cc9a226ba20222772f, type: 2}
+--- !u!114 &780227254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780227251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &780508836
 GameObject:
   m_ObjectHideFlags: 0
@@ -115255,6 +115349,7 @@ GameObject:
   m_Component:
   - component: {fileID: 787230157}
   - component: {fileID: 787230158}
+  - component: {fileID: 787230159}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r08
   m_TagString: Untagged
@@ -115299,6 +115394,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: a55e0e47a46a7bd3fb1f39322ab9f9d6, type: 2}
+--- !u!114 &787230159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787230156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &788640636
 GameObject:
   m_ObjectHideFlags: 0
@@ -123045,6 +123160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 846985262}
   - component: {fileID: 846985263}
+  - component: {fileID: 846985264}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r10
   m_TagString: Untagged
@@ -123089,6 +123205,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: c5b4f28ef6b78b689aab400ee378cc65, type: 2}
+--- !u!114 &846985264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846985261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &848012856
 GameObject:
   m_ObjectHideFlags: 0
@@ -142887,6 +143023,119 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961393000}
   m_Mesh: {fileID: 5118460900765169483, guid: 26b4b127fe0e8c630a31bc2efb4f5825, type: 3}
+--- !u!1 &961987520
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 961987522}
+  - component: {fileID: 961987521}
+  m_Layer: 0
+  m_Name: Sol y sombras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &961987521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961987520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7421f45d74a5399bc487cc373ef5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Lighting.LuzRegional
+  vidriosFarol: []
+  materialDelVidrio: 
+  otrasLuces: []
+  farolesAdicionales: []
+  acentos:
+  - luz: {fileID: 750421112}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 998706725}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 93286877}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 1661443613}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 1232855171}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 2049709479}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  - luz: {fileID: 968003326}
+    intensidad: 3.2
+    alcance: 4.2
+    color: {r: 1, g: 0.68, b: 0.37, a: 1}
+  carta: {fileID: 2800000, guid: dcb7bc4e1b3c49b98feaf33aba35594d, type: 3}
+  dia: {fileID: 0}
+  gato: {fileID: 0}
+  solRegional: {fileID: 1140313603}
+  filtroRegional: {r: 1, g: 1, b: 1, a: 1}
+  sombraRegional: 1
+  elevacionRegional: -1
+  intensidadRegional: 1
+  sombraDuraRegional: 1
+  tarde:
+    sombraDeNube: 0.22
+    umbral: 0.64
+    suavidad: 0.16
+    velocidad: 0.73
+    multiplicadorSombra: {r: 0.39, g: 0.57, b: 0.84, a: 1}
+    volumen: {fileID: 11400000, guid: 163ae11687cc8b28cbf51475b606ff73, type: 2}
+  noche:
+    sombraDeNube: 0.07
+    umbral: 0.62
+    suavidad: 0.17
+    velocidad: 0.15
+    multiplicadorSombra: {r: 0.57, g: 0.71, b: 0.78, a: 1}
+    volumen: {fileID: 0}
+  amanecer:
+    sombraDeNube: 0.34
+    umbral: 0.57
+    suavidad: 0.12
+    velocidad: 0.27
+    multiplicadorSombra: {r: 0.48, g: 0.62, b: 0.73, a: 1}
+    volumen: {fileID: 0}
+  ventanas: []
+  fachadas: []
+  volumenes:
+  - {fileID: 1088649419}
+  metrosPorCarta: 96
+--- !u!4 &961987522
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961987520}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1088649420}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &962024189
 GameObject:
   m_ObjectHideFlags: 0
@@ -149175,6 +149424,10 @@ MonoBehaviour:
   stickDegreesPerSecond: 120
   invertY: 0
   shakeScale: 1
+  shakeMaxOffset: 0.28
+  shakeMaxRoll: 0.8
+  shakeDecay: 1.8
+  shakeFrequency: 18
   perspectiveFarClip: 60
   perspectiveShadowDistance: 30
   perspectiveDecorDistance: 30
@@ -149192,14 +149445,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.OcclusionFader
   target: {fileID: 619619120}
   targetOffset: {x: 0, y: 0.45, z: 0}
-  orthographicRadius: 0.35
-  perspectiveRadius: 0.1
   cameraClearance: 0.3
   orthographicRange: 60
-  revealDelay: 0.2
   occlusionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  drawMeshes: []
+  queryMeshes: []
 --- !u!114 &1012184503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150778,6 +151030,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1023560497}
   - component: {fileID: 1023560498}
+  - component: {fileID: 1023560499}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r11
   m_TagString: Untagged
@@ -150822,6 +151075,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 8542323d2c7f6110ea8fd989057000f4, type: 2}
+--- !u!114 &1023560499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023560496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1024164826
 GameObject:
   m_ObjectHideFlags: 0
@@ -150925,6 +151198,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1024262692}
   - component: {fileID: 1024262693}
+  - component: {fileID: 1024262694}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r01
   m_TagString: Untagged
@@ -150969,6 +151243,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 44490af8b5b77713da7dde0bd19fcf0d, type: 2}
+--- !u!114 &1024262694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024262691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 0
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1024511728
 GameObject:
   m_ObjectHideFlags: 0
@@ -158368,6 +158662,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1088475390}
   m_Mesh: {fileID: -1242997740971873222, guid: bb6225f57bb0b7a66ae118ab867cd3e3, type: 3}
+--- !u!1 &1088649418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1088649420}
+  - component: {fileID: 1088649419}
+  m_Layer: 0
+  m_Name: Tarde
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1088649419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088649418}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 10
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 163ae11687cc8b28cbf51475b606ff73, type: 2}
+--- !u!4 &1088649420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088649418}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 961987522}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1088689016
 GameObject:
   m_ObjectHideFlags: 0
@@ -164126,7 +164469,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1140313600}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.34405628, y: -0.6416014, z: 0.3929752, w: 0.56173253}
+  m_LocalRotation: {x: 0.14894389, y: -0.84360226, z: 0.42060457, w: 0.29873523}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -164145,7 +164488,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
-  m_UsePipelineSettings: 1
+  m_UsePipelineSettings: 0
   m_AdditionalLightsShadowResolutionTier: 2
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
@@ -164172,19 +164515,19 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.94509804, b: 0.8745098, a: 1}
-  m_Intensity: 1.02
+  m_Color: {r: 1, g: 0.976, b: 0.959, a: 1}
+  m_Intensity: 1.12
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 2
+    m_Type: 1
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.64
-    m_Bias: 0.045
-    m_NormalBias: 0.4
+    m_Strength: 1
+    m_Bias: 0.065
+    m_NormalBias: 0.26
     m_NearPlane: 0.2
     m_CullingMatrixOverride:
       e00: 1
@@ -181382,6 +181725,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1242714699}
   - component: {fileID: 1242714700}
+  - component: {fileID: 1242714701}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r04
   m_TagString: Untagged
@@ -181426,6 +181770,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 82c9b0198adb3dda488688f52f0304d1, type: 2}
+--- !u!114 &1242714701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242714698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1243111620
 GameObject:
   m_ObjectHideFlags: 0
@@ -194676,6 +195040,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1330938044}
   - component: {fileID: 1330938045}
+  - component: {fileID: 1330938046}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r13
   m_TagString: Untagged
@@ -194720,6 +195085,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: bc2a1592c0233a6bebd68fe239d37fb6, type: 2}
+--- !u!114 &1330938046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330938043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1330957334
 GameObject:
   m_ObjectHideFlags: 0
@@ -225910,6 +226295,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1571656303}
   - component: {fileID: 1571656304}
+  - component: {fileID: 1571656305}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r03
   m_TagString: Untagged
@@ -225954,6 +226340,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: d213d5c83ea1fc24e898299dccadcd47, type: 2}
+--- !u!114 &1571656305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571656302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1573317301
 GameObject:
   m_ObjectHideFlags: 0
@@ -260672,6 +261078,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1756305670}
   - component: {fileID: 1756305671}
+  - component: {fileID: 1756305672}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r12
   m_TagString: Untagged
@@ -260716,6 +261123,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: b420cd42a6699815c9979b17ff664e8b, type: 2}
+--- !u!114 &1756305672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756305669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1756655550
 GameObject:
   m_ObjectHideFlags: 0
@@ -260908,6 +261335,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1757278697}
   - component: {fileID: 1757278698}
+  - component: {fileID: 1757278699}
   m_Layer: 0
   m_Name: Cumbres_Rampa_r14
   m_TagString: Untagged
@@ -260952,6 +261380,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 406e725a9da810dc68a092b2b198cef0, type: 2}
+--- !u!114 &1757278699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757278696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 0
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1757736480
 GameObject:
   m_ObjectHideFlags: 0
@@ -322207,3 +322655,4 @@ SceneRoots:
   - {fileID: 776645358}
   - {fileID: 566640474}
   - {fileID: 1147084678}
+  - {fileID: 961987522}

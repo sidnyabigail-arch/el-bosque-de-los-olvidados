@@ -12,7 +12,7 @@
 source "$(dirname "$0")/../../region/comun.sh"
 AQUI=$(cd "$(dirname "$0")" && pwd)
 ARTE="$RAIZ/Art/Luz/desenfoque"; CRUDO="$TMP/desenfoque"; mkdir -p "$ARTE" "$CRUDO" "$AQUI/salida"
-TAREA=${1:?Uso: prueba.sh identidad|coste|iso|ins|noche|fases}
+TAREA=${1:?Uso: prueba.sh posiciones|identidad|coste|iso|ins|noche|fases|final}
 U=UnityEngine
 CAT="$U.Object.FindAnyObjectByType<ElBosque.Player.CatMotor>()"
 DIR="$U.Object.FindAnyObjectByType<ElBosque.Cameras.CameraDirector>()"
@@ -26,6 +26,14 @@ captura(){ local w=${2:-1280} h=${3:-720}
 intensidad(){ ev "var fb = $VOL; fb.intensity.Override(${1}f); return \"ok\";" 30 >/dev/null; }
 lleva(){ ev "$CAT.Teleport(new $U.Vector3(${1}f, ${4:-0.05}f, ${2}f), $U.Quaternion.Euler(0f, ${3:-0}f, 0f)); return \"tp\";" 30 >/dev/null; }
 foco(){ ev "var f = ElBosque.Rendering.FocusBlurFocus.Last; return \"foco \" + f.FocusDepth.ToString(\"0.00\") + \" gato \" + f.SubjectDepth.ToString(\"0.00\") + \" nitido \" + f.NearStart.ToString(\"0.00\") + \"..\" + f.FarStart.ToString(\"0.00\") + \" pesos \" + f.Weights.ToString(\"0.00\") + \" director \" + f.FromDirector;" 30; }
+# Prólogo de C# para las evaluaciones por lotes (una evaluación por fotograma de Play es lenta: se agrupa todo):
+# Cap(nombre, w, h) captura; Caja(w, h) da la caja del gato en píxeles (x y ancho alto, origen arriba a la izquierda);
+# Foco() resume lo que decidió FocusBlurFocus; fb es el componente del volumen temporal.
+PRE="var cam = $U.Camera.main; var fb = $VOL; var cat = $CAT;
+void Cap(string n, int w, int h) { var rt = new $U.RenderTexture(w, h, 24); var old = cam.targetTexture; cam.targetTexture = rt; cam.Render(); cam.targetTexture = old; $U.RenderTexture.active = rt; var img = new $U.Texture2D(w, h, $U.TextureFormat.RGB24, false); img.ReadPixels(new $U.Rect(0, 0, w, h), 0, 0); img.Apply(); $U.RenderTexture.active = null; System.IO.File.WriteAllBytes(\"$CRUDO/\" + n + \".png\", $U.ImageConversion.EncodeToPNG(img)); rt.Release(); $U.Object.Destroy(img); }
+string Caja(int w, int h) { var b = new $U.Bounds(); bool primero = true; foreach (var r in cat.GetComponentsInChildren<$U.Renderer>()) { if (!r.enabled) continue; if (primero) { b = r.bounds; primero = false; } else b.Encapsulate(r.bounds); } float x0 = 1, y0 = 1, x1 = 0, y1 = 0; for (int k = 0; k < 8; k++) { var q = cam.WorldToViewportPoint(new $U.Vector3((k & 1) == 0 ? b.min.x : b.max.x, (k & 2) == 0 ? b.min.y : b.max.y, (k & 4) == 0 ? b.min.z : b.max.z)); x0 = $U.Mathf.Min(x0, q.x); x1 = $U.Mathf.Max(x1, q.x); y0 = $U.Mathf.Min(y0, q.y); y1 = $U.Mathf.Max(y1, q.y); } return (int)(x0 * w) + \" \" + (int)((1 - y1) * h) + \" \" + (int)((x1 - x0) * w + 1) + \" \" + (int)((y1 - y0) * h + 1); }
+string Foco() { var f = ElBosque.Rendering.FocusBlurFocus.Last; return \"foco \" + f.FocusDepth.ToString(\"0.00\") + \" gato \" + f.SubjectDepth.ToString(\"0.00\") + \" nitido \" + f.NearStart.ToString(\"0.00\") + \"..\" + f.FarStart.ToString(\"0.00\") + \" pesos \" + f.Weights.ToString(\"0.00\") + \" director \" + f.FromDirector; }
+"
 # Píxeles distintos entre dos capturas (ImageMagick).
 dif(){ magick compare -metric AE "$CRUDO/$1.png" "$CRUDO/$2.png" null: 2>&1; }
 
@@ -37,7 +45,11 @@ REGION_ESCENA=Valdara.unity abre_escena || exit 1
 COPIA=$(mktemp -d "$TMP/desenfoque_prefs.XXXX")
 cp -a "$HOME/.config/unity3d/DefaultCompany/ElBosque/"*.json "$HOME/.config/unity3d/DefaultCompany/ElBosque/prefs" "$COPIA/" 2>/dev/null
 restaura(){
+  # La restauración no se deja cortar: ni por el vigía ni por otra señal.
+  trap '' TERM INT HUP
+  pkill -P "$VIGIA" 2>/dev/null; kill "$VIGIA" 2>/dev/null
   ( cd "$PROYECTO" && timeout 120 unity command editor.playmode stop >/dev/null 2>&1 ); sleep 3
+  for f in "$HOME/.config/unity3d/DefaultCompany/ElBosque/"*.json; do [ -e "$f" ] && [ ! -e "$COPIA/$(basename "$f")" ] && rm -f -- "$f" && echo "partida nueva quitada: $(basename "$f")"; done
   cp -a "$COPIA/"*.json "$HOME/.config/unity3d/DefaultCompany/ElBosque/" 2>/dev/null
   [ -f "$COPIA/prefs" ] && cp -a "$COPIA/prefs" "$HOME/.config/unity3d/DefaultCompany/ElBosque/prefs"
   if [ -n "$previa" ] && [ "$previa" != "Assets/_Project/Scenes/Valdara.unity" ]; then
@@ -46,15 +58,25 @@ restaura(){
   echo "Play detenido, preferencias restauradas, escena: $(ev 'return UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;' 30)"
 }
 trap restaura EXIT
+trap 'echo "toma cortada (5 min)"; exit 1' TERM INT HUP
+# El vigía cierra el descriptor 9 (el cerrojo): si no, un sleep huérfano retendría Unity para los demás.
+( exec 9>&-; sleep 270 && kill -TERM $$ 2>/dev/null ) & VIGIA=$!
 
+ev 'UnityEditor.AssetDatabase.Refresh(); return "ok";' 120 >/dev/null
+for i in $(seq 1 60); do [ "$(ev 'return (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating) ? "ocupado" : "libre";' 30)" = libre ] && break; sleep 2; done
 ( cd "$PROYECTO" && timeout 60 unity command editor set_auto_tick --enabled true >/dev/null 2>&1; timeout 120 unity command editor.playmode start >/dev/null 2>&1 )
 for i in $(seq 1 40); do sleep 1; ev 'return UnityEngine.Application.isPlaying && UnityEngine.Time.frameCount > 30 ? "ready" : "wait";' 30 | grep -q ready && break; done
 # Volumen global temporal (desaparece al salir de Play): intensidad 0, el resto con los valores por defecto.
 ev "var amb = $U.Object.FindAnyObjectByType<$U.Rendering.Volume>(); var go = new $U.GameObject(\"PruebaDesenfoque (temporal)\"); if (amb != null) go.layer = amb.gameObject.layer; var v = go.AddComponent<$U.Rendering.Volume>(); v.isGlobal = true; v.priority = 1000; var p = $U.ScriptableObject.CreateInstance<$U.Rendering.VolumeProfile>(); var fb = p.Add<ElBosque.Rendering.FocusBlur>(false); fb.intensity.Override(0f); v.sharedProfile = p; return \"volumen temporal\";" 30
+# LIMPIO=1: sin los reflejos, la vida ni el clima de Codex (capturas deterministas para comparar píxel a píxel).
+[ "${LIMPIO:-0}" = 1 ] && ev "ElBosque.Rendering.ReflectionSurface.Quality = ElBosque.Rendering.ReflectionSurface.QualityLevel.Off; ElBosque.Ambient.VidaAmbiental.Activada = false; ElBosque.Weather.ClimaRegional.Activo = false; return \"limpio\";" 30
 log "== $TAREA $(date '+%F %T')"
 
 IFS='|' read -r PX PZ PG <<< "${POS:-0|-6|0}"
 case "$TAREA" in
+posiciones)
+  ev "var sb = new System.Text.StringBuilder(\"gato \" + $CAT.transform.position); foreach (var z in ElBosque.Cameras.CameraZone.All) sb.Append(\" | zona \" + z.name + \" \" + z.GetComponent<$U.BoxCollider>().bounds.center + \" aire=\" + z.OpenAir); foreach (var p in $U.Object.FindObjectsByType<ElBosque.Interaction.InspectionPoint>($U.FindObjectsInactive.Exclude)) sb.Append(\" | ins \" + p.name + \" \" + p.ActorPosition); return sb.ToString();" 60 | tr '|' '\n' | tee -a "$AQUI/salida/$TAREA.txt"
+  ;;
 identidad)
   lleva "$PX" "$PZ" "$PG"; sleep 3
   ev "$U.Time.timeScale = 0f; return \"quieto\";" 30 >/dev/null; sleep 1
@@ -71,96 +93,99 @@ identidad)
   log "intensidad 0 vs 1 (control): $(dif id_intensidad0_a id_intensidad1)"
   log "$(foco)"
   ;;
-coste)
-  lleva "$PX" "$PZ" "$PG"; sleep 3
-  log "$(ev 'return "gpuRecorder=" + UnityEngine.SystemInfo.supportsGpuRecorder + " vista de juego " + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height + " " + UnityEngine.SystemInfo.graphicsDeviceName;' 30)"
-  # Renders síncronos a 1920×1080 (cada uno termina en la GPU antes del siguiente: CPU + GPU en serie), en
-  # bloques alternos sin / con para que la deriva no favorezca a ninguno. Mediana por render.
-  ev "System.AppDomain.CurrentDomain.SetData(\"dsf_sin\", new System.Collections.Generic.List<double>()); System.AppDomain.CurrentDomain.SetData(\"dsf_con\", new System.Collections.Generic.List<double>()); return \"ok\";" 30 >/dev/null
-  for ronda in 1 2 3 4; do
-    for modo in sin con; do
-      [ $modo = con ] && intensidad 1 || intensidad 0
-      sleep 1
-      ev "var cam = $U.Camera.main; var rt = new $U.RenderTexture(1920, 1080, 24); var px = new $U.Texture2D(1, 1, $U.TextureFormat.RGBA32, false); var old = cam.targetTexture; cam.targetTexture = rt; var l = (System.Collections.Generic.List<double>)System.AppDomain.CurrentDomain.GetData(\"dsf_$modo\"); for (int i = 0; i < 12; i++) { var sw = System.Diagnostics.Stopwatch.StartNew(); cam.Render(); $U.RenderTexture.active = rt; px.ReadPixels(new $U.Rect(0, 0, 1, 1), 0, 0); px.Apply(); $U.RenderTexture.active = null; if (i > 1) l.Add(sw.Elapsed.TotalMilliseconds); } cam.targetTexture = old; rt.Release(); $U.Object.Destroy(px); return \"ok\";" 120 >/dev/null
-    done
-  done
-  log "$(ev 'var s = (System.Collections.Generic.List<double>)System.AppDomain.CurrentDomain.GetData("dsf_sin"); var c = (System.Collections.Generic.List<double>)System.AppDomain.CurrentDomain.GetData("dsf_con"); s.Sort(); c.Sort(); return "render 1920x1080 (CPU+GPU en serie, mediana de " + s.Count + "): sin " + s[s.Count / 2].ToString("0.00") + " ms, con " + c[c.Count / 2].ToString("0.00") + " ms; p90 sin " + s[(int)(s.Count * 0.9)].ToString("0.00") + " con " + c[(int)(c.Count * 0.9)].ToString("0.00");' 30)"
-  # GPU de cada pase en la vista de juego (a su resolución), con los Recorder de los muestreadores de los pases.
-  intensidad 1
-  ev "foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) $U.Profiling.Recorder.Get(n).enabled = true; System.AppDomain.CurrentDomain.SetData(\"dsf_gpu\", new System.Collections.Generic.List<double>()); return \"ok\";" 30 >/dev/null
-  sleep 2
-  for i in $(seq 1 12); do
-    ev "double t = 0; int b = 0; foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) { var r = $U.Profiling.Recorder.Get(n); t += r.gpuElapsedNanoseconds / 1e6; b += r.gpuSampleBlockCount; } if (b > 0) ((System.Collections.Generic.List<double>)System.AppDomain.CurrentDomain.GetData(\"dsf_gpu\")).Add(t); return \"ok\";" 30 >/dev/null
-    sleep 0.5
-  done
-  log "$(ev 'var g = (System.Collections.Generic.List<double>)System.AppDomain.CurrentDomain.GetData("dsf_gpu"); if (g.Count == 0) return "Recorder GPU: sin datos"; g.Sort(); string d = ""; foreach (var n in new[] { "Desenfoque · reducción", "Desenfoque · discos", "Desenfoque · filtro", "Desenfoque · composición" }) d += " " + n.Substring(13) + "=" + (UnityEngine.Profiling.Recorder.Get(n).gpuElapsedNanoseconds / 1e6).ToString("0.000"); return "GPU de los 4 pases en la vista de juego " + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height + ": mediana " + g[g.Count / 2].ToString("0.000") + " ms de " + g.Count + " lecturas; ultima:" + d;' 30)"
-  ;;
 iso)
-  # Cámara quieta (foco fijo del rig ISO) y el gato de abajo arriba de la pantalla, a lo largo de la vista.
-  ev "var rig = $U.Object.FindAnyObjectByType<ElBosque.Cameras.CameraRigISO>(); rig.OverrideFocus(new $U.Vector3(${PX}f, 0.45f, ${PZ}f)); return \"foco fijo\";" 30 >/dev/null
-  lleva "$PX" "$PZ" 45; sleep 3
-  n=0
-  for s in -5.5 -4 -2.5 -1 0.5 2 3.5 5; do
-    # Adelante en el suelo = azimut 45°: (sin 45°, cos 45°).
-    x=$(python3 -c "print(round($PX + $s * 0.7071, 2))"); z=$(python3 -c "print(round($PZ + $s * 0.7071, 2))")
-    lleva "$x" "$z" 45; sleep 0.6
-    ev "$U.Time.timeScale = 0f; return \"q\";" 30 >/dev/null
-    intensidad 1; captura iso_con_$n; intensidad 0; captura iso_sin_$n
-    ev "$U.Time.timeScale = 1f; var cam = $U.Camera.main; var b = new $U.Bounds(); bool primero = true; foreach (var r in $CAT.GetComponentsInChildren<$U.Renderer>()) { if (!r.enabled) continue; if (primero) { b = r.bounds; primero = false; } else b.Encapsulate(r.bounds); } float x0 = 1, y0 = 1, x1 = 0, y1 = 0; for (int k = 0; k < 8; k++) { var p = cam.WorldToViewportPoint(new $U.Vector3((k & 1) == 0 ? b.min.x : b.max.x, (k & 2) == 0 ? b.min.y : b.max.y, (k & 4) == 0 ? b.min.z : b.max.z)); x0 = $U.Mathf.Min(x0, p.x); x1 = $U.Mathf.Max(x1, p.x); y0 = $U.Mathf.Min(y0, p.y); y1 = $U.Mathf.Max(y1, p.y); } return (int)(x0 * 1280) + \" \" + (int)((1 - y1) * 720) + \" \" + (int)((x1 - x0) * 1280 + 1) + \" \" + (int)((y1 - y0) * 720 + 1);" 30 > "$CRUDO/iso_caja_$n.txt"
-    read -r bx by bw bh < "$CRUDO/iso_caja_$n.txt"
+  # Cámara quieta (foco fijo del rig ISO) y el gato de abajo arriba de la pantalla, a lo largo de la vista (azimut 45°).
+  lleva "$PX" "$PZ" 45
+  ev "$U.Object.FindAnyObjectByType<ElBosque.Cameras.CameraRigISO>().OverrideFocus(new $U.Vector3(${PX}f, 0.45f, ${PZ}f)); return \"foco fijo\";" 30 >/dev/null
+  sleep 3
+  ev "$PRE var sb = new System.Text.StringBuilder(); float[] pasos = { -5.5f, -4f, -2.5f, -1f, 0.5f, 2f, 3.5f, 5f };
+    for (int n = 0; n < pasos.Length; n++) { cat.Teleport(new $U.Vector3(${PX}f + pasos[n] * 0.7071f, 0.05f, ${PZ}f + pasos[n] * 0.7071f), $U.Quaternion.Euler(0f, 45f, 0f));
+      fb.intensity.Override(1f); Cap(\"iso_con_\" + n, 1280, 720); fb.intensity.Override(0f); Cap(\"iso_sin_\" + n, 1280, 720);
+      sb.Append(n + \"|\" + pasos[n] + \"|\" + Caja(1280, 720) + \"|\" + Foco() + \";\"); }
+    $U.Object.FindAnyObjectByType<ElBosque.Cameras.CameraRigISO>().OverrideFocus(null); return sb.ToString();" 120 | tr ';' '\n' > "$CRUDO/iso_cajas.txt"
+  while IFS='|' read -r n paso caja foco; do
+    [ -z "$caja" ] && continue
+    read -r bx by bw bh <<< "$caja"
     d=$(magick compare -metric AE "$CRUDO/iso_con_$n.png[${bw}x${bh}+${bx}+${by}]" "$CRUDO/iso_sin_$n.png[${bw}x${bh}+${bx}+${by}]" null: 2>&1)
-    log "fotograma $n (gato a ${s} m del foco): caja del gato ${bw}x${bh}+${bx}+${by}: $d píxeles distintos con/sin desenfoque | $(foco)"
-    n=$((n+1))
-  done
-  ev "$U.Object.FindAnyObjectByType<ElBosque.Cameras.CameraRigISO>().OverrideFocus(null); return \"ok\";" 30 >/dev/null
+    log "fotograma $n (gato a $paso m del foco a lo largo del suelo): caja ${bw}x${bh}+${bx}+${by}: $d píxeles distintos con/sin | $foco"
+  done < "$CRUDO/iso_cajas.txt"
   magick montage "$CRUDO"/iso_con_{0..7}.png -tile 4x2 -geometry 960x540+4+4 -background '#222' "$ARTE/iso_gato_cruza_con.jpg"
   magick montage "$CRUDO"/iso_sin_{0..7}.png -tile 4x2 -geometry 960x540+4+4 -background '#222' "$ARTE/iso_gato_cruza_sin.jpg"
   log "tiras: $ARTE/iso_gato_cruza_con.jpg y _sin.jpg"
   ;;
 ins)
-  # INS: el punto de inspección indicado con PUNTO=<nombre> (o el primero que haya) y TER en la zona ZONA=<nombre>.
-  ev "ElBosque.Interaction.InspectionPoint p = null; foreach (var q in $U.Object.FindObjectsByType<ElBosque.Interaction.InspectionPoint>($U.FindObjectsInactive.Exclude)) if (p == null || q.name == \"${PUNTO}\") p = q; $CAT.Teleport(p.ActorPosition, $U.Quaternion.LookRotation(p.ActorForward)); System.AppDomain.CurrentDomain.SetData(\"dsf_ins\", p); return \"ins \" + p.name;" 30 | tee -a "$AQUI/salida/$TAREA.txt"
+  # INS en el punto PUNTO=<nombre> (o el primero que haya) y TER en la zona ZONA=<nombre>.
+  log "$(ev "ElBosque.Interaction.InspectionPoint p = null; foreach (var q in $U.Object.FindObjectsByType<ElBosque.Interaction.InspectionPoint>($U.FindObjectsInactive.Exclude)) if (p == null || q.name == \"${PUNTO}\") p = q; $CAT.Teleport(p.ActorPosition, $U.Quaternion.LookRotation(p.ActorForward)); System.AppDomain.CurrentDomain.SetData(\"dsf_ins\", p); return \"ins \" + p.name;" 30)"
   sleep 2
-  log "$(ev "var d = $DIR; var p = (ElBosque.Interaction.InspectionPoint)System.AppDomain.CurrentDomain.GetData(\"dsf_ins\"); return \"pedida \" + d.RequestInspection(p);" 30)"
+  log "$(ev "var p = (ElBosque.Interaction.InspectionPoint)System.AppDomain.CurrentDomain.GetData(\"dsf_ins\"); return \"pedida \" + $DIR.RequestInspection(p);" 30)"
   sleep 3
-  log "modo $(ev "return $DIR.Target + \" transicion \" + $DIR.IsTransitioning;" 30) | $(foco)"
-  ev "$U.Time.timeScale = 0f; return \"q\";" 30 >/dev/null
-  intensidad 1; captura ins_con 1920 1080; intensidad 0; captura ins_sin 1920 1080
-  ev "$U.Time.timeScale = 1f; $DIR.CloseInspection(); return \"cerrada\";" 30 >/dev/null
+  log "$(ev "$PRE var d = $DIR; string m = d.Target + \" transicion \" + d.IsTransitioning; fb.intensity.Override(1f); Cap(\"ins_con\", 1920, 1080); string f = Foco(); fb.intensity.Override(0f); Cap(\"ins_sin\", 1920, 1080); d.CloseInspection(); return \"modo \" + m + \" | \" + f;" 120)"
   sleep 2
-  ev "ElBosque.Cameras.CameraZone z = null; foreach (var q in ElBosque.Cameras.CameraZone.All) if (z == null || q.name == \"${ZONA}\") z = q; var c = z.GetComponent<$U.BoxCollider>().bounds.center; $CAT.Teleport(new $U.Vector3(c.x, z.GetComponent<$U.BoxCollider>().bounds.min.y + 0.05f, c.z), $U.Quaternion.Euler(0f, z.BaseYaw, 0f)); return \"ter \" + z.name;" 30 | tee -a "$AQUI/salida/$TAREA.txt"
+  log "$(ev "ElBosque.Cameras.CameraZone z = null; foreach (var q in ElBosque.Cameras.CameraZone.All) if (z == null || q.name == \"${ZONA}\") z = q; var b = z.GetComponent<$U.BoxCollider>().bounds; $CAT.Teleport(new $U.Vector3(b.center.x, b.min.y + 0.05f, b.center.z), $U.Quaternion.Euler(0f, z.BaseYaw, 0f)); return \"ter \" + z.name;" 30)"
   sleep 3
-  log "modo $(ev "return $DIR.Target + \" transicion \" + $DIR.IsTransitioning;" 30) | $(foco)"
-  ev "$U.Time.timeScale = 0f; return \"q\";" 30 >/dev/null
-  intensidad 1; captura ter_con 1920 1080; intensidad 0; captura ter_sin 1920 1080
-  ev "$U.Time.timeScale = 1f; return \"ok\";" 30 >/dev/null
+  log "$(ev "$PRE var d = $DIR; string m = d.Target + \" transicion \" + d.IsTransitioning; fb.intensity.Override(1f); Cap(\"ter_con\", 1920, 1080); string f = Foco(); fb.intensity.Override(0f); Cap(\"ter_sin\", 1920, 1080); return \"modo \" + m + \" | \" + f;" 120)"
   magick montage "$CRUDO/ins_sin.png" "$CRUDO/ins_con.png" -tile 2x1 -geometry 1280x720+4+4 -background '#222' "$ARTE/ins_sin_con.jpg"
   magick montage "$CRUDO/ter_sin.png" "$CRUDO/ter_con.png" -tile 2x1 -geometry 1280x720+4+4 -background '#222' "$ARTE/ter_sin_con.jpg"
   log "tiras: $ARTE/ins_sin_con.jpg y $ARTE/ter_sin_con.jpg (izquierda sin, derecha con)"
   ;;
 noche)
-  lleva "$PX" "$PZ" "$PG"; sleep 2
+  lleva "$PX" "$PZ" "$PG"
   ev "$U.Object.FindAnyObjectByType<ElBosque.Core.TimeOfDay>().Apply(ElBosque.Core.TimeOfDay.Phase.Night); return \"noche\";" 30 >/dev/null
   sleep 3
-  ev "$U.Time.timeScale = 0f; return \"q\";" 30 >/dev/null
-  intensidad 0; captura noche_sin 1920 1080
-  intensidad 1; ev "var fb = $VOL; fb.highlightBoost.Override(0f); return \"ok\";" 30 >/dev/null; captura noche_con 1920 1080
-  ev "var fb = $VOL; fb.highlightBoost.Override(${BRILLO:-1.5}f); return \"ok\";" 30 >/dev/null; captura noche_brillos 1920 1080
-  ev "$U.Time.timeScale = 1f; return \"ok\";" 30 >/dev/null
-  log "$(foco)"
+  log "$(ev "$PRE fb.intensity.Override(0f); Cap(\"noche_sin\", 1920, 1080); fb.intensity.Override(1f); fb.highlightBoost.Override(0f); Cap(\"noche_con\", 1920, 1080); fb.highlightBoost.Override(${BRILLO:-1.5}f); Cap(\"noche_brillos\", 1920, 1080); return Foco();" 120)"
   magick montage "$CRUDO/noche_sin.png" "$CRUDO/noche_con.png" "$CRUDO/noche_brillos.png" -tile 3x1 -geometry 1280x720+4+4 -background '#222' "$ARTE/noche_faroles.jpg"
   log "tira: $ARTE/noche_faroles.jpg (sin, con, con brillos ${BRILLO:-1.5})"
   ;;
 fases)
   lleva "$PX" "$PZ" "$PG"; sleep 3
-  for f in Evening Night Dawn; do
-    ev "$U.Object.FindAnyObjectByType<ElBosque.Core.TimeOfDay>().Apply(ElBosque.Core.TimeOfDay.Phase.$f); return \"ok\";" 30 >/dev/null; sleep 1
-    ev "$U.Time.timeScale = 0f; return \"q\";" 30 >/dev/null
-    intensidad 1; captura fase_${f}_con; intensidad 0; captura fase_${f}_sin
-    ev "$U.Time.timeScale = 1f; return \"ok\";" 30 >/dev/null
-  done
+  log "$(ev "$PRE var t = $U.Object.FindAnyObjectByType<ElBosque.Core.TimeOfDay>(); foreach (var f in new[] { ElBosque.Core.TimeOfDay.Phase.Evening, ElBosque.Core.TimeOfDay.Phase.Night, ElBosque.Core.TimeOfDay.Phase.Dawn }) { t.Apply(f); fb.intensity.Override(1f); Cap(\"fase_\" + f + \"_con\", 1280, 720); fb.intensity.Override(0f); Cap(\"fase_\" + f + \"_sin\", 1280, 720); } t.Apply(ElBosque.Core.TimeOfDay.Phase.Evening); return Foco();" 120)"
   magick montage "$CRUDO"/fase_{Evening,Night,Dawn}_sin.png "$CRUDO"/fase_{Evening,Night,Dawn}_con.png -tile 3x2 -geometry 960x540+4+4 -background '#222' "$ARTE/fases_sin_con.jpg"
   log "tira: $ARTE/fases_sin_con.jpg (arriba sin: tarde, noche, amanecer; abajo con)"
+  ;;
+coste)
+  lleva "$PX" "$PZ" "$PG"; sleep 3
+  log "$(ev 'return "gpuRecorder=" + UnityEngine.SystemInfo.supportsGpuRecorder + " vista de juego " + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height + " " + UnityEngine.SystemInfo.graphicsDeviceName;' 30)"
+  # Renders síncronos a 1920×1080 (cada uno espera a la GPU: CPU + GPU en serie), en bloques alternos sin / con
+  # dentro de una sola evaluación (misma escena, mismo fotograma de Play). Mediana por render.
+  log "$(ev "$PRE var rt = new $U.RenderTexture(1920, 1080, 24); var px = new $U.Texture2D(1, 1, $U.TextureFormat.RGBA32, false); var old = cam.targetTexture; cam.targetTexture = rt; var sin = new System.Collections.Generic.List<double>(); var con = new System.Collections.Generic.List<double>();
+    for (int ronda = 0; ronda < 8; ronda++) for (int modo = 0; modo < 2; modo++) { fb.intensity.Override(modo); var l = modo == 0 ? sin : con; for (int i = 0; i < 10; i++) { var sw = System.Diagnostics.Stopwatch.StartNew(); cam.Render(); $U.RenderTexture.active = rt; px.ReadPixels(new $U.Rect(0, 0, 1, 1), 0, 0); px.Apply(); $U.RenderTexture.active = null; if (i > 1) l.Add(sw.Elapsed.TotalMilliseconds); } }
+    cam.targetTexture = old; rt.Release(); $U.Object.Destroy(px); sin.Sort(); con.Sort();
+    return \"render 1920x1080 (CPU+GPU en serie, mediana de \" + sin.Count + \"): sin \" + sin[sin.Count / 2].ToString(\"0.00\") + \" ms, con \" + con[con.Count / 2].ToString(\"0.00\") + \" ms; p25 sin \" + sin[sin.Count / 4].ToString(\"0.00\") + \" con \" + con[con.Count / 4].ToString(\"0.00\") + \"; p90 sin \" + sin[(int)(sin.Count * 0.9)].ToString(\"0.00\") + \" con \" + con[(int)(con.Count * 0.9)].ToString(\"0.00\");" 240)"
+  # GPU de cada pase en la vista de juego (a su resolución), con los Recorder de los muestreadores de los pases.
+  intensidad 1
+  ev "foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) $U.Profiling.Recorder.Get(n).enabled = true; return \"ok\";" 30 >/dev/null
+  sleep 2
+  for i in 1 2 3 4 5 6; do
+    log "$(ev "string d = \"\"; double t = 0; foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) { var r = $U.Profiling.Recorder.Get(n); t += r.gpuElapsedNanoseconds / 1e6; d += \" \" + n.Substring(13) + \"=\" + (r.gpuElapsedNanoseconds / 1e6).ToString(\"0.000\") + \"(\" + r.gpuSampleBlockCount + \")\"; } return \"GPU vista de juego \" + $U.Screen.width + \"x\" + $U.Screen.height + \": total \" + t.ToString(\"0.000\") + \" ms;\" + d;" 30)"
+    sleep 1
+  done
+  ;;
+final)
+  # TER en la cabaña (ZONA), noche en ISO con un farol en primer término y otro al fondo, y coste. Una sola toma.
+  ev "ElBosque.Cameras.CameraZone z = null; foreach (var q in ElBosque.Cameras.CameraZone.All) if (z == null || q.name == \"${ZONA}\") z = q; var b = z.GetComponent<$U.BoxCollider>().bounds; $CAT.Teleport(new $U.Vector3(b.center.x, b.min.y + 0.05f, b.center.z), $U.Quaternion.Euler(0f, z.BaseYaw, 0f)); return \"ter \" + z.name;" 30 >/dev/null
+  sleep 3
+  log "$(ev "$PRE var d = $DIR; string m = d.Target + \" transicion \" + d.IsTransitioning; fb.intensity.Override(1f); Cap(\"ter_con\", 1920, 1080); string f = Foco(); fb.intensity.Override(0f); Cap(\"ter_sin\", 1920, 1080); return \"TER: modo \" + m + \" | \" + f;" 120)"
+  magick montage "$CRUDO/ter_sin.png" "$CRUDO/ter_con.png" -tile 2x1 -geometry 1280x720+4+4 -background '#222' "$ARTE/ter_sin_con.jpg"
+  lleva "$PX" "$PZ" "$PG"
+  ev "$U.Object.FindAnyObjectByType<ElBosque.Core.TimeOfDay>().Apply(ElBosque.Core.TimeOfDay.Phase.Night); return \"noche\";" 30 >/dev/null
+  sleep 3
+  log "$(ev "$PRE fb.intensity.Override(0f); Cap(\"noche_sin\", 1920, 1080); fb.intensity.Override(1f); Cap(\"noche_con\", 1920, 1080); string a = Foco(); fb.isoFarSharp.Override(2f); fb.isoFarRadius.Override(0.7f); fb.isoNearRadius.Override(0.7f); fb.highlightThreshold.Override(1f); fb.highlightBoost.Override(1.5f); Cap(\"noche_perfil\", 1920, 1080); string c = Foco(); fb.isoFarSharp.overrideState = false; fb.isoFarRadius.overrideState = false; fb.isoNearRadius.overrideState = false; fb.highlightThreshold.overrideState = false; fb.highlightBoost.overrideState = false; return \"noche por defecto: \" + a + \" | perfil de noche: \" + c;" 120)"
+  magick montage "$CRUDO/noche_sin.png" "$CRUDO/noche_con.png" "$CRUDO/noche_perfil.png" -tile 3x1 -geometry 1280x720+4+4 -background '#222' "$ARTE/noche_faroles.jpg"
+  log "tiras: $ARTE/ter_sin_con.jpg y $ARTE/noche_faroles.jpg (sin, valores por defecto, perfil de noche)"
+  ev "$U.Object.FindAnyObjectByType<ElBosque.Core.TimeOfDay>().Apply(ElBosque.Core.TimeOfDay.Phase.Evening); return \"tarde\";" 30 >/dev/null
+  lleva 0 -3 45; sleep 2
+  log "$(ev 'return "gpuRecorder=" + UnityEngine.SystemInfo.supportsGpuRecorder + " vista de juego " + UnityEngine.Screen.width + "x" + UnityEngine.Screen.height + " " + UnityEngine.SystemInfo.graphicsDeviceName;' 30)"
+  log "$(ev "$PRE var rt = new $U.RenderTexture(1920, 1080, 24); var px = new $U.Texture2D(1, 1, $U.TextureFormat.RGBA32, false); var old = cam.targetTexture; cam.targetTexture = rt; var sin = new System.Collections.Generic.List<double>(); var con = new System.Collections.Generic.List<double>();
+    for (int ronda = 0; ronda < 8; ronda++) for (int modo = 0; modo < 2; modo++) { fb.intensity.Override(modo); var l = modo == 0 ? sin : con; for (int i = 0; i < 10; i++) { var sw = System.Diagnostics.Stopwatch.StartNew(); cam.Render(); $U.RenderTexture.active = rt; px.ReadPixels(new $U.Rect(0, 0, 1, 1), 0, 0); px.Apply(); $U.RenderTexture.active = null; if (i > 1) l.Add(sw.Elapsed.TotalMilliseconds); } }
+    cam.targetTexture = old; rt.Release(); $U.Object.Destroy(px); sin.Sort(); con.Sort();
+    return \"coste: render 1920x1080 en serie (mediana de \" + sin.Count + \"): sin \" + sin[sin.Count / 2].ToString(\"0.00\") + \" ms, con \" + con[con.Count / 2].ToString(\"0.00\") + \" ms; p25 sin \" + sin[sin.Count / 4].ToString(\"0.00\") + \" con \" + con[con.Count / 4].ToString(\"0.00\") + \"; p90 sin \" + sin[(int)(sin.Count * 0.9)].ToString(\"0.00\") + \" con \" + con[(int)(con.Count * 0.9)].ToString(\"0.00\");" 240)"
+  intensidad 1
+  ev "foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) $U.Profiling.Recorder.Get(n).enabled = true; return \"ok\";" 30 >/dev/null
+  sleep 2
+  for i in 1 2 3 4; do
+    log "$(ev "string d = \"\"; double t = 0; foreach (var n in new[] { \"Desenfoque · reducción\", \"Desenfoque · discos\", \"Desenfoque · filtro\", \"Desenfoque · composición\" }) { var r = $U.Profiling.Recorder.Get(n); t += r.gpuElapsedNanoseconds / 1e6; d += \" \" + n.Substring(13) + \"=\" + (r.gpuElapsedNanoseconds / 1e6).ToString(\"0.000\") + \"(\" + r.gpuSampleBlockCount + \")\"; } return \"GPU vista de juego \" + $U.Screen.width + \"x\" + $U.Screen.height + \": total \" + t.ToString(\"0.000\") + \" ms;\" + d;" 30)"
+    sleep 1
+  done
   ;;
 *) echo "Tarea desconocida: $TAREA" ;;
 esac

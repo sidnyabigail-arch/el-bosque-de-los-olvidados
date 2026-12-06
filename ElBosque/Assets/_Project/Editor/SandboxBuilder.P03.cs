@@ -45,6 +45,7 @@ namespace ElBosque.EditorTools
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", actor);
             SetRef(inspection, "subject", diary);
+            ConfigureBook(inspection, "Diario", 2);
             SetFloat(inspection, "lean", 0.1f);
         }
 

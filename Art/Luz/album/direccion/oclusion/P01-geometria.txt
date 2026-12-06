@@ -1,0 +1,3 @@
+elegido=Casa (visual) centro=(6.50, 0.00, 16.00)
+Casa de prueba · centro=(-6.00, 0.00, 2.00) · fotograma ISO, 49 rayos=49 · oculto=True
+Casa (visual) · centro=(6.50, 0.00, 16.00) · fotograma ISO, 49 rayos=0 · oculto=False

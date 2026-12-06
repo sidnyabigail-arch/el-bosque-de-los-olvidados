@@ -1,0 +1,47 @@
+OK	visual: origen (51.308, 0.000, -6.718), palma (51.308, 0.004, -6.718), distancia horizontal 0.000 m, altura palma 0.004 m; largo 5.286 m
+OK	visual: pico 85 partículas, 35 de polvo, 34 agujas, luz 4.700
+OK	visual: sobre el pavimento, palma 0.016 m al asomar la boca 4 (1.067 s, punta visible ≥6 cm)
+OK	visual: sobre el pavimento, palma 0.015 m al asomar la boca 6 (1.167 s, punta visible ≥6 cm)
+OK	visual: raíces a 1,15 / 2,10 s = 6 / 7, alturas 1.502 / 1.746 m, recorrido de punta 0.630 m; recogidas a 3.600 s
+OK	visual: durante la permanencia la flexión de Blender cambia 99.999 puntos
+OK	visual: la luz viaja con el frente
+OK	visual: 0 impactos, salud 3; golpe a -1.000 s con punta emergida -1.000 m
+OK	dentro cercano: origen (51.308, 0.000, -6.718), palma (51.308, 0.004, -6.718), distancia horizontal 0.000 m, altura palma 0.004 m; largo 4.300 m
+OK	Al acercar el objetivo, el punto de contacto se conserva en la mano del jefe
+OK	dentro cercano: pico 86 partículas, 35 de polvo, 35 agujas, luz 4.700
+OK	dentro cercano: sobre el pavimento, palma 0.016 m al asomar la boca 4 (1.067 s, punta visible ≥6 cm)
+OK	dentro cercano: sobre el pavimento, palma 0.015 m al asomar la boca 6 (1.169 s, punta visible ≥6 cm)
+OK	dentro cercano: raíces a 1,15 / 2,10 s = 6 / 7, alturas 1.502 / 1.738 m, recorrido de punta 0.634 m; recogidas a 3.602 s
+OK	dentro cercano: durante la permanencia la flexión de Blender cambia 99.999 puntos
+OK	dentro cercano: la luz viaja con el frente
+OK	dentro cercano: 1 impactos, salud 2; golpe a 1.100 s con punta emergida 1.015 m
+OK	fuera lejano: origen (53.218, 0.000, -6.192), palma (53.218, 0.004, -6.192), distancia horizontal 0.000 m, altura palma 0.004 m; largo 7.070 m
+OK	fuera lejano: pico 85 partículas, 35 de polvo, 34 agujas, luz 4.700
+OK	fuera lejano: sobre el pavimento, palma 0.016 m al asomar la boca 4 (1.067 s, punta visible ≥6 cm)
+OK	fuera lejano: sobre el pavimento, palma 0.015 m al asomar la boca 6 (1.167 s, punta visible ≥6 cm)
+OK	fuera lejano: raíces a 1,15 / 2,10 s = 6 / 7, alturas 1.502 / 1.746 m, recorrido de punta 0.630 m; recogidas a 3.600 s
+OK	fuera lejano: durante la permanencia la flexión de Blender cambia 99.999 puntos
+OK	fuera lejano: la luz viaja con el frente
+OK	fuera lejano: 0 impactos, salud 3; golpe a -1.000 s con punta emergida -1.000 m
+OK	cancelación en permanencia: origen (51.308, 0.000, -6.718), palma (51.308, 0.004, -6.718), distancia horizontal 0.000 m, altura palma 0.004 m; largo 5.286 m
+OK	Pausa congela curvas, luz y partículas durante seis cuadros
+OK	Cancelación en permanencia desactiva madera, luz y partículas
+OK	cancelación en permanencia: pico 85 partículas, 35 de polvo, 34 agujas, luz 4.700
+OK	cancelación en permanencia: 0 impactos, salud 3; golpe a -1.000 s con punta emergida -1.000 m
+OK	eco en otro rumbo: origen (50.614, 0.000, -5.297), palma (50.614, 0.004, -5.297), distancia horizontal 0.000 m, altura palma 0.004 m; largo 4.400 m
+OK	Eco usa luz lavanda
+OK	eco en otro rumbo: pico 85 partículas, 35 de polvo, 34 agujas, luz 4.700
+OK	eco en otro rumbo: sobre el pavimento, palma 0.016 m al asomar la boca 4 (1.067 s, punta visible ≥6 cm)
+OK	eco en otro rumbo: sobre el pavimento, palma 0.015 m al asomar la boca 6 (1.167 s, punta visible ≥6 cm)
+OK	eco en otro rumbo: raíces a 1,15 / 2,10 s = 6 / 7, alturas 1.502 / 1.746 m, recorrido de punta 0.630 m; recogidas a 3.600 s
+OK	eco en otro rumbo: durante la permanencia la flexión de Blender cambia 99.999 puntos
+OK	eco en otro rumbo: la luz viaja con el frente
+OK	eco en otro rumbo: 0 impactos, salud 3; golpe a -1.000 s con punta emergida -1.000 m
+OK	presión alta dentro: origen (51.306, 0.000, -6.718), palma (51.306, 0.006, -6.718), distancia horizontal 0.000 m, altura palma 0.006 m; largo 5.286 m
+OK	presión alta dentro: pico 87 partículas, 36 de polvo, 35 agujas, luz 4.700
+OK	presión alta dentro: sobre el pavimento, palma 0.016 m al asomar la boca 4 (0.900 s, punta visible ≥6 cm)
+OK	presión alta dentro: sobre el pavimento, palma 0.015 m al asomar la boca 6 (1.000 s, punta visible ≥6 cm)
+OK	presión alta dentro: raíces a 1,15 / 2,10 s = 7 / 7, alturas 1.369 / 1.678 m, recorrido de punta 0.870 m; recogidas a 3.435 s
+OK	presión alta dentro: durante la permanencia la flexión de Blender cambia 99.999 puntos
+OK	presión alta dentro: la luz viaja con el frente
+OK	presión alta dentro: 1 impactos, salud 2; golpe a 1.067 s con punta emergida 0.869 m

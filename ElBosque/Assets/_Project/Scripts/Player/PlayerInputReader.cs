@@ -36,7 +36,10 @@ namespace ElBosque.Player
         readonly Dictionary<(InputAction, InputDeviceKind), string> glyphs = new Dictionary<(InputAction, InputDeviceKind), string>();
 
         public InputContext Context { get; private set; } = InputContext.Exploration;
-        public InputDeviceKind LastDevice { get; private set; } = InputDeviceKind.KeyboardMouse;
+        static InputDeviceKind mostRecentDevice;
+        public InputDeviceKind LastDevice { get; private set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetDevice() => mostRecentDevice = InputDeviceKind.KeyboardMouse;
         public event Action<InputContext> ContextChanged;
         public event Action<InputDeviceKind> DeviceChanged;
 
@@ -93,6 +96,7 @@ namespace ElBosque.Player
 
         void Awake()
         {
+            LastDevice = mostRecentDevice;
             InputActionMap player = actions.FindActionMap("Player", throwIfNotFound: true);
             InputActionMap interaction = actions.FindActionMap("Interaction", throwIfNotFound: true);
             move = player.FindAction("Move", throwIfNotFound: true);
@@ -187,7 +191,7 @@ namespace ElBosque.Player
             else if (device is Keyboard || device is Mouse) kind = InputDeviceKind.KeyboardMouse;
             else return;
             if (kind == LastDevice) return;
-            LastDevice = kind;
+            mostRecentDevice = LastDevice = kind;
             DeviceChanged?.Invoke(kind);
         }
 

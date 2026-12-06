@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Apertura
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.ComicAsset
   pageSize: {x: 1000, y: 1500}
+  lecturaPorEncuadres: 1
   pages:
   - title: La Noche Sin Cielo
     time: 0
@@ -82,9 +83,9 @@ MonoBehaviour:
       camera:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 0
-        height: 0
+        y: 320
+        width: 1000
+        height: 1180
       image: {fileID: 2800000, guid: 36f3d85eefc89867f85d0b8b7c55961c, type: 3}
       note: En la plaza, los vecinos miran al cielo paralizados de terror mientras
         se raja y caen esquirlas.
@@ -95,8 +96,8 @@ MonoBehaviour:
       particles: 2
       sound: {fileID: 8300000, guid: df63ca59d9f360b69b9188a3e0211761, type: 3}
       captions:
-      - text: La llamaron la Noche Sin Cielo.
-        anchor: {x: 0.06, y: 0.8}
+      - text: "La llamaron la Noche Sin Cielo. Hasta las casas se partían."
+        anchor: {x: 0.04, y: 0.22}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -119,7 +120,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: n_plaza
       camera:
         serializedVersion: 2
         x: 0
@@ -150,7 +151,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 1
-      with: 
+      with: n_plaza
       camera:
         serializedVersion: 2
         x: 0
@@ -186,7 +187,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 1
       cutout: 0
-      with: 
+      with: n_plaza
       camera:
         serializedVersion: 2
         x: 0
@@ -202,13 +203,7 @@ MonoBehaviour:
       motion: 2
       particles: 0
       sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
-      captions:
-      - text: "El mundo no se rompi\xF3 de golpe.\nSe fue partiendo en pedazos, y
-          de un pedazo a otro ya no se pod\xEDa pasar."
-        anchor: {x: 0.05, y: 0.14}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      captions: []
   - title: "Lo que se rompi\xF3"
     time: 0
     background: {r: 0.023529412, g: 0.023529412, b: 0.039215688, a: 1}
@@ -233,7 +228,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: n_camino
       camera:
         serializedVersion: 2
         x: 0
@@ -248,13 +243,8 @@ MonoBehaviour:
       entrance: 1
       motion: 1
       particles: 0
-      sound: {fileID: 8300000, guid: 52ad9e5884dc2263b9d4d8608f3468a7, type: 3}
-      captions:
-      - text: "Alguien abr\xEDa una puerta y al otro lado ya no hab\xEDa habitaci\xF3n."
-        anchor: {x: 0.06, y: 0.04}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      sound: {fileID: 0}
+      captions: []
     - id: n_camino
       rect:
         serializedVersion: 2
@@ -291,7 +281,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
       captions:
-      - text: De pronto, un camino se acababa en mitad de la nada.
+      - text: "Los caminos también se cortaban."
         anchor: {x: 0.42, y: 0.82}
         kind: 0
         tail: {x: 0, y: 0}
@@ -315,7 +305,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: n_familias
       camera:
         serializedVersion: 2
         x: 0
@@ -329,7 +319,7 @@ MonoBehaviour:
       entrance: 2
       motion: 2
       particles: 0
-      sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
+      sound: {fileID: 0}
       captions: []
     - id: n_familias
       rect:
@@ -367,10 +357,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
       captions:
-      - text: 'Muchas familias se quedaron sin casa.
-
-          Y sin nada que demostrara
-          que alguna vez la tuvieron.'
+      - text: "Las familias perdieron sus casas y las pruebas de haber vivido allí."
         anchor: {x: 0.24, y: 0.1}
         kind: 0
         tail: {x: 0, y: 0}
@@ -390,7 +377,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: n_familias
       camera:
         serializedVersion: 2
         x: 0
@@ -444,9 +431,8 @@ MonoBehaviour:
       particles: 1
       sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
       captions:
-      - text: "Los que hu\xEDan llegaron a un bosque.\nAll\xED dentro nada se romp\xEDa:
-          cada camino segu\xEDa llevando a su sitio."
-        anchor: {x: 0.05, y: 0.04}
+      - text: "En el bosque, los caminos seguían enteros. Bajo el árbol blanco, los refugiados hicieron un pacto y se quedaron."
+        anchor: {x: 0.04, y: 0.06}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -465,7 +451,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: p2_4
       camera:
         serializedVersion: 2
         x: 0
@@ -480,12 +466,7 @@ MonoBehaviour:
       motion: 0
       particles: 0
       sound: {fileID: 0}
-      captions:
-      - text: "Bajo un gran \xE1rbol blanco hicieron un pacto con el bosque."
-        anchor: {x: 0.05, y: 0.05}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      captions: []
     - id: p2_3
       rect:
         serializedVersion: 2
@@ -501,7 +482,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: p2_4
       camera:
         serializedVersion: 2
         x: 0
@@ -516,12 +497,7 @@ MonoBehaviour:
       motion: 0
       particles: 0
       sound: {fileID: 0}
-      captions:
-      - text: "Y se quedaron a vivir all\xED."
-        anchor: {x: 0.3, y: 0.8}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      captions: []
     - id: p2_4
       rect:
         serializedVersion: 2
@@ -541,9 +517,9 @@ MonoBehaviour:
       camera:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 0
-        height: 0
+        y: 965
+        width: 1000
+        height: 535
       image: {fileID: 2800000, guid: 10fbf4f0f8cf743298df965cd880cde3, type: 3}
       note: "Una gata mayor ense\xF1a a una joven a sujetar una campanilla, junto
         a una torre de campanas."
@@ -554,9 +530,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "Una de aquellas familias, los campaneros, guarda desde entonces en
-          su torre la historia de todas las dem\xE1s."
-        anchor: {x: 0.05, y: 0.05}
+      - text: "Los campaneros guardan en su torre la historia de cada familia."
+        anchor: {x: 0.03, y: 0.69}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -579,7 +554,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 1
       cutout: 0
-      with: 
+      with: p2_4
       camera:
         serializedVersion: 2
         x: 0
@@ -596,16 +571,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 99a1818abfb42d3d185b3afb1f4fde31, type: 3}
       captions:
-      - text: "Fuera del bosque, aquella noche termin\xF3 hace mucho.\nPero los que
-          viv\xEDan dentro ya no pudieron salir."
-        anchor: {x: 0.03, y: 0.16}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
-      - text: 'Hoy cualquiera puede entrar.
-
-          Casi nadie ha conseguido salir.'
-        anchor: {x: 0.64, y: 0.6}
+      - text: "Fuera, aquella noche terminó. Al bosque aún se entra. Casi nadie sale."
+        anchor: {x: 0.03, y: 0.26}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -649,8 +616,7 @@ MonoBehaviour:
       particles: 3
       sound: {fileID: 0}
       captions:
-      - text: "T\xFA creciste lejos de all\xED, en una casa junto al r\xEDo, con
-          Alma, tu madre."
+      - text: "Tú creciste lejos, junto al río, con tu madre Alma."
         anchor: {x: 0.04, y: 0.12}
         kind: 0
         tail: {x: 0, y: 0}
@@ -695,13 +661,13 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: Siempre dejas la ventana abierta.
-        anchor: {x: 0.42, y: 0.36}
+      - text: "Siempre dejas la ventana abierta."
+        anchor: {x: 0.56, y: 0.035}
         kind: 2
         tail: {x: 0.75, y: 0.475}
         hasTail: 1
-      - text: "As\xED escucho cu\xE1ndo deja de llover."
-        anchor: {x: 0.04, y: 0.74}
+      - text: "Así escucho cuándo deja de llover."
+        anchor: {x: 0.04, y: 0.72}
         kind: 2
         tail: {x: 0.325, y: 0.51}
         hasTail: 1
@@ -724,9 +690,9 @@ MonoBehaviour:
       camera:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 0
-        height: 0
+        y: 808
+        width: 1000
+        height: 692
       image: {fileID: 2800000, guid: 5ab0c7192ce9297d99b29fb425db7f63, type: 3}
       note: "Primer plano: las manos del protagonista (pelaje carb\xF3n, patas crema)
         dejan una taza humeante sobre la mesa de madera; en la pared del fondo, clavado,
@@ -738,10 +704,10 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Entonces av\xEDsame cuando el r\xEDo vuelva a estar tranquilo."
-        anchor: {x: 0.5, y: 0.8}
+      - text: "Entonces avísame cuando el río vuelva a estar tranquilo."
+        anchor: {x: 0.07, y: 0.65}
         kind: 2
-        tail: {x: 1, y: 0.86}
+        tail: {x: 1.0, y: 0.86}
         hasTail: 1
     - id: h_cofre_suena
       rect:
@@ -758,7 +724,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: h_taza
       camera:
         serializedVersion: 2
         x: 0
@@ -792,7 +758,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: h_taza
       camera:
         serializedVersion: 2
         x: 0
@@ -827,7 +793,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 1
       cutout: 0
-      with: 
+      with: h_taza
       camera:
         serializedVersion: 2
         x: 0
@@ -847,8 +813,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "En ese momento, dentro del viejo cofre, son\xF3 una campanilla."
-        anchor: {x: 0.04, y: 0.2}
+      - text: "Una campanilla sonó dentro del cofre."
+        anchor: {x: 0.04, y: 0.05}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -879,10 +845,10 @@ MonoBehaviour:
       with: 
       camera:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
+        x: 15
+        y: 15
+        width: 965
+        height: 677
       image: {fileID: 2800000, guid: 40c766f9b1cc2f5fc80dcdffd7599061, type: 3}
       note: 'El protagonista abre el cofre: dentro, una campanilla y un sobre manchado
         de tierra.'
@@ -893,8 +859,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Dentro hab\xEDa una campanilla y un sobre manchado de tierra."
-        anchor: {x: 0.06, y: 0.86}
+      - text: "Junto a la campanilla había un sobre manchado de tierra."
+        anchor: {x: 0.07, y: 0.79}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -913,7 +879,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: p3_2
       camera:
         serializedVersion: 2
         x: 0
@@ -944,7 +910,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: p3_2
       camera:
         serializedVersion: 2
         x: 0
@@ -963,14 +929,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "En el fondo del cofre hab\xEDa una marca con forma de ra\xEDz.\nBrillaba
-          y se fue apagando."
+      - text: "Una marca de raíz se apagaba en la madera. ¿Habría llegado por ahí el sobre?"
         anchor: {x: 0.05, y: 0.05}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
-      - text: "Como si el sobre hubiera llegado por ah\xED."
-        anchor: {x: 0.2, y: 0.78}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -993,9 +953,9 @@ MonoBehaviour:
       camera:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 0
-        height: 0
+        y: 675
+        width: 1000
+        height: 500
       image: {fileID: 2800000, guid: 80f86049f14714f78a8cf7d6a1c7923c, type: 3}
       note: La carta abierta en unas manos de gato; el sobre con un sello de lacre.
       focus: {x: 0.5, y: 0.5}
@@ -1005,16 +965,13 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 3e5de92eaf4ee38b5956302c9fefc7c5, type: 3}
       captions:
-      - text: "\xABAlma: los caminos est\xE1n perdiendo sus nombres. Pronto no podr\xE9
-          sostenerlos. Si a\xFAn tienes mi campanilla, conserva su sonido y busca
-          la torre."
-        anchor: {x: 0.05, y: 0.03}
+      - text: "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre."
+        anchor: {x: 0.065, y: 0.045}
         kind: 1
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "He intentado volver. No quiero olvidarte antes de que sepas por qu\xE9
-          me qued\xE9. Mam\xE1\xBB."
-        anchor: {x: 0.2, y: 0.64}
+      - text: "He intentado volver. No quiero olvidarte antes de que sepas por qué me quedé. Mamá»."
+        anchor: {x: 0.09, y: 0.63}
         kind: 1
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1033,7 +990,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: p3_5
       camera:
         serializedVersion: 2
         x: 0
@@ -1050,9 +1007,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Con la carta ven\xEDa una fotograf\xEDa antigua: tu madre, de ni\xF1a,
-          junto a Nara, tu abuela."
-        anchor: {x: 0.04, y: 0.78}
+      - text: "En la foto, tu madre de niña y Nara, tu abuela."
+        anchor: {x: 0.06, y: 0.73}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1095,13 +1051,13 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Mi madre me dio esa campanilla el d\xEDa que sal\xED del bosque."
-        anchor: {x: 0.02, y: 0.36}
+      - text: "Mi madre me dio esa campanilla el día que salí del bosque."
+        anchor: {x: 0.035, y: 0.075}
         kind: 2
         tail: {x: 0.415, y: 0.5}
         hasTail: 1
-      - text: "Entonces est\xE1 viva."
-        anchor: {x: 0.52, y: 0.68}
+      - text: "Entonces está viva."
+        anchor: {x: 0.72, y: 0.66}
         kind: 2
         tail: {x: 0.58, y: 0.565}
         hasTail: 1
@@ -1128,10 +1084,10 @@ MonoBehaviour:
       with: 
       camera:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
+        x: 18
+        y: 18
+        width: 963
+        height: 384
       image: {fileID: 2800000, guid: 5868ec95ff27eeacda25074393996b50, type: 3}
       note: "Presente, junto al fuego: primer plano del protagonista, serio, mirando
         hacia arriba a alguien fuera de cuadro; la carta en su mano. Luz c\xE1lida."
@@ -1142,8 +1098,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "\xBFPor qu\xE9 nunca volviste?"
-        anchor: {x: 0.58, y: 0.36}
+      - text: "¿Por qué nunca volviste?"
+        anchor: {x: 0.05, y: 0.7}
         kind: 2
         tail: {x: 0.485, y: 0.41}
         hasTail: 1
@@ -1166,7 +1122,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: f_pregunta
       camera:
         serializedVersion: 2
         x: 0
@@ -1187,9 +1143,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
       captions:
-      - text: "\xABYo nac\xED en ese bosque.\nHace 22 a\xF1os quise marcharme, pero
-          el bosque ya no dejaba salir a nadie\xBB."
-        anchor: {x: 0.04, y: 0.06}
+      - text: "«Yo nací en ese bosque.\nHace 22 años quise marcharme, pero el bosque ya no dejaba salir a nadie»."
+        anchor: {x: 0.025, y: 0.045}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1235,14 +1190,13 @@ MonoBehaviour:
       particles: 2
       sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
       captions:
-      - text: "\xABTu abuela conoc\xEDa un paso viejo que ya nadie usaba\xBB."
-        anchor: {x: 0.04, y: 0.06}
+      - text: "«Tu abuela conocía un paso viejo que ya nadie usaba»."
+        anchor: {x: 0.035, y: 0.035}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "\xABLo abri\xF3 con su sello de campanera.\nEl sello se consumi\xF3
-          mientras yo cruzaba\xBB."
-        anchor: {x: 0.04, y: 0.74}
+      - text: "«Lo abrió con su sello de campanera.\nEl sello se consumió mientras yo cruzaba»."
+        anchor: {x: 0.46, y: 0.72}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1264,10 +1218,10 @@ MonoBehaviour:
       with: 
       camera:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 0
-        height: 0
+        x: 24
+        y: 818
+        width: 663
+        height: 397
       image: {fileID: 2800000, guid: 700636b4f5e4b21b79ade4f8b4e0f817, type: 3}
       note: "RECUERDO, primer plano: las manos de Nara (pelaje gris plata) cierran
         las manos de Alma joven (pelaje oscuro) alrededor de una campanilla de lat\xF3n.
@@ -1279,8 +1233,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "\xABAntes de separarnos me puso su campanilla en las manos\xBB."
-        anchor: {x: 0.12, y: 0.82}
+      - text: "«Antes de separarnos me puso su campanilla en las manos»."
+        anchor: {x: 0.04, y: 0.68}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1299,7 +1253,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: f_manos_b
       camera:
         serializedVersion: 2
         x: 0
@@ -1318,9 +1272,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
       captions:
-      - text: "\xABElla se qued\xF3 dentro.\nAlguien ten\xEDa que seguir cuidando
-          de Valdara, nuestra aldea\xBB."
-        anchor: {x: 0.05, y: 0.04}
+      - text: "«Ella se quedó dentro.\nAlguien tenía que seguir cuidando de Valdara, nuestra aldea»."
+        anchor: {x: 0.045, y: 0.68}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1358,8 +1311,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "\xABEl paso se cerr\xF3 detr\xE1s de m\xED.\nNo he vuelto a verla\xBB."
-        anchor: {x: 0.08, y: 0.04}
+      - text: "«El paso se cerró detrás de mí.\nNo he vuelto a verla»."
+        anchor: {x: 0.06, y: 0.08}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
@@ -1397,9 +1350,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Porque all\xED todav\xEDa saben c\xF3mo retenerme.\nY porque tuve
-          miedo de no poder regresar contigo."
-        anchor: {x: 0.02, y: 0.04}
+      - text: "Porque allí todavía saben cómo retenerme.\nY porque tuve miedo de no poder regresar contigo."
+        anchor: {x: 0.03, y: 0.04}
         kind: 2
         tail: {x: 0.32, y: 0.545}
         hasTail: 1
@@ -1440,20 +1392,18 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "El bosque recuerda a todos los que vivieron en \xE9l, y as\xED los
-          retiene.\nA ti nunca te ha visto."
-        anchor: {x: 0.02, y: 0.02}
+      - text: "El bosque recuerda a todos los que vivieron en él, y así los retiene.\nA ti nunca te ha visto."
+        anchor: {x: 0.035, y: 0.035}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: Yo no estoy en sus recuerdos.
-        anchor: {x: 0.02, y: 0.5}
+      - text: "Yo no estoy en sus recuerdos."
+        anchor: {x: 0.025, y: 0.64}
         kind: 2
         tail: {x: 0.35, y: 0.44}
         hasTail: 1
-      - text: "Por eso no podr\xE1 hacerte olvidar.\nPero tampoco te abrir\xE1 los
-          caminos."
-        anchor: {x: 0.48, y: 0.62}
+      - text: "Por eso no podrá hacerte olvidar.\nPero tampoco te abrirá los caminos."
+        anchor: {x: 0.44, y: 0.78}
         kind: 2
         tail: {x: 0.68, y: 0.3}
         hasTail: 1
@@ -1472,7 +1422,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: d_detener_b
       camera:
         serializedVersion: 2
         x: 0
@@ -1489,12 +1439,7 @@ MonoBehaviour:
       motion: 0
       particles: 0
       sound: {fileID: 8300000, guid: 3e5de92eaf4ee38b5956302c9fefc7c5, type: 3}
-      captions:
-      - text: "Esa misma noche preparaste el bolso: comida, la carta y la fotograf\xEDa."
-        anchor: {x: 0.05, y: 0.76}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      captions: []
     - id: d_detener_b
       rect:
         serializedVersion: 2
@@ -1529,8 +1474,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Tu madre intent\xF3 detenerte.\nCuando entendi\xF3 que te ir\xEDas
-          de todos modos, dej\xF3 de discutir y te ayud\xF3."
+      - text: "Alma intentó detenerte. Luego te ayudó a preparar el bolso."
         anchor: {x: 0.05, y: 0.03}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1571,15 +1515,13 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "Al amanecer te entreg\xF3 la campanilla y te ense\xF1\xF3 a sujetarla
-          para que no sonara sin querer."
-        anchor: {x: 0.01, y: 0.02}
+      - text: "Al amanecer te entregó la campanilla y te enseñó a sujetarla para que no sonara sin querer."
+        anchor: {x: 0.03, y: 0.02}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "Si algo cambia y t\xFA lo recuerdas distinto, ap\xFAntalo y gu\xE1rdalo
-          junto a la campanilla."
-        anchor: {x: 0.6, y: 0.58}
+      - text: "Si algo cambia y tú lo recuerdas distinto, apúntalo y guárdalo junto a la campanilla."
+        anchor: {x: 0.57, y: 0.65}
         kind: 2
         tail: {x: 0.635, y: 0.465}
         hasTail: 1
@@ -1615,10 +1557,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: 'Voy a encontrarla.
-
-          Y volveremos.'
-        anchor: {x: 0.58, y: 0.52}
+      - text: "Voy a encontrarla.\nY volveremos."
+        anchor: {x: 0.035, y: 0.68}
         kind: 2
         tail: {x: 0.7, y: 0.44}
         hasTail: 1
@@ -1657,9 +1597,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "No prometas que podr\xE1s arreglarlo todo.\nPromete que pedir\xE1s
-          ayuda."
-        anchor: {x: 0.46, y: 0.62}
+      - text: "No prometas que podrás arreglarlo todo.\nPromete que pedirás ayuda."
+        anchor: {x: 0.06, y: 0.7}
         kind: 2
         tail: {x: 0.66, y: 0.55}
         hasTail: 1
@@ -1678,7 +1617,7 @@ MonoBehaviour:
       shadow: 0
       bleed: 0
       cutout: 0
-      with: 
+      with: d_promesa
       camera:
         serializedVersion: 2
         x: 0
@@ -1721,7 +1660,7 @@ MonoBehaviour:
       shadow: 1
       bleed: 0
       cutout: 0
-      with: 
+      with: p4_0
       camera:
         serializedVersion: 2
         x: 0
@@ -1739,13 +1678,8 @@ MonoBehaviour:
       entrance: 0
       motion: 2
       particles: 0
-      sound: {fileID: 8300000, guid: 99a1818abfb42d3d185b3afb1f4fde31, type: 3}
-      captions:
-      - text: "El bosque deja entrar a los viajeros.\nLo dif\xEDcil es salir."
-        anchor: {x: 0.04, y: 0.12}
-        kind: 0
-        tail: {x: 0, y: 0}
-        hasTail: 0
+      sound: {fileID: 0}
+      captions: []
     - id: p4_0
       rect:
         serializedVersion: 2
@@ -1778,8 +1712,13 @@ MonoBehaviour:
       particles: 1
       sound: {fileID: 8300000, guid: 210c3dd1c40f0c7abbcd916ee6eda199, type: 3}
       captions:
-      - text: Has venido a Valdara para buscar a Nara, tu abuela.
-        anchor: {x: 0.08, y: 0.6}
+      - text: "Has venido a Valdara para buscar a Nara, tu abuela."
+        anchor: {x: 0.08, y: 0.615}
+        kind: 0
+        tail: {x: 0, y: 0}
+        hasTail: 0
+      - text: "Tu madre te dio una campanilla y una advertencia: conserva pruebas de lo que recuerdas."
+        anchor: {x: 0.08, y: 0.8}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0

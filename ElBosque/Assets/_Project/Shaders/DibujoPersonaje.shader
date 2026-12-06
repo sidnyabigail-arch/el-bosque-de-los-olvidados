@@ -62,8 +62,11 @@ Shader "ElBosque/DibujoPersonaje"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            #include "Luz/LuzComun.hlsl"
 
             struct Attributes
             {
@@ -108,15 +111,20 @@ Shader "ElBosque/DibujoPersonaje"
             {
                 float3 normal = normalize(input.normalWS);
                 Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                #if defined(_LIGHT_COOKIES)
+                    mainLight.color *= SampleMainLightCookie(input.positionWS);
+                #endif
                 half facing = dot(normal, mainLight.direction);
                 half wrap = max(_LightWrap + _ShadeSoftness, 0.001h);
-                half shadow = mainLight.shadowAttenuation;
+                half shadow = mainLight.shadowAttenuation * ElBosqueSombraDeNubes(input.positionWS);
                 half lit = smoothstep(_ShadeThreshold - wrap, _ShadeThreshold + wrap, facing) * shadow;
 
                 half3 ambient = SampleSH(normalize(normal * 0.5 + float3(0.0, 0.6, 0.0)));
                 half glow = 1.0h + _HighlightBoost * smoothstep(0.45h, 0.95h, facing) * shadow;
-                half3 light = lerp(_ShadeColor.rgb, half3(glow, glow, glow), lit) * mainLight.color + ambient * _AmbientStrength;
+                half3 light = lerp(ElBosqueTonoDeSombra(_ShadeColor.rgb), half3(glow, glow, glow), lit) * mainLight.color + ambient * _AmbientStrength;
 
+                half3 vista = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                half3 luzDeBorde = mainLight.color * shadow * ElBosqueLuzDeBorde(normal, vista, mainLight.direction);
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
@@ -125,11 +133,16 @@ Shader "ElBosque/DibujoPersonaje"
                 LIGHT_LOOP_BEGIN(lightCount)
                     Light extra = GetAdditionalLight(lightIndex, input.positionWS, half4(1, 1, 1, 1));
                     half towards = smoothstep(-0.2h, 0.6h, dot(normal, extra.direction)) * 0.7h + 0.3h;
+                    luzDeBorde += extra.color * saturate(extra.distanceAttenuation) * extra.shadowAttenuation
+                        * ElBosqueLuzDeBorde(normal, vista, extra.direction);
                     light += extra.color * saturate(extra.distanceAttenuation) * extra.shadowAttenuation * towards * 0.8h;
                 LIGHT_LOOP_END
                 #endif
 
                 half3 color = Albedo(input) * light + _EmissionColor.rgb;
+                half filo = 1.0h - saturate(dot(normal, GetWorldSpaceNormalizeViewDir(input.positionWS)));
+                half3 ribetePrevio = _ElBosqueRibete.rgb * filo * filo * smoothstep(-.65h, .8h, facing);
+                color += lerp(ribetePrevio, luzDeBorde, _ElBosqueRespuestaMaterial.z);
                 color = MixFog(color, input.fog);
                 return half4(color, 1);
             }

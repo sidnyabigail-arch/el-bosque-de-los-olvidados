@@ -1,0 +1,2 @@
+Editor aún ocupado al cerrar la partida propia: Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed.
+LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

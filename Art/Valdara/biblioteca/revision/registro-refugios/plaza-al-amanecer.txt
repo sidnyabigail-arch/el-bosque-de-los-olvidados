@@ -1,0 +1,32 @@
+Valdara S03–S07 OK
+OK    Brumo abre sus temas al saludar de nuevo
+OK    Pip sujeta el farol y Brumo lo ha entregado
+OK    Caja registrada por interacción
+OK    Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.
+OK    La espera muestra la dirección
+OK    El ajuste oculta el aviso
+OK    Al volver a opciones se puede reactivar la guía
+OK    Examinar ficha del depósito accesible ()
+OK    Encuadre de lectura de Ficha testigo del depósito
+OK    Examinar ficha del depósito
+OK    Depósito confirmado desde el panel
+OK    S05-despertar completo (8 muestras)
+OK    Objetivo visible al recuperar control: «Sigue los golpes al este de la plaza.» (esperado «Sigue los golpes al este de la plaza.»)
+OK    Control seguro en TER
+OK    Examinar cerradura accesible ()
+OK    Encuadre de lectura de Por la cerradura
+OK    Examinar cerradura
+OK    S06-pliegue completo (6 muestras)
+OK    Objetivo visible al recuperar control: «Retírate por el camino hasta la plaza.» (esperado «Retírate por el camino hasta la plaza.»)
+OK    Casa desplazada tras el corto completo
+OK    Retirada a pie por el camino este, 20.5 m
+OK    S07-amanecer completo (7 muestras)
+OK    Objetivo visible al recuperar control: «Encuentra una prueba de dónde está la casa» (esperado «Encuentra una prueba de dónde está la casa»)
+OK    La confirmación del guardado indica la consecuencia de la elección
+OK    El guardado y el objetivo ocupan zonas distintas del HUD
+OK    Examinar marca accesible ()
+OK    Encuadre de lectura de Marca del mapa
+OK    Examinar marca
+OK    Cartela oculta: 674 frames de charla escenificada, 916 de corto y 108 entre combate y pliegue; 0 fugas
+OK    La cinta conservada conduce al mapa del molino
+OK    Amanecer y consecuencia del depósito

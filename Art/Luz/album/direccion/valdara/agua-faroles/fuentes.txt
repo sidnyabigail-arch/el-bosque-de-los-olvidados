@@ -1,0 +1,3 @@
+Mecha de Puente_Piedra 2 (22.05, 1.57, 46.80) → 9.267791; activa True
+Mecha de Puente_Piedra 1 (22.05, 1.57, 44.40) → 4.782993; activa True
+Brillo 0.78

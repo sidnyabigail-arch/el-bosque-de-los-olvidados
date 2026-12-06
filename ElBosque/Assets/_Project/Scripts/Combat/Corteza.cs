@@ -68,6 +68,8 @@ namespace ElBosque.Combat
         [SerializeField] float emergeSeconds = 0.9f;
         [Tooltip("Metros que sube el cuerpo al salir.")]
         [SerializeField] float emergeDepth = 1.2f;
+        [Tooltip("Punto lateral del que sale el cuerpo, en coordenadas locales del enemigo. Cero mantiene la salida vertical.")]
+        [SerializeField] Vector2 origenDeSalida;
 
         [Header("Derrota")]
         [Tooltip("Segundos que el sello parpadea antes de apagarse.")]
@@ -88,6 +90,28 @@ namespace ElBosque.Combat
         // La Corteza que está avisando o golpeando: las demás esperan su turno.
         static Corteza attacker;
 
+        Corteza pareja;
+        bool tieneTurno;
+        bool cedeAlRecobrarse;
+        bool ensenaReplica;
+        int saludAlExponer;
+        float finDeReplica;
+        internal bool MuestraPrimeraReplica => ensenaReplica && tieneTurno && SelloExpuesto;
+        bool EsperaElPrimerGolpe => MuestraPrimeraReplica && health.Current == saludAlExponer && Time.time < finDeReplica;
+        internal bool GuardaElFlanco { get; private set; }
+        internal bool LlevaElAtaque => !pareja || !pareja.isActiveAndEnabled || pareja.IsDisarmed || tieneTurno;
+
+        // En la primera noche la segunda defensa guarda su lado de la puerta. Se relevan cuando
+        // termina la ventana para responder, incluida la retirada de las raíces del suelo.
+        internal void Emparejar(Corteza otra, bool primera, bool porcheDeValdara)
+        {
+            pareja = otra;
+            tieneTurno = primera;
+            ensenaReplica = porcheDeValdara && primera;
+            cedeAlRecobrarse = false;
+            GuardaElFlanco = false;
+        }
+
         State state = State.Dormant;
         Pattern pattern = Pattern.Roots;
         float stateTime;
@@ -107,6 +131,18 @@ namespace ElBosque.Combat
         float emerged = 1f;
 
         public State Current => state;
+        internal bool SelloExpuesto => state == State.Stunned || state == State.Recovery;
+        internal Vector3 PuntoSobreElSello => new Vector3(transform.position.x, controller.bounds.max.y + .25f, transform.position.z);
+        internal float RadioDeZarpazo => controller.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z)
+            + CatMoves.Chain[0].Reach + CatMoves.Chain[0].Lunge;
+        internal bool AlAlcanceDelZarpazo(Vector3 pies)
+        {
+            var ligero = CatMoves.Chain[0];
+            Vector3 borde = CatCombat.Closest(controller, pies + Vector3.up * .45f);
+            Vector3 delta = Vector3.ProjectOnPlane(borde-pies, Vector3.up);
+            float alcance = ligero.Reach + ligero.Lunge;
+            return delta.sqrMagnitude <= alcance*alcance;
+        }
         public bool IsDisarmed => state == State.Disarmed;
         public Health Health => health;
         /// <summary>Patrón del ataque en curso (o del último): raíces o barrido.</summary>
@@ -243,7 +279,8 @@ namespace ElBosque.Combat
                 case State.Strike: UpdateStrike(); break;
                 case State.Recovery: UpdateRecovery(); break;
                 case State.Stunned:
-                    if (stateTime >= stunSeconds) Enter(State.Approach);
+                    if (stateTime >= stunSeconds)
+                        Enter(EsperaElPrimerGolpe ? State.Recovery : State.Approach);
                     break;
                 case State.Returning: UpdateReturn(); break;
                 case State.Disarmed: UpdateDisarmed(); break;
@@ -270,13 +307,35 @@ namespace ElBosque.Combat
 
         void Enter(State next)
         {
+            if (pareja)
+            {
+                // En el porche, la primera defensa enseña dónde contraatacar. Si el pulso la
+                // interrumpe, la pausa del cuerpo continúa como recuperación al acabar el aturdimiento.
+                if (ensenaReplica && tieneTurno && !SelloExpuesto && (next == State.Stunned || next == State.Recovery))
+                {
+                    saludAlExponer = health.Current;
+                    finDeReplica = Time.time + 2.5f;
+                }
+                if (next == State.Stunned) cedeAlRecobrarse = LlevaElAtaque;
+                if (next == State.Approach && (state == State.Recovery || (state == State.Stunned && cedeAlRecobrarse)))
+                {
+                    ensenaReplica = false;
+                    tieneTurno = false;
+                    pareja.tieneTurno = true;
+                    cedeAlRecobrarse = false;
+                }
+            }
+            GuardaElFlanco = false;
             state = next;
             stateTime = 0f;
             // El turno de atacar: se toma al avisar y se suelta al acabar el golpe (o si algo lo corta).
             if (next == State.Windup) attacker = this;
             else if (next != State.Strike && attacker == this) attacker = null;
             SetTelegraph(next == State.Windup || next == State.Strike);
-            SetSeal(next == State.Windup || next == State.Strike || next == State.Disarmed ? sealCharged * 2.5f : sealIdle * 0.6f);
+            if (pareja && (next == State.Recovery || next == State.Stunned))
+                SetSeal(new Color(0.32f, 1.5f, 1.3f)); // Sujeción expuesta sobre la madera: fría frente al aviso cálido.
+            else
+                SetSeal(next == State.Windup || next == State.Strike || next == State.Disarmed ? sealCharged * 2.5f : sealIdle * 0.6f);
         }
 
         /// <summary>Ninguna otra Corteza está avisando o golpeando.</summary>
@@ -288,6 +347,18 @@ namespace ElBosque.Combat
             // No avanza hasta haber salido del todo del mojón.
             if (Emerging) return;
             Vector3 toTarget = Vector3.ProjectOnPlane(target.position - transform.position, Vector3.up);
+            if (!LlevaElAtaque)
+            {
+                // Regresa al exterior de su propio flanco. No sigue al gato ni se amontona detrás de quien golpea.
+                Vector3 lado = Vector3.ProjectOnPlane(homePosition - pareja.homePosition, Vector3.up).normalized;
+                Vector3 aLaGuardia = Vector3.ProjectOnPlane(homePosition + lado * 0.7f - transform.position, Vector3.up);
+                GuardaElFlanco = aLaGuardia.sqrMagnitude < 0.12f * 0.12f;
+                Face(GuardaElFlanco ? toTarget : aLaGuardia);
+                if (!GuardaElFlanco)
+                    controller.Move(Vector3.ClampMagnitude(aLaGuardia, moveSpeed * Time.deltaTime) + Vector3.down * (2f * Time.deltaTime));
+                return;
+            }
+            GuardaElFlanco = false;
             Face(toTarget);
             if (toTarget.magnitude <= engageDistance && FacingTarget(toTarget))
             {
@@ -344,7 +415,7 @@ namespace ElBosque.Combat
             // Recuperación larga e inclinada hacia delante: el momento de golpear.
             float t = Mathf.Clamp01(stateTime / RecoveryDuration);
             if (body != null) body.localRotation = Quaternion.Euler(Mathf.Lerp(28f, 0f, Mathf.SmoothStep(0.6f, 1f, t)), 0f, 0f);
-            if (t >= 1f) Enter(State.Approach);
+            if (t >= 1f && !EsperaElPrimerGolpe) Enter(State.Approach);
         }
 
         void Disarm()
@@ -398,7 +469,7 @@ namespace ElBosque.Combat
             emerged = 0f;
             if (body != null)
             {
-                body.localPosition = Vector3.down * emergeDepth;
+                body.localPosition = new Vector3(origenDeSalida.x,-emergeDepth,origenDeSalida.y);
                 body.gameObject.SetActive(false);
             }
             controller.enabled = false;
@@ -418,7 +489,11 @@ namespace ElBosque.Combat
             emerged = Mathf.Min(1f, emerged + deltaTime / Mathf.Max(emergeSeconds, 0.01f));
             float k = 1f - (1f - emerged) * (1f - emerged) * (1f - emerged);
             if (body == null) return;
-            body.localPosition = Vector3.down * (emergeDepth * (1f - k));
+            // La cabeza rompe el suelo junto a la piedra. Solo después se desplaza hacia el eje del combate.
+            // El CharacterController y el aviso del golpe permanecen en su punto de juego.
+            float desdeLaPiedra = 1f - Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.23f,1f,emerged));
+            body.localPosition = new Vector3(origenDeSalida.x * desdeLaPiedra,
+                -emergeDepth * (1f-k), origenDeSalida.y * desdeLaPiedra);
             float sway = Mathf.Sin(emerged * Mathf.PI * 3f) * (1f - emerged) * 9f;
             body.localRotation = Quaternion.Euler(sway, 0f, -sway * 0.6f);
             if (emerged >= 1f) body.localRotation = Quaternion.identity;

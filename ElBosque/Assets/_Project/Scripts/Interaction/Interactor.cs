@@ -139,7 +139,16 @@ namespace ElBosque.Interaction
                 if (distance > range + (isCurrent ? keepRangeBonus : 0f)) continue;
 
                 Vector3 flat = Vector3.ProjectOnPlane(offset, Vector3.up);
-                float facing = distance < 0.05f ? 1f : Vector3.Dot(transform.forward, flat / distance);
+                Vector3 aim = transform.forward;
+                float keepScore = isCurrent ? 0.5f : 0f;
+                if (candidate is SymbolDial dial)
+                {
+                    // Al recorrer la fila de lado se opera el disco de enfrente. Dar la espalda al muro lo suelta.
+                    aim = dial.transform.forward;
+                    if (Vector3.Dot(transform.forward, aim) < -0.7f || Vector3.Dot(flat, aim) <= 0f) continue;
+                    if (isCurrent) keepScore = 0.05f;
+                }
+                float facing = distance < 0.05f ? 1f : Vector3.Dot(aim, flat / distance);
                 if (facing < minFacing && !isCurrent) continue;
 
                 Availability candidateAvailability = candidate.GetAvailability(this, out string candidateReason);
@@ -147,7 +156,7 @@ namespace ElBosque.Interaction
                 if (IsHidden(candidate)) continue;
 
                 // La orientación pesa más que la distancia: mirar al tirador gana al NPC de al lado.
-                float score = candidate.Priority * 10f + facing * 2f - distance + (isCurrent ? 0.5f : 0f);
+                float score = candidate.Priority * 10f + facing * 2f - distance + keepScore;
                 if (score <= bestScore) continue;
                 bestScore = score;
                 best = candidate;

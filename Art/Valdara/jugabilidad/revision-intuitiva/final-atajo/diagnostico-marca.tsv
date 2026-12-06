@@ -1,0 +1,7 @@
+medida observable en S07 antes del ajuste	valor
+amanecer en GameState.HasFlag	True
+valdara.marca_explanada en GameState.HasFlag	False
+valdara.marca_explanada en GameState.Reached	True
+Opciones de Mora tras examinar la marca	Nara / resultado del atajo / salir
+Objetivo visible	Habla con Mora en la plaza sobre la marca.
+Orden de guardas corregido en el asset de producción	valdara.marca_explanada && amanecer = True

@@ -1,0 +1,15 @@
+Álbum «01-etapa1» · cumbres (CumbresEco.unity) · 2026-11-29 09:03
+Play dentro del Editor (Unity 6000.5.5f1, OpenGLCore). Ventana Game pedida 1920×1080, sin VSync.
+Resolución real de las tomas: 1920x1080 
+Código: commit aa558f1d, 187 archivos con cambios sin commit.
+Efectos de la etapa 1 (reflejos, vida, clima): encendidos en alto (--con-efectos).
+Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, 150 fotogramas por toma, sin los
+fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats.
+
+punto        fase   modo  mediana_ms  p95_ms  max_ms  validos  desc.  llamadas  triangulos  setpass  resolucion  nota
+inicio       unica  iso   8.70        9.37    9.67    150      2      8100      2444393     141      1920x1080   -
+atril1       unica  iso   9.31        9.92    10.18   150      2      6991      2541062     204      1920x1080   -
+nudo_raices  unica  iso   7.96        8.53    10.17   150      2      5093      1704186     128      1920x1080   -
+atril2       unica  iso   7.41        11.57   14.84   150      0      3803      1631087     155      1920x1080   -
+puente_alto  unica  iso   8.64        12.04   14.02   150      0      5300      1887811     155      1920x1080   -
+puerta_nara  unica  iso   7.14        8.14    9.63    150      0      3086      1551450     156      1920x1080   -

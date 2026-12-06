@@ -39,7 +39,7 @@ try
     var re = LuzRenderer.Asegura<FullScreenPassRendererFeature>(r, "Reflejos");
     LuzRenderer.Asegura<FullScreenPassRendererFeature>(r, "Luz volumétrica");
     LuzRenderer.Asegura<FullScreenPassRendererFeature>(r, "Fantasmas");
-    string esperado = "ScreenSpaceAmbientOcclusion → Reflejos → Fantasmas → Bordes → Luz volumétrica → Desenfoque → Zeta desconocida";
+    string esperado = "ScreenSpaceAmbientOcclusion → Reflejos → Bordes → Fantasmas → Luz volumétrica → Desenfoque → Zeta desconocida";
     Comprueba(L(r) == esperado, "orden canónico y la desconocida al final: " + L(r));
 
     var re2 = LuzRenderer.Asegura<FullScreenPassRendererFeature>(r, "Reflejos");

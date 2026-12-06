@@ -1,0 +1,15 @@
+Álbum «00-base» · sumergida (AldeaSumergida.unity) · 2026-11-29 09:49
+Play dentro del Editor (Unity 6000.5.5f1, OpenGLCore). Ventana Game pedida 1920×1080, sin VSync.
+Resolución real de las tomas: 1920x1080 
+Código: commit aa558f1d, 189 archivos con cambios sin commit.
+Efectos de la etapa 1 (reflejos, vida, clima): APAGADOS (--sin-efectos).
+Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, 150 fotogramas por toma, sin los
+fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats.
+
+punto           fase   modo  mediana_ms  p95_ms  max_ms  validos  desc.  llamadas  triangulos  setpass  resolucion  nota
+muelle          unica  iso   6.67        9.84    16.39   150      2      1622      353797      94       1920x1080   -
+embarcadero     unica  iso   6.36        9.41    20.51   150      2      1408      385167      89       1920x1080   -
+pasarela_baja   unica  iso   6.70        9.60    18.34   150      2      2343      565918      81       1920x1080   -
+pasarela_alta   unica  iso   6.70        7.63    8.61    150      2      2172      672775      99       1920x1080   -
+relojero        unica  iso   6.63        8.32    10.15   150      2      1976      694078      110      1920x1080   -
+huerto_refugio  unica  iso   6.53        8.42    14.96   150      2      1520      831300      108      1920x1080   -

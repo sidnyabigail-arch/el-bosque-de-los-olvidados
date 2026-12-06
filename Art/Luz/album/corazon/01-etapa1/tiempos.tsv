@@ -1,0 +1,6 @@
+archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
+plaza_arco_unica	plaza_arco	unica	iso	6.83	9.09	18.26	150	0	2788	1214186	101	1920x1080	-0.23,-0.35,-20.70	4.3	
+antepatio_unica	antepatio	unica	iso	6.43	6.98	7.15	150	0	2368	1174491	125	1920x1080	-0.41,-0.35,-12.89	8.5	
+arena_unica	arena	unica	iso	6.17	7.45	10.27	150	0	2081	1370857	114	1920x1080	0.00,0.02,-5.00	12.7	
+campanario_unica	campanario	unica	iso	6.83	7.25	8.49	150	0	3479	1609239	136	1920x1080	-9.67,-0.38,-11.62	16.9	
+refugio_este_unica	refugio_este	unica	iso	6.32	7.01	7.94	150	2	2634	1515457	117	1920x1080	6.38,-0.38,-11.79	21.1	

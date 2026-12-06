@@ -27,10 +27,13 @@ namespace ElBosque.Interaction
         [SerializeField] CameraDirector director;
         [Tooltip("Solo se ofrece si esta marca de GameState está activa. Vacío = siempre.")]
         [SerializeField] string requiredFlag;
+        [SerializeField] string hiddenFrom;
 
         [Header("Encuadre en primera persona")]
         [Tooltip("Pies del gato durante la inspección; su eje Z es hacia dónde mira.")]
         [SerializeField] Transform actorPoint;
+        [Tooltip("El gato toma el libro desde el lado por el que se acercó, sin rodear el mueble.")]
+        [SerializeField] bool readFromReach;
         [Tooltip("Objeto observado: la cámara lo mira desde los ojos del gato.")]
         [SerializeField] Transform subject;
         [Tooltip("Metros que el gato se inclina hacia el objeto (0 = desde su sitio).")]
@@ -47,24 +50,28 @@ namespace ElBosque.Interaction
         [SerializeField] EvidenceDefinition evidence;
         [SerializeField] string evidenceWhere;
 
+        BookReading book;
+        void Awake() => book = GetComponent<BookReading>();
         public string Title => title;
         public string Body => body;
         public Vector3 ActorPosition => actorPoint.position;
         public Vector3 ActorForward => actorPoint.forward;
+        public bool ReadFromReach => readFromReach;
+        public Vector3 SubjectPosition => subject.position;
         public float FieldOfView => fieldOfView;
         public float Lean => lean;
         public float YawLimit => yawLimit;
         public Vector2 PitchLimits => pitchLimits;
         public bool WasRead => GameState.IsConsumed(PersistentId);
         public UnityEvent FirstReadClosed => firstReadClosed;
-        public override string Prompt => $"Examinar {label}";
+        public override string Prompt => book && book.ShippingReady ? "Cotejar las fichas con la cinta" : $"Examinar {label}";
 
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
-            if (!director.CanInspect) return Availability.Hidden;
+            if (!director.CanInspect || (!string.IsNullOrEmpty(hiddenFrom) && GameState.Reached(hiddenFrom))) return Availability.Hidden;
             if (!string.IsNullOrEmpty(requiredFlag) && !GameState.Reached(requiredFlag)) return Availability.Hidden;
-            if (interactor.Motor.IsSpaceFree(actorPoint.position)) return Availability.Ready;
+            if (readFromReach || interactor.Motor.IsSpaceFree(actorPoint.position)) return Availability.Ready;
             blockedReason = "Algo ocupa el sitio";
             return Availability.Blocked;
         }
@@ -114,8 +121,14 @@ namespace ElBosque.Interaction
         /// <summary>Lo llama el director al cerrar la inspección.</summary>
         public void NotifyClosed(float secondsInspected)
         {
-            if (secondsInspected < readSeconds || !GameState.TryConsume(PersistentId)) return;
-            if (evidence != null) Notebook.Record(evidence, evidenceWhere);
+            if (secondsInspected >= readSeconds) RecordReading(evidenceWhere);
+        }
+
+        // Una ficha y su copia firmada documentan la misma prueba con procedencia visible en el cuaderno.
+        internal void RecordReading(string where)
+        {
+            if (!GameState.TryConsume(PersistentId)) return;
+            if (evidence != null) Notebook.Record(evidence, where);
             firstReadClosed.Invoke();
         }
     }

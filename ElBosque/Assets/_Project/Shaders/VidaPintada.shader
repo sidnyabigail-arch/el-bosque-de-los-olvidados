@@ -72,20 +72,14 @@ Shader "ElBosque/Vida pintada"
                 if (horario == 4) alpha *= _VidaFarol.y;
                 float3 der = UNITY_MATRIX_V[0].xyz;
                 float3 arriba = UNITY_MATRIX_V[1].xyz;
-                if (especie == MARIPOSA || especie == POLILLA || especie == LIBELULA)
+                // Las versiones antiguas de esta malla asignaban estos índices a una figura plana.
+                // Las mariposas y polillas actuales usan geometría articulada.
+                if (especie == MARIPOSA || especie == POLILLA) alpha = 0;
+                if (especie == LIBELULA)
                 {
-                    float vuelta = t * (especie == POLILLA ? 1.85 : 0.82) + fase;
-                    float radio = especie == POLILLA ? 0.34 : 0.62;
-                    p += float3(cos(vuelta) * radio, sin(2.2 * vuelta) * 0.15, sin(vuelta * 1.17) * radio);
-                    if (especie == MARIPOSA)
-                    {
-                        float2 alGato = p.xz - _VidaGato.xz;
-                        float d = length(alGato);
-                        float huida = 1 - smoothstep(0.2, 2.1, distance(p, _VidaGato.xyz));
-                        p.xz += alGato / max(d, 0.07) * huida * 1.04;
-                        p.y += huida * 0.53;
-                    }
-                    float ala = 0.68 + 0.32 * cos(t * (especie == POLILLA ? 13 : 9) + fase * 3);
+                    float vuelta = t * .82 + fase;
+                    p += float3(cos(vuelta) * .62, sin(2.2 * vuelta) * .15, sin(vuelta * 1.17) * .62);
+                    float ala = .68 + .32 * cos(t * 9 + fase * 3);
                     forma.x *= lerp(0.86, ala, _VidaEstado.w);
                     forma.y += abs(forma.x) * (1 - ala) * 0.5;
                     forma.y += forma.x * (0.26 * sin(vuelta) + 0.18 * sin(fase));
@@ -159,22 +153,7 @@ Shader "ElBosque/Vida pintada"
                 float2 p = i.uv, sim = float2(abs(p.x), p.y);
                 half alpha = i.aspecto.z;
                 half3 color = 1;
-                if (especie == MARIPOSA || especie == POLILLA)
-                {
-                    float2 perfil = float2(sim.x, sim.y - 0.42 * sim.x);
-                    half ala = max(Ovalo(perfil, float2(0.48,0.13), float2(0.46,0.47)),
-                                   Ovalo(perfil, float2(0.29,-0.39), float2(0.29,0.32)));
-                    half nervio = saturate(0.22 + 1.32 * ala - 0.45 * smoothstep(0.64,0.86,sim.x));
-                    half lunar = Ovalo(perfil, float2(0.62,0.22), float2(0.095,0.14));
-                    half cuerpo = Ovalo(p, float2(0,0.02), float2(0.085,0.53));
-                    half3 anverso = especie == POLILLA ? half3(0.79,0.67,0.45) :
-                        lerp(half3(0.95,0.44,0.075), half3(0.99,0.76,0.24), i.aspecto.y);
-                    color = lerp(half3(0.18,0.087,0.043), anverso, nervio);
-                    color = lerp(color, half3(0.98,0.88,0.61), lunar);
-                    color = lerp(color, half3(0.12,0.074,0.045), cuerpo);
-                    alpha *= max(ala, cuerpo);
-                }
-                else if (especie == LIBELULA)
+                if (especie == LIBELULA)
                 {
                     float2 perfil = float2(sim.x, sim.y - 0.33 * sim.x);
                     half alas = max(Ovalo(perfil, float2(0.45,0.01), float2(0.46,0.17)),

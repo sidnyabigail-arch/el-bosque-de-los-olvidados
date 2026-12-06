@@ -1,0 +1,10 @@
+individuos=16
+CPU_ms_240=0.0330
+GC_bytes_240=0
+visibles_calidad_baja=8
+visibles_con_fauna_apagada=0
+centro_a_4_40=0.2936
+reducido_centro_4_40=-0.3284
+reducido_onda=False
+excepciones_nuevas=0
+fin 10

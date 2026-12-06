@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: CorazonBlanco-Tarde
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: 8604251229503120840}
+  - {fileID: 3885143181838342452}
+  - {fileID: 949523984862121025}
+  - {fileID: 394729203584676074}
+  - {fileID: 6835450661477889213}
+--- !u!114 &394729203584676074
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b2db86121404754db890f4c8dfe81b2, type: 3}
+  m_Name: Bloom
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Bloom
+  active: 1
+  skipIterations:
+    m_OverrideState: 0
+    m_Value: 1
+  threshold:
+    m_OverrideState: 1
+    m_Value: 1.12
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.45
+  scatter:
+    m_OverrideState: 0
+    m_Value: 0.7
+  clamp:
+    m_OverrideState: 0
+    m_Value: 65472
+  tint:
+    m_OverrideState: 1
+    m_Value: {r: 0.98, g: 0.95, b: 1, a: 1}
+  highQualityFiltering:
+    m_OverrideState: 0
+    m_Value: 0
+  filter:
+    m_OverrideState: 0
+    m_Value: 0
+  downscale:
+    m_OverrideState: 0
+    m_Value: 0
+  maxIterations:
+    m_OverrideState: 0
+    m_Value: 6
+  dirtTexture:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+    dimension: 1
+  dirtIntensity:
+    m_OverrideState: 0
+    m_Value: 0
+--- !u!114 &949523984862121025
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}
+  m_Name: ColorAdjustments
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ColorAdjustments
+  active: 1
+  postExposure:
+    m_OverrideState: 1
+    m_Value: 0.09
+  contrast:
+    m_OverrideState: 1
+    m_Value: 18
+  colorFilter:
+    m_OverrideState: 0
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  hueShift:
+    m_OverrideState: 0
+    m_Value: 0
+  saturation:
+    m_OverrideState: 0
+    m_Value: 0
+--- !u!114 &3885143181838342452
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7aabfa1bd0227f0fbdcd52c0d1e7358, type: 3}
+  m_Name: VolumetricLight
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.VolumetricLight
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  density:
+    m_OverrideState: 1
+    m_Value: 0.0035
+  baseHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  heightFalloff:
+    m_OverrideState: 1
+    m_Value: 2.2
+  maxOpacity:
+    m_OverrideState: 1
+    m_Value: 0.14
+  groundFogDensity:
+    m_OverrideState: 1
+    m_Value: 0.007
+  groundFogHeight:
+    m_OverrideState: 1
+    m_Value: -0.38
+  groundFogFalloff:
+    m_OverrideState: 1
+    m_Value: 0.21
+  sunStrength:
+    m_OverrideState: 1
+    m_Value: 1.25
+  sunTint:
+    m_OverrideState: 1
+    m_Value: {r: 0.99, g: 0.94, b: 1, a: 1}
+  anisotropy:
+    m_OverrideState: 0
+    m_Value: 0.2
+  ambientStrength:
+    m_OverrideState: 1
+    m_Value: 0.075
+  ambientTint:
+    m_OverrideState: 1
+    m_Value: {r: 0.99, g: 0.94, b: 1, a: 1}
+  ambientInShadow:
+    m_OverrideState: 1
+    m_Value: 0
+  noiseStrength:
+    m_OverrideState: 0
+    m_Value: 0.4
+  noiseSize:
+    m_OverrideState: 0
+    m_Value: 9
+  wind:
+    m_OverrideState: 0
+    m_Value: {x: 0.24, y: 0.18}
+  localLightStrength:
+    m_OverrideState: 1
+    m_Value: 0.06
+  localLightDensity:
+    m_OverrideState: 1
+    m_Value: 0.027
+  localLightCore:
+    m_OverrideState: 1
+    m_Value: 0.48
+--- !u!114 &6835450661477889213
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
+  m_Name: ShadowsMidtonesHighlights
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights
+  active: 1
+  shadows:
+    m_OverrideState: 1
+    m_Value: {x: 0.93, y: 0.93, z: 1.07, w: 0}
+  midtones:
+    m_OverrideState: 0
+    m_Value: {x: 1, y: 1, z: 1, w: 0}
+  highlights:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 0.99, z: 1.03, w: 0}
+  shadowsStart:
+    m_OverrideState: 0
+    m_Value: 0
+  shadowsEnd:
+    m_OverrideState: 0
+    m_Value: 0.3
+  highlightsStart:
+    m_OverrideState: 0
+    m_Value: 0.55
+  highlightsEnd:
+    m_OverrideState: 0
+    m_Value: 1
+--- !u!114 &8604251229503120840
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5272d1379c033a462bce107dbe5a78d1, type: 3}
+  m_Name: FocusBlur
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.FocusBlur
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  isoNearSharp:
+    m_OverrideState: 0
+    m_Value: 3
+  isoFarSharp:
+    m_OverrideState: 1
+    m_Value: 3
+  isoNearRamp:
+    m_OverrideState: 0
+    m_Value: 3.5
+  isoFarRamp:
+    m_OverrideState: 0
+    m_Value: 3.5
+  isoNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.55
+  isoFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.5
+  terNearSharp:
+    m_OverrideState: 1
+    m_Value: 1.5
+  terFarSharp:
+    m_OverrideState: 1
+    m_Value: 6
+  terNearRamp:
+    m_OverrideState: 1
+    m_Value: 2
+  terFarRamp:
+    m_OverrideState: 1
+    m_Value: 8
+  terNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.1
+  terFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.16
+  insNearSharp:
+    m_OverrideState: 0
+    m_Value: 0.25
+  insFarSharp:
+    m_OverrideState: 0
+    m_Value: 0.25
+  insNearRamp:
+    m_OverrideState: 0
+    m_Value: 0.3
+  insFarRamp:
+    m_OverrideState: 0
+    m_Value: 0.8
+  insNearRadius:
+    m_OverrideState: 0
+    m_Value: 0.5
+  insFarRadius:
+    m_OverrideState: 0
+    m_Value: 2.4
+  highlightThreshold:
+    m_OverrideState: 1
+    m_Value: 1.2
+  highlightBoost:
+    m_OverrideState: 1
+    m_Value: 0

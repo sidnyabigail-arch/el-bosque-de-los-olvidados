@@ -1,0 +1,4 @@
+escena	lugar	tramo	duracion_s	distancia_m	apoyos	paso_piedra	paso_madera	paso_tierra	paso_mojado	paso_nieve	fotogramas_desajuste
+Valdara	plaza	marcha	2.581	3.884	15	15	0	0	0	0	0
+Valdara	plaza	frenada	0.373	0.038	0	0	0	0	0	0	0
+Valdara	plaza	reposo	1.620	0.000	0	0	0	0	0	0	0

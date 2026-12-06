@@ -4,7 +4,6 @@ using ElBosque.Cameras;
 using ElBosque.Interaction;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.Rendering;
 
 namespace ElBosque.DevTools
 {
@@ -93,21 +92,26 @@ namespace ElBosque.DevTools
         IEnumerator CheckOcclusion()
         {
             // El interior de la casa es zona TER desde P03; la oclusión ISO se prueba desde detrás.
-            IsoOccluder backWalls = GameObject.Find("Muros traseros").GetComponent<IsoOccluder>();
+            IsoOccluder backWalls = GameObject.Find("Casa de prueba/Muros traseros").GetComponent<IsoOccluder>();
             IsoOccluder tree = NearestOccluder(new Vector3(-3f, 0f, -5f));
 
             Teleport(new Vector3(-6f, 0f, 4.4f), 0f);
             yield return Hold(Vector2.zero, 0.4f);
-            Expect(IsHidden(backWalls), "Detrás de la casa se ocultan sus muros traseros");
+            Expect(backWalls.IsHidden && backWalls.OpacityOfBody < .5f, "Detrás de la casa se ocultan sus muros traseros");
 
-            Teleport(new Vector3(-2.2f, 0f, -4.2f), 0f);
+            float previousScale = Time.timeScale;
+            try
+            {
+                Time.timeScale = 0;
+                Teleport(new Vector3(-2.2f, 0f, -4.2f), 0f);
+                yield return null;
+                yield return null;
+            }
+            finally { Time.timeScale = previousScale; }
             yield return Hold(Vector2.zero, 0.6f);
-            Expect(!IsHidden(backWalls), "Al alejarse los muros vuelven a verse");
-            Expect(IsHidden(tree), "Detrás del árbol se oculta su copa");
+            Expect(!backWalls.IsHidden && backWalls.OpacityOfBody == 1f, "Al alejarse los muros vuelven a verse");
+            Expect(tree.IsHidden && tree.OpacityOfCrown < .5f, "Se reanuda el fundido de la copa detectada en pausa");
         }
-
-        static bool IsHidden(IsoOccluder occluder) =>
-            occluder.GetComponentInChildren<Renderer>().shadowCastingMode == ShadowCastingMode.ShadowsOnly;
 
         static IsoOccluder NearestOccluder(Vector3 position)
         {

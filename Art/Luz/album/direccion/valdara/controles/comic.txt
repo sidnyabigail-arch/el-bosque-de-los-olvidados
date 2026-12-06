@@ -1,0 +1,4 @@
+panel inicial p1_1
+página=7 viñeta=s_bosque
+recorriendo página final
+Escena tras el cómic: Valdara

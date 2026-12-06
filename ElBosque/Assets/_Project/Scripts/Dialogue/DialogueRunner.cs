@@ -41,12 +41,17 @@ namespace ElBosque.Dialogue
 
         public void Begin(DialogueAsset dialogue, string speaker)
         {
+            if (dialogue != null && dialogue.Nodes.Count > 0) BeginAt(dialogue, speaker, dialogue.Nodes[0]);
+        }
+
+        internal void BeginAt(DialogueAsset dialogue, string speaker, DialogueNode first)
+        {
             if (IsRunning || dialogue == null || dialogue.Nodes.Count == 0) return;
             asset = dialogue;
             defaultSpeaker = speaker;
             returnContext = input.Context;
             input.SetContext(InputContext.Dialogue);
-            Enter(dialogue.Nodes[0]);
+            Enter(first);
         }
 
         public bool IsSeen(DialogueChoice choice) => GameState.HasFlag(SeenKey(choice));
@@ -82,13 +87,13 @@ namespace ElBosque.Dialogue
             visibleChoices.Clear();
             foreach (DialogueChoice choice in node.choices)
             {
-                if (string.IsNullOrEmpty(choice.requiresFlag) || GameState.HasFlag(choice.requiresFlag)) visibleChoices.Add(choice);
+                if (choice.Available) visibleChoices.Add(choice);
             }
 
             if (visibleChoices.Count > 0)
             {
                 ShowingChoices = true;
-                Selected = FirstUnseen();
+                Selected = node.focusFirstChoice ? 0 : FirstUnseen();
                 lastNavigation = 0;
                 Changed?.Invoke();
             }

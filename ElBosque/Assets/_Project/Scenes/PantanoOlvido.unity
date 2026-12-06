@@ -8340,6 +8340,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &131466342
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19268,6 +19274,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &229764423
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21308,6 +21320,7 @@ GameObject:
   m_Component:
   - component: {fileID: 264535947}
   - component: {fileID: 264535948}
+  - component: {fileID: 264535949}
   m_Layer: 0
   m_Name: Cinta-muelle-oriente
   m_TagString: Untagged
@@ -21352,6 +21365,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 7574cd7403f823b2186df25cb7be1bbb, type: 2}
+--- !u!114 &264535949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264535946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &264879327
 GameObject:
   m_ObjectHideFlags: 0
@@ -24237,6 +24270,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &330555783
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -26771,6 +26810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 383747550}
   - component: {fileID: 383747551}
+  - component: {fileID: 383747552}
   m_Layer: 0
   m_Name: Cinta-coro-centro
   m_TagString: Untagged
@@ -26815,6 +26855,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 8827caade1b9ffd90a355c15c9bfd311, type: 2}
+--- !u!114 &383747552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383747549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &384330760
 GameObject:
   m_ObjectHideFlags: 0
@@ -27705,6 +27765,7 @@ GameObject:
   m_Component:
   - component: {fileID: 400703280}
   - component: {fileID: 400703281}
+  - component: {fileID: 400703282}
   m_Layer: 0
   m_Name: Cinta-refugio
   m_TagString: Untagged
@@ -27749,6 +27810,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: b43c088b5f788b984b02fc0c6b7b1154, type: 2}
+--- !u!114 &400703282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400703279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &405356498
 GameObject:
   m_ObjectHideFlags: 0
@@ -30199,6 +30280,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &450642839
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -32348,6 +32435,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &487810896
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35334,6 +35427,7 @@ GameObject:
   m_Component:
   - component: {fileID: 540258319}
   - component: {fileID: 540258320}
+  - component: {fileID: 540258321}
   m_Layer: 0
   m_Name: Cinta-meandro-oeste
   m_TagString: Untagged
@@ -35378,6 +35472,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 0e622923ed13b1518867f0330355350c, type: 2}
+--- !u!114 &540258321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540258318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &540397289
 GameObject:
   m_ObjectHideFlags: 0
@@ -35709,6 +35823,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &541098362
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37269,6 +37389,7 @@ GameObject:
   m_Component:
   - component: {fileID: 561937885}
   - component: {fileID: 561937886}
+  - component: {fileID: 561937887}
   m_Layer: 0
   m_Name: Cinta-meandro-coro
   m_TagString: Untagged
@@ -37313,6 +37434,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 7c4c1351c68e8907fa725311f36c876e, type: 2}
+--- !u!114 &561937887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561937884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &562667475
 GameObject:
   m_ObjectHideFlags: 0
@@ -37638,6 +37779,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &571458812
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -37990,6 +38137,10 @@ MonoBehaviour:
   stickDegreesPerSecond: 120
   invertY: 0
   shakeScale: 1
+  shakeMaxOffset: 0.28
+  shakeMaxRoll: 0.8
+  shakeDecay: 1.8
+  shakeFrequency: 18
   perspectiveFarClip: 60
   perspectiveShadowDistance: 30
   perspectiveDecorDistance: 30
@@ -38022,14 +38173,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.OcclusionFader
   target: {fileID: 1454222561}
   targetOffset: {x: 0, y: 0.45, z: 0}
-  orthographicRadius: 0.35
-  perspectiveRadius: 0.1
   cameraClearance: 0.3
   orthographicRange: 60
-  revealDelay: 0.2
   occlusionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  drawMeshes: []
+  queryMeshes: []
 --- !u!114 &579482785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38430,6 +38580,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &581833612
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38595,6 +38751,7 @@ GameObject:
   m_Component:
   - component: {fileID: 585096910}
   - component: {fileID: 585096911}
+  - component: {fileID: 585096912}
   m_Layer: 0
   m_Name: Cinta-entrada
   m_TagString: Untagged
@@ -38639,6 +38796,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 293c89bcf272010aa9a385ded25639fb, type: 2}
+--- !u!114 &585096912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585096909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &587092167
 GameObject:
   m_ObjectHideFlags: 0
@@ -41186,6 +41363,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &613548955
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -42143,6 +42326,7 @@ GameObject:
   m_Component:
   - component: {fileID: 628357265}
   - component: {fileID: 628357266}
+  - component: {fileID: 628357267}
   m_Layer: 0
   m_Name: Terrasse-coro
   m_TagString: Untagged
@@ -42187,6 +42371,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 73ecedb6afb185857931c2b6b9803804, type: 2}
+--- !u!114 &628357267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628357264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &629049440
 GameObject:
   m_ObjectHideFlags: 0
@@ -42879,6 +43083,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &635141607
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -44355,6 +44565,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &657961247
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45083,6 +45299,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &666840811
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -45382,6 +45604,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &675727946
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -55543,6 +55771,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &834728377
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -61315,6 +61549,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &934881314
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72337,6 +72577,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1039782985
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -73520,6 +73766,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1062709022}
   m_Mesh: {fileID: 1078860638971228601, guid: bb88c83fd9bec7c47b3fe533908f600c, type: 3}
+--- !u!1 &1063672162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1063672164}
+  - component: {fileID: 1063672163}
+  m_Layer: 0
+  m_Name: Tarde
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1063672163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063672162}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 10
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 9a172645b3769725e97cd7b596d82af0, type: 2}
+--- !u!4 &1063672164
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063672162}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1710163113}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1068577973
 GameObject:
   m_ObjectHideFlags: 0
@@ -75168,6 +75463,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1105426723
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -82570,6 +82871,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1153239471
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -89369,6 +89676,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1184171900
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90733,6 +91046,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1205034165
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90806,6 +91125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1205185596}
   - component: {fileID: 1205185597}
+  - component: {fileID: 1205185598}
   m_Layer: 0
   m_Name: Cinta-rellano-oeste-laboratorio
   m_TagString: Untagged
@@ -90850,6 +91170,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 5a0e5954da3540863aff2cfa55652ebf, type: 2}
+--- !u!114 &1205185598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1205185595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 2
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1206023866
 GameObject:
   m_ObjectHideFlags: 0
@@ -92640,6 +92980,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1229867461}
   - component: {fileID: 1229867462}
+  - component: {fileID: 1229867463}
   m_Layer: 0
   m_Name: Cinta-taller
   m_TagString: Untagged
@@ -92684,6 +93025,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: f61165681911307588c5075cd0913bca, type: 2}
+--- !u!114 &1229867463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229867460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1232712001
 GameObject:
   m_ObjectHideFlags: 0
@@ -93154,6 +93515,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1238741412
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93543,6 +93910,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1244020457
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93616,6 +93989,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1244841947}
   - component: {fileID: 1244841948}
+  - component: {fileID: 1244841949}
   m_Layer: 0
   m_Name: Cinta-meandro-este
   m_TagString: Untagged
@@ -93660,6 +94034,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 577d221efdce19b9d806e25dafb2d3e1, type: 2}
+--- !u!114 &1244841949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244841946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1245699875
 GameObject:
   m_ObjectHideFlags: 0
@@ -100830,6 +101224,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1278900799
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -111166,6 +111566,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1386838372
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -113987,6 +114393,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1425371881
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -114244,6 +114656,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1431276465
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -115892,9 +116310,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Player.CatMotor
   walkSpeed: 2.2
   runSpeed: 3.8
-  acceleration: 20
-  deceleration: 28
-  turnSpeed: 720
   gravity: -20
   runToggle: 0
   input: {fileID: 1454222560}
@@ -115918,7 +116333,6 @@ MonoBehaviour:
   radius: 2.5
   cooldown: 4
   ringVisual: {fileID: 1296843936}
-  ringSeconds: 0.35
   originHeight: 0.5
 --- !u!114 &1454222564
 MonoBehaviour:
@@ -115976,6 +116390,7 @@ MonoBehaviour:
   interactor: {fileID: 1454222565}
   director: {fileID: 579482782}
   visual: {fileID: 911084308}
+  steppedInIso: 0
   drawingsPerSecond: 12
   facingStep: 45
   speedDamping: 0.08
@@ -115999,17 +116414,9 @@ MonoBehaviour:
   health: {fileID: 1454222564}
   director: {fileID: 579482782}
   slashVisual: {fileID: 430817228}
-  attackSeconds: 0.3
-  attackActive: {x: 0.08, y: 0.14}
-  attackReach: 0.8
-  attackHalfWidth: 0.4
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  dodgeDistance: 1.2
-  dodgeSeconds: 0.35
-  dodgeRecovery: 0.35
-  inputBuffer: 0.12
 --- !u!114 &1454222568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116796,6 +117203,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1466508621
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -116906,6 +117319,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1469198795
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -117625,6 +118044,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1485090282
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -119058,6 +119483,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1511331323
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -125148,6 +125579,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1607370013}
   - component: {fileID: 1607370014}
+  - component: {fileID: 1607370015}
   m_Layer: 0
   m_Name: Cinta-estribo-este
   m_TagString: Untagged
@@ -125192,6 +125624,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 6973708f8d564d36caef174570d031bb, type: 2}
+--- !u!114 &1607370015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607370012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1607582133
 GameObject:
   m_ObjectHideFlags: 0
@@ -125644,6 +126096,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1608698011
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -127123,6 +127581,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1640067623
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -129147,6 +129611,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1668271725
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -131040,6 +131510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1696216949}
   - component: {fileID: 1696216950}
+  - component: {fileID: 1696216951}
   m_Layer: 0
   m_Name: Cinta-escalera-laboratorio
   m_TagString: Untagged
@@ -131084,6 +131555,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 86669ee4ed84422a6882fd2dfe37d4c2, type: 2}
+--- !u!114 &1696216951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696216948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 1
+  cotaLocal: 0.42
+  materialSuperior: 2
 --- !u!1 &1700158531
 GameObject:
   m_ObjectHideFlags: 0
@@ -131751,6 +132242,123 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1706522105}
   m_Mesh: {fileID: 4034611819009752247, guid: ae9deb8a7d670c874bb9080e423d255b, type: 3}
+--- !u!1 &1710163111
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1710163113}
+  - component: {fileID: 1710163112}
+  m_Layer: 0
+  m_Name: Sol y sombras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1710163112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1710163111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7421f45d74a5399bc487cc373ef5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Lighting.LuzRegional
+  vidriosFarol: []
+  materialDelVidrio: 
+  otrasLuces: []
+  farolesAdicionales: []
+  acentos:
+  - luz: {fileID: 2021467431}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 1842068685}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 620330063}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 1047318145}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 1827633187}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 1577401451}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 24489275}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  - luz: {fileID: 2127692897}
+    intensidad: 5.8
+    alcance: 4.7
+    color: {r: 1, g: 0.59, b: 0.27, a: 1}
+  carta: {fileID: 2800000, guid: dcb7bc4e1b3c49b98feaf33aba35594d, type: 3}
+  dia: {fileID: 0}
+  gato: {fileID: 0}
+  solRegional: {fileID: 426631316}
+  filtroRegional: {r: 0.93, g: 1, b: 0.96, a: 1}
+  sombraRegional: 0.28
+  elevacionRegional: -1
+  intensidadRegional: 0.72
+  sombraDuraRegional: 0
+  tarde:
+    sombraDeNube: 0.12
+    umbral: 0.36
+    suavidad: 0.32
+    velocidad: 0.22
+    multiplicadorSombra: {r: 0.94, g: 1.02, b: 0.98, a: 1}
+    volumen: {fileID: 11400000, guid: 9a172645b3769725e97cd7b596d82af0, type: 2}
+  noche:
+    sombraDeNube: 0.07
+    umbral: 0.62
+    suavidad: 0.17
+    velocidad: 0.15
+    multiplicadorSombra: {r: 0.57, g: 0.71, b: 0.78, a: 1}
+    volumen: {fileID: 0}
+  amanecer:
+    sombraDeNube: 0.34
+    umbral: 0.57
+    suavidad: 0.12
+    velocidad: 0.27
+    multiplicadorSombra: {r: 0.48, g: 0.62, b: 0.73, a: 1}
+    volumen: {fileID: 0}
+  ventanas: []
+  fachadas: []
+  volumenes:
+  - {fileID: 1063672163}
+  metrosPorCarta: 96
+--- !u!4 &1710163113
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1710163111}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1063672164}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1712686663
 GameObject:
   m_ObjectHideFlags: 0
@@ -132718,6 +133326,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1754684178}
   - component: {fileID: 1754684179}
+  - component: {fileID: 1754684180}
   m_Layer: 0
   m_Name: Cinta-salida
   m_TagString: Untagged
@@ -132762,6 +133371,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 098c71bfa328693a89c0b676ba53ea4c, type: 2}
+--- !u!114 &1754684180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754684177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1754726267
 GameObject:
   m_ObjectHideFlags: 0
@@ -136309,6 +136938,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1814183164
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -136618,6 +137253,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1823050045}
   - component: {fileID: 1823050046}
+  - component: {fileID: 1823050047}
   m_Layer: 0
   m_Name: Cinta-estribo-oeste
   m_TagString: Untagged
@@ -136662,6 +137298,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 9afc66494c780fbb4a68446e59f0694c, type: 2}
+--- !u!114 &1823050047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823050044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f09a3418c44aaf3af50a8a00872020, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Audio.FootstepSurface
+  surface: 1
+  zone: 0
+  size: {x: 4, y: 2, z: 4}
+  radius: 0
+  priority: 0
+  cambiaEnAltura: 0
+  cotaLocal: 0
+  materialSuperior: 0
 --- !u!1 &1823725693
 GameObject:
   m_ObjectHideFlags: 0
@@ -144812,6 +145468,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1895502702
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -145015,6 +145677,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1896394185
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -151799,6 +152467,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &2013606174
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -152502,6 +153176,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &2029740499
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -159091,6 +159771,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &2069704289
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -159712,6 +160398,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &2081261789
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -164189,3 +164881,4 @@ SceneRoots:
   - {fileID: 613186433}
   - {fileID: 1557681593}
   - {fileID: 1341232027}
+  - {fileID: 1710163113}

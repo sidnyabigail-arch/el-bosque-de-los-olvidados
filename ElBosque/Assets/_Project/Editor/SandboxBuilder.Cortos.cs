@@ -31,6 +31,7 @@ namespace ElBosque.EditorTools
         /// <summary>Los pasos de un corto según se escriben. Los segundos cuentan desde que empieza.</summary>
         sealed class CutsceneScript
         {
+            public bool VillageSky = true;
             public readonly List<CutsceneStep> Steps = new List<CutsceneStep>();
 
             public CutsceneStep Add(CutsceneStepKind kind, float start, string note, Transform target = null, float seconds = 0f)
@@ -175,7 +176,7 @@ namespace ElBosque.EditorTools
             SetFloat(cutscene, "nearDistance", nearDistance);
             SetFloat(cutscene, "startDelay", startDelay);
             SetRefs(cutscene, "pausedBehaviours", paused);
-            SetRef(cutscene, "skyMaterial", FlightSkyMaterial());
+            if (script.VillageSky) SetRef(cutscene, "skyMaterial", FlightSkyMaterial());
             SetRef(cutscene, "nameFont", SmallCapsFont());
             SetRef(cutscene, "textFont", ItalicFont());
             cutscene.Steps.Clear();
@@ -318,16 +319,11 @@ namespace ElBosque.EditorTools
         /// </summary>
         static DialogueAsset PipThanksDialogue() => Dialogue("Pip_Carrete", Node("inicio", setFlag: "pip_conocido", lines: new[]
         {
-            Line("Tú", "Se te ha caído esto."),
             Line("", "¡Gracias! Si se moja, papá dice que se convierte en una sopa carísima."),
-            Line("", "Soy Pip.", "Oreja"),
-            Line("", "¿Tú traes la campanilla? Mora dice que vienes de fuera."),
-            Line("Tú", "Busco a mi abuela, Nara."),
-            Line("", "No conozco a ninguna Nara…"),
-            Line("", "Vivo con mi padre, Elio, en la casa de las flores, al este."),
-            Line("", "Si buscas dónde dormir, Brumo tiene una cabaña para viajeros al oeste, pasada la plaza."),
-            Line("", "A cada viajero le da un farol para la puerta, y alguien tiene que sujetárselo mientras lo cuelga. ¡Ese soy yo!"),
-            Line("", "¡Ven, te enseño el camino!"),
+            Line("", "Soy Pip. ¿A quién buscas con esa campanilla?", "Oreja"),
+            Line("Tú", "A mi abuela, Nara."),
+            Line("", "No la conozco. Mi padre, Elio, y yo vivimos al este, en la casa de las flores."),
+            Line("", "Brumo aloja a los viajeros al oeste de la plaza. ¡Ven, que hoy me toca sujetarte el farol!"),
         }));
 
         /// <summary>

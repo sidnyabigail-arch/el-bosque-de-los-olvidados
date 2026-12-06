@@ -1,0 +1,4 @@
+Fase	Muestras	Fotograma mediano (ms)	P95 (ms)	Llamadas de dibujo (mediana)	Triángulos medianos	GPU mediana (ms)
+Arena en reposo	952	4.03	4.52	269	271571	ND
+Cerco y aviso	508	4.1	4.71	270	271573	ND
+Cerco con remate	897	4.82	5.46	354	349593	ND

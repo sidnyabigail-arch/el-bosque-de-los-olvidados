@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Mora_Placa
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: "T\xFA"
+      text: "O\xED a Elio. Le dec\xEDa a Pip que se quedara junto a la luz."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: 
+      text: Acerca la placa. Esta marca coincide con el camino del este de mi mapa.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: camino
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: camino
+    lines:
+    - speaker: 
+      text: "Ll\xE9vasela a Lira. Su biblioteca est\xE1 en el \xE1rbol, al otro lado
+        del puente."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: lira_espera
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: ruta_anotada
+    lines:
+    - speaker: 
+      text: "Ya marqu\xE9 el refugio. Lleva la cinta y el recibo al solar de Pip,
+        al este de la plaza."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: entrega
+    lines:
+    - speaker: "T\xFA"
+      text: "Mira el sello y el cierre. La ficha que fijamos con Lira acompa\xF1a
+        tres sacos de harina y uno de sal."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: 
+      text: "Ese giro en el cord\xF3n\u2026 Lo vi cuando repart\xEDamos. \xBFAd\xF3nde
+        los llevaban?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: recibido
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: recibido
+    lines:
+    - speaker: "T\xFA"
+      text: "Al refugio de mantenimiento del este. Aqu\xED est\xE1 el recibo."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: 
+      text: Entonces alguien les lleva comida. Guarda el recibo. Volvamos por el
+        puente de piedra. Voy a extender mi mapa junto al solar de Pip.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: refugio_entregado
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: sin_copia
+    lines:
+    - speaker: 
+      text: "\xBFTienes la copia? El soporte necesita la placa original. La copia
+        peque\xF1a est\xE1 junto al soporte, en el cuarto de mantenimiento."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

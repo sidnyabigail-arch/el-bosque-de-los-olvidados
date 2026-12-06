@@ -1,0 +1,28 @@
+P04 OK
+OK    Invulnerable al principio de la esquiva y no en la frenada (13 de 13 y 0 de 7 fotogramas)
+OK    La esquiva recorre 1,2 m hacia la dirección pedida (1.20, 0.00)
+OK    Durante la recuperación no se encadena otra esquiva
+OK    Una pared detiene la esquiva (x = 19.10, cara del muro en 19,30)
+OK    Tras chocar se recupera el control
+OK    Ayuda junto a la raíz: «Golpea la raíz»
+OK    Un golpe resta un impacto y pulsar durante el golpe no inicia otro (salud 2, golpes 1)
+OK    A 2 m el golpe no alcanza (salud 2)
+OK    Tres golpes rompen la raíz de práctica y deja de bloquear
+OK    Los golpes que conectan paran el reloj y lo devuelven (3 paradas, timeScale 1.00)
+OK    El golpe se compromete: durante él solo avanza su tramo (0.25 m, tramo 0.25; motor tomado 18 de 18 fotogramas, velocidad máxima 0.00 m/s, golpes 1)
+OK    Golpe, revés y remate encadenados y sin cuarto golpe (pasos 0, 1, 2, después -1)
+OK    La cadena entera dura lo de la tabla (1.15 s, tabla 1.13 s)
+OK    Tras el remate se vuelve a empezar por el golpe (paso 0)
+OK    El encuentro espera a la cámara: estable a los 0.77 s, combate a los 0.77 s
+OK    Durante el encuentro el contexto es de combate
+OK    La salud se muestra durante el combate
+OK    La Corteza anuncia el golpe con la marca del suelo
+OK    Ningún golpe antes de habilitar el combate
+OK    Quedarse quieto ante el golpe anunciado cuesta un impacto (salud 2)
+OK    Recuperación larga tras el golpe (1.32 s)
+OK    Esquivar de lado al ver la marca evita el golpe (salud 2)
+OK    Al caer se vuelve al punto de control con la salud completa (reintentos 1, salud 3)
+OK    La Corteza vuelve a su sitio sin daño y el combate se desactiva
+OK    Tres golpes desarman la Corteza y terminan el encuentro (Disarmed, Completed)
+OK    Al terminar se vuelve a la exploración
+OK    Queda un mecanismo vacío y un fragmento de soporte

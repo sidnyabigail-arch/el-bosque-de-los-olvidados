@@ -1,0 +1,5 @@
+Fase	Muestras	Fotograma mediano (ms)	P95 (ms)	Llamadas de dibujo (mediana)	Triángulos medianos	GPU mediana (ms)
+Arena en reposo	990	3.9	4.2	227	267599	ND
+Preparación del Embate	489	4.01	4.27	228	267601	ND
+Carrera y frenada	663	4.12	4.49	236	270805	ND
+Grieta caliente tras la frenada	690	4.16	4.44	224	268807	ND

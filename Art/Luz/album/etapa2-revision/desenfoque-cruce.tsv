@@ -1,0 +1,9 @@
+fotograma	x	y	ancho	alto	pixeles_modificados	pixeles_maxcanal_>=4	maxima_diferencia_RGB8
+0	602	547	81	106	594	479	71
+1	602	481	81	106	1	0	1
+2	602	416	81	106	0	0	0
+3	602	351	81	106	0	0	0
+4	602	286	81	106	0	0	0
+5	602	221	81	106	6	0	1
+6	602	155	81	106	0	0	0
+7	602	90	81	106	0	0	0

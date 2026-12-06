@@ -1,0 +1,11 @@
+Sandbox · Unity 6000.5.5f1 · 1 de diciembre de 2026
+Recorrido con mando virtual, movimiento con stick y botones, desde la aparición hasta el regreso por el sello.
+
+0.18s | Cambio Fuera → Defensa | Defensa  nivel=0 cadena=0 abierto=False objetivo=Soporte del nombre cortado=False gato=(52.00, 0.07, -11.60) meta=(0.00, 0.02, -8.00) vida=3 daño=0 golpes=0 pulsos=0 esquivas=0 soportes=0 duelo=False nudos= medallónCortado= eco=ninguno
+37.57s | Cambio Defensa → Cedido | Cedido Embate nivel=3 cadena=5 abierto=False objetivo= cortado= gato=(56.14, 0.02, -5.93) meta=(56.20, 0.00, -6.02) vida=3 daño=0 golpes=5 pulsos=5 esquivas=10 soportes=3 duelo=False nudos=2 medallónCortado=False eco=ninguno
+39.87s | Cambio Cedido → Fuera | Fuera Embate nivel=3 cadena=5 abierto=False objetivo= cortado= gato=(0.00, 0.02, -8.00) meta=(56.20, 0.00, -6.02) vida=3 daño=0 golpes=5 pulsos=5 esquivas=10 soportes=0 duelo=False nudos=0 medallónCortado=False eco=ninguno
+39.87s | OK · victoria y salida con A | órdenes=21 por nivel=2/6/4/9 mejor=3 nudos=2 ecos=8 simultáneos=8 derrotas=0 camino con stick=51.6m | Fuera Embate nivel=3 cadena=5 abierto=False objetivo= cortado= gato=(0.00, 0.02, -8.00) meta=(56.20, 0.00, -6.02) vida=3 daño=0 golpes=5 pulsos=5 esquivas=10 soportes=0 duelo=False nudos=0 medallónCortado=False eco=ninguno
+
+De una segunda ejecución dedicada a la derrota y al reintento
+[18.27s / 21.12j] Caída por ataques sin mover al gato | fase=Caida presion=0 cadena=1 orden=Embate vida=0 daños=3 esquivas=5 zarpazos=0 pulsos=0 restaurados=0 nudos=0 cortado=False eco=Reposo objetivo=ninguno
+[19.67s / 22.38j] Reintento automático con salud completa y tres soportes pendientes | fase=Defensa presion=0 cadena=0 orden= vida=3 daños=3 esquivas=5 zarpazos=0 pulsos=0 restaurados=0 nudos=0 cortado=False eco=Reposo objetivo=Soporte del nombre

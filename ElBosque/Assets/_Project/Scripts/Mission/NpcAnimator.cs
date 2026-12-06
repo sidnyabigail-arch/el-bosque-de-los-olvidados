@@ -31,6 +31,7 @@ namespace ElBosque.Mission
         const string RunClip = "Correr";
         const string RunCarryClip = "CorrerCarrete";
         const string ArmsLayer = "Brazos";
+        static readonly int EsPersonaje = Shader.PropertyToID("_EsPersonaje");
         static readonly int StepRate = Animator.StringToHash("Paso");
         static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz", "Elio_Ramo" };
 
@@ -303,6 +304,15 @@ namespace ElBosque.Mission
             startRotation = transform.rotation;
             lastPosition = transform.position;
             if (animator == null) return;
+            // Los aldeanos usan el mismo sombreador pintado que el pueblo. Marca su silueta una
+            // sola vez, incluidas las piezas que más adelante pasan de la mano al suelo.
+            var propiedades = new MaterialPropertyBlock();
+            foreach (Renderer pieza in animator.GetComponentsInChildren<Renderer>(true))
+            {
+                pieza.GetPropertyBlock(propiedades);
+                propiedades.SetFloat(EsPersonaje, 1f);
+                pieza.SetPropertyBlock(propiedades);
+            }
             animator.keepAnimatorStateOnDisable = true;
             animator.applyRootMotion = false;
             // Las piezas se apuntan antes de que nadie las mueva: su hueso y su sitio en él.

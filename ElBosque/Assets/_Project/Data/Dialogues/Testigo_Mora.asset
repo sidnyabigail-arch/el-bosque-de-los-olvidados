@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Testigo_Mora
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: "Cuando sal\xED con el primer carro, vi un farol encendido al este. All\xED
+        pas\xE9 los sacos de sal al carro del refugio. Recuerdo las ruedas hundidas
+        en el barro."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: objeto
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: objeto
+    lines:
+    - speaker: 
+      text: "Yo llegu\xE9 hasta el relevo. Se\xF1ala en mi mapa d\xF3nde hice la
+        entrega; el recibo cuenta ad\xF3nde lleg\xF3 el otro carro."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: plaza_voz_mora
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: espera
+    lines:
+    - speaker: 
+      text: "Extiende la cinta y el recibo en el pa\xF1o violeta. As\xED podremos
+        comparar lo que trajo cada uno."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: gracias
+    lines:
+    - speaker: 
+      text: "Esa marca ya est\xE1 en tu cuaderno. Cuando est\xE9n las tres, volvamos
+        a la mesa de la cinta."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: despues
+    lines:
+    - speaker: 
+      text: "Puedo recordar la casa y tambi\xE9n olvidar una parte. Por eso guardamos
+        el mapa, el cierre y el recibo. La marca sigue aqu\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: despedida
+    lines:
+    - speaker: 
+      text: "La casa dej\xF3 ver su forma. La pr\xF3xima cita con Lira y Brumo es
+        en la biblioteca."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

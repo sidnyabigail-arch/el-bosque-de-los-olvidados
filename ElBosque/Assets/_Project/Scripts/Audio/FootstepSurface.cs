@@ -17,6 +17,24 @@ namespace ElBosque.Audio
     {
         static readonly List<FootstepSurface> zones = new List<FootstepSurface>();
 
+        static readonly RaycastHit[] hits = new RaycastHit[8];
+
+        internal static bool SueloBajo(Vector3 pie, Transform jugador, int mascara, out RaycastHit apoyo)
+        {
+            int cuenta = Physics.RaycastNonAlloc(pie + Vector3.up * .3f, Vector3.down, hits, 1.2f, mascara,
+                QueryTriggerInteraction.Ignore);
+            apoyo = default;
+            float distancia = float.PositiveInfinity;
+            for (int i = 0; i < cuenta; i++)
+            {
+                var golpe = hits[i];
+                if (golpe.distance >= distancia || golpe.collider.transform.IsChildOf(jugador)) continue;
+                distancia = golpe.distance;
+                apoyo = golpe;
+            }
+            return cuenta > 0 && apoyo.collider != null;
+        }
+
         [SerializeField] Surface surface = Surface.Madera;
         [Tooltip("Actúa como zona (caja) en lugar de marcar la colisión de este objeto.")]
         [SerializeField] bool zone;
@@ -26,6 +44,18 @@ namespace ElBosque.Audio
         [Tooltip("Entre zonas solapadas gana la de más prioridad.")]
         [SerializeField] int priority;
 
+        [SerializeField] bool cambiaEnAltura;
+        [SerializeField] float cotaLocal;
+        [SerializeField] Surface materialSuperior;
+        public void ConfigurarTramoSuperior(Surface superior, float desde)
+        {
+            cambiaEnAltura = true;
+            materialSuperior = superior;
+            cotaLocal = desde;
+        }
+        public Surface MaterialEn(Vector3 punto) =>
+            cambiaEnAltura && transform.InverseTransformPoint(punto).y > cotaLocal ? materialSuperior : surface;
+
         public Surface Kind => surface;
         public bool IsZone => zone;
 
@@ -33,6 +63,7 @@ namespace ElBosque.Audio
         public void Configure(Surface kind, bool asZone = false, Vector3? zoneSize = null, int zonePriority = 0, float zoneRadius = 0f)
         {
             bool wasZone = zone && isActiveAndEnabled;
+            cambiaEnAltura = false;
             surface = kind;
             zone = asZone;
             if (zoneSize.HasValue) size = zoneSize.Value;

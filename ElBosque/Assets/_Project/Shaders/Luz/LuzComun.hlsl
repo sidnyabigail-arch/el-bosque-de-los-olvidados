@@ -1,33 +1,49 @@
 #ifndef ELBOSQUE_LUZ_COMUN_INCLUDED
 #define ELBOSQUE_LUZ_COMUN_INCLUDED
 
-// Contrato de luz entre los sombreadores de superficie del juego y el sistema de luz
-// (docs/PLAN-LUZ-VIVA.md, sección 5.2). Dueño de este archivo: el frente L (sol, sombras, nubes y fases).
-// Los demás sombreadores solo lo incluyen y llaman a estas funciones; no cambian su firma.
-//
-// Regla: mientras nadie fije los globales valen 0, y con 0 todas las funciones son neutras. Una escena que
-// no use el sistema de luz se ve exactamente igual que antes de incluir este archivo.
+// x = profundidad de la sombra; y = umbral de cobertura; z = suavidad; w = escala (ciclos/m).
+float4 _ElBosqueNubes;
+float4 _ElBosqueDerivaNubes;
+float4 _ElBosqueTinteSombra;
+float4 _ElBosqueRibete;
+TEXTURE2D(_ElBosqueMapaNubes);
 
-// Sombra de las nubes sobre el sol en un punto del mundo: 1 = sol pleno, 0 = bajo la nube.
-// Se multiplica por la atenuación de sombra del sol.
 half ElBosqueSombraDeNubes(float3 positionWS)
 {
-    return 1.0h;
+    UNITY_BRANCH if (_ElBosqueNubes.x <= 0) return 1.0h;
+    float2 uv = (positionWS.xz - _ElBosqueDerivaNubes.xy) * _ElBosqueNubes.w;
+    half nube = SAMPLE_TEXTURE2D_LOD(_ElBosqueMapaNubes, sampler_LinearRepeat, uv, 0).r;
+    return 1.0h - _ElBosqueNubes.x * smoothstep(_ElBosqueNubes.y - _ElBosqueNubes.z, _ElBosqueNubes.y + _ElBosqueNubes.z, nube);
 }
 
-// Tono de sombra de un material ajustado a la fase del día (tarde, noche, amanecer).
 half3 ElBosqueTonoDeSombra(half3 tonoDelMaterial)
 {
-    return tonoDelMaterial;
+    return tonoDelMaterial * (1.0h + _ElBosqueTinteSombra.rgb);
 }
 
-// Cuánto ha mojado el clima las superficies: 0 = seco, 1 = empapado. Lo fija el frente C (clima) con
-// Shader.SetGlobalFloat; nadie más lo escribe.
 float _ElBosqueMojado;
+half ElBosqueMojado() { return saturate(_ElBosqueMojado); }
 
-half ElBosqueMojado()
+// x: brillo del entorno; y: transmisión de hojas; z: ribete de personajes.
+float4 _ElBosqueRespuestaMaterial;
+
+half ElBosqueBrillo(half3 normal, half3 vista, half3 haciaLuz, half mojado)
 {
-    return saturate(_ElBosqueMojado);
+    // La película de agua conserva el reflejo ancho y suma un centro más intenso.
+    half nh = saturate(dot(normal, SafeNormalize(vista + haciaLuz)));
+    half nh2 = nh * nh;
+    half nh4 = nh2 * nh2;
+    half ancho = nh4 * nh4;
+    half centro = ancho * ancho;
+    return saturate(dot(normal, haciaLuz)) * (0.085h * ancho + mojado * (0.10h * ancho + 0.39h * centro * centro));
+}
+
+half ElBosqueLuzDeBorde(half3 normal, half3 vista, half3 haciaLuz)
+{
+    // Solo la arista que mira a la fuente, cuando ésta se encuentra de lado o detrás del personaje.
+    half filo = 1.0h - saturate(dot(normal, vista));
+    half desdeAtras = 1.0h - smoothstep(-0.55h, 0.60h, dot(vista, haciaLuz));
+    return 0.54h * filo * filo * desdeAtras * smoothstep(-0.34h, 0.70h, dot(normal, haciaLuz));
 }
 
 #endif

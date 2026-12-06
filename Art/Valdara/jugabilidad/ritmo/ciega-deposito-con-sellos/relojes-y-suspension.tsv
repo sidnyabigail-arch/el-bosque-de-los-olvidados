@@ -1,0 +1,23 @@
+medición	hora local America/La_Paz	UTC	reloj del mando del cuadro o la acción (s)	duración o diferencia (s)	fuente y alcance
+Nueva partida	2026-12-03T22:45:22.212-04:00	2026-12-04T02:45:22.212+00:00	19.434		A efectiva en acciones.tsv.
+Última entrada física antes de la suspensión	2026-12-03T22:58:21.489-04:00	2026-12-04T02:58:21.489+00:00	798.711		Avance con A en la despedida de Pip delante del porche.
+Última respuesta del mando antes de dormir	2026-12-03T22:58:22.601-04:00	2026-12-04T02:58:22.601+00:00	799.824		Respuesta del mismo lote que pidió esperar 1000 ms.
+Último JPEG emitido antes de la suspensión	2026-12-03T22:58:28.931-04:00	2026-12-04T02:58:28.931+00:00	806.153		p-00806153.jpg. El corto conserva la opción «Omitir».
+Entrada en suspensión	2026-12-03T22:58:37.188-04:00	2026-12-04T02:58:37.188+00:00			systemd-suspend.service · Performing sleep operation. UTC en µs 1796353117188574, monotónico en µs 120343272928.
+Retorno del sistema	2026-12-04T12:43:12.712-04:00	2026-12-04T16:43:12.712+00:00			systemd-suspend.service · System returned from sleep operation. UTC en µs 1796402592712721, monotónico en µs 120348504739.
+Entre los mensajes del sistema, reloj civil				49475.524147	13 h 44 min 35,524147 s. Incluye el trabajo de entrar y salir de la suspensión.
+Entre los mensajes del sistema, reloj monotónico				5.231811	Segundos monotónicos en el arranque según el propio diario de Linux.
+Primer JPEG emitido al despertar	2026-12-04T12:43:49.260-04:00	2026-12-04T16:43:49.260+00:00	828.093		p-50326482.jpg y t-00828093.jpg son el mismo fichero por SHA256 f2f865d0da3dd92ee14bf7e047e093e9f638d9873d1968a3b0b860e665b077fb. El periódico se rotula a la hora del cuadro y el JPEG pasivo se fecha al emitirse.
+Tiempo después de despertar hasta la primera emisión				36.547	Tiempo civil desde el retorno del sistema hasta la fecha de escritura de la primera imagen del corto.
+Control jugable durante la interrupción					Durante el sueño no se emitieron imágenes ni se atendieron entradas. Las primeras imágenes al despertar aún señalan «Omitir», con la devolución del control pendiente en el corto del porche. El registro del mando no instrumenta cada fotograma dibujado ni cuánto tiempo estuvo disponible el control entre dos emisiones.
+Emisión tras despertar	2026-12-04T12:43:49.260665-04:00	2026-12-04T16:43:49.260665+00:00	828.093		JPEG periódico t-00828093.jpg; copia pasiva idéntica p-50326482.jpg. La duración mide el intervalo civil desde la anterior emisión posterior al retorno, cuando existe.
+Emisión tras despertar	2026-12-04T12:44:43.563938-04:00	2026-12-04T16:44:43.563938+00:00	908.905	54.303	JPEG periódico t-00908905.jpg; copia pasiva idéntica p-50380786.jpg. La duración mide el intervalo civil desde la anterior emisión posterior al retorno, cuando existe.
+Emisión tras despertar	2026-12-04T12:45:37.893193-04:00	2026-12-04T16:45:37.893193+00:00	963.234	54.329	JPEG periódico t-00963234.jpg; copia pasiva idéntica p-50435115.jpg. La duración mide el intervalo civil desde la anterior emisión posterior al retorno, cuando existe.
+Emisión tras despertar	2026-12-04T12:48:13.472850-04:00	2026-12-04T16:48:13.472850+00:00	1118.810	155.580	JPEG periódico t-01118810.jpg; copia pasiva idéntica p-50590695.jpg. La duración mide el intervalo civil desde la anterior emisión posterior al retorno, cuando existe.
+Emisión tras despertar	2026-12-04T12:48:40.283053-04:00	2026-12-04T16:48:40.283053+00:00	1145.623	26.810	JPEG periódico t-01145623.jpg; copia pasiva idéntica p-50617505.jpg. La duración mide el intervalo civil desde la anterior emisión posterior al retorno, cuando existe.
+Última imagen disponible de la visita	2026-12-04T12:48:40.283053-04:00	2026-12-04T16:48:40.283053+00:00	1145.623		El corto del porche conserva la opción «Omitir». El nuevo objetivo de la caja de testigos todavía no aparece.
+Play cerrado y dispositivo restituido	2026-12-04T12:56:18.350605-04:00	2026-12-04T16:56:18.350605+00:00			dispositivo-de-prueba.tsv. El registro de acciones no incluye un evento FIN ni una marca de mando equivalente.
+Desde Nueva partida hasta el último cuadro, reloj civil				50598.071	Intervalo hasta la emisión del último JPEG, incluido el tiempo suspendido.
+Desde Nueva partida hasta el último cuadro, reloj del mando				1126.189	Límite de la evidencia fotográfica; visita interrumpida durante S03.
+Desde Nueva partida hasta la restitución, reloj civil				51056.138	Incluye la suspensión y la espera posterior al último JPEG.
+Sin imagen desde el último cuadro hasta la restitución				458.068	Intervalo civil con la máquina despierta. El mando no registró una nueva entrada ni respuesta desde antes de la suspensión.

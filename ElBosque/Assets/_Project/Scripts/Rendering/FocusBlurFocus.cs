@@ -52,6 +52,8 @@ namespace ElBosque.Rendering
         {
             public int frame = -1;
             public bool initialized;
+            /// <summary>Tiempo real del último avance: si la feature estuvo parada (intensidad 0, apagada), se recupera de golpe.</summary>
+            public float time;
             public Vector3 weights;
             public bool rayValid;
             public float rayDepth = DefaultRayDepth;
@@ -80,8 +82,14 @@ namespace ElBosque.Rendering
             int now = Time.frameCount;
             bool advance = state.frame != now;
             state.frame = now;
-            // En tiempo real: el desenfoque sigue a la cámara también en pausa y en las paradas de golpe.
-            float dt = Application.isPlaying ? Time.unscaledDeltaTime : 0f;
+            // En tiempo real (sigue a la cámara también en pausa y en las paradas de golpe) y contado desde el último
+            // avance, no desde el fotograma anterior: con la feature parada un rato no queda arrastrando un perfil viejo.
+            float dt = 0f;
+            if (advance)
+            {
+                dt = Application.isPlaying && state.initialized ? Mathf.Max(0f, Time.unscaledTime - state.time) : 0f;
+                state.time = Time.unscaledTime;
+            }
 
             Matrix4x4 view = camera.worldToCameraMatrix;
             Vector3 position = camera.transform.position;

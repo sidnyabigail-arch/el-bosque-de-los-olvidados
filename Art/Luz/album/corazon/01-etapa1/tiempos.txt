@@ -1,0 +1,14 @@
+Álbum «01-etapa1» · corazon (CorazonBlanco.unity) · 2026-11-29 09:00
+Play dentro del Editor (Unity 6000.5.5f1, OpenGLCore). Ventana Game pedida 1920×1080, sin VSync.
+Resolución real de las tomas: 1920x1080 
+Código: commit aa558f1d, 184 archivos con cambios sin commit.
+Efectos de la etapa 1 (reflejos, vida, clima): encendidos en alto (--con-efectos).
+Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, 150 fotogramas por toma, sin los
+fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats.
+
+punto         fase   modo  mediana_ms  p95_ms  max_ms  validos  desc.  llamadas  triangulos  setpass  resolucion  nota
+plaza_arco    unica  iso   6.83        9.09    18.26   150      0      2788      1214186     101      1920x1080   -
+antepatio     unica  iso   6.43        6.98    7.15    150      0      2368      1174491     125      1920x1080   -
+arena         unica  iso   6.17        7.45    10.27   150      0      2081      1370857     114      1920x1080   -
+campanario    unica  iso   6.83        7.25    8.49    150      0      3479      1609239     136      1920x1080   -
+refugio_este  unica  iso   6.32        7.01    7.94    150      2      2634      1515457     117      1920x1080   -

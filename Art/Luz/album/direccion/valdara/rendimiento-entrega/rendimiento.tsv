@@ -1,0 +1,15 @@
+punto	modo	variante	mediana_ms	p95_ms	juego	escena	espejo	otras	N	volumenV	volumenD
+puente_piedra	ISO	alta	6.735	9.488	150	0	24	0	150	1.00	1.00
+puente_piedra	ISO	sinR	6.316	8.071	150	0	0	0	150	1.00	1.00
+puente_piedra	ISO	pantalla	6.387	8.595	150	0	0	0	150	1.00	1.00
+puente_piedra	ISO	sinV	6.114	7.974	150	0	21	0	150	1.00	1.00
+puente_piedra	ISO	sinD	6.276	8.552	150	0	22	0	150	1.00	1.00
+puente_piedra	ISO	sinL	6.124	8.154	150	0	22	0	150	1.00	1.00
+puente_piedra	ISO	alta-repite	6.330	8.656	150	0	23	0	150	1.00	1.00
+puente_llegada	TER	alta	14.398	16.700	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	sinR	13.297	15.489	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	pantalla	13.291	14.817	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	sinV	13.246	14.341	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	sinD	13.434	15.472	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	sinL	12.883	14.581	150	0	0	0	150	1.00	1.00
+puente_llegada	TER	alta-repite	13.953	69.885	150	0	0	0	150	1.00	1.00

@@ -24,7 +24,8 @@ namespace ElBosque.EditorTools
         {
             Transform sector = Group("Sector de Pip", world);
             sector.localPosition = PipHouse;
-            BuildNight(world, house, sector, cat, director);
+            var night = BuildNight(world, house, sector, cat, director);
+            BuildSandboxRetreat(world, cat.transform, night, sector);
         }
 
         /// <summary>
@@ -51,7 +52,46 @@ namespace ElBosque.EditorTools
             InspectionPoint lockPoint = BuildDoorAndLock(houseVisual, director);
             BuildLantern(present);
             BuildPorchZone(present);
+            Transform pipWake = Point(house, "Pip pide ayuda", house.TransformPoint(new Vector3(0f, 0f, -2.55f)), 0f);
             GameObject pip = BuildPip(sector, systems.GetComponent<DialogueRunner>());
+            var pipWalk = pip.AddComponent<ScriptedWalk>();
+            SetRef(pipWalk, "input", input);
+            SetRef(pipWalk, "runner", systems.GetComponent<DialogueRunner>());
+            SetRef(pipWalk, "animator", pip.GetComponent<NpcAnimator>());
+            SetString(pipWalk, "guideKey", "pip_urgente");
+            SetFloat(pipWalk, "guideRadius", 3.5f);
+            SetFloat(pipWalk, "guideWait", 14f);
+            SetFloat(pipWalk, "callSeconds", 1.2f);
+            Set(pipWalk, "legs", legs =>
+            {
+                legs.arraySize = 1;
+                SerializedProperty leg = legs.GetArrayElementAtIndex(0);
+                leg.FindPropertyRelative("when").arraySize = 1;
+                leg.FindPropertyRelative("when").GetArrayElementAtIndex(0).stringValue = "pip_llamada_atendida";
+                leg.FindPropertyRelative("waitForControl").boolValue = true;
+                leg.FindPropertyRelative("speed").floatValue = 1.8f;
+                leg.FindPropertyRelative("endYaw").floatValue = 180f;
+                leg.FindPropertyRelative("arrivedFlag").stringValue = "pip_en_puerta";
+                int[] stops = { 1, 3, 5, 7 };
+                SerializedProperty waitAt = leg.FindPropertyRelative("waitAt");
+                waitAt.arraySize = stops.Length;
+                for (int i = 0; i < stops.Length; i++) waitAt.GetArrayElementAtIndex(i).intValue = stops[i];
+                Vector3[] route =
+                {
+                    pipWake.position,
+                    new Vector3(-25f, 0f, 1.3f),
+                    new Vector3(-22.5f, 0f, 2.4f),
+                    new Vector3(-17.5f, 0f, 3f),
+                    new Vector3(-13.5f, 0f, 2.4f),
+                    new Vector3(-9.6f, 0f, .6f),
+                    new Vector3(-6f, 0f, -.9f),
+                    new Vector3(4f, 0f, -2.5f),
+                    sector.TransformPoint(new Vector3(0f, 0f, -2.55f))
+                };
+                SerializedProperty points = leg.FindPropertyRelative("points");
+                points.arraySize = route.Length;
+                for (int i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector3Value = route[i];
+            });
             GameObject roots = BuildIsolatingRoots(sector);
             BuildExplanade(explanade, director);
             explanade.gameObject.SetActive(false);
@@ -96,6 +136,7 @@ namespace ElBosque.EditorTools
             SetRef(night, "safePoint", safe);
             SetRef(night, "houseFocus", focus);
             SetRef(night, "wakePoint", wake);
+            SetRef(night, "pipWakePoint", pipWake);
 
             Transform bed = house.Find("Cama");
             var rest = bed.gameObject.AddComponent<RestPoint>();
@@ -221,7 +262,7 @@ namespace ElBosque.EditorTools
             point.localPosition = new Vector3(0f, 0.45f, 0f);
             var talker = pip.gameObject.AddComponent<Talker>();
             SetString(talker, "displayName", "Pip");
-            SetRef(talker, "dialogue", SimpleDialogue("Pip_Puerta", Line("", "¡Papá, abre!")));
+            SetRef(talker, "dialogue", Dialogue("Pip_PideAyuda", Node("inicio", setFlag: "pip_llamada_atendida", lines: new[] { Line("", "¡Mi casa no me abre y papá no contesta! ¡Ven, por favor!"), Line("", "¡Papá, abre!") })));
             SetRef(talker, "runner", runner);
             SetRef(talker, "point", point);
             NpcAnimator animation = AnimateNpc(pip, "Pip", runner);
@@ -273,6 +314,7 @@ namespace ElBosque.EditorTools
             Transform mark = Group("Marca del mapa", explanade);
             mark.localPosition = new Vector3(0f, 0f, -0.4f);
             GameObject plate = WitnessStone(mark);
+            GrabarMarcaDelSolar(plate.transform);
             Transform actor = Group("Punto del gato", mark);
             actor.localPosition = new Vector3(0f, 0f, -0.65f);
             var inspection = mark.gameObject.AddComponent<InspectionPoint>();
@@ -280,16 +322,76 @@ namespace ElBosque.EditorTools
             SetString(inspection, "requiredFlag", "amanecer");
             SetString(inspection, "label", "marca");
             SetString(inspection, "title", "Marca del mapa");
-            SetString(inspection, "body", "La marca que Mora hizo en su mapa junto a la plaza no coincide con el terreno: indica una conexión hacia el norte, hacia el molino.");
+            SetString(inspection, "body", TextoGrabadoDelSolar);
             SetRef(inspection, "director", director);
             SetRef(inspection, "actorPoint", actor);
             SetRef(inspection, "subject", plate.transform);
             SetRef(inspection, "point", plate.transform);
             SetFloat(inspection, "lean", 0.15f);
             SetRef(inspection, "evidence", Evidence("MarcaMapa", "marca_mapa_mora", "Marca protegida del mapa de Mora",
-                "Una marca junto a la plaza que el mapa conserva aunque Mora no recuerda haberla hecho. Señala hacia el molino.",
+                "La casa y el ramal del molino aparecen en la losa y en el mapa. Mora reconoce su trazo, aunque ya no recuerda la casa.",
                 Provenance.ProtectedAnchor));
             SetString(inspection, "evidenceWhere", "Explanada de la casa de Pip");
+        }
+
+        public static void ApplyGrabadoDelSolar()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Valdara en edición.");
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var inspection in root.GetComponentsInChildren<InspectionPoint>(true))
+                    if (inspection.PersistentId == "valdara.marca_explanada")
+                    {
+                        GrabarMarcaDelSolar(inspection.transform.Find("Placa"));
+                        SetString(inspection, "body", TextoGrabadoDelSolar);
+                        EditorUtility.SetDirty(inspection);
+                        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+                        return;
+                    }
+            throw new System.InvalidOperationException("Falta la placa del solar de Pip.");
+        }
+
+        const string TextoGrabadoDelSolar = "Una casa grabada, justo donde ahora hay tierra. El trazo llega hasta una rueda de agua. Mora tiene su mapa abierto en la plaza.";
+
+        static void GrabarMarcaDelSolar(Transform plate)
+        {
+            const string nombre = "Grabado de la casa y el molino";
+            Transform anterior = plate.parent.Find(nombre);
+            if (anterior) Object.DestroyImmediate(anterior.gameObject);
+            Transform grabado = Group(nombre, plate.parent);
+            grabado.localRotation = plate.localRotation;
+            grabado.localPosition = plate.localPosition + plate.localRotation * Vector3.back * .0065f;
+            Material tinta = Mat("Grabado en pizarra", new Color(.18f, .115f, .085f));
+
+            // Frente de la losa, en metros. El techo, la bifurcación y la rueda caben en una sola mirada.
+            void Trazar(string motivo, float grosor, params Vector2[] puntos)
+            {
+                for (int n = 1; n < puntos.Length; n++)
+                {
+                    Vector2 tramo = puntos[n] - puntos[n-1];
+                    var linea = Part(PrimitiveType.Cube, motivo, grabado, (puntos[n]+puntos[n-1]) * .5f,
+                        new Vector3(tramo.magnitude + grosor * .35f, grosor, .0015f), tinta,
+                        Quaternion.Euler(0, 0, Mathf.Atan2(tramo.y, tramo.x) * Mathf.Rad2Deg));
+                    linea.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
+            }
+
+            Trazar("Tejado", .006f, new(-.106f,.018f), new(-.066f,.057f), new(-.024f,.019f));
+            Trazar("Casa", .005f, new(-.096f,.026f), new(-.096f,-.02f), new(-.038f,-.02f), new(-.038f,.028f));
+            Trazar("Puerta", .004f, new(-.076f,-.02f), new(-.076f,.005f), new(-.060f,.005f), new(-.060f,-.02f));
+            Trazar("Camino de la plaza", .004f, new(-.067f,-.023f), new(-.050f,-.045f), new(-.009f,-.047f), new(.015f,-.060f));
+            Trazar("Derivación hacia el molino", .005f, new(-.010f,-.046f), new(.012f,-.023f), new(.026f,.005f), new(.043f,.012f));
+            Vector2 eje = new(.074f,.019f);
+            Vector2[] rueda = new Vector2[9];
+            for (int i = 0; i < 8; i++)
+            {
+                float angulo = i * Mathf.PI / 4;
+                rueda[i] = eje + .029f * new Vector2(Mathf.Cos(angulo), Mathf.Sin(angulo));
+                if (i % 2 == 0) Trazar("Radio de la rueda", .0035f, eje, rueda[i]);
+            }
+            rueda[8] = rueda[0];
+            Trazar("Rueda de agua", .005f, rueda);
         }
 
         static EncounterController BuildNightEncounter(Transform world, Transform sector, GameObject cat, CameraDirector director, params Corteza[] cortezas)

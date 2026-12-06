@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Uso: album.sh <etiqueta> [--region valdara] [--fases tarde,noche,amanecer] [--puntos a,b,c] [--tam 1920x1080]
+#                [--sin-efectos | --con-efectos]
 #
 # Álbum de capturas del plan «Luz viva» (contrato 3): todas las comparaciones antes/después y todas las revisiones usan
 # los mismos puntos de vista (tools/luz/puntos/<región>.tsv) y las mismas fases.
@@ -11,6 +12,8 @@
 #   - Solo Valdara tiene fases (tarde, noche, amanecer). En las demás regiones se captura la luz que tienen: fase «unica».
 #   - Si no cabe en una toma de Play (menos de 5 min), lo parte en varias y suelta el cerrojo entre ellas.
 #   - Volver a lanzarlo con la misma etiqueta rehace las tomas pedidas y conserva las demás.
+#   - --sin-efectos apaga en Play los reflejos, la vida y el clima de la etapa 1 (ReflectionSurface.Quality = Off,
+#     VidaAmbiental.Activada = false, ClimaRegional.Activo = false); --con-efectos los pone en alto. Al salir, como estaban.
 # Reglas del Editor compartido, partidas y preferencias: lib.sh. Nunca guarda escenas.
 #
 # Ejemplos:
@@ -29,6 +32,8 @@ while [ $# -gt 0 ]; do
     --fases) fases=$2; shift 2 ;;
     --puntos) puntos=$2; shift 2 ;;
     --tam) LUZ_W=${2%x*}; LUZ_H=${2#*x}; shift 2 ;;
+    --sin-efectos) LUZ_EFECTOS=off; shift ;;
+    --con-efectos) LUZ_EFECTOS=on; shift ;;
     *) echo "No entiendo «$1»"; exit 2 ;;
   esac
 done
@@ -52,7 +57,7 @@ while IFS='|' read -r n x z g a m; do
 done < <(puntos_region "$region" "$puntos")
 total=$(wc -l < "$pend")
 [ "$total" -gt 0 ] || { echo "No hay tomas que hacer"; exit 2; }
-echo "Álbum «$etiqueta» de $region ($(escena_region "$region")): $total tomas, fases $fases, ventana ${LUZ_W}×${LUZ_H}"
+echo "Álbum «$etiqueta» de $region ($(escena_region "$region")): $total tomas, fases $fases, ventana ${LUZ_W}×${LUZ_H}, efectos ${LUZ_EFECTOS:-como estén}"
 
 : > "$TRAB/hechas.tsv"
 ronda=0; fallos=0; esperas=0
@@ -108,6 +113,7 @@ resoluciones=$(awk -F'\t' 'NR > 1 { print $13 }' "$tsv" | sort -u | tr '\n' ' ')
   echo "Resolución real de las tomas: ${resoluciones:-?}"
   [ "$(echo $resoluciones)" = "${LUZ_W}x${LUZ_H}" ] || echo "ATENCIÓN: alguna toma NO se midió a ${LUZ_W}×${LUZ_H} (columna resolucion)."
   echo "Código: commit $commit, $sucio archivos con cambios sin commit."
+  case "$LUZ_EFECTOS" in off) echo "Efectos de la etapa 1 (reflejos, vida, clima): APAGADOS (--sin-efectos)." ;; on) echo "Efectos de la etapa 1 (reflejos, vida, clima): encendidos en alto (--con-efectos)." ;; *) echo "Efectos de la etapa 1: como estuvieran en el Editor." ;; esac
   echo "Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, $LUZ_MUESTRAS fotogramas por toma, sin los"
   echo "fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats."
   echo

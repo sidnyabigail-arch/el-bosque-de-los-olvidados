@@ -1,0 +1,41 @@
+prueba	variante	medida	valor	unidad
+farol-cerca	antes	luminancia media enfocada	178.387	código sRGB 0–255
+farol-cerca	antes	luminancia media desenfocada	188.761	código sRGB 0–255
+farol-cerca	antes	aumento máximo sobre el foco	10.373	código sRGB 0–255
+farol-cerca	antes	área luminosa enfocada	733	píxeles con luma >200
+farol-cerca	antes	área luminosa máxima	1031	píxeles con luma >200
+farol-cerca	ahora	luminancia media enfocada	178.387	código sRGB 0–255
+farol-cerca	ahora	luminancia media desenfocada	178.191	código sRGB 0–255
+farol-cerca	ahora	aumento máximo sobre el foco	0.000	código sRGB 0–255
+farol-cerca	ahora	área luminosa enfocada	733	píxeles con luma >200
+farol-cerca	ahora	área luminosa máxima	733	píxeles con luma >200
+farol-lejos	antes	luminancia media enfocada	180.517	código sRGB 0–255
+farol-lejos	antes	luminancia media desenfocada	191.885	código sRGB 0–255
+farol-lejos	antes	aumento máximo sobre el foco	11.367	código sRGB 0–255
+farol-lejos	antes	área luminosa enfocada	810	píxeles con luma >200
+farol-lejos	antes	área luminosa máxima	923	píxeles con luma >200
+farol-lejos	ahora	luminancia media enfocada	180.517	código sRGB 0–255
+farol-lejos	ahora	luminancia media desenfocada	180.026	código sRGB 0–255
+farol-lejos	ahora	aumento máximo sobre el foco	0.447	código sRGB 0–255
+farol-lejos	ahora	área luminosa enfocada	810	píxeles con luma >200
+farol-lejos	ahora	área luminosa máxima	810	píxeles con luma >200
+mojado-cerca	antes	luminancia media enfocada	148.879	código sRGB 0–255
+mojado-cerca	antes	luminancia media desenfocada	150.040	código sRGB 0–255
+mojado-cerca	antes	aumento máximo sobre el foco	1.161	código sRGB 0–255
+mojado-cerca	ahora	luminancia media enfocada	148.879	código sRGB 0–255
+mojado-cerca	ahora	luminancia media desenfocada	149.447	código sRGB 0–255
+mojado-cerca	ahora	aumento máximo sobre el foco	0.569	código sRGB 0–255
+mojado-lejos	antes	luminancia media enfocada	148.883	código sRGB 0–255
+mojado-lejos	antes	luminancia media desenfocada	150.069	código sRGB 0–255
+mojado-lejos	antes	aumento máximo sobre el foco	1.186	código sRGB 0–255
+mojado-lejos	ahora	luminancia media enfocada	148.883	código sRGB 0–255
+mojado-lejos	ahora	luminancia media desenfocada	149.410	código sRGB 0–255
+mojado-lejos	ahora	aumento máximo sobre el foco	0.531	código sRGB 0–255
+paso entre dos faroles	antes	mínimo potencia_A	9.0	intensidad Unity
+paso entre dos faroles	antes	máximo potencia_A	11.97	intensidad Unity
+paso entre dos faroles	antes	mínimo potencia_B	9.0	intensidad Unity
+paso entre dos faroles	antes	máximo potencia_B	11.97	intensidad Unity
+paso entre dos faroles	ahora	mínimo potencia_A	9.0	intensidad Unity
+paso entre dos faroles	ahora	máximo potencia_A	9.0	intensidad Unity
+paso entre dos faroles	ahora	mínimo potencia_B	9.0	intensidad Unity
+paso entre dos faroles	ahora	máximo potencia_B	9.0	intensidad Unity

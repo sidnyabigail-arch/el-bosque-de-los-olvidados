@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c24778c05e16bbcac44a04ae08abbe, type: 3}
+  m_Name: FamiliaDeLaFuente
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
+  id: jardin_registro_familia
+  title: El registro de la familia
+  description: "Dos pliegos bajo el sello de las tres gotas documentan la muerte
+    en el accidente y la primera proyecci\xF3n al atardecer siguiente."
+  provenance: 2

@@ -2,7 +2,7 @@
 #define ELBOSQUE_REFLEJO_COMUN
 #include "LuzComun.hlsl"
 
-// x = intensidad regional, y = movimiento permitido, z = pasos de pantalla (0 en baja).
+// x = intensidad regional, y = movimiento permitido, z = pasos de pantalla (0 en baja), w = segundos de simulación del agua.
 float4 _ElBosqueReflejos;
 
 float2 ReflejoOndas(float2 p, float t)
@@ -30,11 +30,11 @@ float2 ReflejoAnillos(float2 p, float tiempo)
 half3 ReflejoBrillo(half3 color, float3 mundo, float3 normal, Light luz, float fuerza)
 {
     if (_ElBosqueReflejos.x <= 0 || fuerza <= 0) return color;
-    float2 ondas = ReflejoOndas(mundo.xz, _Time.y * _ElBosqueReflejos.y);
+    float2 ondas = ReflejoOndas(mundo.xz, _ElBosqueReflejos.w);
     float mojado = ElBosqueMojado();
     float2 lluvia = 0;
     if (mojado > .001)
-        lluvia = mojado * ReflejoAnillos(mundo.xz * 2.1, _Time.y * _ElBosqueReflejos.y);
+        lluvia = mojado * ReflejoAnillos(mundo.xz * 2.1, _ElBosqueReflejos.w);
     float3 n = normalize(normal + float3(ondas.x * .09 + lluvia.x * .22, 0, ondas.y * .13 + lluvia.y * .22));
     float3 v = GetWorldSpaceNormalizeViewDir(mundo);
     float destello = pow(saturate(dot(reflect(-v, n), luz.direction)), 58);

@@ -57,6 +57,13 @@ namespace ElBosque.Combat
         /// <summary>Deja la salud a cero sin avisos (estado restaurado de una partida).</summary>
         public void SetEmpty() => current = 0;
 
+        /// <summary>Recupera el estado que tenía el gato al entrar en un ensayo aislado.</summary>
+        public void Restore(int hits, float remainingProtection)
+        {
+            current = Mathf.Clamp(hits, 0, maxHits);
+            protectedUntil = Time.time + Mathf.Max(0f, remainingProtection);
+        }
+
         public void Restore()
         {
             current = maxHits;

@@ -1,5 +1,19 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2588735639886935331
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67328524e17a2bcd28dbaa0f62bf9aac, type: 3}
+  m_Name: "Luz volum\xE9trica"
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.VolumetricLightFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: e7f570b599e6b31bab21818ee55fcef6, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,7 +41,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 5462340655172248152}
-  m_RendererFeatureMap: ad6b866f10d7b46c5862b799e221ce4b
+  - {fileID: -2588735639886935331}
+  m_RendererFeatureMap: ad6b866f10d7b46c5862b799e221ce4bdd4a25b7a6f612dc
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

@@ -32,9 +32,16 @@ namespace ElBosque.DevTools
         EncounterController encounter;
         TimeOfDay time;
 
-        protected override string Title => "P06";
+        static string chosenSite;
 
-        public static void Run() => Launch<P06SelfTest>();
+        protected override string Title => $"P06 ({chosenSite})";
+
+        public static void Run(string site = "atajo")
+        {
+            if (site != "atajo" && site != "deposito") throw new System.ArgumentException(nameof(site));
+            chosenSite = site;
+            Launch<P06SelfTest>();
+        }
 
         protected override IEnumerator Checks()
         {
@@ -71,8 +78,8 @@ namespace ElBosque.DevTools
             WitnessBox box = FindAnyObjectByType<WitnessBox>();
             Inventory.Add(GameObject.Find("Cinta violeta").GetComponent<Pickup>().Item, 1);
             box.Interact(Interactor);
-            AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == "sandbox.ancla_atajo"));
-            Expect(GameState.HasFlag("prueba_cinta_preservada") && AnchorNetwork.HasChoice, "Tarde preparada: cinta registrada y atajo elegido");
+            AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == "sandbox.ancla_" + chosenSite));
+            Expect(GameState.HasFlag("prueba_cinta_preservada") && AnchorNetwork.HasChoice, $"Tarde preparada: cinta registrada y {chosenSite} elegido");
         }
 
         IEnumerator CheckSleep()
@@ -152,7 +159,7 @@ namespace ElBosque.DevTools
                 "Tras cargar: noche, cerradura ya leída y combate pendiente");
             Expect(GameState.HasFlag("prueba_cinta_preservada") && Notebook.Entries.Any(e => e.Evidence.Id == "cinta_pip" && e.Evidence.Provenance == Provenance.WitnessBox),
                 "Tras cargar: la cinta sigue registrada en el cuaderno con su procedencia");
-            Expect(AnchorNetwork.Chosen != null && AnchorNetwork.Chosen.PersistentId == "sandbox.ancla_atajo", "Tras cargar: el arraigo elegido se conserva");
+            Expect(AnchorNetwork.Chosen != null && AnchorNetwork.Chosen.PersistentId == "sandbox.ancla_" + chosenSite, "Tras cargar: el arraigo elegido se conserva");
         }
 
         IEnumerator CheckDisplacementSkip()
@@ -183,8 +190,31 @@ namespace ElBosque.DevTools
 
         IEnumerator CheckDawnAndLoad()
         {
-            yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
-            yield return Press(GamepadButton.South);
+            if (chosenSite == "deposito")
+            {
+                // El estado y la escena reproducen la partida anterior al cambio. Solo difería el texto del cuaderno.
+                Notebook.SetObjective("Vuelve a la cabaña y descansa hasta el amanecer.");
+                saves.RequestSave("Tras la desaparición");
+                yield return WaitFor(() => !saves.SavePending, 3f);
+            }
+            Expect(saves.Load(), "Se carga la partida guardada tras el pliegue");
+            yield return Frames(5);
+            Bind();
+            Expect(NightSequence.Current == NightSequence.Step.Displaced && Notebook.Objective == NightSequence.RetreatObjective,
+                "La partida cargada sigue en la retirada hacia la plaza");
+            if (chosenSite == "atajo")
+            {
+                Teleport(GameObject.Find(NightSequence.RetreatPointName).transform.position, 180f);
+                yield return WaitFor(() => Cinematics.Playing, 4f);
+                yield return Wait(.65f);
+                yield return Press(GamepadButton.South);
+                yield return WaitFor(() => !Cinematics.Playing, 5f);
+            }
+            else
+            {
+                yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
+                yield return Press(GamepadButton.South);
+            }
             yield return Frames(3);
             Expect(NightSequence.Current == NightSequence.Step.Dawn && AnchorNetwork.DawnResolved && time.Current == TimeOfDay.Phase.Dawn
                 && Notebook.Objective.Contains("prueba de dónde está la casa"), "Al amanecer se aplica el arraigo y el objetivo es buscar la casa");
@@ -200,7 +230,7 @@ namespace ElBosque.DevTools
             yield return Frames(3);
             SectorVariant sector = GameObject.Find("Sector de Pip").GetComponent<SectorVariant>();
             SectorVariant deposit = GameObject.Find("Depósito").GetComponent<SectorVariant>();
-            Expect(NightSequence.Current == NightSequence.Step.Dawn && sector.IsAffected && deposit.IsAffected && time.Current == TimeOfDay.Phase.Dawn,
+            Expect(NightSequence.Current == NightSequence.Step.Dawn && sector.IsAffected && deposit.IsAffected == (chosenSite == "atajo") && time.Current == TimeOfDay.Phase.Dawn,
                 "Tras cargar el amanecer: explanada, consecuencia del arraigo y luz del amanecer");
         }
 

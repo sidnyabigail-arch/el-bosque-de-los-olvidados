@@ -4,6 +4,7 @@ using ElBosque.Combat;
 using ElBosque.Interaction;
 using ElBosque.Player;
 using ElBosque.Resonance;
+using ElBosque.Weather;
 using UnityEngine;
 
 namespace ElBosque.Audio
@@ -34,9 +35,9 @@ namespace ElBosque.Audio
     ///    (piedra se mira antes: «puente de piedra» es piedra);
     /// 4. tierra (también la hierba).
     /// </summary>
+    [RequireComponent(typeof(CatMotionFx))]
     public class CatSounds : MonoBehaviour
     {
-        static readonly int LocomotionState = Animator.StringToHash("Locomoción");
         static readonly string[] StoneWords = { "piedra", "losa", "plaza", "adoqu", "empedr", "calzada", "roca", "stone", "bordill", "sillar", "muro", "pavimento", "baldosa", "mosaico", "cantera", "grava", "guijarr", "marmol" };
         static readonly string[] WoodWords = { "madera", "tabl", "puente", "pasarela", "muelle", "plataforma", "embarcadero", "tarima", "caja", "wood", "plank", "deck", "viga" };
 
@@ -53,30 +54,29 @@ namespace ElBosque.Audio
         [SerializeField] LayerMask groundMask = ~0;
 
         CatMotor motor;
-        CharacterController controller;
         CatCombat combat;
         Health health;
         Interactor interactor;
-        Animator animator;
 
-        readonly RaycastHit[] hits = new RaycastHit[8];
-        readonly Dictionary<(Collider, int), Surface> surfaceCache = new Dictionary<(Collider, int), Surface>();
-        int halfCycle = int.MinValue;
-        float travelled;
+        readonly Dictionary<(Collider, int), (Surface material, FootstepSurface marca)> surfaceCache = new();
         bool wasBusy;
         bool wasDodging;
         RailPushable pushed;
         float pushedTravel;
         bool pushedAtEnd;
 
+        internal float FaseDeApoyo => contactPhase;
+        internal float VelocidadMinima => minSpeed;
+        internal int MascaraSuelo => groundMask;
+        internal float Zancada(float velocidad) =>
+            Mathf.Lerp(walkStride, runStride, Mathf.InverseLerp(walkSpeed, runSpeed, velocidad));
+
         void Awake()
         {
             motor = GetComponent<CatMotor>();
-            controller = GetComponent<CharacterController>();
             combat = GetComponent<CatCombat>();
             health = GetComponent<Health>();
             interactor = GetComponent<Interactor>();
-            animator = GetComponentInChildren<Animator>();
         }
 
         void OnEnable()
@@ -98,36 +98,6 @@ namespace ElBosque.Audio
             if (motor == null) return;
             UpdateActions();
             UpdatePush();
-            if (motor.IsBusy)
-            {
-                Rest();
-                return;
-            }
-            float speed = motor.PlanarVelocity.magnitude;
-            bool grounded = controller == null || controller.isGrounded;
-            if (speed < minSpeed || !grounded)
-            {
-                Rest();
-                return;
-            }
-
-            if (FollowAnimation(out bool contact))
-            {
-                travelled = 0f;
-                if (contact) Step(speed);
-                return;
-            }
-            travelled += speed * Time.deltaTime;
-            float stride = Mathf.Lerp(walkStride, runStride, Mathf.InverseLerp(walkSpeed, runSpeed, speed));
-            if (travelled < stride) return;
-            travelled -= stride;
-            Step(speed);
-        }
-
-        void Rest()
-        {
-            halfCycle = int.MinValue;
-            travelled = 0f;
         }
 
         /// <summary>Esquiva, paso contextual y pulsar sobre algo bloqueado, por los cambios de estado.</summary>
@@ -144,9 +114,16 @@ namespace ElBosque.Audio
             else if (!busy && wasBusy)
             {
                 // Llega al borde: dos apoyos seguidos, el segundo más suave.
-                string key = StepKey(DetectSurface());
-                GameAudio.PlayAt(key, transform.position, 0f, walkVolume);
-                GameAudio.PlayAt(key, transform.position, 0.09f, walkVolume * 0.7f);
+                var punto = transform.position;
+                bool toca = FootstepSurface.SueloBajo(punto, transform, groundMask, out var golpe) && golpe.distance <= .64f;
+                Surface suelo = SuperficieEn(punto, toca ? golpe : default);
+                var clima = ClimaRegional.EnEscena(gameObject.scene);
+                bool charco = false;
+                float cantidad = toca && clima ? clima.CapaEn(golpe, out charco) : 0f;
+                if (toca) punto = golpe.point;
+                if (cantidad > .025f) clima.Pisar(golpe, transform.forward, walkSpeed, cantidad, charco);
+                MezclarPaso(suelo, punto, clima, cantidad, charco, walkVolume, 0f);
+                MezclarPaso(suelo, punto, clima, cantidad, charco, walkVolume * .7f, .09f);
             }
             wasBusy = busy;
 
@@ -186,7 +163,16 @@ namespace ElBosque.Audio
                 case Lever _: GameAudio.PlayAt(SoundKeys.Lever, at); break;
                 case Pickup _: GameAudio.PlayAt(SoundKeys.Pickup, at); break;
                 case RepairSpot spot: GameAudio.PlayAt(spot.Prompt.StartsWith("Reparar") ? SoundKeys.Repair : SoundKeys.Place, at); break;
-                case SymbolDial _: GameAudio.PlayAt(SoundKeys.DialClick, at); break;
+                case SymbolDial dial:
+                    string sound = dial.Current switch
+                    {
+                        "gota" => SoundKeys.DialWater,
+                        "rueda" => SoundKeys.DialWheel,
+                        "casa" => SoundKeys.DialHouse,
+                        _ => SoundKeys.DialClick
+                    };
+                    GameAudio.PlayAt(sound, at);
+                    break;
                 case WitnessBox _:
                     // La caja reconoce la prueba: la campanilla y la respuesta de la red, como una conexión válida.
                     GameAudio.PlayAt(SoundKeys.BellRing, at);
@@ -195,34 +181,22 @@ namespace ElBosque.Audio
             }
         }
 
-        /// <summary>True si los pasos siguen al Animator; <paramref name="contact"/>, si en este fotograma apoya un pie.</summary>
-        bool FollowAnimation(out bool contact)
+        // El pie que toca el suelo, la onda y la voz comparten el contacto de CatMotionFx.
+        internal void Step(Surface superficie, Vector3 pie, float velocidad, ClimaRegional clima, float cantidad, bool charco)
         {
-            contact = false;
-            if (animator == null || animator.runtimeAnimatorController == null || !animator.gameObject.activeInHierarchy) return false;
-            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-            if (state.shortNameHash != LocomotionState)
-            {
-                halfCycle = int.MinValue;
-                return false;
-            }
-            int half = Mathf.FloorToInt((state.normalizedTime - contactPhase) * 2f);
-            // Al empezar a andar (o si el estado vuelve a empezar) solo se sincroniza: el primer apoyo llega solo.
-            if (halfCycle == int.MinValue || half < halfCycle)
-            {
-                halfCycle = half;
-                return true;
-            }
-            if (half == halfCycle) return true;
-            halfCycle = half;
-            contact = true;
-            return true;
+            float t = Mathf.InverseLerp(walkSpeed, runSpeed, velocidad);
+            MezclarPaso(superficie, pie, clima, cantidad, charco, Mathf.Lerp(walkVolume, runVolume, t), 0f);
         }
 
-        void Step(float speed)
+        static void MezclarPaso(Surface suelo, Vector3 pie, ClimaRegional clima, float cantidad, bool charco,
+            float volumen, float retraso)
         {
-            float t = Mathf.InverseLerp(walkSpeed, runSpeed, speed);
-            GameAudio.PlayAt(StepKey(DetectSurface()), transform.position, 0f, Mathf.Lerp(walkVolume, runVolume, t));
+            float mojado = clima ? clima.MezclaDePisada(cantidad, charco) : 0f;
+            float seco = 1f - mojado;
+            // Compensa la pérdida de sonoridad al mezclar dos grabaciones independientes a media acumulación.
+            float ganancia = Mathf.Min(1.25f, 1f / Mathf.Sqrt(seco * seco + mojado * mojado));
+            if (seco > .01f) GameAudio.PlayAt(StepKey(suelo), pie, retraso, volumen * seco * ganancia);
+            if (mojado > .01f) GameAudio.PlayAt(clima.SonidoPisada, pie, retraso, volumen * mojado * ganancia);
         }
 
         static string StepKey(Surface surface) =>
@@ -234,46 +208,37 @@ namespace ElBosque.Audio
         public Surface DetectSurface()
         {
             Vector3 feet = transform.position;
-            if (FootstepSurface.TryZone(feet + Vector3.up * 0.05f, out Surface zoned)) return zoned;
+            FootstepSurface.SueloBajo(feet, transform, groundMask, out var golpe);
+            return SuperficieEn(feet, golpe);
+        }
 
-            int count = Physics.RaycastNonAlloc(feet + Vector3.up * 0.3f, Vector3.down, hits, 1.2f, groundMask, QueryTriggerInteraction.Ignore);
-            int best = -1;
-            for (int i = 0; i < count; i++)
-            {
-                if (hits[i].collider.transform.IsChildOf(transform)) continue;
-                if (best < 0 || hits[i].distance < hits[best].distance) best = i;
-            }
-            return best < 0 ? Surface.Tierra : Classify(hits[best]);
+        internal Surface SuperficieEn(Vector3 pie, RaycastHit golpe)
+        {
+            if (FootstepSurface.TryZone(pie + Vector3.up * .05f, out Surface zona)) return zona;
+            return golpe.collider ? Classify(golpe) : Surface.Tierra;
         }
 
         Surface Classify(RaycastHit hit)
         {
             Collider collider = hit.collider;
             int submesh = Submesh(hit);
-            if (surfaceCache.TryGetValue((collider, submesh), out Surface cached)) return cached;
-
-            if (!TryMarked(collider.transform, out Surface surface) && !TryWords(MaterialName(collider, submesh), out surface))
+            var clave = (collider, submesh);
+            if (!surfaceCache.TryGetValue(clave, out var entrada))
             {
-                surface = Surface.Tierra;
-                Transform t = collider.transform;
-                for (int depth = 0; t != null && depth < 4; depth++, t = t.parent)
-                    if (TryWords(t.name, out surface)) break;
+                FootstepSurface marca = null;
+                for (Transform t = collider.transform; t != null; t = t.parent)
+                    if (t.TryGetComponent<FootstepSurface>(out var candidata) && !candidata.IsZone) { marca = candidata; break; }
+                Surface material = Surface.Tierra;
+                if (!marca && !TryWords(MaterialName(collider, submesh), out material))
+                {
+                    Transform t = collider.transform;
+                    for (int depth = 0; t != null && depth < 4; depth++, t = t.parent)
+                        if (TryWords(t.name, out material)) break;
+                }
+                entrada = (material, marca);
+                surfaceCache[clave] = entrada;
             }
-            surfaceCache[(collider, submesh)] = surface;
-            return surface;
-        }
-
-        static bool TryMarked(Transform from, out Surface surface)
-        {
-            for (Transform t = from; t != null; t = t.parent)
-            {
-                var mark = t.GetComponent<FootstepSurface>();
-                if (mark == null || mark.IsZone) continue;
-                surface = mark.Kind;
-                return true;
-            }
-            surface = Surface.Tierra;
-            return false;
+            return entrada.marca ? entrada.marca.MaterialEn(hit.point) : entrada.material;
         }
 
         /// <summary>Submalla del triángulo pisado en una MeshCollider de varias submallas; −1 si no aplica.</summary>

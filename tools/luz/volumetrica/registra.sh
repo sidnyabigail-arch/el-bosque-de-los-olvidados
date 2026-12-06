@@ -7,11 +7,12 @@
 #   3. salvo con --sin-alta, da de alta la feature con LuzRenderer.Asegura<VolumetricLightFeature>("Luz volumétrica"),
 #      le asigna el sombreador (para que entre en las compilaciones del juego) y guarda PC_Renderer.
 # No abre ni cierra el Editor, no cambia de escena y no guarda escenas.
-source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/comun.sh"
 editor_abierto || { echo "Unity está cerrado: no lo abro"; exit 1; }
 toma_turno || exit 1
 trap 'suelta_turno' EXIT
-estado=$(estado_editor)
+# Con el cerrojo puede quedar una recarga del dominio a medias (contesta con un error): se espera un minuto.
+for i in $(seq 1 12); do estado=$(estado_editor); case "$estado" in LIBRE*|PLAY) break ;; esac; sleep 5; done
 case "$estado" in LIBRE*|COMPILA) ;; *) echo "Editor ocupado ($estado): no hago nada"; exit 3 ;; esac
 
 luz_log "refresco"

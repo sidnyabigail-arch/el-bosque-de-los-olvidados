@@ -1,0 +1,10 @@
+Ensayo técnico situado en Valdara.
+OK Consumo único de valdara.corto.figura_molino
+OK La figura queda oculta al terminar
+OK Consumo único de valdara.corto.ventana_refugio
+OK La ventana queda cerrada
+OK Una sola prueba de vida tras restaurar el molino
+OK Copia transportable recogida
+OK Consumo único de valdara.corto.salida_molino
+OK Mapa recogido y misión de Lira disponible
+OK Sin cámara de secuencia retenida

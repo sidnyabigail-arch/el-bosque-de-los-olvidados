@@ -1,0 +1,31 @@
+Caso	Estado	Comprobación	Medición
+Centro quieto	OK	Cierre, aviso propio y salida de raíces por la palma	0.833 / 0.867 / 1.267 s
+Centro quieto	OK	El remate causa exactamente un corazón al gato quieto	3 → 2; momento 2.067 s
+Centro quieto	OK	El origen coincide con la palma sobre el suelo	0.000 m horizontal; 0.004 m vertical
+Centro quieto	OK	Corona de Blender con materiales URP y flexión propia	4 submallas; flexión True
+Centro quieto	OK	La cárcel desaparece tras la oportunidad de réplica	1.735 s entre captura y liberación
+Órbita y barrera	OK	El mando corre en círculo y el cerco se adelanta	3.800 m/s; 3.074 m de adelanto; 5.615 m de carrera
+Órbita y barrera	OK	El centro queda fijo tras el aviso	0.000 m
+Órbita y barrera	OK	Mantener la órbita cae en la cárcel y activa la réplica	cierre 0.833 s; distancia 0.137 m
+Órbita y barrera	OK	Correr hacia fuera no atraviesa la pared cerrada	1.735 s de mando hacia fuera; radio máximo 1.505 m
+Cambio de rumbo	OK	El mando corre en círculo y el cerco se adelanta	3.800 m/s; 3.074 m de adelanto; 5.488 m de carrera
+Cambio de rumbo	OK	El centro queda fijo tras el aviso	0.000 m
+Cambio de rumbo	OK	Girar al aviso evita el encierro y el remate	False / False; salud 3
+Pausa, salida y reentrada	OK	Doce fotogramas pausados conservan el cierre y el reloj	0.833 → 0.833
+Pausa, salida y reentrada	OK	Salir mientras el gato está atrapado libera la cárcel	estado Fuera
+Pausa, salida y reentrada	OK	La reentrada libera el cerco y repone la salud	salud 3
+Borde opuesto	OK	Cierre, aviso propio y salida de raíces por la palma	0.833 / 0.867 / 1.267 s
+Borde opuesto	OK	El remate causa exactamente un corazón al gato quieto	3 → 2; momento 2.100 s
+Borde opuesto	OK	El origen coincide con la palma sobre el suelo	0.000 m horizontal; 0.004 m vertical
+Borde opuesto	OK	Corona de Blender con materiales URP y flexión propia	4 submallas; flexión True
+Borde opuesto	OK	La raíz llega al borde opuesto de la arena	11.554 m
+Borde opuesto	OK	La cárcel desaparece tras la oportunidad de réplica	1.735 s entre captura y liberación
+Esquiva dentro	OK	Una esquiva lateral dentro del anillo evita la Irrupción	1 esquivas; 0 impactos
+Eco, muerte y reintento	OK	El director superpone Cerco a la cuarta Irrupción de presión dos	retraso 0.400 s; aviso 0.700 s
+Eco, muerte y reintento	OK	El eco encierra al gato con las dieciséis paredes activas	cierre 0.702 s; 16 colisionadores; tierra/savia 8/8
+Eco, muerte y reintento	OK	Suelo, vena de madera y remate comparten el lavanda de la cárcel	principal RGBA(1.000, 0.630, 0.120, 1.000); eco RGBA(0.740, 0.560, 1.000, 1.000); suelo RGBA(0.740, 0.560, 1.000, 1.000); madera RGBA(0.740, 0.560, 1.000, 1.000); remate RGBA(0.740, 0.560, 1.000, 1.000)
+Eco, muerte y reintento	OK	El remate del eco tiene aviso propio sin contar un ataque extra	orden Remate; turno 4; desde cierre 0.000 s
+Eco, muerte y reintento	OK	La Irrupción del eco mata al gato con un corazón y la cárcel cerrada	impactos del remate 1; previos 1; desde aviso 1.067 s
+Eco, muerte y reintento	OK	Morir apaga paredes, huellas e Irrupciones de los tres emisores	paredes activas 0; emisores con residuos 0
+Eco, muerte y reintento	OK	Reintenta con tres corazones, presión cero y la arena limpia	vidas 3; presión 0; demora 1.303 s; restos de partículas False
+Eco, muerte y reintento	OK	El siguiente remate recupera su ámbar después de la cárcel lavanda	RGBA(1.000, 0.630, 0.120, 1.000)

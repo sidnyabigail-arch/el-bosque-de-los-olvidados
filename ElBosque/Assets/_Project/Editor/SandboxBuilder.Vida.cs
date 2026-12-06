@@ -9,6 +9,14 @@ namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
+        // El constructor ya ha colocado el gato, la vegetación, el agua y los faroles.
+        static void MontaAmbienteRegional(Scene escena, string region)
+        {
+            MontaReflejos(escena, region);
+            MontaVida(escena, region);
+            MontaLuz(escena, region);
+        }
+
         public static string ApplyValdaraVida() => AplicarVida("Valdara");
         public static string ApplyJardinUltimoVida() => AplicarVida("JardinUltimo");
         public static string ApplyAldeaSumergidaVida() => AplicarVida("AldeaSumergida");

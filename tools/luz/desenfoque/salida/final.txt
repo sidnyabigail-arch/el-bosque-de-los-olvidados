@@ -1,0 +1,11 @@
+== final 2026-11-29 03:37:16
+TER: modo Ter transicion False | foco 1.61 gato 1.79 nitido 0.19..3.89 pesos (0.00, 1.00, 0.00) director True
+noche por defecto: foco 40.00 gato 40.03 nitido 36.43..43.63 pesos (1.00, 0.00, 0.00) director True | perfil de noche: foco 40.00 gato 40.03 nitido 36.43..42.63 pesos (1.00, 0.00, 0.00) director True
+tiras: /home/usuario/Projects/Game/Art/Luz/desenfoque/ter_sin_con.jpg y /home/usuario/Projects/Game/Art/Luz/desenfoque/noche_faroles.jpg (sin, valores por defecto, perfil de noche)
+gpuRecorder=False vista de juego 640x480 NVIDIA GeForce GTX 1080 Ti/PCIe/SSE2
+coste: render 1920x1080 en serie (mediana de 64): sin 5.00 ms, con 5.42 ms; p25 sin 4.69 con 5.08; p90 sin 6.54 con 6.92
+GPU vista de juego 640x480: total 0.000 ms; reducción=0.000(0) discos=0.000(0) filtro=0.000(0) composición=0.000(0)
+GPU vista de juego 640x480: total 0.000 ms; reducción=0.000(0) discos=0.000(0) filtro=0.000(0) composición=0.000(0)
+GPU vista de juego 640x480: total 0.000 ms; reducción=0.000(0) discos=0.000(0) filtro=0.000(0) composición=0.000(0)
+GPU vista de juego 640x480: total 0.000 ms; reducción=0.000(0) discos=0.000(0) filtro=0.000(0) composición=0.000(0)
+consola:      30 "message":"UnityException: TagToID is not allowed to be called from a MonoBehaviour constructor (or instance field initializer), call it in Awake or Start instead. Called from MonoBehaviour 'IsoOccluder' on game 

@@ -46,7 +46,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: -4295052160311209804}
-  m_RendererFeatureMap: b450e0fcd0e864c4
+  - {fileID: 273917109556536396}
+  m_RendererFeatureMap: b450e0fcd0e864c44ce404ed2826cd03
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -75,3 +76,16 @@ MonoBehaviour:
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
   m_TileOnlyMode: 0
+--- !u!114 &273917109556536396
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ef325a3a58bdf29297c831111573385, type: 3}
+  m_Name: Tinta de los libros
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.BookInkFeature
+  m_Active: 1

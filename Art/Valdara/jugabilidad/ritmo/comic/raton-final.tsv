@@ -1,0 +1,102 @@
+OK	Primera página lista
+OK	Visible para pulsar comic-omitir
+OK	Hit test de comic-omitir (comic-omitir)
+evento	comic-omitir	(1815.75, 39.00, 0.00)
+OK	Ratón físico simulado sobre comic-omitir: llegó a comic-omitir, pantalla (1211,694), 1 pulsación.
+OK	Omitir abre la elección y conserva la lectura
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la elección
+OK	Visible para pulsar comic-opcion-1
+OK	Hit test de comic-opcion-1 (comic-opcion-1)
+evento	comic-opcion-1	(960.00, 570.00, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-1: llegó a comic-opcion-1, pantalla (640,340), 1 pulsación.
+OK	Pide confirmar la página
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la confirmación
+OK	Visible para pulsar comic-opcion-0
+OK	Hit test de comic-opcion-0 (comic-opcion-0)
+evento	comic-opcion-0	(960.00, 547.50, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-0: llegó a comic-opcion-0, pantalla (640,355), 1 pulsación.
+OK	Cancelar la página conserva la viñeta
+OK	Visible para pulsar comic-omitir
+OK	Hit test de comic-omitir (comic-omitir)
+evento	comic-omitir	(1815.75, 39.00, 0.00)
+OK	Ratón físico simulado sobre comic-omitir: llegó a comic-omitir, pantalla (1211,694), 1 pulsación.
+OK	Omitir abre la elección y conserva la lectura
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la elección
+OK	Visible para pulsar comic-opcion-1
+OK	Hit test de comic-opcion-1 (comic-opcion-1)
+evento	comic-opcion-1	(960.00, 570.00, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-1: llegó a comic-opcion-1, pantalla (640,340), 1 pulsación.
+OK	Pide confirmar la página
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la confirmación
+OK	Visible para pulsar comic-opcion-1
+OK	Hit test de comic-opcion-1 (comic-opcion-1)
+evento	comic-opcion-1	(960.00, 592.50, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-1: llegó a comic-opcion-1, pantalla (640,325), 1 pulsación.
+OK	Confirmar la página abre la primera viñeta de la segunda
+OK	Visible para pulsar comic-omitir
+OK	Hit test de comic-omitir (comic-omitir)
+evento	comic-omitir	(1815.75, 39.00, 0.00)
+OK	Ratón físico simulado sobre comic-omitir: llegó a comic-omitir, pantalla (1211,694), 1 pulsación.
+OK	Omitir abre la elección y conserva la lectura
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la elección
+OK	Visible para pulsar comic-opcion-2
+OK	Hit test de comic-opcion-2 (comic-opcion-2)
+evento	comic-opcion-2	(960.00, 615.00, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-2: llegó a comic-opcion-2, pantalla (640,310), 1 pulsación.
+OK	Pide confirmar todo el cómic
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la confirmación
+OK	Visible para pulsar comic-opcion-0
+OK	Hit test de comic-opcion-0 (comic-opcion-0)
+evento	comic-opcion-0	(960.00, 547.50, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-0: llegó a comic-opcion-0, pantalla (640,355), 1 pulsación.
+OK	Cancelar el cómic conserva página y viñeta
+OK	Visible para pulsar comic-omitir
+OK	Hit test de comic-omitir (comic-omitir)
+evento	comic-omitir	(1815.75, 39.00, 0.00)
+OK	Ratón físico simulado sobre comic-omitir: llegó a comic-omitir, pantalla (1211,694), 1 pulsación.
+OK	Omitir abre la elección y conserva la lectura
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la elección
+OK	Visible para pulsar comic-opcion-2
+OK	Hit test de comic-opcion-2 (comic-opcion-2)
+evento	comic-opcion-2	(960.00, 615.00, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-2: llegó a comic-opcion-2, pantalla (640,310), 1 pulsación.
+OK	Pide confirmar todo el cómic
+OK	Visible para pulsar comic-saltos
+OK	Hit test de comic-saltos (comic-saltos)
+evento	comic-saltos	(134.40, 334.80, 0.00)
+OK	Ratón físico simulado sobre comic-saltos: llegó a comic-saltos, pantalla (90,497), 1 pulsación.
+OK	Clic en el fondo preserva la confirmación
+OK	Visible para pulsar comic-opcion-1
+OK	Hit test de comic-opcion-1 (comic-opcion-1)
+evento	comic-opcion-1	(960.00, 592.50, 0.00)
+OK	Ratón físico simulado sobre comic-opcion-1: llegó a comic-opcion-1, pantalla (640,325), 1 pulsación.
+OK	Confirmar el cómic lo cierra una vez
+OK	Título disponible con selección, contexto, audio y estado cinematográfico originales

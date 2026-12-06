@@ -12,9 +12,9 @@ namespace ElBosque.Rendering
     public sealed class ReflectionSurface : MonoBehaviour
     {
         public enum QualityLevel { Off, Low, Medium, High }
-        public enum Technique { ScreenSpace, Planar }
+        public enum Technique { ScreenSpace, Planar, Automatic }
         public static QualityLevel Quality { get; set; } = QualityLevel.High;
-        public static Technique Method { get; set; } = Technique.ScreenSpace;
+        public static Technique Method { get; set; } = Technique.Automatic;
         [Range(0, 1)] public float intensity = 1f;
 
         static readonly int Settings = Shader.PropertyToID("_ElBosqueReflejos");
@@ -31,17 +31,20 @@ namespace ElBosque.Rendering
         struct Puddle
         {
             public Matrix4x4 matrix;
+            public Matrix4x4 alCharco;
             public Bounds bounds;
             public MaterialPropertyBlock properties;
         }
 
         readonly List<Surface> water = new();
+        readonly List<Surface> aguasVisibles = new();
         readonly List<Puddle> puddles = new();
         readonly Plane[] frustum = new Plane[6];
         Material overlay;
         Mesh puddleQuad;
         ReflectionLakePass lakePass;
         Camera view;
+        float relojAgua;
         ReflectionPlane mirror;
         ClimaRegional lluvia;
         Mesh pavimento;
@@ -53,6 +56,13 @@ namespace ElBosque.Rendering
 
         public static bool Supports(string name) => name is "Valdara" or "JardinUltimo" or "AldeaSumergida"
             or "CorazonBlanco" or "PantanoOlvido" or "Subbosque" or "CumbresEco";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reiniciar()
+        {
+            Quality = QualityLevel.High;
+            Method = Technique.Automatic;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Listen()
@@ -116,6 +126,7 @@ namespace ElBosque.Rendering
                     water.Add(new Surface { renderer = surface, mesh = filter.sharedMesh, submesh = i, properties = properties });
                 }
             }
+            aguasVisibles.Capacity = water.Count;
             MakePuddles(gameObject.scene.name);
             if (gameObject.scene.name == "PantanoOlvido")
             {
@@ -165,10 +176,10 @@ namespace ElBosque.Rendering
             var film = Properties(rain ? .66f : .40f, .014f, true, rain);
             if (rain)
             {
-                // Cotas de las islas del tocón, pedestal occidental y laboratorio.
-                AddPuddle(-1.55f, .0555f, -1.15f, .82f, .45f, 29, film);
-                AddPuddle(-12.20f, .111f, 9.93f, .68f, .38f, -16, film);
-                AddPuddle(7.14f, .777f, 11.12f, .63f, .36f, 44, film);
+                // Rellanos transitables y descubiertos del refugio, el meandro y el laboratorio.
+                AddPuddle(-4.45f, 0f, -3.83f, .98f, .47f, 63f, film);
+                AddPuddle(-8.91f, 0f, 12.19f, .95f, .46f, 72f, film);
+                AddPuddle(5.74f, .777f, 10.42f, 1.10f, .63f, -82f, film);
             }
             else
             {
@@ -183,10 +194,68 @@ namespace ElBosque.Rendering
             if (Physics.Raycast(pos + Vector3.up * .3f, Vector3.down, out var hit, .65f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
                 && hit.normal.y > .85f) pos.y = hit.point.y;
             pos.y += .024f;
+            var matriz = Matrix4x4.TRS(pos, Quaternion.Euler(0, yaw, 0), new Vector3(width,1,depth));
             puddles.Add(new Puddle {
-                matrix = Matrix4x4.TRS(pos, Quaternion.Euler(0, yaw, 0), new Vector3(width,1,depth)),
+                matrix = matriz, alCharco = matriz.inverse,
                 bounds = new Bounds(pos, new Vector3(width + depth,.08f,width + depth)), properties = p
             });
+        }
+
+        // La pisada toma la misma silueta irregular que dibuja «Reflejo y charco».
+        public bool EsCharcoDeLluvia(Vector3 punto)
+        {
+            if (!lluvia) return false;
+            foreach (var charco in puddles)
+            {
+                Vector3 local = charco.alCharco.MultiplyPoint3x4(punto);
+                if (Mathf.Abs(local.y) > .12f) continue;
+                Vector2 q = new Vector2(local.x * 2, local.z * 2);
+                if (q.sqrMagnitude > 1.15f) continue;
+                float orilla = q.magnitude + .09f * Mathf.Sin(4*q.x + 8*q.y) + .055f * Mathf.Cos(9*q.x - 3*q.y);
+                if (orilla < .87f) return true;
+            }
+            return false;
+        }
+
+        // En una vista ortográfica, proyectar el centro y los semiejes de una caja da su
+        // rectángulo envolvente exacto. La unión sobreestima la cobertura real, incluso en un meandro.
+        static void IncluyeEnEncuadre(Bounds caja, Matrix4x4 aClip, ref Vector2 minimo, ref Vector2 maximo)
+        {
+            Vector3 centro = aClip.MultiplyPoint3x4(caja.center);
+            Vector3 e = caja.extents;
+            float dx = Mathf.Abs(aClip.m00) * e.x + Mathf.Abs(aClip.m01) * e.y + Mathf.Abs(aClip.m02) * e.z;
+            float dy = Mathf.Abs(aClip.m10) * e.x + Mathf.Abs(aClip.m11) * e.y + Mathf.Abs(aClip.m12) * e.z;
+            minimo.x = Mathf.Min(minimo.x, Mathf.Clamp01((centro.x - dx + 1f) * .5f));
+            minimo.y = Mathf.Min(minimo.y, Mathf.Clamp01((centro.y - dy + 1f) * .5f));
+            maximo.x = Mathf.Max(maximo.x, Mathf.Clamp01((centro.x + dx + 1f) * .5f));
+            maximo.y = Mathf.Max(maximo.y, Mathf.Clamp01((centro.y + dy + 1f) * .5f));
+        }
+
+        bool PreparaEspejo(bool usarEspejo)
+        {
+            aguasVisibles.Clear();
+            Vector2 minimo = Vector2.one, maximo = Vector2.zero;
+            Matrix4x4 aClip = view.projectionMatrix * view.worldToCameraMatrix;
+            bool periferica = usarEspejo && view.orthographic && aClip.m30 == 0f && aClip.m31 == 0f &&
+                aClip.m32 == 0f && aClip.m33 == 1f;
+            foreach (Surface superficie in water)
+            {
+                var r = superficie.renderer;
+                if (!r || !r.enabled || r.forceRenderingOff || !r.gameObject.activeInHierarchy) continue;
+                Bounds caja = r.bounds;
+                if (!GeometryUtility.TestPlanesAABB(frustum, caja)) continue;
+                aguasVisibles.Add(superficie);
+                if (!periferica) continue;
+                IncluyeEnEncuadre(caja, aClip, ref minimo, ref maximo);
+                // Toda el agua debe caber en un solo borde exterior del 6 % y en un 2 % de pantalla.
+                periferica = (minimo.x >= .94f || maximo.x <= .06f || minimo.y >= .94f || maximo.y <= .06f) &&
+                    (maximo.x - minimo.x) * (maximo.y - minimo.y) <= .02f;
+            }
+            if (!usarEspejo || aguasVisibles.Count == 0) return false;
+            mirror ??= new ReflectionPlane(transform);
+            // El río principal y el de la llegada comparten cota en Valdara.
+            float cota = gameObject.scene.name == "Valdara" ? -.385f : aguasVisibles[0].renderer.bounds.center.y;
+            return mirror.Render(view, cota, periferica);
         }
 
         void LateUpdate()
@@ -197,8 +266,9 @@ namespace ElBosque.Rendering
                 GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset rp && rp.supportsCameraOpaqueTexture;
             bool sceneColor = active && Quality >= QualityLevel.Medium;
             int steps = sceneColor ? (Quality == QualityLevel.High ? 17 : 10) : 0;
+            if (!Vfx.Vfx.ReducedMotion) relojAgua += Time.deltaTime;
             Shader.SetGlobalVector(Settings, new Vector4(active ? intensity : 0,
-                Vfx.Vfx.ReducedMotion ? 0 : 1, steps, 0));
+                Vfx.Vfx.ReducedMotion ? 0 : 1, steps, relojAgua));
             Shader.SetGlobalFloat(Planar, 0);
             if (lluvia && lluvia.CartaDeAlturas && pavimento && barniz && view && Shader.GetGlobalFloat(Mojado) > .002f
                 && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline && pipeline.supportsCameraOpaqueTexture)
@@ -219,22 +289,14 @@ namespace ElBosque.Rendering
                 lightProbeUsage = LightProbeUsage.Off, reflectionProbeUsage = ReflectionProbeUsage.Off,
                 motionVectorMode = MotionVectorGenerationMode.ForceNoMotion
             };
-            bool planeReady = false;
+            bool usarEspejo = Method == Technique.Planar ||
+                (Method == Technique.Automatic && view.orthographic && Quality == QualityLevel.High);
             if (sceneColor)
             {
-                foreach (Surface surface in water)
+                if (PreparaEspejo(usarEspejo)) Shader.SetGlobalFloat(Planar, 1);
+                foreach (Surface surface in aguasVisibles)
                 {
                     var r = surface.renderer;
-                    if (!r || !r.enabled || r.forceRenderingOff || !r.gameObject.activeInHierarchy ||
-                        !GeometryUtility.TestPlanesAABB(frustum, r.bounds)) continue;
-                    if (Method == Technique.Planar && !planeReady)
-                    {
-                        mirror ??= new ReflectionPlane(transform);
-                        // El río principal y el de la llegada comparten cota en Valdara.
-                        float height = gameObject.scene.name == "Valdara" ? -.385f : r.bounds.center.y;
-                        planeReady = mirror.Render(view, height);
-                        Shader.SetGlobalFloat(Planar, planeReady ? 1 : 0);
-                    }
                     draw.layer = r.gameObject.layer;
                     draw.worldBounds = r.bounds;
                     draw.matProps = surface.properties;
@@ -249,7 +311,7 @@ namespace ElBosque.Rendering
                 draw.matProps = puddle.properties;
                 Graphics.RenderMesh(draw, puddleQuad, 0, puddle.matrix);
             }
-            if (Method != Technique.Planar) ReleaseMirror();
+            if (!usarEspejo) ReleaseMirror();
         }
 
         void ReleaseMirror()

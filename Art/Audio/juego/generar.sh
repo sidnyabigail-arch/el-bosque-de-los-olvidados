@@ -354,6 +354,7 @@ done
 ambiente amb_molino 20 -24 "${molino[@]}"
 # Viento suave: el tramo más parejo de un viento que aúlla, sin agudos ni grave y más bajo que los demás fondos.
 ambiente amb_viento 20 -31 "Howling_wind|40|22|0|0|lowpass=f=900,highpass=f=100"
+bash "$DIR/generar-pasos-clima.sh" "$TRABAJO/pasos-clima" "$OUT"
 
 # ---------------------------------------------------------------------------------------------------------------
 resumen

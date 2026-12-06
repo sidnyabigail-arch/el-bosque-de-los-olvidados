@@ -401,6 +401,7 @@ namespace ElBosque.EditorTools
             LoadSenderoPieces();
             Transform root = Group("Sendero", world);
             BuildSenderoPath(root);
+            MarcarCurvasDeLlegada(root);
             BuildSenderoLandmarks(root);
             BuildSenderoForest(root);
             BuildSenderoImpostors(root);
@@ -445,6 +446,79 @@ namespace ElBosque.EditorTools
         }
 
         /// <summary>Cinta de tierra con el borde irregular, sobre otra algo más ancha de tierra con hierba.</summary>
+        public static void ApplyHitosDelPrimerRecodo()
+        {
+            var escena = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (escena.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Valdara en edición.");
+            var mundo = escena.GetRootGameObjects().Single(obj => obj.name == "Mundo");
+            var sendero = mundo.transform.Find("Sendero");
+            if (!sendero) throw new System.InvalidOperationException("Falta el sendero de llegada.");
+            MarcarCurvasDeLlegada(sendero);
+            ConfigurarEncuadreDelSendero(sendero.Find("Zona TER del bosque").GetComponent<ElBosque.Cameras.CameraZone>());
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(escena);
+        }
+
+        static void MarcarCurvasDeLlegada(Transform sendero)
+        {
+            const string nombre = "Balizas de los dos primeros recodos";
+            Remove(sendero, nombre);
+            Transform grupo = Group(nombre, sendero);
+            GuiarHaciaMora(grupo);
+            var madera = Mat("MaderaCalida", new Color(.55f, .36f, .22f));
+            var cal = Mat("Cal de los hitos del sendero", new Color(.91f, .84f, .66f));
+            // En el borde exterior de cada giro el indicador apunta a la salida que el caminante va a descubrir.
+            foreach (int indice in new[] { 26, 23 })
+            {
+                Vector3 centro = SenderoRoute[indice];
+                Vector3 salida = (SenderoRoute[indice-1] - centro).normalized;
+                Vector3 lateral = Vector3.Cross(Vector3.up, salida);
+                Vector3 llegada = (centro - SenderoRoute[indice + 1]).normalized;
+                // En el segundo giro, anticipar la señal evita que la copa de la derecha tape la punta.
+                Vector3 posicion = indice == 26
+                    ? centro - lateral * 1.2f
+                    : centro - llegada * 3.2f - Vector3.Cross(Vector3.up, llegada) * 1.35f;
+                posicion.y = GroundHeight(posicion);
+                Transform hito = Group("Hito del camino a Valdara", grupo);
+                hito.localPosition = posicion;
+                hito.localRotation = Quaternion.LookRotation(Vector3.Cross(salida, Vector3.up));
+                Part(PrimitiveType.Cube, "Poste de roble", hito, new Vector3(0,.50f,0),new Vector3(.105f,1f,.105f), madera);
+                foreach(float altura in new[]{.57f,.65f})
+                    Part(PrimitiveType.Cube,"Anillo de cal",hito,new Vector3(0,altura,0),new Vector3(.110f,.033f,.110f),cal);
+                Part(PrimitiveType.Cube,"Brazo de la señal",hito,new Vector3(.035f,.88f,0),new Vector3(.67f,.133f,.105f), madera);
+                float giro = Mathf.Sign(Vector3.SignedAngle(llegada, salida, Vector3.up));
+                // El brazo apunta a la salida. Desde el tramo anterior se lee la curva pintada sobre la tabla de frente.
+                Transform cartel = Group("Tabla de orientación de la curva", hito);
+                cartel.localPosition = new Vector3(0, 1.13f, 0);
+                cartel.rotation = Quaternion.LookRotation(llegada);
+                Part(PrimitiveType.Cube, "Tabla de roble", cartel, Vector3.zero, new Vector3(.66f,.40f,.09f), madera);
+                // En la primera curva la salida está 35° a la izquierda. Una esquina de 90° manda al césped.
+                Transform flecha = Group("Giro pintado", cartel);
+                if (indice == 26)
+                {
+                    float angulo = Vector3.SignedAngle(llegada, salida, Vector3.up);
+                    flecha.localRotation = Quaternion.Euler(0, 0, giro * 90f - angulo);
+                    var codo = new Vector3(-.085f * giro, .036f, 0);
+                    flecha.localScale = new Vector3(.82f, .82f, 1f);
+                    flecha.localPosition = codo - flecha.localRotation * Vector3.Scale(codo, flecha.localScale) + Vector3.down * .044f;
+                }
+                Part(PrimitiveType.Cube, "Trazo que llega", cartel, new Vector3(-.085f*giro,indice == 26 ? -.084f : -.04f,-.048f),
+                     new Vector3(.054f,.18f,.012f), cal);
+                Part(PrimitiveType.Cube, "Trazo que dobla", flecha, new Vector3(.04f*giro,.036f,-.048f),
+                     new Vector3(.292f,.054f,.012f), cal);
+                foreach (int arriba in new[] { -1, 1 })
+                    Part(PrimitiveType.Cube,"Punta del giro",flecha,new Vector3(.132f*giro,.036f+arriba*.040f,-.049f),
+                         new Vector3(.133f,.047f,.014f),cal,Quaternion.Euler(0,0,-arriba*giro*35f));
+                for (int lado=-1; lado<=1; lado+=2)
+                {
+                    Part(PrimitiveType.Cube,"Trazo de cal",hito,new Vector3(.04f,.88f,lado*.056f),new Vector3(.35f,.026f,.009f),cal);
+                    foreach(int alto in new[]{-1,1})
+                        Part(PrimitiveType.Cube,"Punta de la flecha",hito,new Vector3(.205f,.88f+alto*.017f,lado*.056f),
+                            new Vector3(.081f,.025f,.009f),cal, Quaternion.Euler(0,0,-alto*29f));
+                }
+            }
+        }
+
         static void BuildSenderoPath(Transform root)
         {
             Transform paths = Group("Tierra", root);
@@ -1173,7 +1247,34 @@ namespace ElBosque.EditorTools
             var cameraZone = zone.gameObject.AddComponent<ElBosque.Cameras.CameraZone>();
             SetString(cameraZone, "zoneId", Id("sendero.bosque"));
             Set(cameraZone, "openAir", p => p.boolValue = true);
+            ConfigurarEncuadreDelSendero(cameraZone);
             SetSenderoIsoGlade(cameraZone);
+        }
+
+        static void ConfigurarEncuadreDelSendero(ElBosque.Cameras.CameraZone zona)
+        {
+            // Termina antes del muro y del desvío al mojón. Allí ya se elige qué explorar.
+            var puntos = new List<Vector2>();
+            float pendiente = 0f;
+            var linea = SenderoSpine();
+            for (int i = 1; i < linea.Count; i++)
+            {
+                Vector3 inicio = linea[i - 1], tramo = linea[i] - inicio;
+                if (inicio.z > -68f) continue;
+                float largo = tramo.magnitude;
+                while (pendiente < largo)
+                {
+                    Vector3 p = zona.transform.InverseTransformPoint(inicio + tramo * (pendiente / largo));
+                    puntos.Add(new Vector2(p.x, p.z));
+                    pendiente += 1f;
+                }
+                pendiente -= largo;
+            }
+            Set(zona, "ejeDelSendero", p =>
+            {
+                p.arraySize = puntos.Count;
+                for (int i = 0; i < puntos.Count; i++) p.GetArrayElementAtIndex(i).vector2Value = puntos[i];
+            });
         }
 
         /// <summary>El hueco isométrico del claro del mojón (<see cref="SenderoIsoGlade"/>) en la zona TER del sendero.</summary>

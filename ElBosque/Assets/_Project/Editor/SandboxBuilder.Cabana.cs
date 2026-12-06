@@ -77,13 +77,42 @@ namespace ElBosque.EditorTools
             BuildWitnessCutscene(cabin, runner, player, box, brumo);
         }
 
+        static Material PanoVioletaDelFarol() => Mat("Paño violeta del farol", new Color(.42f,.16f,.58f));
+
+        public static void ApplyContinuidadDeLaCinta()
+        {
+            var corto = Object.FindObjectsByType<Cutscene>(FindObjectsInactive.Include)
+                .Single(c => c.PersistentId == "valdara.corto_farol");
+            var despegar = corto.Steps.Single(s => s.kind == CutsceneStepKind.Piece && s.part == "Cinta_Violeta" && s.pieceAction == CutscenePieceAction.Hide);
+            var enPoste = corto.Steps.Single(s => s.note == "La cinta, en el poste").target;
+            foreach (var lienzo in enPoste.GetComponentsInChildren<Renderer>(true)) lienzo.sharedMaterial = PanoVioletaDelFarol();
+            SincronizarMunecaConPoste(corto.Steps, despegar.target);
+            EditorUtility.SetDirty(corto);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(corto.gameObject.scene);
+        }
+
+        static void SincronizarMunecaConPoste(System.Collections.Generic.List<CutsceneStep> pasos, Transform pip)
+        {
+            Transform fase = pip.Find("Fase: Cinta_Violeta");
+            if (!fase) return;
+            const string alSoltar = "El corto toma el control de la cinta de Pip";
+            const string alTerminar = "La muñeca vuelve a seguir el registro de la entrega";
+            pasos.RemoveAll(p => p.note == alSoltar || p.note == alTerminar);
+            var suelta = pasos.Single(p => p.kind == CutsceneStepKind.Piece && p.part == "Cinta_Violeta" && p.pieceAction == CutscenePieceAction.Hide);
+            var entrega = pasos.Single(p => p.kind == CutsceneStepKind.Milestone && p.flag.EndsWith(".pip_farol"));
+            var transicion = new CutsceneScript();
+            transicion.Piece(suelta.start - .04f, alSoltar, fase, CutscenePieceAction.Hide);
+            transicion.Piece(entrega.start + .04f, alTerminar, fase, CutscenePieceAction.Show);
+            pasos.AddRange(transicion.Steps);
+        }
+
         /// <summary>Un lazo violeta pequeño en el poste del farol (nudo, dos bucles y dos cabos), oculto hasta que Pip lo ata.</summary>
         static Transform BuildLanternRibbon(Transform hook)
         {
             Remove(hook, LanternRibbonName);
             Transform bow = Group(LanternRibbonName, hook);
             bow.localPosition = LanternRibbonAt;
-            Material violet = Mat("Cinta violeta", new Color(0.55f, 0.3f, 0.75f), emissive: true);
+            Material violet = PanoVioletaDelFarol();
             Part(PrimitiveType.Cube, "Nudo", bow, Vector3.zero, new Vector3(0.03f, 0.03f, 0.02f), violet);
             foreach (float side in new[] { -1f, 1f })
             {
@@ -134,6 +163,21 @@ namespace ElBosque.EditorTools
             home.gameObject.SetActive(false);
         }
 
+        const float InicioCharlaSobreElio = 7f;
+
+        public static void ApplyLecturaDeLaCinta()
+        {
+            var lantern = Object.FindObjectsByType<Cutscene>(FindObjectsInactive.Include)
+                .Single(c => c.PersistentId == "valdara.corto_farol");
+            var opening = lantern.Steps.Single(s => s.kind == CutsceneStepKind.Dialogue && s.note == "Charla sobre Elio");
+            float previous = opening.start;
+            float offset = InicioCharlaSobreElio - previous;
+            if (Mathf.Approximately(offset, 0f)) return;
+            foreach (var step in lantern.Steps)
+                if (step.start >= previous) step.start += offset;
+            EditorUtility.SetDirty(lantern);
+        }
+
         /// <summary>
         /// Corto 1 (C02.02), al colgar el farol. Lo que se avanza con A es la charla de Elio y lo que explica Brumo; lo demás va
         /// solo. Al final, «pip_farol»: Pip está en casa, la caja fuera y el objetivo es registrar la cinta.
@@ -159,7 +203,7 @@ namespace ElBosque.EditorTools
             s.Line(0.8f, pip, "Pip", "¡Quieto, que se balancea!… ¡Ya está!");
             // Se agacha al poste y le ata su cinta: la de la muñeca pasa al farol.
             s.Animate(2.6f, "Ata la cinta", pip, "Recoger").seconds = 1.3f;
-            s.Line(2.7f, pip, "Pip", "Y mi cinta violeta, para distinguirlo entre los de la plaza.");
+            s.Line(2.7f, pip, "Pip", FraseCintaDePip);
             s.Piece(2.9f, "La cinta deja la muñeca", pip, CutscenePieceAction.Hide, "Cinta_Violeta");
             s.Piece(3.4f, "La cinta, en el poste", ribbon, CutscenePieceAction.Show);
             s.Sound(3.4f, SoundKeys.Place, hook, 0.5f);
@@ -167,7 +211,7 @@ namespace ElBosque.EditorTools
             s.Turn(4.1f, "El gato mira a Pip", player, pip, 0.35f);
 
             // La charla sobre Elio, que se avanza con A.
-            CutsceneStep elioTalk = s.Add(CutsceneStepKind.Dialogue, 4.6f, "Charla sobre Elio");
+            CutsceneStep elioTalk = s.Add(CutsceneStepKind.Dialogue, InicioCharlaSobreElio, "Charla sobre Elio");
             elioTalk.dialogue = Dialogue("Pip_Elio", Node("inicio", lines: new[]
             {
                 Line("Tú", "¿Y tu padre? ¿No te espera?"),
@@ -179,7 +223,7 @@ namespace ElBosque.EditorTools
             elioTalk.target2 = pip;
 
             // A2. Detrás del gato: Pip se va corriendo por el camino, delante de Brumo.
-            const float away = 4.61f;
+            const float away = InicioCharlaSobreElio + .01f;
             s.Shot(away, "A2. Pip se va", CutsceneFrame.World, new Vector3(-28.9f, 0.85f, 1.6f), new Vector3(-25.6f, 0.35f, 1.4f), 40f);
             CutsceneStep leaves = s.Move(away + 0.05f, "Corre a casa", pip, PipHomeRun, -1f,
                 OnGround(PipSteady), OnGround(new Vector3(-26.9f, 0f, 1.4f)), OnGround(new Vector3(-24.6f, 0f, 0.9f)));
@@ -247,6 +291,7 @@ namespace ElBosque.EditorTools
 
             // Al colgar el farol (también al cargar justo después), con el gato cerca. Pip y su ScriptedWalk esperan.
             var walk = pip.GetComponent<ScriptedWalk>();
+            SincronizarMunecaConPoste(s.Steps, pip);
             AddCutscene(cabin, CabinCutsceneName, Id("corto_farol"), s, runner, player, Id("gancho_farol"), new[] { "noche", Id("pip_farol") },
                 hook, 3f, 0.35f, walk);
         }
@@ -255,6 +300,11 @@ namespace ElBosque.EditorTools
         static void BuildWitnessCutscene(Transform cabin, DialogueRunner runner, Transform player, Transform box, Transform brumo)
         {
             var s = new CutsceneScript();
+            // Registrar la cinta es la señal visible para que la tarde caiga. El corto empieza todavía
+            // de día y la transición de TimeOfDay ocurre sobre la caja, antes de mostrar el hilo dorado.
+            // El evento queda guardado en el corto y NightSequence lo hace idempotente para partidas antiguas.
+            NightSequence night = Object.FindAnyObjectByType<NightSequence>();
+            if (night != null) NightEvent(s, 0f, "La tarde cae sobre Valdara", night.BeginNightForChoice);
             // B1. Desde el suroeste: la caja a la izquierda del gato (con su hilo), Brumo a la derecha y el farol al fondo.
             //     Desde el sur la caja queda tapada por el gato (medido con tools/pendiente/cortos/medir).
             CutsceneStep shot = s.Shot(0f, "B1. La caja", CutsceneFrame.World, new Vector3(-28.2f, 0.7f, 1f), new Vector3(-26.75f, 0.42f, 2.55f), 38f);
@@ -273,7 +323,7 @@ namespace ElBosque.EditorTools
             s.Sound(6.4f, SoundKeys.Pickup, box, 0.7f);
             s.Line(6.5f, null, "", "La cinta vuelve al bolso.", 1.8f);
             s.Return(7.7f, 1.2f);
-            AddCutscene(cabin, WitnessCutsceneName, Id("corto_caja_testigos"), s, runner, player, "prueba_cinta_preservada", new[] { "noche" },
+            AddCutscene(cabin, WitnessCutsceneName, Id("corto_caja_testigos"), s, runner, player, "prueba_cinta_preservada", new string[0],
                 box, 3.5f, 0f);
         }
 

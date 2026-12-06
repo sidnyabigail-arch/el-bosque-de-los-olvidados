@@ -60,6 +60,7 @@ namespace ElBosque.EditorTools
             }
             var baseMat=CumbresMat(Path.GetFileNameWithoutExtension(path),p.rgb);
             bool vegetal=k.Contains("Acicula")||k.Contains("Hoja")||k.Contains("Flor")||k.Contains("Brote")||k.Contains("Petalo");
+            if(k is "CumFlor" or "CumFlorAzul" or "CumCornAulaga") baseMat.SetFloat("_EscarchaFloral",.86f);
             if(vegetal || k.Contains("Pano") || k.Contains("Tela")) baseMat.SetFloat("_Cull",0);
             if(k.Contains("Fanal")||k=="CumLuz"||k.Contains("EcoLuz")||k.Contains("Ascua")||k.StartsWith("TalVentana"))
                 baseMat.SetColor("_EmissionColor",CumbresColor(p.rgb).linear*(k.Contains("Eco")?.5f:.32f));

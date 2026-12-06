@@ -1,0 +1,14 @@
+captura	contexto	camara	objetivo visible	acción ofrecida	signos ! visibles	flecha visible
+S00-inicio	Exploration	Ter	Sigue el sendero y habla con Mora en el puente.		0	False
+S00-marca-de-tiza	Exploration	Ter	Sigue el sendero y habla con Mora en el puente.	Examinar la marca de tiza	0	False
+S00-mora-puente	Exploration	Ter	Sigue el sendero y habla con Mora en el puente.	Hablar con Mora	1	False
+S00-saludo	Dialogue	Ter	(oculto)		0	False
+S01-dos-tablas	Exploration	Ter	(oculto)	Hablar con Mora	0	False
+S01-tabla-del-rio	Exploration	Ter	Recoge la tabla del claro del mojón, camino atrás.		0	False
+S02-corteza	Combat	Iso	Desarma la Corteza del mojón.		0	False
+S02-tablas-completas	Exploration	Iso	Repara el puente con las dos tablas.		0	False
+S08-situado-puerta	Exploration	Ter	Ve al molino, al norte, en la otra orilla. Por el camino, comprueba qué resistió.	Abrir puerta	0	False
+S08-situado-vestibulo-tras-esperar	Exploration	Ter	Busca cómo abrir el cuarto de mantenimiento.		0	False
+S09-situado-mora	Exploration	Iso	Recoge la copia de la placa y sal al patio: Mora te espera.	Hablar con Mora	0	False
+# S09 situado: copia recogida=False, cierre iniciado al hablar con Mora=True
+S09-situado-despedida	Menu	Iso	(oculto)		0	False

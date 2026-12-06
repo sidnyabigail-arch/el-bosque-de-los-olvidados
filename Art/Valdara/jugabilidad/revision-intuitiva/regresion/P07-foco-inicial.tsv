@@ -1,0 +1,29 @@
+t	posición	mirada	input	foco	disponibilidad	condición	cámara	encuentro	tabla1,2
+0.00	(21.60, 0.02, -141.40)	340	Exploration 	-	Hidden		Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=Lindes (bloqueo) | valdara.tabla_2:False,Ready,False,rayo=Lindes (bloqueo)
+0.52	(-5.00, 0.00, -34.00)	0	Exploration 	-	Hidden		Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+0.64	(-5.00, 0.02, -33.95)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+1.25	(-5.00, 0.02, -33.93)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+1.86	(-5.00, 0.02, -33.93)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+2.46	(-5.00, 0.02, -33.93)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+3.07	(-5.00, 0.02, -33.93)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,False,rayo=libre
+3.11	(-5.00, 0.02, -33.93)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+3.72	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+4.32	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+4.93	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+5.53	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+6.14	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+6.20	(2.30, 0.02, -41.20)	0	Cinematic SUR	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+6.21	(2.30, 0.02, -41.20)	0	Cinematic 	-	Hidden		Ter segura=True; valdara.corto_camino_borrado	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+6.26	(11.00, 0.03, -50.90)	0	Transition 	-	Hidden		Iso segura=False; valdara.corto_camino_borrado	Preparing	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+6.71	(11.00, 0.02, -50.90)	0	Exploration 	Recoger tabla	Ready		Iso segura=False; 	Preparing	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+7.01	(11.00, 0.02, -50.90)	0	Combat 	Recoger tabla	Ready		Iso segura=True; 	Active	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:True,Ready,False,rayo=libre
+7.03	(11.00, 0.02, -50.90)	0	Combat SUR	Recoger tabla	Ready		Iso segura=True; 	Active	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.04	(11.00, 0.02, -50.90)	0	Combat 	-	Hidden		Iso segura=True; 	Active	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.10	(-5.00, 0.00, -33.30)	0	Exploration 	Reparar puente	Blocked	Falta 1 tabla	Iso segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.11	(-5.00, 0.00, -33.30)	0	Transition 	-	Blocked	Falta 1 tabla	Ter segura=False; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.71	(-5.00, 0.02, -33.30)	0	Transition 	-	Blocked	Falta 1 tabla	Ter segura=False; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.85	(-5.00, 0.02, -33.30)	0	Exploration 	Reparar puente	Blocked	Falta 1 tabla	Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.86	(-5.00, 0.02, -33.30)	0	Exploration SUR	Reparar puente	Blocked	Falta 1 tabla	Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+7.87	(-5.00, 0.02, -33.30)	0	Exploration 	Reparar puente	Blocked	Falta 1 tabla	Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+8.48	(-5.00, 0.02, -33.30)	0	Exploration 	Reparar puente	Blocked	Falta 1 tabla	Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre
+9.09	(-5.00, 0.02, -33.30)	0	Exploration 	Reparar puente	Blocked	Falta 1 tabla	Ter segura=True; 	Idle	valdara.tabla_1:True,Ready,False,rayo=libre | valdara.tabla_2:False,Ready,True,rayo=libre

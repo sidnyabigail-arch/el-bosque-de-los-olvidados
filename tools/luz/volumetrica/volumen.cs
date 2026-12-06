@@ -72,11 +72,11 @@ if (punto.Length > 0)
 {
     string[] q = punto.Split('|');
     float x = float.Parse(q[0], inv), z = float.Parse(q[1], inv), giro = q.Length > 2 ? float.Parse(q[2], inv) : 0f;
-    float y = 0.05f;
-    // Suelo bajo el punto: el primer impacto que no sea un disparador, desde arriba.
+    float y = q.Length > 3 ? float.Parse(q[3], inv) : 0.05f;
+    // Suelo bajo el punto (salvo con altura dada: interiores bajo techo): el primer impacto que no sea un disparador, desde arriba.
     var golpes = Physics.RaycastAll(new Vector3(x, 40f, z), Vector3.down, 80f, ~0, QueryTriggerInteraction.Ignore);
     float mejor = float.MaxValue;
-    foreach (var g in golpes) if (g.distance < mejor && g.collider.GetComponentInParent<ElBosque.Player.CatMotor>() == null) { mejor = g.distance; y = g.point.y + 0.05f; }
+    if (q.Length <= 3) foreach (var g in golpes) if (g.distance < mejor && g.collider.GetComponentInParent<ElBosque.Player.CatMotor>() == null) { mejor = g.distance; y = g.point.y + 0.05f; }
     var gato = UnityEngine.Object.FindAnyObjectByType<ElBosque.Player.CatMotor>();
     if (gato == null) return "SIN GATO";
     gato.Teleport(new Vector3(x, y, z), Quaternion.Euler(0f, giro, 0f));

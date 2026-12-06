@@ -38,6 +38,13 @@ namespace ElBosque.Ambient
 
         public static bool Activada { get; set; } = true;
         public static Nivel Calidad { get; set; } = Nivel.Alto;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void RestablecerCalidad()
+        {
+            Activada = true;
+            Calidad = Nivel.Alto;
+        }
+
         static readonly ProfilerMarker Muestra = new ProfilerMarker("ElBosque.VidaAmbiental");
         static readonly int Estado = Shader.PropertyToID("_VidaEstado");
         static readonly int Gato = Shader.PropertyToID("_VidaGato");
@@ -49,8 +56,10 @@ namespace ElBosque.Ambient
         bool reemplazo;
         bool luciernagasTapadas;
         bool hojasTapadas;
+        AlasDeJardin alas;
+        FaunaDeAguaYAire fauna;
 
-        public int Individuos => malla != null ? malla.vertexCount / 4 : 0;
+        public int Individuos => (malla != null ? malla.vertexCount / 4 : 0) + (alas?.Individuos ?? 0) + (fauna ? fauna.Individuos : 0);
         public float Reloj => reloj;
 
         public void Configurar(Shader shader, Habitat[] grupos, TimeOfDay fase, CatMotor jugador, Light luzDePip,
@@ -73,6 +82,8 @@ namespace ElBosque.Ambient
             material = new Material(dibujo) { name = "Vida pintada de la región" };
             // El lote del lago vive bajo AguaClara (cola 2990); la espuma y la hondura lo cubren.
             if (gameObject.scene.name == "AldeaSumergida") material.renderQueue = (int)RenderQueue.Transparent - 12;
+            alas = AlasDeJardin.Crear(transform, habitats, hojasYPetalos, farolPip);
+            fauna = FaunaDeAguaYAire.Crear(transform, habitats);
             malla = ConstruirMalla();
             GetComponent<MeshFilter>().sharedMesh = malla;
             dibujoEscena.sharedMaterial = material;
@@ -89,18 +100,22 @@ namespace ElBosque.Ambient
                 bool visible = Activada && Calidad != Nivel.Apagado;
                 bool noche = dia != null && dia.Current == TimeOfDay.Phase.Night;
                 bool reducido = Vfx.Vfx.ReducedMotion;
-                if (dibujoEscena.enabled != visible) dibujoEscena.enabled = visible;
+                bool dibujarLote = visible && malla.vertexCount != 0;
+                if (dibujoEscena.enabled != dibujarLote) dibujoEscena.enabled = dibujarLote;
                 CambiarHumo(visible);
                 TaparParticulas(luciernagasDelSendero, visible && (!noche || reducido), ref luciernagasTapadas);
                 TaparParticulas(hojasYPetalos, reducido && visible, ref hojasTapadas);
-                if (!visible) return;
-
-                reloj += Time.deltaTime * (reducido ? 0.26f : 1f);
+                if (visible) reloj += Time.deltaTime * (reducido ? 0.26f : 1f);
                 float densidad = Calidad == Nivel.Alto ? 1f : Calidad == Nivel.Medio ? 0.67f : 0.36f;
                 if (reducido) densidad *= 0.45f;
+                Vector3 posicionGato = gato ? gato.transform.position : new Vector3(10000f, 0f, 10000f);
+                bool farolEncendido = farolPip != null && farolPip.isActiveAndEnabled;
+                alas?.Actualizar(visible, reloj, densidad, noche, reducido, posicionGato, farolEncendido);
+                if (fauna) fauna.Actualizar(reloj, visible, densidad, reducido);
+                if (!dibujarLote) return;
                 material.SetVector(Estado, new Vector4(reloj, densidad, noche ? 1f : 0f, reducido ? 0.33f : 1f));
-                material.SetVector(Gato, gato != null ? gato.transform.position : new Vector3(10000f, 0f, 10000f));
-                material.SetVector(Farol, new Vector4(farolPip != null && farolPip.isActiveAndEnabled ? 1f : 0f,
+                material.SetVector(Gato, posicionGato);
+                material.SetVector(Farol, new Vector4(farolEncendido ? 1f : 0f,
                     farolPip != null && farolPip.gameObject.activeInHierarchy ? 1f : 0f, 0f, 0f));
             }
         }
@@ -125,6 +140,8 @@ namespace ElBosque.Ambient
 
         void OnDisable()
         {
+            alas?.Ocultar();
+            if (fauna) fauna.Actualizar(reloj, false, 0, false);
             CambiarHumo(false);
             TaparParticulas(luciernagasDelSendero, false, ref luciernagasTapadas);
             TaparParticulas(hojasYPetalos, false, ref hojasTapadas);
@@ -133,14 +150,20 @@ namespace ElBosque.Ambient
 
         void OnDestroy()
         {
+            alas?.Liberar();
             if (material != null) Destroy(material);
             if (malla != null) Destroy(malla);
         }
 
+        bool TieneModelo(Especie especie) =>
+            especie == Especie.Mariposa || especie == Especie.Polilla || (alas != null && especie == Especie.Petalo) ||
+            (fauna && (especie == Especie.Pez || especie == Especie.Ave));
+
         Mesh ConstruirMalla()
         {
             int n = 0;
-            foreach (Habitat h in habitats) n += h.cantidad;
+            foreach (Habitat h in habitats)
+                if (!TieneModelo(h.especie)) n += h.cantidad;
             var centros = new Vector3[4 * n];
             var esquinas = new Vector2[4 * n];
             var figuras = new Vector4[4 * n];
@@ -151,6 +174,7 @@ namespace ElBosque.Ambient
             int k = 0;
             foreach (Habitat h in habitats)
             {
+                if (TieneModelo(h.especie)) continue;
                 for (int i = 0; i < h.cantidad; i++, k++)
                 {
                     float angulo = (float)azar.NextDouble() * Mathf.PI * 2f;

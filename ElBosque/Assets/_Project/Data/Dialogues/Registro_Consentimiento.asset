@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Registro_Consentimiento
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: confirmar
+    lines:
+    - speaker: Lira
+      text: "Tu hoja y tu huella est\xE1n listas. Si haces sonar la campanilla, el
+        archivo aprender\xE1 tu firma. \xBFQuieres enlazar tu cuaderno?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices:
+    - text: "Quiero pensarlo un poco m\xE1s."
+      target: registro_aplazar
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "S\xED. Quiero registrarme."
+      target: registro_firmar
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: Apartar la pata.
+      target: 
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 1
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_aplazar
+    lines:
+    - speaker: Lira
+      text: "La hoja se queda aqu\xED. Vuelve cuando t\xFA decidas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: registro_firmar
+    lines:
+    - speaker: Brumo
+      text: "Oigo dos notas. Una aqu\xED, en el atril; la otra viene de la caja."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: "T\xFA"
+      text: "Un momento\u2026 \xBFD\xF3nde dej\xE9 el l\xE1piz? Acabo de tenerlo
+        entre las patas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: Lira
+      text: Mira el margen. Esa letra es tuya.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: "T\xFA"
+      text: "\xABDej\xE9 el l\xE1piz junto a la campanilla, en el atril\xBB. Aqu\xED
+        est\xE1."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: Brumo
+      text: "Y la hoja sigue aqu\xED. Cuando quieras probar el v\xEDnculo, toca el
+        soporte de la caja. Escucha qu\xE9 le contesta."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: protagonista_registrado
+    giveItem: {fileID: 0}
+    giveAmount: 1

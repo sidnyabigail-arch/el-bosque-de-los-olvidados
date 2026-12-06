@@ -16,23 +16,49 @@ namespace ElBosque.Interaction
         [Tooltip("Marca necesaria para abrirla; vacío = siempre se puede.")]
         [SerializeField] string requiredFlag;
         [SerializeField] string lockedReason = "Está atrancada";
+        [System.Serializable]
+        struct Condition
+        {
+            public string milestone;
+            public string reason;
+        }
+        [SerializeField] Condition[] openingConditions;
+        [Tooltip("Un paso interior ya resuelto también desbloquea la puerta en partidas anteriores.")]
+        [SerializeField] string interiorProgress;
+        bool HasConditions => openingConditions != null && openingConditions.Length > 0;
+        string Passed => PersistentId + ".umbral_abierto";
 
         Coroutine swing;
 
         public bool IsOpen => GameState.HasFlag(PersistentId);
         public override string Prompt => IsOpen ? "Cerrar puerta" : "Abrir puerta";
 
-        void Start() => hinge.localRotation = TargetRotation;
+        void Start()
+        {
+            hinge.localRotation = TargetRotation;
+            if (HasConditions && IsOpen) GameState.TryConsume(Passed);
+        }
 
         Quaternion TargetRotation => Quaternion.Euler(0f, IsOpen ? openAngle : 0f, 0f);
 
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
-            if (!IsOpen && !string.IsNullOrEmpty(requiredFlag) && !GameState.HasFlag(requiredFlag))
+            bool knownDoor = HasConditions && (GameState.Reached(Passed) || GameState.Reached(interiorProgress) ||
+                Vector3.Dot(interactor.transform.position - InteractionPoint, transform.forward) > .05f);
+            if (!IsOpen && !knownDoor && !string.IsNullOrEmpty(requiredFlag) && !GameState.Reached(requiredFlag))
             {
                 blockedReason = lockedReason;
                 return Availability.Blocked;
+            }
+            if (!IsOpen && !knownDoor && HasConditions)
+            {
+                foreach (var condition in openingConditions)
+                {
+                    if (GameState.Reached(condition.milestone)) continue;
+                    blockedReason = condition.reason;
+                    return Availability.Blocked;
+                }
             }
             float distance = Vector3.ProjectOnPlane(InteractionPoint - interactor.transform.position, Vector3.up).magnitude;
             if (IsOpen && distance < clearance)
@@ -45,6 +71,7 @@ namespace ElBosque.Interaction
 
         public override IInteractionSession Interact(Interactor interactor)
         {
+            if (HasConditions && !IsOpen) GameState.TryConsume(Passed);
             GameState.SetFlag(PersistentId, !IsOpen);
             if (swing != null) StopCoroutine(swing);
             swing = StartCoroutine(Swing(TargetRotation));

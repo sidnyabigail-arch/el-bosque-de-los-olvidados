@@ -1,0 +1,5 @@
+ensayo	fase	pares	fotogramas	diferencias_de_mediana_ms	mediana_pareada_ms	mediana_llamadas_añadidas	mediana_ms_alta	mediana_p95_ms_alta
+inicial	Evening	4	1200	+0.371, +0.480, +0.156, +2.266	+0.426	58	20.880	22.959
+inicial	Night	4	1200	+0.891, +1.726, +1.526, +0.588	+1.209	167	21.210	23.904
+final	Evening	4	1200	+0.874, +0.162, +1.609, +1.540	+1.207	58	21.566	26.172
+final	Night	4	1200	+0.162, +1.305, -0.110, -2.022	+0.026	22	20.858	24.904

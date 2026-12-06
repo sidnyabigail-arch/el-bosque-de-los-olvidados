@@ -1,0 +1,7 @@
+foto	edad_s	mojado	lluvia_o_nieve	volumen	audio_sonando	cantidad_nieve	pasos_reales	sellos	gato
+01-seco	3.16	0.0000	0	0.000	False	0	0	0	(2.270, 0.020, 2.370)
+02-primeras-gotas	7.00	0.0000	0.028	0.010	True	0	0	0	(2.270, 0.020, 2.370)
+03-lluvia-creciente	12.04	0.0727	0.653	0.222	True	0	0	0	(2.270, 0.020, 2.370)
+04-lluvia-firme	17.05	0.3021	1.000	0.340	True	0	0	0	(2.270, 0.020, 2.370)
+05-suelo-humedo	24.03	0.6718	1.000	0.340	True	0	0	0	(2.270, 0.020, 2.370)
+06-suelo-mojado	31.02	0.8200	1.000	0.340	True	0	0	0	(2.270, 0.020, 2.370)

@@ -1,87 +1,57 @@
-// Plantilla de tools/luz/volumetrica/prueba.sh (frente V): no se usa sola. En Play, pone un gancho en
-// Application.onBeforeRender que mide @@N@@ fotogramas con la luz volumétrica y @@N@@ sin ella (interruptor
-// VolumetricLightSettings.Enabled), alternando en tandas de 30 para que lo demás que cambie afecte igual a las dos.
-// Por fotograma: tiempo de GPU del pase (Recorder «Luz volumétrica», que suma sus cuatro pasadas), tiempo de GPU
-// del fotograma (FrameTimingManager) y Time.unscaledDeltaTime. Deja el resultado en AppDomain «volMide».
-// Se descartan los fotogramas en que otro `script eval` carga un ensamblado (y el siguiente).
+// Plantilla de tools/luz/volumetrica/prueba.sh (frente V): no se usa sola. En Play, mide el coste de la luz
+// volumétrica dibujando la cámara de juego en una textura de @@W@@×@@H@@ y esperando a la GPU después de cada
+// dibujo (lectura de un píxel): el tiempo de un dibujo es CPU + GPU sin solapar, así que la diferencia con y sin
+// efecto es una cota superior de su coste de GPU (la CPU del pase es de centésimas de ms).
+// Se alternan en ronda «sin», «alta», «media» y «baja» (@@N@@ dibujos de cada una) para que la deriva afecte a todas
+// por igual. No hace falta la ventana Game (sin ella Unity no dibuja la cámara de pantalla en Play).
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Profiling;
 using ElBosque.Rendering;
 
 if (!Application.isPlaying) return "NO PLAY";
-var d = AppDomain.CurrentDomain;
-var viejo = d.GetData("volMideCb") as UnityEngine.Events.UnityAction;
-if (viejo != null) Application.onBeforeRender -= viejo;
-int n = @@N@@;
-var rec = Recorder.Get("Luz volumétrica");
-rec.enabled = true;
-var conGpu = new List<double>(); var conFrame = new List<double>(); var conDt = new List<double>();
-var sinFrame = new List<double>(); var sinDt = new List<double>();
-var timings = new FrameTiming[1];
-int frame = 0, sucio = -10;
-long cargas = 0, cargasVistas = 0;
-AssemblyLoadEventHandler alCargar = (s, e) => System.Threading.Interlocked.Increment(ref cargas);
-d.AssemblyLoad += alCargar;
+int n = @@N@@, w = @@W@@, h = @@H@@;
+var cam = Camera.main;
+if (cam == null) return "SIN CÁMARA";
+var rt = new RenderTexture(w, h, 24);
+var pixel = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+var antes = cam.targetTexture;
 bool enabledAntes = VolumetricLightSettings.Enabled;
-d.SetData("volMide", "midiendo");
-UnityEngine.Events.UnityAction cb = null;
-cb = () =>
+var calidadAntes = VolumetricLightSettings.Quality;
+string[] nombres = { "sin", "alta", "media", "baja" };
+var tiempos = nombres.Select(_ => new List<double>()).ToArray();
+var reloj = new Stopwatch();
+try
 {
-    try
+    cam.targetTexture = rt;
+    for (int i = -4; i < n * 4; i++)
     {
-        frame++;
-        FrameTimingManager.CaptureFrameTimings();
-        double gpuFrame = FrameTimingManager.GetLatestTimings(1, timings) > 0 ? timings[0].gpuFrameTime : -1;
-        double dt = Time.unscaledDeltaTime * 1000.0;
-        long c = System.Threading.Interlocked.Read(ref cargas);
-        if (c != cargasVistas) { cargasVistas = c; sucio = frame; }
-        bool valido = frame > 3 && frame - sucio > 2;
-        // Tandas de 30: 0 = con, 1 = sin. Los 3 primeros de cada tanda no cuentan (el cambio se nota al siguiente).
-        int tanda = (frame / 30) % 2;
-        bool asentado = frame % 30 >= 3;
-        if (valido && asentado)
-        {
-            if (tanda == 0 && conDt.Count < n)
-            {
-                conDt.Add(dt);
-                if (gpuFrame > 0) conFrame.Add(gpuFrame);
-                if (rec.isValid && rec.gpuSampleBlockCount > 0) conGpu.Add(rec.gpuElapsedNanoseconds / 1e6);
-            }
-            else if (tanda == 1 && sinDt.Count < n)
-            {
-                sinDt.Add(dt);
-                if (gpuFrame > 0) sinFrame.Add(gpuFrame);
-            }
-        }
-        VolumetricLightSettings.Enabled = tanda == 0;
-        if ((conDt.Count >= n && sinDt.Count >= n) || frame > n * 8)
-        {
-            Application.onBeforeRender -= cb;
-            d.AssemblyLoad -= alCargar;
-            VolumetricLightSettings.Enabled = enabledAntes;
-            Func<List<double>, string> med = l =>
-            {
-                if (l.Count == 0) return "-";
-                var o = l.OrderBy(x => x).ToList();
-                return o[o.Count / 2].ToString("0.000") + " (p95 " + o[(int)Math.Min(o.Count - 1, Math.Floor(o.Count * 0.95))].ToString("0.000") + ", n " + o.Count + ")";
-            };
-            d.SetData("volMide", "fin · " + Screen.width + "x" + Screen.height + " · GPU del pase: " + med(conGpu) +
-                " · GPU del fotograma con: " + med(conFrame) + " · sin: " + med(sinFrame) +
-                " · fotograma con: " + med(conDt) + " · sin: " + med(sinDt) +
-                " · gpuRecorder " + SystemInfo.supportsGpuRecorder + " · " + SystemInfo.graphicsDeviceType);
-        }
+        int k = ((i % 4) + 4) % 4;
+        VolumetricLightSettings.Enabled = k != 0;
+        VolumetricLightSettings.Quality = k == 1 ? VolumetricLightQuality.High : k == 2 ? VolumetricLightQuality.Medium : VolumetricLightQuality.Low;
+        reloj.Restart();
+        cam.Render();
+        RenderTexture.active = rt;
+        pixel.ReadPixels(new Rect(0, 0, 1, 1), 0, 0);
+        RenderTexture.active = null;
+        reloj.Stop();
+        if (i >= 0) tiempos[k].Add(reloj.Elapsed.TotalMilliseconds);
     }
-    catch (Exception e)
-    {
-        Application.onBeforeRender -= cb;
-        d.AssemblyLoad -= alCargar;
-        VolumetricLightSettings.Enabled = enabledAntes;
-        d.SetData("volMide", "error " + e.Message);
-    }
-};
-Application.onBeforeRender += cb;
-d.SetData("volMideCb", cb);
-return "medida puesta (" + Screen.width + "x" + Screen.height + ")";
+}
+finally
+{
+    cam.targetTexture = antes;
+    VolumetricLightSettings.Enabled = enabledAntes;
+    VolumetricLightSettings.Quality = calidadAntes;
+    rt.Release();
+    UnityEngine.Object.Destroy(rt);
+    UnityEngine.Object.Destroy(pixel);
+}
+Func<List<double>, double> mediana = l => { var o = l.OrderBy(x => x).ToList(); return o[o.Count / 2]; };
+double sin = mediana(tiempos[0]);
+var texto = $"fin · {w}x{h} · {SystemInfo.graphicsDeviceType} · {SystemInfo.graphicsDeviceName} · dibujo sin efecto {sin:0.00} ms (mediana de {n})";
+for (int k = 1; k < 4; k++) texto += $" · {nombres[k]} {mediana(tiempos[k]):0.00} ms (+{mediana(tiempos[k]) - sin:0.00})";
+AppDomain.CurrentDomain.SetData("volMide", texto);
+return texto;

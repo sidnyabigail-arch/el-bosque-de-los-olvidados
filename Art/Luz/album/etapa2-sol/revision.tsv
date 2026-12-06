@@ -1,0 +1,3 @@
+prueba	resultado	detalle
+Desactivar el componente	OK	perfil previo activo=True; al apagar peso=0; enabled=False
+Alta a media durante la noche	OK	antes=1.136, siguiente=1.128, peso_noche=0.192

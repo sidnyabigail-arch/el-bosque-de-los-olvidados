@@ -1,0 +1,2 @@
+Árbol centro=(13.60, 0.00, 7.20) gato=(16.70, 0.03, 9.76) impactos delanteros en copa=5, en madera=0, sobre 5 rayos
+Modo Iso. Oculto True; alfa de copa 0.3; madera 0.3

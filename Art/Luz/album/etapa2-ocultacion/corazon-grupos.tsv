@@ -1,0 +1,6 @@
+punto	gato	tronco_oculto	grupos_ocultos
+arena	(0.00, 0.02, -5.00)	False	
+hueco	(1.52, 0.16, 3.67)	False	
+espalda	(0.19, 1.59, 13.15)	True	Copa_C,Copa_E,Copa_O,Enredadera,Grieta,Luz,Tronco
+costado	(4.40, 0.02, 7.30)	False	
+regreso	(0.00, 0.02, -5.00)	False	

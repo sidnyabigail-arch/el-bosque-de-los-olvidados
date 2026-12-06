@@ -83,11 +83,12 @@ namespace ElBosque.UI
             public bool bleed;
             [Tooltip("No es una viñeta: es un personaje recortado (PNG con alfa) que se dibuja entero dentro de la caja, centrado, sin marco ni forma. Con «with», aparece con esa viñeta y la cámara no se detiene en él; sin «with», es una parada más (la cámara encuadra su caja y sus textos se anclan a ella).")]
             public bool cutout;
-            [Tooltip("Para los recortes: id de la viñeta con la que aparece. Vacío = es una parada de la lectura.")]
+            [Tooltip("Id de la viñeta que muestra este dibujo mudo como detalle de la página. Vacío = parada de lectura.")]
             public string with;
 
-            /// <summary>Recorte que acompaña a otra viñeta: la cámara no se detiene en él.</summary>
-            public bool Rides => cutout && !string.IsNullOrEmpty(with);
+            /// <summary>Dibujo mudo que acompaña a otra viñeta sin detener la lectura.</summary>
+            public bool ComparteEncuadre(bool lecturaPorEncuadres) => Rides || (lecturaPorEncuadres && !string.IsNullOrEmpty(with));
+            public bool Rides => !string.IsNullOrEmpty(with) && (captions == null || captions.Length == 0);
             [Tooltip("Lo que encuadra la cámara al llegar a esta viñeta, en unidades de página. Ancho 0 = su caja con margen.")]
             public Rect camera;
             [Tooltip("Ilustración. Si falta, la viñeta sale como recuadro provisional con su id y su nota.")]
@@ -118,6 +119,8 @@ namespace ElBosque.UI
             public Panel[] panels = Array.Empty<Panel>();
         }
 
+        [Tooltip("La cámara presenta juntos los dibujos asociados y sus textos. Si las cartelas se pisan en la pantalla, se leen individualmente.")]
+        public bool lecturaPorEncuadres;
         [Tooltip("Tamaño de cada página en unidades.")]
         public Vector2 pageSize = new Vector2(1000f, 1500f);
         public Page[] pages = Array.Empty<Page>();
@@ -138,7 +141,7 @@ namespace ElBosque.UI
                 {
                     foreach (Panel panel in page.panels)
                     {
-                        if (!panel.Rides) count++;
+                        if (!panel.ComparteEncuadre(lecturaPorEncuadres)) count++;
                     }
                 }
                 return count;

@@ -1,0 +1,16 @@
+muestra	píxeles	RGB mediano	matiz °	saturación HSV	valor HSV	excursión Y p90−p10
+pintura	9401	40 132 130	182.1	0.702	0.533	0.241
+antes/embarcadero	39520	13 79 101	194.8	0.867	0.396	0.087
+antes/muelle	53232	0 132 146	186.4	1.000	0.573	0.205
+antes/pasarela_baja	9204	10 122 138	187.8	0.918	0.541	0.124
+antes/relojero	6292	69 119 130	189.2	0.486	0.510	0.074
+antes/huerto_refugio	14040	25 117 129	186.4	0.816	0.506	0.180
+antes/pasarela_alta	12480	24 92 107	190.6	0.773	0.420	0.087
+antes/global	134768	12 105 119	189.2	0.875	0.467	0.198
+despues/embarcadero	39520	31 98 108	186.4	0.714	0.424	0.110
+despues/muelle	53232	28 152 155	180.7	0.788	0.608	0.217
+despues/pasarela_baja	9204	32 139 143	182.1	0.757	0.565	0.164
+despues/relojero	6292	74 128 133	183.5	0.463	0.522	0.087
+despues/huerto_refugio	14040	50 144 143	180.7	0.647	0.565	0.168
+despues/pasarela_alta	12480	46 111 115	183.5	0.604	0.451	0.091
+despues/global	134768	31 126 128	182.1	0.725	0.506	0.203

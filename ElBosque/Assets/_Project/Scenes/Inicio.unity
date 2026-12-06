@@ -245,6 +245,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.GameStartView
   input: {fileID: 1416495998}
   comicView: {fileID: 1416495996}
+  database: {fileID: 11400000, guid: 817b40d5d41e3109a9dad495bcc3fee5, type: 2}
   opening: {fileID: 11400000, guid: 0c1e116f72dbd04d282f4413fa1e72e7, type: 2}
   firstScene: Valdara
   saveFile: valdara_guardado.json

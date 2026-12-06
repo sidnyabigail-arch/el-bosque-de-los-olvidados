@@ -1,0 +1,5 @@
+Ensayo técnico situado en Valdara.
+OK Lira activa con controlador
+OK Presupuesto de Lira: 29223 triángulos
+Posición de vecina en escena, local respecto al umbral: (-0.93, 0.02, 0.38)
+Estudio en Play de la posición candidata (-1.15,0.02,-0.88), temporal hasta reaplicar el constructor.

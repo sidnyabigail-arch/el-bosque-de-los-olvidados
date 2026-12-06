@@ -33,10 +33,10 @@ Material:
     - _Sparkle: 0.5
     - _Speed: 0.4
     m_Colors:
-    - _BaseColor: {r: 0.19, g: 0.56, b: 0.63, a: 1}
-    - _DeepColor: {r: 0.08, g: 0.35, b: 0.45, a: 1}
-    - _RippleColor: {r: 0.21, g: 0.645, b: 0.77, a: 1}
+    - _BaseColor: {r: 0.359, g: 0.666, b: 0.674, a: 1}
+    - _DeepColor: {r: 0.259, g: 0.43, b: 0.483, a: 1}
+    - _RippleColor: {r: 0.323, g: 0.722, b: 0.765, a: 1}
     - _ShadeColor: {r: 0.5, g: 0.66, b: 0.7, a: 1}
-    - _SkyColor: {r: 0.26, g: 0.72, b: 0.82, a: 1}
+    - _SkyColor: {r: 0.354, g: 0.801, b: 0.835, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,0 +1,6 @@
+== identidad 2026-11-29 02:57:05
+sin feature vs intensidad 0: 0 (0) píxeles distintos (1920×1080)
+intensidad 0, dos capturas: 0 (0)
+intensidad 0 vs 1 (control): 28026.1 (0.0135157)
+foco 40.00 gato 40.03 nitido 36.43..43.63 pesos (1.00, 0.00, 0.00) director True
+consola:      30 "message":"NullReferenceException: Object reference not set to an instance of an object 

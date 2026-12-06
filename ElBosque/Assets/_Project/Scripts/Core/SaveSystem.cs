@@ -34,7 +34,10 @@ namespace ElBosque.Core
             public List<string> placeNotes = new List<string>();
             public Vector3 position;
             public float yaw;
+            public string zonaDeVuelta;
             public string layout;
+            public string scene;
+            public int hearts;
         }
 
         /// <summary>Punto seguro para una partida guardada con otro plano: vale si se alcanzó su hito.</summary>
@@ -50,6 +53,9 @@ namespace ElBosque.Core
         [SerializeField] CameraDirector director;
         [SerializeField] PlayerInputReader input;
         [SerializeField] string fileName = "sandbox_guardado.json";
+        [Tooltip("Escena de los guardados anteriores a los viajes entre regiones. Vacío = la escena actual.")]
+        [SerializeField] string legacyScene;
+        [SerializeField] string campaignFlag, standaloneFile;
         [Tooltip("Versión del plano de la escena. Si una partida se guardó con otro, el gato reaparece en el último punto seguro cuyo hito se alcanzó.")]
         [SerializeField] string layout;
         [SerializeField] Fallback[] fallbacks = Array.Empty<Fallback>();
@@ -57,8 +63,10 @@ namespace ElBosque.Core
         // Sobrevive a la recarga de escena: el gato aparece en el punto guardado.
         static SaveData spawnAfterLoad;
         string pendingLabel;
+        string pendingConfirmation;
 
-        public string FilePath => Path.Combine(Application.persistentDataPath, fileName);
+        public string FilePath => Path.Combine(Application.persistentDataPath,
+            !string.IsNullOrEmpty(standaloneFile) && !GameState.HasFlag(campaignFlag) ? standaloneFile : fileName);
         public bool HasSave => File.Exists(FilePath);
         public bool SavePending => pendingLabel != null;
         public int SavesWritten { get; private set; }
@@ -81,6 +89,9 @@ namespace ElBosque.Core
                 player.Teleport(spawnAfterLoad.position, Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
                 Messages.Show($"Partida cargada: {spawnAfterLoad.label}");
             }
+            director.EncuadrarPosicionGuardada(fallback == null ? spawnAfterLoad.zonaDeVuelta : null);
+            if (spawnAfterLoad.hearts > 0 && player.TryGetComponent<ElBosque.Combat.Health>(out var health))
+                health.Restore(spawnAfterLoad.hearts,0);
             spawnAfterLoad = null;
         }
 
@@ -88,7 +99,8 @@ namespace ElBosque.Core
         {
             if (pendingLabel != null && IsSafe)
             {
-                Write(pendingLabel);
+                Write(pendingLabel, pendingConfirmation);
+                pendingConfirmation = null;
                 pendingLabel = null;
             }
 #if UNITY_EDITOR || DEBUG
@@ -100,26 +112,44 @@ namespace ElBosque.Core
 #endif
         }
 
-        public void RequestSave(string label)
+        public void RequestSave(string label) => RequestSave(label, null);
+
+        public void RequestSave(string label, string confirmation)
         {
             if (IsSafe)
             {
-                Write(label);
+                Write(label, confirmation);
                 return;
             }
             pendingLabel = label;
+            pendingConfirmation = confirmation;
             Messages.Show("Se guardará al terminar la acción en curso");
         }
 
-        public bool Load()
+        public bool Load() => LoadFile(FilePath, string.IsNullOrEmpty(legacyScene) ? gameObject.scene.name : legacyScene, database);
+
+        // Se restaura el estado antes de activar la escena. Así sus actores y objetos leen las marcas en Awake.
+        public static bool LoadFile(string path, string legacyDestination, GameDatabase database)
         {
-            if (!HasSave) return false;
-            var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
-            GameState.Import(data.consumed, data.flags, data.valueKeys, data.values);
-            Inventory.Import(data.itemIds, data.itemCounts);
-            Notebook.Import(data.evidenceIds, data.evidenceWhere, data.objective, data.placeNames, data.placeNotes, database.FindEvidence);
+            if (!database || !File.Exists(path)) return false;
+            SaveData data;
+            try
+            {
+                data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
+            {
+                return false;
+            }
+            if (data == null || string.IsNullOrEmpty(data.label)) return false;
+            string destination = string.IsNullOrEmpty(data.scene) ? legacyDestination : data.scene;
+            if (!Application.CanStreamedLevelBeLoaded(destination)) return false;
+            GameState.Import(data.consumed ?? new(), data.flags ?? new(), data.valueKeys ?? new(), data.values ?? new());
+            Inventory.Import(data.itemIds ?? new(), data.itemCounts ?? new());
+            Notebook.Import(data.evidenceIds ?? new(), data.evidenceWhere ?? new(), data.objective,
+                data.placeNames ?? new(), data.placeNotes ?? new(), database.FindEvidence);
             spawnAfterLoad = data;
-            SceneManager.LoadScene(gameObject.scene.name);
+            SceneManager.LoadScene(destination);
             return true;
         }
 
@@ -139,7 +169,7 @@ namespace ElBosque.Core
             if (HasSave) File.Delete(FilePath);
         }
 
-        void Write(string label)
+        void Write(string label, string confirmation)
         {
             var data = new SaveData
             {
@@ -147,7 +177,10 @@ namespace ElBosque.Core
                 objective = Notebook.Objective,
                 position = player.transform.position,
                 yaw = player.transform.eulerAngles.y,
+                zonaDeVuelta = director.Target == CameraDirector.Mode.Ter ? director.Ter.ZonaDeVuelta : null,
                 layout = layout,
+                scene = gameObject.scene.name,
+                hearts = player.TryGetComponent<ElBosque.Combat.Health>(out var health) ? health.Current : 0,
             };
             GameState.Export(data.consumed, data.flags, data.valueKeys, data.values);
             Inventory.Export(data.itemIds, data.itemCounts);
@@ -155,7 +188,7 @@ namespace ElBosque.Core
             File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
             SavesWritten++;
             LastLabel = label;
-            Messages.Show($"Partida guardada: {label}");
+            Messages.Show(confirmation ?? $"Partida guardada: {label}");
         }
     }
 }

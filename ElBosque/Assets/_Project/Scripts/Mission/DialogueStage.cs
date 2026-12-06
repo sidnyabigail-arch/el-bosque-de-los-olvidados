@@ -28,6 +28,23 @@ namespace ElBosque.Mission
 
         [SerializeField] Settings settings = Settings.Default;
 
+        [Tooltip("Dos puestos sobre terreno despejado para una conversación en un decorado estrecho.")]
+        [SerializeField] Transform puestoIzquierdo, puestoDerecho;
         public Settings Current => settings;
+
+        public Transform PuestoDeCamara(TalkShots.Axes ejes)
+        {
+            if (!puestoIzquierdo || !puestoDerecho) return null;
+            // El vecino puede trabajar en otro sitio a otra hora. Los puestos pertenecen al porche.
+            Vector3 centro = (puestoIzquierdo.position + puestoDerecho.position) * .5f;
+            if ((centro - ejes.otherAt).sqrMagnitude > 25f) return null;
+            float Separacion(Transform puesto)
+            {
+                var gato = ejes.catAt + Vector3.up * (ejes.catHeight * .6f) - puesto.position;
+                var vecino = ejes.otherAt + Vector3.up * (ejes.otherHeight * .6f) - puesto.position;
+                return Vector3.Angle(gato, vecino);
+            }
+            return Separacion(puestoIzquierdo) >= Separacion(puestoDerecho) ? puestoIzquierdo : puestoDerecho;
+        }
     }
 }

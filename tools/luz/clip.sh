@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uso: clip.sh <etiqueta> <punto> <fase> <segundos> [--region valdara] [--n 8]
+# Uso: clip.sh <etiqueta> <punto> <fase> <segundos> [--region valdara] [--n 8] [--sin-efectos | --con-efectos]
 #
 # Movimiento sin vídeo (contrato 3 del plan «Luz viva»): en Play lleva al gato al punto, pone la fase y graba una
 # secuencia a paso fijo (Time.captureDeltaTime = 1/30 s, así el resultado no depende de lo rápido que vaya el Editor) de N
@@ -22,6 +22,8 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --region) region=$2; shift 2 ;;
     --n) n=$2; shift 2 ;;
+    --sin-efectos) LUZ_EFECTOS=off; shift ;;
+    --con-efectos) LUZ_EFECTOS=on; shift ;;
     *) echo "No entiendo «$1»"; exit 2 ;;
   esac
 done

@@ -1,0 +1,3 @@
+Vértices únicos a milímetro antes 3046, con forma de mezcla 3046, coincidentes 3046.
+Rayos sobre el relieve, de 961: raíces de origen 802; raíces cerradas 802; raíces apartadas 0.
+Límites originales Center: (-0.10, 0.63, -0.81), Extents: (2.51, 0.68, 1.38), importados Center: (-0.10, 0.63, -0.81), Extents: (2.51, 0.68, 1.38).

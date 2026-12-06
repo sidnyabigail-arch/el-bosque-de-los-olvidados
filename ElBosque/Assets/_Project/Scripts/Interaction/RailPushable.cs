@@ -29,7 +29,7 @@ namespace ElBosque.Interaction
 
         public bool AtEnd => travelled >= Length - 0.005f;
         public float Travelled => travelled;
-        public override string Prompt => $"Empujar {label}";
+        public override string Prompt => AtEnd ? "Tirar hacia atrás" : $"Empujar {label}";
         public override Vector3 InteractionPoint => body.bounds.center - Axis * ExtentAlong(Axis);
 
         void Start()

@@ -1,7 +1,7 @@
 // Luz volumétrica (frente V del plan «Luz viva», docs/PLAN-LUZ-VIVA.md): bruma con altura, haces del sol con su
-// sombra en cascada y halos de las luces puntuales. Lo dibuja VolumetricLightPass.cs en cuatro pasadas:
-// 0 integra a media resolución, 1 y 2 desenfocan sin cruzar bordes de profundidad, 3 compone sobre el color HDR
-// de la cámara antes del posprocesado.
+// sombra en cascada, bruma baja y halos de las luces puntuales. Lo dibuja VolumetricLightPass.cs en seis pasadas:
+// 4 mira qué lámparas quedan tapadas (16 × 16), 5 suma por lámpara (16 × 1), 0 integra a media resolución, 1 y 2 desenfocan sin cruzar bordes de
+// profundidad, 3 compone sobre el color HDR de la cámara antes del posprocesado.
 Shader "Hidden/ElBosque/LuzVolumetrica"
 {
     SubShader
@@ -76,7 +76,7 @@ Shader "Hidden/ElBosque/LuzVolumetrica"
                 VolRayo(uv, raw, origen, dir, tEscena);
 
                 Salida o;
-                o.luz = VolIntegra(origen, dir, tEscena, pixel);
+                o.luz = VolIntegra(origen, dir, tEscena, pixel, int2(completo));
                 o.distancia = tEscena;
                 return o;
             }
@@ -165,6 +165,45 @@ Shader "Hidden/ElBosque/LuzVolumetrica"
                 float4 vol = pesos > 1e-4 ? suma / pesos : cercano;
                 float intensidad = _VolRuidoDesp.w;
                 return float4(vol.rgb * intensidad, lerp(1.0, vol.a, intensidad));
+            }
+            ENDHLSL
+        }
+
+        // 4: una columna por lámpara y una fila por grupo de muestras de su entorno.
+        Pass
+        {
+            Name "Lamparas"
+
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+
+            float4 Frag(Varyings input) : SV_Target
+            {
+                int i = (int)input.positionCS.x;
+                int grupo = (int)input.positionCS.y;
+                return float4(i < (int)_VolPasos.z ? VolVisibilidadLampara(_VolLucesPos[i], grupo) : float2(0.0, 0.0), 0.0, 1.0);
+            }
+            ENDHLSL
+        }
+
+        // 5: reduce las dieciséis contribuciones antes de que la integración muestree la visibilidad.
+        Pass
+        {
+            Name "SumaLamparas"
+
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+
+            float4 Frag(Varyings input) : SV_Target
+            {
+                int luz = (int)input.positionCS.x;
+                float2 suma = 0.0;
+                [unroll]
+                for (int grupo = 0; grupo < kVolGruposLampara; grupo++)
+                    suma += LOAD_TEXTURE2D(_VolVisTex, int2(luz, grupo)).rg;
+                return float4(saturate(suma), 0.0, 1.0);
             }
             ENDHLSL
         }

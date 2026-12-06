@@ -12,6 +12,12 @@ namespace ElBosque.Rendering
         readonly UniversalAdditionalCameraData data;
         readonly UniversalRenderPipeline.SingleCameraRequest request = new();
         RenderTexture target;
+        float instanteMuestra, ultimaCota;
+        Vector3 ultimaPosicion;
+        Quaternion ultimaRotacion;
+        Matrix4x4 ultimaProyeccion;
+        bool tieneMuestra, muestraPeriferica;
+        static readonly int Cota = Shader.PropertyToID("_ElBosqueCotaEspejo");
         static readonly int Texture = Shader.PropertyToID("_ElBosqueEspejo");
         static readonly int Projection = Shader.PropertyToID("_ElBosqueMatrizEspejo");
 
@@ -28,7 +34,7 @@ namespace ElBosque.Rendering
             data.renderShadows = false;
         }
 
-        public bool Render(Camera source, float height)
+        public bool Render(Camera source, float height, bool periferica)
         {
             int w = Mathf.Max(64, source.pixelWidth / 2), h = Mathf.Max(64, source.pixelHeight / 2);
             if (!target || target.width != w || target.height != h)
@@ -39,7 +45,19 @@ namespace ElBosque.Rendering
                 };
                 target.Create();
             }
+            // La captura mantiene su propia matriz. Una franja periférica quieta puede reutilizarla
+            // más tiempo. En cuanto la cámara se mueve o el agua vuelve al centro se toma otra.
+            Matrix4x4 proyeccion = source.nonJitteredProjectionMatrix;
+            float distancia2 = (source.transform.position - ultimaPosicion).sqrMagnitude;
+            float giro = Quaternion.Angle(source.transform.rotation, ultimaRotacion);
+            bool salto = !tieneMuestra || (muestraPeriferica && !periferica) || proyeccion != ultimaProyeccion ||
+                Mathf.Abs(height - ultimaCota) > .08f || distancia2 > .36f || giro > 3f;
+            bool bordeQuieto = periferica && distancia2 <= .0001f && giro <= .05f;
+            float intervalo = bordeQuieto ? .24f : 1f / 24f;
+            if (!salto && Time.time - instanteMuestra < intervalo) return true;
             camera.CopyFrom(source);
+            // La geometría pintada usa Default y Decorado. Excluye el agua, los efectos transparentes y la interfaz.
+            camera.cullingMask = source.cullingMask & ((1 << 0) | (1 << 8));
             camera.enabled = false;
             camera.cameraType = CameraType.Reflection;
             camera.targetTexture = target;
@@ -66,6 +84,14 @@ namespace ElBosque.Rendering
                 RenderPipeline.SubmitRenderRequest(camera, request);
             }
             finally { GL.invertCulling = culling; }
+            tieneMuestra = true;
+            ultimaCota = height;
+            ultimaPosicion = source.transform.position;
+            ultimaRotacion = source.transform.rotation;
+            ultimaProyeccion = proyeccion;
+            muestraPeriferica = periferica;
+            instanteMuestra = Time.time;
+            Shader.SetGlobalFloat(Cota, height);
             Shader.SetGlobalTexture(Texture, target);
             Shader.SetGlobalMatrix(Projection, GL.GetGPUProjectionMatrix(camera.projectionMatrix, true) * view);
             return true;
@@ -73,6 +99,7 @@ namespace ElBosque.Rendering
 
         void ReleaseTarget()
         {
+            tieneMuestra = false;
             if (!target) return;
             camera.targetTexture = null;
             target.Release();

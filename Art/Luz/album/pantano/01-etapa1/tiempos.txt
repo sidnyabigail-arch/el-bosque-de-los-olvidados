@@ -1,0 +1,15 @@
+Álbum «01-etapa1» · pantano (PantanoOlvido.unity) · 2026-11-29 09:01
+Play dentro del Editor (Unity 6000.5.5f1, OpenGLCore). Ventana Game pedida 1920×1080, sin VSync.
+Resolución real de las tomas: 1920x1080 
+Código: commit aa558f1d, 185 archivos con cambios sin commit.
+Efectos de la etapa 1 (reflejos, vida, clima): encendidos en alto (--con-efectos).
+Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, 150 fotogramas por toma, sin los
+fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats.
+
+punto        fase   modo  mediana_ms  p95_ms  max_ms  validos  desc.  llamadas  triangulos  setpass  resolucion  nota
+entrada      unica  iso   6.78        7.21    8.01    150      0      3010      1285413     148      1920x1080   -
+caseta_te    unica  iso   7.40        9.44    13.90   150      2      3670      1503952     158      1920x1080   -
+taller       unica  iso   7.51        9.29    25.39   150      2      4121      1477761     147      1920x1080   -
+pasarela     unica  iso   7.35        7.77    8.40    150      2      3962      1582123     153      1920x1080   -
+laboratorio  unica  iso   6.85        7.71    8.30    150      2      2763      1493794     154      1920x1080   -
+coro         unica  iso   6.03        7.98    9.69    150      0      1918      1260812     129      1920x1080   -

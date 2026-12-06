@@ -1,5 +1,5 @@
 {
- "nota": "Cómic de apertura en formato historieta. Página de 1000 × 1500 unidades, origen arriba a la izquierda. Cada viñeta: imagen en paneles/<id>.png, ajustada para CUBRIR su rect (foco 0–1 dentro de la imagen, zoom ≥ 1) y recortada a su forma (polígono) si la tiene. capa = orden de dibujo; giro en grados alrededor del centro del rect; sangre = llega al borde de la página; recorte = personaje con transparencia que aparece con la viñeta 'con'; camara = lo que encuadra la cámara al llegar. El orden de la lista es el de lectura. Los textos los pone el juego: nunca van dibujados. Un recorte sin 'con' es una parada más de la lectura (aparece solo, la cámara encuadra su rect y sus textos se anclan a él). Textos: sin 'tipo' = caja del narrador; 'carta' = papel e itálica; 'globo' = globo de diálogo cuya cola apunta a 'cola' (0–1 dentro de la viñeta).",
+ "nota": "Cómic de apertura en formato historieta. Página de 1000 × 1500 unidades, origen arriba a la izquierda. Cada viñeta: imagen en paneles/<id>.png, ajustada para CUBRIR su rect (foco 0–1 dentro de la imagen, zoom ≥ 1) y recortada a su forma (polígono) si la tiene. capa = orden de dibujo; giro en grados alrededor del centro del rect; sangre = llega al borde de la página; recorte = personaje con transparencia que aparece con la viñeta 'con'; camara = lo que encuadra la cámara al llegar. El orden de la lista es el de lectura. Los textos los pone el juego: nunca van dibujados. Un recorte sin 'con' es una parada más de la lectura (aparece solo, la cámara encuadra su rect y sus textos se anclan a él). Textos: sin 'tipo' = caja del narrador; 'carta' = papel e itálica; 'globo' = globo de diálogo cuya cola apunta a 'cola' (0–1 dentro de la viñeta). En lectura por encuadres, «con» agrupa una viñeta con la indicada. Las cartelas de ambas se leen en el mismo encuadre; «camara» indica el área de la hoja.",
  "pagina": [
   1000,
   1500
@@ -101,12 +101,18 @@
      "se_ve": "En la plaza, los vecinos miran al cielo paralizados de terror mientras se raja y caen esquirlas.",
      "textos": [
       {
-       "texto": "La llamaron la Noche Sin Cielo.",
+       "texto": "La llamaron la Noche Sin Cielo. Hasta las casas se partían.",
        "ancla": [
-        0.06,
-        0.8
+        0.04,
+        0.22
        ]
       }
+     ],
+     "camara": [
+      0,
+      320,
+      1000,
+      1180
      ]
     },
     {
@@ -148,7 +154,8 @@
      "se_ve": "Los ojos de un tejón viejo; en las pupilas, el cielo rompiéndose.",
      "textos": [],
      "giro": -3,
-     "sombra": true
+     "sombra": true,
+     "con": "n_plaza"
     },
     {
      "id": "c_zorro",
@@ -169,7 +176,8 @@
      "entrada": "deslizar_derecha",
      "efecto": "temblor",
      "se_ve": "Personaje recortado: el cachorro de zorro con su farol, mirando al cielo con miedo, por delante de los marcos.",
-     "textos": []
+     "textos": [],
+     "con": "n_plaza"
     },
     {
      "id": "n_casa",
@@ -210,15 +218,8 @@
      "color_marco": "#e9e2d0",
      "sonido": "piedras",
      "se_ve": "Una casa cortada por la mitad: media sigue en pie; la otra media ya no existe. Alguien alarga el brazo hacia el vacío.",
-     "textos": [
-      {
-       "texto": "El mundo no se rompió de golpe.\nSe fue partiendo en pedazos, y de un pedazo a otro ya no se podía pasar.",
-       "ancla": [
-        0.05,
-        0.14
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "n_plaza"
     }
    ]
   },
@@ -264,17 +265,9 @@
      "capa": 1,
      "marco": 4,
      "color_marco": "#e9e2d0",
-     "sonido": "puerta",
      "se_ve": "Una puerta que ya no da a su habitación, sino a la nada. Un padre aparta a su cría.",
-     "textos": [
-      {
-       "texto": "Alguien abría una puerta y al otro lado ya no había habitación.",
-       "ancla": [
-        0.06,
-        0.04
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "n_camino"
     },
     {
      "id": "n_camino",
@@ -316,7 +309,7 @@
      "se_ve": "Un camino partido en dos: una madre y su cría se alargan la mano por encima del vacío.",
      "textos": [
       {
-       "texto": "De pronto, un camino se acababa en mitad de la nada.",
+       "texto": "Los caminos también se cortaban.",
        "ancla": [
         0.42,
         0.82
@@ -360,9 +353,9 @@
      "capa": 1,
      "marco": 4,
      "color_marco": "#e9e2d0",
-     "sonido": "pasos",
      "se_ve": "La huida de noche por el bosque; al fondo, el pueblo se deshace.",
-     "textos": []
+     "textos": [],
+     "con": "n_familias"
     },
     {
      "id": "n_familias",
@@ -405,7 +398,7 @@
      "se_ve": "Al borde del camino, refugiados agotados: un tejón viejo mira una llave que ya no abre nada; una cría abraza un dibujo roto de su casa.",
      "textos": [
       {
-       "texto": "Muchas familias se quedaron sin casa.\nY sin nada que demostrara que alguna vez la tuvieron.",
+       "texto": "Las familias perdieron sus casas y las pruebas de haber vivido allí.",
        "ancla": [
         0.24,
         0.1
@@ -434,7 +427,8 @@
      "color_marco": "#e9e2d0",
      "sombra": true,
      "se_ve": "El borde roto de un camino: un farol volcado y un muñeco de trapo. Nadie.",
-     "textos": []
+     "textos": [],
+     "con": "n_familias"
     }
    ]
   },
@@ -473,10 +467,10 @@
      "se_ve": "Página entera: el gran árbol blanco luminoso; a su pie llegan los refugiados.",
      "textos": [
       {
-       "texto": "Los que huían llegaron a un bosque.\nAllí dentro nada se rompía: cada camino seguía llevando a su sitio.",
+       "texto": "En el bosque, los caminos seguían enteros. Bajo el árbol blanco, los refugiados hicieron un pacto y se quedaron.",
        "ancla": [
-        0.05,
-        0.04
+        0.04,
+        0.06
        ]
       }
      ]
@@ -502,15 +496,8 @@
      "color_marco": "#e9e2d0",
      "sombra": true,
      "se_ve": "Manos de animales distintos, juntas sobre una raíz que brilla.",
-     "textos": [
-      {
-       "texto": "Bajo un gran árbol blanco hicieron un pacto con el bosque.",
-       "ancla": [
-        0.05,
-        0.05
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "p2_4"
     },
     {
      "id": "p2_3",
@@ -533,15 +520,8 @@
      "color_marco": "#e9e2d0",
      "sombra": true,
      "se_ve": "Un conejito duerme contra una raíz, junto a un farol.",
-     "textos": [
-      {
-       "texto": "Y se quedaron a vivir allí.",
-       "ancla": [
-        0.3,
-        0.8
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "p2_4"
     },
     {
      "id": "p2_4",
@@ -567,12 +547,18 @@
      "se_ve": "Una gata mayor enseña a una joven a sujetar una campanilla, junto a una torre de campanas.",
      "textos": [
       {
-       "texto": "Una de aquellas familias, los campaneros, guarda desde entonces en su torre la historia de todas las demás.",
+       "texto": "Los campaneros guardan en su torre la historia de cada familia.",
        "ancla": [
-        0.05,
-        0.05
+        0.03,
+        0.69
        ]
       }
+     ],
+     "camara": [
+      0,
+      965,
+      1000,
+      535
      ]
     },
     {
@@ -616,20 +602,14 @@
      "se_ve": "El borde del bosque visto desde fuera, de día: un sendero entra; ninguno sale.",
      "textos": [
       {
-       "texto": "Fuera del bosque, aquella noche terminó hace mucho.\nPero los que vivían dentro ya no pudieron salir.",
+       "texto": "Fuera, aquella noche terminó. Al bosque aún se entra. Casi nadie sale.",
        "ancla": [
         0.03,
-        0.16
-       ]
-      },
-      {
-       "texto": "Hoy cualquiera puede entrar.\nCasi nadie ha conseguido salir.",
-       "ancla": [
-        0.64,
-        0.6
+        0.26
        ]
       }
-     ]
+     ],
+     "con": "p2_4"
     }
    ]
   },
@@ -680,7 +660,7 @@
      "se_ve": "Una casa junto a un río, bajo la lluvia, con una ventana encendida.",
      "textos": [
       {
-       "texto": "Tú creciste lejos de allí, en una casa junto al río, con Alma, tu madre.",
+       "texto": "Tú creciste lejos, junto al río, con tu madre Alma.",
        "ancla": [
         0.04,
         0.12
@@ -730,8 +710,8 @@
       {
        "texto": "Siempre dejas la ventana abierta.",
        "ancla": [
-        0.42,
-        0.36
+        0.56,
+        0.035
        ],
        "tipo": "globo",
        "cola": [
@@ -743,7 +723,7 @@
        "texto": "Así escucho cuándo deja de llover.",
        "ancla": [
         0.04,
-        0.74
+        0.72
        ],
        "tipo": "globo",
        "cola": [
@@ -779,8 +759,8 @@
       {
        "texto": "Entonces avísame cuando el río vuelva a estar tranquilo.",
        "ancla": [
-        0.5,
-        0.8
+        0.07,
+        0.65
        ],
        "tipo": "globo",
        "cola": [
@@ -788,6 +768,12 @@
         0.86
        ]
       }
+     ],
+     "camara": [
+      0,
+      808,
+      1000,
+      692
      ]
     },
     {
@@ -813,7 +799,8 @@
      "sombra": true,
      "sonido": "campanilla",
      "se_ve": "Un cofre viejo de madera con herrajes de latón, CERRADO, en un rincón en penumbra de la casa; por la rendija de la tapa sale un resplandor ámbar tenue y alrededor hay arcos de vibración dibujados (sin letras): algo suena dentro.",
-     "textos": []
+     "textos": [],
+     "con": "h_taza"
     },
     {
      "id": "p3_4",
@@ -835,7 +822,8 @@
      "marco": 5,
      "color_marco": "#241a26",
      "se_ve": "Alma se queda inmóvil, con los ojos muy abiertos.",
-     "textos": []
+     "textos": [],
+     "con": "h_taza"
     },
     {
      "id": "h_miradas",
@@ -878,13 +866,14 @@
      "se_ve": "Plano muy ancho de la habitación: a la izquierda el protagonista, de pie y de espaldas, vuelto hacia el fondo; a la derecha Alma, inmóvil, con el cucharón en la mano; los dos miran al cofre, que queda al fondo en el centro, en su rincón, con un resplandor ámbar saliendo de la tapa. Lluvia en las ventanas. Todo en la franja central.",
      "textos": [
       {
-       "texto": "En ese momento, dentro del viejo cofre, sonó una campanilla.",
+       "texto": "Una campanilla sonó dentro del cofre.",
        "ancla": [
         0.04,
-        0.2
+        0.05
        ]
       }
-     ]
+     ],
+     "con": "h_taza"
     }
    ]
   },
@@ -934,12 +923,18 @@
      "se_ve": "El protagonista abre el cofre: dentro, una campanilla y un sobre manchado de tierra.",
      "textos": [
       {
-       "texto": "Dentro había una campanilla y un sobre manchado de tierra.",
+       "texto": "Junto a la campanilla había un sobre manchado de tierra.",
        "ancla": [
-        0.06,
-        0.86
+        0.07,
+        0.79
        ]
       }
+     ],
+     "camara": [
+      15,
+      15,
+      965,
+      677
      ]
     },
     {
@@ -965,7 +960,8 @@
      "sombra": true,
      "sonido": "campanilla",
      "se_ve": "La campanilla vibra sola dentro del cofre.",
-     "textos": []
+     "textos": [],
+     "con": "p3_2"
     },
     {
      "id": "c_ranura",
@@ -989,20 +985,14 @@
      "se_ve": "Primerísimo plano del FONDO del cofre vacío, forrado de madera oscura: grabada en la madera, una ranura con forma de raíz ramificada que brilla en ámbar y se está apagando, como una brasa que muere; en una esquina, la punta del sobre manchado de tierra.",
      "textos": [
       {
-       "texto": "En el fondo del cofre había una marca con forma de raíz.\nBrillaba y se fue apagando.",
+       "texto": "Una marca de raíz se apagaba en la madera. ¿Habría llegado por ahí el sobre?",
        "ancla": [
         0.05,
         0.05
        ]
-      },
-      {
-       "texto": "Como si el sobre hubiera llegado por ahí.",
-       "ancla": [
-        0.2,
-        0.78
-       ]
       }
-     ]
+     ],
+     "con": "p3_2"
     },
     {
      "id": "p3_5",
@@ -1031,19 +1021,25 @@
       {
        "texto": "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre.",
        "ancla": [
-        0.05,
-        0.03
+        0.065,
+        0.045
        ],
        "tipo": "carta"
       },
       {
        "texto": "He intentado volver. No quiero olvidarte antes de que sepas por qué me quedé. Mamá».",
        "ancla": [
-        0.2,
-        0.64
+        0.09,
+        0.63
        ],
        "tipo": "carta"
       }
+     ],
+     "camara": [
+      0,
+      675,
+      1000,
+      500
      ]
     },
     {
@@ -1070,13 +1066,14 @@
      "se_ve": "Una fotografía antigua: Alma de joven junto a Nara, delante de una torre de campanas.",
      "textos": [
       {
-       "texto": "Con la carta venía una fotografía antigua: tu madre, de niña, junto a Nara, tu abuela.",
+       "texto": "En la foto, tu madre de niña y Nara, tu abuela.",
        "ancla": [
-        0.04,
-        0.78
+        0.06,
+        0.73
        ]
       }
-     ]
+     ],
+     "con": "p3_5"
     },
     {
      "id": "c_alma_sobre",
@@ -1121,8 +1118,8 @@
       {
        "texto": "Mi madre me dio esa campanilla el día que salí del bosque.",
        "ancla": [
-        0.02,
-        0.36
+        0.035,
+        0.075
        ],
        "tipo": "globo",
        "cola": [
@@ -1133,8 +1130,8 @@
       {
        "texto": "Entonces está viva.",
        "ancla": [
-        0.52,
-        0.68
+        0.72,
+        0.66
        ],
        "tipo": "globo",
        "cola": [
@@ -1176,8 +1173,8 @@
       {
        "texto": "¿Por qué nunca volviste?",
        "ancla": [
-        0.58,
-        0.36
+        0.05,
+        0.7
        ],
        "tipo": "globo",
        "cola": [
@@ -1185,6 +1182,12 @@
         0.41
        ]
       }
+     ],
+     "camara": [
+      18,
+      18,
+      963,
+      384
      ]
     },
     {
@@ -1230,11 +1233,12 @@
       {
        "texto": "«Yo nací en ese bosque.\nHace 22 años quise marcharme, pero el bosque ya no dejaba salir a nadie».",
        "ancla": [
-        0.04,
-        0.06
+        0.025,
+        0.045
        ]
       }
-     ]
+     ],
+     "con": "f_pregunta"
     },
     {
      "id": "f_sello_b",
@@ -1280,15 +1284,15 @@
       {
        "texto": "«Tu abuela conocía un paso viejo que ya nadie usaba».",
        "ancla": [
-        0.04,
-        0.06
+        0.035,
+        0.035
        ]
       },
       {
        "texto": "«Lo abrió con su sello de campanera.\nEl sello se consumió mientras yo cruzaba».",
        "ancla": [
-        0.04,
-        0.74
+        0.46,
+        0.72
        ]
       }
      ]
@@ -1320,10 +1324,16 @@
       {
        "texto": "«Antes de separarnos me puso su campanilla en las manos».",
        "ancla": [
-        0.12,
-        0.82
+        0.04,
+        0.68
        ]
       }
+     ],
+     "camara": [
+      24,
+      818,
+      663,
+      397
      ]
     },
     {
@@ -1353,11 +1363,12 @@
       {
        "texto": "«Ella se quedó dentro.\nAlguien tenía que seguir cuidando de Valdara, nuestra aldea».",
        "ancla": [
-        0.05,
-        0.04
+        0.045,
+        0.68
        ]
       }
-     ]
+     ],
+     "con": "f_manos_b"
     },
     {
      "id": "f_fuera",
@@ -1383,8 +1394,8 @@
       {
        "texto": "«El paso se cerró detrás de mí.\nNo he vuelto a verla».",
        "ancla": [
-        0.08,
-        0.04
+        0.06,
+        0.08
        ]
       }
      ]
@@ -1413,7 +1424,7 @@
       {
        "texto": "Porque allí todavía saben cómo retenerme.\nY porque tuve miedo de no poder regresar contigo.",
        "ancla": [
-        0.02,
+        0.03,
         0.04
        ],
        "tipo": "globo",
@@ -1457,15 +1468,15 @@
       {
        "texto": "El bosque recuerda a todos los que vivieron en él, y así los retiene.\nA ti nunca te ha visto.",
        "ancla": [
-        0.02,
-        0.02
+        0.035,
+        0.035
        ]
       },
       {
        "texto": "Yo no estoy en sus recuerdos.",
        "ancla": [
-        0.02,
-        0.5
+        0.025,
+        0.64
        ],
        "tipo": "globo",
        "cola": [
@@ -1476,8 +1487,8 @@
       {
        "texto": "Por eso no podrá hacerte olvidar.\nPero tampoco te abrirá los caminos.",
        "ancla": [
-        0.48,
-        0.62
+        0.44,
+        0.78
        ],
        "tipo": "globo",
        "cola": [
@@ -1510,15 +1521,8 @@
      "sombra": true,
      "sonido": "papel",
      "se_ve": "Primer plano sobre la mesa: el bolso cruzado marrón abierto; las manos del protagonista guardan un pan envuelto en un paño, la carta doblada y la fotografía antigua. Luz de vela.",
-     "textos": [
-      {
-       "texto": "Esa misma noche preparaste el bolso: comida, la carta y la fotografía.",
-       "ancla": [
-        0.05,
-        0.76
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "d_detener_b"
     },
     {
      "id": "d_detener_b",
@@ -1542,7 +1546,7 @@
      "se_ve": "Vertical, de noche todavía, en el umbral: Alma sujeta al protagonista por los hombros con las dos manos, inclinada hacia él, la cara llena de miedo, intentando detenerlo; él sostiene su mirada, firme. La puerta abierta detrás, oscuridad azul.",
      "textos": [
       {
-       "texto": "Tu madre intentó detenerte.\nCuando entendió que te irías de todos modos, dejó de discutir y te ayudó.",
+       "texto": "Alma intentó detenerte. Luego te ayudó a preparar el bolso.",
        "ancla": [
         0.05,
         0.03
@@ -1576,15 +1580,15 @@
       {
        "texto": "Al amanecer te entregó la campanilla y te enseñó a sujetarla para que no sonara sin querer.",
        "ancla": [
-        0.01,
+        0.03,
         0.02
        ]
       },
       {
        "texto": "Si algo cambia y tú lo recuerdas distinto, apúntalo y guárdalo junto a la campanilla.",
        "ancla": [
-        0.6,
-        0.58
+        0.57,
+        0.65
        ],
        "tipo": "globo",
        "cola": [
@@ -1635,8 +1639,8 @@
       {
        "texto": "Voy a encontrarla.\nY volveremos.",
        "ancla": [
-        0.58,
-        0.52
+        0.035,
+        0.68
        ],
        "tipo": "globo",
        "cola": [
@@ -1670,8 +1674,8 @@
       {
        "texto": "No prometas que podrás arreglarlo todo.\nPromete que pedirás ayuda.",
        "ancla": [
-        0.46,
-        0.62
+        0.06,
+        0.7
        ],
        "tipo": "globo",
        "cola": [
@@ -1702,7 +1706,8 @@
      "color_marco": "#241a26",
      "sonido": "pasos",
      "se_ve": "Vertical, desde DENTRO de la casa en penumbra: la silueta de Alma, de espaldas, en el vano de la puerta abierta, una mano en el marco; fuera, a plena luz dorada del amanecer, el protagonista ya pequeño se aleja por un sendero hacia una línea oscura de bosque en el horizonte. No se vuelve.",
-     "textos": []
+     "textos": [],
+     "con": "d_promesa"
     }
    ]
   },
@@ -1750,17 +1755,9 @@
      "marco": 6,
      "color_marco": "#e9e2d0",
      "sombra": true,
-     "sonido": "viento",
      "se_ve": "Panorámica: desde lo alto de una loma, de día, un bosque inmenso y oscuro llena el horizonte de lado a lado, como un mar de copas; un sendero estrecho baja por la hierba hasta perderse en él; en el sendero, diminuto, el protagonista con su bufanda granate. En el centro del bosque, muy lejos, asoma apenas una copa clara. Todo en la franja central.",
-     "textos": [
-      {
-       "texto": "El bosque deja entrar a los viajeros.\nLo difícil es salir.",
-       "ancla": [
-        0.04,
-        0.12
-       ]
-      }
-     ]
+     "textos": [],
+     "con": "p4_0"
     },
     {
      "id": "p4_0",
@@ -1794,7 +1791,14 @@
        "texto": "Has venido a Valdara para buscar a Nara, tu abuela.",
        "ancla": [
         0.08,
-        0.6
+        0.615
+       ]
+      },
+      {
+       "texto": "Tu madre te dio una campanilla y una advertencia: conserva pruebas de lo que recuerdas.",
+       "ancla": [
+        0.08,
+        0.8
        ]
       }
      ]
@@ -1804,5 +1808,6 @@
  ],
  "cierre": {
   "titulo": "EL BOSQUE DE LOS OLVIDADOS"
- }
+ },
+ "lectura_por_encuadres": true
 }

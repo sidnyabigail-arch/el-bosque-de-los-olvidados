@@ -1,0 +1,153 @@
+--- a/ElBosque/Assets/_Project/Scripts/Rendering/FocusBlurFeature.cs
++++ b/ElBosque/Assets/_Project/Scripts/Rendering/FocusBlurFeature.cs
+@@ -102,6 +102,8 @@
+ 
+             static readonly int BlitTextureId = Shader.PropertyToID("_BlitTexture");
+             static readonly int BlitScaleBiasId = Shader.PropertyToID("_BlitScaleBias");
++            static readonly int GhostTextureId = Shader.PropertyToID("_DesenfoqueFantasmas");
++            static readonly int HasGhostsId = Shader.PropertyToID("_DesenfoqueUsaFantasmas");
+             static readonly int DepthId = Shader.PropertyToID("_DesenfoqueProfundidad");
+             static readonly int FarLayerId = Shader.PropertyToID("_DesenfoqueLejos");
+             static readonly int NearLayerId = Shader.PropertyToID("_DesenfoqueCerca");
+@@ -165,6 +167,7 @@
+                 internal int shaderPass;
+                 internal TextureHandle source;
+                 internal TextureHandle depth;
++                internal TextureHandle ghostDepth;
+                 internal TextureHandle farLayer;
+                 internal TextureHandle nearLayer;
+                 internal Vector4 projection;
+@@ -185,6 +188,9 @@
+                 TextureHandle source = resources.cameraColor;
+                 TextureHandle depth = resources.cameraDepthTexture;
+                 if (!source.IsValid() || !depth.IsValid()) return;
++
++                TextureHandle ghostDepth = frameData.Contains<ProfundidadDeFantasmas>()
++                    ? frameData.Get<ProfundidadDeFantasmas>().distanciaYOpacidad : TextureHandle.nullHandle;
+ 
+                 TextureDesc fullDesc = renderGraph.GetTextureDesc(source);
+                 int width = fullDesc.width, height = fullDesc.height;
+@@ -244,6 +250,8 @@
+                     Fill(data, ReducePass, source, depth, TextureHandle.nullHandle, TextureHandle.nullHandle, projection, farParams, nearParams, texel, size);
+                     builder.UseTexture(source, AccessFlags.Read);
+                     builder.UseTexture(depth, AccessFlags.Read);
++                    data.ghostDepth = ghostDepth;
++                    if (ghostDepth.IsValid()) builder.UseTexture(ghostDepth, AccessFlags.Read);
+                     builder.SetRenderAttachment(reduced, 0, AccessFlags.Write);
+                     builder.SetRenderFunc(static (PassData d, RasterGraphContext context) => Execute(d, context));
+                 }
+@@ -275,6 +283,8 @@
+                     Fill(data, ComposePass, source, depth, farFiltered, nearFiltered, projection, farParams, nearParams, texel, size);
+                     builder.UseTexture(source, AccessFlags.Read);
+                     builder.UseTexture(depth, AccessFlags.Read);
++                    data.ghostDepth = ghostDepth;
++                    if (ghostDepth.IsValid()) builder.UseTexture(ghostDepth, AccessFlags.Read);
+                     builder.UseTexture(farFiltered, AccessFlags.Read);
+                     builder.UseTexture(nearFiltered, AccessFlags.Read);
+                     builder.SetRenderAttachment(output, 0, AccessFlags.Write);
+@@ -319,7 +329,12 @@
+                 MaterialPropertyBlock block = Block;
+                 block.Clear();
+                 if (data.source.IsValid()) block.SetTexture(BlitTextureId, (Texture)data.source);
+-                if (data.depth.IsValid()) block.SetTexture(DepthId, (Texture)data.depth);
++                if (data.depth.IsValid())
++                {
++                    block.SetTexture(DepthId, (Texture)data.depth);
++                    block.SetFloat(HasGhostsId, data.ghostDepth.IsValid() ? 1f : 0f);
++                    if (data.ghostDepth.IsValid()) block.SetTexture(GhostTextureId, (Texture)data.ghostDepth);
++                }
+                 if (data.farLayer.IsValid()) block.SetTexture(FarLayerId, (Texture)data.farLayer);
+                 if (data.nearLayer.IsValid()) block.SetTexture(NearLayerId, (Texture)data.nearLayer);
+                 block.SetVector(BlitScaleBiasId, new Vector4(1f, 1f, 0f, 0f));
+--- a/ElBosque/Assets/_Project/Scripts/Rendering/GhostFeature.cs
++++ b/ElBosque/Assets/_Project/Scripts/Rendering/GhostFeature.cs
+@@ -9,6 +9,13 @@
+ 
+ namespace ElBosque.Rendering
+ {
++    // Un dato por cámara y fotograma. El desenfoque lo consume solo cuando hubo un pase de fantasmas.
++    internal sealed class ProfundidadDeFantasmas : ContextItem
++    {
++        internal TextureHandle distanciaYOpacidad;
++        public override void Reset() => distanciaYOpacidad = TextureHandle.nullHandle;
++    }
++
+     [DisallowMultipleRendererFeature("Ocultación suave")]
+     public sealed class GhostFeature : ScriptableRendererFeature
+     {
+@@ -96,10 +103,11 @@
+                 desc.clearBuffer = true;
+                 var depth = graph.CreateTexture(desc);
+                 desc.name = "Distancia a la cara visible del fantasma";
+-                desc.format = GraphicsFormat.R32_SFloat;
++                desc.format = GraphicsFormat.R32G32_SFloat;
+                 desc.clearColor = UnityEngine.Color.clear;
+                 desc.bindTextureMS = false;
+                 var eyeDepth = graph.CreateTexture(desc);
++                frame.GetOrCreate<ProfundidadDeFantasmas>().distanciaYOpacidad = eyeDepth;
+ 
+                 RendererListHandle List(ShaderTagId tag) => graph.CreateRendererList(new RendererListDesc(tag,rendering.cullResults,view.camera) {
+                     renderQueueRange = RenderQueueRange.all, sortingCriteria = SortingCriteria.CommonOpaque,
+--- a/ElBosque/Assets/_Project/Shaders/DibujoFantasma.shader
++++ b/ElBosque/Assets/_Project/Shaders/DibujoFantasma.shader
+@@ -40,7 +40,7 @@
+             Name "Profundidad fantasma"
+             Tags { "LightMode"="ElBosqueGhostDepth" }
+             Cull [_Cull]
+-            ColorMask R
++            ColorMask RG
+             ZWrite On
+             ZTest LEqual
+             HLSLPROGRAM
+@@ -48,7 +48,7 @@
+             #pragma fragment Frag
+             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+             float4 Vert(float4 p : POSITION) : SV_POSITION { return TransformWorldToHClip(WindyWorld(p.xyz)); }
+-            float Frag(float4 p : SV_POSITION) : SV_Target
++            float2 Frag(float4 p : SV_POSITION) : SV_Target
+             {
+                 float fondo = LoadSceneDepth(uint2(p.xy));
+                 #if UNITY_REVERSED_Z
+@@ -57,11 +57,11 @@
+                 clip(fondo - p.z);
+                 #endif
+                 float raw = p.z;
+-                if (unity_OrthoParams.w < 0.5) return LinearEyeDepth(raw, _ZBufferParams);
++                if (unity_OrthoParams.w < 0.5) return float2(LinearEyeDepth(raw, _ZBufferParams), _GhostOpacity);
+                 #if UNITY_REVERSED_Z
+                 raw = 1.0 - raw;
+                 #endif
+-                return lerp(_ProjectionParams.y, _ProjectionParams.z, raw);
++                return float2(lerp(_ProjectionParams.y, _ProjectionParams.z, raw), _GhostOpacity);
+             }
+             ENDHLSL
+         }
+--- a/ElBosque/Assets/_Project/Shaders/Luz/Desenfoque.shader
++++ b/ElBosque/Assets/_Project/Shaders/Luz/Desenfoque.shader
+@@ -21,6 +21,8 @@
+         #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
+ 
+         TEXTURE2D_X_FLOAT(_DesenfoqueProfundidad);
++        TEXTURE2D_X(_DesenfoqueFantasmas);
++        float _DesenfoqueUsaFantasmas;
+         TEXTURE2D(_DesenfoqueLejos);
+         TEXTURE2D(_DesenfoqueCerca);
+ 
+@@ -64,7 +66,16 @@
+ 
+         float CocEnPixel(int2 p)
+         {
+-            return CirculoDeConfusion(ProfundidadDeVista(LOAD_TEXTURE2D_X(_DesenfoqueProfundidad, p).r));
++            float fondo = CirculoDeConfusion(ProfundidadDeVista(LOAD_TEXTURE2D_X(_DesenfoqueProfundidad, p).r));
++            UNITY_BRANCH if (_DesenfoqueUsaFantasmas > 0)
++            {
++                float2 superficie = LOAD_TEXTURE2D_X(_DesenfoqueFantasmas, p).rg;
++                // Al empezar el fundido sigue enfocándose la superficie visible. Al hacerse
++                // transparente predomina el fondo para que los rasgos del gato se distingan.
++                float peso = smoothstep(0.30, 1.0, superficie.y);
++                return lerp(fondo, CirculoDeConfusion(superficie.x), peso);
++            }
++            return fondo;
+         }
+ 
+         // Peso extra de los puntos brillantes: abren en discos en lugar de diluirse.

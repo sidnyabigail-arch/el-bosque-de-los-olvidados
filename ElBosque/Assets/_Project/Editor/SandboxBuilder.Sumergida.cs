@@ -78,6 +78,7 @@ namespace ElBosque.EditorTools
             BuildSumergidaWorld(world);
             BuildSumergidaReviewCamera(world);
 
+            MontaAmbienteRegional(scene, "AldeaSumergida");
             EditorSceneManager.SaveScene(scene, SumergidaPath);
             RegisterScenes();
             AssetDatabase.SaveAssets();

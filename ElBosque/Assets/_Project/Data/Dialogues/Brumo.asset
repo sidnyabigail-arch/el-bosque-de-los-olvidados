@@ -16,17 +16,23 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "As\xED que t\xFA traes la campanilla. Pasa: la cama ya sirve y el techo
-        aguanta."
+      text: "Descansa aqu\xED. Si ma\xF1ana quieres ayudarme con el tejado, nos vendr\xE1
+        bien a los dos."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "Cuelga este farol junto a la puerta. De noche te traer\xE1 de vuelta."
+      text: "Pip te ayudar\xE1 con el farol. Cuando est\xE9is los dos en el porche,
+        cu\xE9lgalo en ese gancho."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -27.45, y: 0, z: 2.9}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: brumo_conocido
     giveItem: {fileID: 11400000, guid: bb1d4a0049d0d4bbda2e883f8c6a5a12, type: 2}
@@ -34,16 +40,77 @@ MonoBehaviour:
   - id: menu
     lines: []
     choices:
+    - text: "Brumo, \xBFte acuerdas de Pip?"
+      target: pip
+      requiresFlag: mora_explanada
+      alsoRequiresFlag: 
+      hiddenAfter: 
     - text: "\xBFQu\xE9 es esa caja?"
       target: caja
       requiresFlag: 
-    - text: "Brumo, \xBFte acuerdas de Pip?"
-      target: pip
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "\xBFPuedo quedarme a dormir?"
+      target: dormir
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: ancla/activada
+    - text: "El ancla est\xE1 lista. \xBFPuedo descansar?"
+      target: descanso
+      requiresFlag: ancla/activada
+      alsoRequiresFlag: 
+      hiddenAfter: noche
+    - text: "\xBFRecuerdas a Pip?"
+      target: marca_de_mora
       requiresFlag: amanecer
+      alsoRequiresFlag: 
+      hiddenAfter: mora_explanada
     - text: Hasta luego.
       target: 
       requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
     next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: descanso
+    lines:
+    - speaker: 
+      text: "S\xED. Has protegido lo que elegiste. La cama est\xE1 preparada."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: dormir
+    lines:
+    - speaker: 
+      text: Claro. Primero registra la cinta en la caja. Luego lleva el fragmento
+        al soporte de bronce junto al pozo.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Mora dej\xF3 all\xED las dos fichas. Lee qu\xE9 puedes salvar y elige.
+        Despu\xE9s vuelve a descansar."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
     setFlag: 
     giveItem: {fileID: 0}
     giveAmount: 1
@@ -55,42 +122,66 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
       text: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: marca_de_mora
+    lines:
+    - speaker: 
+      text: "Mora est\xE1 comparando el terreno del este con su mapa. Busca la marca
+        del solar y ll\xE9vale tu cinta."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
     setFlag: 
     giveItem: {fileID: 0}
     giveAmount: 1
   - id: pip
     lines:
     - speaker: 
-      text: "\xBFPip? No\u2026 No me suena."
+      text: "\xBFPip? No\u2026 Pero esta cinta lleva la firma que guardamos en la
+        caja."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: "T\xFA"
-      text: "Mira la cinta. Est\xE1 registrada en tu caja."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "La firma es real. Lo que protegiste resisti\xF3. La ra\xEDz del este
-        fall\xF3 m\xE1s all\xE1 de este soporte."
+      text: "Lo que protegiste resisti\xF3. La ra\xEDz del este fall\xF3 m\xE1s all\xE1
+        de este soporte."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
       text: "Si alguien lo sac\xF3 de su sitio, el molino lo sabr\xE1: guarda los
         caminos de la aldea. Te lo marco en el mapa, al norte."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
-    next: menu
+    focusFirstChoice: 0
+    next: 
     setFlag: brumo_mapa
     giveItem: {fileID: 0}
     giveAmount: 1

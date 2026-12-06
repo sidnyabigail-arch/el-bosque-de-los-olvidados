@@ -149,32 +149,12 @@ namespace ElBosque.EditorTools
 
         // ---------- Biblioteca ----------
 
-        /// <summary>
-        /// El árbol biblioteca en la otra orilla (v4): un árbol enorme de unos 19 m, con la puerta en arco sobre
-        /// escalones de piedra mirando al puente B, y su claro de lectura. Tronco, raíces y escalones son
-        /// colisión; el tronco y la copa se ocultan por separado si tapan al gato.
-        /// </summary>
+        /// <summary>Árbol biblioteca, su acceso transitable y el claro que lo conecta con el puente B.</summary>
         static void BuildLibrary(Transform village, Transform lanes)
         {
             Transform library = Group("Biblioteca de Lira", village);
             library.SetLocalPositionAndRotation(LibraryCenter, Quaternion.Euler(0f, LibraryYaw, 0f));
-            Transform trunk = Occluder("Tronco", library);
-            // El cilindro de Unity choca como una cápsula: se hunde para que a ras de suelo tenga todo su radio.
-            Solid(Primitive(PrimitiveType.Cylinder, "Tronco (bloqueo)", trunk, Vector3.zero, new Vector3(6.2f, 6f, 6.2f), null));
-            for (int i = 0; i < 11; i++)
-            {
-                // Los mismos contrafuertes de la pieza, del tronco hacia fuera.
-                float angle = (-56f + i * 29f) * Mathf.Deg2Rad;
-                var direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
-                var root = new GameObject("Raíz (bloqueo)");
-                root.transform.SetParent(trunk, false);
-                root.transform.localPosition = direction * 4.1f + Vector3.up * 0.6f;
-                root.transform.localRotation = Quaternion.LookRotation(direction);
-                root.AddComponent<BoxCollider>().size = new Vector3(1.1f, 1.2f, 3.2f);
-            }
-            Blocker("Escalones (bloqueo)", trunk, new Vector3(0f, 0.3f, -3.65f), new Vector3(3.3f, 0.6f, 1.7f));
-            Blocker("Estantería (bloqueo)", trunk, new Vector3(-2.35f, 0.8f, -2.3f), new Vector3(1.6f, 1.6f, 0.6f));
-            Kit("Biblioteca_Arbol_Tronco", trunk, Vector3.zero);
+            Occluder("Tronco", library);
             Transform crown = Occluder("Copa", library);
             var crownCollider = new GameObject("Copa (ocultación)").AddComponent<SphereCollider>();
             crownCollider.transform.SetParent(crown, false);
@@ -191,6 +171,8 @@ namespace ElBosque.EditorTools
                 libraryLight.range = 6f;
                 libraryLight.intensity = 1.8f;
             }
+
+            BuildLibraryInterior(library, MountLibraryEntrance(library));
 
             // Claro de lectura en el eje de la puerta: el camino del puente B desemboca en un corro de losas
             // y desde ahí se ve el árbol de frente. Bancos a los lados, mesa, piedra del pacto y flores.

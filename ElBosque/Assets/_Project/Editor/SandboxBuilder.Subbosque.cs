@@ -91,6 +91,7 @@ namespace ElBosque.EditorTools
             {
                 MontaReflejos(scene, "Subbosque");
                 MontaVida(scene, "Subbosque");
+                MontaLuz(scene, "Subbosque");
             }
             EditorSceneManager.SaveScene(scene,SubScene);
             if (finishedArt && !EditorBuildSettings.scenes.Any(entry => entry.path == SubScene))

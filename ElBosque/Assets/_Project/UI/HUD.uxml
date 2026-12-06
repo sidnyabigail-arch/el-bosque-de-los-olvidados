@@ -38,6 +38,7 @@
                 <ui:Label class="dialogue__hint" text="Salir" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Label name="bookControls" class="book-controls hidden" picking-mode="Ignore" />
         <ui:VisualElement name="resonance" class="resonance" picking-mode="Ignore">
             <ui:Label name="resonanceKey" class="keycap keycap--small" picking-mode="Ignore" />
             <ui:VisualElement class="hold-bar resonance__bar" picking-mode="Ignore">

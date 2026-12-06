@@ -1,16 +1,14 @@
 using ElBosque.Audio;
 using ElBosque.Interaction;
 using ElBosque.Vfx;
+using ElBosque.Weather;
 using UnityEngine;
 
 namespace ElBosque.Player
 {
     /// <summary>
-    /// Polvo y efectos del desplazamiento del gato, sin tocar su motor: los pasos siguen la fase del ciclo del Animator
-    /// (Caminar y Correr apoyan el pie izquierdo al empezar el ciclo y el derecho a la mitad, como mira CatSounds para el
-    /// sonido; sin ese estado, por distancia), en el pie que apoya (hueso Humanoid, no un nombre de objeto). Marcha: un poco
-    /// de polvo solo en tierra; carrera: en cada apoyo. Frenada y media vuelta corriendo, polvo de frenada; arrancar a
-    /// correr, un impulso; llegar de un paso contextual, polvo de aterrizaje; recoger algo, su destello.
+    /// Detecta cada apoyo del ciclo del Animator o, si no hay locomoción animada, por distancia.
+    /// El sonido, las huellas, el polvo y las ondas usan el mismo punto de contacto.
     /// Lo añade <see cref="ElBosque.Combat.CombatFeel"/> al cargar la escena si falta.
     /// </summary>
     [DefaultExecutionOrder(120)]
@@ -41,6 +39,8 @@ namespace ElBosque.Player
             interactor = GetComponent<Interactor>();
         }
 
+        void Start() => sounds = GetComponent<CatSounds>();
+
         void OnEnable()
         {
             if (motor != null)
@@ -67,12 +67,12 @@ namespace ElBosque.Player
         {
             if (motor == null) return;
             bool busy = motor.IsBusy;
-            if (!busy && wasBusy) Vfx.Vfx.Play(VfxKey.PolvoAterrizaje, transform.position, transform.forward, 0.8f);
+            if (!busy && wasBusy && !HayCapaEnElCentro()) Vfx.Vfx.Play(VfxKey.PolvoAterrizaje, transform.position, transform.forward, 0.8f);
             wasBusy = busy;
 
             float speed = motor.PlanarVelocity.magnitude;
             bool grounded = controller == null || controller.isGrounded;
-            if (busy || motor.IsLocked || speed < MinSpeed || !grounded)
+            if (busy || motor.IsLocked || Time.deltaTime <= 0f || speed < (sounds ? sounds.VelocidadMinima : MinSpeed) || !grounded)
             {
                 halfCycle = int.MinValue;
                 travelled = 0f;
@@ -85,8 +85,9 @@ namespace ElBosque.Player
                 return;
             }
             travelled += speed * Time.deltaTime;
-            if (travelled < WalkStride) return;
-            travelled -= WalkStride;
+            float stride = sounds ? sounds.Zancada(speed) : WalkStride;
+            if (travelled < stride) return;
+            travelled -= stride;
             Footfall(leftNext, speed);
             leftNext = !leftNext;
         }
@@ -102,7 +103,7 @@ namespace ElBosque.Player
                 halfCycle = int.MinValue;
                 return false;
             }
-            int half = Mathf.FloorToInt(state.normalizedTime * 2f);
+            int half = Mathf.FloorToInt((state.normalizedTime - (sounds ? sounds.FaseDeApoyo : 0f)) * 2f);
             if (halfCycle == int.MinValue || half < halfCycle)
             {
                 halfCycle = half;
@@ -118,37 +119,60 @@ namespace ElBosque.Player
         void Footfall(bool left, float speed)
         {
             Footfalls++;
-            Vector3 at = Foot(left);
-            Vector3 heading = motor.PlanarVelocity.sqrMagnitude > 1e-4f ? motor.PlanarVelocity.normalized : transform.forward;
-            if (speed >= RunDustSpeed) Vfx.Vfx.Play(VfxKey.PolvoCarrera, at, heading, 0.8f);
-            // A ×0,5 las manchas medían 11–14 px desde la cámara de juego y casi no se veían.
-            else if (Ground() == Surface.Tierra) Vfx.Vfx.Play(VfxKey.PolvoPaso, at, heading, 0.8f);
+            Vector3 pie = Foot(left);
+            bool tocando = FootstepSurface.SueloBajo(pie, transform, MascaraSuelo, out var apoyo) && apoyo.distance <= .64f;
+            Vector3 punto = tocando ? apoyo.point : pie;
+            Surface suelo = sounds ? sounds.SuperficieEn(pie, tocando ? apoyo : default) : Surface.Tierra;
+            var clima = ClimaRegional.EnEscena(gameObject.scene);
+            bool charco = false;
+            float cantidad = clima && tocando ? clima.CapaEn(apoyo, out charco) : 0f;
+            if (sounds && sounds.isActiveAndEnabled)
+                sounds.Step(suelo, punto, speed, clima, cantidad, charco);
+            if (!tocando) return;
+            if (cantidad > .025f)
+            {
+                clima.Pisar(apoyo, Heading, speed, cantidad, charco);
+                return;
+            }
+            if (speed >= RunDustSpeed) Vfx.Vfx.Play(VfxKey.PolvoCarrera, punto, Heading, .8f);
+            else if (suelo == Surface.Tierra) Vfx.Vfx.Play(VfxKey.PolvoPaso, punto, Heading, .8f);
         }
 
         Vector3 Foot(bool left)
         {
             Vector3 at = transform.position;
-            if (animator != null && animator.isHuman)
+            if (animator && animator.isHuman)
             {
                 Transform foot = animator.GetBoneTransform(left ? HumanBodyBones.LeftFoot : HumanBodyBones.RightFoot);
-                if (foot != null) at = new Vector3(foot.position.x, transform.position.y, foot.position.z);
+                if (foot) return new Vector3(foot.position.x, at.y, foot.position.z);
             }
-            return at;
+            return at + transform.right * (left ? -.092f : .092f);
         }
 
-        Surface Ground()
-        {
-            if (sounds == null) sounds = GetComponent<CatSounds>();
-            return sounds != null ? sounds.DetectSurface() : Surface.Tierra;
-        }
-
+        int MascaraSuelo => sounds ? sounds.MascaraSuelo : Physics.DefaultRaycastLayers;
         Vector3 Heading => motor.PlanarVelocity.sqrMagnitude > 1e-4f ? motor.PlanarVelocity.normalized : transform.forward;
 
-        void OnBraked() => Vfx.Vfx.Play(VfxKey.PolvoFrenada, transform.position, Heading);
+        bool HayCapaEnElCentro()
+        {
+            var clima = ClimaRegional.EnEscena(gameObject.scene);
+            return clima && FootstepSurface.SueloBajo(transform.position, transform, MascaraSuelo, out var apoyo)
+                && clima.CapaEn(apoyo, out _) > .025f;
+        }
 
-        void OnPivoted() => Vfx.Vfx.Play(VfxKey.PolvoFrenada, transform.position, Heading, 1.2f);
+        void OnBraked()
+        {
+            if (!HayCapaEnElCentro()) Vfx.Vfx.Play(VfxKey.PolvoFrenada, transform.position, Heading);
+        }
 
-        void OnRunStarted() => Vfx.Vfx.Play(VfxKey.PolvoCarrera, transform.position, transform.forward, 1f);
+        void OnPivoted()
+        {
+            if (!HayCapaEnElCentro()) Vfx.Vfx.Play(VfxKey.PolvoFrenada, transform.position, Heading, 1.2f);
+        }
+
+        void OnRunStarted()
+        {
+            if (!HayCapaEnElCentro()) Vfx.Vfx.Play(VfxKey.PolvoCarrera, transform.position, transform.forward, 1f);
+        }
 
         void OnInteracted(IInteractable target)
         {

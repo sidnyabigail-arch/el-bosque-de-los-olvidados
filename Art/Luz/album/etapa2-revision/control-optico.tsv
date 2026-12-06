@@ -1,0 +1,15 @@
+control	valor	unidad
+v_centro_R_apagada	0.013855191878974438	lineal
+v_centro_G_apagada	0.013855191878974438	lineal
+v_centro_B_apagada	0.013855191878974438	lineal
+v_centro_R_detras	0.23010605573654175	lineal
+v_centro_G_detras	0.062409400939941406	lineal
+v_centro_B_detras	0.016861218959093094	lineal
+v_centro_R_delante	0.9734187722206116	lineal
+v_centro_G_delante	0.547997236251831	lineal
+v_centro_B_delante	0.0645304024219513	lineal
+v_halo_detras_sobre_delante	0.22536377608776093	fraccion
+v_identidad_cero_exr	0	pixeles
+d_primera_columna_azul	385	pixel
+d_delta_R_max_en_azul	0.009781033731997013	lineal
+d_columnas_azules_con_rojo_extra_0.005	5	pixeles

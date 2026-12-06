@@ -1,0 +1,22 @@
+Prueba	Medida	Resultado
+Invocación y esquiva en Sandbox	Raíces visibles a la vez	7
+Invocación y esquiva en Sandbox	Lotes de piedra asentados	7
+Invocación y esquiva en Sandbox	Máximo de nubes simultáneas	26
+Invocación y esquiva en Sandbox	Filamentos de carga	3
+Invocación y esquiva en Sandbox	Máximo peso de rebote (%)	99.9
+Invocación y esquiva en Sandbox	Desfase de savia entre primera y última raíz (s)	0.343
+Invocación y esquiva en Sandbox	Esquivas con mando virtual	1
+Invocación y esquiva en Sandbox	Retirada y regreso por el ensayo	Correctos
+Editor · alta 1080p · reposo	Fotogramas	735
+Editor · alta 1080p · invocación	Fotogramas	833
+Editor · alta 1080p · reposo	Mediana de fotograma en Editor (ms)	5.14
+Editor · alta 1080p · invocación	Mediana de fotograma en Editor (ms)	5.99
+Editor · alta 1080p · reposo	p95 de fotograma en Editor (ms)	6.59
+Editor · alta 1080p · invocación	p95 de fotograma en Editor (ms)	8.69
+Editor · alta 1080p · reposo	Llamadas de dibujo del Editor (mediana)	269
+Editor · alta 1080p · invocación	Llamadas de dibujo del Editor (mediana)	415
+Eco · presión alta · calidad baja · movimiento reducido	Raíces visibles	7
+Eco · presión alta · calidad baja · movimiento reducido	Tinte de la veta	Lavanda
+Eco · presión alta · calidad baja · movimiento reducido	Polvo, filamentos de carga y luz puntual	Inactivos
+Eco durante la pausa	Reloj de la invocación	Congelado
+Cancelación del eco	Raíces y partículas	Recogidas

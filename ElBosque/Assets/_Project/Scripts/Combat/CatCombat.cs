@@ -59,6 +59,7 @@ namespace ElBosque.Combat
         bool activeDone;
         bool connected;
         Collider aimCollider;
+        internal EncounterController DefensaDelPorche { get; set; }
         float lungeTotal;
         float lungeDone;
 
@@ -232,7 +233,19 @@ namespace ElBosque.Combat
             SwingsStarted++;
 
             Vector3 intent = motor.WorldDirection(input.Move);
-            if (intent.sqrMagnitude < 0.04f) intent = transform.forward;
+            if (intent.sqrMagnitude < 0.04f)
+            {
+                intent = transform.forward;
+                // Solo un zarpazo parado junto al sello expuesto de S06 puede aprovechar este giro.
+                // El stick conserva su dirección y el golpe sigue pasando por su caja y su avance normales.
+                if (index == 0 && input.Move.sqrMagnitude < .0001f && motor.PlanarVelocity.sqrMagnitude < .04f && DefensaDelPorche && DefensaDelPorche.isActiveAndEnabled
+                    && DefensaDelPorche.AmenazaNocturna is Corteza defensa && defensa.SelloExpuesto
+                    && defensa.AlAlcanceDelZarpazo(transform.position))
+                {
+                    intent = defensa.transform.position - transform.position;
+                    motor.FaceTowards(intent);
+                }
+            }
             intent = Flat(intent).normalized;
             aimCollider = FindTarget(intent, out float distance);
             lungeTotal = aimCollider != null ? Mathf.Clamp(distance - CatMoves.Assist.ContactGap, 0f, m.Lunge) : m.Lunge;

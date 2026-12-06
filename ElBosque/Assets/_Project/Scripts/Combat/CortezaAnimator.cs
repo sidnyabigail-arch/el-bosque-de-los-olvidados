@@ -127,6 +127,7 @@ namespace ElBosque.Combat
         {
             if (corteza.IsDisarmed) return Disarmed;
             if (corteza.Emerging) return Emerge;
+            if (corteza.GuardaElFlanco) return Dormant;
             switch (corteza.Current)
             {
                 case Corteza.State.Approach:

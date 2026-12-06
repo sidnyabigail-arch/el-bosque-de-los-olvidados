@@ -88,6 +88,7 @@ namespace ElBosque.EditorTools
             SetRef(start, "input", input);
             SetRef(start, "comicView", comic);
             SetRef(start, "opening", opening);
+            ConfigureGardenTitle(start);
             SetRef(start, "titleFont", TitleFont());
 
             EditorSceneManager.SaveScene(scene, InicioPath);
@@ -104,6 +105,7 @@ namespace ElBosque.EditorTools
         [Serializable]
         class ComicJson
         {
+            public bool lectura_por_encuadres;
             public float[] pagina;
             public ComicJsonPage[] paginas;
             public ComicJsonClose cierre;
@@ -271,6 +273,7 @@ namespace ElBosque.EditorTools
             }
 
             comic.pageSize = data.pagina != null && data.pagina.Length >= 2 ? new Vector2(data.pagina[0], data.pagina[1]) : new Vector2(1000f, 1500f);
+            comic.lecturaPorEncuadres = data.lectura_por_encuadres;
             comic.pages = pages.ToArray();
             comic.closingTitle = data.cierre?.titulo ?? "";
             comic.travelSound = ComicSound("", "paso_vineta", missingSounds);

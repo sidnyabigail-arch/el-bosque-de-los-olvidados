@@ -39,6 +39,7 @@ namespace ElBosque.Cameras
         float sinceLook;
 
         CameraZone zone;
+        float giroDeEntrada;
         float targetYaw;
         float targetPitch;
         float yaw;
@@ -46,17 +47,22 @@ namespace ElBosque.Cameras
         float currentDistance;
         bool snapDistance;
 
+        public string ZonaDeVuelta => zone != null && giroDeEntrada == 180f ? zone.ZoneId : null;
         public float YawOffset => yaw;
         public float Pitch => pitch;
         public float YawLimit => yawLimit;
         public Vector2 PitchLimits => pitchLimits;
 
         /// <summary>Entra en una zona: la mirada vuelve a la orientación base.</summary>
-        public void Begin(CameraZone newZone)
+        public void Begin(CameraZone newZone, string zonaDeVueltaGuardada = null)
         {
             zone = newZone;
+            bool haciaLaSalida = zonaDeVueltaGuardada == null
+                ? newZone.EntraPorElFondo(target.position)
+                : !string.IsNullOrEmpty(zonaDeVueltaGuardada) && zonaDeVueltaGuardada == newZone.ZoneId;
+            giroDeEntrada = haciaLaSalida ? 180f : 0f;
             targetYaw = yaw = 0f;
-            targetPitch = pitch = newZone.OpenAir ? openPitch : defaultPitch;
+            targetPitch = pitch = newZone.OpenAir ? openPitch : Mathf.Clamp(newZone.InitialPitch(defaultPitch), pitchLimits.x, pitchLimits.y);
             snapDistance = true;
             lastPosition = target.position;
             sinceLook = followDelay;
@@ -83,7 +89,7 @@ namespace ElBosque.Cameras
             yaw = Mathf.Lerp(yaw, targetYaw, k);
             pitch = Mathf.Lerp(pitch, targetPitch, k);
 
-            Quaternion rotation = Quaternion.Euler(pitch, zone.BaseYaw + yaw, 0f);
+            Quaternion rotation = Quaternion.Euler(pitch, zone.BaseYaw + giroDeEntrada + yaw, 0f);
             Vector3 pivot = target.position + Vector3.up * pivotHeight;
             float reach = open ? openDistance : distance;
             float wanted = reach;
@@ -121,6 +127,13 @@ namespace ElBosque.Cameras
             lastPosition = target.position;
             step.y = 0f;
             if (deltaTime <= 0f || sinceLook < followDelay || step.magnitude / deltaTime < 0.6f) return;
+            if (zone.EncuadrarCurva(target.position, step, zone.BaseYaw + targetYaw, out float curva))
+            {
+                // Mientras se mira con el stick, y durante un instante al soltarlo, manda esa mirada.
+                if (sinceLook > 1.45f && Mathf.Abs(curva) > 2f)
+                    targetYaw += Mathf.Clamp(curva * (1f - Mathf.Exp(-3f * deltaTime)), -followSpeed * deltaTime, followSpeed * deltaTime);
+                return;
+            }
             float heading = Mathf.Atan2(step.x, step.z) * Mathf.Rad2Deg;
             float gap = Mathf.DeltaAngle(zone.BaseYaw + targetYaw, heading);
             // Caminando hacia la cámara no gira: se dejaría atrás al gato dando vueltas.

@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5542679261396512774
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}
+  m_Name: ColorAdjustments
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ColorAdjustments
+  active: 1
+  postExposure:
+    m_OverrideState: 1
+    m_Value: -0.04
+  contrast:
+    m_OverrideState: 1
+    m_Value: 22
+  colorFilter:
+    m_OverrideState: 0
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  hueShift:
+    m_OverrideState: 0
+    m_Value: 0
+  saturation:
+    m_OverrideState: 0
+    m_Value: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: JardinUltimo-Tarde
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components:
+  - {fileID: 1060208927938085812}
+  - {fileID: 6892612582417920402}
+  - {fileID: -5542679261396512774}
+  - {fileID: 8385771565235999535}
+--- !u!114 &1060208927938085812
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5272d1379c033a462bce107dbe5a78d1, type: 3}
+  m_Name: FocusBlur
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.FocusBlur
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  isoNearSharp:
+    m_OverrideState: 0
+    m_Value: 3
+  isoFarSharp:
+    m_OverrideState: 1
+    m_Value: 3
+  isoNearRamp:
+    m_OverrideState: 0
+    m_Value: 3.5
+  isoFarRamp:
+    m_OverrideState: 0
+    m_Value: 3.5
+  isoNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.24
+  isoFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.5
+  terNearSharp:
+    m_OverrideState: 1
+    m_Value: 1.5
+  terFarSharp:
+    m_OverrideState: 1
+    m_Value: 6
+  terNearRamp:
+    m_OverrideState: 1
+    m_Value: 2
+  terFarRamp:
+    m_OverrideState: 1
+    m_Value: 8
+  terNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.1
+  terFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.16
+  insNearSharp:
+    m_OverrideState: 0
+    m_Value: 0.25
+  insFarSharp:
+    m_OverrideState: 0
+    m_Value: 0.25
+  insNearRamp:
+    m_OverrideState: 0
+    m_Value: 0.3
+  insFarRamp:
+    m_OverrideState: 0
+    m_Value: 0.8
+  insNearRadius:
+    m_OverrideState: 0
+    m_Value: 0.5
+  insFarRadius:
+    m_OverrideState: 0
+    m_Value: 2.4
+  highlightThreshold:
+    m_OverrideState: 1
+    m_Value: 1.2
+  highlightBoost:
+    m_OverrideState: 1
+    m_Value: 0
+--- !u!114 &6892612582417920402
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7aabfa1bd0227f0fbdcd52c0d1e7358, type: 3}
+  m_Name: VolumetricLight
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.VolumetricLight
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 1
+  density:
+    m_OverrideState: 1
+    m_Value: 0.0038
+  baseHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  heightFalloff:
+    m_OverrideState: 1
+    m_Value: 2.2
+  maxOpacity:
+    m_OverrideState: 1
+    m_Value: 0.14
+  groundFogDensity:
+    m_OverrideState: 1
+    m_Value: 0
+  groundFogHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  groundFogFalloff:
+    m_OverrideState: 1
+    m_Value: 0.3
+  groundFogDiffuse:
+    m_OverrideState: 0
+    m_Value: 0
+  sunStrength:
+    m_OverrideState: 1
+    m_Value: 1.3
+  sunTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 0.86, b: 0.64, a: 1}
+  anisotropy:
+    m_OverrideState: 0
+    m_Value: 0.2
+  ambientStrength:
+    m_OverrideState: 1
+    m_Value: 0.075
+  ambientTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 0.86, b: 0.64, a: 1}
+  ambientInShadow:
+    m_OverrideState: 1
+    m_Value: 0
+  noiseStrength:
+    m_OverrideState: 0
+    m_Value: 0.4
+  noiseSize:
+    m_OverrideState: 0
+    m_Value: 9
+  wind:
+    m_OverrideState: 0
+    m_Value: {x: 0.24, y: 0.18}
+  localLightStrength:
+    m_OverrideState: 1
+    m_Value: 0.13
+  localLightDensity:
+    m_OverrideState: 1
+    m_Value: 0.027
+  localLightCore:
+    m_OverrideState: 1
+    m_Value: 0.48
+  localLightRange:
+    m_OverrideState: 0
+    m_Value: 0
+--- !u!114 &8385771565235999535
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b2db86121404754db890f4c8dfe81b2, type: 3}
+  m_Name: Bloom
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Bloom
+  active: 1
+  skipIterations:
+    m_OverrideState: 0
+    m_Value: 1
+  threshold:
+    m_OverrideState: 1
+    m_Value: 1.05
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.62
+  scatter:
+    m_OverrideState: 0
+    m_Value: 0.7
+  clamp:
+    m_OverrideState: 0
+    m_Value: 65472
+  tint:
+    m_OverrideState: 0
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  highQualityFiltering:
+    m_OverrideState: 0
+    m_Value: 0
+  filter:
+    m_OverrideState: 0
+    m_Value: 0
+  downscale:
+    m_OverrideState: 0
+    m_Value: 0
+  maxIterations:
+    m_OverrideState: 0
+    m_Value: 6
+  dirtTexture:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+    dimension: 1
+  dirtIntensity:
+    m_OverrideState: 0
+    m_Value: 0

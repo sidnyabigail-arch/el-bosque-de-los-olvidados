@@ -57,8 +57,10 @@ namespace ElBosque.EditorTools
 
             Transform world = new GameObject("Mundo").transform;
             BuildJardinWorld(world);
+            PrepareGardenExpedition(world);
             BuildJardinReviewCamera(world);
 
+            MontaAmbienteRegional(scene, "JardinUltimo");
             EditorSceneManager.SaveScene(scene, JardinPath);
             RegisterScenes();
             AssetDatabase.SaveAssets();

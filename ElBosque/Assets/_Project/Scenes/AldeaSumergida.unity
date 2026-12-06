@@ -16274,6 +16274,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &339949898
 GameObject:
   m_ObjectHideFlags: 0
@@ -32914,6 +32920,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &494374904
 GameObject:
   m_ObjectHideFlags: 0
@@ -33675,9 +33687,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Player.CatMotor
   walkSpeed: 2.2
   runSpeed: 3.8
-  acceleration: 20
-  deceleration: 28
-  turnSpeed: 720
   gravity: -20
   runToggle: 0
   input: {fileID: 513958771}
@@ -33701,7 +33710,6 @@ MonoBehaviour:
   radius: 2.5
   cooldown: 4
   ringVisual: {fileID: 1446418510}
-  ringSeconds: 0.35
   originHeight: 0.5
 --- !u!114 &513958775
 MonoBehaviour:
@@ -33759,6 +33767,7 @@ MonoBehaviour:
   interactor: {fileID: 513958776}
   director: {fileID: 1675267585}
   visual: {fileID: 1197040016}
+  steppedInIso: 0
   drawingsPerSecond: 12
   facingStep: 45
   speedDamping: 0.08
@@ -33782,17 +33791,9 @@ MonoBehaviour:
   health: {fileID: 513958775}
   director: {fileID: 1675267585}
   slashVisual: {fileID: 1306922093}
-  attackSeconds: 0.3
-  attackActive: {x: 0.08, y: 0.14}
-  attackReach: 0.8
-  attackHalfWidth: 0.4
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  dodgeDistance: 1.2
-  dodgeSeconds: 0.35
-  dodgeRecovery: 0.35
-  inputBuffer: 0.12
 --- !u!114 &513958779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34120,6 +34121,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &521416283
 GameObject:
   m_ObjectHideFlags: 0
@@ -38829,6 +38836,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &575320599
 GameObject:
   m_ObjectHideFlags: 0
@@ -40421,6 +40434,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &629982836
 GameObject:
   m_ObjectHideFlags: 0
@@ -40593,6 +40612,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &632204592
 GameObject:
   m_ObjectHideFlags: 0
@@ -46215,6 +46240,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &730234986
 GameObject:
   m_ObjectHideFlags: 0
@@ -50137,6 +50168,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788966188}
   m_Mesh: {fileID: 1553659181490384809, guid: 669aeb3e8e92fb24d8bdc8e9719ba0e9, type: 2}
+--- !u!1 &790855340
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 790855342}
+  - component: {fileID: 790855341}
+  m_Layer: 0
+  m_Name: Sol y sombras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &790855341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790855340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7421f45d74a5399bc487cc373ef5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Lighting.LuzRegional
+  vidriosFarol: []
+  materialDelVidrio: 
+  otrasLuces: []
+  farolesAdicionales: []
+  acentos:
+  - luz: {fileID: 1540779123}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 326580097}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1096304290}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 2018603194}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1373959343}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1846388375}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1083488068}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1933410958}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1183228825}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 239171580}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 1075564464}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 108346429}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  - luz: {fileID: 436110920}
+    intensidad: 3.2
+    alcance: 5
+    color: {r: 1, g: 0.66, b: 0.37, a: 1}
+  carta: {fileID: 2800000, guid: dcb7bc4e1b3c49b98feaf33aba35594d, type: 3}
+  dia: {fileID: 0}
+  gato: {fileID: 0}
+  solRegional: {fileID: 1244400470}
+  filtroRegional: {r: 0.83, g: 1, b: 1.05, a: 1}
+  sombraRegional: 0.58
+  elevacionRegional: -1
+  intensidadRegional: 0.93
+  sombraDuraRegional: 0
+  tarde:
+    sombraDeNube: 0.12
+    umbral: 0.48
+    suavidad: 0.3
+    velocidad: 0.13
+    multiplicadorSombra: {r: 0.9, g: 1.05, b: 1.07, a: 1}
+    volumen: {fileID: 11400000, guid: 64ed44e115225d560bf9f11a6b3a7b1d, type: 2}
+  noche:
+    sombraDeNube: 0.07
+    umbral: 0.62
+    suavidad: 0.17
+    velocidad: 0.15
+    multiplicadorSombra: {r: 0.57, g: 0.71, b: 0.78, a: 1}
+    volumen: {fileID: 0}
+  amanecer:
+    sombraDeNube: 0.34
+    umbral: 0.57
+    suavidad: 0.12
+    velocidad: 0.27
+    multiplicadorSombra: {r: 0.48, g: 0.62, b: 0.73, a: 1}
+    volumen: {fileID: 0}
+  ventanas: []
+  fachadas: []
+  volumenes:
+  - {fileID: 1731916059}
+  metrosPorCarta: 96
+--- !u!4 &790855342
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790855340}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1731916060}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &793325877
 GameObject:
   m_ObjectHideFlags: 0
@@ -70561,6 +70729,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1137775485
 GameObject:
   m_ObjectHideFlags: 0
@@ -75422,6 +75596,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1217395073
 GameObject:
   m_ObjectHideFlags: 0
@@ -91842,6 +92022,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1490584596
 GameObject:
   m_ObjectHideFlags: 0
@@ -94422,6 +94608,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1569599491
 GameObject:
   m_ObjectHideFlags: 0
@@ -101300,6 +101492,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1626377282
 GameObject:
   m_ObjectHideFlags: 0
@@ -101440,6 +101638,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1632799346
 GameObject:
   m_ObjectHideFlags: 0
@@ -102838,6 +103042,10 @@ MonoBehaviour:
   stickDegreesPerSecond: 120
   invertY: 0
   shakeScale: 1
+  shakeMaxOffset: 0.28
+  shakeMaxRoll: 0.8
+  shakeDecay: 1.8
+  shakeFrequency: 18
   perspectiveFarClip: 60
   perspectiveShadowDistance: 30
   perspectiveDecorDistance: 30
@@ -102870,14 +103078,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.OcclusionFader
   target: {fileID: 513958772}
   targetOffset: {x: 0, y: 0.45, z: 0}
-  orthographicRadius: 0.35
-  perspectiveRadius: 0.1
   cameraClearance: 0.3
   orthographicRange: 60
-  revealDelay: 0.2
   occlusionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  drawMeshes: []
+  queryMeshes: []
 --- !u!114 &1675267588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104992,6 +105199,55 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 1.7375001, z: 1.0633265}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1731916058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1731916060}
+  - component: {fileID: 1731916059}
+  m_Layer: 0
+  m_Name: Tarde
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1731916059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731916058}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 10
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 64ed44e115225d560bf9f11a6b3a7b1d, type: 2}
+--- !u!4 &1731916060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731916058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 790855342}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1733340432
 GameObject:
   m_ObjectHideFlags: 0
@@ -105402,6 +105658,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1746067958
 GameObject:
   m_ObjectHideFlags: 0
@@ -109032,6 +109294,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1781852553
 GameObject:
   m_ObjectHideFlags: 0
@@ -111325,6 +111593,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1843799473
 GameObject:
   m_ObjectHideFlags: 0
@@ -113078,6 +113352,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1877477511
 GameObject:
   m_ObjectHideFlags: 0
@@ -113306,6 +113586,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &1880959523
 GameObject:
   m_ObjectHideFlags: 0
@@ -130333,6 +130619,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e084906d649b34937aacb5afd338e2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
+  attached: []
+  probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!1 &2115394904
 GameObject:
   m_ObjectHideFlags: 0
@@ -131769,3 +132061,4 @@ SceneRoots:
   - {fileID: 1030714909}
   - {fileID: 126112418}
   - {fileID: 712207288}
+  - {fileID: 790855342}

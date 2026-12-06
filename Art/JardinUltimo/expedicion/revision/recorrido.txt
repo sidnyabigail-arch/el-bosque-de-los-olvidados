@@ -1,0 +1,183 @@
+Expedición al Jardín del Último Atardecer · Unity 6000.5.5f1 · 2 de diciembre de 2026
+Partida situada después del registro con Lira. Recorrido con mando virtual en Play a 1600 × 900.
+
+De la firma de Nara a la fuente del Jardín OK
+OK    El ensayo comienza en Valdara
+OK    Guardar y cargar · Registro completado en la biblioteca
+OK    Partida situada con la carta exterior, la nota propia y la expedición por descubrir
+OK    Antes del cotejo no se ofrece viajar al Jardín
+OK    Acción visible · Hablar con Lira
+OK    Lira presenta la nota del archivo aislado
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    Una atribución errónea deja ambas pruebas pendientes
+OK    El renglón de la escritura acredita solo la primera coincidencia
+OK    Cerrar los folios devuelve el mando
+OK    Guardar y cargar · Cotejo de Nara, primer indicio
+OK    Salir, guardar y cargar conserva la escritura cotejada
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    La firma de campanera completa las dos coincidencias
+OK    El cuaderno reúne la firma de Nara y las pistas de Cambio y Memoria
+OK    Cerrar los folios devuelve el mando
+OK    Acción visible · Hablar con Lira
+OK    Lira permite distinguir la pista de Cambio en el Jardín y la de Memoria en el Pantano
+OK    Acción visible · Viajar al Jardín del Último Atardecer
+OK    El pasaje devuelve el mando en JardinUltimo
+OK    El arco sur recibe al gato con control ISO y el bucle en escena
+OK    La llegada está junto a la entrada sur
+OK    Del arco a la fuente a pie · 9.8 m recorridos
+OK    Acción visible · Observar la salpicadura
+OK    El gato presencia primero la salpicadura; la losa sigue limpia
+OK    El gato empieza a marcar antes de la próxima caída, dentro de la misma vuelta
+OK    Acción visible · Marcar la losa con tiza
+OK    La marca de tiza aparece al escribirla y la comparación queda pendiente
+OK    La caída inmediata tras trazar no abre el cotejo hasta que el jardín reinicia la vuelta
+OK    El menú de pausa detiene la salpicadura y conserva la marca
+OK    Guardar y cargar · Marca trazada, sin comparar
+OK    Cargar en el Jardín restituye el trazo sin adelantar la comparación
+OK    Apartarse del borde a pie · 5.5 m recorridos
+OK    Un ciclo lejos de la fuente deja pendiente presenciar la salpicadura
+OK    Regresar a la misma losa a pie · 5.5 m recorridos
+OK    Hay tres grupos de corolas y tres gotas animadas en el mundo
+OK    El ciclo de la fuente vuelve a empezar en presencia del gato
+OK    A la primera señal, las corolas del camino se encuentran en fases distintas
+OK    La caída produce una corona visible y gotas laterales
+OK    El ciclo se repite en 4.80 s con tiza visible y sin confirmar por el jugador
+OK    Las corolas recuperan la misma apertura, con 0.83 puntos de diferencia entre muestras
+OK    La figura de las gotas se repite con 0.94 cm de diferencia entre muestras
+OK    Película de 72 fotogramas del ciclo, separación 0.0667 s y error máximo 0.0000 s
+OK    Acción visible · Comparar la marca con la fuente
+OK    Comparar a pie de fuente registra que la marca permanece
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    De la fuente al arco de regreso a pie · 9.2 m recorridos
+OK    Acción visible · Volver a la biblioteca de Lira
+OK    El pasaje devuelve el mando en Valdara
+OK    Regresar deja al gato dentro de la biblioteca con sus controles
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    Volver a Valdara deja la observación pendiente de contarle a Lira
+OK    Acción visible · Hablar con Lira
+OK    Lira reconoce la prueba de tiza que el gato acaba de traer de la fuente
+OK    Acción visible · Hablar con Lira
+OK    Volver a hablar con Lira ofrece un recordatorio distinto
+OK    Acción visible · Examinar mi anotación enlazada
+OK    Al volver se relee el cuaderno personal en su propio atril
+OK    Cerrar los folios devuelve el mando
+OK    El regreso a la biblioteca conserva el slot manual que se escribió en el Jardín
+OK    El slot abre la escena guardada y coloca al gato junto a su marca
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    El título limpia la sesión antes de continuar
+OK    Inicio ofrece Continuar al encontrar la partida del Jardín
+OK    Continuar desde Inicio devuelve el control al pie de la fuente y conserva la tiza
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    La copia de prueba conserva el formato de Valdara anterior a los viajes
+OK    Desde el Jardín, el guardado anterior a los viajes reabre Valdara
+OK    La partida anterior devuelve el mando en su punto guardado de la biblioteca
+OK    La partida antigua recupera pruebas, nota, objetos y corazones iniciales de la escena
+
+3.8 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El ensayo comienza en Valdara
+4.6 s · 0.0 m · (-38.50, -23.99, 39.82) · OK · Guardar y cargar · Registro completado en la biblioteca
+5.0 s · 0.0 m · (-38.50, -23.99, 39.82) · OK · Partida situada con la carta exterior, la nota propia y la expedición por descubrir
+5.0 s · 0.0 m · (-38.50, -23.99, 39.82) · OK · Antes del cotejo no se ofrece viajar al Jardín
+5.8 s · 1.7 m · (-39.63, -23.99, 41.15) · OK · Acción visible · Hablar con Lira
+6.0 s · 1.7 m · (-39.63, -23.99, 41.15) · Lira · Encontré esta nota entre los turnos de la fuente. Llevaba años guardada en el armario aislado.
+6.1 s · 1.7 m · (-39.63, -23.99, 41.15) · Lira · Pon la carta que trajiste de casa junto a esta nota del armario. Te las dejo en la carpeta de la mesa de cotejo, junto al ramo.
+6.3 s · 1.7 m · (-39.63, -23.99, 41.15) · Tú · Mi abuela casi nunca cerraba la o. ¿Y esa señal debajo de la despedida?
+6.5 s · 1.7 m · (-39.63, -23.99, 41.15) · Lira · Míralas juntas. En el primer pliego está la letra. En el segundo, las marcas que dejaba quien firmaba.
+6.6 s · 1.7 m · (-39.63, -23.99, 41.15) · OK · Lira presenta la nota del archivo aislado
+7.2 s · 2.9 m · (-40.60, -23.99, 40.06) · OK · Acción visible · Examinar la carta y la nota de Lira
+8.2 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · La carta y la nota se hojean físicamente en dos pliegos
+8.3 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Una atribución errónea deja ambas pruebas pendientes
+8.4 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · El renglón de la escritura acredita solo la primera coincidencia
+9.1 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Cerrar los folios devuelve el mando
+9.1 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Guardar y cargar · Cotejo de Nara, primer indicio
+9.5 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Salir, guardar y cargar conserva la escritura cotejada
+9.5 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Acción visible · Examinar la carta y la nota de Lira
+10.5 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · La carta y la nota se hojean físicamente en dos pliegos
+11.1 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · La firma de campanera completa las dos coincidencias
+11.1 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · El cuaderno reúne la firma de Nara y las pistas de Cambio y Memoria
+11.8 s · 2.9 m · (-40.68, -23.99, 39.97) · OK · Cerrar los folios devuelve el mando
+12.4 s · 3.9 m · (-40.46, -23.99, 41.04) · OK · Acción visible · Hablar con Lira
+12.6 s · 3.9 m · (-40.46, -23.99, 41.04) · Tú · La misma o abierta. Y esas dos muescas bajo el badajo… La nota es de Nara.
+12.8 s · 3.9 m · (-40.46, -23.99, 41.04) · Lira · Tu abuela no dejó una respuesta. Dejó una forma de comprobarla.
+12.9 s · 3.9 m · (-40.46, -23.99, 41.04) · Tú · Un testimonio de Cambio en el Jardín y otro de Memoria en el Pantano. Quiero ver esa fuente.
+13.1 s · 3.9 m · (-40.46, -23.99, 41.04) · Lira · En el librero bajo, junto a la puerta, hay un mapa con una flor dorada. Desde ahí parte el camino al Jardín.
+13.3 s · 3.9 m · (-40.46, -23.99, 41.04) · OK · Lira permite distinguir la pista de Cambio en el Jardín y la de Memoria en el Pantano
+14.6 s · 7.4 m · (-37.70, -23.99, 38.66) · OK · Acción visible · Viajar al Jardín del Último Atardecer
+15.3 s · 7.4 m · (-1.60, 0.02, -14.50) · OK · El pasaje devuelve el mando en JardinUltimo
+15.3 s · 7.4 m · (-1.60, 0.02, -14.50) · OK · El arco sur recibe al gato con control ISO y el bucle en escena
+15.3 s · 7.4 m · (-1.60, 0.02, -14.50) · OK · La llegada está junto a la entrada sur
+15.4 s · 7.4 m · (-1.60, 0.02, -14.50) · Inicio a pie · Del arco a la fuente
+18.9 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · Del arco a la fuente a pie · 9.8 m recorridos
+18.9 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · Acción visible · Observar la salpicadura
+22.2 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · El gato presencia primero la salpicadura; la losa sigue limpia
+26.6 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · El gato empieza a marcar antes de la próxima caída, dentro de la misma vuelta
+26.6 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · Acción visible · Marcar la losa con tiza
+26.8 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · La marca de tiza aparece al escribirla y la comparación queda pendiente
+27.1 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · La caída inmediata tras trazar no abre el cotejo hasta que el jardín reinicia la vuelta
+27.2 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · El menú de pausa detiene la salpicadura y conserva la marca
+27.3 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · Guardar y cargar · Marca trazada, sin comparar
+27.5 s · 17.2 m · (-0.15, 0.02, -4.69) · OK · Cargar en el Jardín restituye el trazo sin adelantar la comparación
+27.5 s · 17.2 m · (-0.15, 0.02, -4.69) · Inicio a pie · Apartarse del borde
+29.7 s · 22.7 m · (-1.60, 0.02, -10.14) · OK · Apartarse del borde a pie · 5.5 m recorridos
+34.7 s · 22.7 m · (-1.60, 0.02, -10.14) · OK · Un ciclo lejos de la fuente deja pendiente presenciar la salpicadura
+34.7 s · 22.7 m · (-1.60, 0.02, -10.14) · Inicio a pie · Regresar a la misma losa
+36.9 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Regresar a la misma losa a pie · 5.5 m recorridos
+36.9 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Hay tres grupos de corolas y tres gotas animadas en el mundo
+38.9 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · El ciclo de la fuente vuelve a empezar en presencia del gato
+39.7 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · A la primera señal, las corolas del camino se encuentran en fases distintas
+41.6 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · La caída produce una corona visible y gotas laterales
+43.7 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · El ciclo se repite en 4.80 s con tiza visible y sin confirmar por el jugador
+44.5 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Las corolas recuperan la misma apertura, con 0.83 puntos de diferencia entre muestras
+46.4 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · La figura de las gotas se repite con 0.94 cm de diferencia entre muestras
+53.2 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Película de 72 fotogramas del ciclo, separación 0.0667 s y error máximo 0.0000 s
+53.3 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Acción visible · Comparar la marca con la fuente
+53.5 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Comparar a pie de fuente registra que la marca permanece
+53.6 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Se conservan los dos corazones con los que partió el gato
+53.6 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+53.6 s · 28.2 m · (-0.15, 0.02, -4.68) · OK · Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+53.6 s · 28.2 m · (-0.15, 0.02, -4.68) · Inicio a pie · De la fuente al arco de regreso
+57.1 s · 37.5 m · (-1.60, 0.02, -13.94) · OK · De la fuente al arco de regreso a pie · 9.2 m recorridos
+57.5 s · 38.1 m · (-1.16, 0.02, -14.51) · OK · Acción visible · Volver a la biblioteca de Lira
+59.2 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · El pasaje devuelve el mando en Valdara
+59.2 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · Regresar deja al gato dentro de la biblioteca con sus controles
+59.2 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · Se conservan los dos corazones con los que partió el gato
+59.2 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+59.2 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+59.3 s · 38.1 m · (-37.35, -23.99, 39.05) · OK · Volver a Valdara deja la observación pendiente de contarle a Lira
+60.6 s · 41.2 m · (-39.62, -23.99, 41.28) · OK · Acción visible · Hablar con Lira
+60.7 s · 41.2 m · (-39.63, -23.99, 41.28) · Tú · Dibujé mi huella con tiza junto a la fuente. Vi caer las mismas tres gotas otra vez, cada una en su sitio.
+60.9 s · 41.2 m · (-39.63, -23.99, 41.28) · Lira · ¿Y tu huella?
+61.1 s · 41.2 m · (-39.63, -23.99, 41.28) · Tú · Seguía en la losa. Las flores volvieron a abrirse, pero la tiza seguía allí.
+61.2 s · 41.2 m · (-39.63, -23.99, 41.28) · Lira · Entonces alguien puede dejar algo nuevo en ese jardín. Guarda ese dibujo. Queda por averiguar qué hace volver al agua.
+61.4 s · 41.2 m · (-39.63, -23.99, 41.28) · OK · Lira reconoce la prueba de tiza que el gato acaba de traer de la fuente
+61.4 s · 41.2 m · (-39.63, -23.99, 41.28) · OK · Acción visible · Hablar con Lira
+61.6 s · 41.2 m · (-39.63, -23.99, 41.28) · Lira · Si vuelves a la fuente, busca tu huella de tiza antes de que caigan las tres gotas. Ese dibujo es nuestro punto de partida.
+61.7 s · 41.2 m · (-39.63, -23.99, 41.28) · OK · Volver a hablar con Lira ofrece un recordatorio distinto
+63.1 s · 45.1 m · (-36.00, -23.99, 39.53) · OK · Acción visible · Examinar mi anotación enlazada
+64.1 s · 45.1 m · (-35.99, -23.99, 39.53) · OK · Al volver se relee el cuaderno personal en su propio atril
+64.8 s · 45.1 m · (-35.99, -23.99, 39.53) · OK · Cerrar los folios devuelve el mando
+64.8 s · 45.1 m · (-35.99, -23.99, 39.53) · OK · El regreso a la biblioteca conserva el slot manual que se escribió en el Jardín
+65.0 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · El slot abre la escena guardada y coloca al gato junto a su marca
+65.0 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · Se conservan los dos corazones con los que partió el gato
+65.0 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+65.0 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+65.1 s · 45.1 m · Inicio · OK · El título limpia la sesión antes de continuar
+65.1 s · 45.1 m · Inicio · OK · Inicio ofrece Continuar al encontrar la partida del Jardín
+65.3 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · Continuar desde Inicio devuelve el control al pie de la fuente y conserva la tiza
+65.3 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · Se conservan los dos corazones con los que partió el gato
+65.3 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+65.3 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+65.4 s · 45.1 m · (-0.15, 0.02, -4.68) · OK · La copia de prueba conserva el formato de Valdara anterior a los viajes
+65.8 s · 45.1 m · Valdara · OK · Desde el Jardín, el guardado anterior a los viajes reabre Valdara
+65.9 s · 45.1 m · (-38.50, -23.99, 39.82) · OK · La partida anterior devuelve el mando en su punto guardado de la biblioteca
+65.9 s · 45.1 m · (-38.50, -23.99, 39.82) · OK · La partida antigua recupera pruebas, nota, objetos y corazones iniciales de la escena
+65.9 s · 45.1 m · (-38.50, -23.99, 39.82) · Fin de la expedición, carga cruzada, título y compatibilidad de guardado.

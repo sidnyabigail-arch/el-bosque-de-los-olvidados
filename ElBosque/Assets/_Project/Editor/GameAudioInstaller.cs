@@ -196,6 +196,13 @@ namespace ElBosque.EditorTools
             else if (key.StartsWith("paso_")) Set(0.6f, 3f, 20f, 0f, 4, 0.06f, 0.15f);
             else if (key == SoundKeys.CatHurt) Set(0.85f, 4f, 30f, 0.2f, 1);
             else if (key == SoundKeys.CatSwing || key == SoundKeys.CatDodge || key == SoundKeys.CatHop) Set(0.65f, 3f, 25f, 0.04f, 3, 0.07f);
+            else if (key.StartsWith("conservador_"))
+            {
+                bool aviso = key.EndsWith("_aviso");
+                Set(aviso ? 0.8f : 0.84f, 10f, 34f, 0.06f, aviso ? 1 : 2,
+                    aviso ? 0f : 0.025f, aviso ? 0f : 0.04f);
+                e.linearRolloff = true;
+            }
             else if (key.StartsWith("corteza_")) Set(key == SoundKeys.CortezaWindup ? 0.7f : 0.85f, 5f, 40f, 0.08f, 3);
             // Lo que pasa lejos y tiene que oírse (§14.4: «golpes con contexto»): distancias largas, sin variar el tono.
             else if (key == SoundKeys.HouseFolds) Set(0.85f, 10f, 70f, 1f, 1, 0f, 0f);

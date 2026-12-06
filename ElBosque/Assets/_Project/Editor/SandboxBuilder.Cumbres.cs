@@ -124,6 +124,7 @@ namespace ElBosque.EditorTools
             {
                 MontaReflejos(escena, "CumbresEco");
                 MontaVida(escena, "CumbresEco");
+                MontaLuz(escena, "CumbresEco");
                 MontarClima(escena, "CumbresEco");
             }
             AssetDatabase.SaveAssets();
@@ -135,18 +136,13 @@ namespace ElBosque.EditorTools
         }
         static void CumbresIluminar(Transform mundo)
         {
-            RenderSettings.ambientMode=AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor=CumbresColor("c9ccdc");
-            RenderSettings.ambientEquatorColor=CumbresColor("ab9e9e");
-            RenderSettings.ambientGroundColor=CumbresColor("796d69");
             RenderSettings.fog=true; RenderSettings.fogMode=FogMode.Linear;
             RenderSettings.fogStartDistance=137; RenderSettings.fogEndDistance=280;
             RenderSettings.fogColor=CumbresColor("afb1c9");
             var sol=Group("Sol de la ladera",mundo).gameObject.AddComponent<Light>();
-            sol.type=LightType.Directional; sol.color=CumbresColor("fff1df"); sol.intensity=1.02f;
-            sol.transform.rotation=Quaternion.LookRotation(new Vector3(-.45f,-.89f,-.06f),Vector3.up);
-            sol.shadows=LightShadows.Soft; sol.shadowStrength=.64f; sol.shadowBias=.045f;
-            sol.GetUniversalAdditionalLightData(); RenderSettings.sun=sol;
+            sol.type=LightType.Directional;
+            RenderSettings.sun=sol;
+            CuSolAlpino(sol);
         }
         public static Color CumbresColor(string hex)
         {

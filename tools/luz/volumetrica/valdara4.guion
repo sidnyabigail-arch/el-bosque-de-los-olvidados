@@ -1,0 +1,30 @@
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.006;heightFalloff=4;maxOpacity=0.3;sunStrength=1.4;sunTint=1,0.86,0.62;anisotropy=0.35;ambientStrength=0.2;ambientInShadow=0.3;noiseStrength=0.5;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.3;groundFogHeight=-0.38;groundFogFalloff=0.2	Evening	0|-6|0	High
+espera	3
+foto	v2/tarde_plaza.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.006;heightFalloff=4;maxOpacity=0.3;sunStrength=1.4;sunTint=1,0.86,0.62;anisotropy=0.35;ambientStrength=0.2;ambientInShadow=0.3;noiseStrength=0.5;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.3;groundFogHeight=-0.38;groundFogFalloff=0.2	Evening	10|-52|0	High
+espera	3
+foto	v2/tarde_sendero.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.006;heightFalloff=4;maxOpacity=0.3;sunStrength=1.4;sunTint=1,0.86,0.62;anisotropy=0.35;ambientStrength=0.2;ambientInShadow=0.3;noiseStrength=0.5;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.3;groundFogHeight=-0.38;groundFogFalloff=0.2	Evening	-18|36|0	High
+espera	3
+foto	v2/tarde_rio.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.006;heightFalloff=4;maxOpacity=0.3;sunStrength=1.4;sunTint=1,0.86,0.62;anisotropy=0.35;ambientStrength=0.2;ambientInShadow=0.3;noiseStrength=0.5;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.3;groundFogHeight=-0.38;groundFogFalloff=0.2	Evening	28.5|3.5|0	High
+espera	3
+foto	v2/tarde_casas.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.008;heightFalloff=2.5;maxOpacity=0.3;sunStrength=0.6;sunTint=0.85,0.92,1;anisotropy=0.2;ambientStrength=0.4;ambientInShadow=0.6;noiseStrength=0.5;localLightStrength=0.9;localLightDensity=0.05;groundFogDensity=0.45;groundFogHeight=-0.38;groundFogFalloff=0.2	Night	0|-6|0	High
+espera	3
+foto	v2/noche_plaza.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.008;heightFalloff=2.5;maxOpacity=0.3;sunStrength=0.6;sunTint=0.85,0.92,1;anisotropy=0.2;ambientStrength=0.4;ambientInShadow=0.6;noiseStrength=0.5;localLightStrength=0.9;localLightDensity=0.05;groundFogDensity=0.45;groundFogHeight=-0.38;groundFogFalloff=0.2	Night	-18|36|0	High
+espera	3
+foto	v2/noche_rio.png	1
+vol	intensity=1;baseHeight=0;noiseSize=7;wind=0.2,0.15;localLightCore=0.35;ambientTint=1,0.86,0.92;density=0.008;heightFalloff=3.5;maxOpacity=0.4;sunStrength=1.6;sunTint=1,0.8,0.7;anisotropy=0.4;ambientStrength=0.5;ambientInShadow=0.5;noiseStrength=0.6;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.9;groundFogHeight=-0.38;groundFogFalloff=0.2	Dawn	-18|36|0	High
+espera	3
+foto	v2/amanecer_rio.png	1
+vol	intensity=1;baseHeight=0;noiseSize=7;wind=0.2,0.15;localLightCore=0.35;ambientTint=1,0.86,0.92;density=0.008;heightFalloff=3.5;maxOpacity=0.4;sunStrength=1.6;sunTint=1,0.8,0.7;anisotropy=0.4;ambientStrength=0.5;ambientInShadow=0.5;noiseStrength=0.6;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.9;groundFogHeight=-0.38;groundFogFalloff=0.2	Dawn	0|-6|0	High
+espera	3
+foto	v2/amanecer_plaza.png	1
+vol	intensity=1;baseHeight=0;noiseSize=7;wind=0.2,0.15;localLightCore=0.35;ambientTint=1,0.86,0.92;density=0.008;heightFalloff=3.5;maxOpacity=0.4;sunStrength=1.6;sunTint=1,0.8,0.7;anisotropy=0.4;ambientStrength=0.5;ambientInShadow=0.5;noiseStrength=0.6;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.9;groundFogHeight=-0.38;groundFogFalloff=0.2	Dawn	10|-52|0	High
+espera	3
+foto	v2/amanecer_sendero.png	1
+vol	intensity=1;baseHeight=0;noiseSize=9;wind=0.24,0.18;localLightCore=0.35;ambientTint=1,1,1;density=0.006;heightFalloff=4;maxOpacity=0.3;sunStrength=1.4;sunTint=1,0.86,0.62;anisotropy=0.35;ambientStrength=0.2;ambientInShadow=0.3;noiseStrength=0.5;localLightStrength=0.8;localLightDensity=0.04;groundFogDensity=0.3;groundFogHeight=-0.38;groundFogFalloff=0.2	Evening	-29.5|4.6|0|0.05	High
+espera	5
+foto	v2/tarde_ter_cabana.png	1

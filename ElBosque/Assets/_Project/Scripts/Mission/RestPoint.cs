@@ -4,8 +4,9 @@ using UnityEngine;
 namespace ElBosque.Mission
 {
     /// <summary>
-    /// La cama de la cabaña (C02.01): por la tarde inicia la noche y, tras la desaparición, lleva al
-    /// amanecer. Mientras falte algo del orden de §12.2 la interfaz dice qué.
+    /// La cama de la cabaña (C02.04): solo se habilita cuando la tarde ya ha caído y el jugador ha
+    /// confirmado el arraigo. Tras la desaparición lleva al amanecer. Mientras falte algo del orden de
+    /// §12.2 la interfaz dice qué.
     /// </summary>
     public class RestPoint : PersistentInteractable
     {
@@ -24,7 +25,7 @@ namespace ElBosque.Mission
 
         public override IInteractionSession Interact(Interactor interactor)
         {
-            night.Rest();
+            night.Rest(requiredFlag);
             return null;
         }
     }

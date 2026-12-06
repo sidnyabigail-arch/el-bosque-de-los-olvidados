@@ -1,0 +1,21 @@
+P01 OK
+OK    Stick (0.00, 1.00) mueve hacia (0.00, 1.00) en pantalla (alineación 1.00)
+OK    Gato visible tras (0.00, 1.00) (viewport 0.50,0.46)
+OK    Stick (1.00, 0.00) mueve hacia (1.00, 0.00) en pantalla (alineación 1.00)
+OK    Gato visible tras (1.00, 0.00) (viewport 0.50,0.46)
+OK    Stick (0.00, -1.00) mueve hacia (0.00, -1.00) en pantalla (alineación 1.00)
+OK    Gato visible tras (0.00, -1.00) (viewport 0.50,0.46)
+OK    Stick (-1.00, 0.00) mueve hacia (-1.00, 0.00) en pantalla (alineación 1.00)
+OK    Gato visible tras (-1.00, 0.00) (viewport 0.50,0.46)
+OK    Marcha 2.20 m/s (objetivo 2,2)
+OK    Carrera 3.80 m/s (objetivo 3,8)
+OK    Se detiene al soltar
+OK    El seto detiene al gato (z = -3.53, cara del seto en -3,33)
+OK    No sube a la plataforma caminando (y = 0.02)
+OK    Objetivo frente al borde: «Subir al borde»
+OK    Paso contextual termina sobre la plataforma (0.00, 0.52, 6.30)
+OK    Control devuelto tras el paso
+OK    Desde arriba el borde ya no se ofrece
+OK    Detrás de la casa se ocultan sus muros traseros
+OK    Al alejarse los muros vuelven a verse
+OK    Detrás del árbol se oculta su copa

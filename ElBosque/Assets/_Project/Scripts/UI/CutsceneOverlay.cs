@@ -126,7 +126,13 @@ namespace ElBosque.UI
             lineShown = true;
         }
 
-        public void HideLine() => lineShown = false;
+        public void HideLine(bool immediately = false)
+        {
+            lineShown = false;
+            if (!immediately) return;
+            lineOpacity = 0f;
+            lineBlock.style.opacity = 0f;
+        }
 
         public void Tick(float deltaTime)
         {

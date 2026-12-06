@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
   id: marca_mapa_mora
   title: Marca protegida del mapa de Mora
-  description: "Una marca junto a la plaza que el mapa conserva aunque Mora no recuerda haberla hecho. Se\xF1ala hacia el molino."
+  description: "La casa y el ramal del molino aparecen en la losa y en el mapa. Mora reconoce su trazo, aunque ya no recuerda la casa."
   provenance: 2

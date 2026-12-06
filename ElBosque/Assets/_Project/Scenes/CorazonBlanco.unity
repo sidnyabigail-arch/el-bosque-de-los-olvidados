@@ -1827,6 +1827,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &25028303
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2760,6 +2764,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &37251440
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6688,7 +6696,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -12350,7 +12358,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -17952,7 +17960,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -22846,7 +22854,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -36934,6 +36942,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &196439906
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -40249,7 +40261,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -46338,7 +46350,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -52059,7 +52071,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -57402,6 +57414,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &267034831
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -59667,7 +59683,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -69975,6 +69991,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &298425936
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -74651,7 +74671,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -78527,6 +78547,163 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 342844501}
   m_Mesh: {fileID: -7212868635634937781, guid: da74c5474dea126aa8e777f43b233276, type: 3}
+--- !u!1 &343089740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 343089742}
+  - component: {fileID: 343089741}
+  m_Layer: 0
+  m_Name: Sol y sombras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &343089741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343089740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e7421f45d74a5399bc487cc373ef5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Lighting.LuzRegional
+  vidriosFarol: []
+  materialDelVidrio: 
+  otrasLuces: []
+  farolesAdicionales: []
+  acentos:
+  - luz: {fileID: 469826684}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 2131269529}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 1543876766}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 722727416}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 1540818837}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 1979374235}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 294440367}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 125761880}
+    intensidad: 3.4
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 163899639}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 808093460}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 98722006}
+    intensidad: 3.3000002
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 550882353}
+    intensidad: 3.3000002
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 933355230}
+    intensidad: 2.6
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 1160649314}
+    intensidad: 2.8
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 100954829}
+    intensidad: 2.8
+    alcance: 4.5
+    color: {r: 1, g: 0.76, b: 0.55, a: 1}
+  - luz: {fileID: 1978724778}
+    intensidad: 2.2
+    alcance: 4.5
+    color: {r: 0.97, g: 0.91, b: 1, a: 1}
+  - luz: {fileID: 1783040291}
+    intensidad: 2.2
+    alcance: 4.5
+    color: {r: 0.97, g: 0.91, b: 1, a: 1}
+  - luz: {fileID: 32549972}
+    intensidad: 2.2
+    alcance: 4.5
+    color: {r: 0.97, g: 0.91, b: 1, a: 1}
+  carta: {fileID: 2800000, guid: dcb7bc4e1b3c49b98feaf33aba35594d, type: 3}
+  dia: {fileID: 0}
+  gato: {fileID: 0}
+  solRegional: {fileID: 1954521604}
+  filtroRegional: {r: 1.17, g: 1.08, b: 1, a: 1}
+  sombraRegional: 0.47
+  elevacionRegional: -1
+  intensidadRegional: 1
+  sombraDuraRegional: 0
+  tarde:
+    sombraDeNube: 0.06
+    umbral: 0.67
+    suavidad: 0.25
+    velocidad: 0.1
+    multiplicadorSombra: {r: 1.03, g: 0.98, b: 1.07, a: 1}
+    volumen: {fileID: 11400000, guid: 3c1ffebf29984456a99a2508c5b65a1f, type: 2}
+  noche:
+    sombraDeNube: 0.07
+    umbral: 0.62
+    suavidad: 0.17
+    velocidad: 0.15
+    multiplicadorSombra: {r: 0.57, g: 0.71, b: 0.78, a: 1}
+    volumen: {fileID: 0}
+  amanecer:
+    sombraDeNube: 0.34
+    umbral: 0.57
+    suavidad: 0.12
+    velocidad: 0.27
+    multiplicadorSombra: {r: 0.48, g: 0.62, b: 0.73, a: 1}
+    volumen: {fileID: 0}
+  ventanas: []
+  fachadas: []
+  volumenes:
+  - {fileID: 1012369643}
+  metrosPorCarta: 96
+--- !u!4 &343089742
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343089740}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1012369644}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &344172961
 GameObject:
   m_ObjectHideFlags: 0
@@ -84843,6 +85020,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &404966515
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -88694,7 +88875,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -93220,6 +93401,10 @@ MonoBehaviour:
   - {fileID: 30830532}
   - {fileID: 30830531}
   - {fileID: 30830530}
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!64 &439206138
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -94705,6 +94890,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &460151303
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -96707,6 +96896,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &479373416
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -99699,6 +99892,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &524049725
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -100405,6 +100602,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &528804464
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -100537,6 +100738,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &528925898
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -101375,6 +101580,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &534277218
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -102664,7 +102873,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -107744,7 +107953,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -116751,7 +116960,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -123494,6 +123703,10 @@ MonoBehaviour:
   - {fileID: 1907300732}
   - {fileID: 1907300731}
   - {fileID: 1907300730}
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &612617175
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -126767,7 +126980,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -131754,7 +131967,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -138318,7 +138531,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -143891,7 +144104,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -156018,7 +156231,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -162237,6 +162450,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!199 &730528127
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -171098,6 +171315,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &773414100
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -173570,7 +173791,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -178557,7 +178778,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -188655,6 +188876,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!199 &866796815
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -194755,7 +194980,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -198681,6 +198906,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &871080501
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -200208,6 +200437,10 @@ MonoBehaviour:
   stickDegreesPerSecond: 120
   invertY: 0
   shakeScale: 1
+  shakeMaxOffset: 0.28
+  shakeMaxRoll: 0.8
+  shakeDecay: 1.8
+  shakeFrequency: 18
   perspectiveFarClip: 60
   perspectiveShadowDistance: 30
   perspectiveDecorDistance: 30
@@ -200240,14 +200473,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.OcclusionFader
   target: {fileID: 1921441708}
   targetOffset: {x: 0, y: 0.45, z: 0}
-  orthographicRadius: 0.35
-  perspectiveRadius: 0.1
   cameraClearance: 0.3
   orthographicRange: 60
-  revealDelay: 0.2
   occlusionMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  drawMeshes: []
+  queryMeshes: []
 --- !u!114 &888902267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205568,7 +205800,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -211872,7 +212104,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -217340,7 +217572,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -222837,6 +223069,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1010449128}
   m_Mesh: {fileID: -1993782975074386190, guid: da74c5474dea126aa8e777f43b233276, type: 3}
+--- !u!1 &1012369642
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1012369644}
+  - component: {fileID: 1012369643}
+  m_Layer: 0
+  m_Name: Tarde
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1012369643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012369642}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 10
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 3c1ffebf29984456a99a2508c5b65a1f, type: 2}
+--- !u!4 &1012369644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012369642}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 343089742}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1012528323
 GameObject:
   m_ObjectHideFlags: 0
@@ -223307,6 +223588,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!199 &1019318254
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -229894,6 +230179,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1037830064
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -235112,7 +235401,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -257072,7 +257361,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -264626,7 +264915,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -269127,6 +269416,10 @@ MonoBehaviour:
   - {fileID: 528925897}
   probes:
   - {fileID: 1743104720}
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1198595923
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -270282,6 +270575,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1219926783
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -282099,6 +282396,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1298931434
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -284408,6 +284709,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1342058750
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -285134,6 +285439,10 @@ MonoBehaviour:
   - {fileID: 1019318253}
   probes:
   - {fileID: 2044323362}
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1347462435
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -285322,6 +285631,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1354824087
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -290547,7 +290860,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -299359,7 +299672,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -305034,7 +305347,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -311075,7 +311388,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -315276,6 +315589,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1491392332
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -317136,7 +317453,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -324108,7 +324425,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -330939,6 +331256,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!199 &1554124759
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -350043,7 +350364,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -357951,6 +358272,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1711332779
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -359383,6 +359708,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1735935524
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -368625,7 +368954,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -374859,7 +375188,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -381393,6 +381722,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &1828524899
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -389516,6 +389849,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1876866235
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -399752,7 +400089,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -403731,6 +404068,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &1916355176
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -404237,9 +404578,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Player.CatMotor
   walkSpeed: 2.2
   runSpeed: 3.8
-  acceleration: 20
-  deceleration: 28
-  turnSpeed: 720
   gravity: -20
   runToggle: 0
   input: {fileID: 1921441707}
@@ -404263,7 +404601,6 @@ MonoBehaviour:
   radius: 2.5
   cooldown: 4
   ringVisual: {fileID: 1571544691}
-  ringSeconds: 0.35
   originHeight: 0.5
 --- !u!114 &1921441711
 MonoBehaviour:
@@ -404321,6 +404658,7 @@ MonoBehaviour:
   interactor: {fileID: 1921441712}
   director: {fileID: 888902264}
   visual: {fileID: 1424395444}
+  steppedInIso: 0
   drawingsPerSecond: 12
   facingStep: 45
   speedDamping: 0.08
@@ -404344,17 +404682,9 @@ MonoBehaviour:
   health: {fileID: 1921441711}
   director: {fileID: 888902264}
   slashVisual: {fileID: 826208418}
-  attackSeconds: 0.3
-  attackActive: {x: 0.08, y: 0.14}
-  attackReach: 0.8
-  attackHalfWidth: 0.4
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  dodgeDistance: 1.2
-  dodgeSeconds: 0.35
-  dodgeRecovery: 0.35
-  inputBuffer: 0.12
 --- !u!114 &1921441715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -420912,7 +421242,7 @@ ParticleSystem:
           m_PostInfinity: 2
           m_RotationOrder: 4
       cycleCount: 1
-      repeatInterval: 0.0001
+      repeatInterval: 0.01
       probability: 1
   SizeModule:
     enabled: 0
@@ -424982,6 +425312,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &2043910446
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -425440,6 +425774,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &2046713356
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -426525,6 +426863,10 @@ MonoBehaviour:
   - {fileID: 528925897}
   probes:
   - {fileID: 2147028853}
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!23 &2065393154
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -427086,6 +427428,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &2073650601
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -428150,6 +428496,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &2089407193
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -431438,6 +431788,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.IsoOccluder
   attached: []
   probes: []
+  hiddenOpacity: 0.3
+  hiddenBodyOpacity: 0.42
+  fadeOut: 0.25
+  fadeIn: 0.35
 --- !u!136 &2126694061
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -432913,3 +433267,4 @@ SceneRoots:
   - {fileID: 1541231507}
   - {fileID: 1657860472}
   - {fileID: 162236539}
+  - {fileID: 343089742}

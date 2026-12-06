@@ -36,6 +36,7 @@ namespace ElBosque.EditorTools
             if ((destino != "PantanoOlvido" && destino != "CumbresEco") ||
                 !escena.IsValid() || !escena.isLoaded || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("La escena no admite el clima " + destino + ".");
+            if (destino == "CumbresEco") HorneaSueloNevado(escena);
             var plantilla = Resources.Load<GameObject>(ClimaRegional.Recurso);
             if (!plantilla || !plantilla.TryGetComponent<ClimaRegional>(out _))
                 throw new InvalidOperationException("Falta el prefab del clima.");

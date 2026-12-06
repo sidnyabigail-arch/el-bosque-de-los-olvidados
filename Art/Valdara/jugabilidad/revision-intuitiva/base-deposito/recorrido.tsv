@@ -1,0 +1,528 @@
+0.00	1.06	Inicio	Inicio	0.00,0.00,0.00	0.00	INICIO
+0.00	1.06	Inicio	Inicio	0.00,0.00,0.00	0.00	> stage Prologo
+0.01	1.06	Prologo	Inicio	0.00,0.00,0.00	0.00	HITO Prologo
+0.01	1.06	Prologo	Inicio	0.00,0.00,0.00	0.00	FOTO 001-Prologo · inicio
+0.01	1.06	Prologo	Inicio	0.00,0.00,0.00	0.00	> inicio
+0.89	1.98	Prologo	Inicio	0.00,0.00,0.00	0.00	FOTO 002-comic · inicio
+209.29	203.79	Prologo	Valdara	21.60,0.02,-141.40	0.00	> use tiza_arco
+209.35	203.85	Prologo	Valdara	21.62,0.02,-141.43	0.03	FASE Evening
+209.35	203.85	Prologo	Valdara	21.62,0.02,-141.43	0.03	GUÍA Sigue el sendero y habla con Mora en el puente.
+210.50	205.00	Prologo	Valdara	23.20,0.02,-143.60	2.60	ACCIÓN Examinar la marca de tiza
+210.79	205.29	Prologo	Valdara	23.20,0.02,-143.60	2.60	> press Select
+210.85	205.35	Prologo	Valdara	23.20,0.02,-143.60	2.60	> press DpadRight
+210.92	205.42	Prologo	Valdara	23.20,0.02,-143.60	2.60	> espera 2
+212.92	207.42	Prologo	Valdara	23.20,0.02,-143.60	2.60	> foto carta-de-nara
+212.92	207.42	Prologo	Valdara	23.20,0.02,-143.60	2.60	FOTO 003-carta-de-nara · Menu; cam=Ter; llave=False; fase=Evening; foco= ; cartela=Sigue el sendero y habla con Mora en el puente.; cuaderno=Sigue el camino de piedras hacia Valdara.; diálogo=False/; corte=False
+213.01	207.51	Prologo	Valdara	23.20,0.02,-143.60	2.60	> press East
+213.06	207.56	Prologo	Valdara	23.20,0.02,-143.60	2.60	> stage S00
+213.06	207.56	S00	Valdara	23.20,0.02,-143.60	2.60	HITO S00
+213.06	207.56	S00	Valdara	23.20,0.02,-143.60	2.60	FOTO 004-S00 · Exploration; cam=Ter; llave=False; fase=Evening; foco=Examinar la marca de tiza ; cartela=Sigue el sendero y habla con Mora en el puente.; cuaderno=Sigue el camino de piedras hacia Valdara.; diálogo=False/; corte=False
+213.06	207.56	S00	Valdara	23.20,0.02,-143.60	2.60	> sendero
+256.71	251.20	S00	Valdara	0.68,0.02,-35.93	147.17	> use @Mora_Entrada
+257.76	252.26	S00	Valdara	-1.66,0.02,-35.20	149.50	ACCIÓN Hablar con Mora
+257.85	252.35	S00	Valdara	-1.66,0.02,-35.20	149.50	CORTO inicio · Evening
+258.07	252.57	S00	Valdara	-1.66,0.02,-35.20	149.50	> charla
+258.07	252.57	S00	Valdara	-1.66,0.02,-35.20	149.50	CHARLA Mora · Ayer juraría que este puente era más largo.
+260.64	255.14	S00	Valdara	-1.66,0.02,-35.20	149.50	CHARLA Tú · ¿Y hoy?
+262.10	256.60	S00	Valdara	-1.66,0.02,-35.20	149.50	CHARLA Mora · Hoy prefiero cruzarlo antes de discutir con él. La corriente se llevó dos tablas; si las encuentras, encajan en su sitio.
+268.17	262.67	S00	Valdara	-1.66,0.02,-35.20	149.50	> stage S01
+268.17	262.67	S01	Valdara	-1.66,0.02,-35.20	149.50	HITO S01
+268.17	262.67	S01	Valdara	-1.66,0.02,-35.20	149.50	FOTO 005-S01 · Exploration; cam=Ter; llave=False; fase=Evening; foco=Hablar con Mora ; cartela=Sigue el sendero y habla con Mora en el puente.; cuaderno=Busca dos tablas para el puente: una junto al río y otra en el claro del mojón, camino atrás.; diálogo=False/; corte=False
+268.17	262.67	S01	Valdara	-1.66,0.02,-35.20	149.50	> use tabla_1
+268.89	263.38	S01	Valdara	-1.66,0.02,-35.20	149.50	CORTO fin · Evening
+269.07	263.57	S01	Valdara	-1.48,0.02,-35.44	149.78	GUÍA Recoge las tablas del río y del mojón.
+270.89	265.38	S01	Valdara	1.72,0.02,-39.81	155.10	ACCIÓN Recoger tabla
+270.94	265.44	S01	Valdara	1.72,0.02,-39.81	155.10	GUÍA Recoge la tabla del claro del mojón, camino atrás.
+271.22	265.71	S01	Valdara	1.72,0.02,-39.81	155.10	> walk 3.9,-45.4 8.5,-50.6
+273.92	268.42	S01	Valdara	5.81,0.02,-47.39	163.78	GUÍA Desarma la Corteza del mojón.
+275.54	270.04	S01	Valdara	8.21,0.02,-50.25	167.51	> stage S02
+275.54	270.04	S02	Valdara	8.21,0.02,-50.25	167.51	HITO S02
+275.54	270.04	S02	Valdara	8.21,0.02,-50.25	167.51	FOTO 006-S02 · Combat; cam=Iso; llave=False; fase=Evening; foco= ; cartela=Desarma la Corteza del mojón.; cuaderno=Busca dos tablas para el puente: una junto al río y otra en el claro del mojón, camino atrás.; diálogo=False/; corte=False
+275.54	270.04	S02	Valdara	8.21,0.02,-50.25	167.51	> fight encuentro_corteza
+278.53	272.80	S02	Valdara	9.09,0.02,-49.34	167.51	> use fragmento_corteza
+278.67	272.85	S02	Valdara	9.09,0.02,-49.34	167.51	GUÍA Recoge la tabla del claro del mojón, camino atrás.
+279.27	273.45	S02	Valdara	9.09,0.02,-49.34	167.51	ACCIÓN Recoger fragmento de soporte
+279.55	273.73	S02	Valdara	9.09,0.02,-49.34	167.51	> use tabla_2
+280.28	274.46	S02	Valdara	10.11,0.02,-49.86	168.55	ACCIÓN Recoger tabla
+280.34	274.52	S02	Valdara	10.11,0.02,-49.86	168.55	GUÍA Repara el puente con las dos tablas.
+280.57	274.75	S02	Valdara	10.11,0.02,-49.86	168.55	> walk 3.9,-45.4 3.4,-39.4 1.15,-37.1
+286.06	280.23	S02	Valdara	1.44,0.02,-37.45	184.69	> charla
+286.12	280.29	S02	Valdara	1.39,0.02,-37.39	184.69	CHARLA Tú · Del mojón roto salió una Corteza. Tenía una marca blanca, como un sello.
+289.84	284.02	S02	Valdara	1.39,0.02,-37.39	184.69	CHARLA Mora · Esto protegía el camino. Alguien le está dando órdenes equivocadas.
+293.34	287.52	S02	Valdara	1.39,0.02,-37.39	184.69	> use puente_arroyo
+295.78	289.96	S02	Valdara	-4.00,0.02,-33.04	191.65	ACCIÓN Reparar puente
+296.45	290.62	S02	Valdara	-5.00,0.10,-33.00	191.65	CORTO inicio · Evening
+296.84	291.02	S02	Valdara	-5.00,0.10,-33.00	191.65	> libre
+306.96	301.14	S02	Valdara	-5.00,0.10,-30.15	191.65	> walk -5,-30.4
+306.98	301.15	S02	Valdara	-5.00,0.10,-30.15	191.65	> libre
+307.01	301.19	S02	Valdara	-5.00,0.10,-30.15	191.65	CORTO fin · Evening
+307.01	301.19	S02	Valdara	-5.00,0.10,-30.15	191.65	GUÍA Cruza el arco y entra en la plaza.
+307.49	301.66	S02	Valdara	-5.00,0.10,-30.15	191.65	> stage S03
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	HITO S03
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	FOTO 007-S03 · Exploration; cam=Ter; llave=False; fase=Evening; foco= ; cartela=Cruza el arco y entra en la plaza.; cuaderno=Cruza el puente y el arco de raíces: Valdara está al norte.; diálogo=False/; corte=False
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	> info
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.simbolo_2 (1.20, 0.60, 48.80) Blocked Antes: reparar soporte del molino
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.rueda_sin_agua (-12.80, 0.55, 43.40) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Pip_Plaza (-5.20, 0.50, -12.50) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.ancla_atajo (-20.30, 0.70, 36.40) Blocked Necesitas el soporte de Mora
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.ficha_3 (-34.52, -23.60, 42.66) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.cerradura_pip (28.80, 0.42, 2.06) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.expedicion.jardin (-37.00, -23.26, 38.06) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.cabana.pano (-29.76, 0.86, 7.04) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.registro.nota (-35.44, -23.34, 39.93) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.caja (-34.36, -23.15, 42.68) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Paso del muro (claro) (0.84, 0.63, -62.57) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.ficha_deposito (24.36, 0.12, 47.10) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.caja_testigos.cinta (-31.00, 0.36, 6.50) Blocked Necesitas algo que registrar
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Peldaño (-5.80, 0.50, 48.00) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.auxiliar (-2.35, 0.35, 44.00) Blocked Falta 1 provisión
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.placa (-2.90, 0.32, 50.45) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.atril (-35.22, -23.34, 40.17) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.ficha_2 (-35.25, -23.60, 42.95) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.pieza (-4.00, 0.04, 43.80) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.armario (-42.16, -22.93, 42.79) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.puente_arroyo (-5.00, 0.30, -32.70) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.casa.puerta (-29.50, 0.60, 3.75) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.tiza_arco_vuelta (23.79, 0.45, -144.40) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.tiza_arco (23.79, 0.45, -144.40) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.simbolo_1 (1.20, 0.60, 49.60) Blocked Antes: reparar soporte del molino
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Paso del muro (sendero) (0.13, 0.63, -62.64) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.caja (-5.50, 0.25, 48.30) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.ranura_placa (-1.45, 0.50, 48.95) Blocked Falta 1 placa testigo
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.copias (-42.04, -23.19, 39.89) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.salida (-38.50, -23.44, 37.66) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.simbolo_3 (1.20, 0.60, 48.00) Blocked Antes: reparar soporte del molino
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.soporte (-1.55, 0.45, 48.20) Blocked Falta 1 pieza de reparación
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.fijar (-34.26, -23.53, 42.52) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Brumo (-17.20, 0.50, 5.50) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.ficha_1 (-35.98, -23.60, 43.24) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.ficha_pasarela (-15.70, 0.12, 36.36) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.puerta (-12.50, 0.60, 47.00) Blocked Está atrancada por dentro. De noche nadie entra en el molino
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.palanca (-5.17, 1.55, 45.80) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.entrada (-41.06, 1.52, 38.94) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.registro.campanilla (-34.99, -23.34, 39.82) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.biblioteca.archivo (-35.61, -22.91, 43.15) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.ancla_deposito (24.40, 0.70, 43.70) Blocked Necesitas el soporte de Mora
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Mora_Entrada (-2.90, 0.50, -34.45) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.registro.soporte (-34.31, -23.36, 42.65) Hidden 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.cama (-30.90, 0.34, 4.65) Blocked Antes: registra la cinta en la caja de testigos
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.cabana.cierre_ventana (-27.67, 0.84, 4.95) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ valdara.molino.diario (0.69, 0.39, 44.50) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	OBJ Elio_Puerta (26.80, 0.50, 0.90) Ready 
+307.49	301.66	S03	Valdara	-5.00,0.10,-30.15	191.65	> walk -4,-22 -2.3,-16.4
+309.82	304.00	S03	Valdara	-4.21,0.02,-23.73	198.11	CORTO inicio · Evening
+329.29	323.47	S03	Valdara	-2.03,0.02,-15.10	198.20	CORTO fin · Evening
+329.85	324.02	S03	Valdara	-2.00,0.02,-15.00	199.35	CORTO inicio · Evening
+340.38	334.56	S03	Valdara	-2.00,0.02,-15.00	199.35	CORTO fin · Evening
+340.56	334.74	S03	Valdara	-2.08,0.02,-15.28	200.87	GUÍA Recoge el carrete de Pip junto al charco.
+344.12	338.30	S03	Valdara	-2.41,0.02,-16.85	212.71	> libre
+344.62	338.80	S03	Valdara	-2.39,0.02,-16.76	212.71	> waitflag pip_carrete_caido
+344.62	338.80	S03	Valdara	-2.39,0.02,-16.76	212.71	> use carrete
+346.73	340.91	S03	Valdara	1.49,0.02,-12.02	218.73	ACCIÓN Recoger carrete
+346.84	341.02	S03	Valdara	1.49,0.02,-12.02	218.73	GUÍA Devuelve a Pip su carrete.
+347.02	341.19	S03	Valdara	1.49,0.02,-12.02	218.73	> use carrete_devuelto
+347.78	341.95	S03	Valdara	0.27,0.02,-12.02	219.83	ACCIÓN Devolver el carrete
+347.94	342.12	S03	Valdara	0.27,0.02,-12.02	219.83	CORTO inicio · Evening
+348.08	342.26	S03	Valdara	0.27,0.02,-12.02	219.83	> libre
+348.90	343.07	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Tú · Se te ha caído esto.
+350.35	344.53	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · ¡Gracias! Si se moja, papá dice que se convierte en una sopa carísima.
+353.99	348.17	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · Soy Pip.
+355.45	349.62	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · ¿Tú traes la campanilla? Mora dice que vienes de fuera.
+358.40	352.57	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Tú · Busco a mi abuela, Nara.
+359.96	354.13	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · No conozco a ninguna Nara…
+361.60	355.78	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · Vivo con mi padre, Elio, en la casa de las flores, al este.
+364.74	358.92	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · Si buscas dónde dormir, Brumo tiene una cabaña para viajeros al oeste, pasada la plaza.
+369.15	363.33	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · A cada viajero le da un farol para la puerta, y alguien tiene que sujetárselo mientras lo cuelga. ¡Ese soy yo!
+374.61	368.78	S03	Valdara	0.27,0.02,-12.02	219.83	CHARLA Pip · ¡Ven, te enseño el camino!
+378.46	372.63	S03	Valdara	0.27,0.02,-12.02	219.83	> walk -3,-8
+378.55	372.73	S03	Valdara	0.23,0.02,-11.96	219.89	CORTO fin · Evening
+378.55	372.73	S03	Valdara	0.23,0.02,-11.96	219.89	GUÍA Sigue a Pip hasta la cabaña de Brumo, al oeste de la plaza.
+380.02	374.20	S03	Valdara	-2.71,0.02,-8.35	224.54	> libre
+380.53	374.70	S03	Valdara	-2.77,0.02,-8.28	224.54	> walk -8,-5 -14,-3 -20,-1 -28,-0.5
+388.49	382.66	S03	Valdara	-27.55,0.02,-0.53	250.88	> libre
+388.99	383.16	S03	Valdara	-27.63,0.02,-0.53	250.88	> use @Brumo
+390.35	384.53	S03	Valdara	-26.45,0.02,2.54	254.04	ACCIÓN Hablar con Brumo
+390.52	384.69	S03	Valdara	-26.45,0.02,2.54	254.04	CORTO inicio · Evening
+390.64	384.81	S03	Valdara	-26.45,0.02,2.54	254.04	> charla
+390.64	384.81	S03	Valdara	-26.45,0.02,2.54	254.04	CHARLA Brumo · Descansa aquí. Si mañana quieres ayudarme con el tejado, nos vendrá bien a los dos.
+394.86	389.04	S03	Valdara	-26.45,0.02,2.54	254.04	CHARLA Brumo · Cuelga este farol junto a la puerta. De noche te traerá de vuelta.
+398.37	392.54	S03	Valdara	-26.45,0.02,2.54	254.04	> waitflag pip_en_cabana
+399.20	393.38	S03	Valdara	-26.45,0.02,2.54	254.04	CORTO fin · Evening
+399.20	393.38	S03	Valdara	-26.45,0.02,2.54	254.04	GUÍA Espera a Pip en el porche de Brumo.
+433.85	428.02	S03	Valdara	-26.45,0.02,2.54	254.04	> use gancho_farol
+433.85	428.02	S03	Valdara	-26.45,0.02,2.54	254.04	FOTO 008-duda-S03 · Exploration; cam=Iso; llave=False; fase=Evening; foco=Hablar con Brumo ; cartela=Espera a Pip en el porche de Brumo.; cuaderno=Cuelga el farol junto a la puerta de la cabaña.; diálogo=False/; corte=False
+433.85	428.02	S03	Valdara	-26.45,0.02,2.54	254.04	BLOQUEO · Falta en escena gancho_farol · Exploration; cam=Iso; llave=False; fase=Evening; foco=Hablar con Brumo ; cartela=Espera a Pip en el porche de Brumo.; cuaderno=Cuelga el farol junto a la puerta de la cabaña.; diálogo=False/; corte=False
+434.00	428.17	S03	Valdara	-26.45,0.02,2.54	254.04	GUÍA Cuelga el farol junto a la puerta.
+462.78	456.96	S03	Valdara	-26.45,0.02,2.54	254.04	> use gancho_farol
+463.19	457.36	S03	Valdara	-26.85,0.02,2.61	254.07	ACCIÓN Colgar farol
+463.94	458.11	S03	Valdara	-26.94,0.02,2.55	254.07	CORTO inicio · Evening
+463.94	458.11	S03	Valdara	-26.94,0.02,2.55	254.07	> libre
+468.46	462.64	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Tú · ¿Y tu padre? ¿No te espera?
+470.15	464.32	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Pip · Papá hace los ramos de toda la plaza. Siempre tiene las manos llenas de tierra.
+474.19	468.37	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Pip · Dice que cada ramo es para acordarse de alguien.
+476.83	471.00	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Pip · ¡Uy, que oscurece! Me espera en la puerta. ¡Hasta mañana!
+488.58	482.76	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Brumo · Esa campanilla es de campanero. No sé qué te trae, pero sé lo que se hace con ella.
+492.81	486.98	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Brumo · He sacado de la cabaña mi caja de testigos.
+495.20	489.38	S03	Valdara	-27.75,0.02,2.05	254.07	CHARLA Brumo · Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
+501.73	495.90	S03	Valdara	-27.55,0.02,2.40	254.07	> use cajaTestigos
+501.90	496.06	S03	Valdara	-27.55,0.02,2.40	254.07	CORTO fin · Evening
+501.90	496.06	S03	Valdara	-27.55,0.02,2.40	254.07	GUÍA Registra la cinta de Pip en la caja de testigos.
+501.91	496.09	S03	Valdara	-27.55,0.02,2.40	254.07	ACCIÓN Registrar la cinta violeta
+502.09	496.27	S03	Valdara	-27.55,0.02,2.40	254.07	CORTO inicio · Evening
+502.27	496.44	S03	Valdara	-27.55,0.02,2.40	254.07	> libre
+510.83	505.00	S03	Valdara	-27.55,0.02,2.40	254.07	> stage S04
+510.83	505.00	S04	Valdara	-27.55,0.02,2.40	254.07	HITO S04
+510.83	505.00	S04	Valdara	-27.55,0.02,2.40	254.07	FOTO 009-S04 · Exploration; cam=Iso; llave=False; fase=Evening; foco= ; cartela=Registra la cinta de Pip en la caja de testigos.; cuaderno=Antes de dormir, pide a Mora el soporte de protección.; diálogo=False/; corte=False
+510.83	505.00	S04	Valdara	-27.55,0.02,2.40	254.07	> use @Mora_Plaza
+510.99	505.16	S04	Valdara	-27.15,0.02,2.36	254.07	CORTO fin · Evening
+510.99	505.16	S04	Valdara	-27.15,0.02,2.36	254.07	GUÍA Antes de dormir, pide a Mora el soporte de protección.
+526.17	520.34	S04	Valdara	6.59,0.02,-0.45	294.03	FOTO 010-duda-S04 · Exploration; cam=Iso; llave=False; fase=Evening; foco= ; cartela=Antes de dormir, pide a Mora el soporte de protección.; cuaderno=Antes de dormir, pide a Mora el soporte de protección.; diálogo=False/; corte=False
+526.17	520.34	S04	Valdara	6.59,0.02,-0.45	294.03	BLOQUEO · Acción inalcanzable @Mora_Plaza · Mora (6.14, 0.50, -0.53) Ready  · Exploration; cam=Iso; llave=False; fase=Evening; foco= ; cartela=Antes de dormir, pide a Mora el soporte de protección.; cuaderno=Antes de dormir, pide a Mora el soporte de protección.; diálogo=False/; corte=False
+567.08	559.28	S04	Valdara	6.59,0.02,-0.45	294.03	> use @Mora_Plaza
+567.42	559.62	S04	Valdara	6.88,0.02,-0.44	294.21	ACCIÓN Hablar con Mora
+567.46	559.66	S04	Valdara	6.88,0.02,-0.44	294.21	CORTO inicio · Evening
+567.70	559.90	S04	Valdara	6.88,0.02,-0.44	294.21	> charla arraigo
+567.70	559.90	S04	Valdara	6.88,0.02,-0.44	294.21	CHARLA Mora · Esto es Valdara. La cabaña de Brumo está al oeste; el molino, al norte, en la otra orilla del río.
+572.60	564.80	S04	Valdara	6.88,0.02,-0.44	294.21	OPCIONES arraigo/nara/
+572.64	564.84	S04	Valdara	6.88,0.02,-0.44	294.21	CHARLA Mora · Este soporte puede sostener uno de dos lugares esta noche: la pasarela del molino o el depósito.
+577.45	569.65	S04	Valdara	6.88,0.02,-0.44	294.21	CHARLA Mora · La pasarela es el paso corto al molino; sin ella hay que dar la vuelta por el puente de piedra. En el depósito guardo provisiones para las expediciones.
+583.49	575.69	S04	Valdara	6.88,0.02,-0.44	294.21	CHARLA Mora · Yo uso los dos, así que cuenta conmigo para confirmarlo. Sigue el camino al norte: la ficha de la pasarela está al oeste y la del depósito, al este, junto al puente de piedra.
+589.54	581.74	S04	Valdara	6.88,0.02,-0.44	294.21	CHARLA Mora · Puedes leer las dos antes de elegir. Acércate al soporte del lugar que quieras proteger y confirma allí tu elección.
+595.29	587.49	S04	Valdara	6.88,0.02,-0.44	294.21	> use ficha_pasarela
+596.17	588.37	S04	Valdara	6.85,0.02,-0.39	294.26	CORTO fin · Evening
+596.17	588.37	S04	Valdara	6.85,0.02,-0.39	294.26	GUÍA Antes de dormir, lee la ficha del atajo o del depósito.
+618.72	610.92	S04	Valdara	-14.88,0.02,35.76	347.88	ACCIÓN Examinar ficha de la pasarela
+619.00	611.20	S04	Valdara	-15.43,0.02,35.75	347.88	> espera 2
+621.00	613.20	S04	Valdara	-15.68,0.02,35.75	347.88	> press East
+621.03	613.23	S04	Valdara	-15.68,0.02,35.75	347.88	> libre
+621.16	613.36	S04	Valdara	-15.68,0.02,35.75	347.88	GUÍA Antes de dormir, confirma qué proteger: el atajo o el depósito.
+621.54	613.73	S04	Valdara	-15.68,0.02,35.75	347.88	> use ficha_deposito
+633.48	625.68	S04	Valdara	23.54,0.02,46.51	390.83	ACCIÓN Examinar ficha del depósito
+633.75	625.95	S04	Valdara	23.72,0.02,47.02	390.83	> espera 2
+635.75	627.95	S04	Valdara	23.74,0.02,47.08	390.83	> press East
+635.77	627.97	S04	Valdara	23.74,0.02,47.08	390.83	> libre
+636.27	628.47	S04	Valdara	23.74,0.02,47.08	390.83	> use ancla_deposito
+637.42	629.62	S04	Valdara	24.21,0.02,44.68	393.16	ACCIÓN Proteger el depósito
+637.70	629.90	S04	Valdara	24.21,0.02,44.68	393.16	> espera 1
+638.70	630.90	S04	Valdara	24.21,0.02,44.68	393.16	> foto eleccion
+638.70	630.90	S04	Valdara	24.21,0.02,44.68	393.16	FOTO 011-eleccion · Menu; cam=Iso; llave=False; fase=Evening; foco= ; cartela=Antes de dormir, confirma qué proteger: el atajo o el depósito.; cuaderno=Antes de dormir, confirma qué proteger: el atajo o el depósito.; diálogo=False/; corte=False
+638.80	631.00	S04	Valdara	24.21,0.02,44.68	393.16	> press South
+638.83	631.03	S04	Valdara	24.21,0.02,44.68	393.16	> libre
+638.98	631.18	S04	Valdara	24.21,0.02,44.68	393.16	GUÍA Descansa en la cabaña de Brumo.
+639.33	631.53	S04	Valdara	24.21,0.02,44.68	393.16	> flag ancla/activada
+639.33	631.53	S04	Valdara	24.21,0.02,44.68	393.16	> walk -12,9 -10,4 -18,3.1 -26.5,1.6 -29.5,1.6 -29.5,3.32
+663.29	655.49	S04	Valdara	-29.40,0.02,2.87	476.71	> use casa.puerta
+663.47	655.67	S04	Valdara	-29.42,0.02,2.96	476.71	ACCIÓN Abrir puerta
+663.76	655.96	S04	Valdara	-29.42,0.02,2.96	476.71	> espera 1.3
+665.06	657.26	S04	Valdara	-29.42,0.02,2.96	476.71	> walk -29.5,4.65
+665.85	658.05	S04	Valdara	-29.48,0.06,4.18	477.93	> use cama
+666.73	658.93	S04	Valdara	-29.96,0.06,4.35	478.31	ACCIÓN Dormir
+666.78	658.98	S04	Valdara	-30.20,0.06,4.70	478.31	CORTO inicio · Evening
+667.03	659.23	S04	Valdara	-30.20,0.06,4.70	478.31	> stage S05
+667.03	659.23	S05	Valdara	-30.20,0.06,4.70	478.31	HITO S05
+667.03	659.23	S05	Valdara	-30.20,0.06,4.70	478.31	FOTO 012-S05 · Cinematic; cam=Ter; llave=True; fase=Evening; foco= ; cartela=Descansa en la cabaña de Brumo.; cuaderno=Descansa en la cabaña de Brumo.; diálogo=False/; corte=True
+667.03	659.23	S05	Valdara	-30.20,0.06,4.70	478.31	> libre
+667.89	660.09	S05	Valdara	-30.20,0.06,4.70	478.31	FASE Night
+672.45	664.65	S05	Valdara	-30.20,0.06,4.70	478.31	> walk -29.5,3.85 -29.5,1.6 -24,1 -14,-1 -3,-1 6,0 14,-2.2 18.5,-3.2 23,-3.4 27,-1.6
+672.50	664.69	S05	Valdara	-30.19,0.06,4.69	478.32	CORTO fin · Night
+672.50	664.69	S05	Valdara	-30.19,0.06,4.69	478.32	GUÍA Sigue los golpes al este de la plaza.
+691.08	683.28	S05	Valdara	26.58,0.02,-1.77	538.28	> use cerradura_pip
+691.99	684.19	S05	Valdara	28.03,0.02,0.54	541.00	GUÍA Examina la cerradura de la casa de Pip.
+692.87	685.07	S05	Valdara	28.37,0.02,1.09	541.61	ACCIÓN Examinar cerradura
+693.15	685.35	S05	Valdara	28.50,0.02,1.29	541.61	> espera 2
+695.15	687.35	S05	Valdara	28.50,0.02,1.29	541.61	> press East
+695.19	687.39	S05	Valdara	28.50,0.02,1.29	541.61	> charla
+695.31	687.51	S05	Valdara	28.50,0.02,1.29	541.61	FASE LockSeen
+695.31	687.51	S05	Valdara	28.50,0.02,1.29	541.61	GUÍA Advierte a Pip de lo que has visto.
+695.62	687.82	S05	Valdara	28.50,0.02,1.29	541.61	CHARLA Tú · No abras. Hay alguien con tu cara.
+695.68	687.88	S05	Valdara	28.50,0.02,1.29	541.61	CORTO inicio · LockSeen
+697.60	689.80	S05	Valdara	28.50,0.02,1.29	541.61	CHARLA Pip · Mi padre sigue dentro.
+699.04	691.24	S05	Valdara	28.50,0.02,1.29	541.61	> stage S06
+699.04	691.24	S06	Valdara	28.50,0.02,1.29	541.61	HITO S06
+699.04	691.24	S06	Valdara	28.50,0.02,1.29	541.61	FOTO 013-S06 · Transition; cam=Iso; llave=False; fase=Fight; foco= ; cartela=Advierte a Pip de lo que has visto.; cuaderno=Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.; diálogo=False/; corte=False
+699.04	691.24	S06	Valdara	28.50,0.02,1.29	541.61	> fight encuentro_noche
+699.17	691.37	S06	Valdara	28.50,0.02,1.29	541.61	FASE Fight
+699.90	692.10	S06	Valdara	28.41,0.02,1.18	541.61	CORTO fin · Fight
+699.90	692.10	S06	Valdara	28.41,0.02,1.18	541.61	GUÍA Desarma las dos Cortezas.
+709.68	701.14	S06	Valdara	27.80,0.02,-0.02	541.61	> libre
+710.23	701.60	S06	Valdara	27.80,0.02,-0.02	541.61	> walk 27,-1.6 23,-3.4 18.5,-3.2 14,-2.2 8.35,-2.75
+710.81	702.17	S06	Valdara	27.29,0.02,-1.02	542.66	CORTO inicio · Fight
+710.81	702.17	S06	Valdara	27.29,0.02,-1.02	542.66	FOTO 014-corto-S06 · Cinematic; cam=Iso; llave=True; fase=Fight; foco= ; cartela=Desarma las dos Cortezas.; cuaderno=Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.; diálogo=False/; corte=True
+713.98	705.35	S06	Valdara	27.29,0.02,-1.02	542.66	FASE Displaced
+713.98	705.35	S06	Valdara	27.29,0.02,-1.02	542.66	FOTO 015-fase-Displaced · Cinematic; cam=Iso; llave=True; fase=Displaced; foco= ; cartela=Desarma las dos Cortezas.; cuaderno=Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.; diálogo=False/; corte=True
+715.27	706.63	S06	Valdara	27.29,0.02,-1.03	542.74	CORTO fin · Displaced
+715.27	706.63	S06	Valdara	27.29,0.02,-1.03	542.74	GUÍA Retírate por el camino hasta la plaza.
+720.97	712.34	S06	Valdara	9.65,0.02,-2.65	560.67	CORTO inicio · Displaced
+720.97	712.34	S06	Valdara	9.65,0.02,-2.65	560.67	FOTO 016-corto-S06 · Cinematic; cam=Iso; llave=True; fase=Displaced; foco= ; cartela=Retírate por el camino hasta la plaza.; cuaderno=Retírate por el camino hasta la plaza.; diálogo=False/; corte=True
+725.82	717.18	S06	Valdara	9.53,0.02,-2.66	561.14	FASE Dawn
+725.82	717.18	S06	Valdara	9.53,0.02,-2.66	561.14	FOTO 017-fase-Dawn · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Encuentra una prueba de dónde está la casa; cuaderno=Encuentra una prueba de dónde está la casa; diálogo=False/; corte=False
+725.82	717.18	S06	Valdara	9.53,0.02,-2.66	561.14	CORTO fin · Dawn
+725.82	717.18	S06	Valdara	9.53,0.02,-2.66	561.14	GUÍA Encuentra una prueba de dónde está la casa
+726.14	717.51	S06	Valdara	8.81,0.02,-2.72	561.86	> libre
+726.64	718.01	S06	Valdara	8.72,0.02,-2.72	561.86	> stage S07
+726.64	718.01	S07	Valdara	8.72,0.02,-2.72	561.86	HITO S07
+726.64	718.01	S07	Valdara	8.72,0.02,-2.72	561.86	FOTO 018-S07 · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Encuentra una prueba de dónde está la casa; cuaderno=Encuentra una prueba de dónde está la casa; diálogo=False/; corte=False
+726.65	718.01	S07	Valdara	8.72,0.02,-2.72	561.86	> use marca_explanada
+749.61	739.95	S07	Valdara	28.79,0.02,2.34	627.24	ACCIÓN Examinar marca
+749.89	740.23	S07	Valdara	28.52,0.02,2.44	627.24	> espera 2
+751.89	742.23	S07	Valdara	28.52,0.02,2.44	627.24	> press East
+751.92	742.25	S07	Valdara	28.52,0.02,2.44	627.24	> libre
+751.94	742.28	S07	Valdara	28.52,0.02,2.44	627.24	GUÍA Habla con Mora en la plaza sobre la marca.
+752.42	742.76	S07	Valdara	28.52,0.02,2.44	627.24	> use @Mora_Plaza
+764.06	754.40	S07	Valdara	8.89,0.02,-0.37	653.02	ACCIÓN Hablar con Mora
+764.10	754.44	S07	Valdara	8.89,0.02,-0.37	653.02	CORTO inicio · Dawn
+764.34	754.68	S07	Valdara	8.89,0.02,-0.37	653.02	> charla explanada
+764.34	754.68	S07	Valdara	8.89,0.02,-0.37	653.02	OPCIONES nara/deposito/explanada/
+764.42	754.76	S07	Valdara	8.89,0.02,-0.37	653.02	CHARLA Tú · Ayer estaban aquí.
+765.88	756.22	S07	Valdara	8.89,0.02,-0.37	653.02	CHARLA Mora · Yo no lo recuerdo. Pero esta marca la hice yo.
+768.44	758.78	S07	Valdara	8.89,0.02,-0.37	653.02	CHARLA Mora · ¿Aún tienes la cinta? Brumo guarda el registro en su cabaña, al oeste de la plaza. Puede comprobar la firma.
+773.89	764.23	S07	Valdara	8.89,0.02,-0.37	653.02	> use @Brumo
+774.80	765.14	S07	Valdara	8.73,0.02,-0.35	653.17	CORTO fin · Dawn
+774.80	765.14	S07	Valdara	8.73,0.02,-0.35	653.17	GUÍA Muéstrale la cinta a Brumo en su porche.
+789.72	780.06	S07	Valdara	-25.12,0.02,3.28	689.57	ACCIÓN Hablar con Brumo
+789.86	780.20	S07	Valdara	-25.12,0.02,3.28	689.57	CORTO inicio · Dawn
+790.01	780.35	S07	Valdara	-25.12,0.02,3.28	689.57	> charla pip
+790.01	780.35	S07	Valdara	-25.12,0.02,3.28	689.57	OPCIONES caja/pip/
+790.07	780.41	S07	Valdara	-25.12,0.02,3.28	689.57	CHARLA Brumo · ¿Pip? No… No me suena.
+791.52	781.86	S07	Valdara	-25.12,0.02,3.28	689.57	CHARLA Tú · Mira la cinta. Está registrada en tu caja.
+793.88	784.21	S07	Valdara	-25.12,0.02,3.28	689.57	CHARLA Brumo · La firma es real.
+795.33	785.67	S07	Valdara	-25.12,0.02,3.28	689.57	CHARLA Brumo · Lo que protegiste resistió. La raíz del este falló más allá de este soporte.
+799.25	789.59	S07	Valdara	-25.12,0.02,3.28	689.57	CHARLA Brumo · Si alguien lo sacó de su sitio, el molino lo sabrá: guarda los caminos de la aldea. Te lo marco en el mapa, al norte.
+805.07	795.41	S07	Valdara	-25.12,0.02,3.28	689.57	> flag brumo_mapa
+805.07	795.41	S07	Valdara	-25.12,0.02,3.28	689.57	> stage S08
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	HITO S08
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	FOTO 019-S08 · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Brumo ; cartela=Muéstrale la cinta a Brumo en su porche.; cuaderno=Ve al molino, al norte, en la otra orilla. Por el camino, comprueba qué resistió.; diálogo=False/; corte=False
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	> info
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.simbolo_2 (1.20, 0.60, 48.80) Blocked Antes: reparar soporte del molino
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.rueda_sin_agua (-12.80, 0.55, 43.40) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.ancla_atajo (-20.30, 0.70, 36.40) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.fragmento_noche_1 (27.71, 0.13, -1.22) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.ficha_3 (-34.52, -23.60, 42.66) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.expedicion.jardin (-37.00, -23.26, 38.06) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.cabana.pano (-29.76, 0.86, 7.04) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.registro.nota (-35.44, -23.34, 39.93) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.caja (-34.36, -23.15, 42.68) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ Paso del muro (claro) (0.84, 0.63, -62.57) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.ficha_deposito (24.36, 0.12, 47.10) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.caja_testigos.cinta (-26.85, 0.36, 2.95) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ Peldaño (-5.80, 0.50, 48.00) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.auxiliar (-2.35, 0.35, 44.00) Blocked Falta 1 provisión
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.placa (-2.90, 0.32, 50.45) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.atril (-35.22, -23.34, 40.17) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.ficha_2 (-35.25, -23.60, 42.95) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.pieza (-4.00, 0.04, 43.80) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.armario (-42.16, -22.93, 42.79) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.puente_arroyo (-5.00, 0.30, -32.70) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.casa.puerta (-29.50, 0.60, 3.75) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.gancho_farol (-27.40, 0.60, 2.70) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.tiza_arco_vuelta (23.79, 0.45, -144.40) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.tiza_arco (23.79, 0.45, -144.40) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.simbolo_1 (1.20, 0.60, 49.60) Blocked Antes: reparar soporte del molino
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ Paso del muro (sendero) (0.13, 0.63, -62.64) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.caja (-5.50, 0.25, 48.30) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.ranura_placa (-1.45, 0.50, 48.95) Blocked Falta 1 placa testigo
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.fragmento_noche_2 (28.33, 0.13, 1.01) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.copias (-42.04, -23.19, 39.89) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.salida (-38.50, -23.44, 37.66) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.simbolo_3 (1.20, 0.60, 48.00) Blocked Antes: reparar soporte del molino
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.soporte (-1.55, 0.45, 48.20) Blocked Falta 1 pieza de reparación
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.fijar (-34.26, -23.53, 42.52) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ Brumo (-26.10, 0.50, 3.45) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.ficha_1 (-35.98, -23.60, 43.24) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.ficha_pasarela (-15.70, 0.12, 36.36) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ Mora_Plaza (7.90, 0.50, -0.40) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.puerta (-12.50, 0.60, 47.00) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.palanca (-5.17, 1.55, 45.80) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.entrada (-41.06, 1.52, 38.94) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.registro.campanilla (-34.99, -23.34, 39.82) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.biblioteca.archivo (-35.61, -22.91, 43.15) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.ancla_deposito (24.40, 0.70, 43.70) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.marca_explanada (28.50, 0.12, 3.06) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.lote_deposito (27.43, 0.19, 45.40) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.registro.soporte (-34.31, -23.36, 42.65) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.cama (-30.90, 0.34, 4.65) Hidden 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.cabana.cierre_ventana (-27.67, 0.84, 4.95) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	OBJ valdara.molino.diario (0.69, 0.39, 44.50) Ready 
+805.07	795.41	S08	Valdara	-25.12,0.02,3.28	689.57	> extra camino
+805.94	796.28	S08	Valdara	-25.05,0.02,3.25	689.63	CORTO fin · Dawn
+805.94	796.28	S08	Valdara	-25.05,0.02,3.25	689.63	GUÍA Ve al molino, al norte, en la otra orilla. Por el camino, comprueba qué resistió.
+832.19	822.53	S08	Valdara	26.51,0.02,45.01	777.00	ACCIÓN Recoger provisión
+848.12	838.46	S08	Valdara	-15.17,0.02,47.42	826.38	> use molino.rueda_sin_agua
+849.50	839.84	S08	Valdara	-13.30,0.02,44.25	829.94	ACCIÓN Examinar la rueda
+849.78	840.12	S08	Valdara	-13.30,0.02,44.25	829.94	> use molino.puerta
+850.78	841.12	S08	Valdara	-13.16,0.02,46.23	831.81	ACCIÓN Abrir puerta
+850.96	841.30	S08	Valdara	-13.16,0.02,46.23	831.81	GUÍA Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.
+851.06	841.40	S08	Valdara	-13.16,0.02,46.23	831.81	> libre
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	> info
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.simbolo_2 (1.20, 0.60, 48.80) Blocked Antes: reparar soporte del molino
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.rueda_sin_agua (-12.80, 0.55, 43.40) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.ancla_atajo (-20.30, 0.70, 36.40) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.fragmento_noche_1 (27.71, 0.13, -1.22) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.ficha_3 (-34.52, -23.60, 42.66) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.expedicion.jardin (-37.00, -23.26, 38.06) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.cabana.pano (-29.76, 0.86, 7.04) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.registro.nota (-35.44, -23.34, 39.93) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.caja (-34.36, -23.15, 42.68) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ Paso del muro (claro) (0.84, 0.63, -62.57) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.ficha_deposito (24.36, 0.12, 47.10) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.caja_testigos.cinta (-26.85, 0.36, 2.95) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ Peldaño (-5.80, 0.50, 48.00) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.auxiliar (-2.35, 0.35, 44.00) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.placa (-2.90, 0.32, 50.45) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.atril (-35.22, -23.34, 40.17) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.ficha_2 (-35.25, -23.60, 42.95) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.pieza (-4.00, 0.04, 43.80) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.armario (-42.16, -22.93, 42.79) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.puente_arroyo (-5.00, 0.30, -32.70) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.casa.puerta (-29.50, 0.60, 3.75) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.gancho_farol (-27.40, 0.60, 2.70) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.tiza_arco_vuelta (23.79, 0.45, -144.40) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.tiza_arco (23.79, 0.45, -144.40) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.simbolo_1 (1.20, 0.60, 49.60) Blocked Antes: reparar soporte del molino
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ Paso del muro (sendero) (0.13, 0.63, -62.64) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.caja (-5.50, 0.25, 48.30) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.ranura_placa (-1.45, 0.50, 48.95) Blocked Falta 1 placa testigo
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.fragmento_noche_2 (28.33, 0.13, 1.01) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.copias (-42.04, -23.19, 39.89) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.salida (-38.50, -23.44, 37.66) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.simbolo_3 (1.20, 0.60, 48.00) Blocked Antes: reparar soporte del molino
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.soporte (-1.55, 0.45, 48.20) Blocked Falta 1 pieza de reparación
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.fijar (-34.26, -23.53, 42.52) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ Brumo (-17.20, 0.50, 5.50) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.ficha_1 (-35.98, -23.60, 43.24) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.ficha_pasarela (-15.70, 0.12, 36.36) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ Mora_Plaza (7.90, 0.50, -0.40) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.puerta (-12.50, 0.60, 47.00) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.palanca (-5.17, 1.55, 45.80) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.entrada (-41.06, 1.52, 38.94) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.registro.campanilla (-34.99, -23.34, 39.82) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.biblioteca.archivo (-35.61, -22.91, 43.15) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.ancla_deposito (24.40, 0.70, 43.70) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.marca_explanada (28.50, 0.12, 3.06) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.registro.soporte (-34.31, -23.36, 42.65) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.cama (-30.90, 0.34, 4.65) Hidden 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.cabana.cierre_ventana (-27.67, 0.84, 4.95) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	OBJ valdara.molino.diario (0.69, 0.39, 44.50) Ready 
+851.57	841.91	S08	Valdara	-13.16,0.02,46.23	831.81	> extra caja
+853.24	843.58	S08	Valdara	-10.72,0.06,46.95	834.49	FOTO 020-vestibulo-al-entrar · Exploration; cam=Ter; llave=False; fase=Dawn; foco= ; cartela=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; cuaderno=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; diálogo=False/; corte=False
+879.33	869.67	S08	Valdara	-10.72,0.06,46.95	834.49	FOTO 021-vestibulo-tras-esperar · Exploration; cam=Ter; llave=False; fase=Dawn; foco= ; cartela=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; cuaderno=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; diálogo=False/; corte=False
+881.64	871.98	S08	Valdara	-5.72,0.06,48.54	840.04	FOTO 022-vestibulo-caja · Exploration; cam=Ter; llave=False; fase=Dawn; foco=Empujar caja ; cartela=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; cuaderno=Empuja la caja hasta el tope y súbete para abrir el cuarto de mantenimiento.; diálogo=False/; corte=False
+885.30	875.63	S08	Valdara	-5.45,0.52,45.80	840.96	> use molino.palanca
+885.48	875.82	S08	Valdara	-5.45,0.52,45.80	840.96	ACCIÓN Accionar palanca
+885.67	876.01	S08	Valdara	-5.45,0.52,45.80	840.96	GUÍA Lee el diario de la molinera en el cuarto de mantenimiento.
+885.77	876.11	S08	Valdara	-5.45,0.52,45.80	840.96	> extra cuarto
+887.80	878.14	S08	Valdara	-4.42,0.06,48.96	845.70	> use molino.diario
+890.51	880.85	S08	Valdara	-0.25,0.06,44.85	851.41	ACCIÓN Examinar diario
+890.79	881.13	S08	Valdara	0.09,0.06,44.51	851.41	> extra diario
+896.43	886.77	S08	Valdara	0.09,0.06,44.51	851.41	FOTO 023-diario-ultima-pagina · Inspection; cam=Ins; llave=True; fase=Dawn; foco= ; cartela=Lee el diario de la molinera en el cuarto de mantenimiento.; cuaderno=Lee el diario de la molinera en el cuarto de mantenimiento.; diálogo=False/; corte=False
+896.87	887.21	S08	Valdara	0.09,0.06,44.51	851.41	GUÍA Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama.
+897.53	887.86	S08	Valdara	0.09,0.06,44.51	851.41	> libre
+898.03	888.37	S08	Valdara	0.09,0.06,44.51	851.41	> use molino.placa
+900.02	890.36	S08	Valdara	-2.45,0.06,49.56	856.95	ACCIÓN Recoger placa testigo
+900.30	890.64	S08	Valdara	-2.45,0.06,49.56	856.95	> use molino.pieza
+902.27	892.61	S08	Valdara	-3.83,0.06,44.43	861.81	ACCIÓN Recoger pieza de reparación
+902.55	892.88	S08	Valdara	-3.83,0.06,44.43	861.81	> use molino.soporte
+906.83	897.16	S08	Valdara	-1.02,0.06,48.46	871.07	FOTO 024-duda-S08 · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Reparar soporte del molino Falta 1 pieza de reparación; cartela=Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama.; cuaderno=Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama.; diálogo=False/; corte=False
+906.83	897.16	S08	Valdara	-1.02,0.06,48.46	871.07	BLOQUEO · Acción inalcanzable molino.soporte · Reparación (-1.55, 0.45, 48.20) Blocked Falta 1 pieza de reparación · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Reparar soporte del molino Falta 1 pieza de reparación; cartela=Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama.; cuaderno=Repara el soporte del molino, coloca la placa testigo y ordena los tres símbolos como en el diagrama.; diálogo=False/; corte=False
+925.96	916.30	S08	Valdara	-1.02,0.06,48.46	871.07	> use molino.pieza
+929.69	920.03	S08	Valdara	-3.54,0.06,44.24	876.82	ACCIÓN Recoger pieza de reparación
+929.97	920.31	S08	Valdara	-3.54,0.06,44.24	876.82	> flag valdara.molino.pieza
+929.97	920.31	S08	Valdara	-3.54,0.06,44.24	876.82	> use molino.soporte
+931.38	921.72	S08	Valdara	-1.99,0.06,47.32	880.14	ACCIÓN Reparar soporte del molino
+932.42	922.76	S08	Valdara	-1.99,0.06,47.32	880.14	> use molino.ranura_placa
+932.97	923.31	S08	Valdara	-1.76,0.06,48.01	880.75	ACCIÓN Colocar placa testigo
+934.02	924.36	S08	Valdara	-1.76,0.06,48.01	880.75	> use molino.simbolo_1
+935.26	925.60	S08	Valdara	0.37,0.06,49.17	883.10	ACCIÓN Girar el primer símbolo (rueda)
+935.54	925.88	S08	Valdara	0.37,0.06,49.17	883.10	> use molino.simbolo_2
+935.88	926.22	S08	Valdara	0.61,0.06,49.06	883.10	ACCIÓN Girar el segundo símbolo (casa)
+936.16	926.50	S08	Valdara	0.61,0.06,49.06	883.10	> use molino.simbolo_2
+936.34	926.68	S08	Valdara	0.61,0.06,49.06	883.10	ACCIÓN Girar el segundo símbolo (gota)
+936.62	926.96	S08	Valdara	0.61,0.06,49.06	883.10	> use molino.simbolo_3
+937.01	927.35	S08	Valdara	0.81,0.06,48.71	883.38	ACCIÓN Girar el tercer símbolo (gota)
+937.30	927.63	S08	Valdara	0.81,0.06,48.71	883.38	> use molino.simbolo_3
+937.48	927.82	S08	Valdara	0.81,0.06,48.71	883.38	ACCIÓN Girar el tercer símbolo (rueda)
+937.56	927.90	S08	Valdara	0.81,0.06,48.71	883.38	GUÍA Haz sonar la campanilla junto al soporte.
+937.76	928.10	S08	Valdara	0.81,0.06,48.71	883.38	> flag valdara.molino.simbolos
+937.76	928.10	S08	Valdara	0.81,0.06,48.71	883.38	> extra pulso
+938.75	929.09	S08	Valdara	-1.28,0.06,48.42	885.47	> libre
+938.84	929.18	S08	Valdara	-1.31,0.06,48.40	885.47	GUÍA Recoge la copia de la placa del molino para Mora.
+939.25	929.59	S08	Valdara	-1.31,0.06,48.40	885.47	> charla
+939.25	929.59	S08	Valdara	-1.31,0.06,48.40	885.47	CHARLA Voz de la molinera · Circuito del molino: activo. La casa que recuerda vuelve a su sitio.
+942.78	933.12	S08	Valdara	-1.31,0.06,48.40	885.47	CHARLA Mora, desde el patio · ¡La rueda! Desde aquí veo el camino del este. Es el de verdad.
+946.03	936.37	S08	Valdara	-1.31,0.06,48.40	885.47	CHARLA Elio, a lo lejos · Pip, quédate junto a la luz. Alguien vendrá.
+948.46	938.80	S08	Valdara	-1.31,0.06,48.40	885.47	CHARLA Tú · Están vivos.
+949.89	940.23	S08	Valdara	-1.31,0.06,48.40	885.47	> flag molino_restaurado
+949.89	940.23	S08	Valdara	-1.31,0.06,48.40	885.47	> stage S09
+949.89	940.23	S09	Valdara	-1.31,0.06,48.40	885.47	HITO S09
+949.89	940.23	S09	Valdara	-1.31,0.06,48.40	885.47	FOTO 025-S09 · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+949.89	940.23	S09	Valdara	-1.31,0.06,48.40	885.47	> extra preplaca
+956.05	946.39	S09	Valdara	-14.82,0.02,47.66	899.70	FOTO 026-mora-en-el-patio · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Mora ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+956.34	946.68	S09	Valdara	-14.82,0.02,47.66	899.70	ACCIÓN Hablar con Mora
+956.53	946.87	S09	Valdara	-14.82,0.02,47.66	899.70	CORTO inicio · Dawn
+956.53	946.87	S09	Valdara	-14.82,0.02,47.66	899.70	FOTO 027-corto-S09 · Dialogue; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=True/¿Tienes la copia? El soporte necesita la placa original. La copia pequeña está junto al soporte, en el cuarto de mantenimiento.; corte=False
+956.63	946.97	S09	Valdara	-14.82,0.02,47.66	899.70	FOTO 028-mora-sin-copia · Dialogue; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=True/¿Tienes la copia? El soporte necesita la placa original. La copia pequeña está junto al soporte, en el cuarto de mantenimiento.; corte=False
+956.72	947.06	S09	Valdara	-14.82,0.02,47.66	899.70	CHARLA Mora · ¿Tienes la copia? El soporte necesita la placa original. La copia pequeña está junto al soporte, en el cuarto de mantenimiento.
+963.55	953.89	S09	Valdara	-14.82,0.02,47.66	899.70	PRUEBA SIN COPIA · lira_espera=False · fin_vista_previa=False
+963.72	954.06	S09	Valdara	-14.69,0.02,47.49	899.90	CORTO fin · Dawn
+967.80	958.14	S09	Valdara	-4.41,0.06,48.99	910.54	> use molino.copia_placa
+969.54	959.88	S09	Valdara	-2.64,0.06,47.93	912.44	ACCIÓN Recoger copia de la placa
+969.86	960.19	S09	Valdara	-2.64,0.06,47.93	912.44	> extra salir
+975.37	965.71	S09	Valdara	-14.17,0.02,47.00	924.65	> use @Mora_Placa
+975.98	966.32	S09	Valdara	-14.87,0.02,47.73	925.54	ACCIÓN Hablar con Mora
+976.11	966.45	S09	Valdara	-14.87,0.02,47.73	925.54	CORTO inicio · Dawn
+976.11	966.45	S09	Valdara	-14.87,0.02,47.73	925.54	FOTO 029-corto-S09 · Dialogue; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=True/¿Tienes la copia? El soporte necesita la placa original. La copia pequeña está junto al soporte, en el cuarto de mantenimiento.; corte=False
+976.26	966.60	S09	Valdara	-14.87,0.02,47.73	925.54	> charla
+976.26	966.60	S09	Valdara	-14.87,0.02,47.73	925.54	CHARLA Mora · ¿Tienes la copia? El soporte necesita la placa original. La copia pequeña está junto al soporte, en el cuarto de mantenimiento.
+982.30	972.64	S09	Valdara	-14.87,0.02,47.73	925.54	> libre
+983.09	973.43	S09	Valdara	-14.87,0.02,47.73	925.54	> flag lira_espera
+983.09	973.43	S09	Valdara	-14.87,0.02,47.73	925.54	FOTO 030-duda-S09 · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Mora ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+983.09	973.43	S09	Valdara	-14.87,0.02,47.73	925.54	BLOQUEO · No se alcanzó lira_espera · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Mora ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+983.20	973.54	S09	Valdara	-14.87,0.02,47.73	925.54	CORTO fin · Dawn
+1021.07	1011.41	S09	Valdara	-14.87,0.02,47.73	925.54	> walk -14.3,47 -12,47 -8,48.4 -6.1,49 -4.1,49
+1025.48	1015.82	S09	Valdara	-4.56,0.06,48.97	936.26	> use molino.copia_placa
+1026.91	1017.25	S09	Valdara	-2.66,0.06,47.89	938.33	ACCIÓN Recoger copia de la placa
+1027.19	1017.53	S09	Valdara	-2.66,0.06,47.89	938.33	> flag valdara.molino.copia_placa
+1027.19	1017.53	S09	Valdara	-2.66,0.06,47.89	938.33	FOTO 031-duda-S09 · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1027.19	1017.53	S09	Valdara	-2.66,0.06,47.89	938.33	BLOQUEO · No se alcanzó valdara.molino.copia_placa · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1048.11	1038.22	S09	Valdara	-2.66,0.06,47.89	938.33	> walk -2.05,47.58
+1048.28	1038.39	S09	Valdara	-2.45,0.06,47.79	938.55	> use molino.copia_placa
+1053.75	1038.87	S09	Valdara	-2.37,0.06,47.75	938.55	ACCIÓN Recoger copia de la placa
+1055.32	1039.47	S09	Valdara	-2.37,0.06,47.75	938.55	> flag valdara.molino.copia_placa
+1055.32	1039.47	S09	Valdara	-2.37,0.06,47.75	938.55	FOTO 032-duda-S09 · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1055.32	1039.47	S09	Valdara	-2.37,0.06,47.75	938.55	BLOQUEO · No se alcanzó valdara.molino.copia_placa · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1095.90	1080.06	S09	Valdara	-2.37,0.06,47.75	938.55	> walk -0.35,47.6 -0.64,48.2
+1096.72	1080.88	S09	Valdara	-0.70,0.06,47.75	940.27	> use molino.copia_placa
+1097.15	1081.31	S09	Valdara	-1.22,0.06,47.69	940.46	ACCIÓN Recoger copia de la placa
+1097.44	1081.60	S09	Valdara	-1.22,0.06,47.69	940.46	> flag valdara.molino.copia_placa
+1097.44	1081.60	S09	Valdara	-1.22,0.06,47.69	940.46	FOTO 033-duda-S09 · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1097.44	1081.60	S09	Valdara	-1.22,0.06,47.69	940.46	BLOQUEO · No se alcanzó valdara.molino.copia_placa · Exploration; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Recoge la copia de la placa del molino para Mora.; cuaderno=Recoge la copia de la placa del molino para Mora.; diálogo=False/; corte=False
+1173.18	1157.34	S09	Valdara	-1.22,0.06,47.69	940.46	> extra copia-al-paso
+1173.42	1157.57	S09	Valdara	-1.41,0.06,47.83	940.46	GUÍA Muéstrale la copia de la placa a Mora en el patio.
+1173.47	1157.63	S09	Valdara	-1.41,0.06,47.83	940.46	> extra salir
+1179.31	1163.46	S09	Valdara	-14.18,0.02,47.00	953.84	> use @Mora_Placa
+1179.91	1164.07	S09	Valdara	-14.87,0.02,47.72	954.72	ACCIÓN Hablar con Mora
+1180.04	1164.20	S09	Valdara	-14.87,0.02,47.72	954.72	CORTO inicio · Dawn
+1180.04	1164.20	S09	Valdara	-14.87,0.02,47.72	954.72	FOTO 034-corto-S09 · Dialogue; cam=Iso; llave=False; fase=Dawn; foco= ; cartela=Muéstrale la copia de la placa a Mora en el patio.; cuaderno=Muéstrale la copia de la placa a Mora en el patio.; diálogo=True/Oí a Elio. Le decía a Pip que se quedara junto a la luz.; corte=False
+1180.19	1164.35	S09	Valdara	-14.87,0.02,47.72	954.72	> charla
+1180.19	1164.35	S09	Valdara	-14.87,0.02,47.72	954.72	CHARLA Tú · Oí a Elio. Le decía a Pip que se quedara junto a la luz.
+1183.17	1167.33	S09	Valdara	-14.87,0.02,47.72	954.72	CHARLA Mora · Acerca la placa. Esta marca coincide con el camino del este de mi mapa.
+1186.83	1170.99	S09	Valdara	-14.87,0.02,47.72	954.72	CHARLA Mora · Llévasela a Lira. Su biblioteca está en el árbol, al otro lado del puente.
+1190.63	1174.79	S09	Valdara	-14.87,0.02,47.72	954.72	> libre
+1191.43	1175.58	S09	Valdara	-14.87,0.02,47.72	954.72	> flag lira_espera
+1191.43	1175.58	S09	Valdara	-14.87,0.02,47.72	954.72	> foto cierre-del-prototipo
+1191.43	1175.58	S09	Valdara	-14.87,0.02,47.72	954.72	FOTO 035-cierre-del-prototipo · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Mora ; cartela=Muéstrale la copia de la placa a Mora en el patio.; cuaderno=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; diálogo=False/; corte=False
+1191.54	1175.69	S09	Valdara	-14.87,0.02,47.72	954.72	CORTO fin · Dawn
+1191.54	1175.69	S09	Valdara	-14.87,0.02,47.72	954.72	GUÍA Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.
+1191.54	1175.69	S09	Valdara	-14.87,0.02,47.72	954.72	> extra raices
+1191.55	1175.69	S09	Valdara	-14.87,0.02,47.72	954.72	> extra biblioteca
+1191.55	1175.69	AnexoBiblioteca	Valdara	-14.87,0.02,47.72	954.72	HITO AnexoBiblioteca
+1191.55	1175.69	AnexoBiblioteca	Valdara	-14.87,0.02,47.72	954.72	FOTO 036-AnexoBiblioteca · Exploration; cam=Iso; llave=False; fase=Dawn; foco=Hablar con Mora ; cartela=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; cuaderno=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; diálogo=False/; corte=False
+1240.65	1224.81	AnexoBiblioteca	Valdara	-44.33,0.02,35.04	1108.80	FOTO 037-biblioteca-pie-de-escalera · Exploration; cam=Ter; llave=False; fase=Dawn; foco= ; cartela=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; cuaderno=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; diálogo=False/; corte=False
+1242.34	1226.50	AnexoBiblioteca	Valdara	-41.89,0.98,38.09	1112.68	FOTO 038-biblioteca-umbral · Exploration; cam=Ter; llave=False; fase=Dawn; foco= ; cartela=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; cuaderno=Cruza el puente del árbol y lleva la placa a Lira en la biblioteca.; diálogo=False/; corte=False
+1242.75	1226.90	AnexoBiblioteca	Valdara	-41.78,0.98,38.20	1112.76	ACCIÓN Entrar en la biblioteca
+1243.19	1227.34	AnexoBiblioteca	Valdara	-38.50,-23.99,39.82	1112.76	GUÍA Muéstrale la placa a Lira, junto al armario.
+1245.60	1229.75	AnexoBiblioteca	Valdara	-38.50,-23.99,39.82	1112.76	FOTO 039-biblioteca-desde-la-puerta · Exploration; cam=Ter; llave=False; fase=Dawn; foco= ; cartela=Muéstrale la placa a Lira, junto al armario.; cuaderno=Muéstrale la placa a Lira, junto al armario.; diálogo=False/; corte=False
+1246.80	1230.96	AnexoBiblioteca	Valdara	-40.06,-23.99,42.35	1115.72	FOTO 040-biblioteca-puesto-de-lira · Exploration; cam=Ter; llave=False; fase=Dawn; foco=Hablar con Lira ; cartela=Muéstrale la placa a Lira, junto al armario.; cuaderno=Muéstrale la placa a Lira, junto al armario.; diálogo=False/; corte=False
+1246.90	1231.06	AnexoBiblioteca	Valdara	-40.06,-23.99,42.35	1115.72	> fin
+1246.90	1231.06	AnexoBiblioteca	Valdara	-40.06,-23.99,42.35	1115.72	FOTO 041-cierre · Exploration; cam=Ter; llave=False; fase=Dawn; foco=Hablar con Lira ; cartela=Muéstrale la placa a Lira, junto al armario.; cuaderno=Muéstrale la placa a Lira, junto al armario.; diálogo=False/; corte=False
+1246.90	1231.06	AnexoBiblioteca	Valdara	-40.06,-23.99,42.35	1115.72	FIN

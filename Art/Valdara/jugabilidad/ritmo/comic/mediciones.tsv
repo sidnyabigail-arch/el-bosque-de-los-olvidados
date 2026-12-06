@@ -1,0 +1,25 @@
+latencia_hasta_imagen	apertura y primera cartela	1 fotogramas	11.11 ms
+OK	apertura y primera cartela visible en el primer fotograma posterior a la entrada
+latencia_hasta_imagen	inicio del viaje	1 fotogramas	4.32 ms
+OK	inicio del viaje visible en el primer fotograma posterior a la entrada
+latencia_hasta_imagen	llegada y texto completo	1 fotogramas	4.93 ms
+OK	llegada y texto completo visible en el primer fotograma posterior a la entrada
+OK	Mando abre las opciones
+OK	Hace falta confirmar el salto
+OK	Cancelar mantiene la página y viñeta
+OK	Mando abre las opciones
+OK	Hace falta confirmar el salto
+OK	Saltar página lleva al primer texto de la siguiente
+OK	Última página
+OK	Mando abre las opciones
+OK	Hace falta confirmar el salto
+OK	Omitir la última página conduce al rótulo
+latencia_hasta_imagen	rótulo y cierre único	1 fotogramas	4.83 ms
+OK	rótulo y cierre único visible en el primer fotograma posterior a la entrada
+OK	Mando abre las opciones
+OK	Hace falta confirmar el salto
+OK	Cancelar mantiene lectura del cómic completo
+OK	Mando abre las opciones
+OK	Hace falta confirmar el salto
+OK	Confirmar de manera explícita cierra una vez, título real intacto
+OK	Título disponible con selección, contexto, audio y estado cinematográfico originales

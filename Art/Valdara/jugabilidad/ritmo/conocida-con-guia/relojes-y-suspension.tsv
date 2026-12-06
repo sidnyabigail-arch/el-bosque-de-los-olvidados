@@ -1,0 +1,12 @@
+medición	hora local America/La_Paz	UTC	reloj del mando (s)	duración o diferencia (s)	fuente y alcance
+Nueva partida	2026-12-03T15:44:17.137-04:00	2026-12-03T19:44:17.137+00:00	34.117		acciones.tsv, A real del lector
+Primera imagen con control tras Mora	2026-12-03T21:59:46.462-04:00	2026-12-04T01:59:46.462+00:00	1828.873		Patio con objetivo de Lira y acción Hablar con Mora. JPEG de emisión civil p-22563442.jpg y copia calibrada fotos/p-01828873.jpg. Imagen anterior sin ambos textos a 1828.569 s.
+Duración civil total				22529.325	6 h 15 min 29,325 s de la pulsación al JPEG de control, con la suspensión profunda.
+Duración del reloj del mando durante Play				1794.756	29 min 54,756 s. Incluye todas las esperas y los huecos de entrega del mando mientras avanzó su reloj.
+Entrada en suspensión profunda	2026-12-03T16:08:40.527-04:00	2026-12-03T20:08:40.527+00:00			systemd-suspend.service. «Performing sleep operation»; registro UTC en microsegundos 1796328520527492.
+Retorno de la suspensión profunda	2026-12-03T21:54:21.442-04:00	2026-12-04T01:54:21.442+00:00			systemd-suspend.service. «System returned from sleep operation»; registro UTC en microsegundos 1796349261442983.
+Intervalo civil del sistema entre ambos mensajes				20740.915491	Incluye el trabajo de preparación y de retorno recogido entre los mensajes.
+Reloj monotónico del diario entre ambos mensajes				6.826379	Marcas del mismo arranque, en microsegundos: 116481181369 y 116488007748.
+Desfase civil menos mando después del retorno				20734.569478	Mediana de 32 registros UTC con sus tiempos de acciones.tsv posteriores al retorno respecto del origen inicial. Mínimo 20734.568969 y máximo 20734.569925 s. Se aplicó al tiempo civil de los JPEG posteriores para expresar la hora de emisión en reloj del mando, a precisión de milisegundos.
+Cotejo independiente de la imagen tras el retorno			1526.446		El JPEG periódico t-01526446.jpg y el civil p-22262029.jpg tienen SHA256 idéntica 4b59615a1e8a433c8886c67b21095fbf5104b28b678fc70fcecd9287301d8ad6. Fecha calibrada de emisión del JPEG civil 1527,460 s; el nombre del periódico usa la hora del cuadro, anterior a la escritura.
+Cotejo independiente del cierre			1834.219		La foto explícita fin-confirmado-objetivo-lira y la copia pasiva calibrada p-01834219 coinciden visualmente en objetivo y control. La marca del lector llegó 5,304 s después de la primera imagen con control.

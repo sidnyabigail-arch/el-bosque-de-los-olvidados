@@ -1,0 +1,8 @@
+09:45:44   panel: Panel original restituido
+09:45:46   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: UnityGraphicsQuality
+recuperada
+09:45:48   escenas: igual
+PLAY
+Revisión del cierre: PLAY
+09:47:09   escenas: igual
+LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

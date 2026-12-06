@@ -75,18 +75,26 @@ namespace ElBosque.Cameras
         const string DecorLayer = "Decorado";
 
         Camera cam;
+        DetalleBosqueTER detalleBosque;
         float isoFarClip;
         float[] isoLayerDistances;
         readonly float[] layerDistances = new float[32];
         int decorLayer = -1;
         bool perspectiveCulling;
+        bool returningFromOpenAir;
         float shadowLimit = float.PositiveInfinity;
         UniversalRenderPipelineAsset shadowAsset;
         float savedShadowDistance;
         Mode target = Mode.Iso;
+        bool primerEncuadre = true;
         CameraZone zone;
+        string zonaDeVueltaAlCargar;
+
+        // La aparición dentro de un corredor no es una entrada a través de su puerta del fondo.
+        public void EncuadrarPosicionGuardada(string zonaDeVuelta) => zonaDeVueltaAlCargar = zonaDeVuelta ?? string.Empty;
         InspectionPoint inspection;
         InspectionPoint aligning;
+        public BookReading Reading { get; private set; }
         float inspectionYaw;
         float inspectionPitch;
         float inspectedSeconds;
@@ -148,6 +156,7 @@ namespace ElBosque.Cameras
         void Awake()
         {
             cam = GetComponent<Camera>();
+            detalleBosque = GetComponent<DetalleBosqueTER>();
             // Lo que trae la cámara es lo de ISO; la perspectiva parte de ahí y vuelve a ello.
             isoFarClip = cam.farClipPlane;
             isoLayerDistances = cam.layerCullDistances;
@@ -166,9 +175,12 @@ namespace ElBosque.Cameras
 
         void OnDisable()
         {
+            if (Reading) Reading.Release();
+            Reading = null;
             RenderPipelineManager.beginCameraRendering -= LimitShadows;
             RenderPipelineManager.endCameraRendering -= RestoreShadows;
             RestoreShadowDistance();
+            if (detalleBosque) detalleBosque.Aplicar(false);
         }
 
         void OnValidate()
@@ -191,16 +203,27 @@ namespace ElBosque.Cameras
 
             CameraZone desiredZone = ResolveZone();
             Mode desired = inspection != null ? Mode.Ins : desiredZone != null ? Mode.Ter : Mode.Iso;
-            bool zoneChanged = desiredZone != zone;
+            CameraZone previousZone = zone;
             zone = desiredZone;
-            if (desired != target || (desired == Mode.Ter && zoneChanged)) BeginTransition(desired, zoneChanged);
+            // Start ya ha colocado al gato en la posición inicial o guardada.
+            if (primerEncuadre && desired == Mode.Ter && zone.ZoneId == "valdara.sendero.bosque")
+            {
+                target = desired;
+                ter.Begin(zone, zonaDeVueltaAlCargar);
+            }
+            else if (desired != target || (desired == Mode.Ter && zone != previousZone))
+                BeginTransition(desired, previousZone);
+            primerEncuadre = false;
 
+            zonaDeVueltaAlCargar = null;
             CameraPose destination = PoseFor(target, isoPose, dt);
             if (transitioning) AdvanceTransition(destination, dt);
             else Apply(destination, target == Mode.Iso ? 1f : 0f);
             ApplyShake();
 
-            occlusion.Tick(target != Mode.Ins);
+            bool despejarCopa = !transitioning && !CinematicActive && target == Mode.Ter &&
+                zone && zone.ZoneId == "valdara.sendero.bosque";
+            occlusion.Tick(target != Mode.Ins, despejarCopa);
         }
 
         // ---------- solicitudes ----------
@@ -220,8 +243,9 @@ namespace ElBosque.Cameras
 
         void UpdateAlignment(float dt)
         {
-            Vector3 offset = Vector3.ProjectOnPlane(aligning.ActorPosition - motor.transform.position, Vector3.up);
-            motor.FaceTowards(aligning.ActorForward);
+            Vector3 feet = motor.transform.position;
+            Vector3 offset = aligning.ReadFromReach ? Vector3.zero : Vector3.ProjectOnPlane(aligning.ActorPosition - feet, Vector3.up);
+            motor.FaceTowards(aligning.ReadFromReach ? aligning.SubjectPosition - feet : aligning.ActorForward);
             if (offset.magnitude > 0.02f)
             {
                 Vector3 step = Vector3.ClampMagnitude(offset, alignSpeed * dt);
@@ -246,10 +270,14 @@ namespace ElBosque.Cameras
         void UpdateInspection(float dt)
         {
             inspectedSeconds += dt;
+            if (Reading)
+            {
+                if (Reading.Tick(dt, input, reducedTransitions)) { CloseInspection(); return; }
+            }
             Vector2 look = LookDegrees(dt);
             inspectionYaw = Mathf.Clamp(inspectionYaw + look.x, -inspection.YawLimit, inspection.YawLimit);
             inspectionPitch = Mathf.Clamp(inspectionPitch - look.y, inspection.PitchLimits.x, inspection.PitchLimits.y);
-            if (input.CancelPressedThisFrame) CloseInspection();
+            if (!Reading && input.CancelPressedThisFrame) CloseInspection();
         }
 
         /// <summary>Sale de INS hacia el contexto que corresponda ahora (TER si sigue en la zona, si no ISO).</summary>
@@ -258,7 +286,10 @@ namespace ElBosque.Cameras
             if (inspection == null) return;
             InspectionPoint closed = inspection;
             inspection = null;
-            closed.NotifyClosed(inspectedSeconds);
+            bool complete = !Reading || Reading.ReadyToRecord;
+            if (Reading) Reading.Release();
+            Reading = null;
+            if (complete) closed.NotifyClosed(inspectedSeconds);
         }
 
         CameraZone ResolveZone()
@@ -276,9 +307,10 @@ namespace ElBosque.Cameras
 
         // ---------- transiciones ----------
 
-        void BeginTransition(Mode next, bool zoneChanged)
+        void BeginTransition(Mode next, CameraZone previousZone)
         {
             Mode previous = target;
+            returningFromOpenAir = previous == Mode.Ter && next == Mode.Iso && previousZone != null && previousZone.OpenAir;
             TransitionsBegun++;
             // Una transición en curso se redirige desde la vista actual, no desde su origen (§11.8).
             fromPose = lastPose;
@@ -288,7 +320,7 @@ namespace ElBosque.Cameras
             duration = previous == Mode.Ins || next == Mode.Ins ? inspectionSeconds : isoTerSeconds;
             transitioning = true;
 
-            if (next == Mode.Ter && (zoneChanged || previous == Mode.Iso)) ter.Begin(zone);
+            if (next == Mode.Ter && (zone != previousZone || previous == Mode.Iso)) ter.Begin(zone, zonaDeVueltaAlCargar);
             if (next == Mode.Ins) SetCatVisible(false);
             motor.LatchMovementBasis();
             motor.SpeedScale = next == Mode.Ins || previous == Mode.Ins ? 1f : thresholdSpeedScale;
@@ -325,6 +357,8 @@ namespace ElBosque.Cameras
             if (target == Mode.Ins)
             {
                 input.SetContext(InputContext.Inspection);
+                Reading = inspection.GetComponent<BookReading>();
+                if (Reading) Reading.Open(cam, reducedTransitions);
                 inspectedSeconds = 0f;
                 return;
             }
@@ -430,14 +464,26 @@ namespace ElBosque.Cameras
 
         // ---------- rendimiento en perspectiva ----------
 
+        /// <summary>Devuelve al juego el alcance de la pose actual cuando una cinemática deja de escribir sobre la cámara.</summary>
+        public void RestoreGameplayDepth()
+        {
+            if (!cam || isoFarClip <= 0f) return;
+            cam.layerCullDistances = isoLayerDistances;
+            perspectiveCulling = false;
+            ApplyDepthBudget(lastOrthoMix < 1f, Vector3.Distance(lastPose.Position, lastPose.Focus));
+        }
+
         /// <summary>
-        /// En perspectiva solo se dibuja y se sombrea lo cercano al foco: plano lejano, distancia de
-        /// sombras y capa «Decorado». En ISO la cámara vuelve exactamente a como venía.
+        /// En perspectiva se limita el detalle por su distancia al foco. En los exteriores de Valdara
+        /// se conserva el plano lejano de la escena para no cortar el bosque al caminar.
         /// </summary>
         void ApplyDepthBudget(bool perspective, float focusDistance)
         {
             // En el editor (OnValidate) no ha corrido Awake: la cámara no se toca.
             if (isoFarClip <= 0f) return;
+            bool dejandoExterior = transitioning && returningFromOpenAir;
+            bool bosqueTER = detalleBosque && detalleBosque.isActiveAndEnabled && perspective && (target == Mode.Ter || dejandoExterior);
+            if (detalleBosque) detalleBosque.Aplicar(bosqueTER);
             if (!perspective)
             {
                 cam.farClipPlane = isoFarClip;
@@ -450,12 +496,26 @@ namespace ElBosque.Cameras
                 return;
             }
 
-            cam.farClipPlane = perspectiveFarClip > 0f ? Mathf.Min(isoFarClip, focusDistance + perspectiveFarClip) : isoFarClip;
-            shadowLimit = perspectiveShadowDistance > 0f ? focusDistance + perspectiveShadowDistance : float.PositiveInfinity;
-            if (decorLayer < 0 || perspectiveDecorDistance <= 0f) return;
+            bool exterior = bosqueTER && (dejandoExterior || (zone != null && zone.OpenAir));
+            float fondo = perspectiveFarClip;
+            float decorado = perspectiveDecorDistance;
+            if (bosqueTER)
+            {
+                fondo = exterior ? 0f : DetalleBosqueTER.FondoInterior;
+                decorado = exterior ? DetalleBosqueTER.DecoradoExterior : DetalleBosqueTER.DecoradoInterior;
+            }
+            float sombra = bosqueTER ? DetalleBosqueTER.Sombras : perspectiveShadowDistance;
+            cam.farClipPlane = fondo > 0f ? Mathf.Min(isoFarClip, focusDistance + fondo) : isoFarClip;
+            shadowLimit = sombra > 0f ? focusDistance + sombra : float.PositiveInfinity;
+            if (decorLayer < 0 || decorado <= 0f) return;
             // Corte plano, como el plano lejano (la cámara no usa el esférico); las capas a 0 siguen con el plano lejano.
             System.Array.Copy(isoLayerDistances, layerDistances, layerDistances.Length);
-            layerDistances[decorLayer] = focusDistance + perspectiveDecorDistance;
+            if (exterior)
+            {
+                float limite = focusDistance + DetalleBosqueTER.ObjetosExterior;
+                layerDistances[0] = isoLayerDistances[0] > 0f ? Mathf.Min(isoLayerDistances[0], limite) : limite;
+            }
+            layerDistances[decorLayer] = focusDistance + decorado;
             cam.layerCullDistances = layerDistances;
             perspectiveCulling = true;
         }

@@ -181,8 +181,6 @@ Shader "ElBosque/AguaClara"
             }
             ENDHLSL
         }
-        UsePass "ElBosque/Agua/DepthOnly"
-        UsePass "ElBosque/Agua/DepthNormals"
 
         // URP omite la cola transparente en el previo. El pase geométrico del lago conserva el fondo
         // y añade la superficie al mismo previo que reciben Bordes, la bruma y el desenfoque.

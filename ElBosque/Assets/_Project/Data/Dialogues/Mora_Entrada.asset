@@ -20,18 +20,25 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: "T\xFA"
       text: "\xBFY hoy?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "Hoy prefiero cruzarlo antes de discutir con \xE9l. La corriente se llev\xF3
-        dos tablas; si las encuentras, encajan en su sitio."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
+      text: "Le faltan dos tablas. Una qued\xF3 junto a esa piedra blanca. La otra
+        cay\xF3 en el claro del moj\xF3n."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: -0.1, y: 0.14, z: -37.65}
+      detailCameraOffset: {x: 1.3, y: 1.22, z: 1.15}
+      hideDetailAfter: valdara.tabla_1
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: mora_entrada
     giveItem: {fileID: 0}
@@ -42,12 +49,19 @@ MonoBehaviour:
     - text: "\xBFConoces a Nara?"
       target: nara
       requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
     - text: "\xBFQu\xE9 hay al otro lado?"
       target: valdara
       requiresFlag: 
-    - text: Voy a por las tablas.
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: Me encargo del puente.
       target: 
       requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
     next: 
     setFlag: 
     giveItem: {fileID: 0}
@@ -59,12 +73,18 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
-      text: "Nara\u2026 No me suena. Pero ese emblema de tu carta es de los campaneros."
+      text: "Nara\u2026 No me suena. Pero ese emblema de tu carta es de los campaneros.
+        Pregunta a Lira en la biblioteca."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: pista_lira
     giveItem: {fileID: 0}
@@ -77,13 +97,18 @@ MonoBehaviour:
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -5, y: 0, z: -26.6}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: 
       text: "Si algo te sale al paso por el camino, no corras hacia ello. M\xEDralo
         primero."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
+    focusFirstChoice: 0
     next: menu
     setFlag: 
     giveItem: {fileID: 0}

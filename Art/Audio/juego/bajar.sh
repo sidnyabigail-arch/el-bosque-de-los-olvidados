@@ -96,6 +96,7 @@ while IFS=$'\t' read -r id origen archivo pagina autor licencia; do
   [ -z "$id" ] || [ "${id:0:1}" = "#" ] && continue
   [ -f "$DEST/wav/$id.wav" ] && continue
   case "$origen" in
+    opengameart) continue ;; # Los paquetes completos se verifican por huella abajo.
     commons) baja_commons "$id" "$archivo" || fallos=$((fallos+1)) ;;
     kenney:*)
       x=$(paquete_kenney "${origen#kenney:}") || { fallos=$((fallos+1)); continue; }
@@ -104,5 +105,6 @@ while IFS=$'\t' read -r id origen archivo pagina autor licencia; do
     *) echo "  $id: origen desconocido «$origen»"; fallos=$((fallos+1)) ;;
   esac
 done < "$AQUI/fuentes.tsv"
+bash "$AQUI/generar-pasos-clima.sh" "$DEST/pasos-clima" --solo-descarga || fallos=$((fallos+1))
 echo "Fuentes en $DEST/wav: $(ls "$DEST/wav" | wc -l) archivos; fallos: $fallos"
 [ "$fallos" -eq 0 ]

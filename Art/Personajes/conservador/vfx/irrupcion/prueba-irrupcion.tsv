@@ -1,0 +1,46 @@
+OK	visual: la fisura y cada raíz usan tinte y emisión dorada (15 venas de savia, 1 halo)
+OK	visual: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	visual: lascas en ascenso y caída con hasta 7 emisores visibles
+OK	visual: irrupción sucesiva de la boca 1 a la 7 (0.700, 0.733, 0.767, 0.800, 0.833, 0.867, 0.900 s)
+OK	visual: pasa de aviso a golpe en 0.700 s y emite Impacto en 0.700 s
+OK	visual: llega a retirada y desactiva el grupo
+OK	visual: 0 impactos, 3 corazones
+OK	dentro: reutiliza el mismo grupo de la primera orden
+OK	dentro: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	en la zona de contacto la punta de la boca 4 sobresale 1.252 m en el instante exacto del daño
+OK	dentro: lascas en ascenso y caída con hasta 7 emisores visibles
+OK	dentro: irrupción sucesiva de la boca 1 a la 7 (0.700, 0.733, 0.767, 0.800, 0.833, 0.867, 0.902 s)
+OK	dentro: pasa de aviso a golpe en 0.700 s y emite Impacto en 0.700 s
+OK	dentro: llega a retirada y desactiva el grupo
+OK	dentro: 1 impactos, 2 corazones, daño a 0.867 s
+OK	fuera: reutiliza el mismo grupo de la primera orden
+OK	fuera: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	fuera: lascas en ascenso y caída con hasta 7 emisores visibles
+OK	fuera: irrupción sucesiva de la boca 1 a la 7 (0.700, 0.733, 0.767, 0.800, 0.833, 0.867, 0.900 s)
+OK	fuera: pasa de aviso a golpe en 0.700 s y emite Impacto en 0.700 s
+OK	fuera: llega a retirada y desactiva el grupo
+OK	fuera: 0 impactos, 3 corazones
+OK	cancelada: reutiliza el mismo grupo de la primera orden
+OK	cancelación en aviso deja al emisor en reposo y desactiva la huella
+OK	cancelada: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	cancelada: 0 impactos, 3 corazones
+OK	eco: la fisura y cada raíz usan tinte y emisión lavanda (15 venas de savia, 1 halo)
+OK	el emisor usa material lavanda (0.740, 0.560, 1.000) propio del eco
+OK	eco: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	eco: lascas en ascenso y caída con hasta 7 emisores visibles
+OK	eco: irrupción sucesiva de la boca 1 a la 7 (0.700, 0.733, 0.767, 0.800, 0.833, 0.867, 0.900 s)
+OK	eco: pasa de aviso a golpe en 0.700 s y emite Impacto en 0.700 s
+OK	eco: llega a retirada y desactiva el grupo
+OK	eco: 0 impactos, 3 corazones
+OK	presión 2: la piedra abre durante el aviso y las siete raíces permanecen bajo el suelo hasta el golpe
+OK	en la zona de contacto la punta de la boca 4 sobresale 1.302 m en el instante exacto del daño
+OK	presión 2: lascas en ascenso y caída con hasta 7 emisores visibles
+OK	presión 2: irrupción sucesiva de la boca 1 a la 7 (0.567, 0.600, 0.633, 0.667, 0.700, 0.733, 0.769 s)
+OK	presión 2: pasa de aviso a golpe en 0.567 s y emite Impacto en 0.567 s
+OK	presión 2: llega a retirada y desactiva el grupo
+OK	presión 2: 1 impactos, 2 corazones, daño a 0.733 s
+OK	aviso del patrón rápido a presión 2 0.550 s
+OK	transición a Barrido: modelo de irrupción activo False, marca original visible True
+OK	transición a Cerco: modelo de irrupción activo False, marca original visible True
+OK	transición a Irrupcion: modelo de irrupción activo True, marca original visible False
+OK	siete momentos seleccionados incluyendo el eco

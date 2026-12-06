@@ -416,13 +416,20 @@ namespace ElBosque.EditorTools
         /// el puente que espera las tablas está a su lado), le cuenta lo del sello y ella dice su frase del guion. Es un
         /// momento (StoryBeat) que se dispara solo, no una opción de su menú: así no se pierde.
         /// </summary>
+        static void AjustarEncuentroDelPuente(BoxCollider zona, Vector3 moraAt)
+        {
+            // El plano de la conversación entra al alcanzar a Mora o el extremo del puente.
+            // Si se dispara desde el borde del bosque, una hoja ocupa el primer término entre los actores.
+            zona.transform.localPosition = moraAt + new Vector3(-.90f, 1f, -.15f);
+            zona.size = new Vector3(3.4f, 3f, 2.8f);
+        }
+
         static void BuildMoraSeal(Transform entrance, Vector3 moraAt, DialogueRunner runner)
         {
             Transform near = Group("Junto a Mora tras la Corteza", entrance);
-            near.localPosition = moraAt + Vector3.up;
             var box = near.gameObject.AddComponent<BoxCollider>();
             box.isTrigger = true;
-            box.size = new Vector3(8f, 3f, 8f);
+            AjustarEncuentroDelPuente(box, moraAt);
             var back = near.gameObject.AddComponent<FlagTrigger>();
             SetRef(back, "player", Object.FindAnyObjectByType<CatMotor>().transform);
             SetString(back, "flag", "mora_tras_corteza");

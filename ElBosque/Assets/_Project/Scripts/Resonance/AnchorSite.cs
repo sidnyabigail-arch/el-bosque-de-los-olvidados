@@ -28,11 +28,14 @@ namespace ElBosque.Resonance
         [SerializeField] string bondFlag = "mora_vinculo";
         [SerializeField] string bondPerson = "Mora";
         [SerializeField] ItemDefinition support;
+        [SerializeField] string supportPickup;
+        bool UsesFoundFragment => !string.IsNullOrEmpty(supportPickup);
 
         [Header("Resultado")]
         [SerializeField] GameObject protectedVisual;
         [SerializeField] SectorVariant variant;
         [SerializeField] AnchorChoiceView view;
+        [SerializeField] bool seEligeEnLaPlaza;
         [SerializeField, TextArea(2, 4)] string dawnNoteProtected;
         [SerializeField, TextArea(2, 4)] string dawnNoteLost;
         [SerializeField] string objectiveAfter;
@@ -47,7 +50,7 @@ namespace ElBosque.Resonance
         public bool HasStructure => structure == null || structure.IsRepaired;
         public bool HasTestimony => testimony == null || testimony.WasRead;
         public bool HasBond => GameState.HasFlag(bondFlag);
-        public bool HasSupport => support == null || Inventory.Has(support, 1);
+        public bool HasSupport => support == null || (Inventory.Has(support, 1) && (!UsesFoundFragment || GameState.Reached(supportPickup)));
         public bool RequirementsMet => HasStructure && HasTestimony && HasBond && HasSupport;
 
         /// <summary>Lista para el panel: cada componente y si ya se cumple.</summary>
@@ -56,7 +59,7 @@ namespace ElBosque.Resonance
             yield return ("Estructura reparada", HasStructure);
             yield return ("Ficha testigo comprobada", HasTestimony);
             yield return ($"{bondPerson} confirma que usa el lugar", HasBond);
-            yield return ("Soporte portátil (capacidad 1)", HasSupport);
+            yield return (UsesFoundFragment ? "Fragmento del mojón (una sola unidad)" : "Soporte portátil (capacidad 1)", HasSupport);
         }
 
         protected override void OnEnable()
@@ -80,15 +83,15 @@ namespace ElBosque.Resonance
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
-            if (AnchorNetwork.HasChoice) return Availability.Hidden;
+            if (seEligeEnLaPlaza || AnchorNetwork.HasChoice) return Availability.Hidden;
             if (HasSupport) return Availability.Ready;
-            blockedReason = $"Necesitas el soporte de {bondPerson}";
+            blockedReason = UsesFoundFragment ? "El fragmento de ancla está en el claro del mojón." : $"Necesitas el soporte de {bondPerson}";
             return Availability.Blocked;
         }
 
         public override IInteractionSession Interact(Interactor interactor)
         {
-            view.Open(this);
+            if (!seEligeEnLaPlaza) view.Open(this);
             return null;
         }
 
@@ -99,10 +102,17 @@ namespace ElBosque.Resonance
             // El soporte queda colocado aquí: no se puede gastar en otra cosa sin saberlo.
             if (support != null) Inventory.TryRemove(support, 1);
             if (protectedVisual != null) protectedVisual.SetActive(true);
-            Notebook.NotePlace(Capitalized(label), $"Protegido con el soporte de {bondPerson}. {benefit}");
+            Notebook.NotePlace(Capitalized(label), seEligeEnLaPlaza ? $"El fragmento colocado junto al pozo protege este lugar. {benefit}" :
+                UsesFoundFragment ? $"Aquí quedó encajado el fragmento del mojón. {benefit}" : $"Protegido con el soporte de {bondPerson}. {benefit}");
             Notebook.SetObjective(objectiveAfter);
             Messages.Show($"El {label} queda protegido");
             return true;
+        }
+
+        internal void LeerCopiaFirmada()
+        {
+            if (testimony != null) testimony.RecordReading("Copia de la ficha firmada por Mora en el soporte del pozo");
+            GameState.SetFlag(bondFlag);
         }
 
         public void ApplyDawn(bool protectedSite)

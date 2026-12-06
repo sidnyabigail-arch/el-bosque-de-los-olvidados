@@ -18,8 +18,17 @@ namespace ElBosque.Cameras
         [SerializeField] Transform baseForward;
         [Tooltip("Metros que hay que alejarse del volumen para volver a ISO.")]
         [SerializeField] float exitMargin = 0.6f;
+        [Tooltip("Usar un ángulo de llegada propio para encuadrar la sala.")]
+        [SerializeField] bool frameEntrance;
+        [Tooltip("En un corredor, mira hacia la salida opuesta al extremo por el que se entra.")]
+        [SerializeField] bool encuadrarSegunUmbral;
+        [SerializeField, Range(-15f,25f)] float entrancePitch;
+        public float InitialPitch(float rigPitch) => frameEntrance ? entrancePitch : rigPitch;
+
         [Tooltip("Zona al aire libre (un bosque, un camino): la cámara gira sin tope, sigue el rumbo del gato y se aleja más.")]
         [SerializeField] bool openAir;
+        [Tooltip("Centros consecutivos de la senda, en el espacio de la zona y separados un metro. La cámara puede encuadrar la siguiente curva al caminar.")]
+        [SerializeField] Vector2[] ejeDelSendero;
         [Tooltip("Huecos del volumen, en su espacio local, donde no hay tercera persona (el claro del mojón del sendero, que es de " +
                  "combate: allí la cámara es isométrica). Se sale al hueco con el mismo margen que al salir del volumen.")]
         [SerializeField] Bounds[] cutouts = new Bounds[0];
@@ -30,6 +39,45 @@ namespace ElBosque.Cameras
         public string ZoneId => zoneId;
         public bool OpenAir => openAir;
         public float BaseYaw => (baseForward != null ? baseForward : transform).eulerAngles.y;
+
+        public bool EntraPorElFondo(Vector3 posicion)
+        {
+            return encuadrarSegunUmbral && !openAir && transform.InverseTransformPoint(posicion).z > volume.center.z;
+        }
+
+        // Solo interviene sobre la tierra del camino inicial. La hierba, los claros y los
+        // cruces conservan el seguimiento libre. El sentido sale de la mirada del jugador.
+        public bool EncuadrarCurva(Vector3 posicion, Vector3 paso, float mirada, out float giro)
+        {
+            giro = 0f;
+            if (ejeDelSendero == null || ejeDelSendero.Length < 5) return false;
+            Vector3 local = transform.InverseTransformPoint(posicion);
+            var suelo = new Vector2(local.x, local.z);
+            int cercano = -1;
+            float distancia = 1.1f * 1.1f;
+            for (int i = 0; i < ejeDelSendero.Length; i++)
+            {
+                float d = (suelo - ejeDelSendero[i]).sqrMagnitude;
+                if (d >= distancia) continue;
+                distancia = d;
+                cercano = i;
+            }
+            if (cercano < 1 || cercano >= ejeDelSendero.Length - 1) return false;
+            Vector2 tangente = ejeDelSendero[cercano + 1] - ejeDelSendero[cercano - 1];
+            Vector3 frente = Quaternion.Euler(0f, mirada, 0f) * Vector3.forward;
+            Vector3 rumbo = transform.TransformDirection(new Vector3(tangente.x, 0f, tangente.y)).normalized;
+            float alineacion = Vector3.Dot(frente, rumbo);
+            // Al mirar fuera del camino se conserva el seguimiento ordinario. Un paso
+            // lateral mientras se mira a lo largo de él no debe hacer girar la cámara.
+            if (Mathf.Abs(alineacion) < .45f) return false;
+            if (Vector3.Dot(paso.normalized, frente) < .50f) return true;
+            int delante = Mathf.Clamp(cercano + (alineacion > 0f ? 4 : -4), 0, ejeDelSendero.Length - 1);
+            Vector2 destino = ejeDelSendero[delante] - suelo;
+            if (destino.sqrMagnitude < 1f) return true;
+            Vector3 direccion = transform.TransformDirection(new Vector3(destino.x, 0f, destino.y));
+            giro = Vector3.SignedAngle(frente, direccion, Vector3.up);
+            return true;
+        }
 
         void Awake()
         {

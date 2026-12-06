@@ -1,4 +1,5 @@
 using ElBosque.Audio;
+using ElBosque.Core;
 using UnityEngine;
 
 namespace ElBosque.Resonance
@@ -11,6 +12,7 @@ namespace ElBosque.Resonance
     public class ResonantConnection : MonoBehaviour, IResonant
     {
         [SerializeField] float revealSeconds = 6f;
+        [SerializeField] string discoveredFlag;
 
         LineRenderer line;
         float visibleUntil;
@@ -52,6 +54,7 @@ namespace ElBosque.Resonance
         public void Resonate(ResonancePulse pulse)
         {
             line.enabled = true;
+            if (!string.IsNullOrEmpty(discoveredFlag)) GameState.SetFlag(discoveredFlag);
             visibleUntil = Time.time + revealSeconds;
             GameAudio.PlayAt(SoundKeys.BellAnswer, line.bounds.center, SoundKeys.AnswerDelay);
         }

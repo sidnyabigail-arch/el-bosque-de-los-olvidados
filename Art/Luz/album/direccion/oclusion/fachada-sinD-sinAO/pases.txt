@@ -1,0 +1,3 @@
+ScreenSpaceAmbientOcclusion | Bordes | Fantasmas | Luz volumétrica | Desenfoque
+mallas precalentadas 7
+grupo Muros traseros pos=(-6.00, 0.00, 2.00) gato=(-6.00, 0.06, 2.00)

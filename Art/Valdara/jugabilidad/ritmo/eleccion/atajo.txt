@@ -1,0 +1,10 @@
+Ensayo S04 atajo
+OK El fragmento auténtico es necesario.
+OK Alcance y línea de visión del soporte junto al pozo.
+OK Abrir el menú conserva la pieza.
+OK Volver conserva ambas posibilidades.
+OK Selección con el mando: atajo.
+OK Comienza el corto en la plaza.
+OK Sólo un destino queda protegido y el corto devuelve el control.
+OK Se conserva la decisión al regresar al soporte.
+TERMINADO OK

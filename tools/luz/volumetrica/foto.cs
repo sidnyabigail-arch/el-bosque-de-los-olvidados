@@ -17,10 +17,16 @@ Directory.CreateDirectory(Path.GetDirectoryName(archivo));
 var cam = Camera.main;
 if (cam == null) return "SIN CÁMARA";
 
+// Los reflejos envían su malla en LateUpdate y la cola se vacía al acabar cada cámara: se vuelve a enviar antes de
+// cada dibujo (y el primero, que gasta la cola del fotograma, se tira). Así las tomas del mismo fotograma son comparables.
+var reflejos = UnityEngine.Object.FindObjectsByType<ReflectionSurface>();
+var envia = typeof(ReflectionSurface).GetMethod("LateUpdate", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+Action envio = () => { foreach (var r in reflejos) if (r.isActiveAndEnabled) envia.Invoke(r, null); };
 Func<byte[]> dibuja = () =>
 {
     var rt = new RenderTexture(w, h, 24);
     var antes = cam.targetTexture;
+    envio();
     cam.targetTexture = rt;
     cam.Render();
     cam.targetTexture = antes;
@@ -35,6 +41,20 @@ Func<byte[]> dibuja = () =>
     UnityEngine.Object.Destroy(rt);
     return datos;
 };
+// Contraste de la imagen (sRGB, 0–255): media, desviación y percentil 2 de la luminancia, y saturación media.
+Func<byte[], string> contraste = d =>
+{
+    var hist = new int[256]; double m = 0, m2 = 0, sat = 0; int n = d.Length / 3;
+    for (int i = 0; i < d.Length; i += 3)
+    {
+        double l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+        m += l; m2 += l * l; hist[(int)l]++;
+        int mx = Math.Max(d[i], Math.Max(d[i + 1], d[i + 2])), mn = Math.Min(d[i], Math.Min(d[i + 1], d[i + 2]));
+        if (mx > 0) sat += (mx - mn) / (double)mx;
+    }
+    m /= n; int ac = 0, p2 = 0; while (p2 < 255 && (ac += hist[p2]) < n / 50) p2++;
+    return $"media {m:0.0} desv {Math.Sqrt(m2 / n - m * m):0.0} p2 {p2} sat {100 * sat / n:0.0} %";
+};
 Action<byte[], string> guarda = (datos, ruta) =>
 {
     var img = new Texture2D(w, h, TextureFormat.RGB24, false);
@@ -44,10 +64,12 @@ Action<byte[], string> guarda = (datos, ruta) =>
     UnityEngine.Object.Destroy(img);
 };
 
+var director = UnityEngine.Object.FindAnyObjectByType<ElBosque.Cameras.CameraDirector>();
+string modo = " · cámara " + (director != null ? director.Target.ToString() : "?") + (cam.orthographic ? " ortográfica" : " perspectiva");
 if ("@@IDENTICO@@" != "1")
 {
     guarda(dibuja(), archivo);
-    return "foto " + archivo;
+    return "foto " + archivo + modo;
 }
 
 var renderer = UnityEditor.AssetDatabase.LoadAssetAtPath<ScriptableRendererData>("Assets/Settings/PC_Renderer.asset");
@@ -62,6 +84,7 @@ float intensidad = v.intensity.value;
 try
 {
     feature.SetActive(false);
+    dibuja();
     byte[] a = dibuja();
     byte[] a2 = dibuja();
     feature.SetActive(true);
@@ -75,7 +98,7 @@ try
     for (int i = 0; i < a.Length; i += 3) if (a[i] != c[i] || a[i + 1] != c[i + 1] || a[i + 2] != c[i + 2]) cambian++;
     guarda(a, archivo.Replace(".png", "_sin.png"));
     guarda(c, archivo);
-    return $"A=A' (sin feature, dos veces): {repetible} · A=B (feature con intensidad 0): {igual} · píxeles que cambian con intensidad {intensidad}: {cambian} de {w * h}";
+    return $"A=A' (sin feature, dos veces): {repetible} · A=B (feature con intensidad 0): {igual} · píxeles que cambian con intensidad {intensidad}: {cambian} de {w * h} · sin: {contraste(a)} · con: {contraste(c)}" + modo + (director != null && director.IsTransitioning ? " EN TRANSICIÓN" : "");
 }
 finally
 {

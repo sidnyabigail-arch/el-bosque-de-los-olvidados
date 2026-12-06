@@ -18,6 +18,31 @@
     display: none;
 }
 
+/* Cada Corteza del porche conserva sus cinco muescas al pasar el turno a la otra. */
+.sujecion {
+    position: absolute;
+    translate: -50% -50%;
+    flex-direction: row;
+    align-items: center;
+    padding: 3px 4px;
+    background-color: #28232d;
+    border-radius: 6px;
+}
+.sujecion__muesca {
+    width: 7px;
+    height: 7px;
+    margin: 0 2px;
+    rotate: 45deg;
+    border-width: 1px;
+    border-radius: 2px;
+    border-color: #f3e7c8;
+    background-color: #f3e7c8;
+}
+.sujecion__muesca--rota {
+    border-color: #948797;
+    background-color: #28232d;
+}
+
 /* ---------- Indicador de interacción ---------- */
 
 .prompt {
@@ -208,6 +233,19 @@
 
 /* ---------- Inspección ---------- */
 
+.book-controls {
+    position: absolute;
+    align-self: center;
+    bottom: 1.8%;
+    max-width: 96%;
+    padding: 5px 18px;
+    background-color: var(--color-panel);
+    color: var(--color-text);
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
 .inspection {
     position: absolute;
     top: 10%;
@@ -320,6 +358,12 @@
     border-width: 2px;
     border-color: var(--color-panel-border);
     border-radius: var(--radius);
+}
+
+.anchor-destination {
+    font-size: 25px;
+    white-space: normal;
+    padding: 7px 12px;
 }
 
 .choice-panel__requirements {

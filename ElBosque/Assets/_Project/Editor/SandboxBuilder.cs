@@ -54,6 +54,7 @@ namespace ElBosque.EditorTools
             BuildCornerPath(world);
             Transform house = BuildHouse(world, "Casa de prueba", new Vector3(-6f, 0f, 2f), 0f);
             BuildMora(world, runner, new Vector3(-4.9f, 0f, -0.35f), -135f, MoraDialogue());
+            PrepararNaraSandbox(world, runner);
             BuildLedge(world);
             BuildTrees(world);
             BuildP02Area(world);
@@ -61,6 +62,7 @@ namespace ElBosque.EditorTools
             BuildArena(world, cat, director, ArenaCenter);
             BuildP05(world, house, cat, director);
             BuildP06(world, house, cat, director);
+            ConstruirEnsayoConservador(world, cat, director);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             RegisterScenes();

@@ -15,55 +15,28 @@ MonoBehaviour:
   nodes:
   - id: inicio
     lines:
-    - speaker: "T\xFA"
-      text: "Se te ha ca\xEDdo esto."
+    - speaker: 
+      text: "¡Gracias! Si se moja, papá dice que se convierte en una sopa carísima."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "\xA1Gracias! Si se moja, pap\xE1 dice que se convierte en una sopa car\xEDsima."
+      text: "Soy Pip. ¿A quién buscas con esa campanilla?"
+      gesture: "Oreja"
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+    - speaker: "Tú"
+      text: "A mi abuela, Nara."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: Soy Pip.
-      gesture: Oreja
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: "\xBFT\xFA traes la campanilla? Mora dice que vienes de fuera."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: "T\xFA"
-      text: Busco a mi abuela, Nara.
+      text: "No la conozco. Mi padre, Elio, y yo vivimos al este, en la casa de las flores."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "No conozco a ninguna Nara\u2026"
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: Vivo con mi padre, Elio, en la casa de las flores, al este.
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: "Si buscas d\xF3nde dormir, Brumo tiene una caba\xF1a para viajeros al
-        oeste, pasada la plaza."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: "A cada viajero le da un farol para la puerta, y alguien tiene que sujet\xE1rselo
-        mientras lo cuelga. \xA1Ese soy yo!"
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: "\xA1Ven, te ense\xF1o el camino!"
+      text: "Brumo aloja a los viajeros al oeste de la plaza. ¡Ven, que hoy me toca sujetarte el farol!"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

@@ -58,7 +58,7 @@ def textura(ave,var):
     for j,(pos,giro,ancho,grosor) in enumerate(zonas):
      distancia=((u-pos+ond)/ancho)**2+2*(1-np.cos(eje-giro-.3*var))/(grosor*grosor)
      parcelas=np.maximum(parcelas,suave(1.08,.92,distancia))
-    c=mezclar(c,rojo,parcelas)
+    c=mezclar(c,rojo,parcelas*suave(1,.90,u))
     if var in (1,2):
      tinta_m=np.zeros_like(x)
      for pos,giro,ancho in [(.30,.46,.063),(.62,-.68,.076),(.76,.13,.048),(.2,-.92,.046)]:
@@ -72,7 +72,7 @@ def textura(ave,var):
     c=mezclar(c,rgb('fff6da'),suave(.105,.015,abs(p-arco+.15))*.24)
    else:
     gorra=((u-(.46 if var!=2 else .39))/.42)**2+2*(1-lomo)/(1.69 if var==1 else 1.49)
-    c=mezclar(c,rojo,suave(1.05,.94,gorra))
+    c=mezclar(c,rojo,suave(1.05,.94,gorra)*suave(0,.20,u))
     if var==1:c=mezclar(c,tinta,suave(.27,.21,abs(u-.19)+abs(np.sin(2*pi*v+.5))*.3)*.78)
     branquia=suave(.09,.015,abs(u-(.16+.18*lateral)))*lateral*.50
     c=mezclar(c,rojo*.62,branquia)
@@ -177,6 +177,16 @@ def halcon():
   for j in range(10):
    a=j/9
    m.hoja((s*(.080+.37*a),.052+.016*a,.124-.055*a),(s*(.108+.407*a),.043-.016*a,-.098-.052*a),.039,'cobertura','ala',.016)
+  # Coberteras medianas por encima del brazo: solape de teja y ejes plateados.
+  for j in range(9):
+   a=j/8
+   origen=(s*(.11+.398*a),.096+.018*sin(pi*a)-.021*a,.092-.025*a)
+   fin=(s*(.146+.439*a),.080-.030*a,-.100-.018*a)
+   m.hoja(origen,fin,.030,'cobertura','ala',.008)
+  for j in range(7):
+   a=j/6
+   m.hoja((s*(.13+.325*a),.108+.013*sin(pi*a),.102-.012*a),
+          (s*(.16+.34*a),.101-.012*a,-.004-.017*a),.030,'cobertura','ala',.007)
   # Brazo/antebrazo modelados, cierran la base de las plumas incluso con alas alzadas.
   filas=[((s*a,b,c),(s*d,e,f)) for a,b,c,d,e,f in [
    (.069,.061,.106,.084,.055,-.109),(.17,.085,.139,.174,.056,-.128),
@@ -188,8 +198,8 @@ def halcon():
 
 def koi():
  m=Modelo();t='cuerpo'
- m.anillos([(-.255,0,.018,.022),(-.214,.004,.031,.049),(-.145,.008,.061,.083),(-.055,.013,.093,.119),(.045,.012,.106,.134),(.13,.007,.099,.123),(.192,-.004,.081,.093),(.235,-.011,.055,.065)],28,'cuerpo',t)
- m.anillos([(.106,.002,.097,.115),(.147,.002,.101,.113),(.193,-.001,.089,.101),(.235,-.01,.076,.081),(.266,-.018,.063,.061),(.292,-.027,.039,.033),(.303,-.028,.029,.022)],28,'cabeza',t)
+ m.anillos([(-.255,0,.018,.022),(-.214,.004,.031,.049),(-.145,.008,.061,.083),(-.055,.013,.093,.119),(.045,.012,.106,.134),(.115,.007,.103,.123),(.142,.005,.099,.115)],28,'cuerpo',t)
+ m.anillos([(.142,.005,.099,.115),(.157,.003,.097,.112),(.193,-.001,.089,.101),(.235,-.01,.076,.081),(.266,-.018,.063,.061),(.292,-.027,.039,.033),(.303,-.028,.029,.022)],28,'cabeza',t)
  for s in (-1,1):
   m.ojo((s*.078,.025,.226),(.012,.016,.015),1,t);m.ojo((s*.085,.025,.228),(.010,.013,.012),3,t);m.ojo((s*.094,.029,.231),(.003,.003,.003),7,t)
   m.hoja((s*.042,-.040,.28),(s*.065,-.061,.316),.0034,6,t,.002)

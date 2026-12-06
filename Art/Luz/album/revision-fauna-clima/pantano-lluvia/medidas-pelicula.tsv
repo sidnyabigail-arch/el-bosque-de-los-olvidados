@@ -1,0 +1,9 @@
+camara	estado	ms_p50	ms_p95	dibujos	mojado	triangulos_pelicula
+iso	sin_pelicula	7.28	8.28	3961	0.820	9016
+iso	lluvia_alta	7.33	8.31	3962	0.820	9016
+iso	lluvia_baja	7.49	12.03	3961	0.820	9016
+iso	repeticion_alta	7.23	8.14	3962	0.820	9016
+ter	sin_pelicula	8.99	9.82	6075	0.820	9016
+ter	lluvia_alta	8.96	9.90	6076	0.820	9016
+ter	lluvia_baja	9.03	10.11	6075	0.820	9016
+ter	repeticion_alta	8.93	9.77	6076	0.820	9016
