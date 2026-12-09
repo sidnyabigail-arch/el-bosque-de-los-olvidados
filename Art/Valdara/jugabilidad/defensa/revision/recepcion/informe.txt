@@ -1,0 +1,8 @@
+La defensa de los vivos OK
+OK    La ruta del mirador se conserva y las despedidas no han comenzado
+OK    Acción visible · Seguir el sendero sur hasta Valdara
+OK    La escena reconoce la llegada desde el mirador
+OK    El regreso deja las cuatro despedidas por descubrir y conserva el camino abierto
+OK    Desde el cruce se puede volver a Cumbres; aún no se baja al pozo · Ready / Hidden  · mando Exploration, cámara Iso, plano False, voz 
+OK    Guardar y cargar · Regreso desde el mirador al cruce de Valdara
+OK    El guardado conserva el punto de regreso sin adelantar los preparativos

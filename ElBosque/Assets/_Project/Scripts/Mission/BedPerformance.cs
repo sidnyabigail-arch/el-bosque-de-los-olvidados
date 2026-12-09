@@ -38,7 +38,8 @@ namespace ElBosque.Mission
         Vector3 restPosition;
         Quaternion restRotation;
         int knocks;
-        static readonly float[] Times = { 2.45f, 2.86f, 3.44f };
+        public int KnockCount => knocks;
+        static readonly float[] Times = { 2.43f, 2.87f, 3.79f };
 
         void Awake()
         {
@@ -71,14 +72,14 @@ namespace ElBosque.Mission
             if (!graph.IsValid()) StartPose();
             float t = scene.CurrentTime;
             float curl = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.18f, 1.08f, t));
-            float rise = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(3.33f, 3.56f, t));
-            float stand = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4.38f, 4.98f, t));
+            float rise = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4.09f, 4.51f, t));
+            float stand = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4.60f, 4.98f, t));
             mixer.SetInputWeight(0, 1f - curl + stand);
             mixer.SetInputWeight(1, curl * (1f - rise));
             mixer.SetInputWeight(2, rise * (1f - stand));
             poses[0].SetTime(t);
             poses[1].SetTime(t % asleep.length);
-            poses[2].SetTime(Mathf.Clamp((t - 3.24f) * 1.35f, 0f, awake.length));
+            poses[2].SetTime(Mathf.Clamp((t - 4.02f) * 1.35f, 0f, awake.length));
             RestoreLimbs();
             graph.Evaluate(0f);
 
@@ -101,10 +102,10 @@ namespace ElBosque.Mission
             if (blanket)
             {
                 float pull = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.52f, 1.31f, t));
-                float push = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(3.25f, 3.60f, t));
+                float push = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4.06f, 4.48f, t));
                 blanket.SetBlendShapeWeight(0, (96f + 4f * breath) * pull * (1f - push));
             }
-            ShutEyes(t >= .83f && t < 3.33f);
+            ShutEyes(t >= .83f && t < 4.12f);
             if (knocks < Times.Length && t >= Times[knocks])
             {
                 voice.pitch = .92f + knocks * .055f;

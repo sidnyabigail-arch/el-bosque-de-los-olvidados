@@ -18,13 +18,17 @@ namespace ElBosque.DevTools
     public sealed class GardenFawnInvestigationTest : RecorridoConMandoTest
     {
         static string folder;
+        static bool continuous, stoneFirst, visitLira;
         protected override string OutputFolder => folder;
         protected override string Title => "La niña de la fuente";
         static Fawn Investigation => FindAnyObjectByType<Fawn>();
         static bool Has(string mark) => GameState.Reached(mark);
-        public static void Run(string output)
+        public static void Run(string output,bool afterSupports=false,bool pebbleFirst=false,bool tellLira=true)
         {
             folder = output;
+            continuous = afterSupports;
+            stoneFirst = pebbleFirst;
+            visitLira = tellLira;
             Directory.CreateDirectory(output);
             Launch<GardenFawnInvestigationTest>();
         }
@@ -48,10 +52,47 @@ namespace ElBosque.DevTools
             yield return Reload("A la entrada, con las tres estelas examinadas");
             if (blocked) yield break;
             var before = new[]{"carta_nara","foto_alma_nara","cinta_pip","envio_refugio","cuaderno_enlazado","firma_campanera_nara"};
-            if (!Check(before.All(id=>Notebook.Entries.Any(e=>e.Evidence.Id==id)) &&
+            if (!continuous && !Check(before.All(id=>Notebook.Entries.Any(e=>e.Evidence.Id==id)) &&
                        Notebook.Places.Any(p=>p.Name=="Mi anotación en el atril" && p.Note.Contains("Pip")) &&
                        FindAnyObjectByType<GardenFountainLoop>().ChalkVisible && Bag().Contains("cinta=1"),
                        "El guardado arranca con la carta, la foto, el cuaderno de Lira, la cinta, la anotación elegida y la tiza visible")) yield break;
+            if (!Check(Fawn.GuideText==Fawn.Question && Fawn.Observations().Length==0,
+                "La pregunta inicial deja la posición y las respuestas por descubrir")) yield break;
+            if (GameSettings.ShowObjective)
+            {
+                yield return Wait(25.5f);
+                if (!Check(Objective()==Fawn.NextHint,"Tras 24 s sin avanzar el HUD ofrece la pista precisa")) yield break;
+            }
+            bool overlay=GameSettings.ShowObjective;
+            GameSettings.SetShowObjective(false);
+            yield return Frames(3);
+            var book=FindAnyObjectByType<NotebookView>();
+            var page=FindAnyObjectByType<HudView>().Root;
+            if (!Check(page.Q("objectiveNotice").resolvedStyle.display==DisplayStyle.None,
+                "Ocultar el objetivo suprime la orientación automática")) yield break;
+            yield return Press(GamepadButton.Select);
+            yield return WaitFor(()=>book.IsOpen,2);
+            for(int i=0;i<3 && book.Tab!=0;i++) yield return Press(GamepadButton.DpadRight);
+            if (!Check(book.IsOpen && page.Q<Label>("notebookText").text==Fawn.Question &&
+                page.Q<Label>("notebookMeta").text.Contains("Consultar"),"El cuaderno admite consultar una pista sin revelar las pruebas")) yield break;
+            yield return Photo("00a-pregunta-del-cuaderno");
+            yield return Press(GamepadButton.South);
+            if (!Check(page.Q<Label>("notebookMeta").text.Contains("Precisar") &&
+                       !page.Q<Label>("notebookMeta").text.Contains(Fawn.NextHint),
+                "La primera consulta invita a observar sin revelar el punto de investigación")) yield break;
+            yield return Press(GamepadButton.South);
+            if (!Check(page.Q<Label>("notebookMeta").text==Fawn.NextHint && Fawn.Observations().Length==0,
+                "Confirmar en Objetivo ofrece una pista sin acreditar observaciones")) yield break;
+            yield return Photo("00b-pista-del-cuaderno");
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(()=>Reader.IsGameplay,2);
+            GameSettings.SetShowObjective(overlay);
+            if(continuous && Motor.transform.position.z>6)
+            {
+                yield return Route("De la última estela al camino sur",P(1.8f,9.18f),P(1.8f,7.08f),
+                    P(3.05f,4.55f),P(4.3f,.95f),P(3.65f,-3.05f),P(.2f,-5.2f),P(-1.15f,-6.4f));
+                if (blocked) yield break;
+            }
             string bag = Bag();
             bool chalk = Has(GardenFountainLoop.Confirmed);
             var previousEvidence = Notebook.Entries.Select(e=>(e.Evidence.Id, e.Where)).ToArray();
@@ -91,7 +132,7 @@ namespace ElBosque.DevTools
             if (!Check(!Investigation.Busy && !Has(Fawn.Watched),"Una vuelta fuera de alcance queda pendiente")) yield break;
             yield return Observe(Fawn.Fawn, Fawn.Watched);
             if(blocked) yield break;
-            yield return Observe(Fawn.Fawn, Fawn.Asked);
+            if (!stoneFirst) yield return Observe(Fawn.Fawn, Fawn.Asked);
             if(blocked) yield break;
             yield return Use(Spot(Fawn.Pebble));
             if(blocked) yield break;
@@ -108,6 +149,14 @@ namespace ElBosque.DevTools
             yield return WaitFor(()=>Reader.IsGameplay,3);
             yield return WaitFor(()=>Has(Fawn.Ignored),12);
             if (!Check(Has(Fawn.Ignored) && Investigation.StoneOnRim,"La figura cumplió la misma secuencia con el objeto presente")) yield break;
+            if (stoneFirst)
+            {
+                if (!Check(!Has(Fawn.Asked),"El guijarro se ensaya antes de la pregunta")) yield break;
+                yield return Observe(Fawn.Fawn,Fawn.Asked);
+                if(blocked) yield break;
+            }
+            if (!Check(Fawn.Observations().Contains("bufanda") && Fawn.Observations().Contains("guijarro"),
+                "El cuaderno conserva ambas observaciones en el orden elegido")) yield break;
             yield return Photo("02-guijarro-en-la-fuente");
             yield return Observe(Fawn.Cylinder, Fawn.Recorded);
             if(blocked) yield break;
@@ -146,8 +195,9 @@ namespace ElBosque.DevTools
             var toast = FindAnyObjectByType<HudView>().Root.Q<Label>("toast");
             bool ConduitInNotebook() => Notebook.Places.Any(p=>p.Note.IndexOf("invernadero",System.StringComparison.OrdinalIgnoreCase)>=0);
             if (!Check(Has(Fawn.Conduit) && toast!=null && toast.text.Contains("invernadero") && ConduitInNotebook() &&
-                       Fawn.GuideTarget==GardenPassage.Sign && Notebook.Objective.Contains("Lira"),
-                       "La relectura de Gotas revela el conducto, lo anota y señala el arco para contárselo a Lira")) yield break;
+                       Fawn.GuideTarget==GardenGreenhouse.Entrance && Notebook.Objective.Contains("invernadero"),
+                       "La relectura revela el conducto y permite seguir hasta el invernadero o visitar a Lira")) yield break;
+            if (!visitLira) yield break;
             string library = "Valdara";
             yield return Route("Bajar de la terraza y regresar por el arco sur",P(1.8f,9.18f),P(1.8f,7.08f),P(3.05f,4.55f),P(4.3f,.95f),P(3.65f,-3.05f),P(.2f,-5.2f),P(-1.15f,-6.4f),P(-1.65f,-10.4f),P(-1.55f,-14.48f));
             if (blocked) yield break;
@@ -186,7 +236,7 @@ namespace ElBosque.DevTools
             yield return WaitFor(()=>Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked,6);
             Check(Reader.IsGameplay && !Motor.IsLocked && PreservesCampaign() && Investigation.StoneOnRim &&
                   Has(Fawn.Classified) && Has(Fawn.ToldLira) && Has(Fawn.Conduit) && ConduitInNotebook() &&
-                  Fawn.GuideTarget==null && Notebook.Objective.Contains("invernadero") &&
+                  Fawn.GuideTarget==GardenGreenhouse.Entrance && Notebook.Objective.Contains("invernadero") &&
                   (!GameSettings.ShowObjective || Objective().Contains("invernadero")),
                   "El viaje conserva las pruebas y la nota del conducto. El invernadero queda como destino, sin flecha hacia una estela ya leída");
         }

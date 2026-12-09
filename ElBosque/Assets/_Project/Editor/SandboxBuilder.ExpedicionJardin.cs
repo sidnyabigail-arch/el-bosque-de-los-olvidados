@@ -56,6 +56,8 @@ namespace ElBosque.EditorTools
             SetString(saves, "standaloneFile", "jardin_guardado.json");
             SetString(saves, "layout", "jardin-fuente-v1");
             if (!systems.GetComponent<RouteProgress>()) systems.AddComponent<RouteProgress>();
+            PrepareGardenGreenhouse(world);
+            PrepareGardenGuardian(world);
         }
 
         static void PrepareGardenPassage(Transform world, bool inGarden)

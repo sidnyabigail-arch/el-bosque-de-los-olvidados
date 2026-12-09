@@ -1,0 +1,18 @@
+Aldea Sumergida · embarque OK
+OK    Recorrido desde una partida real con las dos firmas
+OK    Acción visible · Examinar la carta de las boyas
+OK    INS desde la posición física · valdara.carta_boyas
+OK    Registro archivado · valdara.carta_boyas
+OK    Acción visible · Salir a Valdara
+OK    Escalones de la biblioteca a pie · 4.1 m recorridos
+OK    Hasta la cabecera del puente a pie · 11.3 m recorridos
+OK    Orilla sin cruzar el puente a pie · 4.9 m recorridos
+OK    Acción visible · Embarcar hacia la Aldea Sumergida
+OK    Viaje a AldeaSumergida
+OK    El muelle recibe al gato antes de leer ninguno de los planos
+OK    Acción visible · Regresar a la biblioteca de Lira
+OK    Viaje a Valdara
+OK    Regreso a la orilla desde donde se ve el cartel
+OK    Acción visible · Embarcar hacia la Aldea Sumergida
+OK    Viaje a AldeaSumergida
+OK    Guardar y cargar · Llegada al muelle de la Aldea

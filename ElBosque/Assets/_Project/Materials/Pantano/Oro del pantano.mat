@@ -32,6 +32,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
+    - _EsPersonaje: 0
+    - _EscarchaFloral: 0
     - _HighlightBoost: 0.015
     - _LightWrap: 0.54
     - _MapObjectSpace: 1

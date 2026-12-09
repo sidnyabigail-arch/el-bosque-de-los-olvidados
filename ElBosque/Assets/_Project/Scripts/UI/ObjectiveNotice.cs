@@ -17,6 +17,7 @@ namespace ElBosque.UI
         const float SideInset = 28f;
         const float Delay = 24f;
         const float ProgressMetres = 2f;
+        readonly FloodedVillage flooded;
         readonly bool inGarden;
         readonly Transform player;
         readonly Camera camera;
@@ -24,9 +25,10 @@ namespace ElBosque.UI
         readonly Label toast;
         readonly VisualElement hud;
         readonly VisualElement eleccionDeArraigo;
+        readonly VisualElement notebookPanel;
         readonly VisualElement bearing;
         readonly Transform plaza;
-        readonly Transform retreat;
+        readonly Transform retreat, nightPip;
         readonly Transform flowersSouth, flowersEast, gardenStairs, westBend, westBank;
         readonly Transform claroDelMojon;
         readonly Transform stoneBridge, libraryBridge, libraryStairs, millFootbridge, millNorthLamp;
@@ -35,6 +37,7 @@ namespace ElBosque.UI
         readonly Color gold = new Color32(238, 186, 97, 255);
 
         ValdaraGuide previous;
+        string previousGardenHint;
         float idle;
         float bestDistance = float.PositiveInfinity;
         float reveal;
@@ -46,10 +49,12 @@ namespace ElBosque.UI
         {
             this.hud = hud;
             eleccionDeArraigo = hud.Q("anchorChoice");
+            notebookPanel = hud.Q("notebook");
             toast = hud.Q<Label>("toast");
             toast.style.whiteSpace = WhiteSpace.Normal;
             toast.style.unityTextAlign = TextAnchor.MiddleCenter;
             this.player = player;
+            if (player.gameObject.scene.name == "AldeaSumergida") flooded = Object.FindAnyObjectByType<FloodedVillage>();
             inGarden = player.gameObject.scene.name == GardenPassage.Garden;
             this.camera = camera;
             if (inGarden)
@@ -75,6 +80,7 @@ namespace ElBosque.UI
             libraryStairs = GameObject.Find(ValdaraGuide.LibraryStairs)?.transform;
             var arrival = GameObject.Find("Llegada a la plaza");
             if (arrival != null) plaza = arrival.transform;
+            nightPip = GameObject.Find("Mundo/Sector de Pip")?.transform.Find("Pip");
             var safe = GameObject.Find(NightSequence.RetreatPointName);
             if (safe != null) retreat = safe.transform;
             foreach (var encounter in Object.FindObjectsByType<EncounterController>(FindObjectsInactive.Include))
@@ -125,14 +131,23 @@ namespace ElBosque.UI
         public void Tick(bool exploring, CameraDirector director)
         {
             bool comparandoDestinos = eleccionDeArraigo != null && !eleccionDeArraigo.ClassListContains("hidden");
-            if (comparandoDestinos || !GameSettings.ShowObjective || director.Reading || director.ActiveInspection is WitnessInspection || Cinematics.Playing || Cutscene.AnyPlaying)
+            bool notebookOpen = notebookPanel != null && !notebookPanel.ClassListContains("hidden");
+            if (notebookOpen || comparandoDestinos || !GameSettings.ShowObjective || director.Reading || director.ActiveInspection is WitnessInspection || Cinematics.Playing || Cutscene.AnyPlaying)
             {
                 style.display = DisplayStyle.None;
                 FitToast(false);
                 return;
             }
             bool porch = director.Zone != null && director.Zone.ZoneId == "valdara.porche_pip";
-            ValdaraGuide current = inGarden ? ValdaraGuide.Garden() : ValdaraGuide.Current(director.CombatActive, porch, director.Zone != null && director.Zone.ZoneId == "valdara.biblioteca.archivo", player.position);
+            ValdaraGuide current = flooded ? (flooded.InCampaign ? ValdaraGuide.Flooded(flooded) : default) : player.gameObject.scene.name switch
+            {
+                "PantanoOlvido" => ValdaraGuide.Swamp(),
+                "JardinUltimo" => ValdaraGuide.Garden(),
+                "Valdara" => ValdaraGuide.Current(director.CombatActive, porch,
+                    director.Zone != null && director.Zone.ZoneId == "valdara.biblioteca.archivo", player.position),
+                "Sandbox" => ValdaraGuide.Current(director.CombatActive, porch, false, player.position),
+                _ => ValdaraGuide.RegionalObjective()
+            };
             style.display = string.IsNullOrEmpty(current.Text) ? DisplayStyle.None : DisplayStyle.Flex;
             FitToast(!string.IsNullOrEmpty(current.Text));
             if (string.IsNullOrEmpty(current.Text)) return;
@@ -147,11 +162,14 @@ namespace ElBosque.UI
                 style.right = inspecting ? automatic : new StyleLength(SideInset);
             }
 
-            if (current.Text != previous.Text || current.Target != previous.Target || current.Alternative != previous.Alternative)
+            bool fawn = inGarden && GardenFawnInvestigation.Investigating;
+            string precise = fawn ? GardenFawnInvestigation.NextHint : null;
+            if (current.Text != previous.Text || current.Target != previous.Target || current.Alternative != previous.Alternative || previousGardenHint != precise)
             {
                 if (current.Text != previous.Text) reveal = 1f;
                 message.text = current.Text;
                 previous = current;
+                previousGardenHint = precise;
                 destination = null;
                 bestDistance = float.PositiveInfinity;
                 idle = 0f;
@@ -165,6 +183,7 @@ namespace ElBosque.UI
             }
             if (!exploring || current.Target == null)
             {
+                if (fawn && message.text != current.Text) message.text = current.Text;
                 bearing.style.display = DisplayStyle.None;
                 return;
             }
@@ -184,6 +203,7 @@ namespace ElBosque.UI
             }
             if (destination == null || !destination.gameObject.activeInHierarchy)
             {
+                if (fawn && message.text != current.Text) message.text = current.Text;
                 bearing.style.display = DisplayStyle.None;
                 return;
             }
@@ -199,6 +219,11 @@ namespace ElBosque.UI
             }
             else idle += Time.deltaTime;
 
+            if (fawn)
+            {
+                string clue = idle >= Delay ? precise : current.Text;
+                if (message.text != clue) message.text = clue;
+            }
             bool point = idle >= Delay && distance > 2.2f;
             bearing.style.display = point ? DisplayStyle.Flex : DisplayStyle.None;
             if (point)
@@ -242,6 +267,8 @@ namespace ElBosque.UI
             if (guide.Target == ValdaraGuide.LibraryBridge || guide.Target == ValdaraGuide.LibraryBridgeToPlaza) return libraryBridge;
             if (guide.Target == ValdaraGuide.LibraryStairs) return libraryStairs;
             if (guide.Target == "Llegada a la plaza") return plaza;
+            if (guide.Target == "Pip" && GameState.HasFlag(NightSequence.WakeFlag) && nightPip && nightPip.gameObject.activeInHierarchy)
+                return nightPip;
             if (guide.Target == NightSequence.RetreatPointName) return retreat;
             Transform nearest = null;
             float nearestDistance = float.PositiveInfinity;

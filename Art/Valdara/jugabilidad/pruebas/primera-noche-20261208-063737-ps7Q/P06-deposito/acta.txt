@@ -1,0 +1,12 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+06:45:20   panel: Juego en la vista existente
+Prueba iniciada
+corriendo 12.2
+OK    Tras cargar: el arraigo elegido se conserva
+fin
+OK    Tras cargar: el arraigo elegido se conserva
+P06 (deposito) OK
+06:45:53   panel: Panel original restituido
+06:45:54   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+06:45:56   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

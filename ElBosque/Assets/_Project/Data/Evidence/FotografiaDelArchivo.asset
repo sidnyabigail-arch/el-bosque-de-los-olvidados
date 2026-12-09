@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c24778c05e16bbcac44a04ae08abbe, type: 3}
+  m_Name: FotografiaDelArchivo
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
+  id: subbosque.foto_contrastada
+  title: "Las capas de la fotograf\xEDa"
+  description: "La emulsi\xF3n conectada se actualiz\xF3 despu\xE9s de la ceremonia.
+    La copia exterior de Alma y Nara mantiene su imagen."
+  provenance: 2
+  illustration: {fileID: 0}

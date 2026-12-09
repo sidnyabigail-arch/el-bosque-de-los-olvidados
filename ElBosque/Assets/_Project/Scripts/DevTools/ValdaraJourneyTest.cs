@@ -68,19 +68,74 @@ namespace ElBosque.DevTools
             yield return Wait(1.2f);
         }
 
-        IEnumerator ApproachBed(RestPoint bed)
+        IEnumerator WalkTo(Vector3 destination, float tolerance = .20f)
         {
-            Vector3 point = bed.InteractionPoint;
-            foreach (float yaw in new[] { 0f, -90f, 90f, 180f, -45f, 45f })
+            for (float end = Time.time + 12f; Time.time < end;)
             {
-                Vector3 at = point - Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * .65f;
-                at.y = bed.transform.position.y;
-                if (!Motor.IsSpaceFree(at)) continue;
-                Teleport(at, yaw);
-                yield return Wait(1f);
-                if (Same(Interactor.Current, bed)) yield break;
+                Vector3 delta = Vector3.ProjectOnPlane(destination - Motor.transform.position, Vector3.up);
+                if (delta.magnitude <= tolerance) break;
+                yield return Hold(StickFor(delta) * Mathf.Clamp(delta.magnitude * 2f, .32f, 1f), .08f, false, false);
             }
-            Expect(false, $"La cama se puede enfocar: {Describe(Interactor.Current)}");
+            yield return Hold(Vector2.zero, .15f);
+            float distance = Vector3.ProjectOnPlane(destination - Motor.transform.position, Vector3.up).magnitude;
+            if (distance > tolerance + .12f)
+                Expect(false, $"El mando llega a {destination} (gato en {Motor.transform.position}, faltan {distance:F2} m)");
+        }
+
+        IEnumerator FocusWithPad(IInteractable target)
+        {
+            for (int i = 0; i < 55 && !Same(Interactor.Current, target); i++)
+            {
+                Vector3 delta = Vector3.ProjectOnPlane(target.InteractionPoint - Motor.transform.position, Vector3.up);
+                yield return Hold(StickFor(delta) * .75f, .075f, false, false);
+            }
+            yield return Hold(Vector2.zero, .12f);
+            Expect(Same(Interactor.Current, target), $"El mando enfoca «{target.Prompt}» desde {Motor.transform.position} (actual {Describe(Interactor.Current)}).");
+        }
+
+        IEnumerator CabinDoor(Door door)
+        {
+            yield return WalkTo(door.transform.position + Vector3.back * .72f);
+            if (!door.IsOpen)
+            {
+                yield return FocusWithPad(door);
+                yield return Press(GamepadButton.South);
+                yield return Wait(.48f);
+            }
+            Expect(door.IsOpen, "La hoja de la cabaña abre desde el camino.");
+        }
+
+        IEnumerator ApproachBed(RestPoint bed, Door door)
+        {
+            yield return CabinDoor(door);
+            yield return WalkTo(door.transform.position + Vector3.forward * .90f);
+            yield return FocusWithPad(bed);
+        }
+
+        IEnumerator RoadToWell(bool returning)
+        {
+            var road = new[] { new Vector3(-26.3f, 0f, 1.1f), new Vector3(-22.5f, 0f, 2.4f),
+                new Vector3(-17.5f, 0f, 3f), new Vector3(-13.5f, 0f, 2.4f), new Vector3(-9.6f, 0f, .6f),
+                new Vector3(-6, 0f, -.9f), new Vector3(-3, 0f, -2.1f) };
+            foreach (var point in returning ? road.Reverse() : road)
+                yield return WalkTo(point, .30f);
+        }
+
+        void CheckResidentsAtHome()
+        {
+            var markers = FindAnyObjectByType<VillageTalkMarkers>();
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var people = (Talker[])typeof(VillageTalkMarkers).GetField("villagers", flags).GetValue(markers);
+            var badges = (Label[])typeof(VillageTalkMarkers).GetField("labels", flags).GetValue(markers);
+            foreach (var resident in FindObjectsByType<VillageRoutine>(FindObjectsInactive.Include))
+            {
+                var speakers = resident.GetComponentsInChildren<Talker>(true);
+                bool available = speakers.Any(t => t.isActiveAndEnabled || InteractableRegistry.All.Contains(t));
+                bool icon = people.Where((p, i) => speakers.Contains(p) && badges[i].resolvedStyle.display != DisplayStyle.None).Any();
+                var visual = resident.transform.Find("Visual");
+                Expect(visual && !visual.gameObject.activeInHierarchy && !available && !icon,
+                    $"{resident.name} en casa con su modelo oculto, sin interlocutor en el registro y sin icono (visible={visual && visual.gameObject.activeInHierarchy}, diálogo={available}, marca={icon}).");
+            }
         }
 
         T FindTarget<T>(string id) where T : PersistentInteractable =>
@@ -111,11 +166,13 @@ namespace ElBosque.DevTools
             yield return Wait(0.85f);
         }
 
-        IEnumerator Read(InspectionPoint point)
+        IEnumerator Read(InspectionPoint point, bool withPad = false)
         {
-            yield return Near(point);
+            if (withPad) yield return FocusWithPad(point);
+            else yield return Near(point);
             Expect(point.GetAvailability(Interactor, out var reason) == Availability.Ready, $"{point.Prompt} accesible ({reason})");
-            point.Interact(Interactor);
+            if (withPad) yield return Press(GamepadButton.South);
+            else point.Interact(Interactor);
             yield return WaitFor(() => Reader.Context == InputContext.Inspection, 5f);
             Expect(cameraDirector.ActiveInspection == point, "Encuadre de lectura de " + point.Title);
             yield return Wait(1.42f);
@@ -159,6 +216,9 @@ namespace ElBosque.DevTools
             notice = FindAnyObjectByType<HudView>().Root.Q("objectiveNotice");
             shownGoal = notice.Q<Label>("objectiveText");
             // Se arranca en S03; a partir de aquí se usan interacciones del juego.
+            // Al ganar al guardián del mojón antes de entrar en Valdara se obtiene la pieza del pozo.
+            var fragment = FindTarget<Pickup>("fragmento_corteza");
+            fragment.Interact(Interactor);
             GameState.TryConsume("bienvenida_valdara");
             foreach (var film in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
                 if (film.PlayWhen == "bienvenida_valdara") film.Resolve();
@@ -194,13 +254,15 @@ namespace ElBosque.DevTools
             yield return Wait(1.2f);
             var box = FindAnyObjectByType<WitnessBox>();
             yield return Near(box);
-            box.Interact(Interactor);
+            yield return FocusWithPad(box);
+            yield return Press(GamepadButton.South);
             yield return Wait(1.5f);
             yield return Capture("S03-cinta");
             yield return Press(GamepadButton.East);
             yield return Wait(1.2f);
             Expect(box.IsRegistered, "Caja registrada por interacción");
-            yield return ApproachBed(bed);
+            var door = bed.transform.parent.Find("Puerta").GetComponent<Door>();
+            yield return ApproachBed(bed, door);
             Expect(bed.GetAvailability(Interactor, out string why) == Availability.Blocked, why);
             yield return Capture("S04-cama-bloqueada");
             yield return Wait(25f);
@@ -212,15 +274,15 @@ namespace ElBosque.DevTools
             yield return ToggleObjective();
             Expect(GameSettings.ShowObjective, "Al volver a opciones se puede reactivar la guía");
             var mora = FindObjectsByType<Talker>().First(t => t.DisplayName == "Mora" && t.transform.IsChildOf(GameObject.Find("Plaza").transform));
-            yield return Near(mora);
-            yield return Capture("S04-mora");
-            mora.Interact(Interactor);
-            yield return Topic("arraigo");
-            yield return CloseTalk();
+            Expect(!mora.isActiveAndEnabled, "Mora ya ha entrado en casa al anochecer.");
             var station = FindAnyObjectByType<SoporteDeLaPlaza>();
             var site = FindTarget<AnchorSite>("ancla_deposito");
-            yield return Near(station);
-            station.Interact(Interactor);
+            CheckResidentsAtHome();
+            yield return WalkTo(door.transform.position + Vector3.forward * .65f);
+            yield return WalkTo(door.transform.position + Vector3.back * .9f);
+            yield return RoadToWell(false);
+            yield return FocusWithPad(station);
+            yield return Press(GamepadButton.South);
             yield return Frames(3);
             yield return Press(GamepadButton.DpadDown);
             yield return Wait(0.4f);
@@ -230,29 +292,66 @@ namespace ElBosque.DevTools
             Expect(site.IsChosen, "Depósito confirmado desde el panel");
             if (!site.IsChosen) yield break;
             yield return WaitFor(() => GameState.Reached(site.PersistentId + ".corto") && !Cutscene.AnyPlaying && Reader.IsGameplay, 15f);
-            yield return ApproachBed(bed);
+            yield return RoadToWell(true);
+            yield return ApproachBed(bed, door);
             yield return Press(GamepadButton.South);
             yield return Film("S05-despertar");
             yield return Wait(1.2f);
             yield return Capture("S05-control");
-            ExpectGoal("Sigue los golpes al este de la plaza.");
+            ExpectGoal("Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.");
             Expect(cameraDirector.Target == CameraDirector.Mode.Ter && Reader.IsGameplay && !Motor.IsLocked, "Control seguro en TER");
-            yield return Near(mora);
-            yield return Capture("S05-mora-de-noche");
-            yield return Read(FindTarget<InspectionPoint>("cerradura_pip"));
+            var pip = GameObject.Find("Mundo/Sector de Pip/Pip").GetComponent<Talker>();
+            var listener = FindAnyObjectByType<AudioListener>();
+            var audioProbe = listener.GetComponent<FirstNightAudioProbe>() ?? listener.gameObject.AddComponent<FirstNightAudioProbe>();
+            audioProbe.FollowPorch(pip.GetComponent<ScriptedWalk>(), folder);
+            yield return WalkTo(door.transform.position + Vector3.forward * .65f);
+            if (!door.IsOpen) { yield return FocusWithPad(door); yield return Press(GamepadButton.South); yield return Wait(.48f); }
+            yield return FocusWithPad(pip);
+            yield return Press(GamepadButton.South);
+            yield return CloseTalk();
+            var lockPoint = FindTarget<InspectionPoint>("cerradura_pip");
+            float followed = 0f;
+            for (float start = Time.time; !GameState.HasFlag(NightSequence.DoorFlag) && Time.time - start < 85f;)
+            {
+                Vector3 direction = Vector3.ProjectOnPlane(pip.transform.position - Motor.transform.position, Vector3.up);
+                Vector3 before = Motor.transform.position;
+                yield return Hold(direction.magnitude > 1.2f ? StickFor(direction) : Vector2.zero, .12f, direction.magnitude > 4f, false);
+                followed += Vector3.Distance(before, Motor.transform.position);
+                if (direction.magnitude > 4f && followed > 6f && followed < 7f) yield return Capture("S05-escolta");
+            }
+            yield return Hold(Vector2.zero, .2f);
+            Expect(followed > 35f, $"El mando recorrió {followed:F1} m tras el farol desde la cabaña hasta el porche.");
+            Expect(GameState.HasFlag(NightSequence.DoorFlag), "Pip sigue el camino este y llama a su padre.");
+            yield return Read(lockPoint, true);
             yield return WaitFor(() => dialogue.IsRunning, 4f);
             yield return CloseTalk();
             var encounter = FindObjectsByType<EncounterController>().First(e => e.PersistentId == "valdara.encuentro_noche");
             yield return WaitFor(() => encounter.Current == EncounterController.State.Active, 6f);
             yield return Capture("S06-combate");
-            foreach (var enemy in GameObject.Find("Cortezas de la noche").GetComponentsInChildren<Corteza>())
+            var combat = Motor.GetComponent<CatCombat>();
+            int beforeHits = combat.SwingsConnected;
+            for (float deadline = Time.time + 125f; Time.time < deadline && !Cinematics.Playing && encounter.Current != EncounterController.State.Completed;)
             {
-                for (int i = 0; i < 4 * Corteza.Hits && enemy.Health.IsAlive; i++)
+                var enemy = encounter.AmenazaNocturna;
+                if (!enemy) { yield return Frames(2); continue; }
+                Vector3 offset = Vector3.ProjectOnPlane(enemy.transform.position - Motor.transform.position, Vector3.up);
+                if (enemy.SelloExpuesto && enemy.AlAlcanceDelZarpazo(Motor.transform.position))
                 {
-                    enemy.Health.TakeHit(new Hit { Amount = 1 });
-                    yield return Wait(0.2f);
+                    yield return Hold(Vector2.zero,.09f);
+                    yield return Press(GamepadButton.West);
+                    yield return Wait(.14f);
                 }
+                else if (enemy.Current == Corteza.State.Windup && enemy.StateTime > enemy.WindupDuration * .33f)
+                {
+                    yield return Press(GamepadButton.North);
+                    yield return Wait(.12f);
+                }
+                else if (offset.magnitude > .88f) yield return Hold(StickFor(offset),.09f,false,false);
+                else yield return Hold(Vector2.zero,.07f);
             }
+            Expect(encounter.Current == EncounterController.State.Completed && combat.SwingsConnected > beforeHits,
+                $"Se desarman las defensas mediante acciones del mando ({combat.SwingsConnected-beforeHits} zarpazos conectados).");
+            if(encounter.Current != EncounterController.State.Completed) yield break;
             yield return Film("S06-pliegue");
             yield return Frames(3);
             ExpectGoal(NightSequence.RetreatObjective);
@@ -275,7 +374,7 @@ namespace ElBosque.DevTools
             Expect(Cinematics.Playing && distanceWalked>10f,"Retirada a pie por el camino este, "+distanceWalked.ToString("F1")+" m");
             yield return Film("S07-amanecer");
             yield return Frames(4);
-            ExpectGoal("Encuentra una prueba de dónde está la casa");
+            ExpectGoal("Encuentra una prueba de dónde está la casa\nVuelve al solar de Pip, al este de la plaza.");
             Expect(FindAnyObjectByType<HudView>().Root.Q<Label>("toast").text.Contains(AnchorNetwork.Chosen.Benefit),
                 "La confirmación del guardado indica la consecuencia de la elección");
             var toast=FindAnyObjectByType<HudView>().Root.Q<Label>("toast");

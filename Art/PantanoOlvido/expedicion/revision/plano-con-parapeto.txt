@@ -1,0 +1,18 @@
+Plano del Pantano del Olvido (rejilla de 0,2 m, cápsula del gato)
+  Gato, entrada: 0 m
+  Caseta del té: 16 m
+  Coro, mosaico: 48 m
+  Coro, peldaño intermedio: 48 m
+  Coro, pie de la escalera: 49 m
+  Laboratorio, rellano: 69 m
+  Laboratorio, puerta: 69 m
+  Tocón, pasarela de observación: 66 m
+  Pabellón del este: 80 m
+  Taller y grúa: 84 m
+  Estribo occidental: 9 m
+  Estribo oriental: 85 m
+  Salida del río: 86 m
+  Suelo alcanzable: 246 m²
+  Bordes: cerrados (ninguna caída al agua).
+  RESULTADO: bien.
+  Plano: /tmp/eb-pantano-c06/plano-fisico.png (x de -39 a 37 m, z de -37 a 37 m, 20 px por metro)

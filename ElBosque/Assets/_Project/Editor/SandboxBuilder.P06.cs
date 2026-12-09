@@ -52,46 +52,7 @@ namespace ElBosque.EditorTools
             InspectionPoint lockPoint = BuildDoorAndLock(houseVisual, director);
             BuildLantern(present);
             BuildPorchZone(present);
-            Transform pipWake = Point(house, "Pip pide ayuda", house.TransformPoint(new Vector3(0f, 0f, -2.55f)), 0f);
             GameObject pip = BuildPip(sector, systems.GetComponent<DialogueRunner>());
-            var pipWalk = pip.AddComponent<ScriptedWalk>();
-            SetRef(pipWalk, "input", input);
-            SetRef(pipWalk, "runner", systems.GetComponent<DialogueRunner>());
-            SetRef(pipWalk, "animator", pip.GetComponent<NpcAnimator>());
-            SetString(pipWalk, "guideKey", "pip_urgente");
-            SetFloat(pipWalk, "guideRadius", 3.5f);
-            SetFloat(pipWalk, "guideWait", 14f);
-            SetFloat(pipWalk, "callSeconds", 1.2f);
-            Set(pipWalk, "legs", legs =>
-            {
-                legs.arraySize = 1;
-                SerializedProperty leg = legs.GetArrayElementAtIndex(0);
-                leg.FindPropertyRelative("when").arraySize = 1;
-                leg.FindPropertyRelative("when").GetArrayElementAtIndex(0).stringValue = "pip_llamada_atendida";
-                leg.FindPropertyRelative("waitForControl").boolValue = true;
-                leg.FindPropertyRelative("speed").floatValue = 1.8f;
-                leg.FindPropertyRelative("endYaw").floatValue = 180f;
-                leg.FindPropertyRelative("arrivedFlag").stringValue = "pip_en_puerta";
-                int[] stops = { 1, 3, 5, 7 };
-                SerializedProperty waitAt = leg.FindPropertyRelative("waitAt");
-                waitAt.arraySize = stops.Length;
-                for (int i = 0; i < stops.Length; i++) waitAt.GetArrayElementAtIndex(i).intValue = stops[i];
-                Vector3[] route =
-                {
-                    pipWake.position,
-                    new Vector3(-25f, 0f, 1.3f),
-                    new Vector3(-22.5f, 0f, 2.4f),
-                    new Vector3(-17.5f, 0f, 3f),
-                    new Vector3(-13.5f, 0f, 2.4f),
-                    new Vector3(-9.6f, 0f, .6f),
-                    new Vector3(-6f, 0f, -.9f),
-                    new Vector3(4f, 0f, -2.5f),
-                    sector.TransformPoint(new Vector3(0f, 0f, -2.55f))
-                };
-                SerializedProperty points = leg.FindPropertyRelative("points");
-                points.arraySize = route.Length;
-                for (int i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector3Value = route[i];
-            });
             GameObject roots = BuildIsolatingRoots(sector);
             BuildExplanade(explanade, director);
             explanade.gameObject.SetActive(false);
@@ -136,7 +97,6 @@ namespace ElBosque.EditorTools
             SetRef(night, "safePoint", safe);
             SetRef(night, "houseFocus", focus);
             SetRef(night, "wakePoint", wake);
-            SetRef(night, "pipWakePoint", pipWake);
 
             Transform bed = house.Find("Cama");
             var rest = bed.gameObject.AddComponent<RestPoint>();
@@ -262,7 +222,7 @@ namespace ElBosque.EditorTools
             point.localPosition = new Vector3(0f, 0.45f, 0f);
             var talker = pip.gameObject.AddComponent<Talker>();
             SetString(talker, "displayName", "Pip");
-            SetRef(talker, "dialogue", Dialogue("Pip_PideAyuda", Node("inicio", setFlag: "pip_llamada_atendida", lines: new[] { Line("", "¡Mi casa no me abre y papá no contesta! ¡Ven, por favor!"), Line("", "¡Papá, abre!") })));
+            SetRef(talker, "dialogue", SimpleDialogue("Pip_Puerta", Line("", "¡Papá, abre!")));
             SetRef(talker, "runner", runner);
             SetRef(talker, "point", point);
             NpcAnimator animation = AnimateNpc(pip, "Pip", runner);

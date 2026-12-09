@@ -1,0 +1,56 @@
+4.3 s · 0.0 m · (0.30, 0.02, -14.41) · OK · La fotografía del cuaderno usa la viñeta del sobre
+4.3 s · 0.0 m · (0.30, 0.02, -14.41) · OK · El atrio espera la firma de la campanilla
+4.9 s · 0.0 m · (23.14, 4.00, 29.76) · OK · Acción visible · Entrar en el taller de la torre
+6.2 s · 0.0 m · (110.00, 3.99, 27.60) · OK · Se entra desde el pórtico con control en el taller
+6.2 s · 0.0 m · (110.00, 3.99, 27.60) · OK · La mesa espera las dos pruebas de la estancia
+7.3 s · 2.7 m · (107.31, 3.99, 28.47) · OK · Acción visible · Comparar el retrato de Alma
+7.9 s · 3.5 m · (107.14, 3.99, 29.30) · OK · Acción visible · Examinar la despensa y el huerto
+9.4 s · 5.6 m · (109.41, 4.00, 30.10) · OK · Acción visible · Sentarse con Nara
+9.5 s · 5.6 m · (109.41, 3.99, 30.10) · Nara · Alma, te he dicho que no vuelvas con las patas llenas de barro.
+9.7 s · 5.6 m · (109.41, 3.99, 30.10) · Protagonista · No soy Alma. Soy su hijo.
+9.9 s · 5.6 m · (109.41, 3.99, 30.10) · Nara · Esa campanilla… ¿qué más llevas ahí?
+10.0 s · 5.6 m · (109.41, 3.99, 30.10) · OK · El saludo permite levantarse antes de poner las pruebas
+10.1 s · 5.6 m · (109.41, 3.99, 30.10) · OK · Guardar y cargar · Saludo en la mesa
+10.7 s · 5.6 m · (109.41, 3.99, 30.10) · OK · Al volver la mesa pide poner los objetos
+10.7 s · 5.6 m · (109.41, 3.99, 30.10) · OK · Acción visible · Poner la campanilla y la foto en la mesa
+10.9 s · 5.6 m · (109.41, 3.99, 30.10) · Nara · Es su letra en el reverso de la foto. Mi hija todavía…
+11.1 s · 5.6 m · (109.41, 3.99, 30.10) · Protagonista · Está viva. He venido a buscarte.
+11.2 s · 5.6 m · (109.41, 3.99, 30.10) · Nara · Entonces encontró un lugar donde vivir.
+13.7 s · 5.6 m · (109.41, 3.99, 30.10) · OK · El jugador coloca las pruebas y escucha la respuesta de Nara
+13.7 s · 5.6 m · (109.41, 3.99, 30.10) · OK · El encuentro queda en el cuaderno
+14.6 s · 7.2 m · (110.87, 3.99, 30.93) · OK · Acción visible · Tomar la tablilla de espiral
+15.7 s · 9.1 m · (109.25, 4.00, 32.05) · OK · Acción visible · Examinar la inscripción «Oficio original»
+15.8 s · 9.1 m · (109.25, 3.99, 32.06) · OK · La inscripción equivocada conserva la tablilla
+16.0 s · 9.1 m · (109.33, 4.00, 32.26) · OK · Acción visible · Examinar la inscripción «Orden modificada»
+16.6 s · 9.7 m · (109.93, 4.00, 31.95) · OK · Acción visible · Tomar la tablilla de ondas
+17.1 s · 10.1 m · (109.41, 4.00, 32.18) · OK · Acción visible · Examinar la inscripción «Oficio original»
+18.5 s · 13.0 m · (111.82, 4.00, 31.09) · OK · Acción visible · Tomar la tablilla de doble arco
+19.7 s · 14.9 m · (110.15, 4.00, 31.64) · OK · Acción visible · Examinar la inscripción «Derecho de partida»
+22.0 s · 17.2 m · (112.11, 4.00, 31.22) · OK · Acción visible · Ajustar el soporte portátil
+22.2 s · 17.2 m · (112.11, 3.99, 31.22) · Nara · Creí que podría arreglarlo antes de que Alma creciera. Después seguí diciéndome que solo faltaba un poco más.
+22.3 s · 17.2 m · (112.11, 3.99, 31.22) · Nara · Sujeta la abrazadera. Ahí. Ahora puedo acompañarte dentro del bosque.
+22.5 s · 17.2 m · (112.11, 3.99, 31.22) · OK · La placa de Despedida conserva su procedencia
+22.5 s · 17.2 m · (112.11, 3.99, 31.22) · Inicio a pie · Del taller a la galería
+23.8 s · 19.5 m · (114.24, 3.99, 30.18) · OK · Del taller a la galería a pie · 2.3 m recorridos
+24.6 s · 19.5 m · (114.25, 3.99, 30.18) · Inicio a pie · El rellano protegido
+26.0 s · 21.7 m · (116.58, 4.00, 30.11) · OK · El rellano protegido a pie · 2.2 m recorridos
+26.0 s · 21.7 m · (116.58, 4.00, 30.11) · OK · La cerradura identifica al Barquero cuando falta la llave
+26.6 s · 22.6 m · (117.48, 3.99, 30.41) · OK · Acción visible · Probar la llave del Barquero
+27.2 s · 23.2 m · (118.05, 4.00, 29.98) · OK · Acción visible · Colocar el testimonio de Memoria
+27.9 s · 23.8 m · (119.00, 3.99, 29.60) · OK · Acción visible · Colocar el testimonio de Cambio
+28.5 s · 24.1 m · (119.73, 4.00, 29.47) · OK · Acción visible · Colocar el testimonio de Despedida
+29.0 s · 24.7 m · (120.28, 4.00, 29.97) · OK · Acción visible · Escuchar la respuesta del umbral
+31.5 s · 24.7 m · (120.28, 3.99, 29.97) · OK · La llave y los tres testimonios responden al pulso del mando
+31.5 s · 24.7 m · (120.28, 3.99, 29.97) · Inicio a pie · Cruzar andando hasta el mirador
+33.9 s · 29.8 m · (125.55, 4.00, 30.00) · OK · Cruzar andando hasta el mirador a pie · 5.2 m recorridos
+34.1 s · 30.1 m · (125.85, 3.99, 30.15) · OK · Acción visible · Mirar el bosque desde fuera
+34.3 s · 30.1 m · (125.85, 3.99, 30.15) · OK · La posición física registra el lado exterior
+34.3 s · 30.1 m · (125.85, 3.99, 30.15) · OK · Guardar y cargar · Mirador después de cruzar
+35.0 s · 30.1 m · (125.85, 3.99, 30.15) · OK · Carga en el exterior con el corredor abierto
+35.0 s · 30.1 m · (125.85, 3.99, 30.15) · Inicio a pie · Volver a pie al lado de Nara
+37.9 s · 36.5 m · (119.28, 4.00, 30.00) · OK · Volver a pie al lado de Nara a pie · 6.4 m recorridos
+38.5 s · 37.4 m · (118.23, 4.00, 30.28) · OK · Acción visible · Volver junto a Nara
+38.6 s · 37.4 m · (118.23, 3.99, 30.28) · Protagonista · He visto el otro cielo. Desde allí también se puede volver.
+38.8 s · 37.4 m · (118.23, 3.99, 30.28) · Nara · El camino funciona. Lo que aún no hemos arreglado es lo que depende de mí.
+38.9 s · 37.4 m · (118.23, 3.99, 30.28) · OK · Se regresa físicamente y Nara reconoce la travesía
+38.9 s · 37.4 m · (118.23, 3.99, 30.28) · OK · Se abre el regreso voluntario a Valdara

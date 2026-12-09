@@ -1,0 +1,28 @@
+5.9 s · 0.0 m · (-4.96, 0.02, -24.26) · OK · La escena reconoce la llegada desde el mirador
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Lente (-28.13, 23.41, -47.43) · gato (-4.96, 0.47, -24.26) · rayos High
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Arco_Entrada · (-4.99, 2.17, -26.52) · Corteza árbol/Musgo/Copa clara/Copa/Flor violeta/Flor blanca/Hierro/Luz miel · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Vida · (-0.01, 3.69, -41.27) · Vida pintada de la región · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Arbol_A · (-15.21, 5.12, -38.36) · Corteza de árbol/Copa/Copa clara · Árbol (-15.50, 0.00, -38.50) copa 1 cuerpo 1
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Arce_Fondo_Rojo · (-16.40, 7.24, -36.50) · Sendero corteza/Sendero follaje en sombra/Sendero hoja oscura/Sendero hoja media · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Arce_Fondo_Dorado · (-15.96, 7.19, -40.98) · Sendero corteza/Sendero follaje en sombra/Sendero hoja clara/Sendero hoja clara · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Arce_Fondo_Naranja · (-20.97, 7.32, -41.41) · Sendero corteza/Sendero follaje en sombra/Sendero hoja clara/Sendero hoja media · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Mariposas y pétalos modelados · (-3.93, 1.10, 6.85) · PigmentoAlas · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Agua · (25.05, 2.11, 8.19) · Agua en movimiento · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Suelo · (22.00, 2.08, 16.00) · Sendero suelo de hierba/Talud · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_6 · (4.26, 4.45, -110.28) · Sendero recorte 6 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_7 · (6.28, 7.45, -111.08) · Sendero recorte 7 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_12 · (6.70, 7.45, -111.07) · Sendero recorte 12 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_2 · (3.99, 7.45, -111.77) · Sendero recorte 2 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_13 · (4.75, 4.45, -111.90) · Sendero recorte 13 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_4 · (5.35, 4.45, -112.01) · Sendero recorte 4 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_1 · (4.36, 7.36, -112.13) · Sendero recorte 1 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_3 · (4.94, 4.45, -112.30) · Sendero recorte 3 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_0 · (6.12, 7.45, -112.32) · Sendero recorte 0 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_11 · (4.57, 4.45, -112.96) · Sendero recorte 11 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_10 · (4.44, 4.45, -113.12) · Sendero recorte 10 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_5 · (5.05, 7.45, -113.08) · Sendero recorte 5 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_9 · (6.29, 7.45, -113.03) · Sendero recorte 9 · sin oclusor
+6.6 s · 0.0 m · (-4.96, 0.02, -24.26) · Ante la cámara · Sendero_Recortes_8 · (4.99, 7.36, -114.36) · Sendero recorte 8 · sin oclusor
+6.7 s · 0.0 m · (-4.96, 0.02, -24.26) · OK · La cámara recupera el puente sur de la partida jugada
+6.7 s · 0.0 m · (-4.96, 0.02, -24.26) · Inicio a pie · Salir del puente por el trazado de regreso
+10.2 s · 9.6 m · (-3.21, 0.02, -14.59) · OK · Salir del puente por el trazado de regreso a pie · 9.6 m recorridos

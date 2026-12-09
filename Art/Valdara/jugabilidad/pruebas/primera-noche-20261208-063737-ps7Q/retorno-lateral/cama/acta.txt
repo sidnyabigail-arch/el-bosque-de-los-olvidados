@@ -1,0 +1,13 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+08:01:47   panel: Juego en la vista existente
+observando mezcla
+Prueba iniciada
+corriendo 13.7
+OK    Se recarga la partida de control.
+fin
+OK    Se recarga la partida de control.
+Cabaña de huéspedes OK
+08:02:24   panel: Panel original restituido
+08:02:25   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+08:02:27   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

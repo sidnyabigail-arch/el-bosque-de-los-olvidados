@@ -23,6 +23,14 @@ namespace ElBosque.Core
         const string FocusBlurKey = "opciones/desenfoque";
         const string VolumetricLightKey = "opciones/luz_volumetrica";
 
+        const string ToggleResonanceKey = "opciones/alternar_resonancia";
+        public static bool ToggleResonance { get; private set; }
+        public static void SetToggleResonance(bool enabled)
+        {
+            ToggleResonance = enabled;
+            PlayerPrefs.SetInt(ToggleResonanceKey, enabled ? 1 : 0);
+        }
+
         const string ShowObjectiveKey = "opciones/mostrar_objetivo";
         public static bool ShowObjective { get; private set; } = true;
 
@@ -123,6 +131,7 @@ namespace ElBosque.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void ApplySaved()
         {
+            ToggleResonance = PlayerPrefs.GetInt(ToggleResonanceKey, 0) != 0;
             ShowObjective = PlayerPrefs.GetInt(ShowObjectiveKey, 1) != 0;
             cameraShake = -1f;
             AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));

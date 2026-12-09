@@ -113,6 +113,7 @@ namespace ElBosque.DevTools
             yield return Press(GamepadButton.South);
             yield return Wait(.62f);
             Expect(LeafAngle() > 130f && shutters.Prompt.StartsWith("Cerrar"), "Reapertura mediante la acción de la ventana reparada.");
+            yield return Focus(shutters, Vector3.right);
             yield return Press(GamepadButton.South);
             yield return Wait(.62f);
             Expect(LeafAngle() < .1f, "Una segunda pulsación cierra los postigos.");
@@ -166,8 +167,10 @@ namespace ElBosque.DevTools
             // Se prepara la víspera, ya probada por el recorrido S03–S07. La cama se activa con el mando.
             GameState.TryConsume("valdara.corto_caja_testigos");
             GameState.SetFlag("prueba_cinta_preservada");
+            FindAnyObjectByType<NightSequence>().BeginNightForChoice();
             AnchorNetwork.TryActivate(FindObjectsByType<AnchorSite>().First(s => s.PersistentId == "valdara.ancla_deposito"));
-            var film = FindAnyObjectByType<BedPerformance>().GetComponent<Cutscene>();
+            var acting = FindAnyObjectByType<BedPerformance>();
+            var film = acting.GetComponent<Cutscene>();
             var face = Motor.GetComponentsInChildren<SkinnedMeshRenderer>(true).First(s => s.sharedMesh && s.sharedMesh.name == "Gato_Malla");
             var head = face.bones.First(bone => bone && bone.name == "Head");
             var block = new MaterialPropertyBlock();
@@ -213,7 +216,20 @@ namespace ElBosque.DevTools
             Expect(count >= 5 && inhale && exhale && headMillimetres > 2 && coverMillimetres > 4,
                 $"Respiración sobre la cama, medidas en {count} fotogramas: cabeza {headMillimetres:F1} mm y manta {coverMillimetres:F1} mm.");
             Expect(shut && count >= 5, "El soporte de material de la cara usa la textura dormida durante el sueño.");
-            yield return WaitFor(() => !film.IsPlaying, 8f);
+            yield return WaitFor(() => acting.KnockCount == 3, 3f);
+            Expect(acting.KnockCount == 3 && film.CurrentTime >= 3.79f, "El tercer golpe llega antes de levantarse.");
+            float minimum = float.PositiveInfinity;
+            float end = Time.unscaledTime + 8f;
+            int returnSamples = 0;
+            while (film.IsPlaying && Time.unscaledTime < end)
+            {
+                yield return new WaitForEndOfFrame();
+                if(film.CurrentTime < 4.95f) continue;
+                minimum = Mathf.Min(minimum, Vector3.Distance(Camera.main.transform.position, head.position));
+                returnSamples++;
+            }
+            Expect(returnSamples >= 5 && minimum > .6f,
+                $"La vuelta a TER deja al menos {minimum:F2} m entre cámara y cabeza del gato en {returnSamples} fotogramas.");
             Expect(!film.IsPlaying && FaceTexture() == daytime, "El despertar restituye la textura facial de la vigilia.");
             ScreenCapture.CaptureScreenshot(Path.Combine(folder, "05-despierto-en-TER.png"));
             yield return Frames(3);

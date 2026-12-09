@@ -1,0 +1,8 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+Aplicación montado
+nodosPip=2 | luz=1 | cerradura=pip_en_puerta | incluyeEvento=True
+Segunda aplicación comprobado
+Identidad de la escena al reaplicar confirmada
+07:08:41   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+07:08:43   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

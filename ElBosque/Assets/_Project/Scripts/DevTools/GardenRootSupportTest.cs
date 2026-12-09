@@ -13,13 +13,14 @@ namespace ElBosque.DevTools
     public sealed class GardenRootSupportTest : RecorridoConMandoTest
     {
         static string folder;
-        static bool reverse;
+        static bool reverse, continuous;
         protected override string OutputFolder => folder;
         protected override string Title => "Las piedras de la terraza";
-        public static void Run(string output, bool eastFirst = false)
+        public static void Run(string output, bool eastFirst = false,bool afterMap = false)
         {
             folder = output;
             reverse = eastFirst;
+            continuous = afterMap;
             Directory.CreateDirectory(folder);
             Launch<GardenRootSupportTest>();
         }
@@ -29,7 +30,12 @@ namespace ElBosque.DevTools
             var stations = FindObjectsByType<GardenRootSupport>(FindObjectsInactive.Include);
             if (!Check(stations.Length == 3 && stations.All(s => s.GetAvailability(Interactor, out _) == Availability.Hidden),
                     "La partida situada anterior al cotejo de la tiza oculta las tres interacciones")) yield break;
-            GameState.SetFlag(GardenPassage.Started);
+            if (continuous)
+            {
+                if (!Check(GameState.HasFlag(GardenPassage.Started) && !GameState.Reached(GardenFountainLoop.Observed),
+                    "El viaje por el mapa activó la expedición y todavía no se ha observado la fuente")) yield break;
+            }
+            else GameState.SetFlag(GardenPassage.Started);
             yield return Route("Del arco a la losa", P(-1.65f,-8.5f), P(.30f,-5.3f), P(0f,-4.45f));
             if (blocked) yield break;
             var loop = FindAnyObjectByType<GardenFountainLoop>();

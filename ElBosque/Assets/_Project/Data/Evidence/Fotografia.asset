@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
   id: foto_alma_nara
   title: "Fotograf\xEDa de Alma con Nara"
-  description: "Ven\xEDa dentro del sobre. Alma, muy joven, junto a Nara delante de una torre de campanas."
+  description: "Ven\xEDa dentro del sobre. Alma, muy joven, junto a Nara delante
+    de una torre de campanas."
   provenance: 0
+  illustration: {fileID: 2800000, guid: 542394779d0c92559b86547f8e0c16ae, type: 3}

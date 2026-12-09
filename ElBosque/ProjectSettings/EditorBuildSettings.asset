@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/CorazonBlanco.unity
     guid: 98901f674830c8061a15342a930d0d3e
+  - enabled: 1
+    path: Assets/_Project/Scenes/CumbresEco.unity
+    guid: 29701d61a204c47a69a7e8f342e51b9d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

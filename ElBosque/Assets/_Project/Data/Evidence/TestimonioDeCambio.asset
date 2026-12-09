@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c24778c05e16bbcac44a04ae08abbe, type: 3}
+  m_Name: TestimonioDeCambio
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
+  id: testimonio_cambio
+  title: Testimonio de Cambio
+  description: "La Guardiana pidi\xF3 conservar el recuerdo de la familia. Su marca
+    coincide con la inscripci\xF3n original del santuario. Ella eligi\xF3 cu\xE1ndo
+    terminar la proyecci\xF3n."
+  provenance: 2
+  illustration: {fileID: 0}

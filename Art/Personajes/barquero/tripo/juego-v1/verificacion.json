@@ -1,0 +1,140 @@
+{
+  "original": "0466b361-7e89-4c87-8d80-4b3c0a0bfbb4.glb",
+  "SHA256_original": "aa1ac5a1f4f5fc2594217ba50ed6e01d67317a72bbf3bb52748fba2fe42cb4da",
+  "controles": {
+    "triangulos": 22734,
+    "vertices": 11291,
+    "huesos": 21,
+    "huesos_deformantes": 18,
+    "influencias_maximas": 4,
+    "sin_peso": 0,
+    "altura_m": 1.58,
+    "capas_UV": 1,
+    "acciones": [
+      "Reposo",
+      "Alivio",
+      "BrazosArriba",
+      "Mirar",
+      "PasoLargo"
+    ],
+    "deformacion": {
+      "Reposo": {
+        "arista_p95": 1.0,
+        "arista_p99": 1.0,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "BrazosArriba": {
+        "arista_p95": 1.001,
+        "arista_p99": 1.059,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "Mirar": {
+        "arista_p95": 1.002,
+        "arista_p99": 1.063,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "PasoLargo": {
+        "arista_p95": 1.004,
+        "arista_p99": 1.214,
+        "area_estirada_mas_de_3x_porcentaje": 0.008
+      },
+      "Alivio": {
+        "arista_p95": 1.009,
+        "arista_p99": 1.032,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      }
+    }
+  },
+  "reapertura": {
+    "blend": {
+      "triangulos": 22734,
+      "UV": 1,
+      "huesos": 21,
+      "acciones": [
+        "Alivio",
+        "BrazosArriba",
+        "Mirar",
+        "PasoLargo",
+        "Reposo"
+      ],
+      "imagenes_2K": {
+        "BarqueroDelLago Color": [
+          2048,
+          2048
+        ],
+        "BarqueroDelLago MetalRugosidad": [
+          2048,
+          2048
+        ],
+        "BarqueroDelLago Normal": [
+          2048,
+          2048
+        ]
+      },
+      "formas": [
+        "Basis",
+        "SoltarTobillo",
+        "Alivio"
+      ],
+      "peso_minimo": 0.9999999580904841,
+      "peso_maximo": 1.0000000409781933,
+      "aristas_abiertas": 0
+    },
+    "fbx": {
+      "triangulos": 22734,
+      "UV": 1,
+      "huesos": 21,
+      "acciones": [
+        "BarqueroDelLago Rig|BarqueroDelLago Rig|Alivio",
+        "BarqueroDelLago Rig|BarqueroDelLago Rig|BrazosArriba",
+        "BarqueroDelLago Rig|BarqueroDelLago Rig|Mirar",
+        "BarqueroDelLago Rig|BarqueroDelLago Rig|PasoLargo",
+        "BarqueroDelLago Rig|BarqueroDelLago Rig|Reposo",
+        "Key|BarqueroDelLago Rig|Alivio",
+        "Key|BarqueroDelLago Rig|BrazosArriba",
+        "Key|BarqueroDelLago Rig|Mirar",
+        "Key|BarqueroDelLago Rig|PasoLargo",
+        "Key|BarqueroDelLago Rig|Reposo"
+      ],
+      "imagenes_2K": {
+        "BarqueroDelLago Color": [
+          2048,
+          2048
+        ],
+        "BarqueroDelLago Normal": [
+          2048,
+          2048
+        ]
+      },
+      "formas": [
+        "Basis",
+        "SoltarTobillo",
+        "Alivio"
+      ],
+      "peso_minimo": 0.9999999580904841,
+      "peso_maximo": 1.0000000409781933
+    },
+    "aristas_abiertas_antes_de_separar_prendas": 0
+  },
+  "comparacion_con_el_original": {
+    "frente": {
+      "solapamiento_silueta": 0.9874,
+      "error_absoluto_medio_RGB_sobre_255": 5.845
+    },
+    "perfil": {
+      "solapamiento_silueta": 0.9799,
+      "error_absoluto_medio_RGB_sobre_255": 3.758
+    },
+    "ISO": {
+      "solapamiento_silueta": 0.9822,
+      "error_absoluto_medio_RGB_sobre_255": 5.153
+    }
+  },
+  "sha256_derivados": {
+    "BarqueroDelLago.fbx": "ea5b93c7cfb6d2393f75392a4d84f62604b8599aeed54403a51267c11a3f9cc8",
+    "BarqueroDelLago.blend": "3fca0c58dde463b3aafaf2604e31fd9f4b807d5b8a1f4bef7268c61baa475657",
+    "Color.png": "ebf5561003d9d719ec778856352a8e52b381265028f57fba258e660820042d2b",
+    "Normal.png": "a009ef1429360f5a09aaede13f4d0321d2a2de55fb5c8c4ab605486f5a2b0f3d",
+    "MetalRugosidad.png": "b052a6ea53f607bd8374687d567c31341cc031932c64695aa213f721298b4f0c"
+  }
+}

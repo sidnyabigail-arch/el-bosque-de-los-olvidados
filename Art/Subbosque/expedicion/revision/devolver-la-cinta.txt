@@ -1,0 +1,79 @@
+Subbosque · del pozo al lector OK
+OK    Partida activa que llegó al Subbosque
+OK    Puede regresar sin abrir el atajo ni el refugio
+OK    Acción disponible · subbosque.fijar_regreso
+OK    Acción disponible · subbosque.abrir_atajo
+OK    Acción disponible · subbosque.atajo_mercado
+OK    Un cruce no registra la vuelta
+OK    Acción disponible · subbosque.atajo_terraza
+OK    El atajo conduce en ambos sentidos
+OK    Acción disponible · subbosque.reparar_entrada
+OK    Pip y Elio aparecen físicamente en el refugio
+OK    Acción disponible · subbosque.voz_cuarto_contiguo
+OK    El subtítulo distingue una voz viva y reciente del cuarto contiguo
+OK    Lectura disponible · subbosque.leer_entregas
+OK    INS encuadra subbosque.leer_entregas
+OK    Se conservó la lectura · subbosque.leer_entregas
+OK    Las entregas no sustituyen el relato de la familia
+OK    Acción disponible · subbosque.vivencia_pip_elio
+OK    Pip conserva su línea del reencuentro
+OK    Acción disponible · subbosque.cinta_salida
+OK    Acción disponible · subbosque.esperar_familia
+OK    La espera conserva a la familia en su apoyo
+OK    Acción disponible · subbosque.esperar_familia
+OK    Pip y Elio alcanzaron con el jugador el apoyo 1
+OK    El grupo espera si el jugador abandona el camino
+OK    Pip y Elio alcanzaron con el jugador el apoyo 2
+OK    Pip y Elio alcanzaron con el jugador el apoyo 3
+OK    Acción disponible · subbosque.atajo_terraza
+OK    Pip y Elio alcanzaron con el jugador el apoyo 4
+OK    Pip y Elio alcanzaron con el jugador el apoyo 5
+OK    Pip y Elio alcanzaron con el jugador el apoyo 6
+OK    Pip y Elio alcanzaron con el jugador el apoyo 7
+OK    Acción visible · Devolver la cinta a Pip
+OK    La familia sale hacia Valdara; la cinta queda en el destino elegido
+OK    Lectura disponible · subbosque.foto_emulsion
+OK    INS encuadra subbosque.foto_emulsion
+OK    Se conservó la lectura · subbosque.foto_emulsion
+OK    Acción disponible · subbosque.cortar_foto
+OK    Lectura disponible · subbosque.foto_contrastada
+OK    INS encuadra subbosque.foto_contrastada
+OK    Se conservó la lectura · subbosque.foto_contrastada
+OK    Lectura disponible · subbosque.archivo_despedida
+OK    INS encuadra subbosque.archivo_despedida
+OK    Se conservó la lectura · subbosque.archivo_despedida
+OK    Lectura disponible · subbosque.archivo_evacuacion
+OK    INS encuadra subbosque.archivo_evacuacion
+OK    Se conservó la lectura · subbosque.archivo_evacuacion
+OK    Dos de los tres relieves aún no permiten cotejar la orden
+OK    Lectura disponible · subbosque.archivo_reparacion
+OK    INS encuadra subbosque.archivo_reparacion
+OK    Se conservó la lectura · subbosque.archivo_reparacion
+OK    Lectura disponible · subbosque.orden_retencion
+OK    INS encuadra subbosque.orden_retencion
+OK    Se conservó la lectura · subbosque.orden_retencion
+OK    Acción disponible · subbosque.reparar_mordaza
+OK    Acción disponible · subbosque.oir_registro
+OK    La herramienta conserva la fuente de Nara y su objeción literal
+OK    Acción disponible · subbosque.colocar_testimonio_despedida
+OK    Acción disponible · subbosque.colocar_testimonio_cambio
+OK    Acción disponible · subbosque.colocar_testimonio_memoria
+OK    Lectura disponible · subbosque.filtro_identificado
+OK    INS encuadra subbosque.filtro_identificado
+OK    Se conservó la lectura · subbosque.filtro_identificado
+OK    Acción disponible · subbosque.copia_asamblea
+OK    El lector abre la asamblea, la partida al Corazón espera su consentimiento
+OK    Acción disponible · subbosque.desde_pozo
+OK    El pozo desemboca en Valdara
+OK    El regreso termina junto al extremo real del pozo
+OK    Pip y Elio ocupan el dormitorio del refugio tras el rescate
+OK    Acción disponible · subbosque.subir_altillo
+OK    Los peldaños conducen al altillo amueblado
+OK    Acción disponible · subbosque.familia_en_valdara
+OK    Elio explica el alojamiento hasta poder reparar su casa
+OK    Acción disponible · subbosque.bajar_altillo
+OK    Al volver, la cama del gato continúa accesible
+OK    Mora aún no ha recuperado toda la escena del solar
+OK    Acción disponible · subbosque.testigo_brumo
+OK    Acción disponible · subbosque.testigo_mora
+OK    Brumo y Mora recuperaron sus recuerdos en dos conversaciones situadas

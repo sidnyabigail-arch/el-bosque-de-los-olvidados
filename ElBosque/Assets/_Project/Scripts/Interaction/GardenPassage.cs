@@ -47,7 +47,7 @@ namespace ElBosque.Interaction
             cat.Lock(this);
             try
             {
-                for (float t = 0; t < .24f; t += Time.deltaTime)
+                for (float t = 0; t < .24f; t += Time.unscaledDeltaTime)
                 {
                     director.OverlayFade = Mathf.SmoothStep(0, 1, t / .24f);
                     yield return null;
@@ -82,10 +82,8 @@ namespace ElBosque.Interaction
             director.OverlayFade = 1;
             try
             {
-                yield return null;
-                yield return null;
-                while (!director.IsCameraSafe) yield return null;
-                for (float t = 0; t < .26f; t += Time.deltaTime)
+                yield return TravelArrival.Settle(cat, director, arrival);
+                for (float t = 0; t < .26f; t += Time.unscaledDeltaTime)
                 {
                     director.OverlayFade = Mathf.SmoothStep(1, 0, t / .26f);
                     yield return null;

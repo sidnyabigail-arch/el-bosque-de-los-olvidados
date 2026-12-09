@@ -192,14 +192,32 @@ namespace ElBosque.DevTools
         IEnumerator PrepareEvening()
         {
             GameState.SetFlag("llegada_plaza");
+            Expect(NightSequence.Current == NightSequence.Step.Evening && bed.GetAvailability(Interactor, out _) == Availability.Blocked,
+                "La cama de Valdara permanece bloqueada de día");
             WitnessBox box = FindAnyObjectByType<WitnessBox>();
             // En Valdara la cinta la da Pip al colgar el farol en la cabaña: se toma la que espera la caja de testigos.
             var ribbon = (ItemDefinition)typeof(WitnessBox).GetField("proofItem", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(box);
             Inventory.Add(ribbon, 1);
+            var boxFilm = FindObjectsByType<Cutscene>().Single(c => c.PersistentId == NightSequence.RibbonFilm);
+            var pos = box.InteractionPoint;
+            Teleport(new Vector3(pos.x, box.transform.position.y, pos.z - .75f), 0f);
+            yield return Frames(3);
             box.Interact(Interactor);
-            // El corto de registrarla (C02.02) queda hecho sin verlo: la autoprueba sigue sin él.
-            foreach (Cutscene cutscene in FindObjectsByType<Cutscene>(FindObjectsInactive.Include))
-                if (cutscene.PlayWhen == "prueba_cinta_preservada") cutscene.Resolve();
+            yield return WaitFor(() => boxFilm.CurrentTime > .6f, 6f);
+            Expect(boxFilm.IsPlaying, "Registrar la cinta inicia el corto desde la caja");
+            if (choice == "deposito") yield return Press(GamepadButton.East);
+            yield return WaitFor(() => boxFilm.HasPlayed && !boxFilm.IsPlaying, 18f);
+            Expect(GameState.HasFlag("noche") && !GameState.HasFlag(NightSequence.WakeFlag)
+                && bed.GetAvailability(Interactor, out _) == Availability.Blocked, "Anochece al ver u omitir la caja; falta elegir antes de dormir");
+            if (choice == "atajo")
+            {
+                // Un guardado anterior podía haber visto la caja sin cambiar de fase.
+                GameState.SetValue("noche/paso", 0f);
+                GameState.SetFlag("noche", false);
+                yield return ReloadNight("Caja registrada sin anochecer");
+                Expect(NightSequence.Current == NightSequence.Step.Night && !AnchorNetwork.HasChoice,
+                    "Cargar la cinta registrada recupera la elección pendiente");
+            }
             // Se prepara el fragmento que deja la Corteza; desde aquí se usa la misma interacción que en partida.
             var fragment = FindObjectsByType<Pickup>(FindObjectsInactive.Include).Single(p => p.PersistentId == "valdara.fragmento_corteza");
             fragment.Interact(Interactor);
@@ -223,7 +241,66 @@ namespace ElBosque.DevTools
                 && Inventory.Count(fragment.Item) == 0, $"El fragmento se coloca una vez y el corto de {choice} devuelve el mando");
             Expect(GameState.HasFlag("prueba_cinta_preservada") && station.GetAvailability(Interactor, out _) == Availability.Hidden,
                 $"Tarde preparada: cinta registrada y {choice} elegido");
+            Expect(ValdaraGuide.Current().Target == "valdara.cama" && !GameState.HasFlag(NightSequence.WakeFlag)
+                && lockPoint.GetAvailability(Interactor, out _) == Availability.Hidden,
+                "Confirmar el arraigo señala la cama y mantiene cerrada la inspección");
+            if (choice == "deposito")
+            {
+                GameState.SetValue("noche/paso", 0f);
+                GameState.SetFlag("noche", false);
+                yield return ReloadNight("Elección confirmada antes del cambio de fase");
+                Expect(AnchorNetwork.HasChoice && ValdaraGuide.Current().Target == "valdara.cama"
+                    && bed.GetAvailability(Interactor, out _) == Availability.Ready, "La elección antigua permite dormir al cargar");
+            }
+            Transform helper = GameObject.Find("Mundo/Sector de Pip").transform.Find("Pip");
+            Expect(helper.GetComponents<ScriptedWalk>().Length == 1 && helper.GetComponent<Talker>().Conversation.name == "Pip_PideAyuda",
+                "Solo hay una escolta de Pip en Valdara, con su conversación de la cabaña");
             yield return Frames(2);
+        }
+
+        IEnumerator ReloadNight(string label)
+        {
+            saves.RequestSave(label);
+            yield return WaitFor(() => !saves.SavePending, 6f);
+            bool saved = saves.HasSave && saves.LastLabel == label;
+            Expect(saved && saves.Load(), "Guardado y carga del tramo: " + label);
+            yield return Frames(6);
+            Bind();
+        }
+
+        IEnumerator CheckNightEscort()
+        {
+            Transform Pip() => GameObject.Find("Mundo/Sector de Pip").transform.Find("Pip");
+            yield return ReloadNight("Antes de atender la llamada de Pip");
+            var pip = Pip();
+            var door = GameObject.Find("Cabaña de Brumo").transform.Find("Pip pide ayuda");
+            Expect(GameState.HasFlag(NightSequence.WakeFlag) && Vector3.Distance(pip.position, door.position) < .2f
+                && bed.GetAvailability(Interactor, out _) == Availability.Blocked, "Cargar al despertar devuelve a Pip a la cabaña y la cama no repite los golpes");
+            var lamp = pip.GetComponentsInChildren<Light>(true).FirstOrDefault(l => l.name == "Cristal");
+            Expect(lamp && lamp.isActiveAndEnabled && lamp.transform.IsChildOf(pip), "El farol viaja en la mano de Pip");
+            var talker = pip.GetComponent<Talker>();
+            var pos = talker.InteractionPoint;
+            Teleport(new Vector3(pos.x, pip.position.y, pos.z - .75f), 0f);
+            yield return Frames(4);
+            talker.Interact(Interactor);
+            yield return WaitFor(() => runner.IsRunning, 3f);
+            for (int i = 0; i < 10 && runner.IsRunning; i++) yield return Press(GamepadButton.South);
+            yield return WaitFor(() => Reader.IsGameplay && !Cutscene.AnyPlaying, 5f);
+            Expect(GameState.HasFlag(NightSequence.HelpFlag) && !GameState.HasFlag(NightSequence.DoorFlag), "Escuchar a Pip inicia la escolta sin abrir la cerradura");
+            Teleport(new Vector3(0f, 0f, -12f), 0f);
+            yield return WaitFor(() => GameState.GetValue("valdara/pip_paso_noche", -1f) >= 1f, 14f);
+            Vector3 waiting = pip.position;
+            yield return Wait(15f);
+            Expect(Vector3.Distance(waiting, pip.position) < .16f && !GameState.HasFlag(NightSequence.DoorFlag),
+                "Pip espera en el cruce aunque el jugador se aleje");
+            yield return ReloadNight("Pip esperando en el cruce");
+            pip = Pip();
+            Expect(Vector3.Distance(waiting, pip.position) < .25f && !GameState.HasFlag(NightSequence.DoorFlag), "Cargar conserva el cruce de la escolta");
+            Vector3 porch = lockPoint.ActorPosition + Vector3.back * 1.5f;
+            Teleport(porch, 0f);
+            yield return WaitFor(() => GameState.HasFlag(NightSequence.DoorFlag), 85f);
+            Expect(GameState.HasFlag(NightSequence.DoorFlag) && Vector3.Distance(pip.position, lockPoint.ActorPosition) < 1.4f,
+                "Al adelantarse el gato, Pip alcanza el porche y libera la cerradura");
         }
 
         IEnumerator CheckNight()
@@ -239,6 +316,8 @@ namespace ElBosque.DevTools
             Transform cabin = GameObject.Find("Cabaña de Brumo").transform;
             Expect(cabin.InverseTransformPoint(Motor.transform.position).magnitude < 2.4f, "Se despierta dentro de la cabaña (refugio)");
 
+            Expect(Notebook.Objective.Contains("puerta de la cabaña"), "El despertar completo dirige a la puerta de la cabaña");
+            yield return CheckNightEscort();
             yield return Approach(lockPoint.InteractionPoint, CameraDirector.Mode.Ter, 0.55f);
             Expect(Same(Interactor.Current, lockPoint) && director.Target == CameraDirector.Mode.Ter, $"En el porche de Pip (TER) se ofrece la cerradura: {Describe(Interactor.Current)}");
             yield return Press(GamepadButton.South);
@@ -305,12 +384,30 @@ namespace ElBosque.DevTools
         {
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
             yield return Press(GamepadButton.South);
+            yield return WaitFor(() => Cinematics.Playing, 4f);
+            yield return Wait(.82f);
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(() => !Cinematics.Playing && Reader.IsGameplay, 6f);
+            Expect(GameState.HasFlag(NightSequence.WakeFlag) && !GameState.HasFlag(NightSequence.HelpFlag),
+                "Omitir la cama devuelve el control con la llamada de Pip disponible.");
+            bool prior = saves.HasSave && saves.LastLabel == "Antes de la noche";
+            Expect(prior && saves.Load(), "Se carga el archivo escrito antes de empezar a dormir.");
+            yield return Frames(8);
+            Bind();
+            Expect(!GameState.HasFlag(NightSequence.WakeFlag) && AnchorNetwork.HasChoice &&
+                bed.GetAvailability(Interactor, out _) == Availability.Ready, "El guardado previo conserva el arraigo y no adelanta el despertar.");
+            
+            yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
+            yield return Press(GamepadButton.South);
             yield return Frames(3);
             var sleep = FindObjectsByType<Cutscene>().First(c => c.PersistentId == "valdara.corto_tres_golpes");
             yield return WaitFor(() => sleep.CurrentTime > .55f, 5f);
             yield return Press(GamepadButton.East);
             yield return WaitFor(() => !Cinematics.Playing, 5f);
             Expect(NightSequence.Current == NightSequence.Step.Night && director.Target == CameraDirector.Mode.Ter && Reader.Context == InputContext.Exploration, "Omitir el despertar devuelve el mismo control en TER");
+            Expect(Notebook.Objective.Contains("puerta de la cabaña"), "El despertar omitido dirige a la puerta de la cabaña");
+            Expect(GameState.HasFlag(NightSequence.WakeFlag) && bed.GetAvailability(Interactor, out _) == Availability.Blocked,
+                "Omitir el corto de dormir conserva la petición de ayuda y bloquea el segundo descanso");
             FindAnyObjectByType<NightSequence>().DebugSkipNight();
             yield return Frames(3);
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);

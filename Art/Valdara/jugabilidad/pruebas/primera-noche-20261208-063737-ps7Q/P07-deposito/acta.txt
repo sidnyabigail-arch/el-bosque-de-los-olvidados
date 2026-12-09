@@ -1,0 +1,28 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+06:48:56   panel: Juego en la vista existente
+observando
+Prueba iniciada
+corriendo 14.3
+corriendo 23.4
+OK    Se recoge valdara.tabla_2 con el mando (foco «Recoger tabla», Ready, Combat)
+corriendo 32.4
+OK    Se repara el puente A con su corto (antes: «Reparar puente», Ready , Ter, Exploration; corto visto)
+corriendo 41.5
+OK    Reparado, se cruza el puente A y el arco a pie (z = -21.3, y = 0.02)
+corriendo 50.6
+OK    El mando selecciona el destino en el pozo
+corriendo 59.0
+OK    Solo hay una escolta de Pip en Valdara, con su conversación de la cabaña
+corriendo 68.0
+OK    Con raíces, la pasarela C no deja pasar (z = 39.1)
+corriendo 77.1
+OK    Con raíces, la pasarela C no deja pasar (z = 39.1)
+corriendo 85.8
+OK    Se carga una partida guardada con el plano anterior
+fin
+OK    Se carga una partida guardada con el plano anterior
+P07 Valdara (deposito) OK
+06:50:45   panel: Panel original restituido
+06:50:46   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+06:50:48   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

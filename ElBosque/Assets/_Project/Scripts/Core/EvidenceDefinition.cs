@@ -22,6 +22,9 @@ namespace ElBosque.Core
         [SerializeField, TextArea(2, 6)] string description;
         [SerializeField] Provenance provenance;
 
+        [SerializeField] Texture2D illustration;
+
+        public Texture2D Illustration => illustration;
         public string Id => id;
         public string Title => title;
         public string Description => description;

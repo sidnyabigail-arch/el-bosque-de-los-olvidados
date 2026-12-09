@@ -90,7 +90,10 @@ namespace ElBosque.DevTools
             Expect(NightSequence.Current == NightSequence.Step.Night && saves.SavesWritten == 1 && saves.LastLabel == "Antes de la noche",
                 $"Dormir guarda antes y empieza la noche ({NightSequence.Current}, guardado «{saves.LastLabel}»)");
             Expect(time.Current == TimeOfDay.Phase.Night && time.SunIntensity < 0.5f, "La luz pasa a la noche");
-            Expect(GameObject.Find("Pip") != null, "Pip aparece ante su puerta");
+            var pip = GameObject.Find("Pip");
+            Expect(pip != null && pip.GetComponent<ScriptedWalk>() == null && pip.GetComponent<Talker>().Conversation.name == "Pip_Puerta",
+                "Pip aparece ante su puerta con el diálogo del Sandbox y sin escolta");
+            Expect(Notebook.Objective == "Sigue los golpes hasta la puerta de Pip.", "El cuaderno dirige a la casa de Pip");
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
             Expect(Interactor.CurrentAvailability == Availability.Blocked, $"Durante la noche no se puede volver a dormir: «{Interactor.BlockedReason}»");
         }

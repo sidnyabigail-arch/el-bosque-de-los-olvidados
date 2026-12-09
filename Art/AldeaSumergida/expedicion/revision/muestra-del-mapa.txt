@@ -1,0 +1,4 @@
+Aldea Sumergida · muestra OK
+OK    La vista directa conserva el archivo local independiente
+OK    El paseo local conserva sus pasarelas sin los objetivos de la campaña
+OK    La muestra directa no abre la campaña

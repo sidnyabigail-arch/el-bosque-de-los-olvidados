@@ -1,0 +1,61 @@
+6.0 s · 0.0 m · (-3.80, 0.02, -20.10) · OK · La escena reconoce la llegada desde el mirador
+6.0 s · 0.0 m · (-3.80, 0.02, -20.10) · OK · Las cuatro visitas preceden a la crisis
+6.0 s · 0.0 m · (-3.80, 0.02, -20.10) · Inicio a pie · Del cruce a la cartógrafa
+13.2 s · 20.8 m · (6.34, 0.02, -2.88) · OK · Del cruce a la cartógrafa a pie · 20.8 m recorridos
+13.7 s · 21.4 m · (6.74, 0.02, -2.27) · OK · Acción visible · Despedirme de Mora
+13.9 s · 21.4 m · (6.75, 0.02, -2.27) · Mora · Si ves otro camino donde el papel dice que acaba, dibújalo. Aquí está tu copia, con la marca del solar.
+14.3 s · 21.4 m · (6.75, 0.02, -2.27) · OK · El cuaderno registra la despedida de Mora
+14.3 s · 21.4 m · (6.75, 0.02, -2.27) · Inicio a pie · A la carpintería por el borde sur del pozo
+23.2 s · 47.2 m · (-15.15, 0.02, 3.79) · OK · A la carpintería por el borde sur del pozo a pie · 25.8 m recorridos
+23.9 s · 48.2 m · (-15.74, 0.02, 4.73) · OK · Acción visible · Despedirme de Brumo
+24.0 s · 48.2 m · (-15.74, 0.02, 4.74) · Brumo · Para que sepas dónde dejaste la cama. Tallé la cabaña que te dio refugio.
+24.4 s · 48.2 m · (-15.74, 0.02, 4.74) · OK · El cuaderno registra la despedida de Brumo
+24.4 s · 48.2 m · (-15.74, 0.02, 4.74) · Inicio a pie · De la carpintería a la biblioteca
+45.6 s · 108.2 m · (-41.25, 0.02, 33.10) · OK · De la carpintería a la biblioteca a pie · 60.0 m recorridos
+49.1 s · 115.7 m · (-41.76, 0.98, 38.22) · OK · Acción visible · Entrar en la biblioteca
+51.3 s · 116.8 m · (-39.37, -23.99, 40.72) · OK · Acción visible · Despedirme de Lira
+51.4 s · 116.8 m · (-39.37, -23.99, 40.72) · Lira · He dejado hojas libres en este registro. Podrás fechar lo que encuentres fuera y distinguirlo de nuestras copias.
+51.8 s · 116.8 m · (-39.37, -23.99, 40.72) · OK · El cuaderno registra la despedida de Lira
+52.8 s · 118.9 m · (-38.77, -23.99, 38.61) · OK · Acción visible · Salir a Valdara
+54.2 s · 118.9 m · (-41.48, 0.97, 38.52) · Inicio a pie · Del archivo al taller de Timo
+85.3 s · 202.5 m · (16.64, 0.02, 21.76) · OK · Del archivo al taller de Timo a pie · 83.5 m recorridos
+86.1 s · 204.3 m · (17.73, 0.02, 23.37) · OK · Acción visible · Despedirme de Timo
+86.3 s · 204.3 m · (17.73, 0.02, 23.37) · Timo · Cuando conozcas los puentes de fuera, descríbemelos. ¿Qué sostienen cuando el viento mueve el tablero?
+86.7 s · 204.3 m · (17.73, 0.02, 23.37) · OK · El cuaderno registra la despedida de Timo
+86.7 s · 204.3 m · (17.73, 0.02, 23.37) · OK · La firma está ya en el registro antes de que falle la memoria
+86.7 s · 204.3 m · (17.73, 0.02, 23.37) · Inicio a pie · Del taller a la alarma de la plaza
+94.8 s · 228.7 m · (5.73, 0.02, 3.85) · OK · Del taller a la alarma de la plaza a pie · 24.4 m recorridos
+96.4 s · 233.3 m · (4.45, 0.02, -0.67) · OK · Acción visible · Escuchar el aviso del detector
+96.5 s · 233.3 m · (4.44, 0.02, -0.67) · Timo · ¡El detector! Hay luz en las ventanas. La corrección se ha adelantado.
+96.7 s · 233.3 m · (4.44, 0.02, -0.67) · Conservador · Valdara está incompleta. Conservaré la versión en la que nadie faltaba.
+96.9 s · 233.3 m · (4.44, 0.02, -0.67) · Tú · Las raíces alcanzan el empedrado a plena luz. Por encima de los tejados se extiende una copia del cielo.
+97.3 s · 233.3 m · (4.44, 0.02, -0.67) · OK · Guardar y cargar · Las raíces de día y el aviso del detector
+97.8 s · 233.3 m · (4.44, 0.02, -0.67) · OK · La carga conserva el aviso sin resolver el nombre
+99.0 s · 236.4 m · (6.54, 0.02, 1.70) · OK · Acción visible · Ayudar a la maestra a recordar el nombre
+99.4 s · 236.4 m · (6.54, 0.02, 1.71) · Maestra de las mechas · Recuerdo las lámparas que revisamos, pero no cómo llamarte. ¿Anotaste quién firmó la lista?
+99.6 s · 236.4 m · (6.54, 0.02, 1.71) · Tú · Abriré el cuaderno. En Lugares quedó la firma en la lista de mechas.
+100.0 s · 236.4 m · (6.54, 0.02, 1.71) · OK · La vecina invita a consultar la página, sin avanzar por hablar dos veces
+100.5 s · 236.4 m · (6.54, 0.02, 1.71) · OK · Se lee la firma de Ciro en el cuaderno con el mando
+100.8 s · 236.4 m · (6.54, 0.02, 1.71) · OK · Acción visible · Ayudar a la maestra a recordar el nombre
+101.0 s · 236.4 m · (6.54, 0.02, 1.71) · Maestra de las mechas · ¿Qué registro reconoce a mi aprendiz?
+101.1 s · 236.4 m · (6.54, 0.02, 1.71) · Elección · La copia del mapa de Mora
+101.5 s · 236.4 m · (6.54, 0.02, 1.71) · Maestra de las mechas · El mapa lleva la mano de Mora. Ubica el puente, pero no dice quién revisó sus mechas.
+101.8 s · 236.4 m · (6.54, 0.02, 1.71) · OK · El mapa explica su error y permite volver a cotejar
+102.7 s · 236.4 m · (6.54, 0.02, 1.71) · OK · Acción visible · Ayudar a la maestra a recordar el nombre
+102.8 s · 236.4 m · (6.54, 0.02, 1.71) · Maestra de las mechas · ¿Qué registro reconoce a mi aprendiz?
+103.0 s · 236.4 m · (6.54, 0.02, 1.71) · Elección · La firma en la lista de mechas
+103.4 s · 236.4 m · (6.54, 0.02, 1.71) · Maestra de las mechas · Ciro. Firmaste tú la lista, y yo vi cómo probabas cada mecha.
+103.6 s · 236.4 m · (6.54, 0.02, 1.71) · Ciro · Aquí sigo. En el otro puente también quedó mi marca.
+103.9 s · 236.4 m · (6.54, 0.02, 1.71) · OK · La firma recupera el nombre del aprendiz
+103.9 s · 236.4 m · (6.54, 0.02, 1.71) · Inicio a pie · A la salida del sur
+112.0 s · 259.9 m · (-3.27, 0.02, -18.89) · OK · A la salida del sur a pie · 23.5 m recorridos
+135.9 s · 276.0 m · (-2.76, 0.02, -22.20) · OK · Acción visible · Mirar el camino con Nara
+136.0 s · 276.0 m · (-2.76, 0.02, -22.20) · Nara · No tienes que quedarte porque yo lo hice.
+136.2 s · 276.0 m · (-2.76, 0.02, -22.20) · Tú · No me quedo por eso. Quiero que ellos también puedan salir.
+136.6 s · 276.0 m · (-2.76, 0.02, -22.20) · OK · Nara deja el camino abierto y no teletransporta a la plaza
+136.6 s · 276.0 m · (-2.76, 0.02, -22.20) · Inicio a pie · Caminar por voluntad propia hasta la plaza
+143.1 s · 294.1 m · (2.12, 0.02, -5.82) · OK · Caminar por voluntad propia hasta la plaza a pie · 18.1 m recorridos
+143.8 s · 295.1 m · (2.79, 0.02, -4.92) · OK · Acción visible · Reunirme con Timo en la plaza
+143.9 s · 295.1 m · (2.79, 0.02, -4.92) · Timo · Has vuelto. Al sur y al nordeste pasan vecinos. Estas dos lámparas nos permitirán traerlos a la plaza.
+144.1 s · 295.1 m · (2.79, 0.02, -4.92) · Nara · Podéis comparar los planes. Nadie sale hacia un puente hasta que confirméis la preparación.
+144.4 s · 295.1 m · (2.79, 0.02, -4.92) · OK · La preparación se habilita al llegar a pie

@@ -1,0 +1,4 @@
+La defensa de los vivos OK
+OK    La escena reconoce la llegada desde el mirador
+OK    La cámara recupera el puente sur de la partida jugada
+OK    Salir del puente por el trazado de regreso a pie · 9.6 m recorridos

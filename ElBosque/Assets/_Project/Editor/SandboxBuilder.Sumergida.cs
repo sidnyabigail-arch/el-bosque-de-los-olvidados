@@ -76,6 +76,7 @@ namespace ElBosque.EditorTools
 
             Transform world = new GameObject("Mundo").transform;
             BuildSumergidaWorld(world);
+            PrepareFloodedVillage(world, false);
             BuildSumergidaReviewCamera(world);
 
             MontaAmbienteRegional(scene, "AldeaSumergida");

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c24778c05e16bbcac44a04ae08abbe, type: 3}
+  m_Name: CroquisCasaAlma
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
+  id: croquis_casa_alma
+  title: Croquis de la cocina de Alma
+  description: "Dibujé la ventana a la izquierda y el hogar a la derecha. La mesa está entre ambos. La taza de hojas tiene una sola grieta, sujeta por dos grapas junto al borde."
+  provenance: 0
+  illustration: {fileID: 2800000, guid: dc17f53b3906422286d3c952ca0407c0, type: 3}

@@ -349,6 +349,28 @@ namespace ElBosque.Cameras
             if (t >= 1f) FinishTransition();
         }
 
+        /// <summary>Completa el encuadre de llegada cuando la interpolación ha quedado detenida.</summary>
+        internal void RestoreTravelView()
+        {
+            if (Reading) Reading.Release();
+            Reading = null;
+            inspection = null;
+            aligning = null;
+            zone = ResolveZone();
+            target = zone ? Mode.Ter : Mode.Iso;
+            if (zone) ter.Begin(zone);
+            iso.Snap();
+            transitioning = false;
+            transitionFade = 0;
+            returningFromOpenAir = false;
+            motor.SpeedScale = 1;
+            SetCatVisible(true);
+            motor.Unlock(this);
+            if (input.Context == InputContext.Transition || input.Context == InputContext.Inspection)
+                input.SetContext(InputContext.Exploration);
+            Apply(PoseFor(target, iso.Pose, 1f/60f), target == Mode.Iso ? 1 : 0);
+        }
+
         void FinishTransition()
         {
             transitioning = false;

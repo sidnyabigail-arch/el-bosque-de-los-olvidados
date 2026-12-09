@@ -229,7 +229,7 @@ namespace ElBosque.EditorTools
         /// Copia una pieza del jardín (solo dibujo, sin colisión) bajo <paramref name="parent"/>. Si la pieza
         /// todavía no existe en ningún FBX, deja un objeto vacío con su nombre y lo apunta en el informe.
         /// </summary>
-        static GameObject JKit(string piece, Transform parent, Vector3 position, float yaw = 0f, float scale = 1f, bool shadows = true)
+        static GameObject JKit(string piece, Transform parent, Vector3 position, float yaw = 0f, float scale = 1f, bool shadows = true, bool reuseMaterials = false)
         {
             if (jardinPieces == null) LoadJardinPieces();
             var go = new GameObject(piece);
@@ -243,14 +243,24 @@ namespace ElBosque.EditorTools
             }
             go.AddComponent<MeshFilter>().sharedMesh = found.mesh;
             var renderer = go.AddComponent<MeshRenderer>();
-            renderer.sharedMaterials = found.materials.Select(m => JMat(JardinMaterialKey(piece, m != null ? m.name : "PiedraJardin"))).ToArray();
+            renderer.sharedMaterials = found.materials.Select(m => JMat(JardinMaterialKey(piece, m != null ? m.name : "PiedraJardin"), reuseMaterials)).ToArray();
             if (!shadows) renderer.shadowCastingMode = ShadowCastingMode.Off;
             return go;
         }
 
         /// <summary>Material del juego para una clave de Blender (o del constructor). Lo crea o lo actualiza.</summary>
-        static Material JMat(string key)
+        static Material JMat(string key, bool reuseExisting = false)
         {
+            if (reuseExisting)
+            {
+                string name = key == "Agua" ? "Agua quieta" : key == "Vidrio" ? "Vidrio del invernadero" :
+                    JardinMaterials.TryGetValue(key, out var source) ? source.Name : null;
+                if (name != null)
+                {
+                    var existing = AssetDatabase.LoadAssetAtPath<Material>($"{JardinMaterialFolder}/{name}.mat");
+                    if (existing) return existing;
+                }
+            }
             if (jardinMaterialCache.TryGetValue(key, out Material cached) && cached != null) return cached;
             // El agua y el vidrio tienen su propio sombreador (SandboxBuilder.JardinEfectos.cs).
             if (key == "Agua" || key == "Vidrio")

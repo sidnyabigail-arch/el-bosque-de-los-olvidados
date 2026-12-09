@@ -89,7 +89,7 @@ namespace ElBosque.UI
                     if (raiz) raizDePractica = raiz.GetComponent<Health>();
                 }
             }
-            if (gameObject.scene.name == "Valdara" || gameObject.scene.name == GardenPassage.Garden)
+            if (gameObject.scene.name == "Valdara" || gameObject.scene.name == GardenPassage.Garden || gameObject.scene.name == "PantanoOlvido" || gameObject.scene.name == "AldeaSumergida")
                 objective = new ObjectiveNotice(Root.Q("hud"), interactor.transform, worldCamera);
             prompt = Root.Q("prompt");
             promptHold = Root.Q("promptHold");
@@ -413,7 +413,11 @@ namespace ElBosque.UI
         {
             toast.text = message;
             toast.RemoveFromClassList(Hidden);
-            toastUntil = Time.time + toastSeconds;
+            // En el Jardín, las indicaciones del circuito y de la campanilla deben poder leerse de pie.
+            float duration = toastSeconds;
+            if (gameObject.scene.name == ElBosque.Interaction.GardenPassage.Garden)
+                duration = Mathf.Max(duration, Mathf.Clamp(.65f + message.Length / 17f, 2.2f, 12f));
+            toastUntil = Time.time + duration;
         }
     }
 }

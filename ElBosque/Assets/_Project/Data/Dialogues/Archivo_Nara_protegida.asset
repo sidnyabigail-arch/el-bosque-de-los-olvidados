@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Archivo_Nara_protegida
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: "Nara \xB7 registro"
+      text: "No puedes llamar protecci\xF3n a impedir que alguien se marche."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "Conservador \xB7 registro"
+      text: "Si salen, volver\xE9 a perderlos."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "Nara \xB7 registro"
+      text: No te pertenecen.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "Nara \xB7 nota firmada en la herramienta"
+      text: "La evacuaci\xF3n la conozco por los registros que hered\xE9. La barrera
+        la vi yo. All\xED le ped\xED que abriera el paso."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Registro protegido
+      text: "Nara lleg\xF3 a la barrera. Los soportes de la aldea habr\xEDan ca\xEDdo
+        con el n\xFAcleo; la red comunitaria los sostiene ahora."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: anotado
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: anotado
+    lines: []
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: subbosque.registro_de_nara
+    giveItem: {fileID: 0}
+    giveAmount: 1

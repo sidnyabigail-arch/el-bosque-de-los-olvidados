@@ -777,6 +777,29 @@
      ]
     },
     {
+     "id": "h_reparacion",
+     "rect": [
+      211,
+      818,
+      136,
+      136
+     ],
+     "formato": "S",
+     "foco": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "entrada": "fundido",
+     "efecto": "ninguno",
+     "capa": 5,
+     "marco": 4,
+     "color_marco": "#241a26",
+     "se_ve": "Dos grapas oscuras sujetan una grieta junto al borde de la taza de hojas.",
+     "textos": [],
+     "con": "h_taza"
+    },
+    {
      "id": "h_cofre_suena",
      "rect": [
       370,

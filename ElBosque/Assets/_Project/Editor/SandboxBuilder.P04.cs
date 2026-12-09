@@ -112,7 +112,7 @@ namespace ElBosque.EditorTools
         /// (y barre, con <paramref name="sweep"/>) con las piezas de CortezaRaices.fbx (SandboxBuilder.Corteza.cs); sin ellas,
         /// la marca rectangular del golpe.
         /// </summary>
-        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId, bool sweep = false)
+        static Corteza BuildCorteza(Transform arena, CameraDirector director, Vector3 position, float yaw, string dropId, bool sweep = false, bool dropsFragment = true)
         {
             Transform root = Group("Corteza", arena);
             root.localPosition = position;
@@ -140,12 +140,16 @@ namespace ElBosque.EditorTools
                 animator = null;
             }
 
-            var fragment = Box("Fragmento de soporte", root, new Vector3(0.5f, 0.05f, 0.4f), new Vector3(0.25f, 0.08f, 0.18f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
-            fragment.GetComponent<BoxCollider>().isTrigger = true;
-            var pickup = fragment.AddComponent<Pickup>();
-            SetString(pickup, "persistentId", dropId);
-            SetRef(pickup, "item", Item("Fragmento", "fragmento", "fragmento de soporte", "fragmentos de soporte"));
-            fragment.SetActive(false);
+            GameObject fragment = null;
+            if (dropsFragment)
+            {
+                fragment = Box("Fragmento de soporte", root, new Vector3(0.5f, 0.05f, 0.4f), new Vector3(0.25f, 0.08f, 0.18f), Mat("Luz miel", new Color(1f, 0.78f, 0.4f), emissive: true));
+                fragment.GetComponent<BoxCollider>().isTrigger = true;
+                var pickup = fragment.AddComponent<Pickup>();
+                SetString(pickup, "persistentId", dropId);
+                SetRef(pickup, "item", Item("Fragmento", "fragmento", "fragmento de soporte", "fragmentos de soporte"));
+                fragment.SetActive(false);
+            }
 
             var health = root.gameObject.AddComponent<Health>();
             Set(health, "hitProtection", p => p.floatValue = 0.15f);

@@ -365,6 +365,7 @@ namespace ElBosque.UI
             AddSlider("Ambiente", () => GameAudio.AmbienceVolume, v => GameAudio.AmbienceVolume = v);
             AddToggle("Pantalla completa", () => GameSettings.Fullscreen, v => GameSettings.Fullscreen = v);
             AddSlider("Sacudidas de cámara", () => GameSettings.CameraShake, v => GameSettings.CameraShake = v);
+            AddToggle("Alternar resonancia sostenida con un toque", () => GameSettings.ToggleResonance, GameSettings.SetToggleResonance);
             AddToggle("Mostrar objetivo", () => GameSettings.ShowObjective, GameSettings.SetShowObjective);
             AddChoice("Calidad gráfica", GraphicsLevelNames, () => (int)GameSettings.GraphicsQuality,
                 v => GameSettings.GraphicsQuality = (GameSettings.GraphicsLevel)v);

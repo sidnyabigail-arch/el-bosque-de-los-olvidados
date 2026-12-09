@@ -89,8 +89,8 @@ namespace ElBosque.Mission
             if (valdara && GameState.HasFlag("mora_entrada") && !GameState.Reached("valdara.puente_arroyo"))
                 Notebook.SetObjective(ValdaraGuide.Current(director && director.CombatActive).Text);
             // También actualiza una partida anterior con el texto antiguo o con fichas leídas en otro orden.
-            if (valdara && GameState.HasFlag("prueba_cinta_preservada") && !GameState.HasFlag("noche"))
-                Notebook.SetObjective(ValdaraGuide.Protection().Text);
+            if (valdara && GameState.HasFlag("prueba_cinta_preservada") && NightSequence.Current < NightSequence.Step.Fight)
+                Notebook.SetObjective(ValdaraGuide.Current().Text);
             // Las partidas de la antigua vista previa también pueden llevar su placa al archivo.
             if (valdara && !GameState.HasFlag("lira_espera") && GameState.HasFlag("fin_vista_previa")
                 && GameState.Reached("valdara.molino.copia_placa"))

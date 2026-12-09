@@ -164,6 +164,7 @@ namespace ElBosque.Regiones.Cumbres
                 return;
             }
             GameState.SetFlag(Puerta);
+            FindAnyObjectByType<NaraTower>()?.RefreshObjective();
             Notebook.NotePlace("Umbral de Nara","Combinaste círculo con ondas, espiral y doble arco. La puerta reconoció la firma original de la campanilla.");
             CumbresSonido.Tocar(CumbresSonido.Respuesta,jugador.transform.position,CumbresSonido.RetardoRespuesta);
             Messages.Show("Repite tu firma. El cerrojo del pórtico se retira.");

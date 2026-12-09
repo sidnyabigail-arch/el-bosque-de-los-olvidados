@@ -1,0 +1,54 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+07:12:26   panel: Juego en la vista existente
+observando mezcla
+Prueba iniciada
+corriendo 14.9
+corriendo 24.0
+OK    Brumo abre sus temas al saludar de nuevo
+corriendo 33.1
+OK    Brumo abre sus temas al saludar de nuevo
+corriendo 42.2
+OK    Pip sujeta el farol y Brumo lo ha entregado
+corriendo 51.3
+OK    Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.
+corriendo 60.4
+OK    Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.
+corriendo 69.5
+OK    Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.
+corriendo 77.5
+OK    Brumo en casa con su modelo oculto, sin interlocutor en el registro y sin icono (visible=False, diálogo=False, marca=False).
+corriendo 86.5
+OK    Brumo en casa con su modelo oculto, sin interlocutor en el registro y sin icono (visible=False, diálogo=False, marca=False).
+corriendo 95.6
+OK    Depósito confirmado desde el panel
+corriendo 104.7
+OK    Depósito confirmado desde el panel
+corriendo 113.7
+OK    Depósito confirmado desde el panel
+corriendo 122.8
+OK    El mando enfoca «Dormir» desde (-29.91, 0.06, 4.52) (actual «Dormir»).
+corriendo 132.0
+OK    El mando enfoca «Hablar con Pip» desde (-29.56, 0.04, 3.67) (actual «Hablar con Pip»).
+corriendo 141.0
+OK    El mando enfoca «Hablar con Pip» desde (-29.56, 0.04, 3.67) (actual «Hablar con Pip»).
+corriendo 150.1
+OK    El mando enfoca «Hablar con Pip» desde (-29.56, 0.04, 3.67) (actual «Hablar con Pip»).
+corriendo 159.2
+OK    El mando enfoca «Hablar con Pip» desde (-29.56, 0.04, 3.67) (actual «Hablar con Pip»).
+corriendo 168.3
+OK    Encuadre de lectura de Por la cerradura
+corriendo 177.5
+OK    Examinar cerradura
+corriendo 186.6
+OK    Casa desplazada tras el corto completo
+corriendo 195.6
+OK    Retirada a pie por el camino este, 22.0 m
+corriendo 204.7
+OK    Examinar marca
+fin
+OK    Examinar marca
+Valdara S03–S07 OK
+07:16:13   panel: Panel original restituido
+07:16:14   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+07:16:16   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

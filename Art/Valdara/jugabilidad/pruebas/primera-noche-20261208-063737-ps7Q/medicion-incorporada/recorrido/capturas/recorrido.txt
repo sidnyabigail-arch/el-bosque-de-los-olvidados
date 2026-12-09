@@ -1,0 +1,44 @@
+S03-carpinteria · Exploration · Iso · Sigue el camino de piedras hacia Valdara.
+S03-brumo · Exploration · Iso · Busca la cabaña de Brumo, al oeste de la plaza.
+S03-refugio · Dialogue · Iso · Espera a Pip en el porche y colgad el farol en el gancho junto a la puerta.
+S03-segunda-charla · Dialogue · Iso · Espera a Pip en el porche y colgad el farol en el gancho junto a la puerta.
+S03-farol · Cinematic · Iso · Espera a Pip en el porche y colgad el farol en el gancho junto a la puerta.
+S03-cinta · Cinematic · Iso · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S04-cama-bloqueada · Exploration · Ter · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S04-pista · Exploration · Ter · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S04-pausa · Pause · Ter · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S04-pausa · Pause · Ter · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S04-eleccion · Menu · Iso · Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.
+S05-despertar-00 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-01 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-02 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-03 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-04 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-05 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-06 · Cinematic · Ter · Descansa en la cabaña de Brumo.
+S05-despertar-07 · Cinematic · Ter · Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.
+S05-control · Exploration · Ter · Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.
+valdara.cerradura_pip · Inspection · Ins · Sigue a Pip hasta su puerta y examina la cerradura.
+S06-combate · Combat · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-00 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-01 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-02 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-03 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-04 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-05 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-pliegue-06 · Cinematic · Iso · Las raíces blancas aíslan la casa de Pip. Desarma las Cortezas.
+S06-retirada · Exploration · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-00 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-01 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-02 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-03 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-04 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-05 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-amanecer-06 · Cinematic · Iso · Retírate por el camino hasta la plaza.
+S07-consecuencia · Exploration · Iso · Encuentra una prueba de dónde está la casa
+Vuelve al solar de Pip, al este de la plaza.
+valdara.marca_explanada · Inspection · Ins · Encuentra una prueba de dónde está la casa
+Vuelve al solar de Pip, al este de la plaza.
+S07-explanada · Exploration · Iso · Habla con Mora en la plaza sobre la marca.
+S07-ayer · Dialogue · Iso · Pasa el puesto de rayas al oeste del pozo. Muéstrale la cinta a Brumo en el porche.
+S07-marca · Dialogue · Iso · Pasa el puesto de rayas al oeste del pozo. Muéstrale la cinta a Brumo en el porche.

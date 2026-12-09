@@ -32,6 +32,7 @@ namespace ElBosque.Mission
         bool nightAtHome;
         float nightHomeSeconds;
         Talker[] talkers;
+        Transform visual;
 
         public bool CallingBrumo => resident == Resident.Brumo && !GameState.HasFlag("brumo_conocido")
             && Vector3.Distance(transform.position, path[storyStop]) > 0.6f;
@@ -39,6 +40,7 @@ namespace ElBosque.Mission
         void Awake()
         {
             npc = GetComponent<NpcAnimator>();
+            visual = transform.Find("Visual");
             talkers = GetComponentsInChildren<Talker>(true);
             if (nightWindow != null) nightWindow.enabled = false;
         }
@@ -70,6 +72,7 @@ namespace ElBosque.Mission
                 nightAtHome = false;
                 nightHomeSeconds = 0f;
                 if (nightWindow != null) nightWindow.enabled = false;
+                if (visual != null) visual.gameObject.SetActive(true);
                 SetTalkers(true);
             }
             int goal = Destination();
@@ -110,6 +113,7 @@ namespace ElBosque.Mission
                     nightAtHome = true;
                     nightHomeSeconds = 0f;
                     SetTalkers(false);
+                    if (visual != null) visual.gameObject.SetActive(false);
                 }
                 nightHomeSeconds += Time.deltaTime;
                 if (nightWindow != null) nightWindow.enabled = nightHomeSeconds < 5f;

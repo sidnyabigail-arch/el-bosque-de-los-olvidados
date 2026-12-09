@@ -29,6 +29,8 @@ namespace ElBosque.Core
             public List<int> itemCounts = new List<int>();
             public List<string> evidenceIds = new List<string>();
             public List<string> evidenceWhere = new List<string>();
+            public List<string> unreadEvidence = new List<string>();
+            public List<string> unreadPlaces = new List<string>();
             public string objective;
             public List<string> placeNames = new List<string>();
             public List<string> placeNotes = new List<string>();
@@ -147,7 +149,12 @@ namespace ElBosque.Core
             GameState.Import(data.consumed ?? new(), data.flags ?? new(), data.valueKeys ?? new(), data.values ?? new());
             Inventory.Import(data.itemIds ?? new(), data.itemCounts ?? new());
             Notebook.Import(data.evidenceIds ?? new(), data.evidenceWhere ?? new(), data.objective,
-                data.placeNames ?? new(), data.placeNotes ?? new(), database.FindEvidence);
+                data.placeNames ?? new(), data.placeNotes ?? new(), database.FindEvidence, data.unreadEvidence, data.unreadPlaces);
+            // Las partidas de campaña anteriores al croquis ya vivieron el prólogo.
+            if (destination == "Valdara" || (destination != "Sandbox" &&
+                (GameState.HasFlag(ElBosque.Interaction.GardenPassage.Started) || GameState.HasFlag(ElBosque.Mission.SwampInvestigation.Started)
+                    || GameState.HasFlag("sumergida_llegada") || GameState.HasFlag("cumbres_llegada"))))
+                database.RecordTravelKeepsakes();
             spawnAfterLoad = data;
             SceneManager.LoadScene(destination);
             return true;
@@ -184,11 +191,11 @@ namespace ElBosque.Core
             };
             GameState.Export(data.consumed, data.flags, data.valueKeys, data.values);
             Inventory.Export(data.itemIds, data.itemCounts);
-            Notebook.Export(data.evidenceIds, data.evidenceWhere, data.placeNames, data.placeNotes);
+            Notebook.Export(data.evidenceIds, data.evidenceWhere, data.placeNames, data.placeNotes, data.unreadEvidence, data.unreadPlaces);
             File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
             SavesWritten++;
             LastLabel = label;
-            Messages.Show(confirmation ?? $"Partida guardada: {label}");
+            if (confirmation != string.Empty) Messages.Show(confirmation ?? $"Partida guardada: {label}");
         }
     }
 }

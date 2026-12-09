@@ -135,12 +135,17 @@ namespace ElBosque.EditorTools
             PrepareJourneyReading(world);
             PrepararClaridadMundo(world);
             BuildSaveLayout(night.GetComponent<SaveSystem>(), world, cabin, sector);
+            ConfigureValdaraFirstNightFlow(world, night);
             BuildReviewCamera(world);
             // Capa de decorado y pase de contorno vacío apagado: TER e INS no dibujan todo el bosque.
             Rendimiento.Apply(world);
             PrepararDetalleTER(world, director);
 
+            PrepareFloodedVillage(world, true);
             MontaAmbienteRegional(scene, "Valdara");
+            PrepareSwampJourney(world,true);
+            BuildVillageDefence(world);
+            PrepareArchiveJourney(world, true);
             EditorSceneManager.SaveScene(scene, ValdaraPath);
             RegisterScenes();
             AssetDatabase.SaveAssets();
@@ -263,12 +268,14 @@ namespace ElBosque.EditorTools
         }
 
         /// <summary>Escenas jugables que Unity incluye en el build. Las regiones se regeneran desde sus builders.</summary>
-        static void RegisterScenes()
+        public static void RegisterScenes()
         {
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             // La de inicio va primera: es la que arranca el juego compilado.
-            foreach (string path in new[] { InicioPath, ValdaraPath, ScenePath, JardinPath, PantanoPath, SumergidaPath, SubScene })
+            foreach (string path in new[] { InicioPath, ValdaraPath, ScenePath, JardinPath, PantanoPath, SumergidaPath, SubScene, CorazonPath, CumbresEscena })
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null) scenes.Add(new EditorBuildSettingsScene(path, true));
+            foreach (var previous in EditorBuildSettings.scenes)
+                if (!scenes.Exists(known => known.path == previous.path)) scenes.Add(previous);
             EditorBuildSettings.scenes = scenes.ToArray();
         }
 
@@ -960,7 +967,7 @@ namespace ElBosque.EditorTools
                     Choice("Brumo, ¿te acuerdas de Pip?", "pip", requiresFlag: "mora_explanada"),
                     Choice("¿Qué es esa caja?", "caja"),
                     Choice("¿Puedo quedarme a dormir?", "dormir", hiddenAfter: "ancla/activada"),
-                    Choice("El ancla está lista. ¿Puedo descansar?", "descanso", requiresFlag: "ancla/activada", hiddenAfter: "noche"),
+                    Choice("El ancla está lista. ¿Puedo descansar?", "descanso", requiresFlag: "ancla/activada", hiddenAfter: NightSequence.WakeFlag),
                     Choice("¿Recuerdas a Pip?", "marca_de_mora", requiresFlag: "amanecer", hiddenAfter: "mora_explanada"),
                     Choice("Hasta luego.", ""),
                 }),
@@ -1195,7 +1202,7 @@ namespace ElBosque.EditorTools
             AddTalker(elio, "Elio", SimpleDialogue("Elio_Puerta",
                 Line("", "Pip ha ido a la plaza con flores. Si lo ves, recuérdale que vuelva antes de que oscurezca.")), runner);
             if (modeled) AnimateNpc(elio, "Elio", runner);
-            Gate(world, elio.gameObject, hiddenFrom: "noche");
+            Gate(world, elio.gameObject, hiddenFrom: "pip_desplazado");
         }
 
         /// <summary>
@@ -1237,7 +1244,7 @@ namespace ElBosque.EditorTools
                 ("prueba_cinta_preservada", "S03 cinta registrada", ""),
                 ("mora_vinculo", "S04 soporte de Mora", GuiaSoporte),
                 ("ancla/activada", "S04 lugar protegido", ""),
-                ("noche", "S05 despertar", ""),
+                (NightSequence.WakeFlag, "S05 despertar", ""),
                 (Id("cerradura_pip"), "S05 cerradura", ""),
                 ("noche_combate", "S06 combate", ""),
                 ("pip_desplazado", "S06 desaparición", ""),
@@ -1285,7 +1292,7 @@ namespace ElBosque.EditorTools
                 ("bienvenida_valdara", OnGround(new Vector3(-2f, 0f, -15f)), 8f),
                 ("llegada_plaza", new Vector3(0f, 0f, -7f), 0f),
                 ("brumo_conocido", cabin.TransformPoint(new Vector3(0f, 0f, -3.4f)), 0f),
-                ("noche", sector.TransformPoint(new Vector3(0f, 0f, -4f)), 0f),
+                (NightSequence.DoorFlag, sector.TransformPoint(new Vector3(0f, 0f, -4f)), 0f),
                 ("amanecer", cabin.TransformPoint(new Vector3(0f, 0f, -3.4f)), 0f),
                 ("brumo_mapa", new Vector3(0f, 0f, -7f), 0f),
                 (Id("molino.puerta"), MillDoor + new Vector3(-6f, 0f, 3f), 90f),

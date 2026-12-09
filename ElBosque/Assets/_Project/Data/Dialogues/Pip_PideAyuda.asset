@@ -12,4 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
   m_Name: Pip_PideAyuda
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
-  nodes: []
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: "\xA1Mi casa no me abre y pap\xE1 no contesta! \xA1Ven, por favor!"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: pip_llamada_atendida
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: puerta
+    lines:
+    - speaker: 
+      text: "\xA1Pap\xE1, abre!"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

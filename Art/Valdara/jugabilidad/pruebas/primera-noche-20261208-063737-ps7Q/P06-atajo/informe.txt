@@ -1,0 +1,27 @@
+P06 (atajo) OK
+OK    Pip no puede desaparecer antes de registrar la prueba: «Antes: registra la cinta en la caja de testigos»
+OK    Tarde preparada: cinta registrada y atajo elegido
+OK    Dormir guarda antes y empieza la noche (Night, guardado «Antes de la noche»)
+OK    La luz pasa a la noche
+OK    Pip aparece ante su puerta
+OK    Durante la noche no se puede volver a dormir: «Los golpes vienen de la puerta de Pip.»
+OK    En el porche (TER) se ofrece la cerradura: «Examinar cerradura»
+OK    Cerrar la cerradura antes de leer no avanza la noche y se puede volver a examinar
+OK    El diálogo con Pip empieza cuando la cámara ya volvió de la inspección
+OK    Tras el diálogo las raíces aíslan la casa y se guarda antes del combate («Antes del combate»)
+OK    El combate empieza en ISO con la cámara estable y sin daño durante la transición
+OK    Morir en el combate no repite la inspección ni el diálogo
+OK    Se carga el guardado «Antes del combate»
+OK    Tras cargar: noche, cerradura ya leída y combate pendiente
+OK    Tras cargar: la cinta sigue registrada en el cuaderno con su procedencia
+OK    Tras cargar: el arraigo elegido se conserva
+OK    Al desarmar las dos Cortezas empieza la desaparición
+OK    Omitir aplica el resultado: la casa es una explanada y Pip ya no está
+OK    Tras omitir se devuelve el control
+OK    Se guarda tras la desaparición («Tras la desaparición»)
+OK    Se carga la partida guardada tras el pliegue
+OK    La partida cargada sigue en la retirada hacia la plaza
+OK    Al amanecer se aplica el arraigo y el objetivo es buscar la casa
+OK    En la explanada hay una marca investigable: «Examinar marca»
+OK    Se carga el guardado del amanecer
+OK    Tras cargar el amanecer: explanada, consecuencia del arraigo y luz del amanecer

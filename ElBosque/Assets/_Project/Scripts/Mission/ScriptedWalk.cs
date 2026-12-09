@@ -1,4 +1,6 @@
+using ElBosque.Audio;
 using ElBosque.Core;
+using ElBosque.UI;
 using ElBosque.Dialogue;
 using ElBosque.Interaction;
 using ElBosque.Player;
@@ -124,6 +126,7 @@ namespace ElBosque.Mission
             if (done >= 0 && GuiaDePip && legs[done].arrivedFlag == LlegadaDePip
                 && !GameState.Reached(LlegadaDePip) && !GameState.Reached("brumo_conocido"))
                 done--;
+            if (done >= 0 && NightEscort && !GameState.HasFlag(NightSequence.DoorFlag)) done--;
             for (int i = 0; i <= done; i++)
             {
                 if (legs[i].dropAt >= 0) Drop(instant: true);
@@ -185,11 +188,24 @@ namespace ElBosque.Mission
         {
             current = leg;
             point = 0;
-            walking = legs[leg].points.Length > 0;
+            Vector3[] path = legs[leg].points;
+            if (NightEscort && path.Length > 0)
+            {
+                int checkpoint = Mathf.Clamp(Mathf.RoundToInt(GameState.GetValue(NightCheckpoint, -1)), -1, path.Length - 1);
+                if (checkpoint >= 0)
+                {
+                    feet = transform.position = path[checkpoint];
+                    point = checkpoint + 1;
+                    if (System.Array.IndexOf(legs[leg].waitAt, checkpoint) >= 0) waiting = 0f;
+                }
+            }
+            walking = point < path.Length;
             SetInteractable(!walking);
             if (!walking) Arrive();
         }
 
+        const string NightCheckpoint = "valdara/pip_paso_noche";
+        bool NightEscort => guideKey == NightSequence.HelpFlag;
         const string LlegadaDePip = "pip_en_cabana";
         bool GuiaDePip => guideKey == "pip_guia_cabana" && GameState.Reached(guideKey);
         bool Guiding => !string.IsNullOrEmpty(guideKey) && GameState.Reached(guideKey);
@@ -220,6 +236,7 @@ namespace ElBosque.Mission
                 feet = target;
                 if (point == leg.dropAt) Drop(instant: false);
                 int reached = point;
+                if (NightEscort) GameState.SetValue(NightCheckpoint, reached);
                 point++;
                 if (Guiding && leg.waitAt != null && System.Array.IndexOf(leg.waitAt, reached) >= 0)
                 {
@@ -276,9 +293,9 @@ namespace ElBosque.Mission
             }
             bool near = cat == null || Vector3.ProjectOnPlane(cat.position - feet, Vector3.up).magnitude <= guideRadius;
             if (animator != null) animator.SetTalking(!near && waiting < callSeconds);
-            if (GuiaDePip && cat != null)
+            if ((GuiaDePip || NightEscort) && cat != null)
             {
-                if (!near && !GameState.Reached("brumo_conocido") && !GatoPorDelante(cat.position)) return false;
+                if (!near && (NightEscort || !GameState.Reached("brumo_conocido")) && !GatoPorDelante(cat.position)) return false;
             }
             else if (waiting < 0.5f || (!near && waiting < guideWait)) return false;
             waiting = -1f;
@@ -293,8 +310,24 @@ namespace ElBosque.Mission
             settling = true;
             targetYaw = leg.endYaw;
             transform.position = feet;
+            if (NightEscort)
+            {
+                SetInteractable(false);
+                StartCoroutine(CallAtDoor(leg.arrivedFlag));
+                return;
+            }
             SetInteractable(true);
             if (!string.IsNullOrEmpty(leg.arrivedFlag)) GameState.SetFlag(leg.arrivedFlag);
+        }
+
+        System.Collections.IEnumerator CallAtDoor(string arrivedFlag)
+        {
+            // El último paso deja sitio a los tres golpes del clip, antes de ofrecer la cerradura.
+            GameAudio.PlayAt(SoundKeys.Knock, feet, .70f);
+            yield return new WaitForSeconds(1.55f);
+            Messages.Show("Pip: «¡Papá, abre!»");
+            GameState.SetFlag(arrivedFlag);
+            SetInteractable(true);
         }
 
         /// <summary>Gira hacia <paramref name="yaw"/>; devuelve true cuando ya mira hacia allí.</summary>

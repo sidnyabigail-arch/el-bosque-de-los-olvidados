@@ -1,0 +1,49 @@
+4.0 s · 0.0 m · (-4.96, 0.02, -24.26) · OK · La escena reconoce la llegada desde el mirador
+4.0 s · 0.0 m · (-4.96, 0.02, -24.26) · Inicio a pie · Del puente sur a la plaza de Brumo
+14.1 s · 29.0 m · (-5.01, 0.02, 2.22) · OK · Del puente sur a la plaza de Brumo a pie · 29.0 m recorridos
+15.0 s · 30.6 m · (-3.54, 0.02, 3.20) · OK · Acción visible · Ver trabajar al verdadero Brumo
+15.2 s · 30.6 m · (-3.53, 0.02, 3.20) · Brumo · La reparación aguantará. Cada golpe es para sostener una casa en la que vive alguien.
+15.6 s · 30.6 m · (-3.53, 0.02, 3.20) · Tú · Veo cómo sujeta la tabla con una mano. Dentro de la casa comunal suena ese mismo martillo.
+19.4 s · 41.2 m · (-0.29, 0.02, 13.29) · OK · Acción visible · Entrar en la casa comunal
+21.0 s · 41.2 m · (179.00, 0.02, -42.63) · OK · Entrada al vestíbulo TER seguro
+22.3 s · 44.2 m · (179.14, 0.02, -39.51) · OK · Acción visible · Escuchar la frase que repite la casa
+22.4 s · 44.2 m · (179.14, 0.02, -39.50) · Eco de Brumo · Cada golpe es para sostener una casa en la que vive alguien.
+22.6 s · 44.2 m · (179.14, 0.02, -39.50) · Eco de Brumo · Cada golpe es para sostener una casa en la que vive alguien.
+22.7 s · 44.2 m · (179.14, 0.02, -39.50) · Tú · Es la misma frase que oí en la plaza, hasta la pausa. ¿Por qué la repite sin tomar otra tabla?
+24.3 s · 46.5 m · (181.41, 0.02, -38.50) · OK · Acción visible · Examinar el surco de la puerta
+24.9 s · 46.5 m · (181.40, 0.02, -38.73) · OK · Los dos surcos se pueden leer en INS
+27.6 s · 49.4 m · (178.37, 0.02, -39.25) · OK · Acción visible · Acompañar a los refugiados hasta la salida
+30.3 s · 49.4 m · (178.36, 0.02, -39.25) · OK · Se vacía la sala antes de abrir el sótano
+31.7 s · 52.3 m · (180.98, 0.02, -37.94) · OK · Acción visible · Descender a los dos conductos
+33.4 s · 52.3 m · (196.00, 0.02, -42.38) · OK · La defensa automática espera en ISO en la sala inferior
+35.3 s · 55.5 m · (193.78, 0.02, -39.73) · OK · La zarpa abre la raíz sin falsificar la prueba 0
+36.1 s · 55.5 m · (193.78, 0.02, -39.73) · OK · El pulso separa el conducto 0
+38.2 s · 59.8 m · (198.23, 0.02, -39.78) · OK · La zarpa abre la raíz sin falsificar la prueba 1
+39.8 s · 59.8 m · (198.23, 0.02, -39.78) · OK · El pulso separa el conducto 1
+41.0 s · 62.8 m · (196.53, 0.02, -42.39) · OK · Acción visible · Volver al vestíbulo
+44.0 s · 67.4 m · (179.41, 0.02, -42.63) · OK · Acción visible · Volver a la plaza
+54.6 s · 87.0 m · (-6.12, 0.02, -3.40) · OK · Acción visible · Ofrecer Cambio al soporte oeste
+55.7 s · 87.0 m · (-6.12, 0.02, -3.40) · Red de emergencia · El soporte oeste conserva un hueco para Cambio. El cambio afecta al sector cuando todos han dejado libre el paso.
+55.9 s · 87.0 m · (-6.12, 0.02, -3.40) · Elección · Conectar el testimonio de Cambio
+56.3 s · 87.0 m · (-6.12, 0.02, -3.40) · Mora · Pude dibujar un nuevo camino. Permitamos que esta plaza también pueda cambiar.
+56.7 s · 87.0 m · (-6.12, 0.02, -3.40) · OK · El testimonio estabiliza el sector 0
+60.6 s · 100.3 m · (2.76, 0.02, 6.56) · OK · Acción visible · Ofrecer Memoria al soporte noreste
+61.6 s · 100.3 m · (2.76, 0.02, 6.56) · Red de emergencia · El soporte noreste conserva un hueco para Memoria. El cambio afecta al sector cuando todos han dejado libre el paso.
+61.8 s · 100.3 m · (2.76, 0.02, 6.56) · Elección · Conectar el testimonio de Memoria
+62.1 s · 100.3 m · (2.76, 0.02, 6.56) · Lira · Mi registro guarda los nombres de quienes están aquí. Ninguna copia puede sustituirlos.
+62.5 s · 100.3 m · (2.76, 0.02, 6.56) · OK · El testimonio estabiliza el sector 1
+65.8 s · 111.4 m · (5.86, 0.02, -4.20) · OK · Acción visible · Ofrecer Despedida al soporte sureste
+66.9 s · 111.4 m · (5.86, 0.02, -4.20) · Red de emergencia · El soporte sureste conserva un hueco para Despedida. El cambio afecta al sector cuando todos han dejado libre el paso.
+67.1 s · 111.4 m · (5.86, 0.02, -4.20) · Elección · Conectar el testimonio de Despedida
+67.4 s · 111.4 m · (5.86, 0.02, -4.20) · Brumo · Puedo guardar la figura de mi casa y abrirle la puerta a quien se marcha.
+67.8 s · 111.4 m · (5.86, 0.02, -4.20) · OK · El testimonio estabiliza el sector 2
+67.8 s · 111.4 m · (5.86, 0.02, -4.20) · OK · El circuito está listo y la transferencia espera una confirmación
+69.3 s · 115.5 m · (2.20, 0.02, -2.18) · OK · Acción visible · Comprobar la carga del pozo
+69.4 s · 115.5 m · (2.20, 0.02, -2.18) · Timo · Las tres conexiones se mantienen encendidas. Si compartimos la carga, Nara podrá separarse del pozo y el torno abrirá la bajada. Puedes regresar a la plaza antes de decidir.
+69.8 s · 115.5 m · (2.20, 0.02, -2.18) · OK · Aplazar la transferencia mantiene el acceso pendiente
+69.8 s · 115.5 m · (2.20, 0.02, -2.18) · OK · Acción visible · Comprobar la carga del pozo
+70.0 s · 115.5 m · (2.20, 0.02, -2.18) · Timo · Las tres conexiones se mantienen encendidas. Si compartimos la carga, Nara podrá separarse del pozo y el torno abrirá la bajada. Puedes regresar a la plaza antes de decidir.
+70.2 s · 115.5 m · (2.20, 0.02, -2.18) · Elección · Confirmar la transferencia a la red
+70.5 s · 115.5 m · (2.20, 0.02, -2.18) · Nara · Ya no estoy sosteniendo esto sola. Ahora podemos llegar a quien no nos dejaba cambiarlo.
+70.8 s · 115.5 m · (2.20, 0.02, -2.18) · OK · Guardar y cargar · Red y pozo estabilizados
+71.3 s · 115.5 m · (2.20, 0.02, -2.18) · OK · Pozo accesible y red persistente tras la carga

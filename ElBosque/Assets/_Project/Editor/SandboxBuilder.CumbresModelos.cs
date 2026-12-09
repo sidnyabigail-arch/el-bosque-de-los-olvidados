@@ -247,6 +247,7 @@ namespace ElBosque.EditorTools
             CuAcabadosEnElMundo(raiz,plano,instancias["Casa_De_La_Chimenea"],instancias["Invernadero_De_Laton"]);
             CuAsentarCanteria(raiz,plano);
             CumbresInteracciones(mundo,gato,instancias);
+            PrepareNaraTower(mundo);
         }
     }
 }

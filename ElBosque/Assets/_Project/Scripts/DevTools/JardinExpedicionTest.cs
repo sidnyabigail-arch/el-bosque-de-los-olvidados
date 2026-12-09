@@ -27,6 +27,7 @@ namespace ElBosque.DevTools
         const string NaraBook = "valdara.biblioteca.firma_nara";
         const string Checked = "jardin_marca_persistente";
         static string folder;
+        static bool fromCeremony;
         string originalBag;
         string[] originalEvidence;
         string originalNote;
@@ -36,9 +37,10 @@ namespace ElBosque.DevTools
         protected override string OutputFolder => folder;
         protected override string Title => "De la firma de Nara a la fuente del Jardín";
 
-        public static void Run(string output)
+        public static void Run(string output,bool useCeremonySave=false)
         {
             folder = output;
+            fromCeremony=useCeremonySave;
             Directory.CreateDirectory(output);
             Launch<JardinExpedicionTest>();
         }
@@ -52,12 +54,24 @@ namespace ElBosque.DevTools
         {
             Bind();
             if (!Check(Scene == "Valdara", "El ensayo comienza en Valdara")) yield break;
-            yield return SituarEnLaBiblioteca();
+            if (fromCeremony)
+            {
+                if (!Check(GameState.Reached("protagonista_registrado") && !GameState.Reached(GardenPassage.Started) &&
+                    Evidence.Contains("carta_nara") && !GameState.Reached(Compared),
+                    "La campaña continúa después de la ceremonia y antes de cotejar la firma de Nara")) yield break;
+            }
+            else yield return SituarEnLaBiblioteca();
             if (blocked) yield break;
             yield return Cotejar();
             if (blocked) yield break;
             yield return Pasaje(TravelOut, "JardinUltimo");
             if (blocked) yield break;
+            if (fromCeremony)
+            {
+                Check(GameState.Reached(GardenPassage.Started) && !GameState.Reached(GardenFountainLoop.Observed),
+                    "El mapa de Lira abre la primera visita sin adelantar la investigación de la fuente");
+                yield break;
+            }
             yield return ComprobarLaFuente();
             if (blocked) yield break;
             yield return Route("De la fuente al arco de regreso", P(-1.15f,-6.4f), P(-1.65f,-10.4f), P(-1.6f,-14.25f));

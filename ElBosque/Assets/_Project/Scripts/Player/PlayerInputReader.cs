@@ -67,6 +67,7 @@ namespace ElBosque.Player
         public bool InteractHeld => IsGameplay && Held(interact);
         public bool AttackPressedThisFrame => IsGameplay && Pressed(attack);
         public bool DodgePressedThisFrame => IsGameplay && Pressed(dodge);
+        public bool ResonateHeld => IsGameplay && Held(resonate);
         public bool ResonatePressedThisFrame => IsGameplay && Pressed(resonate);
         /// <summary>Abre el cuaderno en exploración y lo cierra desde el propio panel.</summary>
         public bool NotebookPressedThisFrame => (IsGameplay || Context == InputContext.Menu) && Pressed(notebook);

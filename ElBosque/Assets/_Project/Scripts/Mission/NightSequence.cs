@@ -24,6 +24,11 @@ namespace ElBosque.Mission
         public const string RetreatObjective = "Retírate por el camino hasta la plaza.";
         public const string RetreatPointName = "Retirada a la plaza";
 
+        public const string WakeFlag = "pip_urgente";
+        public const string HelpFlag = "pip_llamada_atendida";
+        public const string DoorFlag = "pip_en_puerta";
+        public const string RibbonFilm = "valdara.corto_caja_testigos";
+
         const string StepKey = "noche/paso";
 
         [SerializeField] PlayerInputReader input;
@@ -88,9 +93,13 @@ namespace ElBosque.Mission
 
         void Start()
         {
+            if (requireNightBeforeRest) RestoreValdaraNight();
             Step step = Current;
             timeOfDay.Apply(step >= Step.Dawn ? TimeOfDay.Phase.Dawn : step >= Step.Night ? TimeOfDay.Phase.Night : TimeOfDay.Phase.Evening);
-            pip.SetActive(GameState.HasFlag("pip_urgente") && step < Step.Displaced);
+            if (requireNightBeforeRest && step == Step.Night && GameState.HasFlag(WakeFlag)
+                && !GameState.HasFlag(DoorFlag) && pipWakePoint != null)
+                pip.transform.SetPositionAndRotation(pipWakePoint.position, pipWakePoint.rotation);
+            pip.SetActive(GameState.HasFlag(WakeFlag) && step < Step.Displaced);
             isolatingRoots.SetActive(step == Step.Fight);
             if (step >= Step.Displaced) pipSector.Apply(true);
             if (step == Step.Displaced) Notebook.SetObjective(RetreatObjective);
@@ -99,6 +108,26 @@ namespace ElBosque.Mission
             encounter.Completed += OnEncounterCompleted;
             // Cargar justo después de leer la cerradura: el diálogo aún no ha ocurrido.
             dialoguePending = step == Step.LockSeen;
+        }
+
+        void RestoreValdaraNight()
+        {
+            if (Current == Step.Evening && GameState.HasFlag("prueba_cinta_preservada")
+                && (GameState.Reached(RibbonFilm) || AnchorNetwork.HasChoice))
+                BeginNightForChoice();
+
+            // Una elección ya confirmada acredita la entrega. Volver a la cabaña no repite el corto en esos guardados.
+            if (AnchorNetwork.HasChoice && GameState.HasFlag("prueba_cinta_preservada")) GameState.TryConsume(RibbonFilm);
+
+            // Antes del recorrido con farol se podía guardar después de abrir la cerradura.
+            if (Current >= Step.LockSeen && Current < Step.Displaced)
+            {
+                GameState.SetFlag(WakeFlag);
+                GameState.SetFlag(HelpFlag);
+                GameState.SetFlag(DoorFlag);
+            }
+            else if (Current == Step.Night && sleepCutscene != null && sleepCutscene.HasPlayed)
+                GameState.SetFlag(WakeFlag);
         }
 
         // ---------- descanso ----------
@@ -110,9 +139,11 @@ namespace ElBosque.Mission
             {
                 case Step.Evening:
                     if (requireNightBeforeRest && !GameState.HasFlag(nightFlag))
-                        return "Todavía es de día. Registra la cinta para que caiga la tarde antes de elegir y descansar.";
+                        return "Vuelve a la cabaña. Brumo quiere terminar el registro de la cinta.";
                     goto case Step.Night;
                 case Step.Night:
+                    if (GameState.HasFlag(WakeFlag))
+                        return requireNightBeforeRest ? "Pip te espera. Acompáñalo hasta su puerta." : "Los golpes vienen de la puerta de Pip.";
                     if (!GameState.HasFlag(requiredFlag)) return "Antes: registra la cinta en la caja de testigos";
                     if (!AnchorNetwork.HasChoice) return "Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.";
                     return null;
@@ -134,8 +165,9 @@ namespace ElBosque.Mission
         void BeginNight()
         {
             // Guardado previo (§12.2): cargar aquí vuelve a la tarde con todo preparado.
-            saves.RequestSave("Antes de la noche");
-            if (sleepCutscene != null && !sleepCutscene.HasPlayed)
+            bool playsWake = sleepCutscene != null && !sleepCutscene.HasPlayed;
+            saves.RequestSave("Antes de la noche", playsWake && requireNightBeforeRest ? string.Empty : null);
+            if (playsWake)
             {
                 sleepRequested = true;
                 sleepCutscene.Play();
@@ -169,15 +201,26 @@ namespace ElBosque.Mission
         public void FinishWake()
         {
             sleepRequested = false;
+            if (requireNightBeforeRest && (Current != Step.Night || GameState.HasFlag(WakeFlag))) return;
             player.Teleport(wakePoint.position, wakePoint.rotation);
             if (pip != null)
             {
                 if (pipWakePoint != null) pip.transform.SetPositionAndRotation(pipWakePoint.position, pipWakePoint.rotation);
                 pip.SetActive(true);
             }
-            GameState.SetFlag("pip_urgente");
-            Notebook.SetObjective("Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.");
-            Messages.Show("Unos golpes te despiertan…");
+            GameState.SetFlag(WakeFlag);
+            Notebook.SetObjective(requireNightBeforeRest
+                ? "Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda."
+                : "Sigue los golpes hasta la puerta de Pip.");
+            if (requireNightBeforeRest && sleepCutscene && sleepCutscene.IsPlaying)
+                StartCoroutine(ConfirmRestAfterFilm());
+            else Messages.Show("Unos golpes te despiertan…");
+        }
+
+        System.Collections.IEnumerator ConfirmRestAfterFilm()
+        {
+            while (sleepCutscene && sleepCutscene.IsPlaying) yield return null;
+            if (saves.LastLabel == "Antes de la noche") Messages.Show("Partida guardada antes de la noche.");
         }
 
         public void LightDawn() => timeOfDay.TransitionTo(TimeOfDay.Phase.Dawn);
@@ -200,7 +243,7 @@ namespace ElBosque.Mission
 
         void OnLockRead()
         {
-            if (Current != Step.Night) return;
+            if (Current != Step.Night || (requireNightBeforeRest && !GameState.HasFlag(DoorFlag))) return;
             SetStep(Step.LockSeen);
             dialoguePending = true;
         }

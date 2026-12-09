@@ -1,0 +1,19 @@
+Recorridos reales con CharacterController desde 1,15 m hacia el interior de los seis antiguos bordes. Avance solicitado 3,375 m por recorrido. Ejecutados 18/18; caídas 0.
+(-5.80, 0.90, 18.90) giro -12 | 1.39 m | cota mínima 0.908 | sostenido
+(-5.80, 0.90, 18.90) giro 0 | 0.97 m | cota mínima 0.908 | sostenido
+(-5.80, 0.90, 18.90) giro 12 | 0.92 m | cota mínima 0.908 | sostenido
+(-5.00, 0.90, 18.90) giro -12 | 0.61 m | cota mínima 0.908 | sostenido
+(-5.00, 0.90, 18.90) giro 0 | 0.42 m | cota mínima 0.908 | sostenido
+(-5.00, 0.90, 18.90) giro 12 | 0.24 m | cota mínima 0.908 | sostenido
+(-8.40, 0.90, 19.90) giro -12 | 0.20 m | cota mínima 0.908 | sostenido
+(-8.40, 0.90, 19.90) giro 0 | 0.52 m | cota mínima 0.908 | sostenido
+(-8.40, 0.90, 19.90) giro 12 | 0.84 m | cota mínima 0.908 | sostenido
+(-9.60, 0.90, 20.70) giro -12 | 0.22 m | cota mínima 0.908 | sostenido
+(-9.60, 0.90, 20.70) giro 0 | 0.55 m | cota mínima 0.908 | sostenido
+(-9.60, 0.90, 20.70) giro 12 | 1.28 m | cota mínima 0.908 | sostenido
+(-10.20, 0.90, 21.30) giro -12 | 0.32 m | cota mínima 0.908 | sostenido
+(-10.20, 0.90, 21.30) giro 0 | 0.44 m | cota mínima 0.908 | sostenido
+(-10.20, 0.90, 21.30) giro 12 | 0.99 m | cota mínima 0.908 | sostenido
+(-10.80, 0.90, 22.10) giro -12 | 0.28 m | cota mínima 0.908 | sostenido
+(-10.80, 0.90, 22.10) giro 0 | 0.59 m | cota mínima 0.908 | sostenido
+(-10.80, 0.90, 22.10) giro 12 | 1.08 m | cota mínima 0.908 | sostenido

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c24778c05e16bbcac44a04ae08abbe, type: 3}
+  m_Name: PipElioRescatados
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.EvidenceDefinition
+  id: subbosque_pip_elio_rescatados
+  title: Pip y Elio en el refugio
+  description: "La cinta de la primera noche los vincula a Valdara. Las entregas
+    fechadas y el relato de ambos prueban que vivieron all\xED despu\xE9s de desaparecer."
+  provenance: 2
+  illustration: {fileID: 0}

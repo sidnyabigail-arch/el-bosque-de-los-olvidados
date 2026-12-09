@@ -1,0 +1,35 @@
+La defensa de los vivos OK
+OK    La escena reconoce la llegada desde el mirador
+OK    Las cuatro visitas preceden a la crisis
+OK    Del cruce a la cartógrafa a pie · 20.8 m recorridos
+OK    Acción visible · Despedirme de Mora
+OK    El cuaderno registra la despedida de Mora
+OK    A la carpintería por el borde sur del pozo a pie · 25.8 m recorridos
+OK    Acción visible · Despedirme de Brumo
+OK    El cuaderno registra la despedida de Brumo
+OK    De la carpintería a la biblioteca a pie · 60.0 m recorridos
+OK    Acción visible · Entrar en la biblioteca
+OK    Acción visible · Despedirme de Lira
+OK    El cuaderno registra la despedida de Lira
+OK    Acción visible · Salir a Valdara
+OK    Del archivo al taller de Timo a pie · 83.5 m recorridos
+OK    Acción visible · Despedirme de Timo
+OK    El cuaderno registra la despedida de Timo
+OK    La firma está ya en el registro antes de que falle la memoria
+OK    Del taller a la alarma de la plaza a pie · 24.4 m recorridos
+OK    Acción visible · Escuchar el aviso del detector
+OK    Guardar y cargar · Las raíces de día y el aviso del detector
+OK    La carga conserva el aviso sin resolver el nombre
+OK    Acción visible · Ayudar a la maestra a recordar el nombre
+OK    La vecina invita a consultar la página, sin avanzar por hablar dos veces
+OK    Se lee la firma de Ciro en el cuaderno con el mando
+OK    Acción visible · Ayudar a la maestra a recordar el nombre
+OK    El mapa explica su error y permite volver a cotejar
+OK    Acción visible · Ayudar a la maestra a recordar el nombre
+OK    La firma recupera el nombre del aprendiz
+OK    A la salida del sur a pie · 23.5 m recorridos
+OK    Acción visible · Mirar el camino con Nara
+OK    Nara deja el camino abierto y no teletransporta a la plaza
+OK    Caminar por voluntad propia hasta la plaza a pie · 18.1 m recorridos
+OK    Acción visible · Reunirme con Timo en la plaza
+OK    La preparación se habilita al llegar a pie

@@ -1,0 +1,4 @@
+Pantano · del taller a la voz de Eira OK
+OK    El Pantano abierto directamente usa el archivo local
+OK    Una visita directa no entra en campaña por el refugio
+OK    La visita directa conserva las inspecciones de la muestra

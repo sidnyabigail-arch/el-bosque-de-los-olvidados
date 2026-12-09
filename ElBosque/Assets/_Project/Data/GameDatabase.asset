@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GameDatabase
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Core.GameDatabase
   evidence:
+  - {fileID: 11400000, guid: a530e0e6d2394718824e8c579d93ee83, type: 2}
   - {fileID: 11400000, guid: 2e6b0bd7dd2fa0dd6bab8f5929392ebd, type: 2}
   - {fileID: 11400000, guid: ac86e551188e8c76588e637e585cdc94, type: 2}
   - {fileID: 11400000, guid: f75f91a2c474a6c8285104489b8abc03, type: 2}
@@ -29,3 +30,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 16446f26560047caf82f6c0dfb0c45af, type: 2}
   - {fileID: 11400000, guid: 00d6a472edee08b4485bc94b824e4a4e, type: 2}
   - {fileID: 11400000, guid: 2487185a0fd2084068ef39a72715def5, type: 2}
+  - {fileID: 11400000, guid: 79f31329d385e2eea85df04a4a94c328, type: 2}
+  - {fileID: 11400000, guid: 1e9beef74f042c805b441405dc805c80, type: 2}
+  - {fileID: 11400000, guid: c11927c9e6e70095180f7b8e236bab2c, type: 2}
+  - {fileID: 11400000, guid: ec676aadc57a497f8bcf5cd5856172d5, type: 2}
+  - {fileID: 11400000, guid: 4009f3231a95125f4854fd70352c4559, type: 2}
+  - {fileID: 11400000, guid: b7e2f3af9eff1de6f942bcb429234b74, type: 2}
+  - {fileID: 11400000, guid: 4ec81fe63452deea1a268791c96718ce, type: 2}
+  - {fileID: 11400000, guid: 20b86f3f004309c17a23fb0780aee2d9, type: 2}
+  - {fileID: 11400000, guid: da2ebe65150d054ea8e48be4ac33c084, type: 2}
+  - {fileID: 11400000, guid: 57498176450f348ec9fdbd28dd73bb1a, type: 2}
+  - {fileID: 11400000, guid: 126c8938631bdb1619dee56f25aff52c, type: 2}
+  - {fileID: 11400000, guid: 44ce0e5355c8de55f99b0f7795981cd7, type: 2}

@@ -160,6 +160,7 @@ namespace ElBosque.UI
             yield return new WaitForEndOfFrame();
             if (senderoPreparado != null)
             {
+                database.RecordTravelKeepsakes();
                 senderoPreparado.allowSceneActivation = true;
                 yield return senderoPreparado;
                 yield break;

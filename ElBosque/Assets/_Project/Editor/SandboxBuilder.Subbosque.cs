@@ -86,6 +86,7 @@ namespace ElBosque.EditorTools
                 SubImplantarPlano(world);
             }
             SubAgruparObras(world);
+            if (finishedArt) PrepareArchiveJourney(world, false);
             foreach(var light in Object.FindObjectsByType<Light>())light.GetUniversalAdditionalLightData();
             if (finishedArt)
             {

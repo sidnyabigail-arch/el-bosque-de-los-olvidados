@@ -1,0 +1,41 @@
+El invernadero OK
+OK    El ensayo se inicia en JardinUltimo
+OK    Regreso al invernadero desde el conducto investigado
+OK    Del arco sur al ramal oeste a pie · 7.6 m recorridos
+OK    Rodear la fuente hacia el invernadero a pie · 8.8 m recorridos
+OK    Acción visible · Entrar en el invernadero
+OK    Cruce de umbral · jardin.invernadero.entrada
+OK    La reja y el registro empiezan cerrados
+OK    Acción visible · Orientar el espejo del rosetón
+OK    El primer espejo conserva su posición discreta
+OK    Acción visible · Volver al Jardín
+OK    Cruce de umbral · jardin.invernadero.salida
+OK    Guardar y cargar · Fuera del invernadero con un espejo dirigido
+OK    El ajuste permanece al salir y cargar
+OK    Acción visible · Entrar en el invernadero
+OK    Cruce de umbral · jardin.invernadero.entrada
+OK    Acción visible · Orientar el espejo del cilindro
+OK    Desviar un haz a la otra pared deja el cilindro apagado
+OK    Acción visible · Orientar el espejo del cilindro
+OK    Acción visible · Girar el selector (primavera)
+OK    Acertar por tanteo conserva la lectura del desgaste
+OK    Acción visible · Examinar el tope pulido
+OK    La inscripción se puede leer en INS · jardin.invernadero.desgaste
+OK    Lectura persistente · jardin.invernadero.desgaste
+OK    Los haces y el desgaste dan acceso al registro, la reja sigue cerrada
+OK    Acción visible · Examinar el cilindro de la Guardiana
+OK    La inscripción se puede leer en INS · jardin.invernadero.conversacion
+OK    Lectura persistente · jardin.invernadero.conversacion
+OK    Al leer la conversación se abre el paso al altar
+OK    Acción visible · Examinar el sello del altar
+OK    La inscripción se puede leer en INS · jardin.invernadero.altar
+OK    Lectura persistente · jardin.invernadero.altar
+OK    Guardar y cargar · El sello del altar
+OK    La recarga devuelve al altar dentro de la sala abierta
+OK    Acción visible · Examinar el cilindro de la Guardiana
+OK    La inscripción se puede leer en INS · jardin.invernadero.conversacion
+OK    Lectura persistente · jardin.invernadero.conversacion
+OK    Releer conserva una sola prueba con procedencia
+OK    Acción visible · Volver al Jardín
+OK    Cruce de umbral · jardin.invernadero.salida
+OK    Salida libre con el testimonio sin alterar la visita a Lira

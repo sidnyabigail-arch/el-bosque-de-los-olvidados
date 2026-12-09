@@ -28,6 +28,9 @@ namespace ElBosque.Mission
             Alternative = alternative;
         }
 
+        public static ValdaraGuide Flooded(FloodedVillage lake) =>
+            new ValdaraGuide(lake.Goal(), lake.GuideTarget());
+
         public static ValdaraGuide Protection()
         {
             if (AnchorNetwork.HasChoice)
@@ -36,6 +39,11 @@ namespace ElBosque.Mission
                 return new ValdaraGuide("Recoge el fragmento que quedó junto al mojón para encajarlo en el soporte.", "valdara.fragmento_corteza");
             return new ValdaraGuide("Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.", SoporteDeLaPlaza.Id);
         }
+
+        public static ValdaraGuide RegionalObjective() => new ValdaraGuide(Notebook.Objective);
+
+        public static ValdaraGuide Swamp() => SwampInvestigation.Has(SwampInvestigation.Started)
+            ? new ValdaraGuide(SwampInvestigation.LocalQuestion) : default;
 
         public static ValdaraGuide Garden() => GameState.HasFlag(GardenPassage.Started)
             ? new ValdaraGuide(GardenFountainLoop.GuideText, GardenFawnInvestigation.Available ? GardenFawnInvestigation.GuideTarget :
@@ -117,6 +125,9 @@ namespace ElBosque.Mission
 
         public static ValdaraGuide Current(bool combat = false, bool atPipDoor = false, bool inLibrary = false, Vector3? position = null)
         {
+            if (VillageCrisis.TryGuide(out string crisis,out string point)) return new ValdaraGuide(crisis,point);
+            if (SwampInvestigation.TryVillageGuide(inLibrary, out string expedition, out string stop))
+                return new ValdaraGuide(expedition, stop);
             if (CeremonyStation.TryGuide(inLibrary, out string text, out string destination))
             {
                 if (GameState.HasFlag(CeremonyStation.Registered))
@@ -241,7 +252,7 @@ namespace ElBosque.Mission
             if (GameState.HasFlag("amanecer"))
             {
                 if (!GameState.Reached("valdara.marca_explanada"))
-                    return new ValdaraGuide("Vuelve al solar de Pip, al este de la plaza. Busca un rastro de la casa.", "valdara.marca_explanada");
+                    return new ValdaraGuide("Encuentra una prueba de dónde está la casa\nVuelve al solar de Pip, al este de la plaza.", "valdara.marca_explanada");
                 if (!GameState.HasFlag("mora_explanada"))
                     return new ValdaraGuide("Habla con Mora en la plaza sobre la marca.", "Mora");
                 if (position is Vector3 tablero && EnTableroB(tablero))
@@ -260,13 +271,15 @@ namespace ElBosque.Mission
             }
             // Desde v2.2 la cinta hace caer la tarde antes de elegir. La elección tiene prioridad sobre
             // el aviso de la cerradura, para que el jugador entienda qué debe proteger antes de dormir.
+            if (GameState.HasFlag("prueba_cinta_preservada") && !GameState.HasFlag("noche") && !AnchorNetwork.HasChoice)
+                return new ValdaraGuide("Vuelve a la cabaña. Brumo quiere terminar el registro de la cinta.", "valdara.caja_testigos.cinta");
             if (GameState.HasFlag("prueba_cinta_preservada") && !AnchorNetwork.HasChoice)
                 return Protection();
-            if (AnchorNetwork.HasChoice && !GameState.HasFlag("noche"))
+            if (AnchorNetwork.HasChoice && !GameState.HasFlag(NightSequence.WakeFlag))
                 return new ValdaraGuide("Descansa en la cabaña de Brumo.", "valdara.cama");
-            if (GameState.HasFlag("noche") && !GameState.HasFlag("pip_llamada_atendida"))
+            if (GameState.HasFlag(NightSequence.WakeFlag) && !GameState.HasFlag(NightSequence.HelpFlag))
                 return new ValdaraGuide("Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.", "Pip");
-            if (GameState.HasFlag("noche") && !GameState.Reached("pip_en_puerta"))
+            if (GameState.HasFlag(NightSequence.WakeFlag) && !GameState.Reached(NightSequence.DoorFlag))
                 return new ValdaraGuide("Sigue a Pip hacia el este. Su farol te marca el camino.", "Pip");
             if (GameState.HasFlag("noche") && GameState.Reached("valdara.cerradura_pip"))
                 return new ValdaraGuide("Advierte a Pip de lo que has visto.", "Pip");

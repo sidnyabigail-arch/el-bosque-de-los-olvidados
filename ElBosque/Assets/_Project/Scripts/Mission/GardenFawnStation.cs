@@ -26,9 +26,9 @@ namespace ElBosque.Mission
                         return Has(Recorded) ? "Reproducir y comparar la espera" : "Grabar una vuelta en el cilindro";
                     default:
                         if (!Has(Watched)) return "Observar una espera completa";
-                        if (!Has(Asked)) return "Preguntar por el color de mi bufanda";
-                        if (Has(TookStone) && !Has(Placed)) return "Dejar el guijarro en la concha";
-                        return Has(Placed) && !Has(Ignored) ? "Observar con el guijarro presente" : "Volver a observar la espera";
+                        if (Has(TookStone) && !Has(Ignored))
+                            return Has(Placed) ? "Observar con el guijarro presente" : "Dejar el guijarro en la concha";
+                        return !Has(Asked) ? "Preguntar por el color de mi bufanda" : "Volver a observar la espera";
                 }
             }
         }
@@ -64,13 +64,12 @@ namespace ElBosque.Mission
                     break;
                 case Kind.Rim:
                     if (!Has(Watched)) encounter.Begin(Action.Observe);
-                    else if (!Has(Asked)) encounter.Begin(Action.Ask);
                     else if (Has(TookStone) && !Has(Ignored))
                     {
                         GameState.SetFlag(Placed);
                         encounter.Begin(Action.WithStone);
                     }
-                    else encounter.Begin(Action.Observe);
+                    else encounter.Begin(Has(Asked) ? Action.Observe : Action.Ask);
                     break;
             }
             encounter.RefreshGuide();

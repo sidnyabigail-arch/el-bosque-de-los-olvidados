@@ -60,6 +60,7 @@ namespace ElBosque.EditorTools
             BuildPantanoMeasured(world);
             world.localScale = Vector3.one * PantanoMetersPerUnit;
             BuildPantanoReviewCamera(world);
+            PrepareSwampJourney(world,false);
 
             if (pantanoMissing.Count > 0)
                 throw new System.InvalidOperationException("Faltan mallas del Pantano: " + string.Join(", ", pantanoMissing));

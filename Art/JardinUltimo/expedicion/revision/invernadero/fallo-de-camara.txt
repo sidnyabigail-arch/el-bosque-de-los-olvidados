@@ -1,0 +1,6 @@
+El invernadero OK
+OK    Disponible el estado de transición para simular que la cámara no termina
+OK    El umbral retiene al gato durante el fundido
+OK    Una cámara que no termina su transición devuelve el mando tras la espera acotada
+OK    La llegada exterior recupera la cámara ISO y el control de exploración
+OK    El stick desplaza al gato desde la llegada recuperada

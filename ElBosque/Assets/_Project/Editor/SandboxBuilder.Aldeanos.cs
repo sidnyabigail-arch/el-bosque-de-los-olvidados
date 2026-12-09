@@ -51,9 +51,11 @@ namespace ElBosque.EditorTools
             SetRef(mora.GetComponent<VillageRoutine>(), "nightWindow", NightWindow(mora, new Vector3(9.65f, 0f, 2.05f), "Ventana de la casa comunal"));
             Transform elio = world.Find("Elio (tarde)");
             if (elio.GetComponent<NpcAnimator>() != null)
+            {
                 Routine(elio, VillageRoutine.Resident.Elio, 1, 200f, 200f, player,
                     elio.position + new Vector3(-1.15f, 0f, .1f), elio.position);
                 SetRef(elio.GetComponent<VillageRoutine>(), "nightWindow", NightWindow(elio, elio.position, "Ventana de la casa de Elio"));
+            }
 
             Talker[] villagers = world.GetComponentsInChildren<Talker>(true)
                 .Where(t => t.Conversation != null && t.Conversation.name != "Mora_Patio").ToArray();
@@ -68,7 +70,8 @@ namespace ElBosque.EditorTools
 
         static Light NightWindow(Transform actor, Vector3 at, string name)
         {
-            var light = new GameObject(name).AddComponent<Light>();
+            var existing = actor.parent.Find(name);
+            var light = existing ? existing.GetComponent<Light>() : new GameObject(name).AddComponent<Light>();
             light.transform.SetParent(actor.parent, true);
             light.transform.position = OnGround(at) + Vector3.up * 1.25f;
             light.type = LightType.Point;

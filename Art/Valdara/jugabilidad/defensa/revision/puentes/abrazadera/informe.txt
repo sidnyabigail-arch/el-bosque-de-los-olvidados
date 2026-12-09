@@ -1,0 +1,11 @@
+La defensa de los vivos OK
+OK    La escena reconoce la llegada desde el mirador
+OK    Acción visible · Repartir la primera lámpara
+OK    El farol del primer reparto tiene el fleje visiblemente torcido
+OK    Acción visible · Enderezar la abrazadera torcida del farol
+OK    El gato endereza la abrazadera sin gastar objetos y la mecha queda firme
+OK    Guardar y cargar · Farol reparado antes de cambiar su destino
+OK    La abrazadera permanece firme tras guardar y cargar
+OK    Acción visible · Repartir la primera lámpara
+OK    Acción visible · Elegir una mejora para los accesos
+OK    El reparto y la mejora se modifican antes de dar la señal

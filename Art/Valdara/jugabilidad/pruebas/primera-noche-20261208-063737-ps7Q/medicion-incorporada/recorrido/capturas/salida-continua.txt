@@ -1,0 +1,5 @@
+Ventana estéreo con frecuencia 48000 inicio -1.866667 s respecto a la llegada de Pip
+Golpe 1: pico 0.77 s, estéreo 0.28906; ambiente 0.02820, +20.2 dB
+Golpe 2: pico 0.97 s, estéreo 0.27875; ambiente 0.02820, +19.9 dB
+Golpe 3: pico 1.18 s, estéreo 0.24091; ambiente 0.02820, +18.6 dB
+Desde la llegada, subtítulo 1.557333 s; cerradura 1.557333 s.

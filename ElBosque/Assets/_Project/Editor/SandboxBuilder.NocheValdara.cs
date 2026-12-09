@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ElBosque.Core;
+using ElBosque.Interaction;
 using ElBosque.Dialogue;
 using ElBosque.Mission;
 using ElBosque.Player;
@@ -31,6 +33,71 @@ namespace ElBosque.EditorTools
             return "Primera noche montada en Valdara. Guarda la escena.";
         }
 
+        [MenuItem("El Bosque/Valdara/Aplicar acceso por la primera noche")]
+        public static void ApplyValdaraFirstNightFlow()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.path != ValdaraPath)
+                throw new InvalidOperationException("Abre Valdara en edición para actualizar la primera noche.");
+            Transform world = scene.GetRootGameObjects().Single(root => root.name == "Mundo").transform;
+            var night = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<NightSequence>(true)).Single();
+            ConfigureValdaraFirstNightFlow(world, night);
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        static void ConfigureValdaraFirstNightFlow(Transform world, NightSequence night)
+        {
+            var cuts = world.GetComponentsInChildren<Cutscene>(true);
+            var box = cuts.Single(cut => cut.PersistentId == NightSequence.RibbonFilm);
+            var sleep = cuts.Single(cut => cut.PersistentId == "valdara.corto_tres_golpes");
+            var lockPoint = world.GetComponentsInChildren<InspectionPoint>(true).Single(point => point.PersistentId == "valdara.cerradura_pip");
+            bool hasNightEvent = box.Steps.Any(step => step.kind == CutsceneStepKind.Event
+                && Enumerable.Range(0, step.action.GetPersistentEventCount()).Any(i => step.action.GetPersistentTarget(i) == night
+                    && step.action.GetPersistentMethodName(i) == nameof(night.BeginNightForChoice)));
+            if (!hasNightEvent)
+            {
+                var script = new CutsceneScript();
+                NightEvent(script, 0f, "La tarde cae sobre Valdara", night.BeginNightForChoice);
+                box.Steps.Insert(0, script.Steps[0]);
+                EditorUtility.SetDirty(box);
+            }
+            Set(box, "unless", keys =>
+            {
+                for (int i = keys.arraySize - 1; i >= 0; --i)
+                    if (keys.GetArrayElementAtIndex(i).stringValue == "noche") keys.DeleteArrayElementAtIndex(i);
+            });
+            var finalShot = sleep.Steps.Single(step => step.kind == CutsceneStepKind.Shot && step.start > 3f);
+            FrameWakeShot(finalShot, world.Find("Cabaña de Brumo/Cama"));
+            EditorUtility.SetDirty(sleep);
+            Set(sleep, "returnInsideRoom", field => field.boolValue = true);
+            SetFloat(sleep, "blackoutStart", 1.24f);
+            SetFloat(sleep, "blackoutEnd", 4.14f);
+            Set(night, "requireNightBeforeRest", property => property.boolValue = true);
+            SetString(lockPoint, "requiredFlag", NightSequence.DoorFlag);
+            SetString(world.Find("Fase: Elio (tarde)").GetComponent<FlagGate>(), "hiddenFrom", "pip_desplazado");
+            ConfigurePipNightEscort(world.Find("Cabaña de Brumo"), world.Find("Sector de Pip"), night);
+            var brumo = world.Find("Brumo").GetComponent<Talker>().Conversation;
+            foreach (var choice in brumo.Nodes.SelectMany(node => node.choices).Where(choice => choice.target == "descanso"))
+                choice.hiddenAfter = NightSequence.WakeFlag;
+            EditorUtility.SetDirty(brumo);
+            AssetDatabase.SaveAssetIfDirty(brumo);
+
+            void ReplaceMilestone(SerializedProperty entries, string field, string key)
+            {
+                for (int i = 0; i < entries.arraySize; ++i)
+                {
+                    var flag = entries.GetArrayElementAtIndex(i).FindPropertyRelative(field);
+                    if (flag.stringValue == "noche") flag.stringValue = key;
+                }
+            }
+            Set(night.GetComponent<RouteProgress>(), "steps", p => ReplaceMilestone(p, "key", NightSequence.WakeFlag));
+            Set(night.GetComponent<SaveSystem>(), "fallbacks", p => ReplaceMilestone(p, "flag", NightSequence.DoorFlag));
+        }
+
+        static DialogueAsset PipHelpDialogue() => Dialogue("Pip_PideAyuda",
+            Node("inicio", setFlag: NightSequence.HelpFlag, lines: new[] { Line("", "¡Mi casa no me abre y papá no contesta! ¡Ven, por favor!") }),
+            Node("puerta", lines: new[] { Line("", "¡Papá, abre!") }));
+
         static void ConfigurePipNightEscort(Transform cabin, Transform sector, NightSequence night)
         {
             if (cabin == null || sector == null || night == null) return;
@@ -48,7 +115,7 @@ namespace ElBosque.EditorTools
             SetRef(walk, "input", input);
             SetRef(walk, "runner", runner);
             SetRef(walk, "animator", pip.GetComponent<NpcAnimator>());
-            SetString(walk, "guideKey", "pip_urgente");
+            SetString(walk, "guideKey", NightSequence.HelpFlag);
             SetFloat(walk, "guideRadius", 3.5f);
             SetFloat(walk, "guideWait", 14f);
             SetFloat(walk, "callSeconds", 1.2f);
@@ -58,12 +125,13 @@ namespace ElBosque.EditorTools
                 SerializedProperty leg = legs.GetArrayElementAtIndex(0);
                 SerializedProperty when = leg.FindPropertyRelative("when");
                 when.arraySize = 1;
-                when.GetArrayElementAtIndex(0).stringValue = "pip_llamada_atendida";
+                when.GetArrayElementAtIndex(0).stringValue = NightSequence.HelpFlag;
                 leg.FindPropertyRelative("waitForControl").boolValue = true;
+                leg.FindPropertyRelative("dropAt").intValue = -1;
                 leg.FindPropertyRelative("speed").floatValue = 1.8f;
                 leg.FindPropertyRelative("endYaw").floatValue = 180f;
-                leg.FindPropertyRelative("arrivedFlag").stringValue = "pip_en_puerta";
-                int[] stops = { 1, 3, 5, 7 };
+                leg.FindPropertyRelative("arrivedFlag").stringValue = NightSequence.DoorFlag;
+                int[] stops = { 1, 3, 5, 7, 9 };
                 SerializedProperty waitAt = leg.FindPropertyRelative("waitAt");
                 waitAt.arraySize = stops.Length;
                 for (int i = 0; i < stops.Length; i++) waitAt.GetArrayElementAtIndex(i).intValue = stops[i];
@@ -72,17 +140,61 @@ namespace ElBosque.EditorTools
                     pipWake.position,
                     new Vector3(-25f, 0f, 1.3f), new Vector3(-22.5f, 0f, 2.4f), new Vector3(-17.5f, 0f, 3f),
                     new Vector3(-13.5f, 0f, 2.4f), new Vector3(-9.6f, 0f, .6f), new Vector3(-6f, 0f, -.9f),
-                    new Vector3(4f, 0f, -2.5f), sector.TransformPoint(new Vector3(0f, 0f, -2.55f))
+                    new Vector3(4f, 0f, -2.5f), new Vector3(14f, 0f, -2.2f), new Vector3(23f, 0f, -3.4f),
+                    new Vector3(27f, 0f, -1.6f), sector.TransformPoint(new Vector3(-.9f, 0f, -2.25f))
                 };
                 SerializedProperty points = leg.FindPropertyRelative("points");
                 points.arraySize = route.Length;
                 for (int i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector3Value = route[i];
             });
             Talker talker = pip.GetComponent<Talker>();
-            if (talker != null)
-                SetRef(talker, "dialogue", Dialogue("Pip_PideAyuda", Node("inicio", setFlag: "pip_llamada_atendida",
-                    lines: new[] { Line("", "¡Mi casa no me abre y papá no contesta! ¡Ven, por favor!"), Line("", "¡Papá, abre!") })));
+            var request = PipHelpDialogue();
+            SetRef(talker, "dialogue", request);
+            SetString(talker, "branchFlag", NightSequence.DoorFlag);
+            SetString(talker, "branchNode", "puerta");
+            Set(talker, "branchWhenReached", p => p.boolValue = true);
+            SetString(talker, "reminder", "Ven, te enseño dónde oí los golpes.");
+            AssetDatabase.SaveAssetIfDirty(request);
+            InstallHandLantern(pip);
             EditorUtility.SetDirty(pip.gameObject);
+        }
+
+        static void InstallHandLantern(Transform pip)
+        {
+            Transform hand = pip.GetComponentsInChildren<Transform>(true).First(bone => bone.name == "RightHand");
+            var lamp = hand.Find("Farol de mano");
+            if (lamp && lamp.Find("Farol_Colgante")) return;
+            if (!lamp)
+            {
+                lamp = new GameObject("Farol de mano").transform;
+                lamp.SetPositionAndRotation(hand.position, pip.rotation);
+                lamp.SetParent(hand, true);
+            }
+            else
+            {
+                foreach (string oldPart in new[] { "Asa", "Tapa", "Cristal", "Base" }) Remove(lamp, oldPart);
+            }
+            const float size = .39f;
+            var model = SKit("Farol_Colgante", lamp, Vector3.zero, scale: size);
+            if (!model.GetComponent<MeshFilter>()) throw new InvalidOperationException("Falta el farol colgante del kit.");
+            var glass = Group("Cristal", lamp);
+            glass.localPosition = Vector3.down * (.525f * size);
+            var glow = glass.gameObject.AddComponent<Light>();
+            glow.type = LightType.Point;
+            glow.color = new Color(1f, .73f, .39f);
+            glow.range = 2.8f;
+            glow.intensity = 1.4f;
+            glow.shadows = LightShadows.None;
+        }
+
+        // Al fondo de la cama, lejos de la mesa, caben tanto el colchón como el apoyo de los pies en el suelo.
+        static void FrameWakeShot(CutsceneStep shot, Transform bed)
+        {
+            shot.from = bed.TransformPoint(new Vector3(.14f, 1.13f, 1.28f));
+            shot.lookAt = bed.TransformPoint(new Vector3(.28f, .56f, -.04f));
+            shot.fieldOfView = 59f;
+            shot.moves = false;
+            shot.seconds = 0;
         }
 
         static void BuildNightCutscenes(Transform world, DialogueRunner runner, Transform player, NightSequence night)
@@ -123,15 +235,15 @@ namespace ElBosque.EditorTools
             NightEvent(s, 1.05f, "La tarde se convierte en noche", night.NightFalls);
             var wakeShot = s.Shot(3.22f, "El tercer golpe lo incorpora", CutsceneFrame.World,
                 bed.TransformPoint(new Vector3(1.70f, .99f, -.39f)), bed.TransformPoint(new Vector3(.15f, .65f, -.02f)), 53f);
-            CutsceneScript.Slide(wakeShot, 1.75f, bed.TransformPoint(new Vector3(2.02f, 1.14f, -.47f)),
-                wakePoint.position + Vector3.up * .53f, 56f);
+            FrameWakeShot(wakeShot, bed);
             s.Line(2.44f, null, "", "Toc… toc… ¡toc!", 1.35f);
             NightEvent(s, 4.97f, "De pie frente a la puerta", night.FinishWake);
             s.Return(5f, .67f);
 
             var sleepCut = AddCutscene(group, "Tres golpes", "valdara.corto_tres_golpes", s, runner, player, "", Array.Empty<string>(), null, 0, 0);
-            SetFloat(sleepCut, "blackoutStart", 1.45f);
-            SetFloat(sleepCut, "blackoutEnd", 3.95f);
+            Set(sleepCut, "returnInsideRoom", field => field.boolValue = true);
+            SetFloat(sleepCut, "blackoutStart", 1.24f);
+            SetFloat(sleepCut, "blackoutEnd", 4.14f);
             var acting = sleepCut.gameObject.AddComponent<BedPerformance>();
             sleepCut.gameObject.AddComponent<AudioSource>().playOnAwake = false;
             SetRef(acting, "actor", player.GetComponentInChildren<Animator>());

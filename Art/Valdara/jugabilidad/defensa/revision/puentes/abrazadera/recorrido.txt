@@ -1,0 +1,16 @@
+6.1 s · 0.0 m · (2.79, 0.02, -4.92) · OK · La escena reconoce la llegada desde el mirador
+6.2 s · 0.0 m · (2.79, 0.02, -4.92) · OK · Acción visible · Repartir la primera lámpara
+6.3 s · 0.0 m · (2.79, 0.02, -4.92) · Timo · La primera lámpara deja preparada una descarga en un acceso. En el otro habrá que encender el farol con la Corteza todavía entera. Observa por dónde camina el vecino.
+6.6 s · 0.0 m · (2.79, 0.02, -4.92) · Elección · Preparar el puente sur
+7.9 s · 0.0 m · (2.79, 0.02, -4.92) · OK · El farol del primer reparto tiene el fleje visiblemente torcido
+8.5 s · 0.6 m · (2.08, 0.02, -4.53) · OK · Acción visible · Enderezar la abrazadera torcida del farol
+9.0 s · 0.6 m · (2.08, 0.02, -4.53) · OK · El gato endereza la abrazadera sin gastar objetos y la mecha queda firme
+9.1 s · 0.6 m · (2.08, 0.02, -4.53) · OK · Guardar y cargar · Farol reparado antes de cambiar su destino
+9.5 s · 0.6 m · (2.08, 0.02, -4.53) · OK · La abrazadera permanece firme tras guardar y cargar
+9.6 s · 0.6 m · (2.08, 0.02, -4.53) · OK · Acción visible · Repartir la primera lámpara
+9.7 s · 0.6 m · (2.08, 0.02, -4.53) · Timo · La primera lámpara deja preparada una descarga en un acceso. En el otro habrá que encender el farol con la Corteza todavía entera. Observa por dónde camina el vecino.
+10.3 s · 0.6 m · (2.08, 0.02, -4.53) · Elección · Preparar el puente nordeste
+11.5 s · 1.6 m · (3.15, 0.02, -4.32) · OK · Acción visible · Elegir una mejora para los accesos
+11.6 s · 1.6 m · (3.15, 0.02, -4.32) · Brumo · Se puede cambiar de idea antes de dar la señal. Un recorrido rápido acorta la evacuación; las reservas reponen un corazón al encender cada farol; Timo descarga una vez en el acceso sin preparar.
+11.8 s · 1.6 m · (3.15, 0.02, -4.32) · Elección · Reservas de aceite y caldos
+12.4 s · 1.6 m · (3.15, 0.02, -4.32) · OK · El reparto y la mejora se modifican antes de dar la señal

@@ -59,7 +59,7 @@ MonoBehaviour:
       target: descanso
       requiresFlag: ancla/activada
       alsoRequiresFlag: 
-      hiddenAfter: noche
+      hiddenAfter: pip_urgente
     - text: "\xBFRecuerdas a Pip?"
       target: marca_de_mora
       requiresFlag: amanecer

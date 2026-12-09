@@ -1,0 +1,58 @@
+P07 Valdara (atajo) OK
+OK    El camino se borra y devuelve el mando antes de probar el puente
+OK    El gato avanza hasta el hueco del puente A roto y no atraviesa la colisión (z = -32.4)
+OK    Se recoge valdara.tabla_1 con el mando (foco «Recoger tabla», Ready, Exploration)
+OK    Se recoge valdara.tabla_2 con el mando (foco «Recoger tabla», Ready, Combat)
+OK    Se repara el puente A con su corto (antes: «Reparar puente», Ready , Ter, Exploration; corto visto)
+OK    Reparado, se cruza el puente A y el arco a pie (z = -21.3, y = 0.02)
+OK    Por el puente B se sube al descansillo y se ofrece entrar a la biblioteca ((-41.83, 0.98, 38.16), foco «Entrar en la biblioteca»)
+OK    Registrar la cinta inicia el corto desde la caja
+OK    Anochece al ver u omitir la caja; falta elegir antes de dormir
+OK    Guardado y carga del tramo: Caja registrada sin anochecer
+OK    Cargar la cinta registrada recupera la elección pendiente
+OK    El pozo muestra las dos fichas y abrirlas conserva el fragmento
+OK    Se puede volver sin elegir
+OK    El mando selecciona el destino en el pozo
+OK    El fragmento se coloca una vez y el corto de atajo devuelve el mando
+OK    Tarde preparada: cinta registrada y atajo elegido
+OK    Confirmar el arraigo señala la cama y mantiene cerrada la inspección
+OK    Dormir arranca el corto de los tres golpes
+OK    Despertar devuelve el control en TER
+OK    En la cabaña se duerme y empieza la noche (Night)
+OK    Se despierta dentro de la cabaña (refugio)
+OK    Guardado y carga del tramo: Antes de atender la llamada de Pip
+OK    Cargar al despertar devuelve a Pip a la cabaña y la cama no repite los golpes
+OK    El farol viaja en la mano de Pip
+OK    Escuchar a Pip inicia la escolta sin abrir la cerradura
+OK    Pip espera en el cruce aunque el jugador se aleje
+OK    Guardado y carga del tramo: Pip esperando en el cruce
+OK    Cargar conserva el cruce de la escolta
+OK    Al adelantarse el gato, Pip alcanza el porche y libera la cerradura
+OK    En el porche de Pip (TER) se ofrece la cerradura: «Examinar cerradura»
+OK    La cerradura se mira en INS
+OK    Tras el diálogo empieza el combate (Fight)
+OK    El combate de la noche es en ISO delante del porche
+OK    La casa entera (con su ala) se convierte en explanada y Pip desaparece
+OK    Se recarga el guardado posterior al pliegue
+OK    El objetivo de retirada sobrevive a la carga
+OK    Corto al retirarse a la plaza
+OK    Omitir el amanecer en la plaza guarda y aplica el arraigo
+OK    En la explanada hay una marca investigable: «Examinar marca»
+OK    Mora manda buscar la marca antes de verla
+OK    Al cerrar la inspección, Mora ofrece cotejar el solar y la cinta
+OK    La pasarela protegida sigue abierta
+OK    Por la pasarela C se llega al patio del molino (z = 45.4)
+OK    Por el puente D y la ribera se llega a la puerta del molino (-14.4, 47.4)
+OK    Al amanecer, la puerta espera a que el mapa sitúe el canal
+OK    El pulso muestra las raíces del canal y la defensa sigue en pie
+OK    La victoria abre el acceso al molino
+OK    Antes de restaurar, la rueda gira con el canal seco
+OK    Desde el patio se puede examinar la rueda: «Examinar la rueda»
+OK    Examinarla deja una anotación en el cuaderno
+OK    Dentro del vestíbulo la cámara pasa a TER (x = -10.7)
+OK    Al salir al patio vuelve ISO
+OK    Restaurado: el agua corre por el canal, cae sobre la rueda y esta gira sin raíces
+OK    La compuerta de la toma se abre
+OK    El guardado anota el plano de Valdara (valdara-v7-capitulo1)
+OK    Se carga una partida guardada con el plano anterior
+OK    Reaparece en el punto seguro de su progreso (Punto seguro 10), no en el agua (-18.5, 50.0)

@@ -45,24 +45,49 @@
                 <ui:VisualElement name="resonanceFill" class="hold-bar__fill" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="notebook" class="notebook hidden" picking-mode="Ignore">
-            <ui:VisualElement class="notebook__tabs" picking-mode="Ignore">
-                <ui:Label name="tabObjective" class="notebook__tab" text="Objetivo" picking-mode="Ignore" />
-                <ui:Label name="tabEvidence" class="notebook__tab" text="Pruebas" picking-mode="Ignore" />
-                <ui:Label name="tabPlaces" class="notebook__tab" text="Lugares" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="notebook__body" picking-mode="Ignore">
-                <ui:VisualElement name="notebookList" class="notebook__list" picking-mode="Ignore" />
-                <ui:VisualElement class="notebook__detail" picking-mode="Ignore">
-                    <ui:Label name="notebookTitle" class="inspection__title" picking-mode="Ignore" />
-                    <ui:Label name="notebookText" class="notebook__text" picking-mode="Ignore" />
-                    <ui:Label name="notebookMeta" class="notebook__meta" picking-mode="Ignore" />
+        <ui:VisualElement name="notebook" class="notebook hidden">
+            <ui:VisualElement name="notebookBook" class="folio">
+                <ui:VisualElement class="folio-head">
+                    <ui:Label text="Cuaderno de viaje" class="folio-name" />
+                    <ui:VisualElement class="folio-tabs">
+                        <ui:VisualElement name="sectionObjective" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabObjective" text="Objetivo" /></ui:VisualElement>
+                        <ui:VisualElement name="sectionEvidence" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabEvidence" text="Pruebas" /><ui:Label name="newEvidence" class="folio-unread hidden" text="Sin leer" /></ui:VisualElement>
+                        <ui:VisualElement name="sectionPlaces" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabPlaces" text="Lugares" /><ui:Label name="newPlaces" class="folio-unread hidden" text="Sin leer" /></ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="folio-spread">
+                    <ui:VisualElement class="folio-index">
+                        <ui:Label name="notebookIndexTitle" class="folio-section" />
+                        <ui:ScrollView name="notebookIndexScroll" class="folio-index-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                            <ui:VisualElement name="notebookList" />
+                        </ui:ScrollView>
+                        <ui:Label name="notebookFolio" class="folio-number" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="folio-binding" picking-mode="Ignore"><ui:VisualElement class="folio-stitch" /><ui:VisualElement class="folio-stitch" /><ui:VisualElement class="folio-stitch" /></ui:VisualElement>
+                    <ui:VisualElement class="folio-page">
+                        <ui:ScrollView name="notebookReading" class="folio-reading" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                            <ui:Label name="notebookCategory" class="folio-section" />
+                            <ui:Label name="notebookTitle" class="folio-title" />
+                            <ui:VisualElement class="folio-rule" />
+                            <ui:Image name="notebookIllustration" class="folio-art" />
+                            <ui:Label name="notebookEnlargeHint" class="folio-action hidden" />
+                            <ui:Label name="notebookText" class="folio-text" />
+                            <ui:VisualElement name="notebookSource" class="folio-source">
+                                <ui:VisualElement name="notebookSeal" class="folio-seal" picking-mode="Ignore" />
+                                <ui:Label name="notebookMeta" class="folio-meta" />
+                            </ui:VisualElement>
+                        </ui:ScrollView>
+                        <ui:Label name="notebookReadMore" class="folio-action hidden" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="folio-footer">
+                    <ui:Label name="notebookControls" class="folio-controls" />
+                    <ui:VisualElement name="notebookClose" class="folio-close"><ui:Label name="notebookCloseKey" class="folio-key" /><ui:VisualElement name="notebookPadKey" class="folio-pad-key hidden" picking-mode="Ignore"><ui:VisualElement class="folio-pad-back" /><ui:VisualElement class="folio-pad-front" /></ui:VisualElement><ui:Label text="Cerrar" class="folio-close-label" /></ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="dialogue__footer" picking-mode="Ignore">
-                <ui:Label class="dialogue__hint" text="Izquierda/derecha: pestaña · Arriba/abajo: elegir" picking-mode="Ignore" />
-                <ui:Label name="notebookCloseKey" class="keycap keycap--small" picking-mode="Ignore" />
-                <ui:Label class="dialogue__hint" text="Cerrar" picking-mode="Ignore" />
+            <ui:VisualElement name="notebookZoom" class="notebook__zoom hidden">
+                <ui:Image name="notebookZoomImage" class="notebook__zoom-image" />
+                <ui:Label name="zoomHelp" class="folio-zoom-back" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="anchorChoice" class="choice-panel hidden" picking-mode="Ignore">

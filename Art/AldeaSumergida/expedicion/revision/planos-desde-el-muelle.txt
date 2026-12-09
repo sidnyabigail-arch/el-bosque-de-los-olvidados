@@ -1,0 +1,26 @@
+[FloodedJourneyTest]
+Aldea Sumergida · planos con 1 fallo(s)
+OK    Acción visible · Examinar dos hileras de casas
+OK    INS desde la posición física · sumergida.plano_archivo
+OK    Registro archivado · sumergida.plano_archivo
+OK    Acción visible · Examinar pasarela con puntales
+OK    INS desde la posición física · sumergida.plano_actual
+OK    Registro archivado · sumergida.plano_actual
+OK    La ayuda conduce al torno antes de revelar la solución
+OK    Acción visible · Marcar las casas del primer plano
+OK    Equivocarse de plano permite otra lectura
+OK    Las pasarelas del recinto a pie · 33.1 m recorridos
+OK    Acción visible · Bajar el agua del recinto
+OK    La guía vuelve al centro de los dos planos sin señalar una respuesta
+OK    Bajar permite comparar la marca, pero aún falta identificar cuál plano coincide
+OK    Acción visible · Subir el agua del recinto
+OK    Subir vuelve a tapar la pieza desde el mismo rellano
+OK    Acción visible · Bajar el agua del recinto
+OK    Las pasarelas del recinto a pie · 31.0 m recorridos
+OK    Acción visible · Marcar la pasarela con puntales
+OK    Las marcas del recinto permiten reconocer la pasarela del presente
+OK    Guardar y cargar · El nivel bajo y el plano contrastado
+OK    Se conservan el nivel elegido y la identificación del plano
+OK    Las pasarelas del recinto a pie · 33.4 m recorridos
+FALLO No pude enfocar Pieza de ancla al fondo ((6.00, 0.96, -5.63)), se ofrece ninguno.
+OK    El peldaño rescata al gato por la escala seca

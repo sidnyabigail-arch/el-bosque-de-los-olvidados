@@ -1,0 +1,46 @@
+El cuaderno de campo OK
+OK    Vista de juego 1280 × 720
+OK    Tab abre el cuaderno en Objetivo · abierta True, pestaña 0, contexto Menu, dispositivo KeyboardMouse, cámara True, combate False, conversación False, acción True, teclado True
+OK    El folio identifica la selección · Croquis de la cocina de Alma
+OK    Pie, folio y cierre dentro de la cubierta · índice corto
+OK    El cierre muestra el botón de dos rectángulos al usar mando · índice corto
+OK    El índice y la ficha tienen desplazamiento independiente
+OK    Objetivo presenta la indicación vigente de la partida
+OK    La cruceta abre Pruebas
+OK    Índice largo · 32 pruebas y 48 lugares
+OK    Las pruebas recientes tienen distintivo Sin leer · 28
+OK    Pruebas empieza por su primera ficha
+OK    Arriba desde la primera ficha trae la última a la vista
+OK    Abajo desde la última ficha trae la primera a la vista
+OK    El folio identifica la selección · Croquis de la cocina de Alma
+OK    La ficha conserva el origen y la procedencia del croquis
+OK    Exportar e importar conserva la lectura del croquis
+OK    Exportar e importar conserva una prueba que todavía nadie abrió
+OK    La miniatura usa la ilustración original · Croquis de la cocina de Alma
+OK    La ampliación abre la imagen correcta · Croquis de la cocina de Alma
+OK    Volver conserva pestaña y ficha · Croquis de la cocina de Alma
+OK    El folio identifica la selección · Fotografía de Alma con Nara
+OK    La miniatura usa la ilustración original · Fotografía de Alma con Nara
+OK    La ampliación abre la imagen correcta · Fotografía de Alma con Nara
+OK    Volver conserva pestaña y ficha · Fotografía de Alma con Nara
+OK    El folio identifica la selección · Cuaderno del guarda de la ribera
+OK    El índice lleva su última entrada a la vista · desplazamiento 1824
+OK    La ficha extensa ofrece Leer
+OK    La ficha contiene hasta la última anotación
+OK    Pie, folio y cierre dentro de la cubierta · índice largo
+OK    El cierre muestra el botón de dos rectángulos al usar mando · índice largo
+OK    Leer desplaza el texto sin cambiar de ficha · 457 de 3117
+OK    Escape vuelve al índice conservando la ficha
+OK    Flecha derecha abre Lugares
+OK    Las flechas seleccionan una entrada avanzada de Lugares
+OK    Un clic real sobre Objetivo cambia de pestaña
+OK    Actualizar un lugar ya leído lo marca de nuevo
+OK    El clic en Última prueba abre la ficha correspondiente
+OK    Un clic real sobre Pruebas cambia de pestaña
+OK    Un clic selecciona la fotografía en el índice
+OK    Clicar la fotografía la amplía
+OK    Clicar la fotografía ampliada vuelve a la ficha
+OK    Una partida anterior sin campos de lectura considera conocidas sus entradas
+OK    Select cierra el cuaderno y devuelve el control
+OK    Select vuelve a abrir el cuaderno
+OK    F cierra el cuaderno abierto con el mando

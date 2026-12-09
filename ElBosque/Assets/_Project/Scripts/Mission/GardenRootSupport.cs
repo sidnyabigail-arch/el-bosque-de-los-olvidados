@@ -19,6 +19,7 @@ namespace ElBosque.Mission
         [SerializeField] Sign symbol;
         [SerializeField] SkinnedMeshRenderer strands;
         [SerializeField] GameObject carving;
+        GardenGuardian guardian;
         string parted;
         float opening;
 
@@ -57,7 +58,11 @@ namespace ElBosque.Mission
             _ => "El disco del sol toca una línea. El Jardín vuelve a esta luz mientras las tres piedras sujetan el recuerdo."
         };
 
-        void Awake() => parted = PersistentId + ".abierto";
+        void Awake()
+        {
+            parted = PersistentId + ".abierto";
+            guardian = FindAnyObjectByType<GardenGuardian>();
+        }
         void Start() { opening = GameState.HasFlag(parted) ? 1f : 0f; Draw(); }
         void Update()
         {
@@ -79,7 +84,8 @@ namespace ElBosque.Mission
         public override Availability GetAvailability(Interactor interactor, out string reason)
         {
             reason = null;
-            if (!GameState.HasFlag(GardenFountainLoop.Confirmed) || !GameState.HasFlag(GardenPassage.Started))
+            if ((guardian && guardian.InEncounter) || !GameState.HasFlag(GardenFountainLoop.Confirmed) ||
+                !GameState.HasFlag(GardenPassage.Started))
                 return Availability.Hidden;
             if (GameState.HasFlag(parted) && opening < .95f)
             {

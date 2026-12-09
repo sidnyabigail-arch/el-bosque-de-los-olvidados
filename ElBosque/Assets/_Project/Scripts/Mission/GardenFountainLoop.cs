@@ -38,6 +38,7 @@ namespace ElBosque.Mission
         Camera view;
         bool wasNear;
         float visibleApproach;
+        int lastArchivedCycle = -1;
         public float Phase { get; private set; }
         public int Cycles { get; private set; }
         public bool ChalkVisible => chalk.activeSelf;
@@ -118,6 +119,7 @@ namespace ElBosque.Mission
 
         void Start()
         {
+            if(GameState.HasFlag(GardenGuardian.Change)) { chalk.SetActive(GameState.HasFlag(Marked)); EndLastCycle(); return; }
             Phase = Mathf.Repeat(GameState.GetValue(LocalTime, 0f), Period);
             chalk.SetActive(GameState.HasFlag(Marked));
             if (GameState.HasFlag(Expedition))
@@ -125,10 +127,28 @@ namespace ElBosque.Mission
             DrawCycle();
         }
 
+        public void EndLastCycle()
+        {
+            bead.gameObject.SetActive(false);
+            crown.gameObject.SetActive(false);
+            frontRipple.gameObject.SetActive(false);
+            backRipple.gameObject.SetActive(false);
+            foreach (var drop in drops) drop.gameObject.SetActive(false);
+            foreach (var flower in flowers) flower.SetBlendShapeWeight(0,100);
+            foreach (var flower in terraceFlowers) flower.SetBlendShapeWeight(0,100);
+            enabled = false;
+        }
+
         void Update()
         {
-            if (!player.IsGameplay || Time.deltaTime <= 0f)
+            if ((!player.IsGameplay && !GameState.HasFlag(GardenGuardian.Change)) || Time.deltaTime <= 0f)
                 return;
+            if (GameState.HasFlag(GardenGuardian.Change) && lastArchivedCycle < 0) lastArchivedCycle = Cycles;
+            if (lastArchivedCycle >= 0 && Cycles > lastArchivedCycle)
+            {
+                EndLastCycle();
+                return;
+            }
             float last = Phase;
             Phase += Time.deltaTime;
             if (Phase >= Period)

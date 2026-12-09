@@ -95,6 +95,8 @@ namespace ElBosque.Mission
         [SerializeField] float skipFadeIn = 0.3f;
         [Tooltip("Si ningún paso vuelve al juego, la mezcla final dura esto.")]
         [SerializeField] float returnSeconds = 1.2f;
+        [Tooltip("En una habitación, une las dos cámaras interiores en línea recta para no atravesar mobiliario al orbitar el foco.")]
+        [SerializeField] bool returnInsideRoom;
 
         [Header("Mientras dura")]
         [Tooltip("Se apagan mientras dura y vuelven después: lo que movería a los actores por su cuenta (ScriptedWalk).")]
@@ -1062,7 +1064,18 @@ namespace ElBosque.Mission
                     return;
                 }
                 CameraPose game = GamePose(out float gameMix);
-                CameraPose back = director.Blend(returnFrom, returnFromMix, game, gameMix, Mathf.SmoothStep(0f, 1f, s), out float mix);
+                float fraction = Mathf.SmoothStep(0f, 1f, s);
+                if (returnInsideRoom && returnFromMix == 0 && gameMix == 0)
+                {
+                    Vector3 position = Vector3.Lerp(returnFrom.Position, game.Position, fraction);
+                    Vector3 focus = Vector3.Lerp(returnFrom.Focus, game.Focus, fraction);
+                    Vector3 toFocus = focus - position;
+                    var inside = CameraPose.Perspective(focus, Quaternion.LookRotation(toFocus), toFocus.magnitude,
+                        Mathf.Lerp(returnFrom.FieldOfView, game.FieldOfView, fraction));
+                    PlaceCamera(inside, 0);
+                    return;
+                }
+                CameraPose back = director.Blend(returnFrom, returnFromMix, game, gameMix, fraction, out float mix);
                 PlaceCamera(back, mix);
                 return;
             }

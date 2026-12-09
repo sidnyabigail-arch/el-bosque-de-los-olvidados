@@ -1,0 +1,14 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+06:43:21   panel: Juego en la vista existente
+Prueba iniciada
+corriendo 12.8
+OK    Tras cargar: el arraigo elegido se conserva
+fin
+OK    Tras cargar: el arraigo elegido se conserva
+P06 (atajo) con 1 fallo(s)
+P06 (atajo) con 1 fallo(s)
+FALLO Durante la noche no se puede volver a dormir: «»
+06:43:56   panel: Panel original restituido
+06:43:57   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+06:43:59   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

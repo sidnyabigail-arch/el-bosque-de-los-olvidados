@@ -1,0 +1,119 @@
+{
+  "original": "5daa8e37-f94b-43c1-8f89-7b58dd21634e.glb",
+  "SHA256_original": "6fbae8f18bcb8dc5ca3112b48c68ad20cd9eee9394c49ea93d01715c52b2641e",
+  "controles": {
+    "triangulos": 22456,
+    "vertices": 11176,
+    "huesos": 21,
+    "huesos_deformantes": 20,
+    "influencias_maximas": 4,
+    "sin_peso": 0,
+    "altura_m": 1.02,
+    "capas_UV": 1,
+    "acciones": [
+      "Reposo",
+      "BrazosArriba",
+      "Mirar",
+      "PasoLargo"
+    ],
+    "deformacion": {
+      "Reposo": {
+        "arista_p95": 1.0,
+        "arista_p99": 1.0,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "BrazosArriba": {
+        "arista_p95": 1.0,
+        "arista_p99": 1.031,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "Mirar": {
+        "arista_p95": 1.004,
+        "arista_p99": 1.153,
+        "area_estirada_mas_de_3x_porcentaje": 0.0
+      },
+      "PasoLargo": {
+        "arista_p95": 1.083,
+        "arista_p99": 1.368,
+        "area_estirada_mas_de_3x_porcentaje": 0.04
+      }
+    }
+  },
+  "reapertura": {
+    "blend": {
+      "triangulos": 22456,
+      "UV": 1,
+      "huesos": 21,
+      "acciones": [
+        "BrazosArriba",
+        "Mirar",
+        "PasoLargo",
+        "Reposo"
+      ],
+      "imagenes_2K": {
+        "HabitanteDelManantial Color": [
+          2048,
+          2048
+        ],
+        "HabitanteDelManantial MetalRugosidad": [
+          2048,
+          2048
+        ],
+        "HabitanteDelManantial Normal": [
+          2048,
+          2048
+        ]
+      },
+      "formas": [],
+      "peso_minimo": 0.9999999580904841,
+      "peso_maximo": 1.0000000447034836,
+      "aristas_abiertas": 0
+    },
+    "fbx": {
+      "triangulos": 22456,
+      "UV": 1,
+      "huesos": 21,
+      "acciones": [
+        "HabitanteDelManantial Rig|HabitanteDelManantial Rig|BrazosArriba",
+        "HabitanteDelManantial Rig|HabitanteDelManantial Rig|Mirar",
+        "HabitanteDelManantial Rig|HabitanteDelManantial Rig|PasoLargo",
+        "HabitanteDelManantial Rig|HabitanteDelManantial Rig|Reposo"
+      ],
+      "imagenes_2K": {
+        "HabitanteDelManantial Color": [
+          2048,
+          2048
+        ],
+        "HabitanteDelManantial Normal": [
+          2048,
+          2048
+        ]
+      },
+      "formas": [],
+      "peso_minimo": 0.9999999580904841,
+      "peso_maximo": 1.0000000447034836
+    },
+    "aristas_abiertas_antes_de_separar_prendas": 0
+  },
+  "comparacion_con_el_original": {
+    "frente": {
+      "solapamiento_silueta": 0.9976,
+      "error_absoluto_medio_RGB_sobre_255": 4.049
+    },
+    "perfil": {
+      "solapamiento_silueta": 0.998,
+      "error_absoluto_medio_RGB_sobre_255": 3.99
+    },
+    "ISO": {
+      "solapamiento_silueta": 0.9978,
+      "error_absoluto_medio_RGB_sobre_255": 3.749
+    }
+  },
+  "sha256_derivados": {
+    "HabitanteDelManantial.fbx": "eea0333b2b38b6b3c8a66448962bf11872e46c7fb4c44ffaa2ff2072f2af6d37",
+    "HabitanteDelManantial.blend": "58257d5f86fa2bcfa58f41f4c5b30e69833c1a5b3a996b57cce13816308d45cb",
+    "Color.png": "5097f57648afca31328ae4fbc60c23d2628890210b23acb463348a544e4c57e4",
+    "Normal.png": "47f9d8bf2f07dc50a76a9b4f79a9e0562441558894fcc6625dd3084d8824ad91",
+    "MetalRugosidad.png": "33d31dae29fed35427042a0262b4866716663c90061959ca5d0d49227734e700"
+  }
+}

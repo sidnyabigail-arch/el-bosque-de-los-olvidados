@@ -1,0 +1,41 @@
+4.1 s · 0.0 m · (2.79, 0.02, -4.92) · OK · La escena reconoce la llegada desde el mirador
+4.1 s · 0.0 m · (2.79, 0.02, -4.92) · OK · Acción visible · Repartir la primera lámpara
+4.3 s · 0.0 m · (2.79, 0.02, -4.92) · Timo · La primera lámpara deja preparada una descarga en un acceso. En el otro habrá que encender el farol con la Corteza todavía entera. Observa por dónde camina el vecino.
+4.5 s · 0.0 m · (2.79, 0.02, -4.92) · Elección · Preparar el puente sur
+5.2 s · 0.0 m · (2.79, 0.02, -4.92) · OK · El farol del primer reparto tiene el fleje visiblemente torcido
+5.8 s · 0.9 m · (2.15, 0.02, -4.11) · OK · Acción visible · Enderezar la abrazadera torcida del farol
+6.2 s · 0.9 m · (2.15, 0.02, -4.11) · OK · El gato endereza la abrazadera sin gastar objetos y la mecha queda firme
+6.2 s · 0.9 m · (2.15, 0.02, -4.11) · OK · Guardar y cargar · Farol reparado antes de cambiar su destino
+6.7 s · 0.9 m · (2.15, 0.02, -4.11) · OK · La abrazadera permanece firme tras guardar y cargar
+7.1 s · 0.9 m · (2.70, 0.02, -4.15) · OK · Acción visible · Repartir la primera lámpara
+7.2 s · 0.9 m · (2.77, 0.02, -4.15) · Timo · La primera lámpara deja preparada una descarga en un acceso. En el otro habrá que encender el farol con la Corteza todavía entera. Observa por dónde camina el vecino.
+7.5 s · 0.9 m · (2.77, 0.02, -4.15) · Elección · Preparar el puente nordeste
+8.3 s · 1.2 m · (3.16, 0.02, -4.15) · OK · Acción visible · Elegir una mejora para los accesos
+8.4 s · 1.2 m · (3.16, 0.02, -4.15) · Brumo · Se puede cambiar de idea antes de dar la señal. Un recorrido rápido acorta la evacuación; las reservas reponen un corazón al encender cada farol; Timo descarga una vez en el acceso sin preparar.
+8.6 s · 1.2 m · (3.16, 0.02, -4.15) · Elección · Reservas de aceite y caldos
+9.2 s · 1.2 m · (3.16, 0.02, -4.15) · OK · El reparto y la mejora se modifican antes de dar la señal
+9.6 s · 1.2 m · (3.43, 0.02, -3.46) · OK · Acción visible · Revisar y confirmar la defensa
+9.8 s · 1.2 m · (3.45, 0.02, -3.40) · Nara · La primera lámpara quedará en el puente de piedra del nordeste. El otro acceso queda expuesto. Llevamos reservas. Los vecinos esperan hasta que des la señal.
+10.2 s · 1.2 m · (3.45, 0.02, -3.40) · OK · Cerrar la confirmación conserva el ensayo de defensa
+10.7 s · 1.5 m · (3.39, 0.02, -3.06) · OK · Acción visible · Revisar y confirmar la defensa
+10.8 s · 1.5 m · (3.37, 0.02, -3.10) · Nara · La primera lámpara quedará en el puente de piedra del nordeste. El otro acceso queda expuesto. Llevamos reservas. Los vecinos esperan hasta que des la señal.
+11.0 s · 1.5 m · (3.37, 0.02, -3.10) · Elección · Confirmar el reparto y empezar la evacuación
+11.6 s · 1.5 m · (3.37, 0.02, -3.10) · OK · Guardar y cargar · Defensa confirmada con el puente nordeste preparado
+12.0 s · 1.5 m · (3.37, 0.02, -3.10) · OK · El punto de reintento conserva el reparto
+12.0 s · 1.5 m · (3.37, 0.02, -3.10) · Inicio a pie · Al farol del puente de piedra
+33.2 s · 64.4 m · (18.48, 0.57, 45.58) · OK · Al farol del puente de piedra a pie · 62.9 m recorridos
+34.4 s · 67.8 m · (15.00, 0.21, 44.95) · OK · Acción visible · Encender la lámpara en el puente de piedra del nordeste
+35.7 s · 67.8 m · (14.96, 0.20, 44.94) · OK · La lámpara protege el acceso; los vecinos esperan al otro lado
+37.7 s · 67.8 m · (14.62, 0.12, 45.81) · OK · El gato desarma la Corteza real de la cabecera 1
+38.4 s · 68.7 m · (14.07, 0.04, 45.06) · OK · Acción visible · Dar la señal a los vecinos
+43.0 s · 68.7 m · (14.07, 0.04, 45.06) · OK · Los evacuados alcanzan el refugio 1
+43.0 s · 68.7 m · (14.07, 0.04, 45.06) · Inicio a pie · Vuelta del puente de piedra a la plaza
+64.6 s · 133.1 m · (5.45, 0.02, -4.40) · OK · Vuelta del puente de piedra a la plaza a pie · 64.4 m recorridos
+64.6 s · 133.1 m · (5.45, 0.02, -4.40) · Inicio a pie · Del puesto de lámparas al puente sur
+72.6 s · 154.1 m · (-3.95, 0.02, -21.74) · OK · Del puesto de lámparas al puente sur a pie · 21.0 m recorridos
+73.9 s · 157.5 m · (-3.99, 0.02, -25.23) · OK · Acción visible · Encender la lámpara en el puente de entrada del sur
+75.2 s · 157.5 m · (-3.99, 0.02, -25.23) · OK · La lámpara protege el acceso; los vecinos esperan al otro lado
+77.8 s · 157.5 m · (-5.16, 0.02, -24.06) · OK · El gato desarma la Corteza real de la cabecera 0
+78.2 s · 157.6 m · (-4.96, 0.02, -24.26) · OK · Acción visible · Dar la señal a los vecinos
+82.8 s · 157.6 m · (-4.96, 0.02, -24.26) · OK · Los evacuados alcanzan el refugio 0
+82.9 s · 157.6 m · (-4.96, 0.02, -24.26) · OK · Las dos evacuaciones abren la investigación de la casa

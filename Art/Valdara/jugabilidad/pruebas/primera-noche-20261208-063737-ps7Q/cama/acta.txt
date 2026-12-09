@@ -1,0 +1,14 @@
+Inicial LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia
+06:46:14   panel: Juego en la vista existente
+observando
+Prueba iniciada
+corriendo 13.7
+OK    Se ha iniciado Tres golpes desde la cama con el mando.
+fin
+OK    Se ha iniciado Tres golpes desde la cama con el mando.
+/tmp/valdara-noche-3VD8kv/sesion.sh: line 125: syntax error near unexpected token `)'
+/tmp/valdara-noche-3VD8kv/sesion.sh: line 125: `tion|InvalidOperationException|KeyNotFoundException):' | head -26 > "$salida/excepcion.txt"'
+06:46:52   panel: Panel original restituido
+06:46:53   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+06:46:54   escenas: devueltas
+Final LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

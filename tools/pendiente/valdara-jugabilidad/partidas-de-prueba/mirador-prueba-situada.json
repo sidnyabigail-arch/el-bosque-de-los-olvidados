@@ -1,0 +1,80 @@
+{
+    "label": "De vuelta del mirador con Nara",
+    "consumed": [],
+    "flags": [
+        "cumbres_llegada",
+        "cumbres.c08.firma",
+        "testimonio_memoria",
+        "testimonio_cambio",
+        "cumbres.nara.retrato",
+        "cumbres.nara.despensa",
+        "cumbres.nara.saludo",
+        "cumbres.nara.dos_tazas",
+        "cumbres.nara.tablilla.1",
+        "cumbres.nara.tablilla.0",
+        "cumbres.nara.tablilla.2",
+        "cumbres.nara.soporte_portatil",
+        "testimonio_despedida",
+        "sumergida_llave_del_camino",
+        "sendero.llave_instalada",
+        "sendero.testimonio_instalado.0",
+        "sendero.testimonio_instalado.1",
+        "sendero.testimonio_instalado.2",
+        "sendero.conexion_exterior",
+        "sendero.probado_ida_y_vuelta",
+        "sendero.mirador_exterior"
+    ],
+    "valueKeys": [
+        "cumbres.nara.tablilla_en_mano"
+    ],
+    "values": [
+        -1.0
+    ],
+    "itemIds": [],
+    "itemCounts": [],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "croquis_casa_alma",
+        "testimonio_despedida"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Dibujado en casa de Alma, antes de entrar en el bosque",
+        "Placa sellada de Nara, cotejada en la torre con los dos testimonios y la firma de la campanilla"
+    ],
+    "objective": "¿Qué querrán confiarme los vecinos antes de mi partida?",
+    "placeNames": [
+        "Valdara",
+        "Las fotografías de Nara",
+        "Huerto de la torre",
+        "Las dos tazas",
+        "Orden modificada",
+        "Oficio original",
+        "Derecho de partida",
+        "Corredor exterior",
+        "Mirador exterior"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "La torre de la carta aparece detrás de Alma a distintas edades.",
+        "Hay tierra removida, un cazo húmedo y un registro reciente de conservas. Alguien vive aquí.",
+        "Coloqué mi campanilla y la foto de la carta sobre la mesa. Nara preguntó por su hija y le conté que Alma está viva.",
+        "Una orden posterior hizo repetir una sola versión.",
+        "La campanera dejaba pasar el testimonio de cada familia.",
+        "Al liberar el paso, cada viajero podía elegir adónde ir.",
+        "La llave y las tres placas mantienen este paso abierto en ambos sentidos.",
+        "Crucé el corredor. Desde fuera veo el cielo y aún distingo la entrada por la que puedo regresar."
+    ],
+    "position": {
+        "x": 118.24250030517578,
+        "y": 3.994999408721924,
+        "z": 30.27901840209961
+    },
+    "yaw": 284.9925231933594,
+    "zonaDeVuelta": "",
+    "layout": "cumbres-exterior-v3",
+    "scene": "CumbresEco",
+    "hearts": 3
+}

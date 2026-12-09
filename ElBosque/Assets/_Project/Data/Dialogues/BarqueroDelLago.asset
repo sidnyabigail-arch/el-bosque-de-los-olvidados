@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: BarqueroDelLago
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: destino
+    lines:
+    - speaker: Barquero
+      text: "\xBFA d\xF3nde quieres ir?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices:
+    - text: "Quiero buscar el \xFAltimo camino."
+      target: llave
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "A\xFAn quiero volver al refugio."
+      target: refugio
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: refugio
+    lines:
+    - speaker: Barquero
+      text: "Entonces ve. Te esperar\xE9 en este muelle."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: llave
+    lines:
+    - speaker: Barquero
+      text: "Lleva esta llave. En su placa est\xE1 la \xFAltima ruta. Con el agarre
+        del embarcadero podr\xE1s verla."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Barquero
+      text: "Para salir del archivo a\xFAn har\xE1 falta la firma de Despedida."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: sumergida_llave_del_camino
+    giveItem: {fileID: 11400000, guid: b882f0867171e1901b2af7128455f360, type: 2}
+    giveAmount: 1

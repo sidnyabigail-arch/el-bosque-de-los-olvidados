@@ -39,7 +39,7 @@ namespace ElBosque.Interaction
             motor.Lock(this);
             try
             {
-                for (float t = 0; t < 1; t += Time.deltaTime / .25f)
+                for (float t = 0; t < 1; t += Time.unscaledDeltaTime / .25f)
                 {
                     director.OverlayFade = Mathf.SmoothStep(0, 1, t);
                     SetLeaves(t);
@@ -48,11 +48,9 @@ namespace ElBosque.Interaction
                 director.OverlayFade = 1;
                 motor.Teleport(arrival.position, arrival.rotation);
                 // La cámara termina su cambio ISO/TER bajo el fundido, también con transiciones reducidas.
-                yield return null;
-                yield return null;
-                while (!director.IsCameraSafe) yield return null;
+                yield return TravelArrival.Settle(motor, director, arrival);
                 SetLeaves(0);
-                for (float t = 0; t < 1; t += Time.deltaTime / .22f)
+                for (float t = 0; t < 1; t += Time.unscaledDeltaTime / .22f)
                 {
                     director.OverlayFade = 1-Mathf.SmoothStep(0, 1, t);
                     yield return null;

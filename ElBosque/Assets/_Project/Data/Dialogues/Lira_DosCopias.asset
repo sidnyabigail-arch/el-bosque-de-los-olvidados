@@ -382,37 +382,31 @@ MonoBehaviour:
   - id: nara_rutas
     lines:
     - speaker: "T\xFA"
-      text: "La misma o abierta. Y esas dos muescas bajo el badajo\u2026 La nota
-        es de Nara."
+      text: La misma o abierta y las dos muescas. La nota es de Nara.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: Lira
-      text: "Tu abuela no dej\xF3 una respuesta. Dej\xF3 una forma de comprobarla."
+      text: "El plano de la flor lleva a la fuente del Jard\xEDn. Timo, en el taller
+        del alambique, conoce el camino del Pantano."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
-    - speaker: "T\xFA"
-      text: "Un testimonio de Cambio en el Jard\xEDn y otro de Memoria en el Pantano.
-        Quiero ver esa fuente."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-      detailCameraOffset: {x: 0, y: 0, z: 0}
-      hideDetailAfter: 
-    - speaker: Lira
-      text: "En el librero bajo, junto a la puerta, hay un mapa con una flor dorada.
-        Desde ah\xED parte el camino al Jard\xEDn."
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-      detailCameraOffset: {x: 0, y: 0, z: 0}
-      hideDetailAfter: 
-    choices: []
+    choices:
+    - text: "\xBFQu\xE9 retiene la luz en el Jard\xEDn?"
+      target: nara_pista_jardin
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "\xBFDe qui\xE9n es la voz en el Pantano?"
+      target: nara_pista_pantano
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
     focusFirstChoice: 0
     next: 
     setFlag: nara_rutas_leidas
@@ -428,7 +422,17 @@ MonoBehaviour:
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
-    choices: []
+    choices:
+    - text: "\xBFQu\xE9 retiene la luz en el Jard\xEDn?"
+      target: nara_pista_jardin
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
+    - text: "\xBFDe qui\xE9n es la voz en el Pantano?"
+      target: nara_pista_pantano
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: 
     focusFirstChoice: 0
     next: 
     setFlag: 
@@ -623,5 +627,37 @@ MonoBehaviour:
     focusFirstChoice: 0
     next: 
     setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_pista_jardin
+    lines:
+    - speaker: Lira
+      text: "El plano de la flor est\xE1 en el librero de la puerta. La carta del
+        Pantano tambi\xE9n seguir\xE1 aqu\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: jardin_mapa_elegido
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: nara_pista_pantano
+    lines:
+    - speaker: Lira
+      text: "Ve al taller del alambique, al nordeste del pozo. Timo buscaba a alguien
+        para acompa\xF1arlo. El plano del Jard\xEDn seguir\xE1 aqu\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: pantano_mapa_elegido
     giveItem: {fileID: 0}
     giveAmount: 1

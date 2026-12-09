@@ -33,20 +33,33 @@ namespace ElBosque.Mission
         public static string GuideTarget => Has(Classified) ? FinalTarget : !Has(Watched) || !Has(Asked) ? Fawn :
             !Has(TookStone) ? Pebble : !Has(Ignored) ? Fawn : !Has(Compared) ? Cylinder :
             !Has(Drawer) ? Cabinet : !Has(FamilyRecord) ? FamilyRecord : Cylinder;
-        static string FinalTarget => !Has(Conduit) ? Support : Has(ToldLira) ? null : Interaction.GardenPassage.Sign;
-        public static string GuideText
+        static string FinalTarget => !Has(Conduit) ? Support : GardenGreenhouse.GuideTarget;
+        public const string Question = "¿Se da cuenta de lo que hago distinto?";
+        public static bool Investigating => Available && !Has(Classified);
+        public static string GuideText => Investigating ? Question : NextHint;
+        public static string Observations()
+        {
+            var notes = new System.Text.StringBuilder();
+            void Seen(string key,string line) { if (Has(key)) notes.Append("\n").Append(line); }
+            Seen(Watched,"Vi que mira la concha antes de volverse hacia el arco.");
+            Seen(Asked,"Le pregunté por mi bufanda. Volvió a hablar de su madre.");
+            Seen(Ignored,"Dejé el guijarro en su concha. Repitió el mismo gesto.");
+            Seen(Compared,"La figura y el cilindro dijeron la misma frase al mismo tiempo.");
+            Seen(FamilyRecord,"Su familia dejó por escrito cuándo ocurrió el accidente.");
+            return notes.ToString();
+        }
+        public static string NextHint
         {
             get
             {
                 if (Has(Classified) && Has(Conduit))
-                    return Has(ToldLira) ? "El conducto de las tres gotas desemboca en el invernadero. Ese es el próximo destino." :
-                        "Vuelve por el arco sur a la biblioteca. Cuéntale a Lira adónde van las raíces del soporte de las gotas.";
+                    return GardenGreenhouse.GuideText;
                 if (Has(Classified)) return "Vuelve a mirar la estela de las tres gotas al este de la terraza. Sigue sus raíces para averiguar cómo liberar a la niña de su espera.";
                 if (!Has(Watched)) return "Baja de la terraza y sigue las conchas por el oeste de la fuente. Desde la concha grande, observa a la cervatilla.";
+                if (Has(TookStone) && !Has(Ignored))
+                    return Has(Placed) ? "Observa otra espera con el guijarro a la vista." : "Deja el guijarro en la concha que mira la cervatilla.";
                 if (!Has(Asked)) return "Desde la concha, pregúntale por algo que acabas de traer al Jardín.";
                 if (!Has(TookStone)) return "Recoge el guijarro azul del banco al suroeste de la fuente.";
-                if (!Has(Placed)) return "Deja el guijarro en la concha que mira la cervatilla.";
-                if (!Has(Ignored)) return "Observa otra espera con el guijarro a la vista.";
                 if (!Has(Recorded)) return "En el borde sureste, graba la espera en el cilindro que lleva las tres gotas.";
                 if (!Has(Compared)) return "Reproduce el cilindro y compara su figura con la de la fuente hasta el final.";
                 if (!Has(Drawer)) return "Sigue el camino a la alcoba oeste. Extrae la bandeja del armario con patas de porcelana.";
@@ -58,9 +71,11 @@ namespace ElBosque.Mission
         public static bool TryLibraryGuide(out string text, out string target)
         {
             text = target = null;
-            if (!Has(Classified)) return false;
+            if (!Has(Classified) || Has(GardenGuardian.Change)) return false;
             target = Has(ToldLira) ? Interaction.GardenPassage.Map : "Lira_DosCopias";
-            if (Has(ToldLira))
+            if (Has(ToldLira) && GardenGreenhouse.Finished)
+                text = "El mapa de la flor dorada vuelve al Jardín. Las sujeciones del altar llegan hasta la terraza de la Guardiana.";
+            else if (Has(ToldLira))
                 text = Has(Conduit) ? "El mapa de la flor dorada vuelve al Jardín. El conducto que viste lleva hasta el invernadero." :
                     "El mapa de la flor dorada vuelve al Jardín. El soporte de las gotas está al este de la terraza.";
             else
@@ -135,6 +150,13 @@ namespace ElBosque.Mission
         {
             UpdateProps(false);
             if (!Available) return;
+            if (GameState.HasFlag(GardenGuardian.Change) && !fountain.enabled)
+            {
+                figure.gameObject.SetActive(false);
+                figureLight.enabled = false;
+                projection.gameObject.SetActive(false);
+                return;
+            }
             if (ambientBreathing.enabled)
             {
                 ambientBreathing.enabled = false;

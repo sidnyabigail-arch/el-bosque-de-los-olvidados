@@ -1,0 +1,39 @@
+Plano del Pantano del Olvido (rejilla de 0,2 m, cápsula del gato)
+  Gato, entrada: 0 m
+  Caseta del té: 16 m
+  Coro, mosaico: 48 m
+  Coro, peldaño intermedio: 48 m
+  Coro, pie de la escalera: 49 m
+  Laboratorio, rellano: 69 m
+  Laboratorio, puerta: 69 m
+  Tocón, pasarela de observación: 66 m
+  Pabellón del este: 80 m
+  Taller y grúa: 84 m
+  Estribo occidental: 9 m
+  Estribo oriental: 85 m
+  Salida del río: 86 m
+  Suelo alcanzable: 247 m²
+  Bordes: CAÍDA posible en 21 celdas; por ejemplo (-5.8, 0.9, 18.9), (-5.0, 0.9, 18.9), (-8.4, 0.9, 19.9), (-9.6, 0.9, 20.7), (-10.2, 0.9, 21.3), (-10.8, 0.9, 22.1)
+  RESULTADO: 0 sitios sin alcanzar, 21 celdas con caída.
+
+Con la capa de la expedición desactivada: 249 m², mismos 13 destinos y mismas 21 celdas de borde.
+
+Sondeo complementario en Play con la cápsula real, partes de seis apoyos y ocho direcciones. Cota del agua: -0,629 m.
+(-5.00, 0.90, 18.90) giro 135 altura mínima -2.978794
+(-5.00, 0.90, 18.90) giro 180 altura mínima -3.764832
+(-5.00, 0.90, 18.90) giro 225 altura mínima -3.36421
+(-8.40, 0.90, 19.90) giro 135 altura mínima -1.604769
+(-8.40, 0.90, 19.90) giro 180 altura mínima -3.353701
+(-8.40, 0.90, 19.90) giro 225 altura mínima -3.35378
+(-8.40, 0.90, 19.90) giro 270 altura mínima -2.235726
+(-9.60, 0.90, 20.70) giro 180 altura mínima -3.559298
+(-9.60, 0.90, 20.70) giro 225 altura mínima -3.76786
+(-9.60, 0.90, 20.70) giro 270 altura mínima -3.1679
+(-10.20, 0.90, 21.30) giro 180 altura mínima -2.968837
+(-10.20, 0.90, 21.30) giro 225 altura mínima -3.561789
+(-10.20, 0.90, 21.30) giro 270 altura mínima -3.556666
+(-10.20, 0.90, 21.30) giro 315 altura mínima -0.4542712
+(-10.80, 0.90, 22.10) giro 180 altura mínima -3.574085
+(-10.80, 0.90, 22.10) giro 225 altura mínima -3.995949
+(-10.80, 0.90, 22.10) giro 270 altura mínima -3.991504
+(-10.80, 0.90, 22.10) giro 315 altura mínima -1.804221

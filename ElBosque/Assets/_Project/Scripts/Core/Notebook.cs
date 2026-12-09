@@ -31,6 +31,15 @@ namespace ElBosque.Core
         static readonly List<Entry> entries = new List<Entry>();
         static readonly List<Place> places = new List<Place>();
 
+        static readonly HashSet<string> unreadEvidence = new HashSet<string>();
+        static readonly HashSet<string> unreadPlaces = new HashSet<string>();
+        public static bool HasUnreadEvidence => unreadEvidence.Count > 0;
+        public static bool HasUnreadPlaces => unreadPlaces.Count > 0;
+        public static bool IsUnread(EvidenceDefinition evidence) => unreadEvidence.Contains(evidence.Id);
+        public static bool IsUnread(Place place) => unreadPlaces.Contains(place.Name);
+        public static void MarkRead(EvidenceDefinition evidence) => unreadEvidence.Remove(evidence.Id);
+        public static void MarkRead(Place place) => unreadPlaces.Remove(place.Name);
+
         public static IReadOnlyList<Entry> Entries => entries;
         public static IReadOnlyList<Place> Places => places;
         public static string Objective { get; private set; } = "";
@@ -46,6 +55,7 @@ namespace ElBosque.Core
             if (evidence == null || Has(evidence)) return false;
             var entry = new Entry(evidence, where);
             entries.Add(entry);
+            unreadEvidence.Add(evidence.Id);
             EntryAdded?.Invoke(entry);
             Changed?.Invoke();
             return true;
@@ -62,36 +72,45 @@ namespace ElBosque.Core
         public static void NotePlace(string name, string note)
         {
             Place place = places.Find(candidate => candidate.Name == name);
+            if (place == null || place.Note != note) unreadPlaces.Add(name);
             if (place == null) places.Add(new Place { Name = name, Note = note });
             else place.Note = note;
             Changed?.Invoke();
         }
 
-        public static void Export(List<string> evidenceIds, List<string> wheres, List<string> placeNames, List<string> placeNotes)
+        public static void Export(List<string> evidenceIds, List<string> wheres, List<string> placeNames, List<string> placeNotes, List<string> unreadIds = null, List<string> unreadNames = null)
         {
             foreach (Entry entry in entries)
             {
                 evidenceIds.Add(entry.Evidence.Id);
                 wheres.Add(entry.Where);
+                if (IsUnread(entry.Evidence)) unreadIds?.Add(entry.Evidence.Id);
             }
             foreach (Place place in places)
             {
                 placeNames.Add(place.Name);
                 placeNotes.Add(place.Note);
+                if (IsUnread(place)) unreadNames?.Add(place.Name);
             }
         }
 
-        public static void Import(IList<string> evidenceIds, IList<string> wheres, string objective, IList<string> placeNames, IList<string> placeNotes, Func<string, EvidenceDefinition> resolve)
+        public static void Import(IList<string> evidenceIds, IList<string> wheres, string objective, IList<string> placeNames, IList<string> placeNotes, Func<string, EvidenceDefinition> resolve, IList<string> unreadIds = null, IList<string> unreadNames = null)
         {
             entries.Clear();
             places.Clear();
+            unreadEvidence.Clear();
+            unreadPlaces.Clear();
             for (int i = 0; i < evidenceIds.Count; i++)
             {
                 EvidenceDefinition evidence = resolve(evidenceIds[i]);
                 if (evidence != null) entries.Add(new Entry(evidence, i < wheres.Count ? wheres[i] : ""));
             }
+            if (unreadIds != null) unreadEvidence.UnionWith(unreadIds);
+            unreadEvidence.IntersectWith(entries.ConvertAll(entry => entry.Evidence.Id));
             Objective = objective ?? "";
             for (int i = 0; i < placeNames.Count; i++) places.Add(new Place { Name = placeNames[i], Note = i < placeNotes.Count ? placeNotes[i] : "" });
+            if (unreadNames != null) unreadPlaces.UnionWith(unreadNames);
+            unreadPlaces.IntersectWith(places.ConvertAll(place => place.Name));
             Changed?.Invoke();
         }
 
@@ -100,6 +119,8 @@ namespace ElBosque.Core
         {
             entries.Clear();
             places.Clear();
+            unreadEvidence.Clear();
+            unreadPlaces.Clear();
             Objective = "";
             Changed = null;
             EntryAdded = null;

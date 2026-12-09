@@ -1,0 +1,9 @@
+OK Croquis y texto accesible en el catálogo
+OK Inicio limpio, antes de decidir Nueva partida
+OK Nueva partida conserva una copia del croquis al entero (8 páginas visitadas)
+OK Avance por las páginas reales del cómic
+OK La pestaña Pruebas muestra el croquis seleccionado
+OK Se abre una partida anterior sin croquis
+OK Migración conserva exactamente un croquis
+OK El guardado separado de Sandbox sigue sin croquis de campaña
+FIN
