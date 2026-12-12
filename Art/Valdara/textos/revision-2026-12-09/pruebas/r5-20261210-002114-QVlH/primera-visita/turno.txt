@@ -1,0 +1,36 @@
+00:22:14   cerrojo de Unity ocupado: espero (60 s)
+00:23:14   cerrojo de Unity ocupado: espero (120 s)
+00:24:14   cerrojo de Unity ocupado: espero (180 s)
+00:25:14   cerrojo de Unity ocupado: espero (240 s)
+00:26:14   cerrojo de Unity ocupado: espero (300 s)
+00:27:14   cerrojo de Unity ocupado: espero (360 s)
+00:28:14   cerrojo de Unity ocupado: espero (420 s)
+00:29:14   cerrojo de Unity ocupado: espero (480 s)
+00:30:14   cerrojo de Unity ocupado: espero (540 s)
+00:31:14   cerrojo de Unity ocupado: espero (600 s)
+Unity no está disponible: Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed. (Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed.).
+00:33:05   cerrojo de Unity ocupado: espero (60 s)
+00:34:05   cerrojo de Unity ocupado: espero (120 s)
+00:35:05   cerrojo de Unity ocupado: espero (180 s)
+00:36:05   cerrojo de Unity ocupado: espero (240 s)
+00:37:05   cerrojo de Unity ocupado: espero (300 s)
+00:38:05   cerrojo de Unity ocupado: espero (360 s)
+00:39:05   cerrojo de Unity ocupado: espero (420 s)
+00:40:05   cerrojo de Unity ocupado: espero (480 s)
+00:41:05   cerrojo de Unity ocupado: espero (540 s)
+00:42:05   cerrojo de Unity ocupado: espero (600 s)
+00:43:05   cerrojo de Unity ocupado: espero (660 s)
+00:44:05   cerrojo de Unity ocupado: espero (720 s)
+00:45:05   cerrojo de Unity ocupado: espero (780 s)
+00:46:05   cerrojo de Unity ocupado: espero (840 s)
+00:47:05   cerrojo de Unity ocupado: espero (900 s)
+00:48:05   cerrojo de Unity ocupado: espero (960 s)
+00:49:05   cerrojo de Unity ocupado: espero (1020 s)
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+00:49:53   panel: Juego en la vista existente
+Resolución de Play: 1920x1080
+00:51:05   panel: Panel original restituido
+00:51:06   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+00:51:07   escenas: igual
+Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

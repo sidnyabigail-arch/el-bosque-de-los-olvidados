@@ -1,0 +1,5 @@
+Exception InvalidOperationException: Sequence contains no matching element
+System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) (at <bfb69b1d338d4d9fb894a658731311b9>:0)
+ElBosque.DevTools.LecturaLiraTest+<Checks>d__12.MoveNext () (at Assets/_Project/Scripts/DevTools/LecturaLiraTest.cs:187)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/Coroutines.cs:17)
+

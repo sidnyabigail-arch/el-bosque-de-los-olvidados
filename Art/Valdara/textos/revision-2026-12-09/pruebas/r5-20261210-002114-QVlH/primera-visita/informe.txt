@@ -1,0 +1,16 @@
+Valdara primera visita OK
+OK    Partida nueva en Valdara, aviso de objetivo activado
+OK    S00: la primera cartela enseña a moverse desde el arco
+OK    S00: el mando examina la marca de tiza del arco
+OK    S00: Mora es seleccionable y se ve un signo antes de hablar
+OK    S00: hablar con el mando inicia la presentación
+OK    S01: al acabar el saludo desaparece el signo y aparecen las tablas
+OK    El diálogo de Mora devuelve cámara y control antes de entrar en el claro
+OK    S01: recoger la tabla del río orienta hacia la tabla del mojón
+OK    S02: entrar al claro activa la Corteza y el objetivo de combate
+OK    S02: tras la resolución asistida, la segunda tabla se recoge y el aviso pide el fragmento
+OK    S08 situado: el aviso lleva al molino y la puerta se puede accionar
+OK    S08 situado: abrir el molino pregunta por la puerta del fondo y el cuaderno guarda el paso exacto
+OK    S08 situado: la observación de la ayuda se hace dentro del vestíbulo en TER
+OK    S09 situado: el objetivo menciona la copia y el patio ofrece hablar con Mora
+OK    Mora pide la copia ausente y deja el recorrido abierto

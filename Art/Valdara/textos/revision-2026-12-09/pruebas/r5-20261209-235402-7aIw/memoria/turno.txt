@@ -1,0 +1,31 @@
+23:55:02   cerrojo de Unity ocupado: espero (60 s)
+23:56:02   cerrojo de Unity ocupado: espero (120 s)
+23:57:02   cerrojo de Unity ocupado: espero (180 s)
+23:58:02   cerrojo de Unity ocupado: espero (240 s)
+23:59:02   cerrojo de Unity ocupado: espero (300 s)
+00:00:02   cerrojo de Unity ocupado: espero (360 s)
+00:01:02   cerrojo de Unity ocupado: espero (420 s)
+00:02:02   cerrojo de Unity ocupado: espero (480 s)
+00:03:02   cerrojo de Unity ocupado: espero (540 s)
+00:04:02   cerrojo de Unity ocupado: espero (600 s)
+00:05:02   cerrojo de Unity ocupado: espero (660 s)
+00:06:02   cerrojo de Unity ocupado: espero (720 s)
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+00:07:39   cerrojo de Unity ocupado: espero (60 s)
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+00:09:21   cerrojo de Unity ocupado: espero (60 s)
+00:10:21   cerrojo de Unity ocupado: espero (120 s)
+00:11:21   cerrojo de Unity ocupado: espero (180 s)
+00:12:21   cerrojo de Unity ocupado: espero (240 s)
+00:13:21   cerrojo de Unity ocupado: espero (300 s)
+00:14:21   cerrojo de Unity ocupado: espero (360 s)
+00:15:21   cerrojo de Unity ocupado: espero (420 s)
+00:16:21   cerrojo de Unity ocupado: espero (480 s)
+00:17:21   cerrojo de Unity ocupado: espero (540 s)
+00:18:21   cerrojo de Unity ocupado: espero (600 s)
+00:19:29   panel: Juego en la vista existente
+Resolución de Play: 1920x1080
+00:21:09   panel: Panel original restituido
+00:21:10   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+00:21:12   escenas: igual
+Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia
