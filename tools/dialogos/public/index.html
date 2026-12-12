@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<script>
+(() => {
+  'use strict';
+
+  function extraer(fragmento) {
+    return new URLSearchParams(fragmento.replaceAll('+', '%2B')).get('clave')?.trim() || '';
+  }
+
+  // Retirar la invitación del historial antes de construir la página o hacer peticiones.
+  function retirar() {
+    const fragmento = location.hash.slice(1);
+    if (fragmento) history.replaceState(null, '', location.pathname + location.search);
+    return extraer(fragmento);
+  }
+  let inicial = retirar();
+
+  try {
+    const tema = localStorage.getItem('elbosque.dialogos.tema');
+    if (tema === 'dark' || tema === 'light') document.documentElement.dataset.theme = tema;
+  } catch { /* Usar la preferencia del dispositivo. */ }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('form');
+    const campo = document.getElementById('clave');
+    const pegar = document.getElementById('pegar');
+    const entrar = document.getElementById('entrar');
+    const aviso = document.getElementById('aviso');
+    let pendiente = null;
+
+    function mensaje(texto, error = false) {
+      aviso.textContent = texto;
+      aviso.classList.toggle('error', error);
+    }
+
+    function ocupado(si) {
+      form.setAttribute('aria-busy', String(si));
+      pegar.disabled = entrar.disabled = campo.readOnly = si;
+      entrar.textContent = si ? 'Comprobando invitación…' : 'Entrar a la sala';
+    }
+
+    function interpretar(texto) {
+      const valor = texto.trim();
+      if (valor.includes('#')) return extraer(valor.slice(valor.indexOf('#') + 1));
+      if (valor.startsWith('clave=')) return extraer(valor);
+      // Nunca navegar al enlace pegado ni enviar una URL sin clave.
+      return /\s|:\/\//.test(valor) ? '' : valor;
+    }
+
+    async function acceso(clave) {
+      pendiente?.abort();
+      const actual = pendiente = new AbortController();
+      const tiempo = setTimeout(() => actual.abort(), 15000);
+      const login = Boolean(clave);
+      ocupado(login);
+      mensaje('');
+      campo.value = '';
+      try {
+        const res = await fetch('/api/sala', {
+          method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+          signal: actual.signal, headers: { 'Content-Type': 'application/json', 'X-Revision': '1' },
+          body: JSON.stringify(login ? { op: 'login', clave } : { op: 'sesion' })
+        });
+        if (pendiente !== actual) return;
+        if (res.status === 401 || res.status === 403) {
+          if (login) mensaje('Esta invitación no es válida. Comprueba la clave o pide un enlace nuevo.', true);
+          return;
+        }
+        const datos = res.ok && await res.json();
+        if (pendiente !== actual) return;
+        if (datos?.ok === true) {
+          location.replace('/api/sala');
+          return;
+        }
+        if (!login && res.ok) return;
+        mensaje(res.status === 429 ? 'Demasiados intentos. Espera un momento y vuelve a probar.'
+          : 'La sala no está disponible ahora. Vuelve a intentarlo en unos minutos.', true);
+      } catch {
+        if (pendiente === actual) mensaje('No se pudo conectar con la sala. Revisa tu conexión y vuelve a intentarlo.', true);
+      } finally {
+        clearTimeout(tiempo);
+        if (pendiente === actual) {
+          pendiente = null;
+          ocupado(false);
+          if (login && aviso.textContent) campo.focus();
+        }
+      }
+    }
+
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      if (entrar.disabled) return;
+      const clave = interpretar(campo.value);
+      if (clave) acceso(clave);
+      else {
+        mensaje('Pega el enlace completo de invitación o solo la clave.', true);
+        campo.focus();
+        campo.select();
+      }
+    });
+    campo.addEventListener('input', () => mensaje(''));
+    pegar.addEventListener('click', async () => {
+      campo.focus();
+      try {
+        const clave = interpretar(await navigator.clipboard.readText());
+        if (!clave) {
+          mensaje('Copia primero tu enlace de invitación o la clave.', true);
+          return;
+        }
+        campo.value = clave;
+        mensaje('Clave pegada. Pulsa «Entrar a la sala».');
+      } catch {
+        mensaje('Usa la opción Pegar de tu dispositivo en el campo de la clave.');
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      const clave = retirar();
+      if (clave) acceso(clave);
+    });
+    acceso(inicial);
+    inicial = '';
+  }, { once: true });
+})();
+</script>
+<title>Acceso privado · El bosque de los olvidados</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#24362f;--faint:#52645a;--paper:#f2f1e8;--surface:#fffdf7;--rule:#d3d6c8;--border:#798c7e;--green:#205547;--hover:#346c59;--on-green:white;--accent:#85411d;--danger:#a33035;--focus:#925213}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+@supports(color:light-dark(white,black)){
+  :root{--ink:light-dark(#24362f,#eeeade);--faint:light-dark(#52645a,#b0beb5);--paper:light-dark(#f2f1e8,#101c18);--surface:light-dark(#fffdf7,#1c2c27);--rule:light-dark(#d3d6c8,#3c5048);--border:light-dark(#798c7e,#81988c);--green:light-dark(#205547,#94d7b8);--hover:light-dark(#346c59,#b6e7cc);--on-green:light-dark(white,#102e26);--accent:light-dark(#85411d,#f2bb81);--danger:light-dark(#a33035,#ffb4ae);--focus:light-dark(#925213,#ffc47c)}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(14px,4vw,46px);background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,508px);min-width:0;border:1px solid var(--rule);border-radius:17px;overflow:hidden;background:var(--surface);box-shadow:0 14px 55px #0c2e2311}
+.bosque{display:block;width:100%;height:auto;background:#133b34}
+.contenido{padding:clamp(21px,6vw,37px) clamp(20px,6vw,40px) 18px}
+.privada{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;font-size:.76rem;color:var(--accent)}
+h1{margin:12px 0;font:500 clamp(1.85rem,5.2vw,2.37rem)/1.11 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0;color:var(--faint)}
+form{margin-top:24px}
+label{display:block;margin-bottom:7px;font-size:.94rem;font-weight:600}
+.campo{display:flex;gap:9px}
+button,input{min-height:47px;font:inherit;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:9px 12px}
+input{width:100%;min-width:0}
+input::placeholder{color:var(--faint);opacity:1}
+button{cursor:pointer;color:var(--green);font-weight:650}
+button:disabled{cursor:wait;opacity:.75}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#pegar:hover:enabled{background:var(--paper)}
+#entrar{width:100%;margin-top:13px;background:var(--green);color:var(--on-green);border-color:transparent}
+#entrar:hover:enabled{background:var(--hover)}
+#aviso{font-size:.9rem;line-height:1.42;margin-top:10px;min-height:1.5em}
+.error{color:var(--danger)}
+@media(max-height:620px){.bosque{height:96px;object-fit:cover}.contenido{padding-block:20px 10px}}
+</style>
+</head>
+<body>
+<main>
+<svg class="bosque" viewBox="0 0 510 158" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="noche" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0e302f"/><stop offset="1" stop-color="#568173"/>
+    </linearGradient>
+    <radialGradient id="luz"><stop stop-color="#efd396" stop-opacity=".42"/><stop offset="1" stop-color="#efd396" stop-opacity="0"/></radialGradient>
+    <path id="pino" d="M0 0 -10 26 -5 23 -17 45 -10 42 -23 67 -14 62 -30 88 -4 82 -3 102 3 102 4 82 30 88 14 62 23 67 10 42 17 45 5 23 10 26Z"/>
+    <g id="arboleda"><use href="#pino" transform="translate(0 17) scale(.72)"/><use href="#pino" transform="translate(19 26) scale(.61)"/><use href="#pino" transform="translate(43 0) scale(.96)"/><use href="#pino" transform="translate(74 28) scale(.58)"/><use href="#pino" transform="translate(96 20) scale(.71)"/></g>
+  </defs>
+  <path fill="url(#noche)" d="M0 0h510v158H0z"/>
+  <circle cx="298" cy="62" r="93" fill="url(#luz)"/><circle cx="298" cy="62" r="30" fill="#f9e1ab"/>
+  <g fill="#efd597"><circle cx="199" cy="36" r="1"/><circle cx="165" cy="15" r="1.5"/><circle cx="233" cy="22" r=".85"/><circle cx="348" cy="28" r="1.3"/><circle cx="383" cy="11" r=".8"/><circle cx="268" cy="12" r=".9"/><circle cx="109" cy="34" r="1"/><circle cx="410" cy="46" r="1.4"/></g>
+  <g fill="#476d60"><path d="M0 58Q122 43 248 86Q295 98 393 56L510 49V158H0Z"/><use href="#arboleda" transform="translate(116 34) scale(.56)"/><use href="#arboleda" transform="translate(179 55) scale(.41)"/><use href="#arboleda" transform="translate(312 54) scale(.36)"/></g>
+  <g fill="#275347"><path d="M0 80 Q96 44 208 93 T510 58 V158H0Z"/><use href="#arboleda" transform="translate(89 38) scale(.85)"/><use href="#arboleda" transform="translate(313 45) scale(.65)"/><use href="#arboleda" transform="translate(388 19) scale(.87)"/></g>
+  <path fill="#8fa68b" d="M208 158Q318 134 252 119Q226 111 282 103Q244 112 264 117Q352 139 273 158Z"/>
+  <g fill="#153e36">
+    <path d="M0 55Q119 65 184 108L241 130 168 158H0ZM510 53Q408 88 301 127L332 158H510Z"/>
+    <use href="#arboleda" transform="translate(42 -6) scale(1.31)"/><use href="#arboleda" transform="translate(350 14) scale(1.05)"/>
+    <path d="M198 116V94H193L217 75 244 94H238V116Z"/><path d="M228 76h5v13h-5z"/>
+  </g>
+  <g fill="#ffda8f"><path d="M207 95h6v7h-6zm13 0h6v7h-6z"/><circle cx="216" cy="99" r="32" fill="url(#luz)"/></g>
+  <g fill="#0b2b28"><path d="M0 99Q150 101 229 158H0ZM510 95Q372 117 306 158H510Z"/><use href="#arboleda" transform="translate(-34 -25) scale(1.76)"/><use href="#arboleda" transform="translate(420 -34) scale(1.8)"/><use href="#pino" transform="translate(153 66) scale(.89)"/><use href="#pino" transform="translate(380 57) scale(.91)"/></g>
+  <g fill="#f5d991"><circle cx="162" cy="114" r="1.7"/><circle cx="130" cy="123" r="1"/><circle cx="185" cy="130" r="1.2"/><circle cx="341" cy="118" r="1.45"/><circle cx="365" cy="103" r="1"/><circle cx="388" cy="129" r="1.8"/></g>
+</svg>
+<div class="contenido">
+<div class="privada"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="8" width="12" height="8.5" rx="2"/><path d="M4.5 8V5a3.5 3.5 0 1 1 7 0v3M8 11.5v2"/></svg>Revisión privada</div>
+<h1>El bosque de los olvidados</h1>
+<p>Abre tu invitación o pega la clave. En la sala, los demás verán tu cursor y el borrador mientras escribes.</p>
+<form autocomplete="off" method="post">
+  <label for="clave">Enlace o clave de invitación</label>
+  <div class="campo">
+    <input type="password" id="clave" aria-describedby="aviso" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <button id="pegar" type="button" disabled>Pegar</button>
+  </div>
+  <button id="entrar" type="submit" disabled>Entrar a la sala</button>
+  <p id="aviso" role="status" aria-live="polite" aria-atomic="true"></p>
+  <noscript><p>Activa JavaScript para comprobar tu invitación.</p></noscript>
+</form>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.cursores-remotos {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+.cursores-remotos * { pointer-events: none; }
+.cursor-remoto {
+  --cursor: #176253;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  color: white;
+}
+.cursor-remoto[hidden] { display: none; }
+.cursor-remoto[data-color="1"] { --cursor: #7540a0; }
+.cursor-remoto[data-color="2"] { --cursor: #a04326; }
+.cursor-remoto[data-color="3"] { --cursor: #265ab0; }
+.cursor-remoto[data-color="4"] { --cursor: #ab315f; }
+.cursor-remoto[data-color="5"] { --cursor: #77510c; }
+.cursor-remoto svg {
+  position: absolute;
+  inset: 0 auto auto 0;
+  fill: var(--cursor);
+  stroke: white;
+  filter: drop-shadow(0 1px 2px #00160d63);
+}
+.cursor-remoto span {
+  position: absolute;
+  top: 17px;
+  left: 13px;
+  width: max-content;
+  max-width: min(13rem, 43vw);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--cursor);
+  color: white;
+  border-radius: 2px 8px 8px 8px;
+  padding: 4px 9px;
+  font: 600 .82rem/1.35 system-ui, sans-serif;
+  box-shadow: 0 2px 7px #00160d33;
+}
+.cursor-remoto.a-izquierda span { left: auto; right: 5px; border-radius: 8px 2px 8px 8px; }
+.cursor-remoto.arriba span { top: auto; bottom: 4px; }
+.cursor-remoto.sin-puntero svg { display: none; }
+.cursor-remoto.sin-puntero::before {
+  content: "";
+  position: absolute;
+  inset: -5px auto auto -5px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--cursor);
+  border: 1px solid white;
+}
+.cursor-remoto.sin-puntero span { top: -12px; left: 9px; bottom: auto; border-radius: 8px; }
+.cursor-remoto.sin-puntero.a-izquierda span { left: auto; right: 9px; }
+:root[data-theme="dark"] .cursor-remoto span { box-shadow: 0 0 0 1px #ffffff88, 0 2px 8px #0008; }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-remoto.en-movimiento { transition: transform 115ms linear; }
+}
+@media print { .cursores-remotos { display: none; } }

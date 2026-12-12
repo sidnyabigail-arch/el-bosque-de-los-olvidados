@@ -1,0 +1,143 @@
+#panorama {
+  width: min(1060px, 93%);
+  margin: 28px auto 54px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#panorama[hidden] { display: none; }
+#panorama p, #panorama details, #panorama h2 { margin: 0; }
+#panorama button, #panorama summary {
+  cursor: pointer;
+  font: inherit;
+  color: var(--green);
+  min-height: 42px;
+}
+#panorama button {
+  max-width: 100%;
+  padding: 8px 12px;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+#panorama button:hover { background: var(--ref); }
+#panorama .pan-principal { background: var(--green); border-color: var(--green); color: var(--on-green); }
+#panorama .pan-principal:hover { background: var(--green-hover); }
+#panorama .pan-enlace { padding: 5px 0; text-decoration: underline; text-underline-offset: .2em; border: 0; background: none; }
+#panorama .pan-enlace:hover, #panorama .pan-pistas summary:hover { color: var(--accent); }
+#panorama :is(button, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+#panorama .pan-partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+#panorama .pan-parte {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.1vw, 28px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ref-rule);
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+}
+#panorama .pan-rango, #panorama .pan-num {
+  color: var(--accent);
+  font: 700 .76rem/1.45 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+#panorama h2 { color: var(--ink); font: 500 clamp(1.65rem, 2.6vw, 2.05rem)/1.16 Georgia, serif; letter-spacing: -.02em; }
+#panorama .pan-parte h2 { margin: 9px 0 14px; }
+#panorama .pan-relato { line-height: 1.58; }
+#panorama .pan-pistas { margin-block: 7px 0; }
+#panorama .pan-pistas summary { padding-block: 9px; font-size: .93rem; font-weight: 650; }
+#panorama .pan-pistas ul { margin: 0; padding: 10px 12px 12px 30px; background: var(--ref); font-size: .93rem; }
+#panorama .pan-pistas li + li { margin-top: 9px; }
+#panorama .pan-recientes { margin-bottom: 14px; }
+#panorama .pan-recientes summary { padding-block: 8px; font-size: .93rem; font-weight: 650; }
+#panorama .pan-total-cambios { color: var(--faint); font-size: .87rem; font-weight: 500; }
+#panorama .pan-parte > .pan-total-cambios { margin: 0 0 14px; }
+#panorama .pan-recientes .pan-total-cambios { display: inline-block; margin-left: 12px; color: var(--accent); }
+#panorama .pan-recientes ol { list-style: none; padding: 0 12px; margin: 0; border-left: 2px solid var(--ref-rule); }
+#panorama .pan-recientes li { padding: 3px 0 9px; font-size: .88rem; line-height: 1.4; }
+#panorama .pan-recientes li + li { border-top: 1px solid var(--line); }
+#panorama .pan-recientes .pan-enlace { display: inline; margin-right: 12px; min-height: 34px; }
+#panorama .pan-recientes .pan-autor { font-size: .82rem; }
+#panorama .pan-balance { border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; }
+#panorama .pan-avance { display: flex; gap: 14px; font-size: .88rem; align-items: center; color: var(--faint); }
+#panorama progress { flex: 1; min-width: 24px; height: 7px; accent-color: var(--green); border: none; background: var(--line); border-radius: 5px; overflow: hidden; }
+#panorama progress::-webkit-progress-bar { background: var(--line); }
+#panorama progress::-webkit-progress-value { background: var(--green); }
+#panorama progress::-moz-progress-bar { background: var(--green); }
+#panorama .pan-turno { margin: 6px 0 12px; font-size: .9rem; font-weight: 550; }
+#panorama .pan-reparto, #panorama .pan-cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#panorama .pan-revision { margin: 38px 0 6px; }
+#panorama .pan-ayuda, #panorama .pan-momento { color: var(--faint); }
+#panorama h3.pan-rango { margin: 26px 0 8px; }
+#panorama .pan-capitulo { border-top: 1px solid var(--line); }
+#panorama .pan-capitulo:last-child { border-bottom: 1px solid var(--line); }
+#panorama .pan-capitulo > summary { display: flex; align-items: center; list-style: none; gap: 14px; padding: 14px 12px; }
+#panorama .pan-capitulo > summary::-webkit-details-marker { display: none; }
+#panorama .pan-capitulo > summary::before {
+  content: "";
+  width: 8px; height: 8px; flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+#panorama .pan-capitulo[open] > summary::before { transform: rotate(45deg); }
+#panorama .pan-capitulo > summary:hover, #panorama .pan-capitulo[open] > summary { background: var(--ref); }
+#panorama .pan-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 24%) 96px; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+#panorama .pan-nombre, #panorama .pan-estado { display: grid; gap: 3px; min-width: 0; }
+#panorama .pan-titulo { font: 500 1.35rem/1.23 Georgia, serif; color: var(--ink); }
+#panorama .pan-estado, #panorama .pan-cuenta, #panorama .pan-autor { font-size: .875rem; color: var(--faint); }
+#panorama .pan-asignado { font-weight: 650; color: var(--green); }
+#panorama .pan-cuenta { text-align: end; }
+#panorama .pan-con-cambios { font-weight: 700; color: var(--accent); }
+#panorama .pan-detalle { padding: 18px 26px 23px 36px; background: var(--surface); }
+#panorama .pan-sinopsis { margin-bottom: 15px; line-height: 1.6; max-width: 80ch; white-space: pre-wrap; }
+#panorama .pan-lista { margin: 22px 0 0; padding: 0; list-style: none; }
+#panorama .pan-cambio { padding-top: 9px; border-top: 1px solid var(--line); }
+#panorama .pan-cambio + .pan-cambio { margin-top: 12px; }
+#panorama .pan-cabecera { gap: 4px 14px; line-height: 1.3; }
+#panorama .pan-autor { margin-left: auto; }
+#panorama .pan-momento { font-size: .9rem; margin-bottom: 10px; }
+#panorama .pan-comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#panorama .pan-comparar > div { display: block; min-width: 0; padding: 12px 15px; background: var(--soft); border: 0; }
+#panorama .pan-comparar strong { display: block; color: var(--faint); font-size: .83rem; margin-bottom: 4px; }
+#panorama .pan-comparar .contenido { white-space: pre-wrap; }
+@media (min-width: 861px) {
+  #panorama .pan-partes:not(:has(details[open])) { align-items: stretch; }
+}
+@media (max-width: 860px) {
+  #panorama .pan-partes, #panorama .pan-comparar { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #panorama .pan-autor { margin-left: 0; }
+}
+@media (max-width: 620px) {
+  #panorama { margin-top: 17px; }
+  #panorama .pan-fila { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
+  #panorama .pan-nombre { grid-column: 1 / -1; }
+  #panorama .pan-estado, #panorama .pan-cuenta { font-size: .82rem; }
+  #panorama .pan-capitulo > summary { padding: 15px 10px 14px 6px; gap: 12px; }
+  #panorama .pan-detalle { padding: 15px 12px 20px; }
+  #panorama .pan-autor { flex-basis: 100%; margin-bottom: 6px; }
+  #panorama .pan-reparto button { flex-grow: 1; min-height: 44px; }
+}
+@media print {
+  #panorama .pan-reparto, #panorama .pan-pistas { display: none; }
+  #panorama .pan-capitulo { display: block; break-inside: avoid; }
+  #panorama h2 { break-before: auto; }
+}
+#panorama .pan-vigente { margin: 0 0 15px; padding: 10px 14px; border-left: 2px solid var(--ref-rule); background: var(--ref); }
+#panorama .pan-vigente h4 { margin: 0 0 4px; color: var(--green); font-size: .93rem; }
+#panorama .pan-vigente ol { list-style: none; margin: 0; padding: 0; }
+#panorama .pan-vigente li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 15px; font-size: .93rem; line-height: 1.4; }
+#panorama .pan-vigente li + li { margin-top: 4px; border-top: 1px solid var(--line); }
+#panorama .pan-vigente .pan-enlace { min-height: 32px; font-size: .85rem; }
+#panorama .pan-vigente p + p { margin-top: 3px; }
+#panorama .pan-vigente strong { font-weight: 600; }
+#panorama .pan-vigente em { color: var(--faint); }
+@media (max-width: 520px) {
+  #panorama .pan-vigente { padding: 10px; }
+  #panorama .pan-vigente li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  #panorama .pan-vigente li + li { margin-top: 9px; }
+}

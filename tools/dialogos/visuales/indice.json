@@ -1,0 +1,1099 @@
+{
+  "fichas": {
+    "009": {
+      "id": "guion.00.01.00",
+      "titulo": "La cocina de Alma",
+      "boton": "Ver el croquis",
+      "vistas": [
+        {
+          "label": "Cuaderno",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "croquis-casa-alma"
+          ],
+          "pie": "El dibujo del cuaderno sitúa la ventana a la izquierda del hogar. El detalle de la taza muestra la grieta y las dos grapas."
+        }
+      ],
+      "persona": "alma",
+      "nombre": "Alma"
+    },
+    "039": {
+      "id": "valdara.mapa_de_la_plaza",
+      "titulo": "El mapa de Mora",
+      "boton": "Ver el mapa",
+      "vistas": [
+        {
+          "label": "En la plaza",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "084": {
+      "id": "valdara.cerradura_pip",
+      "titulo": "Por la cerradura",
+      "boton": "Ver la escena",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "084-cerradura"
+          ],
+          "pie": "A través de la cerradura se ven la llama inmóvil y una mano junto a la taza."
+        }
+      ]
+    },
+    "094": {
+      "id": "valdara.marca_explanada",
+      "titulo": "El mapa de Mora",
+      "boton": "Comparar mapas",
+      "vistas": [
+        {
+          "label": "Al amanecer",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-sin-nombres"
+          ],
+          "pie": "El círculo rojo y el dibujo de la casa siguen en su sitio. El espacio donde figuraban los nombres ha quedado en blanco."
+        },
+        {
+          "label": "Antes de la noche",
+          "tipo": "Mapa anterior · ficha 039",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "095": {
+      "id": "Mora_Plaza.explanada",
+      "titulo": "El mapa de Mora",
+      "boton": "Comparar mapas",
+      "vistas": [
+        {
+          "label": "Al amanecer",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-sin-nombres"
+          ],
+          "pie": "El círculo rojo y el dibujo de la casa siguen en su sitio. El espacio donde figuraban los nombres ha quedado en blanco."
+        },
+        {
+          "label": "Antes de la noche",
+          "tipo": "Mapa anterior · ficha 039",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "096": {
+      "id": "valdara.corto_mapa_de_mora",
+      "titulo": "El mapa de Mora",
+      "boton": "Comparar mapas",
+      "vistas": [
+        {
+          "label": "Al amanecer",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-sin-nombres"
+          ],
+          "pie": "El círculo rojo y el dibujo de la casa siguen en su sitio. El espacio donde figuraban los nombres ha quedado en blanco."
+        },
+        {
+          "label": "Antes de la noche",
+          "tipo": "Mapa anterior · ficha 039",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "097": {
+      "id": "Mora_Plaza.losa",
+      "titulo": "El mapa de Mora",
+      "boton": "Comparar mapas",
+      "vistas": [
+        {
+          "label": "Al amanecer",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-sin-nombres"
+          ],
+          "pie": "El círculo rojo y el dibujo de la casa siguen en su sitio. El espacio donde figuraban los nombres ha quedado en blanco."
+        },
+        {
+          "label": "Antes de la noche",
+          "tipo": "Mapa anterior · ficha 039",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "109": {
+      "id": "valdara.molino.diario",
+      "titulo": "Diario de la molinera",
+      "boton": "Leer el diario",
+      "vistas": [
+        {
+          "label": "La rueda seca",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Diario01a",
+            "Diario01b"
+          ],
+          "pie": "La molinera señala la conexión del este en la segunda página.",
+          "lineas": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "El circuito",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Diario02a",
+            "Diario02b"
+          ],
+          "pie": "El dibujo del soporte acompaña las instrucciones sobre la placa testigo.",
+          "lineas": [
+            3,
+            4
+          ]
+        },
+        {
+          "label": "Escena I",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "109-diario-1"
+          ],
+          "pie": "Primer pliego. A la izquierda, la rueda seca. A la derecha, la marca del este."
+        },
+        {
+          "label": "Escena II",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "109-diario-2"
+          ],
+          "pie": "Segundo pliego. La molinera dibujó el circuito junto a sus notas sobre la placa testigo."
+        }
+      ]
+    },
+    "115": {
+      "id": "valdara.corto.salida_molino",
+      "titulo": "Los caminos del reparto",
+      "boton": "Ver el plano",
+      "vistas": [
+        {
+          "label": "El reparto",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-reparto"
+          ],
+          "pie": "En el croquis de Mora se distinguen la rueda del molino, el farol del este y la torre de las dos campanadas."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "124": {
+      "id": "valdara.biblioteca.armario",
+      "titulo": "El armario aislado",
+      "boton": "Ver el armario",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "124-armario"
+          ],
+          "pie": "Las copias anteriores se guardan detrás de estas puertas verdes."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "127": {
+      "id": "valdara.biblioteca.copias",
+      "titulo": "Los dos libros de Lira",
+      "boton": "Cotejar los libros",
+      "vistas": [
+        {
+          "label": "Habitantes",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro01a",
+            "Registro01b"
+          ],
+          "pie": "Compara quién figura como responsable de la casa del farol.",
+          "lineas": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "Rutas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro02a",
+            "Registro02b"
+          ],
+          "pie": "Fíjate en el destino de la misma carga en los dos registros.",
+          "lineas": [
+            3,
+            4
+          ]
+        },
+        {
+          "label": "Campanas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro03a",
+            "Registro03b"
+          ],
+          "pie": "Compara el punto de relevo del primer toque.",
+          "lineas": [
+            5,
+            6
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "127-habitantes"
+          ],
+          "pie": "La misma vivienda aparece en ambos libros. Compara el renglón «Responsable»."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "128": {
+      "id": "Lira_DosCopias.hallazgos",
+      "titulo": "Los dos libros de Lira",
+      "boton": "Cotejar los libros",
+      "vistas": [
+        {
+          "label": "Habitantes",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro01a",
+            "Registro01b"
+          ],
+          "pie": "Compara quién figura como responsable de la casa del farol."
+        },
+        {
+          "label": "Rutas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro02a",
+            "Registro02b"
+          ],
+          "pie": "Fíjate en el destino de la misma carga en los dos registros."
+        },
+        {
+          "label": "Campanas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Registro03a",
+            "Registro03b"
+          ],
+          "pie": "Compara el punto de relevo del primer toque."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "132": {
+      "id": "valdara.biblioteca.archivo",
+      "titulo": "El archivo de fichas",
+      "boton": "Ver el archivo",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "132-archivo"
+          ],
+          "pie": "Las etiquetas de marfil identifican los cajones conectados a la raíz."
+        }
+      ]
+    },
+    "133": {
+      "id": "valdara.biblioteca.copias.envios",
+      "titulo": "La cinta de Pip y los envíos",
+      "boton": "Cotejar los envíos",
+      "vistas": [
+        {
+          "label": "I · Rueda",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio01a",
+            "Envio01b"
+          ],
+          "pie": "Compara los símbolos y las puntadas de la cinta con el sello de la rueda.",
+          "lineas": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "II · Casa",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio02a",
+            "Envio02b"
+          ],
+          "pie": "Compara el cierre de la cinta con el sello de la casa.",
+          "lineas": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "III · Torre",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio03a",
+            "Envio03b"
+          ],
+          "pie": "Compara la cinta de Pip con el sello de la torre.",
+          "lineas": [
+            4,
+            5
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "133-envio"
+          ],
+          "pie": "El libro pone el cierre de la cinta de Pip junto al sello del envío."
+        }
+      ],
+      "persona": "pip",
+      "nombre": "Pip"
+    },
+    "134": {
+      "id": "valdara.biblioteca.caja",
+      "titulo": "La caja de testigos",
+      "boton": "Ver la caja",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "134-caja"
+          ],
+          "pie": "Una cinta violeta rodea el cofre donde se protege la ficha."
+        }
+      ]
+    },
+    "135": {
+      "id": "Lira_DosCopias.recibo",
+      "titulo": "La cinta de Pip y los envíos",
+      "boton": "Cotejar los envíos",
+      "vistas": [
+        {
+          "label": "I · Rueda",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio01a",
+            "Envio01b"
+          ],
+          "pie": "Compara los símbolos y las puntadas de la cinta con el sello de la rueda."
+        },
+        {
+          "label": "II · Casa",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio02a",
+            "Envio02b"
+          ],
+          "pie": "Compara el cierre de la cinta con el sello de la casa."
+        },
+        {
+          "label": "III · Torre",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Envio03a",
+            "Envio03b"
+          ],
+          "pie": "Compara la cinta de Pip con el sello de la torre."
+        }
+      ],
+      "persona": "pip",
+      "nombre": "Pip"
+    },
+    "141": {
+      "id": "Testigo_Mora.objeto",
+      "titulo": "Los caminos del reparto",
+      "boton": "Ver el plano",
+      "vistas": [
+        {
+          "label": "El reparto",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-reparto"
+          ],
+          "pie": "En el croquis de Mora se distinguen la rueda del molino, el farol del este y la torre de las dos campanadas."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "143": {
+      "id": "Testigo_Lira.objeto",
+      "titulo": "El registro de paquetes",
+      "boton": "Ver los sellos",
+      "vistas": [
+        {
+          "label": "El resguardo",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "entradas-almacen"
+          ],
+          "pie": "La copia del almacén reúne tres envíos. Los sellos y las puntadas del cordón permiten comparar cada asiento con el recibo."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "144": {
+      "id": "valdara.testigos.mapa",
+      "titulo": "Los caminos del reparto",
+      "boton": "Ver el plano",
+      "vistas": [
+        {
+          "label": "El reparto",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-reparto"
+          ],
+          "pie": "En el croquis de Mora se distinguen la rueda del molino, el farol del este y la torre de las dos campanadas."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "145": {
+      "id": "valdara.testigos.cierre",
+      "titulo": "El cierre de dos hojas",
+      "boton": "Ver el cierre",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "145-cierre"
+          ],
+          "pie": "El reverso permite seguir el surco de la lima de una hoja a la otra."
+        }
+      ],
+      "persona": "brumo",
+      "nombre": "Brumo"
+    },
+    "146": {
+      "id": "valdara.testigos.paquete",
+      "titulo": "El registro de paquetes",
+      "boton": "Ver los sellos",
+      "vistas": [
+        {
+          "label": "El resguardo",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "entradas-almacen"
+          ],
+          "pie": "La copia del almacén reúne tres envíos. Los sellos y las puntadas del cordón permiten comparar cada asiento con el recibo."
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "146-resguardo"
+          ],
+          "pie": "En el registro se ven la carga, el sello y las puntadas de cada paquete."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "161": {
+      "id": "valdara.biblioteca.atril",
+      "titulo": "El libro de registro",
+      "boton": "Abrir el libro",
+      "vistas": [
+        {
+          "label": "El atril",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Atril01a",
+            "Atril01b"
+          ],
+          "pie": "La nota de Lira figura en la página de la derecha.",
+          "lineas": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "161-atril"
+          ],
+          "pie": "El cuaderno abierto y la campanilla comparten el atril de la biblioteca."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "178": {
+      "id": "valdara.registro.cuaderno_casa",
+      "titulo": "Mi cuaderno enlazado",
+      "boton": "Abrir el cuaderno",
+      "vistas": [
+        {
+          "label": "Mi anotación",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "MemoriaCasa",
+            "MemoriaTestigos"
+          ],
+          "pie": "Versión de la puerta. En la otra hoja queda lo que vieron Lira y Brumo.",
+          "lineas": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "178-puerta"
+          ],
+          "pie": "El gato anota lo que vio en el solar. Lira y Brumo firman en la página de enfrente."
+        }
+      ],
+      "persona": "gato",
+      "nombre": "Tú"
+    },
+    "179": {
+      "id": "valdara.registro.cuaderno_cinta",
+      "titulo": "Mi cuaderno enlazado",
+      "boton": "Abrir el cuaderno",
+      "vistas": [
+        {
+          "label": "Mi anotación",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "MemoriaCinta",
+            "MemoriaTestigos"
+          ],
+          "pie": "Versión de las puntadas. En la otra hoja queda lo que vieron Lira y Brumo.",
+          "lineas": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "179-puntadas"
+          ],
+          "pie": "En esta partida el gato eligió dejar constancia de las puntadas de la cinta."
+        }
+      ],
+      "persona": "gato",
+      "nombre": "Tú"
+    },
+    "182": {
+      "id": "valdara.biblioteca.firma_nara",
+      "titulo": "La letra de la campanera",
+      "boton": "Comparar las cartas",
+      "vistas": [
+        {
+          "label": "La letra",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Nara01a",
+            "Nara01b"
+          ],
+          "pie": "Mira cómo termina la palabra «camino» en cada hoja.",
+          "lineas": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "Las marcas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Nara02a",
+            "Nara02b"
+          ],
+          "pie": "Compara las muescas del badajo y las marcas al pie de las páginas.",
+          "lineas": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "Escena I",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "182-letra"
+          ],
+          "pie": "Primer cotejo. La carta para Alma y la nota del armario permiten comparar dos palabras manuscritas."
+        },
+        {
+          "label": "Escena II",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "182-firma"
+          ],
+          "pie": "Segundo cotejo. Bajo los dos dibujos de la campanilla se ven la huella y el sello del archivo."
+        }
+      ]
+    },
+    "185": {
+      "id": "Lira_DosCopias.nara_rutas",
+      "titulo": "La letra de la campanera",
+      "boton": "Comparar las cartas",
+      "vistas": [
+        {
+          "label": "La letra",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Nara01a",
+            "Nara01b"
+          ],
+          "pie": "Mira cómo termina la palabra «camino» en cada hoja."
+        },
+        {
+          "label": "Las marcas",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "Nara02a",
+            "Nara02b"
+          ],
+          "pie": "Compara las muescas del badajo y las marcas al pie de las páginas."
+        }
+      ]
+    },
+    "187": {
+      "id": "Lira_DosCopias.nara_pista_jardin",
+      "titulo": "El camino del Jardín",
+      "boton": "Ver la ruta",
+      "vistas": [
+        {
+          "label": "Hacia la fuente",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "camino-jardin"
+          ],
+          "pie": "La carta de la biblioteca señala el recorrido desde el archivo hasta la fuente del Jardín por el arco sur."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "203": {
+      "id": "jardin.familia.registro",
+      "titulo": "El registro del accidente",
+      "boton": "Leer las hojas",
+      "vistas": [
+        {
+          "label": "El canal",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "FamiliaFuente01a",
+            "FamiliaFuente01b"
+          ],
+          "pie": "El parte del accidente y las palabras de la madre sobre la concha.",
+          "lineas": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "La primera vuelta",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "FamiliaFuente02a",
+            "FamiliaFuente02b"
+          ],
+          "pie": "El relato del día siguiente junto al sello del cilindro.",
+          "lineas": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "203-canal"
+          ],
+          "pie": "Primer pliego. El relato del canal se lee junto a un fragmento del cuaderno de la madre."
+        }
+      ]
+    },
+    "205": {
+      "id": "Lira_DosCopias.nara_soportes",
+      "titulo": "El camino del Jardín",
+      "boton": "Ver la ruta",
+      "vistas": [
+        {
+          "label": "Hacia la fuente",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "camino-jardin"
+          ],
+          "pie": "La carta de la biblioteca señala el recorrido desde el archivo hasta la fuente del Jardín por el arco sur."
+        },
+        {
+          "label": "Hacia la biblioteca",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "camino-biblioteca"
+          ],
+          "pie": "La tablilla junto al arco del Jardín lleva un libro abierto y el nombre de la biblioteca de Lira."
+        }
+      ],
+      "persona": "lira",
+      "nombre": "Lira"
+    },
+    "213": {
+      "id": "jardin.invernadero.desgaste",
+      "titulo": "Una estación gastada",
+      "boton": "Ver las marcas",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "213-laton"
+          ],
+          "pie": "Sobre el latón se distinguen los arañazos entre las marcas de las estaciones."
+        }
+      ]
+    },
+    "214": {
+      "id": "jardin.invernadero.conversacion",
+      "titulo": "El cilindro de las tres gotas",
+      "boton": "Ver el cilindro",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "214-cilindro"
+          ],
+          "pie": "El sello de la grabación y las voces que se escuchan al examinarla."
+        }
+      ]
+    },
+    "235": {
+      "id": "SwampInvestigation.Report",
+      "titulo": "El cuaderno de Mora y la ficha de Eira",
+      "boton": "Ver el cuaderno de Mora",
+      "vistas": [
+        {
+          "label": "Dibujo y ficha",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "ficha-guardia-eira"
+          ],
+          "pie": "Después de cotejar la grabación, el gato puede consultar la lámina en la mesa junto al fonógrafo. A la izquierda están las hermanas y el poste con dos muescas. A la derecha, la ficha de guardia de Eira."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "290": {
+      "id": "VillageCrisis.WorkshopPage",
+      "titulo": "La lista de las mechas",
+      "boton": "Ver el cuaderno",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "290-mechas"
+          ],
+          "pie": "La anotación del taller conserva la firma del aprendiz en el cuaderno de viaje."
+        }
+      ]
+    },
+    "295": {
+      "id": "VillageCrisis.Name.map",
+      "titulo": "El mapa de Mora",
+      "boton": "Comparar mapas",
+      "vistas": [
+        {
+          "label": "Al amanecer",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "mora-sin-nombres"
+          ],
+          "pie": "El círculo rojo y el dibujo de la casa siguen en su sitio. El espacio donde figuraban los nombres ha quedado en blanco."
+        },
+        {
+          "label": "Antes de la noche",
+          "tipo": "Mapa anterior · ficha 039",
+          "imagenes": [
+            "mora-con-nombres"
+          ],
+          "pie": "El camino del pozo se bifurca hacia el este. Bajo la casa rodeada en rojo se leen los nombres de Pip y Elio."
+        }
+      ],
+      "persona": "mora",
+      "nombre": "Mora"
+    },
+    "395": {
+      "id": "guion.13.02.00",
+      "titulo": "La cocina de Alma",
+      "boton": "Ver el croquis",
+      "vistas": [
+        {
+          "label": "Cuaderno",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "croquis-casa-alma"
+          ],
+          "pie": "El dibujo del cuaderno sitúa la ventana a la izquierda del hogar. El detalle de la taza muestra la grieta y las dos grapas."
+        }
+      ],
+      "persona": "alma",
+      "nombre": "Alma"
+    },
+    "396": {
+      "id": "HeartJourney.538",
+      "titulo": "La cocina de Alma",
+      "boton": "Ver el croquis",
+      "vistas": [
+        {
+          "label": "Cuaderno",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "croquis-casa-alma"
+          ],
+          "pie": "El dibujo del cuaderno sitúa la ventana a la izquierda del hogar. El detalle de la taza muestra la grieta y las dos grapas."
+        },
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "396-croquis"
+          ],
+          "pie": "El dibujo del cuaderno sirve para comparar la posición de la ventana y el hogar."
+        }
+      ],
+      "persona": "alma",
+      "nombre": "Alma"
+    },
+    "397": {
+      "id": "HeartJourney.539",
+      "titulo": "La cocina de Alma",
+      "boton": "Ver el croquis",
+      "vistas": [
+        {
+          "label": "Cuaderno",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "croquis-casa-alma"
+          ],
+          "pie": "El dibujo del cuaderno sitúa la ventana a la izquierda del hogar. El detalle de la taza muestra la grieta y las dos grapas."
+        }
+      ],
+      "persona": "alma",
+      "nombre": "Alma"
+    },
+    "398": {
+      "id": "HeartJourney.547",
+      "titulo": "La campanilla en la mesa",
+      "boton": "Ver la escena",
+      "vistas": [
+        {
+          "label": "En escena",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "398-mesa"
+          ],
+          "pie": "En la casa reconstruida, la campanilla queda junto a las dos tazas sobre la mesa."
+        }
+      ]
+    },
+    "399": {
+      "id": "HeartJourney.627",
+      "titulo": "La cocina de Alma",
+      "boton": "Ver el croquis",
+      "vistas": [
+        {
+          "label": "Cuaderno",
+          "tipo": "Documento del juego",
+          "imagenes": [
+            "croquis-casa-alma"
+          ],
+          "pie": "El dibujo del cuaderno sitúa la ventana a la izquierda del hogar. El detalle de la taza muestra la grieta y las dos grapas."
+        }
+      ],
+      "persona": "alma",
+      "nombre": "Alma"
+    },
+    "324": {
+      "id": "guion.11.01.00",
+      "titulo": "Plano del mercado",
+      "boton": "Comparar el plano",
+      "vistas": [
+        {
+          "label": "Primera visita",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-inicial"
+          ],
+          "pie": "Al fijar la marca de regreso se ven el pozo y el mercado. Las calles aún desconocidas quedan fuera del plano."
+        },
+        {
+          "label": "Tras cruzar y volver",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-atajo"
+          ],
+          "pie": "El paso entre el mercado y la calle media aparece como atajo comprobado después de recorrerlo en ambos sentidos."
+        },
+        {
+          "label": "Vista avanzada · tras el lector",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-lector"
+          ],
+          "pie": "Al regresar a la placa después de preparar la copia en el lector, el plano reúne nueve sectores, desde el pozo hasta el taller de Nara y el lector."
+        }
+      ]
+    },
+    "325": {
+      "id": "subbosque.placa del retorno",
+      "titulo": "Plano del mercado",
+      "boton": "Comparar el plano",
+      "vistas": [
+        {
+          "label": "Primera visita",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-inicial"
+          ],
+          "pie": "Al fijar la marca de regreso se ven el pozo y el mercado. Las calles aún desconocidas quedan fuera del plano."
+        },
+        {
+          "label": "Tras cruzar y volver",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-atajo"
+          ],
+          "pie": "El paso entre el mercado y la calle media aparece como atajo comprobado después de recorrerlo en ambos sentidos."
+        },
+        {
+          "label": "Vista avanzada · tras el lector",
+          "tipo": "Captura del juego",
+          "imagenes": [
+            "subbosque-plano-lector"
+          ],
+          "pie": "Al regresar a la placa después de preparar la copia en el lector, el plano reúne nueve sectores, desde el pozo hasta el taller de Nara y el lector."
+        }
+      ]
+    }
+  },
+  "fuentes": {
+    "croquis-casa-alma": "ElBosque/Assets/_Project/Art/Lectura/CroquisCasaAlma.png",
+    "mora-con-nombres": "ElBosque/Assets/_Project/Art/Lectura/PlanoTempranoDeMora.png",
+    "mora-sin-nombres": "ElBosque/Assets/_Project/Art/Lectura/PlanoDeMoraSinNombres.png",
+    "mora-reparto": "ElBosque/Assets/_Project/Art/Lectura/PliegoTestigoMapa.png",
+    "entradas-almacen": "ElBosque/Assets/_Project/Art/Lectura/PliegoTestigoPaquete.png",
+    "camino-jardin": "ElBosque/Assets/_Project/Art/Lectura/CaminoJardin.png",
+    "camino-biblioteca": "ElBosque/Assets/_Project/Art/Lectura/CaminoBiblioteca.png",
+    "Diario01a": "ElBosque/Assets/_Project/Art/Lectura/Diario01a.png",
+    "Diario01b": "ElBosque/Assets/_Project/Art/Lectura/Diario01b.png",
+    "Diario02a": "ElBosque/Assets/_Project/Art/Lectura/Diario02a.png",
+    "Diario02b": "ElBosque/Assets/_Project/Art/Lectura/Diario02b.png",
+    "Registro01a": "ElBosque/Assets/_Project/Art/Lectura/Registro01a.png",
+    "Registro01b": "ElBosque/Assets/_Project/Art/Lectura/Registro01b.png",
+    "Registro02a": "ElBosque/Assets/_Project/Art/Lectura/Registro02a.png",
+    "Registro02b": "ElBosque/Assets/_Project/Art/Lectura/Registro02b.png",
+    "Registro03a": "ElBosque/Assets/_Project/Art/Lectura/Registro03a.png",
+    "Registro03b": "ElBosque/Assets/_Project/Art/Lectura/Registro03b.png",
+    "Envio01a": "ElBosque/Assets/_Project/Art/Lectura/Envio01a.png",
+    "Envio01b": "ElBosque/Assets/_Project/Art/Lectura/Envio01b.png",
+    "Envio02a": "ElBosque/Assets/_Project/Art/Lectura/Envio02a.png",
+    "Envio02b": "ElBosque/Assets/_Project/Art/Lectura/Envio02b.png",
+    "Envio03a": "ElBosque/Assets/_Project/Art/Lectura/Envio03a.png",
+    "Envio03b": "ElBosque/Assets/_Project/Art/Lectura/Envio03b.png",
+    "Atril01a": "ElBosque/Assets/_Project/Art/Lectura/Atril01a.png",
+    "Atril01b": "ElBosque/Assets/_Project/Art/Lectura/Atril01b.png",
+    "Nara01a": "ElBosque/Assets/_Project/Art/Lectura/Nara01a.png",
+    "Nara01b": "ElBosque/Assets/_Project/Art/Lectura/Nara01b.png",
+    "Nara02a": "ElBosque/Assets/_Project/Art/Lectura/Nara02a.png",
+    "Nara02b": "ElBosque/Assets/_Project/Art/Lectura/Nara02b.png",
+    "FamiliaFuente01a": "ElBosque/Assets/_Project/Art/Lectura/FamiliaFuente01a.png",
+    "FamiliaFuente01b": "ElBosque/Assets/_Project/Art/Lectura/FamiliaFuente01b.png",
+    "FamiliaFuente02a": "ElBosque/Assets/_Project/Art/Lectura/FamiliaFuente02a.png",
+    "FamiliaFuente02b": "ElBosque/Assets/_Project/Art/Lectura/FamiliaFuente02b.png",
+    "MemoriaCasa": "ElBosque/Assets/_Project/Art/Lectura/MemoriaCasa.png",
+    "MemoriaTestigos": "ElBosque/Assets/_Project/Art/Lectura/MemoriaTestigos.png",
+    "MemoriaCinta": "ElBosque/Assets/_Project/Art/Lectura/MemoriaCinta.png",
+    "109-diario-1": "Art/Valdara/jugabilidad/revision-2026-12-10/lira3/01-diario-abierto.png",
+    "109-diario-2": "Art/Valdara/jugabilidad/revision-2026-12-10/lira3/03-diagrama.png",
+    "124-armario": "Art/Valdara/biblioteca/revision/en-juego/05-armario.jpg",
+    "127-habitantes": "Art/Valdara/jugabilidad/revision-2026-12-10/lira3/05-cotejo-elio.png",
+    "132-archivo": "Art/Valdara/biblioteca/revision/en-juego/05-archivo.jpg",
+    "133-envio": "Art/Valdara/jugabilidad/revision-2026-12-10/lira3/06-cinta-y-envio.png",
+    "134-caja": "Art/Valdara/biblioteca/revision/en-juego/05-caja.jpg",
+    "145-cierre": "Art/Valdara/biblioteca/revision/memoria-compartida/testigos-en-el-solar.jpg",
+    "146-resguardo": "Art/Valdara/biblioteca/revision/memoria-compartida/testigos-en-el-solar.jpg",
+    "161-atril": "Art/Valdara/biblioteca/revision/en-juego/05-atril.jpg",
+    "178-puerta": "Art/Valdara/biblioteca/revision/memoria-compartida/cuaderno-en-el-atril.jpg",
+    "179-puntadas": "Art/Valdara/biblioteca/revision/memoria-compartida/elegir-formar-parte.jpg",
+    "182-letra": "Art/JardinUltimo/expedicion/revision/firma-de-nara.jpg",
+    "182-firma": "Art/JardinUltimo/expedicion/revision/firma-de-nara.jpg",
+    "203-canal": "Art/JardinUltimo/expedicion/revision-2026-12-10/recorrido/cervatilla/capturas/01-accidente-y-procedencia.jpg",
+    "213-laton": "Art/JardinUltimo/expedicion/revision/invernadero/revision-2026-12-10/vidrio2/ins-desgaste.png",
+    "214-cilindro": "Art/JardinUltimo/expedicion/revision/invernadero/revision-2026-12-10/vidrio2/ins-cilindro.png",
+    "290-mechas": "Art/Valdara/jugabilidad/defensa/revision/despedidas/01-la-firma.png",
+    "396-croquis": "Art/Comic/apertura/revision/croquis/croquis-ampliado.png",
+    "398-mesa": "Art/CorazonBlanco/region/revision-2026-12-10/play3/fase2/fases-04-cocina.png",
+    "084-cerradura": ".coord-visual/ronda2/pruebas-equipo-10/revision-casa/capturas/valdara.cerradura_pip.png",
+    "gato": "ElBosque/Assets/_Project/UI/Resources/DialogPortraits/gato.png",
+    "pip": "ElBosque/Assets/_Project/UI/Resources/DialogPortraits/pip.png",
+    "mora": "ElBosque/Assets/_Project/UI/Resources/DialogPortraits/mora.png",
+    "brumo": "ElBosque/Assets/_Project/UI/Resources/DialogPortraits/brumo.png",
+    "lira": "ElBosque/Assets/_Project/UI/Resources/DialogPortraits/lira.png",
+    "alma": "Art/Personajes/conceptos/alma-v1.png",
+    "ficha-guardia-eira": "ElBosque/Assets/_Project/UI/Resources/FichaDeGuardiaEira.png",
+    "subbosque-plano-inicial": "Art/Subbosque/plano-mercado/revision-2026-12-11/01-mercado.png",
+    "subbosque-plano-atajo": "Art/Subbosque/plano-mercado/revision-2026-12-11/02-atajo.png",
+    "subbosque-plano-lector": "Art/Subbosque/plano-mercado/revision-2026-12-11/03-nueve-sectores.png"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "partes": [
+    {
+      "titulo": "La casa que falta en Valdara",
+      "capitulos": "Prólogo y capítulos 1 a 4",
+      "relato": "Hace veintidós años, Nara abrió un paso para que su hija Alma pudiera salir del bosque. Ahora el gato, hijo de Alma, entra por primera vez para buscar a su abuela. En Valdara, Pip lo ayuda a colgar un farol y le ata una cinta violeta para que pueda reconocerlo. A la mañana siguiente, la casa de Pip ha desaparecido y los vecinos ya no recuerdan al niño ni a su padre, Elio. En la cinta quedan dos puntadas, una larga y otra corta. A partir de ese pequeño detalle, el gato y sus vecinos reconstruyen juntos lo que pasó en el este de la aldea.",
+      "continuidad": [
+        "El gato creció fuera del bosque. Al principio recuerda los cambios que los vecinos olvidan porque el archivo todavía no lo conoce.",
+        "El fragmento de ancla alcanza para proteger la pasarela o el depósito. La casa de Pip desaparece en ambas versiones de la noche.",
+        "Al registrarse con Lira y Brumo, el gato acepta que también él puede olvidar. Las anotaciones que guardan juntos les permiten comprobar lo que vieron."
+      ]
+    },
+    {
+      "titulo": "El derecho a volver",
+      "capitulos": "Capítulos 5 a 13 y epílogo",
+      "relato": "En la biblioteca, el gato ha reconocido la letra de Nara en una nota sobre dos lugares donde el bosque guarda el pasado. Una niña espera junto a una fuente y una voz llama desde el Pantano. Averiguar qué les ocurrió abre el camino a la torre de su abuela. Cuando por fin el gato puede salir del bosque, decide regresar a Valdara. Quiere que Pip, Elio y los demás tengan la misma libertad de elegir.",
+      "continuidad": [
+        "El Jardín y el Pantano se pueden visitar en cualquier orden. Para llegar a la Aldea Sumergida hacen falta los testimonios de Cambio y Memoria.",
+        "Una voz o una imagen pueden repetir una escena antigua. Para encontrar a Pip y Elio, el gato sigue la pista de la cinta y busca señales de lo que han vivido desde que desaparecieron.",
+        "Nara aún sostiene los caminos de la aldea. Abrir una salida para el gato y conseguir que su abuela pueda dejar su puesto son dos tareas distintas."
+      ]
+    }
+  ],
+  "capitulos": [
+    {
+      "titulo": "La carta que encontró el camino",
+      "resumen": "Una campanilla suena dentro de un cofre en casa de Alma. Junto a ella, el gato encuentra una carta de Nara, su abuela, que lleva veintidós años separada de su hija. Alma le cuenta cómo consiguió salir del bosque y le entrega la campanilla para que vaya en busca de Nara."
+    },
+    {
+      "titulo": "El sendero de las piedras blancas",
+      "resumen": "El bosque cierra el camino a espaldas del gato. Con ayuda de Mora, la cartógrafa, consigue reparar el puente y llegar a Valdara, donde conoce a Pip. Al anochecer ve cómo unas raíces blancas deshacen un cobertizo que Pip asegura que nunca estuvo allí."
+    },
+    {
+      "titulo": "Un lugar para esta noche",
+      "resumen": "Brumo le presta una cabaña al gato y le enseña a proteger la pasarela o el depósito durante la noche. Tres golpes despiertan al gato y Pip lo guía hasta su casa, donde por la cerradura se ve a otro Pip repetir el mismo gesto. Cuando Elio llega al umbral junto a su hijo, la casa se pliega y ambos desaparecen."
+    },
+    {
+      "titulo": "El molino que recuerda",
+      "resumen": "Una rueda grabada en la losa del solar conduce al gato hasta el molino. Siguiendo el diario de la molinera, consigue que el agua vuelva a mover las palas y oye a Elio pedirle a Pip que se quede junto a la luz. Mora reconoce en la placa del molino la conexión que dibujó en su mapa."
+    },
+    {
+      "titulo": "La biblioteca de las ausencias",
+      "resumen": "Lira encuentra el nombre de Elio en una copia antigua del registro. Cuando ella, Mora y Brumo reúnen sus pruebas en el solar, la silueta de la casa reaparece unos instantes. El gato decide unirse a la red de testigos y reconoce la firma de Nara en una nota que señala dos caminos."
+    },
+    {
+      "titulo": "El Jardín del Último Atardecer",
+      "resumen": "En un atardecer que no termina, una cervatilla espera a su madre junto a la fuente y repite el mismo gesto. El registro familiar y un cilindro revelan que alguien ordenó reproducir sin descanso aquel recuerdo de la niña. A petición de la Guardiana, el gato deja que termine la tarde y recupera el testimonio de Cambio."
+    },
+    {
+      "titulo": "El Pantano del Olvido",
+      "resumen": "El gato oye a Timo en una cabaña vacía mientras el propio Timo camina a su lado. Al rastrear las voces encuentra una grabación de Mora y su hermana Eira, y consigue verificar el testimonio de Memoria. De vuelta en Valdara, Mora reconoce una expresión de su hermana."
+    },
+    {
+      "titulo": "La Aldea Sumergida",
+      "resumen": "Entre los tejados del lago, el gato ayuda a los habitantes de un refugio y descubre que alguien impidió la evacuación de la aldea. Uno de los vecinos reconoce la señal de la casa de Pip y le habla de otro refugio más profundo. Al quedar libre, el Barquero entrega al gato una llave cuya placa señala el camino a la torre de Nara."
+    },
+    {
+      "titulo": "La torre de la campanera",
+      "resumen": "El gato sigue las campanas de las Cumbres del Eco hasta una mesa con dos tazas, donde por fin encuentra a Nara. Su abuela le explica por qué los caminos aún dependen de ella y le entrega la placa de Despedida. Con un soporte portátil, Nara puede acompañarlo dentro del bosque."
+    },
+    {
+      "titulo": "El último sendero",
+      "resumen": "La llave del Barquero y los tres testimonios abren un paso al exterior. El gato cruza, vuelve a por sus cosas y se despide de los vecinos, pero las raíces irrumpen en la plaza a plena luz del día. Aunque el camino sigue abierto, el gato decide quedarse a defender Valdara."
+    },
+    {
+      "titulo": "La noche que no terminó",
+      "resumen": "Después de ayudar a los vecinos a cruzar los puentes, el gato investiga por qué hay un Brumo en la plaza y otro en la casa comunal. Tras detener la repetición en el sótano, reúnen los tres testimonios en los soportes de emergencia. La aldea empieza a compartir la carga de Nara y Timo descubre una conexión bajo el pozo."
+    },
+    {
+      "titulo": "El Subbosque",
+      "resumen": "La cinta y el trazado del molino guían al gato hasta el refugio donde Pip y Elio siguen vivos. Después de llevarlos a Valdara, descubre que el archivo ha añadido su propia imagen a una fotografía antigua. Los registros revelan que el Conservador mantuvo una orden de emergencia que le permitía retener a los vecinos y ocultar sus testimonios al árbol."
+    },
+    {
+      "titulo": "El camino hacia el árbol blanco",
+      "resumen": "En la asamblea, Nara explica qué les ocurrirá a los ecos y a quienes han construido una vida propia si se restaura el pacto. Mora, Brumo, Lira y Timo escuchan las pruebas y deciden si participan. Con el apoyo de la aldea, el gato y su abuela llegan hasta el sello del Corazón Blanco."
+    },
+    {
+      "titulo": "El Conservador",
+      "resumen": "El Conservador encierra al gato en una copia de la casa de Alma. El dibujo del cuaderno y la campanilla auténtica le permiten reconocer el engaño y volver al sello. Con Memoria, Cambio y Despedida, la comunidad recupera la autoridad sobre el pacto y cesan las desapariciones."
+    },
+    {
+      "titulo": "Un lugar al que regresar",
+      "resumen": "Semanas después, el gato arregla el cierre de la cabaña y envía a Alma una carta con el camino dibujado. Cuando su madre llega a casa de Nara, las dos vuelven a conversar junto a las tazas. El gato elige quedarse un tiempo en Valdara y sabe que podrá ir a visitar a Alma cuando quiera."
+    }
+  ]
+}

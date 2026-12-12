@@ -1,0 +1,64 @@
+#invitacion {
+  --margen: clamp(16px, 4vw, 26px);
+  width: min(34rem, calc(100% - 24px));
+  max-width: none;
+  max-height: 92vh;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 18px 80px #051d1859;
+  overflow-wrap: anywhere;
+}
+#invitacion::backdrop { background: rgb(4 21 18 / 65%); }
+#invitacion [hidden], #invitacion p:empty { display: none; }
+#invitacion .inv-titulo, #invitacion .inv-pie { padding: 16px var(--margen); background: var(--surface); }
+#invitacion .inv-titulo { border-bottom: 1px solid var(--line); }
+#invitacion h2 { font: 500 clamp(22px, 4vw, 28px)/1.2 Georgia, serif; margin: 0; }
+#invitacion p { font: .95rem/1.5 system-ui, sans-serif; margin: 8px 0 0; color: var(--faint); }
+#invitacion .inv-contenido { padding: 18px var(--margen); }
+#invitacion label { font: 650 1rem/1.4 system-ui, sans-serif; }
+#invitacion .inv-fila { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+#invitacion input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  font: 1rem/1.4 system-ui, sans-serif;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+}
+#invitacion button { min-height: 42px; padding: 9px 16px; font: 600 .94rem/1.3 system-ui, sans-serif; }
+#invitacion button:disabled { cursor: wait; opacity: .6; }
+#invitacion #invitacion-estado { color: var(--green); }
+#invitacion #invitacion-error, #invitacion-advertencia { color: var(--danger); }
+#invitacion-reintentar { margin-top: 12px; }
+#invitacion #invitacion-renovar {
+  margin-top: 10px;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#invitacion-pregunta {
+  padding: 12px 16px;
+  background: var(--surface);
+  border-left: 3px solid var(--danger);
+  margin-top: 6px;
+}
+#invitacion-cerrar, #invitacion-atras { color: var(--green); border: 1px solid var(--control-border); background: transparent; }
+#invitacion-cerrar:hover, #invitacion-atras:hover { background: var(--soft); }
+#invitacion-confirmar { background: var(--danger); color: var(--surface); }
+#invitacion-confirmar:hover { text-decoration: underline; }
+#invitacion .inv-pie { border-top: 1px solid var(--line); text-align: right; }
+@media (max-width: 460px) {
+  #invitacion .inv-fila button { flex: 1 1 100%; }
+}
+@media print { #invitacion, #invitacion::backdrop { display: none; } }

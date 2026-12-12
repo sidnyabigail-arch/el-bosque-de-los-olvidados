@@ -1,0 +1,114 @@
+/* Paleta del lector. El modo oscuro sólo se aplica en pantalla. */
+:root {
+  color-scheme: light;
+  --ink: #24362f;
+  --paper: #faf8f0;
+  --faint: #52645a;
+  --accent: #85411d;
+  --line: #d3d6c8;
+  --surface: #fffdf7;
+  --soft: #f1f0e6;
+  --green: #205547;
+  --on-green: #fff;
+  --green-hover: #346c59;
+  --danger: #a33035;
+  --added: #12603f;
+  --deleted: #922d36;
+  --add-bg: #d8f1df;
+  --del-bg: #fbe2df;
+  --control-border: #798c7e;
+  --focus: #925213;
+  --stage: #f1ecdf;
+  --ref: #e8eee4;
+  --ref-rule: #608370;
+  --say-line: #e5e6db;
+  --speaker: #1f5d52;
+  --masthead: #153c34;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #eeeade;
+    --paper: #121d1a;
+    --faint: #b0beb5;
+    --accent: #f2bb81;
+    --line: #3c5048;
+    --surface: #1c2c27;
+    --soft: #192822;
+    --green: #94d7b8;
+    --on-green: #102e26;
+    --green-hover: #b6e7cc;
+    --danger: #ffa99e;
+    --added: #a7ebbd;
+    --deleted: #ffb4ae;
+    --add-bg: #183f30;
+    --del-bg: #4a292b;
+    --control-border: #768f82;
+    --focus: #ffc47c;
+    --stage: #302c23;
+    --ref: #20362d;
+    --ref-rule: #72ad92;
+    --say-line: #2f423a;
+    --speaker: #93d6bd;
+    --masthead: #102f28;
+  }
+
+  header { background-color: var(--masthead); }
+  nav { background-color: var(--soft); }
+  input, select, textarea {
+    color: var(--ink);
+    background-color: var(--surface);
+    border-color: var(--control-border);
+    accent-color: var(--green);
+  }
+  input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }
+  button { background-color: var(--green); color: var(--on-green); }
+  button:hover { background-color: var(--green-hover); }
+  .bottom { color: var(--faint); }
+  .bottom button { background: transparent; color: var(--green); }
+  main summary { color: var(--green); }
+  :is(button, input, select, textarea, summary, a):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  header :focus-visible, #tema:focus-visible { outline-color: #ffd08c; }
+  ::selection { color: var(--on-green); background: var(--green); }
+}
+
+.say { border-color: var(--say-line); }
+.say b { color: var(--speaker); }
+aside a, .opt b, .opt span { color: var(--accent); }
+.stage, .opt { background-color: var(--stage); }
+.stage span { color: var(--faint); }
+.ref { background-color: var(--ref); border-color: var(--ref-rule); }
+.ref p { color: var(--ink); }
+ins { color: var(--added); background: var(--add-bg); text-decoration: underline; text-underline-offset: .15em; }
+del { color: var(--deleted); background: var(--del-bg); text-decoration: line-through; }
+ins, del { text-decoration-thickness: .08em; }
+
+#tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  min-height: 44px;
+  min-width: 9.5em;
+  padding: .55em .9em;
+  font-size: .94rem;
+  line-height: 1.25;
+  color: #fff6dc;
+  border: 1px solid #96ac99;
+  background: transparent;
+  white-space: nowrap;
+}
+#tema[hidden] { display: none; }
+#tema svg { flex: none; color: #f4ce90; }
+#tema:hover { color: #fffaf0; background: #285547; border-color: #f4ce90; }
+
+@media print {
+  :root { --ink: #111; --paper: white; --surface: white; --soft: white; --faint: #333; }
+  #tema, .top-actions { display: none; }
+  header, body, .ref, .opt, .stage { color: black; background: white; }
+  header p, .over { color: #222; }
+}
