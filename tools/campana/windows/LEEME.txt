@@ -1,0 +1,36 @@
+EL BOSQUE DE LOS OLVIDADOS
+Guía para tu primera partida en Windows
+
+PARA EMPEZAR
+
+1. Abre el único archivo .exe que recibiste y elige una carpeta vacía.
+   El destino propuesto es Documentos\El bosque de los olvidados.
+2. Cuando termine, abre esa carpeta y haz doble clic en ElBosque.exe.
+3. Elige «Nueva partida» para empezar la historia. Puedes avanzar por
+   el cómic a tu ritmo con E, Intro o el botón inferior del mando.
+
+CONTROLES
+
+Acción              Teclado y ratón        Mando (botones de Xbox)
+Moverte             WASD o flechas         Stick izquierdo
+Mirar               Mover el ratón         Stick derecho
+Correr              Mayús izquierda        Pulsar el stick izquierdo
+Hablar o usar       E                      A (abajo)
+Dar un zarpazo      Clic izquierdo         X (izquierda)
+Esquivar            Espacio                B (derecha)
+Tocar la campanilla R                      Y (arriba)
+Abrir el cuaderno   Tab o F                View (dos rectángulos)
+Pausar              Esc                    Menú (tres líneas)
+
+PARA SEGUIR OTRO DÍA
+
+Abre la pausa, elige «Guardar» y espera a ver «Partida guardada»
+antes de salir. Si estás en combate o en una escena, espera a
+recuperar el control. La próxima vez, abre ElBosque.exe y elige
+«Continuar» para retomar tu última partida guardada.
+
+Si algo se atasca, cuéntale a equipo dónde estabas, qué intentaste
+hacer y qué ocurrió. Una captura y saber si usabas teclado o mando
+le ayudarán a encontrar el problema.
+
+¡Buen viaje por el bosque!
