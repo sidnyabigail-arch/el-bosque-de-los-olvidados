@@ -1,0 +1,7 @@
+Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
+Prueba de barquero de C07 desde /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/reloj-ssd-211017/reloj/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/barquero-foco-221620-1105140/barquero
+Resultado de barquero: 0. barquero salida · Rumbo a las Cumbres del Eco · AldeaSumergida · (-8.25, 2.32, 11.55)
+Partidas restauradas y verificadas por SHA-256.
+Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
+Continuidad barquero → cumbres OK. cumbres entrada · Rumbo a las Cumbres del Eco · AldeaSumergida · (-8.25, 2.32, 11.55)
+Resultado del turno: 0

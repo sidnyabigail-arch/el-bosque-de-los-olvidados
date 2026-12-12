@@ -14,3 +14,10 @@ molino_rueda	-3	37	30	0	iso	orilla sur frente a la rueda del molino (−1,9, 42,
 casa_pip_farol	25	-1.5	45	0	iso	delante de la casa de Pip, faroles en (21,3, −1,2) y (15,8, −0,6)
 biblioteca_arbol	-36.5	32	-60	0	iso	pasado el puente B, la biblioteca en su árbol al noroeste
 interior_cabana	-29.5	4.6	0	0	ter	dentro de la cabaña de Brumo (zona TER), mirando al fondo
+molino_palanca	-7.1	46.0	90	0	ter	R1 molino: esquina de la palanca, vestíbulo, gato a 1,9 m del muro divisorio
+molino_vestibulo	-10.5	47.0	90	0	ter	R1 molino: vestíbulo entero desde la puerta, mirando al muro divisorio
+molino_umbral_dentro	-11.1	47.0	270	0	ter	R1 molino: desde dentro hacia la puerta y el umbral
+molino_umbral_fuera	-14.0	47.0	90	0	-	R1 molino: desde el patio hacia la puerta y el umbral
+molino_cuarto	-3.9	47.5	90	0	ter	R1 molino: cuarto de mantenimiento, desde la compuerta
+molino2_entrada	-10.5	47.0	90	0	ter	R1 molino: desde la puerta (fija el encuadre TER hacia el divisorio)
+molino2_palanca	-7.1	46.0	90	0	ter	R1 molino: esquina de la palanca, gato a 2 m del divisorio

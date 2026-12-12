@@ -29,12 +29,13 @@ LUZ_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 _luz_pid_editor(){
   local pid
   pid=$(sed -n 's/.*"process_id" *: *\([0-9][0-9]*\).*/\1/p' "$1/ElBosque/Library/EditorInstance.json" 2>/dev/null | head -1)
-  [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | grep -qx -- '-projectpath' && echo "$pid"
+  [ -n "$pid" ] && [ -r "/proc/$pid/cmdline" ] &&
+    tr '\0' '\n' < "/proc/$pid/cmdline" | grep -qix -- '-projectpath' && echo "$pid"
 }
 _luz_ruta_editor(){
   local pid
   pid=$(_luz_pid_editor "$_luz_fisica")
-  [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | awk 'p { print; exit } $0 == "-projectpath" { p = 1 }'
+  [ -n "$pid" ] && tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | awk 'p { print; exit } tolower($0) == "-projectpath" { p = 1 }'
 }
 _luz_fisica=$(cd "$LUZ_DIR/../.." && pwd -P)
 _luz_pe=$(_luz_ruta_editor)

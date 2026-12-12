@@ -1,0 +1,23 @@
+Guardado de combate pendiente.
+/tmp/legibilidad-corteza-1212/toma-LIYjSG0x/guardado.json
+Turno · Corteza #568105584920694904 · señuelo colocado=True · gato=(25.72, 0.04, -0.92) · atacante=(26.82, 0.08, -1.00) · guardia=(30.77, 0.08, -1.30)
+HUD · aviso visible 1 · frame=193
+Medida de aviso · Corteza · separación cámara=(-3.58, -1.78, -2.55) · proporción del umbral=4.98 · gato=(25.72, 0.02, -0.92) · guardia=(31.01, 0.08, -1.30)
+Captura · aviso-separado.png · frame=193 · Corteza · delta=(-3.58, -1.78, -2.55) · 1920x1080
+HUD · retirado 1 · frame=216
+Turno · Corteza #568105584920652188 · señuelo colocado=True · gato=(24.93, 1.54, -0.87) · atacante=(30.94, 0.08, -1.29) · guardia=(26.28, 0.08, -0.96)
+HUD · aviso visible 2 · frame=400
+Medida de aviso · Corteza · separación cámara=(-0.25, 0.34, 0.48) · proporción del umbral=0.61 · gato=(24.93, 1.52, -0.87) · guardia=(25.96, 0.08, -1.25)
+Captura · aviso-junto.png · frame=400 · Corteza · delta=(-0.25, 0.34, 0.48) · 1920x1080
+Solapamiento · Corteza #568105584920652188 · delta cámara=(-0.25, 0.34, 0.48) · rombo=(-0.34, 0.42, 0.00) · pantalla=(1005.64, 596.14, 41.22)
+HUD · retirado 2 · frame=413
+OK · aviso y retirada · Corteza #568105584920652188
+Turno · Corteza #568105584920694904 · señuelo colocado=True · gato=(31.79, 0.04, -1.29) · atacante=(26.63, 0.08, -1.32) · guardia=(30.44, 0.08, -1.30)
+Turno · Corteza #568105584920694904 · señuelo colocado=True · gato=(32.32, 0.04, -1.10) · atacante=(30.52, 0.08, -1.92) · guardia=(30.99, 0.08, -1.30)
+HUD · aviso visible 1 · frame=643
+Medida de aviso · Corteza · separación cámara=(0.58, -0.10, -0.15) · proporción del umbral=0.80 · gato=(32.32, 0.02, -1.10) · guardia=(30.99, 0.08, -1.30)
+Captura · aviso-junto-relevo.png · frame=643 · Corteza · delta=(0.58, -0.10, -0.15) · 1920x1080
+Solapamiento · Corteza #568105584920694904 · delta cámara=(0.58, -0.10, -0.15) · rombo=(0.34, 0.42, 0.00) · pantalla=(972.76, 585.55, 38.47)
+HUD · retirado 1 · frame=659
+OK · aviso y retirada · Corteza #568105584920694904
+FIN · ambos turnos y sus banderines comprobados

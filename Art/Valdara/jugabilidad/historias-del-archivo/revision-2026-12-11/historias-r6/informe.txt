@@ -1,0 +1,47 @@
+La casa de Brumo y las dos residencias de Vela OK
+OK    Foco real · Examinar el ensamble marcado por Brumo
+OK    Foco real · Calcar la planta bajo la corrección
+OK    Foco real · Cotejar el registro protegido
+OK    Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+OK    El traslado conserva las marcas de ambas historias sin añadir ninguna
+OK    Foco real · Consultar con Brumo el plano del solar
+OK    Foco real · Conservar la mesa de familia
+OK    Foco real · Compartir el primer pan con la viajera
+OK    Foco real · Colgar la escuadra junto al catre
+OK    Tras cargar, desenlace exclusivo mesa
+OK    Foco real · Descansar en la casa de viajeros
+OK    Foco real · Examinar el ensamble marcado por Brumo
+OK    Foco real · Calcar la planta bajo la corrección
+OK    Foco real · Cotejar el registro protegido
+OK    Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+OK    El traslado conserva las marcas de ambas historias sin añadir ninguna
+OK    Foco real · Consultar con Brumo el plano del solar
+OK    Foco real · Adaptar el umbral para viajeros
+OK    Foco real · Compartir el primer pan con la viajera
+OK    Foco real · Colgar la escuadra junto al catre
+OK    Tras cargar, desenlace exclusivo puerta
+OK    Foco real · Descansar en la casa de viajeros
+OK    Foco real · Leer el nuevo final en los márgenes
+OK    Foco real · Prensar ambos finales con la huella de tu pata
+OK    Foco real · Leer la respuesta que acaba de aparecer
+OK    Foco real · Copiar la declaración de la encuadernadora
+OK    Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+OK    El traslado conserva las marcas de ambas historias sin añadir ninguna
+OK    Foco real · Mostrar a Lira las dos versiones
+OK    Foco real · Coser un pliego sin nombre al lomo
+OK    Foco real · Ofrecerle una habitación junto al atril
+OK    Foco real · Registrar con Lira el nombre elegido
+OK    Tras cargar, desenlace exclusivo quedarse
+OK    Foco real · Consultar a Vela el índice de pistas
+OK    Foco real · Leer el nuevo final en los márgenes
+OK    Foco real · Prensar ambos finales con la huella de tu pata
+OK    Foco real · Leer la respuesta que acaba de aparecer
+OK    Foco real · Copiar la declaración de la encuadernadora
+OK    Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+OK    El traslado conserva las marcas de ambas historias sin añadir ninguna
+OK    Foco real · Mostrar a Lira las dos versiones
+OK    Foco real · Coser un pliego sin nombre al lomo
+OK    Foco real · Invitarla a probar la biblioteca viajera
+OK    Foco real · Registrar con Lira el nombre elegido
+OK    Tras cargar, desenlace exclusivo viajar
+OK    Foco real · Consultar a Vela la cartera de expedición

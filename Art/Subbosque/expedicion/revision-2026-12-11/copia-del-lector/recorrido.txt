@@ -1,0 +1,35 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Partida de entrada cargada con SaveSystem
+0.9 s · 0.0 m · (-9.77, 1.55, 8.84) · OK · La firma y la foto exterior proceden de la partida de entrada
+0.9 s · 0.0 m · (-9.77, 1.55, 8.84) · OK · Registro de Nara y orden presentes; el lector sigue pendiente
+0.9 s · 0.0 m · (-9.77, 1.55, 8.84) · Inicio a pie · De la calle del taller al mosaico por el puente de los estandartes
+8.0 s · 14.4 m · (-0.75, 1.42, 1.80) · OK · De la calle del taller al mosaico por el puente de los estandartes a pie · 14.4 m recorridos
+8.0 s · 14.4 m · (-0.75, 1.42, 1.80) · Inicio a pie · Ramal del mosaico al andén del lector
+15.9 s · 25.7 m · (2.65, 2.42, -8.89) · OK · Ramal del mosaico al andén del lector a pie · 11.3 m recorridos
+15.9 s · 25.7 m · (2.65, 2.42, -8.89) · OK · Atril vacío · testimonio_memoria
+18.7 s · 30.5 m · (6.76, 2.42, -7.50) · OK · Acción visible · Colocar el testimonio de Memoria
+19.9 s · 30.5 m · (6.76, 2.42, -7.50) · OK · Testimonio depositado · testimonio_memoria
+19.9 s · 30.5 m · (6.76, 2.42, -7.50) · OK · Atril vacío · testimonio_cambio
+25.1 s · 34.8 m · (8.05, 2.42, -7.03) · OK · Acción visible · Colocar el testimonio de Cambio
+26.1 s · 34.8 m · (8.05, 2.42, -7.03) · OK · Testimonio depositado · testimonio_cambio
+26.1 s · 34.8 m · (8.05, 2.42, -7.03) · OK · Atril vacío · testimonio_despedida
+27.6 s · 36.2 m · (9.30, 2.42, -7.64) · OK · Acción visible · Colocar el testimonio de Despedida
+28.5 s · 36.2 m · (9.30, 2.42, -7.64) · OK · Testimonio depositado · testimonio_despedida
+29.7 s · 36.6 m · (9.06, 2.42, -7.98) · OK · Acción visible · Examinar el mandato original y su filtro
+30.2 s · 36.6 m · (9.06, 2.42, -7.98) · OK · El mandato original y su filtro se abren en INS
+32.3 s · 36.6 m · (9.06, 2.42, -7.98) · OK · La lectura identifica el filtro del Conservador
+34.8 s · 37.1 m · (9.12, 2.42, -8.48) · OK · Acción visible · Preparar la copia para las comunidades de Valdara
+35.9 s · 37.1 m · (9.12, 2.42, -8.48) · OK · Copia del mandato preparada para la asamblea
+36.1 s · 37.1 m · (9.12, 2.42, -8.48) · OK · Preparar la copia abre el corto del lector
+45.0 s · 37.1 m · (9.12, 2.42, -8.48) · OK · La copia reúne los tres signos de los atriles
+46.4 s · 37.1 m · (9.12, 2.42, -8.48) · OK · Omitir devuelve el mando con los tres testimonios y la decisión de la asamblea pendiente
+46.4 s · 37.1 m · (9.12, 2.42, -8.48) · Inicio a pie · Vuelta por el ramal al mosaico
+54.9 s · 50.4 m · (0.14, 1.42, -2.81) · OK · Vuelta por el ramal al mosaico a pie · 13.3 m recorridos
+57.1 s · 54.1 m · (0.32, 1.42, 0.91) · OK · Acción visible · Volver por el umbral de la luz del mercado
+61.4 s · 58.7 m · (-10.33, 0.02, -19.42) · OK · Acción visible · Subir a la plaza de Valdara
+66.6 s · 58.7 m · Valdara · OK · El pozo devuelve al gato a Valdara
+69.4 s · 58.7 m · (2.65, 0.02, -1.10) · OK · Presentar las pruebas a la asamblea está disponible en la plaza
+69.7 s · 58.7 m · (2.65, 0.02, -1.10) · OK · Partida guardada · C12.01 · regreso del lector con la copia para la asamblea
+69.7 s · 58.7 m · (2.65, 0.02, -1.10) · OK · Se carga el archivo exportado de la plaza
+73.1 s · 58.7 m · (2.65, 0.02, -1.10) · OK · La recarga devuelve al mismo punto junto al pozo de la plaza
+73.5 s · 58.7 m · (2.65, 0.02, -1.10) · OK · Recargar conserva los tres atriles, el filtro, la copia y la asamblea disponible
+75.8 s · 63.7 m · (7.71, 0.02, -0.76) · OK · Acción visible al acercarse a Mora · Presentar las pruebas a la asamblea

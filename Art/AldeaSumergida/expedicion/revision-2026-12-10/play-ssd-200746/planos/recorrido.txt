@@ -1,0 +1,49 @@
+6.0 s · 0.7 m · (-2.69, 0.80, -15.02) · OK · Acción visible · Examinar dos hileras de casas
+6.5 s · 0.7 m · (-2.71, 0.80, -15.05) · OK · INS desde la posición física · sumergida.plano_archivo
+8.3 s · 0.7 m · (-2.71, 0.80, -15.05) · OK · Registro archivado · sumergida.plano_archivo
+8.9 s · 1.5 m · (-3.56, 0.80, -15.02) · OK · Acción visible · Examinar pasarela con puntales
+9.4 s · 1.5 m · (-3.56, 0.80, -15.02) · OK · INS desde la posición física · sumergida.plano_actual
+11.2 s · 1.5 m · (-3.56, 0.80, -15.02) · OK · Registro archivado · sumergida.plano_actual
+11.2 s · 1.5 m · (-3.56, 0.80, -15.02) · OK · La ayuda conduce al torno antes de revelar la solución
+11.7 s · 2.1 m · (-3.45, 0.80, -14.32) · OK · Acción visible · Marcar las casas del primer plano
+11.9 s · 2.1 m · (-3.45, 0.80, -14.32) · OK · Equivocarse de plano permite otra lectura
+11.9 s · 2.1 m · (-3.45, 0.80, -14.32) · Inicio a pie · Las pasarelas del recinto
+28.6 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Las pasarelas del recinto a pie · 33.1 m recorridos
+28.7 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Acción visible · Bajar el agua del recinto
+30.3 s · 35.2 m · (7.34, 1.07, -3.89) · OK · La guía vuelve al centro de los dos planos sin señalar una respuesta
+30.3 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Bajar permite comparar la marca, pero aún falta identificar cuál plano coincide
+30.4 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Acción visible · Subir el agua del recinto
+32.1 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Subir vuelve a tapar la pieza desde el mismo rellano
+32.1 s · 35.2 m · (7.34, 1.07, -3.89) · OK · Acción visible · Bajar el agua del recinto
+33.7 s · 35.2 m · (7.34, 1.07, -3.89) · Inicio a pie · Las pasarelas del recinto
+49.4 s · 66.2 m · (-1.72, 0.80, -12.83) · OK · Las pasarelas del recinto a pie · 31.0 m recorridos
+50.4 s · 68.7 m · (-4.27, 0.80, -13.25) · OK · Acción visible · Marcar la pasarela con puntales
+50.6 s · 68.7 m · (-4.27, 0.80, -13.25) · OK · Las marcas del recinto permiten reconocer la pasarela del presente
+50.6 s · 68.7 m · (-4.27, 0.80, -13.25) · OK · Guardar y cargar · El nivel bajo y el plano contrastado
+50.9 s · 68.7 m · (-4.27, 0.80, -13.25) · OK · Se conservan el nivel elegido y la identificación del plano
+50.9 s · 68.7 m · (-4.27, 0.80, -13.25) · Inicio a pie · Las pasarelas del recinto
+68.0 s · 102.3 m · (7.35, 1.07, -3.95) · OK · Las pasarelas del recinto a pie · 33.6 m recorridos
+68.0 s · 102.3 m · (7.35, 1.07, -3.95) · OK · Al cargar, la escala se ofrece desde el rellano
+68.0 s · 102.3 m · (7.35, 1.07, -3.96) · OK · Acción visible · Bajar por la escala de la compuerta
+68.8 s · 102.3 m · (6.06, 0.68, -4.63) · OK · Bajar deja la pieza en el cajón hasta recogerla a mano
+69.0 s · 102.3 m · (6.06, 0.62, -4.63) · OK · Guardar y cargar · Al pie de la escala, antes de recoger la pieza
+69.3 s · 102.3 m · (6.06, 0.62, -4.63) · OK · La carga al pie de la escala conserva el acceso a la pieza
+69.3 s · 102.3 m · (6.06, 0.62, -4.63) · OK · Acción visible · Recoger la pieza de ancla
+69.5 s · 102.3 m · (6.06, 0.62, -4.63) · OK · Se recoge una sola pieza de ancla
+70.0 s · 102.5 m · (5.92, 0.62, -4.77) · OK · Acción visible · Volver al rellano de la compuerta
+70.9 s · 102.5 m · (7.16, 1.07, -4.69) · OK · La escala devuelve al gato desde el fondo hasta el rellano seco
+70.9 s · 102.5 m · (7.16, 1.07, -4.69) · Inicio a pie · Las pasarelas del recinto
+87.1 s · 134.3 m · (-1.71, 0.80, -12.82) · OK · Las pasarelas del recinto a pie · 31.8 m recorridos
+87.1 s · 134.3 m · (-1.71, 0.80, -12.82) · Inicio a pie · Senda seca hasta el manantial
+101.6 s · 163.8 m · (-11.12, 1.77, 6.67) · OK · Senda seca hasta el manantial a pie · 29.6 m recorridos
+102.6 s · 166.0 m · (-9.43, 1.77, 8.14) · OK · Acción visible · Reparar la bomba del manantial
+103.9 s · 166.0 m · (-9.43, 1.77, 8.14) · OK · Mantener repara la bomba
+103.9 s · 166.0 m · (-9.43, 1.77, 8.14) · Inicio a pie · Escalones del huerto
+105.7 s · 169.4 m · (-10.68, 2.32, 9.92) · OK · Escalones del huerto a pie · 3.4 m recorridos
+105.7 s · 169.4 m · (-10.68, 2.32, 9.92) · OK · Acción visible · Entregar la pieza al habitante
+105.9 s · 169.4 m · (-10.68, 2.32, 9.92) · Habitante · El huerto y el manantial nos dieron meses. Vi la señal de la casa de Pip en otro refugio, más adentro.
+106.6 s · 170.3 m · (-10.01, 2.32, 10.56) · OK · Acción visible · Examinar registro de evacuación
+107.1 s · 170.3 m · (-10.01, 2.32, 10.56) · OK · INS desde la posición física · sumergida.registro_evacuacion
+108.9 s · 170.3 m · (-10.01, 2.32, 10.56) · OK · Registro archivado · sumergida.registro_evacuacion
+108.9 s · 170.3 m · (-10.01, 2.32, 10.56) · OK · Guardar y cargar · Refugio con pieza y registro
+109.1 s · 170.3 m · (-10.01, 2.32, 10.56) · OK · Bomba, ancla y documento sobreviven al guardado

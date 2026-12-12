@@ -1,0 +1,21 @@
+Ensayo de reintento del mojón.
+Valdara recién iniciada. Ranuras en /tmp/corteza-1212/toma-o911ulqx/guardado.json
+Valdara primera visita OK
+OK    Partida nueva en Valdara, aviso de objetivo activado
+OK    S00: la primera cartela enseña a moverse desde el arco
+OK    S00: el mando examina la marca de tiza del arco
+OK    S00: Mora es seleccionable y se ve un signo antes de hablar
+OK    S00: hablar con el mando inicia la presentación
+OK    S01: al acabar el saludo desaparece el signo y aparecen las tablas
+OK    El diálogo de Mora devuelve cámara y control antes de entrar en el claro
+OK    S01: recoger la tabla del río orienta hacia la tabla del mojón
+OK    S02: entrar al claro activa la Corteza y el objetivo de combate
+OK    La Corteza causa la derrota mientras el mando queda en reposo
+OK    La ayuda se retira durante la derrota
+OK    El aviso del suelo coincide con el glifo de campanilla al reintentar
+OK    La ayuda no se superpone al objetivo
+OK    El centro de la grieta visible queda fuera del objetivo y de la ayuda
+OK    El botón norte interrumpe la preparación
+OK    La ayuda cambia a la zarpa con el sello al alcance
+OK    El zarpazo indicado hace daño al sello
+

@@ -1,0 +1,109 @@
+La plaza y la decisión de Lira OK
+OK    El gato está en el patio de Mora con el recibo del refugio
+OK    El solar está en su variante de amanecer, sin la casa física de Pip
+OK    La entrega y ambas misiones están por jugar
+OK    Acción visible · Hablar con Mora
+OK    Mora recibe el recibo y se puede salir hacia la plaza sin pantalla final
+OK    La guía conduce desde el patio a la plaza · Rodea el molino por detrás. Cruza el puente de piedra y baja a la plaza con Mora.
+OK    Mora ha caminado más de un metro desde donde entregamos el recibo
+OK    Patio, puente de piedra y borde oriental de la plaza a pie · 110.6 m recorridos
+OK    Acción visible · Extender la cinta y el recibo
+OK    La cinta y el recibo abren el contraste
+OK    Mora ha llegado al solar con su propio diálogo
+OK    Mora en un solo puesto · (23.52, 0.00, 0.68)
+OK    Brumo en un solo puesto · (23.93, 0.00, -2.60)
+OK    Lira en un solo puesto · (31.84, 0.00, -1.69)
+OK    Acción visible · Hablar con Brumo
+OK    Testimonio de Brumo oído antes del cotejo
+OK    El testigo da una pista reconocible antes de examinar su objeto · por detrás
+OK    Si falta rodear la mesa, el HUD explica el acceso desde aquí · Rodea la mesa hasta el paño violeta del suelo.
+OK    Acción visible · Examinar cierre de dos hojas
+OK    Inspección del objeto de Brumo · Cierre de dos hojas
+OK    Una comparación equivocada permite volver a examinar la prueba
+OK    Cancelar conserva lo que dijo el testigo
+OK    Acción visible · Examinar cierre de dos hojas
+OK    La inspección comienza señalando la primera opción · Anverso
+OK    El mando muestra cómo girar o seleccionar y cómo volver
+OK    Se puede elegir a partir de la pista y del rótulo visible · Reverso de la bisagra   ·   ← → Girar el cierre   ·   A Señalar   ·   B Volver
+OK    La selección física coincide con la opción visible · reverso del herraje
+OK    Objeto y testimonio de Brumo contrastados
+OK    Guardar y cargar · Primer testimonio, cierre contrastado
+OK    Recargar tras comenzar por Brumo respeta la primera prueba y deja dos testimonios pendientes
+OK    Acción visible · Hablar con Lira
+OK    Testimonio de Lira oído antes del cotejo
+OK    El testigo da una pista reconocible antes de examinar su objeto · harina y sal
+OK    Acción visible · Examinar registro de paquetes
+OK    Inspección del objeto de Lira · Registro de paquetes
+OK    La inspección comienza señalando la primera opción · Aceite · rueda
+OK    El mando muestra cómo girar o seleccionar y cómo volver
+OK    Se puede elegir a partir de la pista y del rótulo visible · Harina y sal · casa   ·   ← → Resguardo   ·   A Señalar   ·   B Volver
+OK    La selección física coincide con la opción visible · marca central del tablero
+OK    Objeto y testimonio de Lira contrastados
+OK    Acción visible · Hablar con Mora
+OK    Testimonio de Mora oído antes del cotejo
+OK    El testigo da una pista reconocible antes de examinar su objeto · farol
+OK    Hay sitio ante el mapa de Mora tras escuchar su testimonio
+OK    Acción visible · Examinar mapa del encargo
+OK    Inspección del objeto de Mora · Mapa del encargo
+OK    La inspección comienza señalando la primera opción · Muela del molino
+OK    El mando muestra cómo girar o seleccionar y cómo volver
+OK    Se puede elegir a partir de la pista y del rótulo visible · Paso del farol   ·   ← → Destino   ·   A Señalar   ·   B Volver
+OK    La selección física coincide con la opción visible · marca central del tablero
+OK    Objeto y testimonio de Mora contrastados
+OK    Acción visible · Reunir las tres marcas
+OK    La mesa inicia el corto del solar al reunir las tres marcas
+OK    El tejado, la ventana y la puerta entran completos en el plano del solar
+OK    El tejado entra con Mora; movimiento reducido presenta el dibujo completo
+OK    Mora · Aquí coinciden la cinta y la marca de mi mapa. ¡Mira el tejado!
+OK    Brumo · Y esa es la ventana que arreglé. Aquí iba el cierre.
+OK    Brumo dibuja la ventana antes de que Lira recuerde la puerta
+OK    Lira · Al juntar lo que recordamos, la casa se dibuja otra vez. Mira la puerta: todavía se ve la hierba a través.
+OK    El solar conserva todos los trazos durante el paseo
+OK    El corto devuelve la cámara y el mando junto al solar
+OK    El contorno dibujado deja el mando al jugador
+OK    El gato rodea la mesa y llega caminando al umbral mientras la casa es visible
+OK    Durante la aparición solo se dibuja el contorno sobre la explanada
+OK    El contorno carece de paso o colisión nuevos
+OK    La casa se desvanece y queda la restauración colectiva · 7.00 s observados
+OK    Los tres testimonios permiten preparar arraigos; el vínculo con la red aún espera al gato
+OK    Al desvanecerse la casa, la guía nombra a Lira y el cuaderno guarda el puente del árbol · Reúnete con Lira y Brumo en la biblioteca del árbol. · Reúnete con Lira y Brumo en la biblioteca del árbol.
+Sal por el noroeste de la plaza y cruza el puente hacia la biblioteca de Lira.
+OK    Solar de Pip, puente de la biblioteca y escalera del árbol a pie · 95.6 m recorridos
+OK    Acción visible · Entrar en la biblioteca
+OK    La puerta del árbol devuelve exploración en TER
+OK    Lira en un solo puesto · (-40.28, -24.00, 41.92)
+OK    Brumo en un solo puesto · (-36.64, -24.00, 41.72)
+OK    Acción visible · Hablar con Lira
+OK    Se puede preguntar por el precio y seguir eligiendo
+OK    El menú ofrece una salida explícita antes de preparar
+OK    Posponer la propuesta devuelve el mando
+OK    Acción visible · Salir a Valdara
+OK    Se puede salir al claro y explorar con la propuesta pendiente
+OK    Acción visible · Entrar en la biblioteca
+OK    La puerta del árbol devuelve exploración en TER
+OK    Acción visible · Hablar con Lira
+OK    Preparar el acto deja pendiente la firma
+OK    Acción visible · Dejar una anotación en el atril
+OK    La anotación ofrece alternativas y permite retirarse
+OK    Cancelar la anotación conserva la hoja en blanco
+OK    Acción visible · Dejar una anotación en el atril
+OK    El cuaderno conserva solo la anotación que eligió el gato
+OK    Acción visible · Apoyar la pata en el soporte
+OK    Tocar el soporte tampoco compromete al gato
+OK    Acción visible · Preparar el toque de registro
+OK    Guardar y cargar · Ceremonia aplazada con el soporte preparado
+OK    Aplazar y cargar preserva el soporte, la nota y la decisión pendiente
+OK    Acción visible · Preparar el toque de registro
+OK    Al volver a la campanilla, la opción enfocada permite pensarlo otra vez
+OK    La firma preserva inventario y pruebas previas durante el olvido
+OK    La firma del gato abre la red de arraigos compartidos
+OK    El cuaderno enlazado queda registrado una sola vez
+OK    El final devuelve la exploración
+OK    Acción visible · Examinar mi anotación enlazada
+OK    El gato abre el pliego físico de su propia anotación desde la campanilla
+OK    El cuaderno conserva la misma anotación y dónde dejó el lápiz
+OK    Acción visible · Escuchar el vínculo del cuaderno
+OK    El soporte responde al toque y el cuaderno conserva una sola prueba
+OK    Guardar y cargar · Ceremonia terminada
+OK    Cargar el final conserva el vínculo sin repetir la ceremonia ni el resumen
+OK    Brumo en un solo puesto · (-36.64, -24.00, 41.72)

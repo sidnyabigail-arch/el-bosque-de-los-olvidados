@@ -1,0 +1,77 @@
+2.5 s · 0.0 m · (2.70, 0.02, -4.90) · Partida auténtica tras el rescate. Aproximación situada, foco y acciones por mando; transferencia de escena conservando estado.
+2.5 s · 0.0 m · (2.70, 0.02, -4.90) · Comienza rama Brumo · primera
+3.3 s · 0.0 m · (0.18, 1.42, 7.87) · OK · Foco real · Examinar el ensamble marcado por Brumo
+4.1 s · 0.0 m · (0.18, 1.42, 7.87) · Anotación de Brumo · Dos cuñas cruzadas. Mi madre me enseñó este ensamble. Si encuentras la planta anterior a la tinta roja, ¿me la traes?
+4.9 s · 0.0 m · (0.18, 1.42, 7.87) · Elección · Te ayudo
+5.5 s · 0.0 m · (0.18, 1.42, 7.87) · Tú · Sí. Vamos a hacerlo.
+7.0 s · 0.0 m · (3.22, 1.42, 6.77) · OK · Foco real · Calcar la planta bajo la corrección
+10.6 s · 0.0 m · (5.72, 1.49, 9.20) · OK · Foco real · Cotejar el registro protegido
+11.8 s · 0.0 m · (5.72, 1.49, 9.20) · OK · Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+12.2 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El traslado conserva las marcas de ambas historias sin añadir ninguna
+13.6 s · 0.0 m · (-31.72, 0.02, 13.15) · OK · Foco real · Consultar con Brumo el plano del solar
+14.4 s · 0.0 m · (-31.72, 0.02, 13.15) · Brumo · Aquí están sus nombres. Los echo de menos. Quiero que esta casa reciba viajeros. ¿Guardamos la mesa de mi madre o ensanchamos la puerta para los carros?
+16.2 s · 0.0 m · (-33.10, 0.02, 12.49) · OK · Foco real · Conservar la mesa de familia
+23.2 s · 0.0 m · (-32.10, 0.02, 12.07) · OK · Foco real · Compartir el primer pan con la viajera
+23.9 s · 0.0 m · (-32.10, 0.02, 12.07) · Sila · Traigo pan de ciruelas. Nunca lo había partido bajo este techo. Mañana recordaré esta mesa y a quienes comieron conmigo.
+30.9 s · 0.0 m · (-32.45, 0.62, 15.38) · OK · Foco real · Colgar la escuadra junto al catre
+39.6 s · 0.0 m · (-32.45, 0.62, 15.38) · OK · Tras cargar, desenlace exclusivo mesa
+40.1 s · 0.0 m · (-30.50, 0.02, 15.00) · OK · Foco real · Descansar en la casa de viajeros
+41.5 s · 0.0 m · (-30.50, 0.02, 15.00) · Comienza rama Brumo · segunda
+42.2 s · 0.0 m · (0.18, 1.42, 7.87) · OK · Foco real · Examinar el ensamble marcado por Brumo
+43.0 s · 0.0 m · (0.18, 1.42, 7.87) · Anotación de Brumo · Dos cuñas cruzadas. Mi madre me enseñó este ensamble. Si encuentras la planta anterior a la tinta roja, ¿me la traes?
+43.8 s · 0.0 m · (0.18, 1.42, 7.87) · Elección · Te ayudo
+44.5 s · 0.0 m · (0.18, 1.42, 7.87) · Tú · Sí. Vamos a hacerlo.
+46.0 s · 0.0 m · (3.22, 1.42, 6.77) · OK · Foco real · Calcar la planta bajo la corrección
+49.7 s · 0.0 m · (5.72, 1.49, 9.20) · OK · Foco real · Cotejar el registro protegido
+50.9 s · 0.0 m · (5.72, 1.49, 9.20) · OK · Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+51.3 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El traslado conserva las marcas de ambas historias sin añadir ninguna
+52.2 s · 0.0 m · (-31.55, 0.02, 12.90) · OK · Foco real · Consultar con Brumo el plano del solar
+52.9 s · 0.0 m · (-31.55, 0.02, 12.90) · Brumo · Aquí están sus nombres. Los echo de menos. Quiero que esta casa reciba viajeros. ¿Guardamos la mesa de mi madre o ensanchamos la puerta para los carros?
+54.8 s · 0.0 m · (-29.24, 0.02, 12.38) · OK · Foco real · Adaptar el umbral para viajeros
+61.6 s · 0.0 m · (-32.10, 0.02, 12.07) · OK · Foco real · Compartir el primer pan con la viajera
+62.2 s · 0.0 m · (-32.10, 0.02, 12.07) · Sila · Traigo pan de ciruelas. Nunca lo había partido bajo este techo. Mañana recordaré esta mesa y a quienes comieron conmigo.
+68.2 s · 0.0 m · (-32.45, 0.62, 15.38) · OK · Foco real · Colgar la escuadra junto al catre
+74.9 s · 0.0 m · (-32.45, 0.62, 15.38) · OK · Tras cargar, desenlace exclusivo puerta
+75.2 s · 0.0 m · (-30.50, 0.02, 15.00) · OK · Foco real · Descansar en la casa de viajeros
+76.7 s · 0.0 m · (-30.50, 0.02, 15.00) · Comienza rama Lira · primera
+77.6 s · 0.0 m · (4.54, 2.42, -8.72) · OK · Foco real · Leer el nuevo final en los márgenes
+78.3 s · 0.0 m · (4.54, 2.42, -8.72) · En el margen · El final dice que cerré la puerta. Hoy querría abrirla. ¿Guardarías los dos finales antes de volver la hoja?
+79.1 s · 0.0 m · (4.54, 2.42, -8.72) · Elección · Te ayudo
+79.7 s · 0.0 m · (4.54, 2.42, -8.72) · Tú · Sí. Vamos a hacerlo.
+81.5 s · 0.0 m · (4.40, 2.08, -9.90) · OK · Foco real · Prensar ambos finales con la huella de tu pata
+84.9 s · 0.0 m · (4.54, 2.42, -8.72) · OK · Foco real · Leer la respuesta que acaba de aparecer
+85.8 s · 0.0 m · (4.54, 2.42, -8.72) · En el margen · Dejaste una patita negra en la prensa. La mía sigue limpia. ¿Cómo se siente mancharse?
+87.5 s · 0.0 m · (5.45, 1.46, 9.23) · OK · Foco real · Copiar la declaración de la encuadernadora
+88.7 s · 0.0 m · (5.45, 1.46, 9.23) · OK · Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+89.1 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El traslado conserva las marcas de ambas historias sin añadir ninguna
+89.9 s · 0.0 m · (-42.13, -23.25, 39.64) · OK · Foco real · Mostrar a Lira las dos versiones
+90.3 s · 0.0 m · (-42.13, -23.25, 39.64) · Lira · Iba a sellar el primer final. Pero alguien ha respondido al calco. Guardaré ambos; cosemos un pliego donde pueda escribir por sí misma.
+91.1 s · 0.0 m · (-42.72, -23.99, 38.81) · OK · Foco real · Coser un pliego sin nombre al lomo
+94.0 s · 0.0 m · (-41.68, -23.46, 39.31) · OK · Foco real · Ofrecerle una habitación junto al atril
+94.4 s · 0.0 m · (-41.68, -23.46, 39.31) · En el margen · Sí, quiero quedarme. Aquí oigo la lluvia en el mismo cristal y nunca suena igual. Quiero llamarme Vela.
+98.3 s · 0.0 m · (-42.54, -23.99, 38.84) · OK · Foco real · Registrar con Lira el nombre elegido
+98.7 s · 0.0 m · (-42.54, -23.99, 38.84) · Lira · Vela. Debajo anoto quién encuadernó el primer libro y dejo la siguiente línea para ti.
+99.6 s · 0.0 m · (-42.54, -23.99, 38.84) · OK · Tras cargar, desenlace exclusivo quedarse
+99.9 s · 0.0 m · (-41.71, -23.46, 39.37) · OK · Foco real · Consultar a Vela el índice de pistas
+100.2 s · 0.0 m · (-41.71, -23.46, 39.37) · Vela · La última pista de tu índice: Pip y Elio en el refugio · Cinta de la primera noche, entregas del refugio y relato de Pip y Elio. Copié las demás en tu cuaderno.
+100.7 s · 0.0 m · (-41.71, -23.46, 39.37) · Comienza rama Lira · segunda
+101.3 s · 0.0 m · (4.54, 2.42, -8.72) · OK · Foco real · Leer el nuevo final en los márgenes
+102.2 s · 0.0 m · (4.54, 2.42, -8.72) · En el margen · El final dice que cerré la puerta. Hoy querría abrirla. ¿Guardarías los dos finales antes de volver la hoja?
+102.9 s · 0.0 m · (4.54, 2.42, -8.72) · Elección · Te ayudo
+103.5 s · 0.0 m · (4.54, 2.42, -8.72) · Tú · Sí. Vamos a hacerlo.
+105.0 s · 0.0 m · (4.40, 2.08, -9.90) · OK · Foco real · Prensar ambos finales con la huella de tu pata
+108.4 s · 0.0 m · (4.54, 2.42, -8.72) · OK · Foco real · Leer la respuesta que acaba de aparecer
+109.2 s · 0.0 m · (4.54, 2.42, -8.72) · En el margen · Dejaste una patita negra en la prensa. La mía sigue limpia. ¿Cómo se siente mancharse?
+110.8 s · 0.0 m · (5.45, 1.46, 9.23) · OK · Foco real · Copiar la declaración de la encuadernadora
+111.9 s · 0.0 m · (5.45, 1.46, 9.23) · OK · Solo se obtuvieron las marcas de las acciones jugadas en el archivo
+112.3 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El traslado conserva las marcas de ambas historias sin añadir ninguna
+113.1 s · 0.0 m · (-42.13, -23.25, 39.64) · OK · Foco real · Mostrar a Lira las dos versiones
+113.5 s · 0.0 m · (-42.13, -23.25, 39.64) · Lira · Iba a sellar el primer final. Pero alguien ha respondido al calco. Guardaré ambos; cosemos un pliego donde pueda escribir por sí misma.
+114.3 s · 0.0 m · (-42.72, -23.99, 38.81) · OK · Foco real · Coser un pliego sin nombre al lomo
+118.0 s · 0.0 m · (-47.12, 0.02, 33.90) · OK · Foco real · Invitarla a probar la biblioteca viajera
+118.7 s · 0.0 m · (-47.12, 0.02, 33.90) · En el margen · Sí, quiero viajar. Me gusta que cada lector llegue con polvo de otro camino. Quiero llamarme Vela.
+125.1 s · 0.0 m · (-42.84, -23.99, 38.90) · OK · Foco real · Registrar con Lira el nombre elegido
+125.5 s · 0.0 m · (-42.84, -23.99, 38.90) · Lira · Vela. Debajo anoto quién encuadernó el primer libro y dejo la siguiente línea para ti.
+126.4 s · 0.0 m · (-42.84, -23.99, 38.90) · OK · Tras cargar, desenlace exclusivo viajar
+127.5 s · 0.0 m · (-47.12, 0.02, 33.90) · OK · Foco real · Consultar a Vela la cartera de expedición
+128.3 s · 0.0 m · (-47.12, 0.02, 33.90) · Vela · La última pista de tu índice: Pip y Elio en el refugio · Cinta de la primera noche, entregas del refugio y relato de Pip y Elio. Copié las demás en tu cuaderno.

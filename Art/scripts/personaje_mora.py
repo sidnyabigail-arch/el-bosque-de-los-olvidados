@@ -604,6 +604,27 @@ for nombre, base_, punta_, anch in (("PicoPanueloL", (0.019, -0.106, 0.505), (0.
                                     ("PicoPanueloR", (0.003, -0.106, 0.505), (-0.032, -0.132, 0.440), 0.052)):
     petalo(pj, nombre, base_, punta_, (0, -1, 0.25), anch, 0.020, "Panuelo", ["Spine1"], comba=0.10, raiz=0.40)
 
+# Las habitantes de la estación comparten el rig, antes de añadir el equipo de cartografía.
+# Exportar con -- <blend obviado> <fbx de salida> <vistas obviadas> eira|junco.
+if QUE in ("eira", "junco"):
+    if QUE == "eira":
+        mano = [parte for parte in pj.partes if parte.nombre in ("ManoRight", "ManoRightPulgar")]
+        arco = []
+        radios = []
+        for i in range(13):
+            a = math.radians(200 + 155 * i / 12)
+            x = -.204 + .017 * math.cos(a)
+            z = .326 + .014 * math.sin(a)
+            punto, normal = pj.rayo(mano, (x, -.22, z), (0, 1, 0))
+            if punto is None:
+                raise ValueError("La cicatriz debe apoyarse bajo el pulgar derecho")
+            arco.append(punto + normal * .0012)
+            radios.append(.0012 + .0024 * math.sin(math.pi * i / 12))
+        pj.tubo("CicatrizMediaLuna", arco, radios, "PelajeClaro", ["RightHand"], seg=8, pasos=1)
+    rig, malla = pj.construir()
+    exportar_fbx(rig, malla, FBX, animaciones=False)
+    raise SystemExit(0)
+
 # ---------------------------------------------------------------- tubo de mapas y correa
 
 TUBO_A = Vector((-0.142, 0.152, 0.543))   # arriba, tras el hombro derecho

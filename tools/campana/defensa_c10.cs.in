@@ -1,0 +1,62 @@
+using System;
+using System.IO;
+using System.Reflection;
+using ElBosque.Core;
+using ElBosque.DevTools;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+if (!EditorApplication.isPlaying || EditorApplication.isPaused || SceneManager.GetActiveScene().name != "Inicio")
+    throw new InvalidOperationException("Iniciar Play en Inicio, sin cargar una partida.");
+var events = new System.Collections.Generic.List<string>();
+var storyFlags = new System.Collections.Generic.List<string>();
+var values = new System.Collections.Generic.List<string>();
+GameState.Export(events, storyFlags, values, new System.Collections.Generic.List<float>());
+if (events.Count + storyFlags.Count + values.Count > 0 || UnityEngine.Object.FindAnyObjectByType<SandboxSelfTest>())
+    throw new InvalidOperationException("La prueba requiere una sesión de Inicio sin progreso ni otro ensayo.");
+string run = __TOMA_C10__;
+string seed = Path.Combine(run, "puentes.json");
+string slot = Path.Combine(run, "guardado.json");
+var db = AssetDatabase.LoadAssetAtPath<GameDatabase>("Assets/_Project/Data/GameDatabase.asset");
+if (!File.Exists(seed) || !db) throw new InvalidOperationException("Falta la copia o la base de datos.");
+var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+var campaign = typeof(SaveSystem).GetField("fileName", flags);
+var standalone = typeof(SaveSystem).GetField("standaloneFile", flags);
+if (campaign == null || standalone == null) throw new MissingFieldException("SaveSystem");
+bool started = false;
+UnityEngine.Events.UnityAction<Scene, LoadSceneMode> onLoad = null;
+onLoad = (scene, mode) =>
+{
+    foreach (var save in UnityEngine.Object.FindObjectsByType<SaveSystem>(FindObjectsInactive.Include))
+    {
+        campaign.SetValue(save, slot);
+        standalone.SetValue(save, slot);
+        if (save.FilePath != slot)
+        {
+            EditorApplication.isPlaying = false;
+            throw new InvalidOperationException("La ranura de ensayo no quedó aislada.");
+        }
+    }
+    if (scene.name == "Valdara" && !started)
+    {
+        started = true;
+        VillageCrisisTest.Run(run, "plaza", true);
+    }
+};
+SceneManager.sceneLoaded += onLoad;
+Action<PlayModeStateChange> finish = null;
+finish = change =>
+{
+    if (change != PlayModeStateChange.ExitingPlayMode) return;
+    SceneManager.sceneLoaded -= onLoad;
+    EditorApplication.playModeStateChanged -= finish;
+};
+EditorApplication.playModeStateChanged += finish;
+if (!SaveSystem.LoadFile(seed, "Valdara", db))
+{
+    SceneManager.sceneLoaded -= onLoad;
+    EditorApplication.playModeStateChanged -= finish;
+    throw new InvalidOperationException("La copia de los puentes no se pudo cargar.");
+}
+return run;

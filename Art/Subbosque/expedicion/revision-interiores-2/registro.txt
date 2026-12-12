@@ -1,0 +1,38 @@
+Subbosque · fotogramas 37 a 65 · (-10.04, 1.43, 8.62)
+subbosque-refugio · (3.113, 2.270, 8.234) hacia (2.941, 2.230, 9.987) · 55°
+subbosque-fotografia · (-14.492, 2.374, 6.043) hacia (-14.819, 2.059, 8.504) · 65°
+subbosque-taller · (-3.967, 4.810, 13.835) hacia (-3.650, 4.250, 16.256) · 57°
+subbosque-archivo · (-6.801, 4.980, 12.744) hacia (-8.344, 4.860, 14.864) · 72°
+subbosque-biblioteca · (3.004, 3.417, -5.702) hacia (7.155, 3.399, -2.614) · 70°
+subbosque-pozo · (-15.206, 2.000, -17.314) hacia (-17.091, 1.970, -14.852) · 63°
+subbosque-mercado · (-4.072, 1.100, -10.819) hacia (-6.886, 0.850, -9.187) · 65°
+subbosque-porton · (11.931, 4.550, 14.438) hacia (11.261, 4.860, 17.078) · 68°
+OK · Alacena de los desplazados montado bajo Refugio_Oriental
+OK · Alacena de los desplazados · malla habilitada para la cámara (2628 vértices)
+OK · Alacena de los desplazados · 8 materiales y submallas dibujables
+OK · Alacena de los desplazados · sin colisionadores añadidos
+OK · Laboratorio de copias al sol montado bajo Casa_De_La_Fotografia
+OK · Laboratorio de copias al sol · malla habilitada para la cámara (5064 vértices)
+OK · Laboratorio de copias al sol · 12 materiales y submallas dibujables
+OK · Laboratorio de copias al sol · sin colisionadores añadidos
+OK · Despensa de las familias montado bajo Casa_Del_Mercado
+OK · Despensa de las familias · malla habilitada para la cámara (13264 vértices)
+OK · Despensa de las familias · 13 materiales y submallas dibujables
+OK · Despensa de las familias · sin colisionadores añadidos
+OK · Banco de afinación de Nara montado bajo Taller_De_Nara
+OK · Banco de afinación de Nara · malla habilitada para la cámara (3408 vértices)
+OK · Banco de afinación de Nara · 7 materiales y submallas dibujables
+OK · Banco de afinación de Nara · sin colisionadores añadidos
+OK · Archivo de los tres testigos montado bajo Archivo_De_Piedra
+OK · Archivo de los tres testigos · malla habilitada para la cámara (2424 vértices)
+OK · Archivo de los tres testigos · 10 materiales y submallas dibujables
+OK · Archivo de los tres testigos · sin colisionadores añadidos
+OK · Refugio abierto con dos hojas y colisión de fachada en las mallas originales de campaña
+OK · Capas de emulsión en su mesa y alimentación acorde al progreso
+OK · Banco, mordaza móvil y su estación activos en la posición original de reparación
+OK · subbosque.cortar_foto · estación vinculada a la expedición
+OK · subbosque.reparar_mordaza · estación vinculada a la expedición
+OK · subbosque.oir_registro · estación vinculada a la expedición
+OK · subbosque.foto_emulsion · lectura vinculada a la expedición
+OK · subbosque.foto_contrastada · lectura vinculada a la expedición
+FIN · Subbosque

@@ -1,0 +1,145 @@
+0.6 s · 0.0 m · (21.60, 0.02, -141.40) · OK · El cobertizo del este tiene colisión antes del primer anochecer
+0.7 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Guardar y cargar · Punto inicial de C04.02 tras la primera noche, antes de la entrega
+1.1 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Al cargar el amanecer sin ver el cobertizo, desaparece su colisión sin añadir una pista al cuaderno
+1.1 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · El solar está en su variante de amanecer, sin la casa física de Pip
+1.8 s · 0.0 m · (-16.40, 0.02, 48.45) · Inicio situado en el patio con la cinta y el recibo de C04.02; a partir de aquí se usa el mando.
+1.8 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · La entrega y ambas misiones están por jugar
+1.8 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Acción visible · Hablar con Mora
+2.3 s · 0.0 m · (-16.40, 0.02, 48.45) · Tú · Mira el sello y el cierre. La ficha que fijamos con Lira acompaña tres sacos de harina y uno de sal.
+2.4 s · 0.0 m · (-16.40, 0.02, 48.45) · Mora · Ese giro en el cordón… Lo vi cuando repartíamos. ¿Adónde los llevaban?
+2.6 s · 0.0 m · (-16.40, 0.02, 48.45) · Tú · Al refugio de mantenimiento del este. Aquí está el recibo.
+2.7 s · 0.0 m · (-16.40, 0.02, 48.45) · Mora · Entonces alguien les lleva comida. Guarda el recibo. Volvamos por el puente de piedra. Voy a extender mi mapa junto al solar de Pip.
+2.9 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Mora recibe el recibo y se puede salir hacia la plaza sin pantalla final
+2.9 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · La guía conduce desde el patio a la plaza · Rodea el molino por detrás. Cruza el puente de piedra y baja a la plaza con Mora.
+3.5 s · 0.0 m · (-16.06, 0.02, 48.35) · OK · Mora ha caminado más de un metro desde donde entregamos el recibo
+3.5 s · 0.0 m · (-16.06, 0.02, 48.35) · Inicio a pie · Patio, puente de piedra y borde oriental de la plaza
+45.2 s · 110.5 m · (22.66, 0.02, -3.38) · OK · Patio, puente de piedra y borde oriental de la plaza a pie · 110.5 m recorridos
+47.1 s · 116.1 m · (27.27, 0.02, -0.28) · OK · Acción visible · Extender la cinta y el recibo
+47.2 s · 116.1 m · (27.28, 0.02, -0.27) · OK · La cinta y el recibo abren el contraste
+63.2 s · 116.1 m · (27.28, 0.02, -0.27) · OK · Mora ha llegado al solar con su propio diálogo
+63.2 s · 116.1 m · (27.28, 0.02, -0.27) · Instantes de llegada, Mora presente en 1 puesto(s) en el primer cuadro
+63.2 s · 116.1 m · (27.28, 0.02, -0.27) · OK · Mora en un solo puesto · (23.52, 0.00, 0.68)
+63.2 s · 116.1 m · (27.28, 0.02, -0.27) · OK · Brumo en un solo puesto · (23.93, 0.00, -2.60)
+63.2 s · 116.1 m · (27.28, 0.02, -0.27) · OK · Lira en un solo puesto · (31.84, 0.00, -1.69)
+64.3 s · 119.1 m · (24.72, 0.02, -2.05) · OK · Acción visible · Hablar con Brumo
+64.5 s · 119.1 m · (24.71, 0.02, -2.06) · Brumo · Ajusté estas dos hojas a la ventana de esa casa. Lo saben mis manos, aunque no recuerdo para quién. Pasé la lima de una a otra por detrás: al cerrarlas, las dos rayas hacen una sola.
+64.6 s · 119.1 m · (24.71, 0.02, -2.06) · Brumo · Te presto el herraje. Gíralo y enséñame en qué cara se juntan las dos rayas.
+64.8 s · 119.1 m · (24.71, 0.02, -2.06) · OK · Testimonio de Brumo oído antes del cotejo
+64.8 s · 119.1 m · (24.71, 0.02, -2.06) · OK · El testigo da una pista reconocible antes de examinar su objeto · por detrás
+66.3 s · 119.3 m · (25.50, 0.02, -3.12) · FALLO · Si falta rodear la mesa, el HUD explica el acceso desde aquí · Rodea la mesa hasta el paño violeta del suelo.
+66.4 s · 119.3 m · (25.48, 0.02, -3.15) · OK · Acción visible · Examinar cierre de dos hojas
+67.1 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Inspección del objeto de Brumo · Cierre de dos hojas
+67.1 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Una comparación equivocada permite volver a examinar la prueba
+67.5 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Cancelar conserva lo que dijo el testigo
+67.5 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Acción visible · Examinar cierre de dos hojas
+68.0 s · 119.3 m · (25.16, 0.02, -3.57) · OK · La inspección comienza señalando la primera opción · Anverso
+68.0 s · 119.3 m · (25.16, 0.02, -3.57) · OK · El mando muestra cómo girar o seleccionar y cómo volver
+68.4 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Se puede elegir a partir de la pista y del rótulo visible · Reverso de la bisagra   ·   ← → Girar el cierre   ·   Confirm Señalar   ·   Cancel Volver
+68.4 s · 119.3 m · (25.16, 0.02, -3.57) · OK · La selección física coincide con la opción visible · reverso del herraje
+68.9 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Objeto y testimonio de Brumo contrastados
+68.9 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Guardar y cargar · Primer testimonio, cierre contrastado
+69.2 s · 119.3 m · (25.16, 0.02, -3.57) · OK · Recargar tras comenzar por Brumo respeta la primera prueba y deja dos testimonios pendientes
+71.2 s · 125.3 m · (30.97, 0.02, -2.12) · OK · Acción visible · Hablar con Lira
+71.4 s · 125.3 m · (30.97, 0.02, -2.12) · Lira · Vi el cordón violeta cuando entró el paquete de víveres. Guardé el registro en mi armario; todavía se ven las dos puntadas al lado del sello.
+71.5 s · 125.3 m · (30.97, 0.02, -2.12) · Lira · Abre el registro y señala el asiento que coincide con el recibo de harina y sal que le enseñaste a Mora.
+71.7 s · 125.3 m · (30.97, 0.02, -2.12) · OK · Testimonio de Lira oído antes del cotejo
+71.7 s · 125.3 m · (30.97, 0.02, -2.12) · OK · El testigo da una pista reconocible antes de examinar su objeto · harina y sal
+72.7 s · 125.8 m · (30.44, 0.02, -2.28) · OK · Acción visible · Examinar registro de paquetes
+73.3 s · 125.8 m · (30.54, 0.02, -2.57) · OK · Inspección del objeto de Lira · Registro de paquetes
+73.3 s · 125.8 m · (30.54, 0.02, -2.57) · OK · La inspección comienza señalando la primera opción · Aceite · rueda
+73.3 s · 125.8 m · (30.54, 0.02, -2.57) · OK · El mando muestra cómo girar o seleccionar y cómo volver
+73.5 s · 125.8 m · (30.54, 0.02, -2.57) · OK · Se puede elegir a partir de la pista y del rótulo visible · Harina y sal · casa   ·   ← → Resguardo   ·   Confirm Señalar   ·   Cancel Volver
+73.5 s · 125.8 m · (30.54, 0.02, -2.57) · OK · La selección física coincide con la opción visible · marca central del tablero
+74.0 s · 125.8 m · (30.54, 0.02, -2.57) · OK · Objeto y testimonio de Lira contrastados
+76.2 s · 132.5 m · (24.28, 0.02, 0.13) · OK · Acción visible · Hablar con Mora
+76.3 s · 132.5 m · (24.27, 0.02, 0.13) · Mora · Cuando salí con el primer carro, vi un farol encendido al este. Allí pasé los sacos al carro del refugio. El barro de las ruedas sigue en mi mapa. La casa, no.
+76.5 s · 132.5 m · (24.27, 0.02, 0.13) · Mora · Yo llegué hasta el relevo. Señala en mi mapa dónde hice la entrega; el recibo cuenta adónde llegó el otro carro.
+76.6 s · 132.5 m · (24.27, 0.02, 0.13) · OK · Testimonio de Mora oído antes del cotejo
+76.6 s · 132.5 m · (24.27, 0.02, 0.13) · OK · El testigo da una pista reconocible antes de examinar su objeto · farol
+76.6 s · 132.5 m · (24.27, 0.02, 0.13) · OK · Hay sitio ante el mapa de Mora tras escuchar su testimonio
+77.7 s · 133.0 m · (24.91, 0.02, 0.05) · OK · Acción visible · Examinar mapa del encargo
+78.3 s · 133.0 m · (24.76, 0.02, -0.32) · OK · Inspección del objeto de Mora · Mapa del encargo
+78.3 s · 133.0 m · (24.76, 0.02, -0.32) · OK · La inspección comienza señalando la primera opción · Muela del molino
+78.3 s · 133.0 m · (24.76, 0.02, -0.32) · OK · El mando muestra cómo girar o seleccionar y cómo volver
+78.6 s · 133.0 m · (24.76, 0.02, -0.32) · OK · Se puede elegir a partir de la pista y del rótulo visible · Paso del farol   ·   ← → Destino   ·   Confirm Señalar   ·   Cancel Volver
+78.6 s · 133.0 m · (24.76, 0.02, -0.32) · OK · La selección física coincide con la opción visible · marca central del tablero
+79.0 s · 133.0 m · (24.76, 0.02, -0.32) · OK · Objeto y testimonio de Mora contrastados
+80.0 s · 135.3 m · (27.16, 0.02, 0.09) · OK · Acción visible · Reunir las tres marcas
+80.1 s · 135.3 m · (27.17, 0.02, 0.09) · OK · El contorno dibujado deja el mando al jugador
+81.5 s · 137.8 m · (28.29, 0.02, 1.72) · OK · El gato rodea la mesa y llega caminando al umbral mientras la casa es visible
+81.9 s · 137.8 m · (28.30, 0.02, 1.73) · OK · Durante la aparición solo se dibuja el contorno sobre la explanada
+81.9 s · 137.8 m · (28.30, 0.02, 1.73) · OK · El contorno carece de paso o colisión nuevos
+87.0 s · 137.8 m · (28.30, 0.02, 1.73) · OK · La casa se desvanece y queda la restauración colectiva · 6.87 s observados
+87.0 s · 137.8 m · (28.30, 0.02, 1.73) · OK · Los tres testimonios permiten preparar arraigos; el vínculo con la red aún espera al gato
+87.0 s · 137.8 m · (28.30, 0.02, 1.73) · OK · Al desvanecerse la casa, la guía nombra a Lira y el cuaderno guarda el puente del árbol · Reúnete con Lira y Brumo en la biblioteca del árbol. · Reúnete con Lira y Brumo en la biblioteca del árbol.
+Sal por el noroeste de la plaza y cruza el puente hacia la biblioteca de Lira.
+87.0 s · 137.8 m · (28.30, 0.02, 1.73) · Inicio a pie · Solar de Pip, puente de la biblioteca y escalera del árbol
+122.1 s · 234.0 m · (-41.82, 0.98, 38.17) · OK · Solar de Pip, puente de la biblioteca y escalera del árbol a pie · 96.2 m recorridos
+122.1 s · 234.0 m · (-41.82, 0.98, 38.17) · OK · Acción visible · Entrar en la biblioteca
+123.4 s · 234.0 m · (-38.50, -23.99, 39.82) · OK · La puerta del árbol devuelve exploración en TER
+123.4 s · 234.0 m · (-38.50, -23.99, 39.82) · OK · Lira en un solo puesto · (-40.28, -24.00, 41.92)
+123.4 s · 234.0 m · (-38.50, -23.99, 39.82) · OK · Brumo en un solo puesto · (-36.64, -24.00, 41.72)
+124.2 s · 235.7 m · (-39.65, -23.99, 41.18) · OK · Acción visible · Hablar con Lira
+124.4 s · 235.7 m · (-39.66, -23.99, 41.18) · Lira · Viste la casa porque tres personas sostuvieron el mismo recuerdo. Podemos dejarte unido a esa red.
+124.5 s · 235.7 m · (-39.66, -23.99, 41.18) · Lira · Hasta hoy el archivo no podía tocar tus recuerdos. Si te registras, podrá cambiarlos como los de todos. Lo que fijemos en tu cuaderno quedará a salvo.
+124.7 s · 235.7 m · (-39.66, -23.99, 41.18) · Elección · ¿Podré dejar de recordar?
+124.8 s · 235.7 m · (-39.66, -23.99, 41.18) · Tú · ¿Podré dejar de recordar?
+125.0 s · 235.7 m · (-39.66, -23.99, 41.18) · Lira · Sí. Por eso no vamos a confiar solo en tu memoria.
+125.1 s · 235.7 m · (-39.66, -23.99, 41.18) · Brumo · Esta vez habrá más de un testigo.
+125.3 s · 235.7 m · (-39.66, -23.99, 41.18) · OK · Se puede preguntar por el precio y seguir eligiendo
+125.3 s · 235.7 m · (-39.66, -23.99, 41.18) · Elección · ¿Qué conserva la caja?
+125.4 s · 235.7 m · (-39.66, -23.99, 41.18) · Lira · Guardará lo que anotes. Si mañana cambia una palabra en un libro del archivo, podremos compararla con la tuya.
+125.6 s · 235.7 m · (-39.66, -23.99, 41.18) · Brumo · Y yo estaré aquí para dar fe de que la escribiste tú.
+125.7 s · 235.7 m · (-39.66, -23.99, 41.18) · OK · El menú ofrece una salida explícita antes de preparar
+126.0 s · 235.7 m · (-39.66, -23.99, 41.18) · OK · Posponer la propuesta devuelve el mando
+127.0 s · 238.4 m · (-38.81, -23.99, 38.57) · OK · Acción visible · Salir a Valdara
+128.3 s · 238.4 m · (-41.48, 0.97, 38.52) · OK · Se puede salir al claro y explorar con la propuesta pendiente
+128.5 s · 238.4 m · (-41.33, 0.98, 38.67) · OK · Acción visible · Entrar en la biblioteca
+129.7 s · 238.4 m · (-38.50, -23.99, 39.82) · OK · La puerta del árbol devuelve exploración en TER
+130.5 s · 240.0 m · (-39.64, -23.99, 41.16) · OK · Acción visible · Hablar con Lira
+130.7 s · 240.0 m · (-39.64, -23.99, 41.17) · Lira · Viste la casa porque tres personas sostuvieron el mismo recuerdo. Podemos dejarte unido a esa red.
+130.8 s · 240.0 m · (-39.64, -23.99, 41.17) · Lira · Hasta hoy el archivo no podía tocar tus recuerdos. Si te registras, podrá cambiarlos como los de todos. Lo que fijemos en tu cuaderno quedará a salvo.
+131.0 s · 240.0 m · (-39.64, -23.99, 41.17) · Elección · Quiero preparar mi anotación.
+131.1 s · 240.0 m · (-39.64, -23.99, 41.17) · Lira · El atril está junto a Brumo, frente a la caja. Toma el lápiz y escribe algo que tú mismo hayas visto.
+131.3 s · 240.0 m · (-39.64, -23.99, 41.17) · Lira · La última palabra la tendrás cuando toques la campanilla. Puedes marcharte y volver.
+131.7 s · 240.0 m · (-39.64, -23.99, 41.17) · OK · Preparar el acto deja pendiente la firma
+132.9 s · 243.4 m · (-36.38, -23.99, 40.19) · OK · Acción visible · Dejar una anotación en el atril
+133.1 s · 243.4 m · (-36.37, -23.99, 40.19) · Tú · ¿Qué quiero dejar escrito de mi propia mano?
+133.2 s · 243.4 m · (-36.37, -23.99, 40.19) · OK · La anotación ofrece alternativas y permite retirarse
+133.5 s · 243.4 m · (-36.37, -23.99, 40.19) · OK · Cancelar la anotación conserva la hoja en blanco
+133.5 s · 243.4 m · (-36.37, -23.99, 40.19) · OK · Acción visible · Dejar una anotación en el atril
+133.6 s · 243.4 m · (-36.37, -23.99, 40.19) · Tú · ¿Qué quiero dejar escrito de mi propia mano?
+133.9 s · 243.4 m · (-36.37, -23.99, 40.19) · Elección · Vi la puerta de la casa de Pip dibujarse en el aire.
+134.0 s · 243.4 m · (-36.37, -23.99, 40.19) · Tú · «Vi la puerta de la casa de Pip dibujarse en el aire».
+134.2 s · 243.4 m · (-36.37, -23.99, 40.19) · Tú · Al margen escribo dónde dejo el lápiz: junto a la campanilla.
+134.3 s · 243.4 m · (-36.37, -23.99, 40.19) · Lira · Ya tiene tu letra. Acerca la pata al soporte de cera bajo la caja de testigos. Aún podrás pensarlo.
+134.5 s · 243.4 m · (-36.37, -23.99, 40.19) · OK · El cuaderno conserva solo la anotación que eligió el gato
+135.4 s · 245.5 m · (-34.94, -23.99, 41.89) · OK · Acción visible · Apoyar la pata en el soporte
+135.5 s · 245.5 m · (-34.94, -23.99, 41.90) · OK · Tocar el soporte tampoco compromete al gato
+136.1 s · 246.6 m · (-34.61, -23.99, 40.77) · OK · Acción visible · Preparar el toque de registro
+136.3 s · 246.6 m · (-34.61, -23.99, 40.76) · Lira · Tu hoja y tu huella están listas. Si haces sonar la campanilla, la caja aprenderá tu firma. ¿Quieres enlazar tu cuaderno?
+136.4 s · 246.6 m · (-34.61, -23.99, 40.76) · Elección · Quiero pensarlo un poco más.
+136.6 s · 246.6 m · (-34.61, -23.99, 40.76) · Lira · La hoja se queda aquí. Vuelve cuando tú decidas.
+136.8 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · Guardar y cargar · Ceremonia aplazada con el soporte preparado
+137.2 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · Aplazar y cargar preserva el soporte, la nota y la decisión pendiente
+138.9 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · Acción visible · Preparar el toque de registro
+139.0 s · 246.6 m · (-34.61, -23.99, 40.76) · Lira · Tu hoja y tu huella están listas. Si haces sonar la campanilla, la caja aprenderá tu firma. ¿Quieres enlazar tu cuaderno?
+139.2 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · Al volver a la campanilla, la opción enfocada permite pensarlo otra vez
+139.2 s · 246.6 m · (-34.61, -23.99, 40.76) · Elección · Sí. Quiero registrarme.
+139.7 s · 246.6 m · (-34.61, -23.99, 40.76) · Brumo · Oigo dos notas. Una aquí, en el atril; la otra viene de la caja.
+139.9 s · 246.6 m · (-34.61, -23.99, 40.76) · Tú · Un momento… ¿Dónde dejé el lápiz? Acabo de tenerlo entre las patas.
+140.0 s · 246.6 m · (-34.61, -23.99, 40.76) · Lira · Mira el margen. Esa letra es tuya.
+140.2 s · 246.6 m · (-34.61, -23.99, 40.76) · Tú · «Dejé el lápiz junto a la campanilla, en el atril». Aquí está.
+140.3 s · 246.6 m · (-34.61, -23.99, 40.76) · Brumo · Y la hoja sigue aquí. Cuando quieras probar el vínculo, toca el soporte de cera de la caja. Escucha qué le contesta.
+140.5 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · La firma preserva inventario y pruebas previas durante el olvido
+140.5 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · La firma del gato abre la red de arraigos compartidos
+140.5 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · El cuaderno enlazado queda registrado una sola vez
+140.9 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · El final devuelve la exploración
+140.9 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · Acción visible · Examinar mi anotación enlazada
+141.8 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · El gato abre el pliego físico de su propia anotación desde la campanilla
+141.8 s · 246.6 m · (-34.61, -23.99, 40.76) · OK · El cuaderno conserva la misma anotación y dónde dejó el lápiz
+144.0 s · 247.5 m · (-34.45, -23.99, 41.75) · OK · Acción visible · Escuchar el vínculo del cuaderno
+144.1 s · 247.5 m · (-34.45, -23.99, 41.76) · OK · El soporte responde al toque y el cuaderno conserva una sola prueba
+144.1 s · 247.5 m · (-34.45, -23.99, 41.76) · OK · Guardar y cargar · Ceremonia terminada
+144.5 s · 247.5 m · (-34.45, -23.99, 41.76) · OK · Cargar el final conserva el vínculo sin repetir la ceremonia ni el resumen
+144.5 s · 247.5 m · (-34.45, -23.99, 41.76) · OK · Brumo en un solo puesto · (-36.64, -24.00, 41.72)

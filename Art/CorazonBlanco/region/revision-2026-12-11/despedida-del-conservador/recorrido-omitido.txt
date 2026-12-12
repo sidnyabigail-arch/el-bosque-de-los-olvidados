@@ -1,0 +1,26 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Existe la copia de partida · r7-duelo-a-pie.json
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la copia · pacto-omitir
+2.9 s · 0.0 m · (-2.48, 0.02, -7.71) · Cargada r7-duelo-a-pie.json en CorazonBlanco
+2.9 s · 0.0 m · (-2.48, 0.02, -7.71) · OK · La orden se detuvo y el pacto sigue pendiente
+3.3 s · 0.0 m · (-2.48, 0.02, -7.71) · OK · Acción disponible · corazon.final.principle.0 «Colocar Memoria en el sello»
+3.6 s · 0.3 m · (0.57, 0.81, 0.15) · OK · Acción visible · Colocar Memoria en el sello
+3.8 s · 0.3 m · (0.57, 0.81, 0.15) · OK · El sello recibe Memoria
+3.8 s · 0.3 m · (0.57, 0.81, 0.15) · OK · Acción disponible · corazon.final.principle.1 «Colocar Cambio en el sello»
+3.8 s · 0.3 m · (0.57, 0.81, 0.15) · OK · Acción visible · Colocar Cambio en el sello
+4.0 s · 0.3 m · (0.57, 0.81, 0.15) · OK · El sello recibe Cambio
+4.0 s · 0.3 m · (0.57, 0.81, 0.15) · OK · Acción disponible · corazon.final.principle.2 «Colocar Despedida en el sello»
+4.2 s · 0.6 m · (0.27, 0.82, 0.34) · OK · Acción visible · Colocar Despedida en el sello
+4.4 s · 0.6 m · (0.26, 0.82, 0.35) · OK · El sello recibe Despedida
+4.4 s · 0.6 m · (0.26, 0.82, 0.35) · OK · El sello del árbol
+4.8 s · 0.6 m · (0.27, 0.82, 0.29) · OK · La campanilla abre el filtro: pacto restaurado (C13.05)
+4.8 s · 0.6 m · (0.27, 0.82, 0.29) · OK · La campanilla inicia el corto del pacto
+11.2 s · 0.6 m · (0.27, 0.82, 0.29) · OK · La silueta del Conservador se disuelve durante la despedida
+11.2 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Movimiento reducido activo al omitir la despedida
+11.7 s · 0.6 m · (0.27, 0.82, 0.29) · OK · El corto devuelve el mando y queda visto
+11.7 s · 0.6 m · (0.27, 0.82, 0.29) · OK · El anillo se calma y el sendero vuelve a Valdara
+12.6 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Guardar en la ranura de prueba · El pacto restaurado → r7-pacto-restaurado.json
+12.6 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Existe la copia de partida · r7-pacto-restaurado.json
+12.6 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Cargar la copia · Pacto después del corto
+12.9 s · 0.6 m · (0.27, 0.82, 0.29) · Cargada r7-pacto-restaurado.json en CorazonBlanco
+12.9 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Recargar conserva el pacto y la despedida vista
+12.9 s · 0.6 m · (0.27, 0.82, 0.29) · Atajos usados: 0

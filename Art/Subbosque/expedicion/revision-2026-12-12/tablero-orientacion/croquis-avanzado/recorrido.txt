@@ -1,0 +1,23 @@
+orden · OK · Restaurados los hitos reales y las dos direcciones del atajo
+orden · OK · Exploración
+orden · OK · La posición de consulta está libre
+orden · OK · El mando apunta al tablero
+orden · OK · A abre el croquis avanzado
+orden · OK · Captura del croquis
+orden · OK · Los rótulos del croquis coinciden con los sectores de esta partida
+orden · OK · Escaleras del lector en su momento y leyenda de atajo comprobado
+orden · Área real del mapa en unidades de panel (1424.00, 508.00); salida 1920×1080
+orden · OK · B devuelve el control
+registro · OK · Segunda carga desde el registro histórico
+registro · OK · Restaurados los hitos reales y las dos direcciones del atajo
+registro · OK · Exploración
+registro · OK · La posición de consulta está libre
+registro · OK · El mando apunta al tablero
+registro · OK · A abre el croquis avanzado
+registro · OK · Captura del croquis
+registro · OK · Los rótulos del croquis coinciden con los sectores de esta partida
+registro · OK · Escaleras del lector en su momento y leyenda de atajo comprobado
+registro · Área real del mapa en unidades de panel (1424.00, 508.00); salida 1920×1080
+registro · OK · Casa de la foto / Lector · margen entre tinta y fondo posterior 243.9 unidades
+registro · OK · B devuelve el control
+registro · FIN · hallazgos=0

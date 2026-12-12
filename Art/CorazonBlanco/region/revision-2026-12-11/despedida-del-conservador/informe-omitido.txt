@@ -1,0 +1,24 @@
+Final de la campaña · pacto-omitir OK
+OK    Existe la copia de partida · r7-duelo-a-pie.json
+OK    Cargar la copia · pacto-omitir
+OK    La orden se detuvo y el pacto sigue pendiente
+OK    Acción disponible · corazon.final.principle.0 «Colocar Memoria en el sello»
+OK    Acción visible · Colocar Memoria en el sello
+OK    El sello recibe Memoria
+OK    Acción disponible · corazon.final.principle.1 «Colocar Cambio en el sello»
+OK    Acción visible · Colocar Cambio en el sello
+OK    El sello recibe Cambio
+OK    Acción disponible · corazon.final.principle.2 «Colocar Despedida en el sello»
+OK    Acción visible · Colocar Despedida en el sello
+OK    El sello recibe Despedida
+OK    El sello del árbol
+OK    La campanilla abre el filtro: pacto restaurado (C13.05)
+OK    La campanilla inicia el corto del pacto
+OK    La silueta del Conservador se disuelve durante la despedida
+OK    Movimiento reducido activo al omitir la despedida
+OK    El corto devuelve el mando y queda visto
+OK    El anillo se calma y el sendero vuelve a Valdara
+OK    Guardar en la ranura de prueba · El pacto restaurado → r7-pacto-restaurado.json
+OK    Existe la copia de partida · r7-pacto-restaurado.json
+OK    Cargar la copia · Pacto después del corto
+OK    Recargar conserva el pacto y la despedida vista

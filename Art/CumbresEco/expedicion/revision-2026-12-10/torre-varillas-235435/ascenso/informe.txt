@@ -1,0 +1,34 @@
+De la Aldea al vestíbulo de la torre OK
+OK    Cargar la llegada con el mando en reposo
+OK    Campaña de la Aldea con la llave y una sola prueba cotejada
+OK    Llegada al pie de la escalera con regreso disponible
+OK    La primera visita comienza sin signos y con el pórtico cerrado
+OK    Primera grada a pie · 15.2 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario bajo
+OK    El atril incorpora solo su signo · 1
+OK    Rastrillo y anilla a pie · 14.9 m recorridos
+OK    La campanilla recoge las raíces
+OK    Segunda grada a pie · 10.0 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario medio
+OK    El atril incorpora solo su signo · 2
+OK    Cornisa y grada alta a pie · 34.7 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario alto
+OK    El atril incorpora solo su signo · 3
+OK    Regreso al puente alto a pie · 38.7 m recorridos
+OK    Acción visible · Accionar la palanca de retorno
+OK    El retorno queda abierto desde la meseta
+OK    Mecanismo del oficio a pie · 4.7 m recorridos
+OK    Acción visible · Girar el disco 1 · Doble arco
+OK    Acción visible · Girar el disco 2 · Círculo con ondas
+OK    Acción visible · Girar el disco 3 · Espiral
+OK    Los discos esperan la firma del gato
+OK    El pulso habilita el picaporte
+OK    Quicio a pie · 1.9 m recorridos
+OK    Acción visible · Entrar en el taller de la torre
+OK    Entrada por el pórtico al vestíbulo TER con control
+OK    La mesa espera el retrato y la despensa
+OK    Acción visible · Comparar el retrato de Alma
+OK    Acción visible · Examinar la despensa y el huerto
+OK    Acción visible · Sentarse con Nara
+OK    Autoguardado y carga del saludo de Nara
+OK    La partida retoma la conversación en la mesa de Nara

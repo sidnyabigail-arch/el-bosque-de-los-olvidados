@@ -1,0 +1,50 @@
+5.9 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Cargar la partida de campaña de la mesa
+6.6 s · 0.0 m · (109.43, 3.99, 30.09) · OK · La fotografía del cuaderno usa la viñeta del sobre
+6.6 s · 0.0 m · (109.43, 3.99, 30.09) · OK · El saludo y la llave del Barquero llegan con la partida
+6.6 s · 0.0 m · (109.43, 3.99, 30.09) · OK · Al volver la mesa pide poner los objetos
+6.6 s · 0.0 m · (109.43, 3.99, 30.09) · OK · Acción visible · Poner la campanilla y la foto en la mesa
+6.8 s · 0.0 m · (109.43, 3.99, 30.09) · Nara · Es su letra en el reverso de la foto. Mi hija todavía…
+7.0 s · 0.0 m · (109.43, 3.99, 30.09) · Tú · Está viva. He venido a buscarte.
+7.2 s · 0.0 m · (109.43, 3.99, 30.09) · Nara · Entonces encontró un lugar donde vivir.
+9.7 s · 0.0 m · (109.43, 3.99, 30.09) · OK · El jugador coloca las pruebas y escucha la respuesta de Nara
+9.7 s · 0.0 m · (109.43, 3.99, 30.09) · OK · El encuentro queda en el cuaderno
+10.6 s · 1.6 m · (110.89, 4.00, 30.93) · OK · Acción visible · Tomar la tablilla de espiral
+11.7 s · 3.5 m · (109.23, 4.00, 32.07) · OK · Acción visible · Examinar la inscripción «Oficio original»
+11.9 s · 3.5 m · (109.23, 3.99, 32.07) · OK · La inscripción equivocada conserva la tablilla
+12.1 s · 3.5 m · (109.32, 4.00, 32.27) · OK · Acción visible · Examinar la inscripción «Orden modificada»
+12.7 s · 4.1 m · (109.94, 4.00, 31.95) · OK · Acción visible · Tomar la tablilla de ondas
+13.3 s · 4.7 m · (109.34, 3.99, 32.21) · OK · Acción visible · Examinar la inscripción «Oficio original»
+14.7 s · 7.5 m · (111.78, 3.99, 31.10) · OK · Acción visible · Tomar la tablilla de doble arco
+15.9 s · 9.4 m · (110.15, 4.00, 31.64) · OK · Acción visible · Examinar la inscripción «Derecho de partida»
+18.3 s · 11.6 m · (112.12, 4.00, 31.21) · OK · Acción visible · Ajustar el soporte portátil
+18.4 s · 11.6 m · (112.12, 3.99, 31.21) · Nara · Creí que podría arreglarlo antes de que Alma creciera. Después seguí diciéndome que solo faltaba un poco más.
+18.6 s · 11.6 m · (112.12, 3.99, 31.21) · Nara · Sujeta la abrazadera. Ahí. Ahora puedo acompañarte dentro del bosque.
+18.8 s · 11.6 m · (112.12, 3.99, 31.21) · OK · La placa de Despedida conserva su procedencia
+18.8 s · 11.6 m · (112.12, 3.99, 31.21) · Inicio a pie · Del taller a la galería
+20.1 s · 14.0 m · (114.34, 4.00, 30.17) · OK · Del taller a la galería a pie · 2.4 m recorridos
+20.9 s · 14.0 m · (114.34, 3.99, 30.17) · Inicio a pie · El rellano protegido
+22.3 s · 16.2 m · (116.56, 4.00, 30.11) · OK · El rellano protegido a pie · 2.1 m recorridos
+22.3 s · 16.2 m · (116.56, 4.00, 30.11) · OK · La cerradura reconoce la llave traída desde la Aldea
+22.9 s · 17.0 m · (117.46, 4.00, 30.41) · OK · Acción visible · Probar la llave del Barquero
+23.5 s · 17.6 m · (118.03, 3.99, 29.98) · OK · Acción visible · Colocar el testimonio de Memoria
+24.3 s · 18.3 m · (118.98, 4.00, 29.61) · OK · Acción visible · Colocar el testimonio de Cambio
+24.9 s · 18.6 m · (119.70, 3.99, 29.48) · OK · Acción visible · Colocar el testimonio de Despedida
+25.5 s · 19.2 m · (120.24, 4.00, 29.97) · OK · Acción visible · Escuchar la respuesta del umbral
+28.0 s · 19.2 m · (120.24, 3.99, 29.97) · OK · La llave y los tres testimonios responden al pulso del mando
+28.0 s · 19.2 m · (120.24, 3.99, 29.97) · Inicio a pie · Cruzar andando hasta el mirador
+30.5 s · 24.4 m · (125.57, 4.00, 30.00) · OK · Cruzar andando hasta el mirador a pie · 5.2 m recorridos
+30.8 s · 24.7 m · (125.93, 3.99, 30.18) · OK · Acción visible · Mirar el bosque desde fuera
+30.9 s · 24.7 m · (125.93, 3.99, 30.18) · OK · La posición física registra el lado exterior
+31.1 s · 24.7 m · (125.93, 3.99, 30.18) · OK · Autoguardado y carga · Al otro lado del sendero
+31.6 s · 24.7 m · (125.93, 3.99, 30.18) · OK · Control recuperado · Al otro lado del sendero
+31.6 s · 24.7 m · (125.93, 3.99, 30.18) · OK · Carga en el exterior con el corredor abierto
+31.6 s · 24.7 m · (125.93, 3.99, 30.18) · Inicio a pie · Volver a pie al lado de Nara
+34.4 s · 31.1 m · (119.36, 4.00, 30.00) · OK · Volver a pie al lado de Nara a pie · 6.4 m recorridos
+35.0 s · 32.1 m · (118.22, 4.00, 30.29) · OK · Acción visible · Volver junto a Nara
+35.2 s · 32.1 m · (118.22, 3.99, 30.29) · Tú · He visto el otro cielo. Desde allí también se puede volver.
+35.4 s · 32.1 m · (118.22, 3.99, 30.29) · Nara · El camino funciona. Lo que aún no hemos arreglado es lo que depende de mí.
+35.6 s · 32.1 m · (118.22, 3.99, 30.29) · OK · Se regresa físicamente y Nara reconoce la travesía
+35.6 s · 32.1 m · (118.22, 3.99, 30.29) · OK · Se abre el regreso voluntario a Valdara
+35.6 s · 32.1 m · (118.22, 3.99, 30.29) · OK · Autoguardado y carga · De vuelta en el umbral
+35.8 s · 32.1 m · (118.22, 3.99, 30.29) · OK · Control recuperado · De vuelta en el umbral
+35.8 s · 32.1 m · (118.22, 3.99, 30.29) · OK · El umbral conserva Despedida y el regreso a Valdara tras cargar

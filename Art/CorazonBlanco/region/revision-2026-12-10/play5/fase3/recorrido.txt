@@ -1,0 +1,38 @@
+4.7 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Existe la copia de partida · r7-fase2-sello.json
+4.7 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la copia · fase3
+5.2 s · 0.0 m · (-0.70, -0.35, -12.90) · Cargada r7-fase2-sello.json en CorazonBlanco
+5.2 s · 0.0 m · (-0.70, -0.35, -12.90) · OK · Partida con la casa contrastada
+5.2 s · 0.0 m · (-0.70, -0.35, -12.90) · OK · Acción disponible · corazon.final.meetkeeper.0 «Volver al sello del Conservador»
+5.3 s · 0.0 m · (-0.70, -0.35, -12.86) · OK · Acción visible · Volver al sello del Conservador
+5.5 s · 0.0 m · (-0.40, 0.02, -6.60) · OK · Fase 3 · el sello tiene tres ligaduras y los soportes siguen en pie
+6.7 s · 0.0 m · (-0.40, 0.02, -6.60) · OK · Hay una salida durante la defensa
+6.7 s · 0.0 m · (-0.40, 0.03, -7.05) · OK · El gato alcanza la salida del anillo
+7.8 s · 0.0 m · (-0.70, -0.35, -12.90) · OK · Salir del sello no deshace los soportes
+7.8 s · 0.0 m · (-0.70, -0.35, -12.90) · OK · Guardar y cargar · Fuera del anillo · el sello
+8.1 s · 0.0 m · (-0.70, -0.35, -12.90) · OK · Acción disponible · corazon.final.meetkeeper.0 «Volver al sello del Conservador»
+8.2 s · 0.1 m · (-0.70, -0.35, -12.86) · OK · Acción visible · Volver al sello del Conservador
+8.4 s · 0.1 m · (-0.40, 0.02, -6.60) · OK · Se vuelve directamente al sello
+8.4 s · 0.1 m · (-0.40, 0.02, -6.60) · OK · El medallón está en la arena
+8.4 s · 0.1 m · (-0.40, 0.02, -6.60) · Ayuda de prueba · protección del gato y colocación junto al medallón durante cada apertura
+18.8 s · 0.1 m · (-0.45, 0.02, -7.40) · OK · Zarpazo y campanilla liberan la ligadura 1
+32.0 s · 0.1 m · (-0.48, 0.02, -7.79) · OK · Zarpazo y campanilla liberan la ligadura 2
+42.3 s · 0.1 m · (-0.38, 0.02, -6.29) · OK · Zarpazo y campanilla liberan la ligadura 3
+42.3 s · 0.1 m · (-0.38, 0.02, -6.29) · Conservador · Si os dejo cambiar, no podré conservarlo todo.
+42.5 s · 0.1 m · (-0.38, 0.02, -6.29) · Nara · No vamos a pedirte eso.
+42.6 s · 0.1 m · (-0.38, 0.02, -6.29) · Tú · Vas a devolverles la decisión.
+42.8 s · 0.1 m · (-0.38, 0.02, -6.29) · Mora · Y sus nombres.
+43.0 s · 0.1 m · (-0.38, 0.02, -6.29) · OK · El Conservador renuncia (C13.04)
+43.0 s · 0.1 m · (-0.38, 0.02, -6.29) · OK · Acción disponible · corazon.final.principle.0 «Colocar Memoria en el sello»
+43.2 s · 0.2 m · (0.69, 0.75, -0.01) · OK · Acción visible · Colocar Memoria en el sello
+43.4 s · 0.2 m · (0.69, 0.75, -0.01) · OK · El sello recibe Memoria
+43.4 s · 0.2 m · (0.69, 0.75, -0.01) · OK · Acción disponible · corazon.final.principle.1 «Colocar Cambio en el sello»
+43.5 s · 0.2 m · (0.69, 0.75, -0.01) · OK · Acción visible · Colocar Cambio en el sello
+43.7 s · 0.2 m · (0.69, 0.75, -0.01) · OK · El sello recibe Cambio
+43.7 s · 0.2 m · (0.69, 0.75, -0.01) · OK · Acción disponible · corazon.final.principle.2 «Colocar Despedida en el sello»
+44.1 s · 0.6 m · (0.28, 0.82, 0.28) · OK · Acción visible · Colocar Despedida en el sello
+44.3 s · 0.6 m · (0.27, 0.82, 0.29) · OK · El sello recibe Despedida
+44.3 s · 0.6 m · (0.27, 0.82, 0.29) · OK · El sello del árbol
+46.0 s · 0.6 m · (0.27, 0.82, 0.29) · OK · La campanilla abre el filtro: pacto restaurado (C13.05)
+46.1 s · 0.6 m · (0.27, 0.82, 0.29) · OK · El anillo se calma y el sendero vuelve a Valdara
+47.0 s · 0.6 m · (0.27, 0.82, 0.29) · OK · Guardar en la ranura de prueba · El pacto restaurado → r7-pacto-restaurado.json
+47.0 s · 0.6 m · (0.27, 0.82, 0.29) · Atajos usados: 0

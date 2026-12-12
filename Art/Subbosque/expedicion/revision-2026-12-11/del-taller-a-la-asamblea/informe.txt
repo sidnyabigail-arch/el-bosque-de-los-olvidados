@@ -1,0 +1,30 @@
+Subbosque · del pozo al lector OK
+OK    Partida de entrada cargada con SaveSystem
+OK    La firma y la foto exterior proceden de la partida de entrada
+OK    Registro de Nara y orden presentes; el lector sigue pendiente
+OK    De la calle del taller al mosaico por el puente de los estandartes a pie · 13.9 m recorridos
+OK    Ramal del mosaico al andén del lector a pie · 10.6 m recorridos
+OK    Atril vacío · testimonio_memoria
+OK    Acción visible · Colocar el testimonio de Memoria
+OK    Testimonio depositado · testimonio_memoria
+OK    Atril vacío · testimonio_cambio
+OK    Acción visible · Colocar el testimonio de Cambio
+OK    Testimonio depositado · testimonio_cambio
+OK    Atril vacío · testimonio_despedida
+OK    Acción visible · Colocar el testimonio de Despedida
+OK    Testimonio depositado · testimonio_despedida
+OK    Acción visible · Examinar el mandato original y su filtro
+OK    El mandato original y su filtro se abren en INS
+OK    La lectura identifica el filtro del Conservador
+OK    Acción visible · Preparar la copia para las comunidades de Valdara
+OK    Copia del mandato preparada para la asamblea
+OK    Vuelta por el ramal al mosaico a pie · 13.0 m recorridos
+OK    Acción visible · Volver por el umbral de la luz del mercado
+OK    Acción visible · Subir a la plaza de Valdara
+OK    El pozo devuelve al gato a Valdara
+OK    Presentar las pruebas a la asamblea está disponible en la plaza
+OK    Partida guardada · C12.01 · regreso del lector con la copia para la asamblea
+OK    Se carga el archivo exportado de la plaza
+OK    La recarga devuelve al mismo punto junto al pozo de la plaza
+OK    Recargar conserva los tres atriles, el filtro, la copia y la asamblea disponible
+OK    Acción visible al acercarse a Mora · Presentar las pruebas a la asamblea

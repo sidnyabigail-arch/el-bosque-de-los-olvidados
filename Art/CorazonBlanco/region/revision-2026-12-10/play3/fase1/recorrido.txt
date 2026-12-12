@@ -1,0 +1,51 @@
+7.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Existe la copia de partida · r7-en-el-corazon.json
+7.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la copia · fase1
+7.9 s · 0.0 m · (0.00, -3.80, -68.20) · Cargada r7-en-el-corazon.json en CorazonBlanco
+7.9 s · 0.0 m · (0.00, -3.80, -68.20) · OK · Partida en el Corazón Blanco
+7.9 s · 0.0 m · (0.00, -3.80, -68.20) · OK · Acción disponible · corazon.final.refuge.0 «Acercar el farol a la puerta del refugio»
+8.2 s · 0.1 m · (6.44, -2.58, -55.25) · OK · Acción visible · Acercar el farol a la puerta del refugio
+8.3 s · 0.1 m · (6.44, -2.58, -55.25) · OK · Acción disponible · corazon.final.defences.0 «Mirar las marcas del suelo»
+8.5 s · 0.1 m · (3.70, -2.55, -53.21) · OK · Acción visible · Mirar las marcas del suelo
+8.7 s · 0.1 m · (3.70, -2.55, -53.21) · OK · Acción disponible · corazon.final.encounter.0 «Cruzar el claro hacia el conducto»
+8.9 s · 0.2 m · (3.45, -2.55, -58.17) · OK · Acción visible · Cruzar el claro hacia el conducto
+9.1 s · 0.2 m · (3.45, -2.55, -58.17) · OK · El claro 1 se defiende
+12.2 s · 0.2 m · (2.27, -2.55, -53.07) · OK · Zarpazo y campanilla restauran · conducto del claro 1
+12.2 s · 0.2 m · (2.27, -2.55, -53.07) · OK · El claro 1 queda libre
+12.2 s · 0.2 m · (2.27, -2.55, -53.07) · OK · Guardar y cargar · El claro 1 queda libre
+12.4 s · 0.2 m · (2.27, -2.55, -53.07) · OK · Cargar conserva el claro libre
+12.5 s · 0.2 m · (2.27, -2.55, -53.07) · OK · Acción disponible · corazon.final.refuge.1 «Acercar el farol a la puerta del refugio»
+12.7 s · 0.3 m · (-5.57, -1.38, -40.38) · OK · Acción visible · Acercar el farol a la puerta del refugio
+12.9 s · 0.3 m · (-5.57, -1.38, -40.38) · OK · Acción disponible · corazon.final.defences.1 «Mirar las marcas del suelo»
+13.1 s · 0.4 m · (-2.78, -1.35, -37.40) · OK · Acción visible · Mirar las marcas del suelo
+13.3 s · 0.4 m · (-2.78, -1.35, -37.40) · OK · Acción disponible · corazon.final.encounter.1 «Cruzar el claro hacia el conducto»
+13.5 s · 0.5 m · (-1.41, -1.35, -43.80) · OK · Acción visible · Cruzar el claro hacia el conducto
+13.7 s · 0.5 m · (-1.41, -1.35, -43.80) · OK · El claro 2 se defiende
+14.5 s · 0.5 m · (-1.41, -1.35, -37.01) · OK · Zarpazo y campanilla restauran · conducto del claro 2
+14.5 s · 0.5 m · (-1.41, -1.35, -37.01) · OK · El claro 2 queda libre
+14.6 s · 0.5 m · (-1.41, -1.35, -37.01) · OK · Acción disponible · corazon.final.meetkeeper.0 «Acercarse al círculo de raíces»
+14.8 s · 0.6 m · (-0.73, -0.35, -12.81) · OK · Acción visible · Acercarse al círculo de raíces
+15.0 s · 0.6 m · (-0.73, -0.35, -12.81) · Conservador · Has abierto caminos que tuve que cerrar.
+15.2 s · 0.6 m · (-0.73, -0.35, -12.81) · Tú · Y has borrado a quienes querían usarlos.
+15.6 s · 0.6 m · (-0.73, -0.35, -12.81) · Conservador · Afuera pueden perderlo todo.
+15.8 s · 0.6 m · (-0.73, -0.35, -12.81) · Nara · Eso no te da derecho a decidir su vida.
+16.0 s · 0.6 m · (-0.73, -0.35, -12.81) · OK · El Conservador se presenta ante el círculo de raíces (C12.04)
+16.0 s · 0.6 m · (-0.73, -0.35, -12.81) · OK · Acción disponible · corazon.final.meetkeeper.0 «Entrar en el anillo»
+16.0 s · 0.6 m · (-0.73, -0.35, -12.81) · OK · Acción visible · Entrar en el anillo
+16.6 s · 0.6 m · (-0.40, 0.02, -6.60) · OK · Fase 1 · entrar en el anillo
+21.1 s · 0.6 m · (2.49, 0.02, -6.33) · OK · Zarpazo y campanilla restauran · primer soporte
+21.1 s · 0.6 m · (2.49, 0.02, -6.33) · OK · El soporte de Despedida queda estable
+21.7 s · 0.6 m · (2.49, 0.02, -6.33) · OK · Hay una salida durante la defensa
+21.7 s · 0.6 m · (0.35, 0.03, -7.49) · OK · El gato alcanza la salida del anillo
+22.8 s · 0.6 m · (-0.70, -0.35, -12.90) · OK · Al salir, solo sigue en pie el soporte estable
+22.8 s · 0.6 m · (-0.70, -0.35, -12.90) · OK · Guardar y cargar · Fuera del anillo
+23.1 s · 0.6 m · (-0.70, -0.35, -12.90) · OK · Cargar conserva el soporte estable
+23.1 s · 0.6 m · (-0.70, -0.35, -12.90) · OK · Acción disponible · corazon.final.meetkeeper.0 «Entrar en el anillo»
+23.3 s · 0.6 m · (-0.70, -0.35, -12.87) · OK · Acción visible · Entrar en el anillo
+23.4 s · 0.6 m · (-0.40, 0.02, -6.60) · OK · Al volver a entrar, el soporte estable no se repite
+33.9 s · 0.6 m · (-5.74, 0.02, 2.05) · OK · Zarpazo y campanilla restauran · soporte 2
+44.3 s · 0.6 m · (100.00, 0.01, -2.32) · OK · Zarpazo y campanilla restauran · soporte 3
+45.2 s · 0.6 m · (100.00, 0.01, -2.32) · OK · Los tres testimonios alcanzan el núcleo: se rompe el control local
+45.2 s · 0.6 m · (100.00, 0.01, -2.32) · Alma · Podemos quedarnos aquí.
+45.3 s · 0.6 m · (100.00, 0.01, -2.32) · OK · La casa copiada recibe con la voz de Alma (C13.02)
+46.0 s · 0.6 m · (100.00, 0.01, -2.32) · OK · Guardar en la ranura de prueba · Dentro de la casa del archivo → r7-fase1-casa.json
+46.0 s · 0.6 m · (100.00, 0.01, -2.32) · Atajos usados: 0

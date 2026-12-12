@@ -1,0 +1,46 @@
+DEFECTO · Muestra 1 x=5 ISO=True muro=True mirada=True real=(5.00, 0.01, 0.00)
+DEFECTO · Muestra 1 x=5.25 ISO=True muro=True mirada=True real=(5.25, 0.01, 0.00)
+DEFECTO · Muestra 1 x=5.5 ISO=True muro=True mirada=True real=(5.50, 0.01, 0.00)
+OK · Key 0 Ready 
+DEFECTO · Muestra 1 x=8.75 ISO=True muro=True mirada=True real=(8.75, 0.01, 0.00)
+OK · Socket 0 Ready 
+DEFECTO · Muestra 1 x=9 ISO=True muro=True mirada=True real=(9.00, 0.01, 0.00)
+DEFECTO · Muestra 1 x=9.25 ISO=True muro=True mirada=True real=(9.25, 0.01, 0.00)
+DEFECTO · Muestra 1 x=9.5 ISO=True muro=True mirada=True real=(9.50, 0.01, 0.00)
+OK · Socket 1 Ready 
+DEFECTO · Muestra 1 x=9.75 ISO=True muro=True mirada=True real=(9.75, 0.01, 0.00)
+DEFECTO · Muestra 1 x=10 ISO=True muro=True mirada=True real=(10.00, 0.01, 0.00)
+DEFECTO · Muestra 1 x=10.25 ISO=True muro=True mirada=True real=(10.25, 0.01, 0.00)
+OK · Socket 2 Ready 
+DEFECTO · Muestra 1 x=10.5 ISO=True muro=True mirada=True real=(10.50, 0.01, 0.00)
+DEFECTO · Muestra 1 x=10.75 ISO=True muro=True mirada=True real=(10.75, 0.01, 0.00)
+DEFECTO · Muestra 1 x=11 ISO=True muro=True mirada=True real=(11.00, 0.01, 0.00)
+OK · Bell 0 Ready 
+OK · Campanilla en galería · pulso 0→1 · pacto=True · modo=Iso
+DEFECTO · Muestra 1 x=11.25 ISO=True muro=True mirada=True real=(11.25, 0.01, 0.00)
+DEFECTO · Muestra 1 x=11.5 ISO=True muro=True mirada=True real=(11.50, 0.01, 0.00)
+DEFECTO · Muestra 1 x=11.75 ISO=True muro=True mirada=True real=(11.75, 0.01, 0.00)
+DEFECTO · Muestra 1 x=12 ISO=True muro=True mirada=True real=(12.00, 0.01, 0.00)
+DEFECTO · Muestra 1 x=12.5 ISO=False muro=True mirada=True real=(12.50, 0.01, 0.00)
+DEFECTO · Muestra -1 x=11.25 ISO=True muro=True mirada=True real=(11.25, 0.01, 0.00)
+DEFECTO · Muestra -1 x=11 ISO=True muro=False mirada=True real=(11.00, 0.01, 0.00)
+DEFECTO · Muestra -1 x=10.75 ISO=True muro=True mirada=True real=(10.75, 0.01, 0.00)
+DEFECTO · Muestra -1 x=10.5 ISO=True muro=True mirada=True real=(10.50, 0.01, 0.00)
+DEFECTO · Muestra -1 x=10.25 ISO=True muro=True mirada=True real=(10.25, 0.01, 0.00)
+DEFECTO · Muestra -1 x=10 ISO=True muro=True mirada=True real=(10.00, 0.01, 0.00)
+DEFECTO · Muestra -1 x=9.75 ISO=True muro=True mirada=True real=(9.75, 0.01, 0.00)
+DEFECTO · Muestra -1 x=9.5 ISO=True muro=True mirada=True real=(9.50, 0.01, 0.00)
+DEFECTO · Muestra -1 x=9.25 ISO=True muro=True mirada=True real=(9.25, 0.01, 0.00)
+DEFECTO · Muestra -1 x=9 ISO=True muro=True mirada=True real=(9.00, 0.01, 0.00)
+DEFECTO · Muestra -1 x=8.75 ISO=True muro=True mirada=True real=(8.75, 0.01, 0.00)
+DEFECTO · Muestra -1 x=8.5 ISO=True muro=True mirada=True real=(8.50, 0.01, 0.00)
+DEFECTO · Muestra -1 x=8.25 ISO=True muro=True mirada=True real=(8.25, 0.01, 0.00)
+DEFECTO · Muestra -1 x=7.75 ISO=False muro=True mirada=True real=(7.75, 0.01, 0.00)
+DEFECTO · Muestra -1 x=5 ISO=True muro=False mirada=True real=(5.00, 0.01, 0.00)
+DEFECTO · Muestra -1 x=4.75 ISO=True muro=False mirada=True real=(4.75, 0.01, 0.00)
+DEFECTO · Muestra -1 x=4.5 ISO=True muro=True mirada=True real=(4.50, 0.01, 0.00)
+DEFECTO · Muestra -1 x=4.25 ISO=True muro=True mirada=True real=(4.25, 0.01, 0.00)
+DEFECTO · Muestra -1 x=4 ISO=False muro=True mirada=True real=(4.00, 0.01, 0.00)
+DEFECTO · Muestra -1 x=3.75 ISO=False muro=True mirada=True real=(3.75, 0.01, 0.00)
+DEFECTO · Carga de galería · gato=(8.75, 0.01, 0.00) zona= modo=Iso pacto=True
+FIN · antes · defectos=39 · consultar muestras.tsv

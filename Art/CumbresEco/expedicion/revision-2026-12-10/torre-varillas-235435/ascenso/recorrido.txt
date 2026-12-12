@@ -1,0 +1,43 @@
+5.6 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Cargar la llegada con el mando en reposo
+5.9 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Campaña de la Aldea con la llave y una sola prueba cotejada
+5.9 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Llegada al pie de la escalera con regreso disponible
+5.9 s · 0.0 m · (0.30, 0.02, -14.41) · OK · La primera visita comienza sin signos y con el pórtico cerrado
+6.1 s · 0.0 m · (0.30, 0.02, -14.41) · Inicio a pie · Primera grada
+13.4 s · 15.2 m · (-0.71, 1.12, -0.74) · OK · Primera grada a pie · 15.2 m recorridos
+13.5 s · 15.2 m · (-0.71, 1.12, -0.74) · OK · Acción visible · Tocar la secuencia del campanario bajo
+13.7 s · 15.2 m · (-0.71, 1.12, -0.74) · OK · El atril incorpora solo su signo · 1
+14.6 s · 15.2 m · (-0.71, 1.12, -0.74) · Inicio a pie · Rastrillo y anilla
+22.9 s · 30.1 m · (5.03, 1.77, 8.68) · OK · Rastrillo y anilla a pie · 14.9 m recorridos
+23.0 s · 30.1 m · (5.03, 1.77, 8.68) · OK · La campanilla recoge las raíces
+23.0 s · 30.1 m · (5.03, 1.77, 8.68) · Inicio a pie · Segunda grada
+28.8 s · 40.1 m · (1.38, 3.12, 16.49) · OK · Segunda grada a pie · 10.0 m recorridos
+28.9 s · 40.1 m · (1.37, 3.12, 16.49) · OK · Acción visible · Tocar la secuencia del campanario medio
+29.1 s · 40.1 m · (1.37, 3.12, 16.49) · OK · El atril incorpora solo su signo · 2
+30.1 s · 40.1 m · (1.37, 3.12, 16.49) · Inicio a pie · Cornisa y grada alta
+46.5 s · 74.8 m · (-4.49, 4.82, 45.36) · OK · Cornisa y grada alta a pie · 34.7 m recorridos
+46.6 s · 74.8 m · (-4.49, 4.82, 45.36) · OK · Acción visible · Tocar la secuencia del campanario alto
+46.7 s · 74.8 m · (-4.49, 4.82, 45.36) · OK · El atril incorpora solo su signo · 3
+47.7 s · 74.8 m · (-4.49, 4.82, 45.36) · Inicio a pie · Regreso al puente alto
+66.0 s · 113.5 m · (21.25, 4.00, 27.25) · OK · Regreso al puente alto a pie · 38.7 m recorridos
+66.2 s · 113.6 m · (21.25, 4.00, 27.09) · OK · Acción visible · Accionar la palanca de retorno
+66.4 s · 113.6 m · (21.25, 4.00, 27.09) · OK · El retorno queda abierto desde la meseta
+66.4 s · 113.6 m · (21.25, 4.00, 27.09) · Inicio a pie · Mecanismo del oficio
+68.8 s · 118.3 m · (24.74, 4.00, 30.52) · OK · Mecanismo del oficio a pie · 4.7 m recorridos
+69.0 s · 118.4 m · (24.61, 4.00, 30.62) · OK · Acción visible · Girar el disco 1 · Doble arco
+69.6 s · 118.5 m · (24.65, 4.00, 30.71) · OK · Acción visible · Girar el disco 2 · Círculo con ondas
+70.0 s · 118.6 m · (24.81, 4.00, 30.67) · OK · Acción visible · Girar el disco 3 · Espiral
+70.1 s · 118.6 m · (24.81, 4.00, 30.67) · OK · Los discos esperan la firma del gato
+70.2 s · 118.6 m · (24.81, 4.00, 30.67) · OK · El pulso habilita el picaporte
+70.2 s · 118.6 m · (24.81, 4.00, 30.67) · Inicio a pie · Quicio
+71.3 s · 120.5 m · (23.35, 4.00, 29.64) · OK · Quicio a pie · 1.9 m recorridos
+71.4 s · 120.5 m · (23.35, 4.00, 29.64) · OK · Acción visible · Entrar en el taller de la torre
+72.6 s · 120.5 m · (110.00, 3.99, 27.60) · OK · Entrada por el pórtico al vestíbulo TER con control
+72.7 s · 120.5 m · (110.00, 3.99, 27.60) · OK · La mesa espera el retrato y la despensa
+73.9 s · 123.3 m · (107.23, 4.00, 28.49) · OK · Acción visible · Comparar el retrato de Alma
+74.6 s · 124.0 m · (107.10, 4.00, 29.31) · OK · Acción visible · Examinar la despensa y el huerto
+76.0 s · 126.2 m · (109.43, 3.99, 30.09) · OK · Acción visible · Sentarse con Nara
+76.4 s · 126.2 m · (109.43, 3.99, 30.09) · Nara · Alma, te he dicho que no vuelvas con las patas llenas de barro.
+76.8 s · 126.2 m · (109.43, 3.99, 30.09) · Tú · No soy Alma. Soy su hijo.
+77.0 s · 126.2 m · (109.43, 3.99, 30.09) · Nara · Esa campanilla… ¿qué más llevas ahí?
+77.2 s · 126.2 m · (109.43, 3.99, 30.09) · OK · Autoguardado y carga del saludo de Nara
+77.8 s · 126.2 m · (109.43, 3.99, 30.09) · OK · La partida retoma la conversación en la mesa de Nara

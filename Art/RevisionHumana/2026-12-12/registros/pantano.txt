@@ -1,0 +1,5 @@
+PantanoOlvido · fotogramas 51 a 80 · (-4.17, 0.91, 20.63)
+pantano-antesala · (3.391, 3.277, 7.474) hacia (6.311, 1.097, 10.774) · 45°
+pantano-bobinas · (80.850, 9.280, -2.440) hacia (79.820, 9.370, 1.950) · 56°
+OK · Sala de las bobinas · 17868 vértices, sin colisión nueva
+FIN · PantanoOlvido

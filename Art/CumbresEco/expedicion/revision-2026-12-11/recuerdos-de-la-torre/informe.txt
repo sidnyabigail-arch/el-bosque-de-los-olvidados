@@ -1,0 +1,51 @@
+La mesa de Nara y el corredor del pacto OK
+OK    Cargar la partida de campaña de la mesa
+OK    La fotografía del cuaderno usa la viñeta del sobre
+OK    Dos fotografías distintas de Alma, incluida la del sobre
+OK    El saludo y la llave del Barquero llegan con la partida
+OK    Al volver la mesa pide poner los objetos
+OK    Acción visible · Poner la campanilla y la foto en la mesa
+OK    El jugador coloca las pruebas y escucha la respuesta de Nara
+OK    El encuentro queda en el cuaderno
+OK    Acción visible · Tomar la tablilla de espiral
+OK    Acción visible · Examinar la inscripción «Oficio original»
+OK    La inscripción equivocada conserva la tablilla
+OK    Acción visible · Examinar la inscripción «Orden modificada»
+OK    Acción visible · Tomar la tablilla de ondas
+OK    Acción visible · Examinar la inscripción «Oficio original»
+OK    Acción visible · Tomar la tablilla de doble arco
+OK    Acción visible · Examinar la inscripción «Derecho de partida»
+OK    Acción visible · Ajustar el soporte portátil
+OK    La campanilla coteja la carta y ambos testimonios en el plano
+OK    Acción visible · Ajustar el soporte portátil
+OK    La placa de Despedida conserva su procedencia
+OK    Del taller a la galería a pie · 2.1 m recorridos
+OK    El paso desde el taller recupera ISO antes de la galería
+OK    El rellano protegido a pie · 1.4 m recorridos
+OK    Acción visible · Hablar con Nara en el umbral
+OK    Acción visible · Hablar con Nara en el umbral
+OK    El stick mueve al gato dentro de la sala · entre las señales y el rellano de Nara
+OK    Guardar y cargar · En mitad de la galería con Nara
+OK    La carga devuelve al mismo punto en TER con control · En mitad de la galería con Nara
+OK    El stick mueve al gato dentro de la sala · después de cargar en la galería
+OK    La cerradura reconoce la llave traída desde la Aldea
+OK    Acción visible · Probar la llave del Barquero
+OK    Acción visible · Colocar el testimonio de Memoria
+OK    Acción visible · Colocar el testimonio de Cambio
+OK    Acción visible · Colocar el testimonio de Despedida
+OK    Acción visible · Escuchar la respuesta del umbral
+OK    La llave y los tres testimonios responden al pulso del mando
+OK    Cruzar andando hasta el mirador a pie · 5.2 m recorridos
+OK    Acción visible · Mirar el bosque desde fuera
+OK    La posición física registra el lado exterior
+OK    El apoyo de Valdara oscila mientras el gato está en el mirador
+OK    Autoguardado y carga · Al otro lado del sendero
+OK    Control recuperado · Al otro lado del sendero
+OK    Carga en el exterior con el corredor abierto
+OK    Volver a pie al lado de Nara a pie · 6.3 m recorridos
+OK    Acción visible · Volver junto a Nara
+OK    Se regresa físicamente y Nara reconoce la travesía
+OK    Se abre el regreso voluntario a Valdara
+OK    Autoguardado y carga · De vuelta en el umbral
+OK    Control recuperado · De vuelta en el umbral
+OK    El umbral conserva Despedida y el regreso a Valdara tras cargar

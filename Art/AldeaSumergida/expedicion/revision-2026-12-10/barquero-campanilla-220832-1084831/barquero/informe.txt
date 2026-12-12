@@ -1,0 +1,25 @@
+Aldea Sumergida · barquero con 1 fallo(s)
+OK    Acción visible · Volver a la terraza
+OK    Desde el taller se vuelve a la terraza del relojero
+OK    Deshacer la pasarela alta a pie · 27.6 m recorridos
+OK    Acción visible · Hablar con el Barquero
+OK    Checkpoint antes de tocar un solo nudo
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    Esquiva física del tirón 1
+OK    Acción visible · Trepar al peldaño 1 · fase 2.71 · «Trepar al peldaño 1»
+OK    En el peldaño 1 a tiempo para el pulso · fase 3.18
+OK    Campanilla lista para el nudo 1 · fase 3.20
+OK    El pulso libera un único nudo desde lo alto
+OK    Sólo se suelta la cuerda cortada
+OK    Esquiva física del tirón 2
+OK    Acción visible · Trepar al peldaño 2 · fase 3.13 · «Trepar al peldaño 2»
+OK    En el peldaño 2 a tiempo para el pulso · fase 3.60
+OK    Campanilla lista para el nudo 2 · fase 4.03
+OK    El pulso libera un único nudo desde lo alto
+OK    Sólo se suelta la cuerda cortada
+FALLO El camino se atasca hacia (0.12, -15.82). Objetivo visible «Rompe las tres órdenes del muelle. Esquiva el tirón, toma el peldaño y toca el nudo con la campanilla.»

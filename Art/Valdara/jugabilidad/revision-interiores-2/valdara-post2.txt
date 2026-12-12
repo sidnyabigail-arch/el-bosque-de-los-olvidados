@@ -1,0 +1,20 @@
+Valdara · fotogramas 53 a 75 · (7.04, 0.02, 0.00)
+valdara-refugio · (-30.830, 1.140, 14.400) hacia (-30.550, 0.780, 16.240) · 76°
+valdara-refugio-exterior · (-28.760, 1.580, 11.110) hacia (-30.980, 0.890, 15.320) · 43°
+valdara-comedor-pip · (28.515, 0.535, 2.820) hacia (28.500, 0.470, 3.850) · 61°
+valdara-biblioteca · (-35.700, -22.360, 38.640) hacia (-39.550, -22.780, 42.650) · 65°
+valdara-cabana · (-27.850, 1.320, 7.050) hacia (-30.410, 0.650, 4.800) · 69°
+valdara-molino-vestibulo · (-11.400, 1.550, 49.500) hacia (-5.740, 1.320, 46.760) · 66°
+valdara-molino-cuarto · (-4.070, 1.560, 45.350) hacia (0.450, 1.150, 48.730) · 67°
+valdara-vision-refugio · (-12.450, 66.050, 43.750) hacia (-12.500, 65.600, 47.050) · 42°
+valdara-altillo · (-138.620, -6.900, -1.420) hacia (-140.340, -7.270, 0.910) · 66°
+Platero de loza de la familia de Pip · 7 mallas · 7752 vértices · 0 colisionadores
+Herbario de Pip y ramos de Elio · 7 mallas · 17016 vértices · 0 colisionadores
+Ajuar de la casa de viajeros · 7 mallas · 5365 vértices · 0 colisionadores
+Carpintería del granero · 2 mallas · 216 vértices · 0 colisionadores
+Carpintería de la nave alta · 5 mallas · 1260 vértices · 0 colisionadores
+Carpintería del granero · 5 mallas · 1624 vértices · 0 colisionadores
+Carpintería de la nave alta · 3 mallas · 480 vértices · 0 colisionadores
+Tablones visibles con casa edificada: 0 de 4
+Tablones visibles en el solar vacío: 4 de 4
+FIN · Valdara

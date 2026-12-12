@@ -1,0 +1,91 @@
+5.0 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Partida de entrada cargada con SaveSystem
+5.7 s · 0.0 m · (2.19, 0.02, -2.17) · OK · La firma y la foto exterior proceden de la partida de entrada
+5.7 s · 0.0 m · (2.19, 0.02, -2.17) · OK · El guardado de la defensa permite bajar por el pozo antes del rescate
+6.5 s · 1.2 m · (2.32, 0.02, -0.87) · OK · Acción visible · Descender por la escalera del pozo
+7.2 s · 1.2 m · Subbosque · OK · El pozo conduce al Subbosque
+7.5 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Partida activa que llegó al Subbosque
+7.6 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Puede regresar sin abrir el atajo ni el refugio
+7.6 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.fijar_regreso
+7.6 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.abrir_atajo
+7.7 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.atajo_mercado
+8.2 s · 1.2 m · (0.13, 1.42, 1.80) · OK · Un cruce no registra la vuelta
+8.2 s · 1.2 m · (0.13, 1.42, 1.80) · OK · Acción disponible · subbosque.atajo_terraza
+8.7 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · El atajo conduce en ambos sentidos
+8.8 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Acción disponible · subbosque.reparar_entrada
+8.8 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio aparecen físicamente en el refugio
+8.9 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Acción disponible · subbosque.voz_cuarto_contiguo
+8.9 s · 1.2 m · (-7.86, 0.02, -15.62) · Voz del cuarto contiguo · Elio, ya anoté el agua de hoy. Os dejo una jarra para el camino.
+9.1 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · El subtítulo distingue una voz viva y reciente del cuarto contiguo
+9.1 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Lectura disponible · subbosque.leer_entregas
+9.6 s · 1.2 m · (0.43, 1.42, 8.07) · OK · INS encuadra subbosque.leer_entregas
+11.5 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Se conservó la lectura · subbosque.leer_entregas
+11.5 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Las entregas no sustituyen el relato de la familia
+11.5 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.vivencia_pip_elio
+11.5 s · 1.2 m · (0.43, 1.42, 8.07) · Pip · Pensé que si tú también te olvidabas, ya no habría nadie buscándonos.
+11.7 s · 1.2 m · (0.43, 1.42, 8.07) · Tú · Guardamos tu cinta. Y después aprendimos a guardar más que eso.
+12.0 s · 1.2 m · (0.43, 1.42, 8.07) · Elio · Quienes llegaron antes dejaban agua y escribían las entregas. Pip y yo hemos seguido anotándolas.
+12.2 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Pip conserva su línea del reencuentro
+12.2 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.cinta_salida
+12.3 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.esperar_familia
+12.3 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Guardar y cargar · Subbosque · la familia espera en la galería
+12.8 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Cargar conserva el punto seguro y la espera de la familia
+13.4 s · 1.2 m · (1.60, 1.42, 4.34) · OK · La espera conserva a la familia en su apoyo
+13.5 s · 1.2 m · (2.44, 1.42, 7.62) · OK · Acción disponible · subbosque.esperar_familia
+15.4 s · 4.2 m · (1.68, 1.42, 4.66) · OK · Pip y Elio alcanzaron con el jugador el apoyo 1
+15.9 s · 4.2 m · (-10.40, 0.02, -18.93) · OK · El grupo espera si el jugador abandona el camino
+17.2 s · 6.1 m · (0.64, 1.42, 2.53) · OK · Pip y Elio alcanzaron con el jugador el apoyo 2
+17.6 s · 6.5 m · (0.48, 1.42, 2.11) · OK · Pip y Elio alcanzaron con el jugador el apoyo 3
+17.6 s · 6.5 m · (0.48, 1.42, 2.11) · OK · Acción disponible · subbosque.atajo_terraza
+18.1 s · 6.5 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio alcanzaron con el jugador el apoyo 4
+18.7 s · 7.1 m · (-8.38, 0.02, -16.04) · OK · Pip y Elio alcanzaron con el jugador el apoyo 5
+19.5 s · 8.3 m · (-9.31, 0.02, -16.88) · OK · Pip y Elio alcanzaron con el jugador el apoyo 6
+20.7 s · 10.1 m · (-10.24, 0.02, -18.64) · OK · Pip y Elio alcanzaron con el jugador el apoyo 7
+21.2 s · 10.5 m · (-10.39, 0.02, -18.90) · OK · Acción visible · Anudar la cinta aquí con Pip
+21.4 s · 10.5 m · (-10.39, 0.02, -18.86) · OK · La familia sale hacia Valdara; la cinta queda en el destino elegido
+21.4 s · 10.5 m · (-10.39, 0.02, -18.86) · OK · Lectura disponible · subbosque.foto_emulsion
+22.6 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · INS encuadra subbosque.foto_emulsion
+24.4 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · Se conservó la lectura · subbosque.foto_emulsion
+24.4 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · Acción disponible · subbosque.cortar_foto
+24.4 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · Lectura disponible · subbosque.foto_contrastada
+25.0 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · INS encuadra subbosque.foto_contrastada
+26.8 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · Se conservó la lectura · subbosque.foto_contrastada
+26.8 s · 10.5 m · (-14.84, 1.47, 7.65) · OK · Lectura disponible · subbosque.archivo_despedida
+28.0 s · 10.5 m · (-5.77, 2.73, 10.17) · OK · INS encuadra subbosque.archivo_despedida
+29.8 s · 10.5 m · (-5.77, 2.73, 10.17) · OK · Se conservó la lectura · subbosque.archivo_despedida
+29.8 s · 10.5 m · (-5.77, 2.73, 10.17) · OK · Lectura disponible · subbosque.archivo_evacuacion
+30.3 s · 10.5 m · (-8.71, 1.94, 9.05) · OK · INS encuadra subbosque.archivo_evacuacion
+32.1 s · 10.5 m · (-8.71, 1.94, 9.05) · OK · Se conservó la lectura · subbosque.archivo_evacuacion
+32.1 s · 10.5 m · (-8.71, 1.94, 9.05) · OK · Dos de los tres relieves aún no permiten cotejar la orden
+32.1 s · 10.5 m · (-8.71, 1.94, 9.05) · OK · Lectura disponible · subbosque.archivo_reparacion
+32.6 s · 10.5 m · (-6.64, 2.71, 9.60) · OK · INS encuadra subbosque.archivo_reparacion
+34.5 s · 10.5 m · (-6.64, 2.71, 9.60) · OK · Se conservó la lectura · subbosque.archivo_reparacion
+34.5 s · 10.5 m · (-6.64, 2.71, 9.60) · OK · Lectura disponible · subbosque.orden_retencion
+35.0 s · 10.5 m · (-5.83, 2.72, 10.19) · OK · INS encuadra subbosque.orden_retencion
+36.9 s · 10.5 m · (-5.83, 2.72, 10.19) · OK · Se conservó la lectura · subbosque.orden_retencion
+36.9 s · 10.5 m · (-5.83, 2.72, 10.19) · OK · Los dos edificios existen
+37.3 s · 10.5 m · (-10.04, 1.43, 8.62) · OK · El punto de partida está en la calle
+37.3 s · 10.5 m · (-10.04, 1.43, 8.62) · OK · SaveSystem escribió la partida de calle tras jugar los requisitos
+37.3 s · 10.5 m · (-10.04, 1.43, 8.62) · OK · Se carga el archivo de calle del recorrido
+37.7 s · 10.5 m · (-10.04, 1.43, 8.62) · OK · C11.05 pendiente al pie de la subida
+37.9 s · 10.5 m · (-10.04, 1.43, 8.62) · Inicio a pie · Subida al campanario
+42.5 s · 17.9 m · (-3.14, 3.62, 12.00) · OK · Subida al campanario a pie · 7.4 m recorridos
+42.5 s · 17.9 m · (-3.14, 3.62, 12.00) · OK · Rellano de la espadaña a 3,60 m
+45.0 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · Entrada bajo el arco hasta la mordaza en TER
+45.1 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · Acción visible · Encajar la segunda mitad de la mordaza
+46.4 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · La reparación habilita el registro sin reproducirlo
+46.4 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · Guardar y cargar · Mordaza reparada antes del registro
+47.2 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · La carga devuelve al mismo punto en TER con control · Mordaza reparada antes del registro
+47.2 s · 21.0 m · (-3.85, 3.69, 14.93) · OK · La carga conserva la mordaza y deja pendiente el registro
+47.5 s · 21.3 m · (-3.89, 3.69, 14.69) · OK · El stick mueve al gato dentro de la sala · Cargar antes del registro
+47.7 s · 21.3 m · (-3.89, 3.69, 14.69) · OK · Acción visible · Reproducir el registro protegido de Nara
+47.8 s · 21.3 m · (-3.89, 3.69, 14.69) · OK · Registro protegido abierto desde el banco
+47.9 s · 21.3 m · (-3.89, 3.69, 14.69) · Nara · registro · No puedes llamar protección a impedir que alguien se marche.
+48.1 s · 21.3 m · (-3.89, 3.69, 14.69) · Conservador · registro · Si salen, volveré a perderlos.
+48.3 s · 21.3 m · (-3.89, 3.69, 14.69) · Nara · registro · No te pertenecen.
+48.5 s · 21.3 m · (-3.89, 3.69, 14.69) · Nara · nota firmada en la herramienta · La evacuación la conozco por los registros que heredé. La barrera la vi yo. Allí le pedí que abriera el paso.
+48.6 s · 21.3 m · (-3.89, 3.69, 14.69) · Registro protegido · Nara llegó a la barrera. Los soportes de la aldea habrían caído con el núcleo; la red comunitaria los sostiene ahora.
+48.8 s · 21.3 m · (-3.89, 3.69, 14.69) · OK · Nara, el Conservador y la razón del fallo constan en el registro
+49.1 s · 21.5 m · (-3.93, 3.69, 14.44) · OK · El stick mueve al gato dentro de la sala · Cerrar el registro de Nara
+50.0 s · 22.8 m · (-4.17, 3.62, 13.01) · Inicio a pie · Descenso por el campanario
+55.4 s · 31.3 m · (-9.79, 1.54, 8.82) · OK · Descenso por el campanario a pie · 8.5 m recorridos
+55.4 s · 31.3 m · (-9.79, 1.53, 8.82) · OK · Regreso a pie a la calle en ISO con el registro

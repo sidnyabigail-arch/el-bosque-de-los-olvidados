@@ -1,0 +1,47 @@
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Están la Guardiana y los tres nudos
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Las astas no inician combate antes de acceder al altar
+6.0 s · 0.0 m · (-5.35, 0.02, 1.84) · OK · La salida está a salvo y el santuario espera el consentimiento
+6.0 s · 0.0 m · (-5.35, 0.02, 1.84) · Inicio a pie · Camino desde la fachada a la escalinata
+16.3 s · 25.9 m · (1.82, 0.62, 8.91) · OK · Camino desde la fachada a la escalinata a pie · 25.9 m recorridos
+18.1 s · 31.1 m · (4.41, 0.62, 13.54) · OK · Acción visible · Acercar la campanilla a las astas
+18.2 s · 31.1 m · (4.41, 0.62, 13.54) · OK · La Guardiana espera a que el gato se acerque en ISO estable
+18.2 s · 31.1 m · (4.41, 0.62, 13.54) · OK · Durante el combate cada nudo deja de ofrecer la antigua investigación
+20.5 s · 31.1 m · (4.41, 0.62, 13.54) · OK · El primer nudo permite practicar en reposo
+22.5 s · 33.7 m · (5.16, 0.62, 11.17) · OK · El golpe despeja la raíz sin liberar el relieve · Nudo de la estela gotas
+23.0 s · 33.7 m · (5.16, 0.62, 11.17) · OK · El relieve responde al pulso en la ventana de descanso · Nudo de la estela gotas
+23.0 s · 33.7 m · (5.16, 0.62, 11.17) · OK · El primer surco permite aprender la esquiva sin hojas de la última raíz
+24.0 s · 33.7 m · (3.96, 0.62, 11.17) · OK · El mando permite esquivar la primera carga y conservar los corazones
+24.0 s · 33.7 m · (3.96, 0.62, 11.17) · Inicio a pie · Retirada por la escalinata
+26.3 s · 38.9 m · (1.81, 0.02, 6.53) · OK · Retirada por la escalinata a pie · 5.2 m recorridos
+26.3 s · 38.9 m · (1.81, 0.02, 6.53) · OK · La retirada conserva la primera sujeción
+26.3 s · 38.9 m · (1.81, 0.02, 6.53) · OK · Al retirarse vuelven las relecturas y las tres estelas siguen investigadas
+26.3 s · 38.9 m · (1.81, 0.02, 6.53) · OK · Guardar y cargar · Una sujeción libre al pie de la terraza
+26.5 s · 38.9 m · (1.81, 0.02, 6.53) · OK · Cargar vuelve a la terraza segura con el nudo libre
+26.5 s · 38.9 m · (1.81, 0.02, 6.53) · Inicio a pie · Volver a la terraza
+27.5 s · 41.1 m · (1.80, 0.62, 8.82) · OK · Volver a la terraza a pie · 2.2 m recorridos
+29.3 s · 46.4 m · (4.41, 0.62, 13.54) · OK · Acción visible · Acercar la campanilla a las astas
+32.0 s · 51.6 m · (-0.93, 0.62, 12.76) · OK · El golpe despeja la raíz sin liberar el relieve · Nudo de la estela corola
+32.4 s · 51.6 m · (-0.93, 0.62, 12.76) · OK · El relieve responde al pulso en la ventana de descanso · Nudo de la estela corola
+32.4 s · 51.6 m · (-0.93, 0.62, 12.76) · OK · La última estela señala dos hojas y deja libre el sector opuesto
+34.2 s · 51.6 m · (-1.26, 0.62, 12.66) · OK · Los sectores se apagan durante el descanso
+40.0 s · 51.6 m · (-1.27, 0.62, 12.66) · OK · La segunda embestida cambia de lado sin perder la referencia de la estela
+42.9 s · 56.8 m · (2.72, 0.62, 15.93) · OK · El golpe despeja la raíz sin liberar el relieve · Nudo de la estela sol
+42.9 s · 56.8 m · (2.72, 0.62, 15.93) · OK · El relieve responde al pulso en la ventana de descanso · Nudo de la estela sol
+42.9 s · 56.8 m · (2.72, 0.62, 15.93) · OK · Se sueltan las tres raíces. La Guardiana vive y todavía puede dar su consentimiento
+43.8 s · 58.4 m · (4.10, 0.62, 14.94) · OK · Acción visible · Escuchar a la Guardiana
+43.9 s · 58.4 m · (4.10, 0.62, 14.94) · OK · Se escucha la petición de la Guardiana
+43.9 s · 58.4 m · (4.10, 0.62, 14.94) · OK · La petición abre la conversación de la Guardiana con su propio plano
+44.1 s · 58.4 m · (4.10, 0.62, 14.94) · Guardiana · Pedí no olvidarla. No pedí quedarme aquí para siempre.
+44.3 s · 58.4 m · (4.10, 0.62, 14.94) · Guardiana · Por favor, deja que termine.
+44.4 s · 58.4 m · (4.10, 0.62, 14.94) · OK · Al cerrar el diálogo vuelve el mando en la terraza
+44.4 s · 58.4 m · (4.10, 0.62, 14.94) · Inicio a pie · Desde la terraza hasta los cristales
+53.7 s · 82.3 m · (2.10, 0.09, -8.17) · OK · Desde la terraza hasta los cristales a pie · 24.0 m recorridos
+54.0 s · 82.6 m · (2.42, 0.13, -8.42) · OK · Acción visible · Leer la inscripción del santuario
+55.2 s · 82.6 m · (2.42, 0.13, -8.42) · OK · Un pulso interrumpido deja el sello pendiente
+57.4 s · 82.6 m · (2.42, 0.13, -8.42) · OK · El sostén completo abre el santuario de Cambio
+57.4 s · 82.6 m · (2.42, 0.13, -8.42) · OK · El testimonio inicia el corto de la última vuelta
+58.7 s · 82.6 m · (2.42, 0.13, -8.42) · OK · Omitir con el mando cierra la proyección en el estado final
+58.7 s · 82.6 m · (2.42, 0.13, -8.42) · OK · La fuente termina su última vuelta y apaga su grabación
+58.9 s · 82.6 m · (2.42, 0.13, -8.42) · OK · Guardar y cargar · El testimonio de Cambio
+59.3 s · 82.6 m · (2.42, 0.13, -8.42) · OK · Con Cambio ya en el cuaderno la antigua pista de Lira cede el turno a la expedición
+59.3 s · 82.6 m · (2.42, 0.13, -8.42) · OK · La carga conserva el jardín liberado y una sola prueba de Cambio

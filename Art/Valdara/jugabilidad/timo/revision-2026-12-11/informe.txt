@@ -1,0 +1,93 @@
+La máquina del mañana OK
+OK    Ranura bajo el perfil privado de esta ronda
+OK    Cargar TIMO_ANTES · Registro completado en la biblioteca
+OK    Antes de cotejar la firma el aparato conserva su acción de campaña
+OK    Cargar TIMO_FIRMA · Continuidad C05 · regreso
+OK    Firma de Nara y variante inicial del guardado
+OK    Verbo de Start · Escuchar la transmisión
+OK    Acción visible · Escuchar la transmisión
+OK    Aplicado con mando · Start
+OK    Texto de apertura de la transmisión
+OK    Eje de vehículo solo en la simulación antigua
+OK    Verbo de BrokenPart · Examinar el pasador del eje
+OK    Acción visible · Examinar el pasador del eje
+OK    Aplicado con mando · BrokenPart
+OK    Verbo de Order · Leer el registro de la bobina
+OK    Acción visible · Leer el registro de la bobina
+OK    Aplicado con mando · Order
+OK    Verbo de ShiftedDoor · Comprobar la puerta
+OK    Acción visible · Comprobar la puerta
+OK    Aplicado con mando · ShiftedDoor
+OK    Verbo de Study · Comparar los tres detalles con Timo
+OK    Acción visible · Comparar los tres detalles con Timo
+OK    Aplicado con mando · Study
+OK    Verbo de Repair · Cambiar el pasador del eje
+OK    Acción visible · Cambiar el pasador del eje
+OK    Aplicado con mando · Repair
+OK    Verbo de Isolate · Desconectar la raíz
+OK    Acción visible · Desconectar la raíz
+OK    Aplicado con mando · Isolate
+OK    Pasador y terminal han cambiado físicamente
+OK    Autoguardado del taller · El banco aislado
+OK    Carga por el SaveSystem de la ranura escrita por la misión
+OK    Vuelve el mismo taller listo para la prueba
+OK    Verbo de Pulse · Comprobar la pulsación
+OK    Acción visible · Comprobar la pulsación
+OK    Aplicado con mando · Pulse
+OK    Desenlace propio de la grabación
+OK    El pestillo se alinea tras la prueba
+OK    Verbo de Finish · Hablar con Timo del próximo viaje
+OK    Acción visible · Hablar con Timo del próximo viaje
+OK    Aplicado con mando · Finish
+OK    Recompensa y sus indicaciones conservadas en la ranura
+OK    Cargar TIMO_TARDIA · Un hogar con puertas abiertas
+OK    Firma de Nara y variante inicial del guardado
+OK    Verbo de Start · Escuchar la bobina desconectada
+OK    Acción visible · Escuchar la bobina desconectada
+OK    Aplicado con mando · Start
+OK    Texto de apertura de la transmisión
+OK    Eje de vehículo solo en la simulación antigua
+OK    Verbo de Order · Leer el registro de la bobina
+OK    Acción visible · Leer el registro de la bobina
+OK    Aplicado con mando · Order
+OK    Verbo de ShiftedDoor · Comprobar la puerta
+OK    Acción visible · Comprobar la puerta
+OK    Aplicado con mando · ShiftedDoor
+OK    Verbo de BrokenPart · Examinar el pasador del eje
+OK    Acción visible · Examinar el pasador del eje
+OK    Aplicado con mando · BrokenPart
+OK    Verbo de Study · Comparar los tres detalles con Timo
+OK    Acción visible · Comparar los tres detalles con Timo
+OK    Aplicado con mando · Study
+OK    Verbo de Isolate · Aislar el simulador
+OK    Acción visible · Aislar el simulador
+OK    Aplicado con mando · Isolate
+OK    Verbo de Repair · Cambiar el pasador del eje
+OK    Acción visible · Cambiar el pasador del eje
+OK    Aplicado con mando · Repair
+OK    Pasador y terminal han cambiado físicamente
+OK    Autoguardado del taller · El pasador nuevo
+OK    Carga por el SaveSystem de la ranura escrita por la misión
+OK    Vuelve el mismo taller listo para la prueba
+OK    Verbo de Pulse · Probar el vehículo
+OK    Acción visible · Probar el vehículo
+OK    Aplicado con mando · Pulse
+OK    Desenlace propio de la grabación
+OK    El pestillo se alinea tras la prueba
+OK    Verbo de Finish · Hablar con Timo del próximo viaje
+OK    Acción visible · Hablar con Timo del próximo viaje
+OK    Aplicado con mando · Finish
+OK    Recompensa y sus indicaciones conservadas en la ranura
+OK    Pasarela real en Valdara
+OK    Pasarela sin cuerda, recompensa=False
+OK    Gancho aplicado, recompensa=False · cuerda 1 → 0
+OK    Pasarela sin cuerda, recompensa=True
+OK    Gancho aplicado, recompensa=True · cuerda 0 → 0
+OK    Pasarela sin cuerda, recompensa=True
+OK    Gancho aplicado, recompensa=True · cuerda 1 → 1
+OK    Cargar plantilla Pantano para el ensayo situado
+OK    Conducto y gestor reales cargados en el Pantano
+OK    Radio real de luz 1.8 m, recompensa=False
+OK    Duración visible del aviso 0.887 s, recompensa=False
+OK    Radio real de luz 3.24 m, recompensa=True
+OK    Duración visible del aviso 1.707 s, recompensa=True

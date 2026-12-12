@@ -1,0 +1,3 @@
+agarre t=0.8603989 s; taza=(108.777, 4.830, 31.015); altura sobre base=0.03781015; mano-asa=0; padre=Estancia de la campanera y umbral exterior; viewport=(0.545, 0.457, 2.006)
+apoyo t=1.193732 s; taza=(108.900, 4.792, 31.015); altura sobre base=-1.788139E-07; mano-asa=0.005273706; padre=Estancia de la campanera y umbral exterior; viewport=(0.580, 0.453, 2.089)
+Base campanilla 4.7961; tablero 4.792

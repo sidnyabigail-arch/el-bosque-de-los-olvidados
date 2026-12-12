@@ -1,0 +1,74 @@
+{
+    "label": "Bobina extraída dentro del laboratorio",
+    "consumed": [
+        "pantano.corto.descarga_del_coro",
+        "pantano.laboratorio.manometro"
+    ],
+    "flags": [
+        "nara_rutas_leidas",
+        "pantano_encargo",
+        "pantano_lampara",
+        "pantano_provisiones",
+        "pantano_ruta",
+        "pantano_expedicion_iniciada",
+        "pantano_voz_presente",
+        "pantano_voz_caseta",
+        "pantano_bobina_danada",
+        "pantano_bobina_montada",
+        "pantano_eira_grabacion",
+        "pantano_contacto_0",
+        "pantano_tubo_0",
+        "pantano_contacto_1",
+        "pantano_tubo_1",
+        "pantano_contacto_2",
+        "pantano_tubo_2",
+        "pantano_coro_apagado",
+        "pantano_bobina_maestra"
+    ],
+    "valueKeys": [
+        "pantano/timo/pasarela"
+    ],
+    "values": [
+        9.0
+    ],
+    "itemIds": [],
+    "itemCounts": [],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "croquis_casa_alma"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Dibujado en casa de Alma, antes de entrar en el bosque"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "croquis_casa_alma"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "Bobina maestra"
+    ],
+    "objective": "Vuelve a la pasarela por la puerta. Lira puede cotejar la bobina.",
+    "placeNames": [
+        "Valdara",
+        "Bobina maestra"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Recuperada en la sala interior después de descargar el Coro. Para verificar la firma falta el registro aislado."
+    ],
+    "position": {
+        "x": 79.63510131835938,
+        "y": 8.019998550415039,
+        "z": 1.0832593441009522
+    },
+    "yaw": 56.997161865234378,
+    "zonaDeVuelta": "",
+    "layout": "pantano-pasarelas-v1",
+    "scene": "PantanoOlvido",
+    "hearts": 3
+}

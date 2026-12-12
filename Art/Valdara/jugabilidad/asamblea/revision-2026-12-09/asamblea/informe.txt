@@ -1,0 +1,26 @@
+Final de la campaña · asamblea con 10 fallo(s)
+OK    Existe la copia de partida · asamblea-anudar-copia-compuesta.json
+OK    Cargar la copia · asamblea
+OK    C11 terminado: el lector está preparado y la autoridad todavía no está repartida
+FALLO El objetivo lleva a la asamblea · «¿Qué muestran juntos Cambio y Memoria? Lira guarda la carta de las boyas en el librero izquierdo.»
+OK    El arco del norte sigue cerrado antes del consentimiento
+OK    Mora espera la asamblea en su puesto de mapas
+OK    Acción disponible · valdara.final.assembly.0 «Presentar las pruebas a la asamblea»
+OK    Acción visible · Presentar las pruebas a la asamblea
+OK    La asamblea se presenta en la plaza (C12.01)
+OK    El soporte espera a que cada portavoz decida
+OK    Acción disponible · valdara.final.speaker.0 «Escuchar a Mora»
+OK    Acción visible · Escuchar a Mora
+OK    Mora decide por su cuenta
+OK    Farol encendido para Mora (forma y luz, no solo color)
+OK    Acción disponible · valdara.final.speaker.1 «Escuchar a Brumo»
+FALLO No pude enfocar Brumo decide ((-17.20, 1.00, 5.50)), se ofrece «Hablar con Brumo». 
+FALLO Brumo decide por su cuenta
+FALLO Farol encendido para Brumo (forma y luz, no solo color)
+FALLO Los testimonios reparten la autoridad; nadie ha partido aún
+FALLO El soporte de la plaza late con tres mechas
+OK    Guardar y cargar · La aldea reparte el sostén
+FALLO Cargar conserva el reparto y a Nara en la plaza
+FALLO Nara habla antes de partir
+FALLO corazon_partida_acordada tras el consentimiento
+FALLO El poste del arco norte ofrece «»

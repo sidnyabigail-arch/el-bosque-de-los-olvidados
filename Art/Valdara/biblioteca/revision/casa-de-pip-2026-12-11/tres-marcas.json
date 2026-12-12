@@ -1,0 +1,110 @@
+{
+    "label": "Tres marcas en el solar de Pip",
+    "consumed": [
+        "valdara.objetos_v21",
+        "valdara.corto_carrete",
+        "valdara.corto_caja_testigos",
+        "valdara.encuentro_noche",
+        "valdara.molino.puerta",
+        "valdara.molino.copia_placa",
+        "dialogo/Mora_Placa/entrega"
+    ],
+    "flags": [
+        "bienvenida_valdara",
+        "llegada_plaza",
+        "mora_entrada",
+        "brumo_conocido",
+        "prueba_cinta_preservada",
+        "amanecer",
+        "brumo_mapa",
+        "pip_desplazado",
+        "molino_restaurado",
+        "lira_espera",
+        "lira_placa",
+        "biblioteca_cotejada",
+        "biblioteca_concluida",
+        "registro_refugios",
+        "pip_carrete_caido",
+        "noche",
+        "refugio_entregado",
+        "plaza_cruzada",
+        "plaza_cinta_expuesta",
+        "plaza_mora_llego",
+        "dialogo/Testigo_Brumo/saludo",
+        "plaza_voz_brumo",
+        "plaza_prueba_brumo",
+        "dialogo/Testigo_Lira/saludo",
+        "plaza_voz_lira",
+        "plaza_prueba_lira",
+        "dialogo/Testigo_Mora/saludo",
+        "plaza_voz_mora",
+        "plaza_prueba_mora"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo",
+        "noche/paso"
+    ],
+    "values": [
+        123.3843002319336,
+        5.0
+    ],
+    "itemIds": [
+        "cinta"
+    ],
+    "itemCounts": [
+        1
+    ],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "croquis_casa_alma"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Caja de testigos de Brumo",
+        "Caja de testigos de Lira",
+        "Dibujado en casa de Alma, antes de entrar en el bosque"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "croquis_casa_alma"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla",
+        "Testimonio de Brumo",
+        "Testimonio de Lira",
+        "Testimonio de Mora"
+    ],
+    "objective": "Reúne las tres marcas con la cinta en la mesa central.",
+    "placeNames": [
+        "Valdara",
+        "La campanilla",
+        "Testimonio de Brumo",
+        "Testimonio de Lira",
+        "Testimonio de Mora"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja.",
+        "Brumo limó juntas las dos hojas de este cierre. La marca del reverso coincide con la de la casa de Pip.",
+        "Lira vio entrar el paquete de harina y sal con dos puntadas. Su asiento conserva la misma marca de casa.",
+        "Mora entregó los víveres en el paso del farol para que otro carro siguiera hacia el refugio. Marcó el relevo antes de que cambiara el camino."
+    ],
+    "position": {
+        "x": 24.756322860717775,
+        "y": 0.019999921321868898,
+        "z": -0.32531213760375979
+    },
+    "yaw": 0.0,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 2
+}

@@ -1,0 +1,7 @@
+OK · fase 0 · (-3.200, 0.908, 20.350); suelo firme, dos corazones, Timo presente, lector, aguja, inventario, cuaderno y estado de campaña idénticos
+Escritura 1 · frame 197 · Recuperación histórica · (-3.200, 0.908, 20.350)
+OK · fase 1 · (-3.200, 0.908, 20.350); suelo firme, dos corazones, Timo presente, lector, aguja, inventario, cuaderno y estado de campaña idénticos
+Inyección · fotograma 200 Y=-18.000
+Escritura 1 · frame 201 · Guardado al caer · (-3.200, 0.920, 20.350)
+OK · fase 2 · (-3.200, 0.908, 20.350); suelo firme, dos corazones, Timo presente, lector, aguja, inventario, cuaderno y estado de campaña idénticos
+FIN · Recuperación de partida y caída artificial con recarga verificadas

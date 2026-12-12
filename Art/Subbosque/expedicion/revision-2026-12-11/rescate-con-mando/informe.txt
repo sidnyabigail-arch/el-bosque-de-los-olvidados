@@ -1,0 +1,46 @@
+Subbosque · del pozo al lector OK
+OK    Partida de entrada cargada con SaveSystem
+OK    La firma y la foto exterior proceden de la partida de entrada
+OK    El guardado de la defensa permite bajar por el pozo antes del rescate
+OK    Acción visible · Descender por la escalera del pozo
+OK    El pozo conduce al Subbosque
+OK    Partida activa que llegó al Subbosque
+OK    Puede regresar sin abrir el atajo ni el refugio
+OK    Acción visible · Fijar el regreso y consultar el mapa del mercado
+OK    Acción visible · Abrir el paso marcado hacia la calle media
+OK    Acción visible · Cruzar el umbral hasta la calle media
+OK    Un cruce no registra la vuelta
+OK    Acción visible · Volver por el umbral de la luz del mercado
+OK    El atajo conduce en ambos sentidos
+OK    Acción visible · Cruzar el umbral hasta la calle media
+OK    Acción visible · Reparar la conexión exterior del refugio
+OK    Pip y Elio aparecen físicamente en el refugio
+OK    Acción visible · Escuchar a quien ordena las entregas detrás del vano
+OK    El subtítulo distingue una voz viva y reciente del cuarto contiguo
+OK    Acción visible · Examinar las entregas del refugio
+OK    Las entregas se leen y cierran con mando
+OK    Acción visible · Escuchar lo que recuerdan Pip y Elio
+OK    Pip cuenta su vivencia
+OK    Acción visible · Poner la cinta de Pip en el soporte de salida
+OK    Pip y Elio alcanzaron con el jugador el apoyo 1
+OK    Pip y Elio alcanzaron con el jugador el apoyo 2
+OK    Pip y Elio alcanzaron con el jugador el apoyo 3
+OK    Acción visible · Pedir a la familia que espere
+OK    Al esperar, el cuaderno indica · Pip y Elio te esperan donde os detuvisteis. Habla con Elio para seguir.
+OK    Acción visible · Continuar con Pip y Elio
+OK    Acción visible · Volver por el umbral de la luz del mercado
+OK    Pip y Elio alcanzaron con el jugador el apoyo 4
+OK    Pip y Elio alcanzaron con el jugador el apoyo 5
+OK    Pip y Elio alcanzaron con el jugador el apoyo 6
+OK    Pip y Elio alcanzaron con el jugador el apoyo 7
+OK    Junto al pozo, el cuaderno indica · Junto al pozo, puedes devolverle la cinta a Pip o anudarla con él en el poste.
+OK    Partida guardada · C11.02 · elección de la cinta junto al pozo
+OK    Acción visible · Anudar la cinta aquí con Pip
+OK    La familia sale hacia Valdara con la cinta anudada al poste
+OK    Partida guardada · C11.02 · cinta anudada en el poste del pozo
+OK    Se carga el guardado del poste
+OK    La recarga conserva al gato en el poste y la cinta anudada
+OK    Acción visible · Cruzar el umbral hasta la calle media
+OK    Puente de los estandartes a pie · 12.9 m recorridos
+OK    Desde el poste, el gato llega a la puerta de la fotografía en la calle oeste
+OK    Partida guardada · C11.03 · puerta de la fotografía desde el poste

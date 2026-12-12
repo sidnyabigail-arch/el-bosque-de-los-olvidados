@@ -1,0 +1,13 @@
+Exterior apagado · Activo=False calidad=Alta copos=False edad=0.33 depósito=0.0000 escarcha=0.0000 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona= modo=Iso gato=(0.303, 0.020, -14.410) cámara=(0.303, 23.413, -47.176)
+Exterior con nieve · Activo=True calidad=Alta copos=True edad=85.86 depósito=0.9872 escarcha=0.9872 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona= modo=Iso gato=(0.303, 0.020, -14.410) cámara=(0.303, 23.413, -47.176)
+tejado · Espadana_Baja centro=(-2.684, 4.880, 4.509) tamaño=(3.932, 1.358, 2.039) cámara=(-0.785, 8.551, -1.821) cambio=70903/540000 más claros=70903
+tejado-taller · Torre_De_Nara centro=(25.175, 13.720, 34.345) tamaño=(8.254, 1.917, 8.048) cámara=(29.200, 21.501, 20.928) cambio=184655/540000 más claros=184655
+pino · Pino_Joven 089 centro=(-8.655, 4.040, -10.412) tamaño=(2.590, 1.846, 2.627) cámara=(-6.909, 7.415, -16.232) cambio=346859/540000 más claros=346859
+pino-mirador · Pino_Joven centro=(126.201, 3.878, 26.604) tamaño=(1.548, 1.403, 1.320) cámara=(127.448, 6.289, 22.447) cambio=79540/540000 más claros=79540
+Vestíbulo · Activo=True calidad=Alta copos=False edad=86.53 depósito=0.9898 escarcha=0.9898 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona=cumbres.Vestíbulo modo=Ter gato=(110.000, 3.995, 30.000) cámara=(104.232, 5.133, 25.397)
+INS bajo techo · Activo=True calidad=Alta copos=False edad=87.13 depósito=0.9919 escarcha=0.9919 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona=cumbres.Vestíbulo modo=Ins gato=(110.000, 3.995, 30.000) cámara=(110.000, 4.595, 30.200)
+Galería · Activo=True calidad=Alta copos=False edad=87.80 depósito=0.9939 escarcha=0.9939 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona=cumbres.Galería modo=Ter gato=(118.000, 3.995, 30.000) cámara=(116.020, 5.273, 30.000)
+Corto bajo techo · Activo=True calidad=Alta copos=False edad=87.87 depósito=0.9941 escarcha=0.9941 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona= modo=Iso gato=(118.000, 3.995, 30.000) cámara=(115.901, 5.296, 29.929)
+Mirador exterior · Activo=True calidad=Alta copos=True edad=88.53 depósito=0.9958 escarcha=0.9958 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona=cumbres.Mirador modo=Ter gato=(125.900, 3.995, 30.000) cámara=(123.644, 5.274, 29.998)
+Mirador reactivado · Activo=True calidad=Alta copos=True edad=88.60 depósito=0.9960 escarcha=0.9960 _Ajuste=(1.000, 1.000, 1.000, 0.000) zona=cumbres.Mirador modo=Ter gato=(125.900, 3.995, 30.000) cámara=(123.920, 5.273, 30.000)
+FIN · despues · exterior, tejado, pino, INS, corto y mirador comprobados

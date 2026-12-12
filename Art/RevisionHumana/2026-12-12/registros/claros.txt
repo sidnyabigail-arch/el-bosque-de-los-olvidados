@@ -1,0 +1,10 @@
+CorazonBlanco · fotogramas 52 a 80 · (0.00, -3.80, -68.20)
+corazon-refugio-este · (6.729, 0.460, -13.694) hacia (6.417, 0.170, -10.134) · 45°
+corazon-refugio-b · (5.245, -1.730, -55.445) hacia (7.392, -2.060, -53.394) · 48°
+corazon-refugio-a · (-5.484, -0.530, -41.427) hacia (-6.864, -0.860, -38.798) · 48°
+corazon-campanario · (-10.628, 0.860, -16.176) hacia (-9.938, 0.850, -10.966) · 51°
+OK · Claro de abajo (B) luz False → sí
+OK · Claro de arriba (A) luz False → sí
+corazon-refugio-b-luz · (5.245, -1.730, -55.445) hacia (7.392, -2.060, -53.394) · 48°
+corazon-refugio-a-luz · (-5.484, -0.530, -41.427) hacia (-6.864, -0.860, -38.798) · 48°
+FIN · CorazonBlanco

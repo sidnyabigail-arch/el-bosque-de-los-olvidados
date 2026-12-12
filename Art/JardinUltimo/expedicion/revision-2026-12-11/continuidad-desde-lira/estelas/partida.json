@@ -1,0 +1,152 @@
+{
+    "label": "Continuidad C05 · estelas",
+    "consumed": [
+        "valdara.objetos_v21",
+        "valdara.encuentro_noche",
+        "valdara.molino.puerta",
+        "valdara.molino.copia_placa",
+        "plaza/testigos_al_archivo",
+        "ceremonia/testigo_regresa",
+        "fin/registro_visto",
+        "valdara.corto_carrete",
+        "valdara.corto_caja_testigos",
+        "ceremonia/nota_en_cuaderno",
+        "ceremonia/cuaderno_enlazado",
+        "dialogo/Lira_DosCopias/nara_presenta",
+        "firma_nara_cotejada/folio/0",
+        "firma_nara_cotejada/folio/1",
+        "valdara.biblioteca.firma_nara",
+        "dialogo/Lira_DosCopias/nara_rutas"
+    ],
+    "flags": [
+        "bienvenida_valdara",
+        "llegada_plaza",
+        "mora_entrada",
+        "brumo_conocido",
+        "prueba_cinta_preservada",
+        "noche",
+        "amanecer",
+        "brumo_mapa",
+        "pip_desplazado",
+        "molino_restaurado",
+        "lira_espera",
+        "lira_placa",
+        "biblioteca_cotejada",
+        "biblioteca_concluida",
+        "registro_refugios",
+        "refugio_entregado",
+        "plaza_mora_llego",
+        "memoria_compartida",
+        "arraigos_comunitarios",
+        "ceremonia_preparada",
+        "ceremonia_nota_casa",
+        "ceremonia_soporte_tocado",
+        "protagonista_registrado",
+        "pip_carrete_caido",
+        "red_arraigos_compartidos",
+        "nara_nota_ofrecida",
+        "firma_nara_cotejada",
+        "nara_rutas_leidas",
+        "dialogo/Lira_DosCopias/¿Qué retiene la luz en el Jardín?",
+        "jardin_expedicion_iniciada",
+        "jardin_fuente_atenta",
+        "jardin_fuente_observada",
+        "jardin_losa_marcada",
+        "jardin_tiza_tras_reinicio",
+        "jardin_gota_repetida",
+        "jardin_marca_persistente",
+        "jardin.ciclo.corola.abierto",
+        "jardin.ciclo.corola",
+        "jardin.ciclo.gotas.abierto",
+        "jardin.ciclo.gotas",
+        "jardin.ciclo.sol.abierto",
+        "jardin.ciclo.sol",
+        "jardin_tres_soportes_examinados"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo",
+        "noche/paso",
+        "expedicion/preferida",
+        "jardin/fuente/fase"
+    ],
+    "values": [
+        67.52432250976563,
+        5.0,
+        2.0,
+        1.6018860340118409
+    ],
+    "itemIds": [
+        "cinta"
+    ],
+    "itemCounts": [
+        1
+    ],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "cuaderno_enlazado",
+        "croquis_casa_alma",
+        "firma_campanera_nara"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Partida situada tras el registro con Lira",
+        "Partida situada tras el registro con Lira",
+        "Atril de la biblioteca · Lira y Brumo",
+        "Dibujado en casa de Alma, antes de entrar en el bosque",
+        "Carta traída de casa y nota del armario de Lira"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "cuaderno_enlazado",
+        "croquis_casa_alma",
+        "firma_campanera_nara"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla",
+        "Mi anotación en el atril",
+        "Fuente del Último Atardecer",
+        "Estela de la corola",
+        "Estela de las tres gotas",
+        "Estela del sol poniente",
+        "Terraza de la Guardiana"
+    ],
+    "objective": "¿Se da cuenta de lo que hago distinto?",
+    "placeNames": [
+        "Valdara",
+        "La campanilla",
+        "Mi anotación en el atril",
+        "Fuente del Último Atardecer",
+        "Estela de la corola",
+        "Estela de las tres gotas",
+        "Estela del sol poniente",
+        "Terraza de la Guardiana"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja.",
+        "Vi la puerta de la casa de Pip dibujarse en el aire. Dejé el lápiz junto a la campanilla, en el atril.",
+        "Las flores se abren en tres tandas y el agua repite los tres saltos. La huella que dibujé después sigue sobre la losa. El jardín repite su recuerdo. Yo puedo añadir algo nuevo.",
+        "Una flor abierta. Sus cinco pétalos tienen el mismo dibujo que las flores que se abren en el paseo.",
+        "Tres gotas, como los tres saltos que vi en la fuente. Las raíces de esta piedra van hacia el agua.",
+        "El disco del sol toca una línea. El Jardín vuelve a esta luz mientras las tres piedras sujetan el recuerdo.",
+        "Las tres piedras sujetan la flor, el agua y la luz del atardecer. Mi tiza sigue en la losa. Se repite un recuerdo de este jardín."
+    ],
+    "position": {
+        "x": 3.100339651107788,
+        "y": 0.6199999451637268,
+        "z": 15.526211738586426
+    },
+    "yaw": 349.1956787109375,
+    "zonaDeVuelta": "",
+    "layout": "jardin-fuente-v1",
+    "scene": "JardinUltimo",
+    "hearts": 2
+}

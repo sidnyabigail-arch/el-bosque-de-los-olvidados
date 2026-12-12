@@ -1,0 +1,17 @@
+OK · Inicio ofrece el menú
+OK · Índice real de Nueva partida 1; selección inicial 0
+OK · El mando tiene seleccionada Nueva partida antes de confirmar
+OK · RenderTexture asignada a 900 × 506
+OK · La primera viñeta está lista para leer y Avanzar es visible
+OK · Se conserva la primera viñeta de Apertura
+OK · Cartela, glifo de confirmar, Avanzar y glifo de Omitir visibles con mando
+OK · La cartela cabe en la viñeta y la franja de controles queda fuera de la ilustración
+OK · Panel privado con escala nativa del cómic 0.469 × 0.469
+OK · A · fuente 15.0 px, área interior 6 × 16 px, muestras claras/oscuras 24/52
+OK · Avanzar · fuente 15.0 px, área interior 47 × 16 px, muestras claras/oscuras 158/492
+OK · B  Omitir… · fuente 14.1 px, área interior 72 × 21 px, muestras claras/oscuras 171/1217
+OK · A cambió realmente a la segunda viñeta y aparece su cartela
+OK · B abre el menú Omitir con Seguir leyendo
+OK · B cancela Omitir y restituye los controles de lectura
+OK · El ensayo termina leyendo la segunda viñeta en Inicio
+FIN · cómic verificado

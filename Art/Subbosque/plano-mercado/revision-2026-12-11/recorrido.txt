@@ -1,0 +1,44 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la plantilla
+0.9 s · 0.0 m · (-10.74, 0.02, -20.73) · OK · Llegada al pozo con ambas acciones pendientes
+1.4 s · 0.8 m · (-10.57, 0.02, -19.85) · OK · Acción visible · Fijar el regreso y consultar el mapa del mercado
+1.7 s · 0.8 m · (-10.57, 0.02, -19.85) · OK · A abre el plano inicial sin revelar el atajo
+2.0 s · 0.8 m · (-10.57, 0.02, -19.85) · Panel HUD real · 01-mercado · 1024×576
+2.1 s · 0.8 m · (-10.57, 0.02, -19.85) · OK · B devuelve el mando
+3.6 s · 5.0 m · (-8.22, 0.02, -16.30) · OK · Acción visible · Abrir el paso marcado hacia la calle media
+3.7 s · 5.0 m · (-8.21, 0.02, -16.29) · OK · El cerrojo abre el atajo
+3.7 s · 5.0 m · (-8.21, 0.02, -16.29) · OK · Acción visible · Cruzar el umbral hasta la calle media
+4.1 s · 5.0 m · (0.13, 1.42, 1.80) · OK · Llegada a la calle media
+4.5 s · 5.3 m · (-0.17, 1.42, 1.61) · OK · Acción visible · Volver por el umbral de la luz del mercado
+5.0 s · 5.3 m · (-7.86, 0.02, -15.62) · OK · Vuelta física al mercado
+6.2 s · 8.4 m · (-9.85, 0.02, -18.21) · OK · Acción visible · Consultar el plano del mercado
+6.4 s · 8.4 m · (-9.85, 0.02, -18.21) · OK · Reconsulta con atajo confirmado y nota única
+6.4 s · 8.4 m · (-9.85, 0.02, -18.21) · Panel HUD real · 02-atajo · 2048×1152
+6.8 s · 8.4 m · (-9.85, 0.02, -18.21) · OK · B devuelve el mando
+6.8 s · 8.4 m · (-9.85, 0.02, -18.21) · OK · Carga auténtica tras el corto del lector
+7.2 s · 8.4 m · (9.13, 2.42, -8.47) · OK · El lector tiene los nueve sectores conocidos
+7.2 s · 8.4 m · (9.13, 2.42, -8.47) · Inicio a pie · Volver del lector al mosaico
+12.6 s · 20.9 m · (0.14, 1.42, -2.79) · OK · Volver del lector al mosaico a pie · 12.5 m recorridos
+13.8 s · 24.4 m · (0.31, 1.42, 0.81) · OK · Acción visible · Volver por el umbral de la luz del mercado
+15.4 s · 27.5 m · (-9.81, 0.02, -18.16) · OK · Acción visible · Consultar el plano del mercado
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Se reconsulta el plano desde la placa después del lector
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Panel HUD real · 03-nueve-sectores · 1024×576
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Nueve rótulos en el dibujo
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Pozo de regreso · (x:819.37, y:624.37, width:170.63, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Pozo de regreso
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Mercado · (x:787.50, y:538.13, width:103.13, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Mercado
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Calle media · (x:1230.00, y:442.50, width:131.25, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Calle media
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Refugio · (x:1230.00, y:356.25, width:93.75, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Refugio
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Calle oeste · (x:568.13, y:468.75, width:121.87, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Calle oeste
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Casa de la foto · (x:532.50, y:382.50, width:157.50, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Casa de la foto
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Archivo · (x:598.12, y:294.38, width:91.88, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Archivo
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Taller de Nara · (x:1230.00, y:270.00, width:153.75, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Taller de Nara
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · Lector · (x:1230.00, y:534.38, width:78.75, height:33.75)
+15.6 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · Rótulo dentro del dibujo · Lector
+15.7 s · 27.5 m · (-9.82, 0.02, -18.17) · OK · B devuelve el mando

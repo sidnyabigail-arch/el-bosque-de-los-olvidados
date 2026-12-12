@@ -1,0 +1,27 @@
+00:31:33   cerrojo de Unity ocupado: espero (60 s)
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia (Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed.).
+00:33:11   cerrojo de Unity ocupado: espero (60 s)
+00:34:11   cerrojo de Unity ocupado: espero (120 s)
+00:35:11   cerrojo de Unity ocupado: espero (180 s)
+00:36:11   cerrojo de Unity ocupado: espero (240 s)
+00:37:11   cerrojo de Unity ocupado: espero (300 s)
+00:38:11   cerrojo de Unity ocupado: espero (360 s)
+00:39:11   cerrojo de Unity ocupado: espero (420 s)
+00:40:11   cerrojo de Unity ocupado: espero (480 s)
+00:41:11   cerrojo de Unity ocupado: espero (540 s)
+00:42:11   cerrojo de Unity ocupado: espero (600 s)
+00:43:11   cerrojo de Unity ocupado: espero (660 s)
+00:44:11   cerrojo de Unity ocupado: espero (720 s)
+00:45:11   cerrojo de Unity ocupado: espero (780 s)
+00:46:11   cerrojo de Unity ocupado: espero (840 s)
+00:47:11   cerrojo de Unity ocupado: espero (900 s)
+00:48:11   cerrojo de Unity ocupado: espero (960 s)
+00:49:11   cerrojo de Unity ocupado: espero (1020 s)
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+Unity no está disponible: LIBRE|Assets/_Project/Scenes/Valdara.unity|sucia (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
+00:50:47   cerrojo de Unity ocupado: espero (60 s)
+00:51:56   panel: Juego en la vista existente
+00:52:41   panel: Panel original restituido
+00:52:42   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
+00:52:45   escenas: devueltas
+Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

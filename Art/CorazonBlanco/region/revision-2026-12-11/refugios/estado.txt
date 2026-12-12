@@ -1,0 +1,5 @@
+2026-12-11T20:11:15.9106100Z · Inicio · corazon-claros
+2026-12-11T20:11:36.8240810Z · OK · poste de regreso en CorazonBlanco
+2026-12-11T20:11:36.8241290Z · Controles · corazon-claros · CorazonBlanco
+2026-12-11T20:12:26.0674630Z · OK · corazon-claros
+2026-12-11T20:12:28.7029890Z · FINAL · casos fallidos 0

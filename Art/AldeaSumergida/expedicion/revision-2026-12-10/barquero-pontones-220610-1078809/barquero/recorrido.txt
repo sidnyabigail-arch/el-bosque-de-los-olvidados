@@ -1,0 +1,21 @@
+6.6 s · 1.7 m · (63.84, 8.33, 2.57) · OK · Acción visible · Volver a la terraza
+7.8 s · 1.7 m · (7.50, 2.02, 6.95) · OK · Desde el taller se vuelve a la terraza del relojero
+7.8 s · 1.7 m · (7.50, 2.02, 6.95) · Inicio a pie · Deshacer la pasarela alta
+22.4 s · 29.4 m · (0.56, 0.71, -13.93) · OK · Deshacer la pasarela alta a pie · 27.7 m recorridos
+22.9 s · 30.1 m · (1.31, 0.62, -13.68) · OK · Acción visible · Hablar con el Barquero
+23.0 s · 30.1 m · (1.31, 0.62, -13.68) · OK · Checkpoint antes de tocar un solo nudo
+25.0 s · 35.6 m · (-3.86, 0.82, -15.79) · OK · La marca del tirón avisa con movimiento reducido
+26.2 s · 35.6 m · (-2.20, 0.83, -14.48) · OK · El tirón devuelve al último borde seco y conserva al menos una vida
+27.6 s · 38.1 m · (-3.80, 0.82, -15.76) · OK · La marca del tirón avisa con movimiento reducido
+28.7 s · 38.1 m · (-3.10, 0.83, -14.48) · OK · El tirón devuelve al último borde seco y conserva al menos una vida
+29.9 s · 40.1 m · (-3.78, 0.82, -15.72) · OK · La marca del tirón avisa con movimiento reducido
+31.2 s · 40.1 m · (-4.00, 0.83, -14.48) · OK · El tirón devuelve al último borde seco y conserva al menos una vida
+33.8 s · 41.3 m · (-4.26, 0.82, -15.75) · OK · Esquiva física del tirón 1
+33.8 s · 41.3 m · (-4.26, 0.82, -15.75) · OK · Acción visible · Trepar al peldaño 1 · fase 2.60 · «Trepar al peldaño 1»
+34.3 s · 41.3 m · (-3.75, 1.23, -16.67) · OK · En el peldaño 1 a tiempo para el pulso · fase 3.07
+34.3 s · 41.3 m · (-3.75, 1.21, -16.67) · OK · El pulso libera un único nudo desde lo alto
+34.3 s · 41.3 m · (-3.75, 1.21, -16.67) · OK · Sólo se suelta la cuerda cortada
+37.1 s · 43.2 m · (-3.09, 0.82, -15.94) · OK · Esquiva física del tirón 2
+37.4 s · 43.6 m · (-2.58, 0.82, -16.15) · OK · Acción visible · Trepar al peldaño 2 · fase 3.13 · «Trepar al peldaño 2»
+37.9 s · 43.6 m · (-1.67, 1.23, -16.83) · OK · En el peldaño 2 a tiempo para el pulso · fase 3.60
+37.9 s · 43.6 m · (-1.67, 1.22, -16.83) · FALLO · El pulso libera un único nudo desde lo alto

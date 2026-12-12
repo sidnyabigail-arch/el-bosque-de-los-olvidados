@@ -1,0 +1,29 @@
+f1946 t18.0713 r20.1871 x1.00 | pulsa ataque (listo)
+f1946 t18.0713 r20.1871 x1.00 | inicia golpe (paso 1) · objetivo El Conservador a 0.70 m · avance 0.25 m
+f1948 t18.2329 r20.3486 x1.00 | primer fotograma activo de golpe
+f1948 t18.2329 r20.3486 x1.00 | contacto de golpe con El Conservador en -0.49 0.47 -7.96
+f1948 t18.2329 r20.3486 x0.02 | parada 0.050 s
+f1953 t18.2339 r20.3991 x1.00 | fin de la parada
+f1954 t18.2423 r20.4075 x1.00 | fin de la ventana activa de golpe
+f1981 t18.4785 r20.6438 x1.00 | fin de golpe: recuperación terminada a los 0.407 s
+f1995 t18.5915 r20.7567 x1.00 | pulsa resonancia (enfriamiento 0.00 s)
+f1995 t18.5915 r20.7567 x1.00 | pulso de resonancia: 1 en el radio
+f3454 t31.3865 r33.5517 x1.00 | pulsa ataque (listo)
+f3454 t31.3865 r33.5517 x1.00 | inicia golpe (paso 1) · objetivo El Conservador a 0.70 m · avance 0.25 m
+f3457 t31.5430 r33.7083 x1.00 | primer fotograma activo de golpe
+f3457 t31.5430 r33.7083 x1.00 | contacto de golpe con El Conservador en -0.51 0.47 -8.34
+f3457 t31.5430 r33.7083 x0.02 | parada 0.050 s
+f3462 t31.5441 r33.7620 x1.00 | fin de la parada
+f3463 t31.5609 r33.7787 x1.00 | fin de la ventana activa de golpe
+f3481 t31.7643 r33.9822 x1.00 | pulsa resonancia (enfriamiento 0.00 s)
+f3481 t31.7643 r33.9822 x1.00 | pulso de resonancia: 1 en el radio
+f3484 t31.7936 r34.0115 x1.00 | fin de golpe: recuperación terminada a los 0.407 s
+f4599 t41.6277 r43.8456 x1.00 | pulsa ataque (listo)
+f4599 t41.6277 r43.8456 x1.00 | inicia golpe (paso 1) · objetivo El Conservador a 0.70 m · avance 0.25 m
+f4612 t41.7320 r43.9499 x1.00 | primer fotograma activo de golpe
+f4612 t41.7320 r43.9499 x1.00 | contacto de golpe con El Conservador en -0.34 0.47 -5.73
+f4612 t41.7320 r43.9499 x0.02 | parada 0.050 s
+f4619 t41.7331 r44.0044 x1.00 | fin de la parada
+f4627 t41.7994 r44.0708 x1.00 | fin de la ventana activa de golpe
+f4650 t42.0091 r44.2804 x1.00 | pulsa resonancia (enfriamiento 0.00 s)
+f4650 t42.0091 r44.2804 x1.00 | pulso de resonancia: 1 en el radio

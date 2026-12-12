@@ -1,0 +1,8 @@
+1005 · OK · La Corteza causa la derrota mientras el mando queda en reposo
+1007 · OK · La ayuda se retira durante la derrota
+1220 · OK · El aviso del suelo coincide con el glifo de campanilla al reintentar
+1220 · OK · La ayuda no se superpone al objetivo
+1232 · OK · El centro de la grieta visible queda fuera del objetivo y de la ayuda
+1235 · OK · El botón norte interrumpe la preparación
+1242 · OK · La ayuda cambia a la zarpa con el sello al alcance
+1247 · OK · El zarpazo indicado hace daño al sello

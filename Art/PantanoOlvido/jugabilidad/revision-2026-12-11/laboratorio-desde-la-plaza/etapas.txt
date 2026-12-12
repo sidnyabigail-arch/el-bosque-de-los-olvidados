@@ -1,0 +1,5 @@
+2026-12-11T20:19:26.0403130Z · Comienza pantano · PantanoOlvido
+2026-12-11T20:19:41.7963120Z · Guardado pantano · Valdara
+2026-12-11T20:19:42.1971470Z · Comienza aldea-embarque · Valdara
+2026-12-11T20:19:49.5759280Z · Guardado aldea-embarque · AldeaSumergida
+2026-12-11T20:19:49.5760520Z · Recorrido terminado

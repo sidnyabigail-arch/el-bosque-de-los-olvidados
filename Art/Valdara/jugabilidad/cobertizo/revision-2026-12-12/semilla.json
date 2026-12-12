@@ -1,0 +1,110 @@
+{
+    "label": "Guardado manual",
+    "consumed": [
+        "valdara.objetos_v21",
+        "valdara.tabla_1",
+        "valdara.corto_sale_corteza",
+        "valdara.encuentro_corteza",
+        "valdara.fragmento_corteza",
+        "valdara.corto_fragmento",
+        "valdara.tabla_2",
+        "valdara.mora_sello",
+        "valdara.puente_arroyo",
+        "valdara.corto_puente",
+        "bienvenida_valdara",
+        "valdara.corto_carrete",
+        "valdara.carrete",
+        "valdara.carrete_devuelto",
+        "valdara.pip_gracias",
+        "dialogo/Brumo/inicio/objeto",
+        "valdara.gancho_farol",
+        "valdara.corto_farol",
+        "valdara.corto_farol/objeto/36",
+        "valdara.caja_testigos.cinta",
+        "valdara.corto_caja_testigos"
+    ],
+    "flags": [
+        "sendero_camino_perdido",
+        "dialogo/Mora_Entrada/saludo",
+        "mora_entrada",
+        "dialogo/Mora_Entrada/Me encargo del puente.",
+        "valdara.corteza_sale_del_mojon",
+        "mora_tras_corteza",
+        "pip_carrete_caido",
+        "pip_conocido",
+        "pip_guia_cabana",
+        "llegada_plaza",
+        "plaza_cruzada",
+        "dialogo/Brumo/saludo",
+        "brumo_conocido",
+        "dialogo/Brumo/Hasta luego.",
+        "pip_en_cabana",
+        "valdara.pip_farol",
+        "pip_en_casa",
+        "prueba_cinta_preservada",
+        "noche"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo",
+        "noche/paso"
+    ],
+    "values": [
+        311.3367004394531,
+        1.0
+    ],
+    "itemIds": [
+        "tabla",
+        "fragmento",
+        "carrete",
+        "farol",
+        "cinta"
+    ],
+    "itemCounts": [
+        0,
+        1,
+        0,
+        0,
+        1
+    ],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "croquis_casa_alma",
+        "cinta_pip"
+    ],
+    "evidenceWhere": [
+        "Dentro del sobre que Alma guardó en casa",
+        "En el sobre de la carta de Nara",
+        "Dibujado en casa de Alma, antes de entrar en el bosque",
+        "Caja de testigos de la cabaña"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "croquis_casa_alma",
+        "cinta_pip"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla"
+    ],
+    "objective": "Esta noche solo podrás proteger un lugar. ¿Cuál?\nLleva el fragmento al soporte de bronce junto al pozo.",
+    "placeNames": [
+        "Valdara",
+        "La campanilla"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja."
+    ],
+    "position": {
+        "x": -30.578073501586915,
+        "y": 0.019999952986836435,
+        "z": -1.34696364402771
+    },
+    "yaw": 40.94511795043945,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 2
+}

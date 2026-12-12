@@ -1,0 +1,32 @@
+Final de la campaña · fase3 OK
+OK    Existe la copia de partida · r7-fase2-sello.json
+OK    Cargar la copia · fase3
+OK    Partida con la casa contrastada
+OK    Acción disponible · corazon.final.meetkeeper.0 «Volver al sello del Conservador»
+OK    Acción visible · Volver al sello del Conservador
+OK    Fase 3 · el sello tiene tres ligaduras y los soportes siguen en pie
+OK    Hay una salida durante la defensa
+OK    El gato alcanza la salida del anillo
+OK    Salir del sello no deshace los soportes
+OK    Guardar y cargar · Fuera del anillo · el sello
+OK    Acción disponible · corazon.final.meetkeeper.0 «Volver al sello del Conservador»
+OK    Acción visible · Volver al sello del Conservador
+OK    Se vuelve directamente al sello
+OK    El medallón está en la arena
+OK    Zarpazo y campanilla liberan la ligadura 1
+OK    Zarpazo y campanilla liberan la ligadura 2
+OK    Zarpazo y campanilla liberan la ligadura 3
+OK    El Conservador renuncia (C13.04)
+OK    Acción disponible · corazon.final.principle.0 «Colocar Memoria en el sello»
+OK    Acción visible · Colocar Memoria en el sello
+OK    El sello recibe Memoria
+OK    Acción disponible · corazon.final.principle.1 «Colocar Cambio en el sello»
+OK    Acción visible · Colocar Cambio en el sello
+OK    El sello recibe Cambio
+OK    Acción disponible · corazon.final.principle.2 «Colocar Despedida en el sello»
+OK    Acción visible · Colocar Despedida en el sello
+OK    El sello recibe Despedida
+OK    El sello del árbol
+OK    La campanilla abre el filtro: pacto restaurado (C13.05)
+OK    El anillo se calma y el sendero vuelve a Valdara
+OK    Guardar en la ranura de prueba · El pacto restaurado → r7-pacto-restaurado.json

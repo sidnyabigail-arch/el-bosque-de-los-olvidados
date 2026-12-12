@@ -1,0 +1,30 @@
+Los dos puestos de Pip OK
+OK    Ranura privada
+OK    Partida del rescate · anudada
+OK    Foco con mando · pip_puesto.charlar · Hablar con Pip de su puesto
+OK    Aplazar deja la oferta abierta sin nota ni escritura
+OK    Foco con mando · pip_puesto.charlar · Hablar con Pip de su puesto
+OK    Autoguardado real tras oferta · anudada
+OK    Foco con mando · pip_puesto.reparar · Enderezar el puesto de flores
+OK    Autoguardado real tras reparacion · anudada
+OK    Mostrador enderezado y ambas marcas visibles y disponibles
+OK    Foco con mando · pip_puesto.lugar_1 · Montar el puesto · Junto al pozo
+OK    Autoguardado real tras eleccion · anudada
+OK    Un solo puesto y ramo en el lugar elegido al cargar
+OK    Foco con mando · pip_puesto.charlar · Hablar con Pip de su puesto
+OK    Pip reconoce el destino original de la cinta
+OK    Autoguardado real tras cierre · anudada
+OK    Tras cargar se conservan el cierre, el puesto único, la cinta y una única nota
+OK    Partida del rescate · devuelta
+OK    Foco con mando · pip_puesto.charlar · Hablar con Pip de su puesto
+OK    Autoguardado real tras oferta · devuelta
+OK    Foco con mando · pip_puesto.reparar · Enderezar el puesto de flores
+OK    Autoguardado real tras reparacion · devuelta
+OK    Mostrador enderezado y ambas marcas visibles y disponibles
+OK    Foco con mando · pip_puesto.lugar_2 · Montar el puesto · Al lado del mercado
+OK    Autoguardado real tras eleccion · devuelta
+OK    Un solo puesto y ramo en el lugar elegido al cargar
+OK    Foco con mando · pip_puesto.charlar · Hablar con Pip de su puesto
+OK    Pip reconoce el destino original de la cinta
+OK    Autoguardado real tras cierre · devuelta
+OK    Tras cargar se conservan el cierre, el puesto único, la cinta y una única nota

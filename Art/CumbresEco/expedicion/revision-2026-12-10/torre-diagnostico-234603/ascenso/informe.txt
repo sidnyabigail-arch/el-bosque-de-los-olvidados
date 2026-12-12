@@ -1,0 +1,17 @@
+De la Aldea al vestíbulo de la torre con 1 fallo(s)
+OK    Campaña de la Aldea con la llave y una sola prueba cotejada
+OK    Llegada al pie de la escalera con regreso disponible
+OK    La primera visita comienza sin signos y con el pórtico cerrado
+OK    Primera grada a pie · 15.2 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario bajo
+OK    El atril incorpora solo su signo · 1
+OK    Rastrillo y anilla a pie · 15.1 m recorridos
+OK    La campanilla recoge las raíces
+OK    Segunda grada a pie · 10.0 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario medio
+OK    El atril incorpora solo su signo · 2
+OK    Cornisa y grada alta a pie · 34.7 m recorridos
+OK    Acción visible · Tocar la secuencia del campanario alto
+OK    El atril incorpora solo su signo · 3
+OK    Regreso al puente alto a pie · 38.6 m recorridos
+FALLO No pude enfocar Palanca_De_Retorno ((21.14, 4.68, 25.54)), se ofrece ninguno. 

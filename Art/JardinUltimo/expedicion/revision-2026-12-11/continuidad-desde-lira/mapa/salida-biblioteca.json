@@ -1,0 +1,104 @@
+{
+    "label": "Registro completado en la biblioteca",
+    "consumed": [
+        "valdara.objetos_v21",
+        "valdara.encuentro_noche",
+        "valdara.molino.puerta",
+        "valdara.molino.copia_placa",
+        "plaza/testigos_al_archivo",
+        "ceremonia/testigo_regresa",
+        "fin/registro_visto",
+        "valdara.corto_carrete",
+        "valdara.corto_caja_testigos",
+        "ceremonia/nota_en_cuaderno",
+        "ceremonia/cuaderno_enlazado"
+    ],
+    "flags": [
+        "bienvenida_valdara",
+        "llegada_plaza",
+        "mora_entrada",
+        "brumo_conocido",
+        "prueba_cinta_preservada",
+        "noche",
+        "amanecer",
+        "brumo_mapa",
+        "pip_desplazado",
+        "molino_restaurado",
+        "lira_espera",
+        "lira_placa",
+        "biblioteca_cotejada",
+        "biblioteca_concluida",
+        "registro_refugios",
+        "refugio_entregado",
+        "plaza_mora_llego",
+        "memoria_compartida",
+        "arraigos_comunitarios",
+        "ceremonia_preparada",
+        "ceremonia_nota_casa",
+        "ceremonia_soporte_tocado",
+        "protagonista_registrado",
+        "pip_carrete_caido",
+        "red_arraigos_compartidos"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo",
+        "noche/paso"
+    ],
+    "values": [
+        7.486588954925537,
+        5.0
+    ],
+    "itemIds": [
+        "cinta"
+    ],
+    "itemCounts": [
+        1
+    ],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "cuaderno_enlazado"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Partida situada tras el registro con Lira",
+        "Partida situada tras el registro con Lira",
+        "Atril de la biblioteca · Lira y Brumo"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "cuaderno_enlazado"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla",
+        "Mi anotación en el atril"
+    ],
+    "objective": "¿Qué sabe Lira de tu abuela?\nHabla con Lira en su puesto. Tu anotación sigue en el atril.",
+    "placeNames": [
+        "Valdara",
+        "La campanilla",
+        "Mi anotación en el atril"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja.",
+        "Vi la puerta de la casa de Pip dibujarse en el aire. Dejé el lápiz junto a la campanilla, en el atril."
+    ],
+    "position": {
+        "x": -38.5,
+        "y": -23.98499870300293,
+        "z": 39.81999969482422
+    },
+    "yaw": 0.0,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 2
+}

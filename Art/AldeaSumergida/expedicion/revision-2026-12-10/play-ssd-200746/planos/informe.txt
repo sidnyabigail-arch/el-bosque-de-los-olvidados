@@ -1,0 +1,43 @@
+Aldea Sumergida · planos OK
+OK    Acción visible · Examinar dos hileras de casas
+OK    INS desde la posición física · sumergida.plano_archivo
+OK    Registro archivado · sumergida.plano_archivo
+OK    Acción visible · Examinar pasarela con puntales
+OK    INS desde la posición física · sumergida.plano_actual
+OK    Registro archivado · sumergida.plano_actual
+OK    La ayuda conduce al torno antes de revelar la solución
+OK    Acción visible · Marcar las casas del primer plano
+OK    Equivocarse de plano permite otra lectura
+OK    Las pasarelas del recinto a pie · 33.1 m recorridos
+OK    Acción visible · Bajar el agua del recinto
+OK    La guía vuelve al centro de los dos planos sin señalar una respuesta
+OK    Bajar permite comparar la marca, pero aún falta identificar cuál plano coincide
+OK    Acción visible · Subir el agua del recinto
+OK    Subir vuelve a tapar la pieza desde el mismo rellano
+OK    Acción visible · Bajar el agua del recinto
+OK    Las pasarelas del recinto a pie · 31.0 m recorridos
+OK    Acción visible · Marcar la pasarela con puntales
+OK    Las marcas del recinto permiten reconocer la pasarela del presente
+OK    Guardar y cargar · El nivel bajo y el plano contrastado
+OK    Se conservan el nivel elegido y la identificación del plano
+OK    Las pasarelas del recinto a pie · 33.6 m recorridos
+OK    Al cargar, la escala se ofrece desde el rellano
+OK    Acción visible · Bajar por la escala de la compuerta
+OK    Bajar deja la pieza en el cajón hasta recogerla a mano
+OK    Guardar y cargar · Al pie de la escala, antes de recoger la pieza
+OK    La carga al pie de la escala conserva el acceso a la pieza
+OK    Acción visible · Recoger la pieza de ancla
+OK    Se recoge una sola pieza de ancla
+OK    Acción visible · Volver al rellano de la compuerta
+OK    La escala devuelve al gato desde el fondo hasta el rellano seco
+OK    Las pasarelas del recinto a pie · 31.8 m recorridos
+OK    Senda seca hasta el manantial a pie · 29.6 m recorridos
+OK    Acción visible · Reparar la bomba del manantial
+OK    Mantener repara la bomba
+OK    Escalones del huerto a pie · 3.4 m recorridos
+OK    Acción visible · Entregar la pieza al habitante
+OK    Acción visible · Examinar registro de evacuación
+OK    INS desde la posición física · sumergida.registro_evacuacion
+OK    Registro archivado · sumergida.registro_evacuacion
+OK    Guardar y cargar · Refugio con pieza y registro
+OK    Bomba, ancla y documento sobreviven al guardado

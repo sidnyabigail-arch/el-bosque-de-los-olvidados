@@ -1,0 +1,87 @@
+De la firma de Nara a la fuente del Jardín OK
+OK    El ensayo comienza en Valdara
+OK    Guardar y cargar · Registro completado en la biblioteca
+OK    Partida situada con la carta exterior, la nota propia y la expedición por descubrir
+OK    Antes del cotejo no se ofrece viajar al Jardín
+OK    Acción visible · Hablar con Lira
+OK    Lira presenta la nota del archivo aislado
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    Una atribución errónea deja ambas pruebas pendientes
+OK    El renglón de la escritura acredita solo la primera coincidencia
+OK    Cerrar los folios devuelve el mando
+OK    Guardar y cargar · Cotejo de Nara, primer indicio
+OK    Salir, guardar y cargar conserva la escritura cotejada
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    La firma de campanera completa las dos coincidencias
+OK    El cuaderno reúne la firma de Nara y las pistas de Cambio y Memoria
+OK    Cerrar los folios devuelve el mando
+OK    Acción visible · Hablar con Lira
+OK    Lira permite distinguir la pista de Cambio en el Jardín y la de Memoria en el Pantano
+OK    Hasta la puerta de la biblioteca a pie · 1.6 m recorridos
+OK    Acción visible · Salir a Valdara
+OK    De la puerta al pie de la escalera a pie · 4.1 m recorridos
+OK    Acción visible · Viajar al Jardín
+OK    El pasaje devuelve el mando en JardinUltimo
+OK    El arco sur recibe al gato con control ISO y el bucle en escena
+OK    La llegada está junto a la entrada sur
+OK    Del arco a la fuente a pie · 9.8 m recorridos
+OK    Acción visible · Observar la salpicadura
+OK    El gato presencia primero la salpicadura; la losa sigue limpia
+OK    El gato empieza a marcar antes de la próxima caída, dentro de la misma vuelta
+OK    Acción visible · Marcar la losa con tiza
+OK    La marca de tiza aparece al escribirla y la comparación queda pendiente
+OK    La caída inmediata tras trazar no abre el cotejo hasta que el jardín reinicia la vuelta
+OK    El menú de pausa detiene la salpicadura y conserva la marca
+OK    Guardar y cargar · Marca trazada, sin comparar
+OK    Cargar en el Jardín restituye el trazo sin adelantar la comparación
+OK    Apartarse del borde a pie · 5.4 m recorridos
+OK    Un ciclo lejos de la fuente deja pendiente presenciar la salpicadura
+OK    Regresar a la misma losa a pie · 5.5 m recorridos
+OK    Hay tres grupos de corolas y tres gotas animadas en el mundo
+OK    El ciclo de la fuente vuelve a empezar en presencia del gato
+OK    A la primera señal, las corolas del camino se encuentran en fases distintas
+OK    La caída produce una corona visible y gotas laterales
+OK    El ciclo se repite en 4.80 s con tiza visible y sin confirmar por el jugador
+OK    Las corolas recuperan la misma apertura, con 3.34 puntos de diferencia entre muestras
+OK    La figura de las gotas se repite con 0.57 cm de diferencia entre muestras
+OK    Película de 72 fotogramas del ciclo, separación 0.0667 s y error máximo 0.0000 s
+OK    Acción visible · Comparar la marca con la fuente
+OK    Comparar a pie de fuente registra que la marca permanece
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    De la fuente al arco de regreso a pie · 9.3 m recorridos
+OK    Acción visible · Volver al arco de Lira
+OK    El pasaje devuelve el mando en Valdara
+OK    Regresar deja al gato bajo el arco de Lira, con sus controles
+OK    La captura de destino queda en Valdara al volver
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    Del arco a la puerta de Lira a pie · 5.8 m recorridos
+OK    Acción visible · Entrar en la biblioteca
+OK    Volver a Valdara deja la observación pendiente de contarle a Lira
+OK    Acción visible · Hablar con Lira
+OK    Lira reconoce la prueba de tiza que el gato acaba de traer de la fuente
+OK    Acción visible · Hablar con Lira
+OK    Volver a hablar con Lira ofrece un recordatorio distinto
+OK    Acción visible · Examinar mi anotación enlazada
+OK    Al volver se relee el cuaderno personal en su propio atril
+OK    Cerrar los folios devuelve el mando
+OK    Se conserva la captura manual escrita en el Jardín
+OK    El slot abre la escena guardada y coloca al gato junto a su marca
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    El título limpia la sesión antes de continuar
+OK    Inicio ofrece Continuar al encontrar la partida del Jardín
+OK    Continuar desde Inicio devuelve el control al pie de la fuente y conserva la tiza
+OK    Se conservan los dos corazones con los que partió el gato
+OK    El viaje conserva inventario, carta, cuaderno enlazado y anotación elegida
+OK    Se conservan la firma de Nara, la ruta descifrada y la observación de la huella en el cuaderno
+OK    La copia de prueba conserva el formato de Valdara anterior a los viajes
+OK    Desde el Jardín, el guardado anterior a los viajes reabre Valdara
+OK    La partida anterior devuelve el mando en su punto guardado de la biblioteca
+OK    La partida antigua recupera pruebas, nota, objetos y corazones iniciales de la escena

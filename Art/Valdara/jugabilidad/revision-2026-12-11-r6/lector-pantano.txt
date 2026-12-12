@@ -1,0 +1,17 @@
+2.6 s · 0.0 m · (6.24, 0.80, 8.81) · OK · La grabación está pendiente después de la caseta
+3.2 s · 0.0 m · (6.24, 0.80, 8.81) · OK · Acción visible · Recoger la bobina de prueba abollada
+5.5 s · 1.1 m · (6.04, 0.80, 9.93) · OK · Acción visible · Encajar la bobina en el lector
+7.6 s · 1.1 m · (6.42, 0.95, 10.08) · OK · Acción visible · Alinear el contacto 3
+8.6 s · 1.1 m · (6.42, 0.95, 10.08) · OK · El carril equivocado no graba y permite soltar
+9.1 s · 1.1 m · (6.42, 0.95, 10.08) · OK · Acción visible · Alinear el contacto 3
+10.2 s · 1.1 m · (7.30, 1.16, 10.08) · OK · La lengüeta llega físicamente al asiento 3
+11.8 s · 2.7 m · (5.72, 0.80, 9.94) · OK · Acción visible · Alinear el contacto 1
+13.0 s · 2.7 m · (5.39, 0.80, 10.03) · OK · La lengüeta llega físicamente al asiento 1
+14.1 s · 3.2 m · (5.82, 0.80, 10.10) · OK · Acción visible · Separar el contacto 3
+14.9 s · 3.2 m · (5.82, 0.80, 10.10) · OK · Separar conserva el fragmento 3
+16.2 s · 3.2 m · (6.05, 0.80, 10.45) · OK · Acción visible · Escuchar los contactos anotados
+17.1 s · 3.2 m · (6.05, 0.80, 10.45) · OK · Guardar y cargar · Lector con dos fragmentos y un contacto separado
+17.7 s · 3.2 m · (6.05, 0.80, 10.45) · OK · La recarga conserva el fragmento y la separación
+19.2 s · 3.6 m · (6.02, 0.80, 10.43) · OK · Acción visible · Alinear el contacto 2
+20.3 s · 3.6 m · (6.02, 0.80, 11.30) · OK · La lengüeta llega físicamente al asiento 2
+20.3 s · 3.6 m · (6.02, 0.80, 11.30) · OK · Tres fragmentos recuperados antes del detector

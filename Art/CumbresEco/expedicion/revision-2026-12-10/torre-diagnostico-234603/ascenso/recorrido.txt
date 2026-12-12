@@ -1,0 +1,21 @@
+4.6 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Campaña de la Aldea con la llave y una sola prueba cotejada
+4.6 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Llegada al pie de la escalera con regreso disponible
+4.6 s · 0.0 m · (0.30, 0.02, -14.41) · OK · La primera visita comienza sin signos y con el pórtico cerrado
+4.8 s · 0.0 m · (0.30, 0.02, -14.41) · Inicio a pie · Primera grada
+12.2 s · 15.2 m · (-0.77, 1.12, -0.70) · OK · Primera grada a pie · 15.2 m recorridos
+12.2 s · 15.2 m · (-0.77, 1.12, -0.69) · OK · Acción visible · Tocar la secuencia del campanario bajo
+12.4 s · 15.2 m · (-0.77, 1.12, -0.69) · OK · El atril incorpora solo su signo · 1
+13.4 s · 15.2 m · (-0.77, 1.12, -0.69) · Inicio a pie · Rastrillo y anilla
+21.8 s · 30.3 m · (5.12, 1.77, 8.71) · OK · Rastrillo y anilla a pie · 15.1 m recorridos
+21.8 s · 30.3 m · (5.13, 1.77, 8.71) · OK · La campanilla recoge las raíces
+21.8 s · 30.3 m · (5.13, 1.77, 8.71) · Inicio a pie · Segunda grada
+27.7 s · 40.3 m · (1.37, 3.12, 16.52) · OK · Segunda grada a pie · 10.0 m recorridos
+27.8 s · 40.3 m · (1.36, 3.12, 16.52) · OK · Acción visible · Tocar la secuencia del campanario medio
+27.9 s · 40.3 m · (1.36, 3.12, 16.52) · OK · El atril incorpora solo su signo · 2
+28.9 s · 40.3 m · (1.36, 3.12, 16.52) · Inicio a pie · Cornisa y grada alta
+45.3 s · 75.0 m · (-4.55, 4.82, 45.39) · OK · Cornisa y grada alta a pie · 34.7 m recorridos
+45.3 s · 75.0 m · (-4.55, 4.82, 45.40) · OK · Acción visible · Tocar la secuencia del campanario alto
+45.5 s · 75.0 m · (-4.55, 4.82, 45.40) · OK · El atril incorpora solo su signo · 3
+46.5 s · 75.0 m · (-4.55, 4.82, 45.40) · Inicio a pie · Regreso al puente alto
+64.3 s · 113.6 m · (21.25, 4.00, 27.28) · OK · Regreso al puente alto a pie · 38.6 m recorridos
+72.8 s · 120.3 m · (20.54, 3.90, 25.61) · FALLO · No pude enfocar Palanca_De_Retorno ((21.14, 4.68, 25.54)), se ofrece ninguno. 

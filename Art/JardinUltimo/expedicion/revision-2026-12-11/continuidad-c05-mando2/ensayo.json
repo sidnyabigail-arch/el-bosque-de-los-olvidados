@@ -1,0 +1,98 @@
+{
+    "label": "Primer testimonio, cierre contrastado",
+    "consumed": [
+        "valdara.objetos_v21",
+        "valdara.corto_carrete",
+        "valdara.corto_caja_testigos",
+        "valdara.encuentro_noche",
+        "valdara.molino.puerta",
+        "valdara.molino.copia_placa",
+        "dialogo/Mora_Placa/entrega"
+    ],
+    "flags": [
+        "bienvenida_valdara",
+        "llegada_plaza",
+        "mora_entrada",
+        "brumo_conocido",
+        "prueba_cinta_preservada",
+        "amanecer",
+        "brumo_mapa",
+        "pip_desplazado",
+        "molino_restaurado",
+        "lira_espera",
+        "lira_placa",
+        "biblioteca_cotejada",
+        "biblioteca_concluida",
+        "registro_refugios",
+        "pip_carrete_caido",
+        "noche",
+        "refugio_entregado",
+        "plaza_cruzada",
+        "plaza_cinta_expuesta",
+        "plaza_mora_llego",
+        "dialogo/Testigo_Brumo/saludo",
+        "plaza_voz_brumo",
+        "plaza_prueba_brumo"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo",
+        "noche/paso"
+    ],
+    "values": [
+        75.96142578125,
+        5.0
+    ],
+    "itemIds": [
+        "cinta"
+    ],
+    "itemCounts": [
+        1
+    ],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "croquis_casa_alma"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa",
+        "Caja de testigos de Brumo",
+        "Caja de testigos de Lira",
+        "Dibujado en casa de Alma, antes de entrar en el bosque"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara",
+        "cinta_pip",
+        "envio_refugio",
+        "croquis_casa_alma"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla",
+        "Testimonio de Brumo"
+    ],
+    "objective": "Muestra la cinta a los testigos del solar. Puedes seguir con Mora.",
+    "placeNames": [
+        "Valdara",
+        "La campanilla",
+        "Testimonio de Brumo"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja.",
+        "Brumo limó juntas las dos hojas de este cierre. La marca del reverso coincide con la de la casa de Pip."
+    ],
+    "position": {
+        "x": 25.13320541381836,
+        "y": 0.019999951124191285,
+        "z": -3.5820391178131105
+    },
+    "yaw": 0.0,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 2
+}

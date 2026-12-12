@@ -1,0 +1,7 @@
+C06.04 · Descarga del Coro · Unity Play, 11 de diciembre de 2026
+
+recorrido.txt conserva el ensayo con mando desde la escalera bloqueada. A los 11 s se inicia el corto al bajar la palanca, B devuelve el mando y el umbral queda disponible. Se probaron la entrada, la carga interior y el regreso con la bobina. 45 comprobaciones.
+
+palanca.png y entrada.png son fotogramas de la cámara del juego en otro pase del mismo ensayo. En el primero se ven la palanca con argolla y las máscaras frente a la rueda. En el segundo, la puerta del laboratorio entre dos faroles y el peldaño del umbral en el borde inferior. El cambio de plano señala la entrada que ya acepta interacción. El encuadre mantiene la puerta cerrada hasta que el jugador decide entrar.
+
+La configuración de movimiento reducido se verificó en el código de ambos planos. Este ensayo usa la omisión con B.

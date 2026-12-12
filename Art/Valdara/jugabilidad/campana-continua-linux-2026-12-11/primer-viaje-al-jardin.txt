@@ -1,0 +1,25 @@
+De la firma de Nara a la fuente del Jardín OK
+OK    El ensayo comienza en Valdara
+OK    La campaña continúa después de la ceremonia y antes de cotejar la firma de Nara
+OK    Acción visible · Hablar con Lira
+OK    Lira presenta la nota del archivo aislado
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    Una atribución errónea deja ambas pruebas pendientes
+OK    El renglón de la escritura acredita solo la primera coincidencia
+OK    Cerrar los folios devuelve el mando
+OK    Guardar y cargar · Cotejo de Nara, primer indicio
+OK    Salir, guardar y cargar conserva la escritura cotejada
+OK    Acción visible · Examinar la carta y la nota de Lira
+OK    La carta y la nota se hojean físicamente en dos pliegos
+OK    La firma de campanera completa las dos coincidencias
+OK    El cuaderno reúne la firma de Nara y las pistas de Cambio y Memoria
+OK    Cerrar los folios devuelve el mando
+OK    Acción visible · Hablar con Lira
+OK    Lira permite distinguir la pista de Cambio en el Jardín y la de Memoria en el Pantano
+OK    Hasta la puerta de la biblioteca a pie · 1.6 m recorridos
+OK    Acción visible · Salir a Valdara
+OK    De la puerta al pie de la escalera a pie · 4.0 m recorridos
+OK    Acción visible · Viajar al Jardín
+OK    El pasaje devuelve el mando en JardinUltimo
+OK    El mapa de Lira abre la primera visita sin adelantar la investigación de la fuente

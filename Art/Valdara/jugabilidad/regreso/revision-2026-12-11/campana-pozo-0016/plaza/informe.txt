@@ -1,0 +1,31 @@
+La defensa de los vivos OK
+OK    La escena reconoce la llegada desde el mirador
+OK    Del puente sur a la plaza de Brumo a pie · 29.4 m recorridos
+OK    Acción visible · Ver trabajar al verdadero Brumo
+OK    Acción visible · Entrar en la casa comunal
+OK    Entrada al vestíbulo TER seguro
+OK    Acción visible · Escuchar la frase que repite la casa
+OK    Acción visible · Examinar el surco de la puerta
+OK    Los dos surcos se pueden leer en INS
+OK    Acción visible · Acompañar a los refugiados hasta la salida
+OK    Se vacía la sala antes de abrir el sótano
+OK    Acción visible · Descender a los dos conductos
+OK    La defensa automática espera en ISO en la sala inferior
+OK    La zarpa abre la raíz sin falsificar la prueba 0
+OK    El pulso separa el conducto 0
+OK    La zarpa abre la raíz sin falsificar la prueba 1
+OK    El pulso separa el conducto 1
+OK    Acción visible · Volver al vestíbulo
+OK    Acción visible · Volver a la plaza
+OK    Acción visible · Ofrecer Cambio al soporte oeste
+OK    El testimonio estabiliza el sector 0
+OK    Acción visible · Ofrecer Memoria al soporte noreste
+OK    El testimonio estabiliza el sector 1
+OK    Acción visible · Ofrecer Despedida al soporte sureste
+OK    El testimonio estabiliza el sector 2
+OK    El circuito está listo y la transferencia espera una confirmación
+OK    Acción visible · Comprobar la carga del pozo
+OK    Aplazar la transferencia mantiene el acceso pendiente
+OK    Acción visible · Comprobar la carga del pozo
+OK    Guardar y cargar · Red y pozo estabilizados
+OK    Pozo accesible y red persistente tras la carga

@@ -1,0 +1,18 @@
+Reparación del solar después del pacto OK
+OK    Partida de la visita a Alma disponible
+OK    Cargar la partida del epílogo con su historia anterior
+OK    El pacto y el paseo libre abren la obra en los cimientos vacíos
+OK    Entrar por el arco de la calle de Pip a pie · 2.0 m recorridos
+OK    Acción visible · Examinar los cimientos del cobertizo
+OK    Acción visible · Cargar el travesaño
+OK    Recoger la viga deja pendiente llevarla al cimiento
+OK    Cargar el punto de reparación del perfil privado
+OK    El avance del solar sobrevivió a la carga · epilogo.cobertizo.travesano
+OK    La viga vuelve al hombro al cargar
+OK    La espiga encaja al acercarla a pie
+OK    Acción visible · Tomar la maroma del alero
+OK    La cuerda tensa levanta el alero y habilita el banco
+OK    Cargar el punto de reparación del perfil privado
+OK    El avance del solar sobrevivió a la carga · epilogo.cobertizo.reparado
+OK    Acción visible · Descansar bajo el alero
+OK    El banco devuelve salud bajo la cubierta reparada y el paseo libre continúa

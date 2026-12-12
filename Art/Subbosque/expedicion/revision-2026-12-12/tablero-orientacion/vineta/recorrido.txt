@@ -1,0 +1,76 @@
+inicial · OK · Guardado inicial del tablero
+inicial · OK · Exploración
+inicial · OK · La posición de consulta está libre
+inicial · OK · El mando apunta al tablero
+inicial · OK · A abre el croquis avanzado
+inicial · OK · Captura del croquis
+inicial · OK · Los rótulos del croquis coinciden con los sectores de esta partida
+inicial · OK · Escaleras del lector en su momento y leyenda de atajo comprobado
+inicial · OK · Viñeta presente y vinculada a Resources/PlanoMercadoVineta
+inicial · OK · Visible vineta-mercado
+inicial · OK · Visible subbosque-plano-dibujo
+inicial · OK · Visible subbosque-plano-tarjeta
+inicial · OK · Visible subbosque-plano
+inicial · OK · Visible HUD-container
+inicial · OK · Visible PanelSettings
+inicial · OK · Viñeta (x:79.00, y:206.00, width:360.00, height:240.00); alfa efectivo 0.68
+inicial · OK · Muestra 48×32: 653 píxeles visibles y 867 de fondo transparente
+inicial · OK · Viñeta separada de rótulos y leyenda
+inicial · OK · Separación horizontal hasta la tinta de vías y símbolos ≥ 191.0
+inicial · Área real del mapa en unidades de panel (1424.00, 652.00); salida 1920×1080
+inicial · OK · Pozo de regreso / Mercado · margen entre tinta y fondo posterior 392.7 unidades
+inicial · OK · B devuelve el control
+orden · OK · Segunda carga desde el registro histórico
+orden · OK · Restaurados los hitos reales y las dos direcciones del atajo
+orden · OK · Exploración
+orden · OK · La posición de consulta está libre
+orden · OK · El mando apunta al tablero
+orden · OK · A abre el croquis avanzado
+orden · OK · Captura del croquis
+orden · OK · Los rótulos del croquis coinciden con los sectores de esta partida
+orden · OK · Escaleras del lector en su momento y leyenda de atajo comprobado
+orden · OK · Viñeta presente y vinculada a Resources/PlanoMercadoVineta
+orden · OK · Visible vineta-mercado
+orden · OK · Visible subbosque-plano-dibujo
+orden · OK · Visible subbosque-plano-tarjeta
+orden · OK · Visible subbosque-plano
+orden · OK · Visible HUD-container
+orden · OK · Visible PanelSettings
+orden · OK · Viñeta (x:32.00, y:192.00, width:187.00, height:124.00); alfa efectivo 0.68
+orden · OK · Muestra 48×32: 653 píxeles visibles y 867 de fondo transparente
+orden · OK · Viñeta separada de rótulos y leyenda
+orden · OK · Separación horizontal hasta la tinta de vías y símbolos ≥ 379.2
+orden · Área real del mapa en unidades de panel (1424.00, 508.00); salida 1920×1080
+orden · OK · Pozo de regreso / Mercado · margen entre tinta y fondo posterior 14.8 unidades
+orden · OK · Calle oeste / Casa de la foto · margen entre tinta y fondo posterior 11.8 unidades
+orden · OK · Calle oeste / Archivo · margen entre tinta y fondo posterior 8.7 unidades
+orden · OK · Archivo / Taller de Nara · margen entre tinta y fondo posterior 16.7 unidades
+orden · OK · B devuelve el control
+registro · OK · Segunda carga desde el registro histórico
+registro · OK · Restaurados los hitos reales y las dos direcciones del atajo
+registro · OK · Exploración
+registro · OK · La posición de consulta está libre
+registro · OK · El mando apunta al tablero
+registro · OK · A abre el croquis avanzado
+registro · OK · Captura del croquis
+registro · OK · Los rótulos del croquis coinciden con los sectores de esta partida
+registro · OK · Escaleras del lector en su momento y leyenda de atajo comprobado
+registro · OK · Viñeta presente y vinculada a Resources/PlanoMercadoVineta
+registro · OK · Visible vineta-mercado
+registro · OK · Visible subbosque-plano-dibujo
+registro · OK · Visible subbosque-plano-tarjeta
+registro · OK · Visible subbosque-plano
+registro · OK · Visible HUD-container
+registro · OK · Visible PanelSettings
+registro · OK · Viñeta (x:32.00, y:192.00, width:187.00, height:124.00); alfa efectivo 0.68
+registro · OK · Muestra 48×32: 653 píxeles visibles y 867 de fondo transparente
+registro · OK · Viñeta separada de rótulos y leyenda
+registro · OK · Separación horizontal hasta la tinta de vías y símbolos ≥ 347.4
+registro · Área real del mapa en unidades de panel (1424.00, 508.00); salida 1920×1080
+registro · OK · Pozo de regreso / Mercado · margen entre tinta y fondo posterior 14.8 unidades
+registro · OK · Calle oeste / Casa de la foto · margen entre tinta y fondo posterior 11.8 unidades
+registro · OK · Calle oeste / Archivo · margen entre tinta y fondo posterior 8.7 unidades
+registro · OK · Casa de la foto / Lector · margen entre tinta y fondo posterior 243.9 unidades
+registro · OK · Archivo / Taller de Nara · margen entre tinta y fondo posterior 16.7 unidades
+registro · OK · B devuelve el control
+registro · FIN · hallazgos=0

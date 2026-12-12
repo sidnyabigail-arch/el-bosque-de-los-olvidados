@@ -1,0 +1,15 @@
+soporte · TER gato=(-0.532, 0.015, -0.121) cámara=(-0.532, 1.293, -2.101) frente=(0.000, -0.139, 0.990)
+soporte · TablaOndas pos=(-1.500, 1.020, 2.800) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.038 dot=-0.9811917 viewport=(0.393, 0.622, 4.900)
+DEFECTO · TablaOndas muestra su cara grabada al encuadre TER de soporte
+soporte · TablaEspiral pos=(-0.550, 1.020, 2.800) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.039 dot=-0.9999552 viewport=(0.499, 0.626, 4.899)
+DEFECTO · TablaEspiral muestra su cara grabada al encuadre TER de soporte
+soporte · TablaArcos pos=(0.400, 1.020, 2.800) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.037 dot=-0.9825783 viewport=(0.603, 0.621, 4.900)
+DEFECTO · TablaArcos muestra su cara grabada al encuadre TER de soporte
+banco · TER gato=(1.722, 0.015, 0.300) cámara=(1.722, 1.293, -1.681) frente=(0.000, -0.139, 0.990)
+banco · TablaOndas pos=(0.730, 0.820, 1.700) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.038 dot=-0.9576557 viewport=(0.343, 0.560, 3.422)
+DEFECTO · TablaOndas muestra su cara grabada al encuadre TER de banco
+banco · TablaEspiral pos=(1.730, 0.820, 1.700) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.039 dot=-0.9973946 viewport=(0.503, 0.565, 3.421)
+DEFECTO · TablaEspiral muestra su cara grabada al encuadre TER de banco
+banco · TablaArcos pos=(2.730, 0.820, 1.700) normalSigno=(0.000, 0.000, 1.000) yaw=0 relieveZ=0.037 dot=-0.9564698 viewport=(0.659, 0.559, 3.422)
+DEFECTO · TablaArcos muestra su cara grabada al encuadre TER de banco
+FIN · retablo · defectos=6

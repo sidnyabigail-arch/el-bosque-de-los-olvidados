@@ -1,0 +1,57 @@
+{
+    "label": "Prueba pueblo vivo Lira",
+    "consumed": [
+        "valdara.objetos_v21",
+        "bienvenida_valdara",
+        "valdara.corto_carrete",
+        "pueblo_vivo.lira.antes_visto",
+        "pueblo_vivo.lira.despues_visto",
+        "dialogo/Lira_Ambiente/charla_despues"
+    ],
+    "flags": [
+        "pip_carrete_caido",
+        "dialogo/Lira_Ambiente/saludo",
+        "pip_desplazado",
+        "pueblo_vivo.lira.ficha_aparte"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo"
+    ],
+    "values": [
+        68.98888397216797
+    ],
+    "itemIds": [],
+    "itemCounts": [],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara"
+    ],
+    "unreadPlaces": [
+        "Valdara"
+    ],
+    "objective": "¿Qué sabrá Lira de la marca del molino?\nLira está junto a su armario.",
+    "placeNames": [
+        "Valdara"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara."
+    ],
+    "position": {
+        "x": -40.70289993286133,
+        "y": -23.98499870300293,
+        "z": 40.421783447265628
+    },
+    "yaw": 339.9999694824219,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 3
+}

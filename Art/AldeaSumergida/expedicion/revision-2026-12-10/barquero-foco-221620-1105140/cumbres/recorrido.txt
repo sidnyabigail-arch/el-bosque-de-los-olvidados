@@ -1,0 +1,18 @@
+112.3 s · 0.0 m · (-8.25, 2.32, 11.55) · OK · La partida trae la llave y la placa cotejada
+112.3 s · 0.0 m · (-8.25, 2.32, 11.55) · Inicio a pie · Bajar la terraza
+114.7 s · 5.3 m · (-10.76, 1.77, 7.11) · OK · Bajar la terraza a pie · 5.3 m recorridos
+114.7 s · 5.3 m · (-10.76, 1.77, 7.11) · Inicio a pie · Senda seca hasta el manantial
+125.8 s · 30.8 m · (-5.14, 0.80, -13.27) · OK · Senda seca hasta el manantial a pie · 25.5 m recorridos
+125.8 s · 30.8 m · (-5.14, 0.80, -13.27) · Inicio a pie · Las pasarelas del recinto
+142.7 s · 65.2 m · (7.34, 1.07, -3.92) · OK · Las pasarelas del recinto a pie · 34.4 m recorridos
+142.7 s · 65.2 m · (7.34, 1.07, -3.92) · Inicio a pie · Subir por la casa del relojero
+148.5 s · 76.9 m · (8.82, 2.02, 7.72) · OK · Subir por la casa del relojero a pie · 11.6 m recorridos
+148.5 s · 76.9 m · (8.82, 2.02, 7.72) · Inicio a pie · Subida al techo de la compuerta
+152.9 s · 86.7 m · (9.52, 4.32, 0.01) · OK · Subida al techo de la compuerta a pie · 9.9 m recorridos
+152.9 s · 86.7 m · (9.52, 4.32, 0.01) · Inicio a pie · Escalera del risco hasta la última señal
+159.5 s · 98.4 m · (15.74, 8.46, 7.69) · OK · Escalera del risco hasta la última señal a pie · 11.7 m recorridos
+159.8 s · 98.4 m · (15.74, 8.46, 7.69) · OK · Acción visible · Seguir el camino de las Cumbres
+160.5 s · 98.4 m · CumbresEco · OK · Viaje a CumbresEco
+160.8 s · 98.4 m · (0.30, 0.02, -14.41) · OK · La llegada de campaña desembarca al pie de la Torre
+160.8 s · 98.4 m · (0.30, 0.02, -14.41) · OK · Guardar y cargar · Primera llegada a las Cumbres del Eco
+161.3 s · 98.4 m · (0.30, 0.02, -14.41) · OK · La carga en Cumbres conserva la llave y la ruta cotejada

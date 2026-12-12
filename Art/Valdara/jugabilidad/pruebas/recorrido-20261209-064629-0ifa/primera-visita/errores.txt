@@ -1,0 +1,9 @@
+Exception MissingReferenceException: The object of type 'UnityEngine.ParticleSystem' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/UnityEngineObject.bindings.cs:1150)
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/BindingsHelpers.cs:61)
+UnityEngine.ParticleSystem.Stop (System.Boolean withChildren, UnityEngine.ParticleSystemStopBehavior stopBehavior) (at <cf117961c3444f279c97181ce6c7e67a>:0)
+ElBosque.Vfx.VfxInstance.ClearNow () (at Assets/_Project/Scripts/Vfx/VfxInstance.cs:103)
+ElBosque.Vfx.VfxHandle.StopImmediately () (at Assets/_Project/Scripts/Vfx/VfxHandle.cs:31)
+ElBosque.Combat.CortezaReaction.OnDisable () (at Assets/_Project/Scripts/Combat/CortezaReaction.cs:74)
+

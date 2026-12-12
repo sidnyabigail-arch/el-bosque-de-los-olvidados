@@ -1,0 +1,13 @@
+mirador-a-casa · origen=(15.62, 0.01, 0.16) llegada=(1.73, 0.01, -0.26) metros=14.03 desvío lateral máximo=0.261
+OK · Entrada oblicua proyectada en ambos umbrales · arco=True mirador=True
+OK · Stick leído y proyectado en rumbo 244/245
+OK · Fotogramas ISO=0 copos dentro=0 sin copos fuera=0
+OK · Distancia física y llegada a mirador-a-casa
+OK · Vestíbulo estable y cubierto
+casa-a-mirador · origen=(1.73, 0.01, -0.26) llegada=(15.59, 0.01, -0.26) metros=13.93 desvío lateral máximo=0.262
+OK · Entrada oblicua proyectada en ambos umbrales · arco=True mirador=True
+OK · Stick leído y proyectado en rumbo 239/240
+OK · Fotogramas ISO=0 copos dentro=0 sin copos fuera=0
+OK · Distancia física y llegada a casa-a-mirador
+OK · Mirador con copos y control recuperado
+FIN · paseo físico · defectos=0

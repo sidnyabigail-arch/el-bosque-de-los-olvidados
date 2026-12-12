@@ -1,0 +1,13 @@
+Aldea Sumergida · cumbres OK
+OK    La partida trae la llave y la placa cotejada
+OK    Bajar la terraza a pie · 5.2 m recorridos
+OK    Senda seca hasta el manantial a pie · 25.6 m recorridos
+OK    Las pasarelas del recinto a pie · 34.5 m recorridos
+OK    Subir por la casa del relojero a pie · 11.6 m recorridos
+OK    Subida al techo de la compuerta a pie · 9.8 m recorridos
+OK    Escalera del risco hasta la última señal a pie · 11.7 m recorridos
+OK    Acción visible · Seguir el camino de las Cumbres
+OK    Viaje a CumbresEco
+OK    La llegada de campaña desembarca al pie de la Torre
+OK    Guardar y cargar · Primera llegada a las Cumbres del Eco
+OK    La carga en Cumbres conserva la llave y la ruta cotejada

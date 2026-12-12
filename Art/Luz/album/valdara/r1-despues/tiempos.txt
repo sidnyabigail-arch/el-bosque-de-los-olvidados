@@ -1,0 +1,15 @@
+Álbum «r1-despues» · valdara (Valdara.unity) · 2026-12-10 00:49
+Play dentro del Editor (Unity 6000.5.5f1, OpenGLCore). Ventana Game pedida 1920×1080, sin VSync.
+Resolución real de las tomas: 1920x1080 
+Código: commit f2d76350, 400 archivos con cambios sin commit.
+Efectos de la etapa 1: como estuvieran en el Editor.
+Fotograma: mediana y p95 de Time.unscaledDeltaTime en onBeforeRender, 150 fotogramas por toma, sin los
+fotogramas que se comen los script eval (validos / descartados). Llamadas y triángulos: mediana de UnityStats.
+
+punto                 fase   modo  mediana_ms  p95_ms  max_ms  validos  desc.  llamadas  triangulos  setpass  resolucion  nota
+molino_vestibulo      tarde  ter   8.38        9.29    41.58   150      0      3301      1235548     146      1920x1080   -
+molino_umbral_dentro  tarde  ter   8.49        9.37    23.59   150      0      3201      1197788     140      1920x1080   -
+molino_umbral_fuera   tarde  iso   7.14        9.88    43.61   150      0      1475      904734      71       1920x1080   -
+molino_cuarto         tarde  ter   7.98        10.51   13.44   150      2      2550      1173746     104      1920x1080   -
+molino2_entrada       tarde  ter   8.91        10.66   16.43   150      2      3331      1239020     146      1920x1080   -
+molino2_palanca       tarde  ter   8.26        9.31    41.61   150      2      3296      1246634     135      1920x1080   -

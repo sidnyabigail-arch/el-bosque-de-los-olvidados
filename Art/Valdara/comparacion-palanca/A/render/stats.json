@@ -1,0 +1,26 @@
+{
+ "triangulos": 22300,
+ "mallas": 51,
+ "materiales": [
+  "Cuerda_Canamo",
+  "Farol_Cristal",
+  "Farol_Llama",
+  "Hierro_Forjado",
+  "Laton_Pomo",
+  "Madera_Miel",
+  "Madera_Tabla",
+  "Madera_Viga",
+  "Mortero_Oscuro",
+  "Piedra_Calida",
+  "Saco_Arpillera"
+ ],
+ "luces_propias": [
+  "Farol_Luz"
+ ],
+ "materiales_emisivos": [
+  "Farol_Cristal",
+  "Farol_Llama"
+ ],
+ "fuera_del_volumen": [],
+ "gato_importado": true
+}

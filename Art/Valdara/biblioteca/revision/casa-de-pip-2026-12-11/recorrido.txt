@@ -1,0 +1,32 @@
+0.6 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar las tres marcas jugadas antes de activar la mesa
+0.9 s · 0.0 m · (24.76, 0.02, -0.33) · OK · Partida de campaña en la mesa antes del corto
+1.9 s · 2.4 m · (27.18, 0.02, 0.09) · OK · Acción visible · Reunir las tres marcas
+2.1 s · 2.4 m · (27.19, 0.02, 0.09) · OK · La mesa inicia el corto del solar al reunir las tres marcas
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · Cumbrera · pantalla (0.34, 0.74, 8.49), (0.63, 0.76, 10.13)
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · Puerta cerrada · pantalla (0.53, 0.32, 8.80), (0.53, 0.47, 8.46), (0.60, 0.49, 8.83), (0.60, 0.34, 9.18), (0.53, 0.32, 8.80)
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · Marco de la ventana · pantalla (0.45, 0.38, 8.21), (0.45, 0.46, 8.04), (0.51, 0.47, 8.30), (0.51, 0.39, 8.47), (0.45, 0.38, 8.21)
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · Marco de la ventana · pantalla (0.63, 0.43, 9.14), (0.63, 0.50, 8.97), (0.67, 0.51, 9.24), (0.67, 0.44, 9.40), (0.63, 0.43, 9.14)
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · OK · El tejado, la ventana y la puerta entran completos en el plano del solar
+3.0 s · 2.4 m · (27.19, 0.02, 0.09) · OK · Mora · Aquí coinciden la cinta y la marca de mi mapa. ¡Mira el tejado!
+6.5 s · 2.4 m · (27.19, 0.02, 0.09) · OK · Brumo · Y esa es la ventana que arreglé. Aquí iba el cierre.
+10.3 s · 2.4 m · (27.19, 0.02, 0.09) · OK · Lira · Al juntar lo que recordamos, la casa se dibuja otra vez. Mira la puerta: todavía se ve la hierba a través.
+17.8 s · 2.4 m · (27.19, 0.02, 0.09) · OK · El corto devuelve la cámara y el mando junto al solar
+17.8 s · 2.4 m · (27.19, 0.02, 0.09) · OK · El solar dibuja una casa sin colisión
+19.4 s · 5.8 m · (28.68, 0.02, 1.68) · OK · Se llega a pie al umbral bajo la proyección
+24.8 s · 5.8 m · (28.67, 0.02, 1.68) · OK · Guardar y cargar · Después del corto y del paseo
+25.2 s · 5.8 m · (28.67, 0.02, 1.68) · OK · Al cargar, un solo apunte en el cuaderno, arraigos disponibles, corto terminado y elección de Lira pendiente
+25.2 s · 5.8 m · (28.67, 0.02, 1.68) · OK · Cargar las tres marcas jugadas antes de activar la mesa
+25.6 s · 5.8 m · (24.76, 0.02, -0.33) · OK · Partida de campaña en la mesa antes del corto
+26.5 s · 8.1 m · (27.16, 0.02, 0.09) · OK · Acción visible · Reunir las tres marcas
+26.7 s · 8.1 m · (27.17, 0.02, 0.09) · OK · La mesa inicia el corto del solar al reunir las tres marcas
+27.6 s · 8.1 m · (27.17, 0.02, 0.09) · Cumbrera · pantalla (0.34, 0.74, 8.49), (0.63, 0.76, 10.13)
+27.6 s · 8.1 m · (27.17, 0.02, 0.09) · Puerta cerrada · pantalla (0.53, 0.32, 8.80), (0.53, 0.47, 8.46), (0.60, 0.49, 8.83), (0.60, 0.34, 9.18), (0.53, 0.32, 8.80)
+27.6 s · 8.1 m · (27.17, 0.02, 0.09) · Marco de la ventana · pantalla (0.45, 0.38, 8.21), (0.45, 0.46, 8.04), (0.51, 0.47, 8.30), (0.51, 0.39, 8.47), (0.45, 0.38, 8.21)
+27.6 s · 8.1 m · (27.17, 0.02, 0.09) · Marco de la ventana · pantalla (0.63, 0.43, 9.14), (0.63, 0.50, 8.97), (0.67, 0.51, 9.24), (0.67, 0.44, 9.40), (0.63, 0.43, 9.14)
+27.6 s · 8.1 m · (27.17, 0.02, 0.09) · OK · El tejado, la ventana y la puerta entran completos en el plano del solar
+28.1 s · 8.1 m · (27.17, 0.02, 0.09) · OK · Cancelar omite el corto antes del segundo subtítulo
+28.1 s · 8.1 m · (27.17, 0.02, 0.09) · OK · El corto devuelve la cámara y el mando junto al solar
+28.1 s · 8.1 m · (27.17, 0.02, 0.09) · OK · El solar dibuja una casa sin colisión
+29.7 s · 11.6 m · (28.68, 0.02, 1.67) · OK · Se llega a pie al umbral bajo la proyección
+29.7 s · 11.6 m · (28.68, 0.02, 1.67) · OK · Guardar y cargar · Durante el paseo tras omitir
+30.1 s · 11.6 m · (28.68, 0.02, 1.67) · OK · Al cargar, un solo apunte en el cuaderno, arraigos disponibles, corto terminado y elección de Lira pendiente

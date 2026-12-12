@@ -1,0 +1,22 @@
+1.6 s · 0.0 m · (2.19, 0.02, -2.17) · OK · La copia histórica está en el pozo estable de Valdara
+2.4 s · 1.2 m · (2.31, 0.02, -0.97) · OK · Acción visible · Descender por la escalera del pozo
+3.2 s · 1.2 m · Subbosque · OK · Descenso con mando al Subbosque
+4.2 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · En el desembarco quedan pendientes la marca y el atajo
+4.8 s · 1.9 m · (-10.59, 0.02, -19.91) · OK · Acción visible · Fijar el regreso y consultar el mapa del mercado
+5.2 s · 1.9 m · (-10.59, 0.02, -19.91) · OK · Ubicación verificada con destinos posteriores ocultos · subbosque.fijar_regreso
+5.5 s · 1.9 m · (-10.59, 0.02, -19.91) · OK · Cancelar cierra el plano y devuelve el control
+5.5 s · 1.9 m · (-10.59, 0.02, -19.91) · OK · La placa fija el regreso
+5.5 s · 1.9 m · (-10.59, 0.02, -19.91) · Inicio a pie · Del desembarco al mercado
+7.6 s · 6.9 m · (-7.91, 0.02, -15.68) · OK · Del desembarco al mercado a pie · 5.0 m recorridos
+8.6 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Acción visible · Consultar el plano del mercado
+8.9 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Ubicación verificada con destinos posteriores ocultos · subbosque.tablero_orientacion
+9.1 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Cancelar cierra el plano y devuelve el control
+9.1 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · El gato llegó al tablero con stick y el atajo sigue cerrado
+9.3 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Guardado manual en la ranura aislada frente al tablero
+9.3 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · El sistema acepta el archivo recién guardado
+9.5 s · 8.6 m · Subbosque · OK · Cargar reconstruyó la escena del Subbosque
+10.0 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · La recarga conserva posición y progreso y monta un solo tablero
+10.1 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Acción visible · Consultar el plano del mercado
+10.4 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Ubicación verificada con destinos posteriores ocultos · subbosque.tablero_orientacion
+10.7 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Cancelar cierra el plano y devuelve el control
+10.7 s · 8.6 m · (-8.17, 0.02, -13.96) · OK · Recorrido del tablero completado tras guardar y cargar

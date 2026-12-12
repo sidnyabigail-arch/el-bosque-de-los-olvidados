@@ -1,0 +1,60 @@
+{
+    "label": "Prueba pueblo vivo Lira",
+    "consumed": [
+        "valdara.objetos_v21",
+        "bienvenida_valdara",
+        "valdara.corto_carrete",
+        "pueblo_vivo.lira.antes_visto",
+        "pueblo_vivo.lira.despues_visto",
+        "dialogo/Lira_Ambiente/charla_despues"
+    ],
+    "flags": [
+        "pip_carrete_caido",
+        "dialogo/Lira_Ambiente/saludo",
+        "pip_desplazado",
+        "pueblo_vivo.lira.ficha_aparte"
+    ],
+    "valueKeys": [
+        "recorrido/tiempo"
+    ],
+    "values": [
+        32.655418395996097
+    ],
+    "itemIds": [],
+    "itemCounts": [],
+    "evidenceIds": [
+        "carta_nara",
+        "foto_alma_nara"
+    ],
+    "evidenceWhere": [
+        "Traída de casa",
+        "Traída de casa"
+    ],
+    "unreadEvidence": [
+        "carta_nara",
+        "foto_alma_nara"
+    ],
+    "unreadPlaces": [
+        "Valdara",
+        "La campanilla"
+    ],
+    "objective": "¿Qué sabrá Lira de la marca del molino?\nLira está junto a su armario.",
+    "placeNames": [
+        "Valdara",
+        "La campanilla"
+    ],
+    "placeNotes": [
+        "La aldea del bosque. Aquí nadie parece recordar a Nara.",
+        "Alma: «Suena distinto cuando algo no está donde debe». La campanilla contrasta lo que está en su sitio y cambia su respuesta cuando algo no encaja."
+    ],
+    "position": {
+        "x": -40.70289993286133,
+        "y": -23.98499870300293,
+        "z": 40.421783447265628
+    },
+    "yaw": 339.9999694824219,
+    "zonaDeVuelta": "",
+    "layout": "valdara-v7-capitulo1",
+    "scene": "Valdara",
+    "hearts": 3
+}

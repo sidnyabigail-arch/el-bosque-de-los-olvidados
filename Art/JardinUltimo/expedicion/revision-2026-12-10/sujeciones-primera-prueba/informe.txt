@@ -1,0 +1,42 @@
+Las sujeciones y el testimonio de Cambio OK
+OK    Están la Guardiana y los tres nudos
+OK    Las astas no inician combate antes de acceder al altar
+OK    La salida está a salvo y el santuario espera el consentimiento
+OK    Camino desde la fachada a la escalinata a pie · 25.9 m recorridos
+OK    Acción visible · Acercar la campanilla a las astas
+OK    La Guardiana espera a que el gato se acerque en ISO estable
+OK    Durante el combate cada nudo deja de ofrecer la antigua investigación
+OK    El primer nudo permite practicar en reposo
+OK    El golpe despeja la raíz sin liberar el relieve · Nudo de la estela gotas
+OK    El relieve responde al pulso en la ventana de descanso · Nudo de la estela gotas
+OK    El primer surco permite aprender la esquiva sin hojas de la última raíz
+OK    El mando permite esquivar la primera carga y conservar los corazones
+OK    Retirada por la escalinata a pie · 5.2 m recorridos
+OK    La retirada conserva la primera sujeción
+OK    Al retirarse vuelven las relecturas y las tres estelas siguen investigadas
+OK    Guardar y cargar · Una sujeción libre al pie de la terraza
+OK    Cargar vuelve a la terraza segura con el nudo libre
+OK    Volver a la terraza a pie · 2.2 m recorridos
+OK    Acción visible · Acercar la campanilla a las astas
+OK    El golpe despeja la raíz sin liberar el relieve · Nudo de la estela corola
+OK    El relieve responde al pulso en la ventana de descanso · Nudo de la estela corola
+OK    La última estela señala dos hojas y deja libre el sector opuesto
+OK    Los sectores se apagan durante el descanso
+OK    La segunda embestida cambia de lado sin perder la referencia de la estela
+OK    El golpe despeja la raíz sin liberar el relieve · Nudo de la estela sol
+OK    El relieve responde al pulso en la ventana de descanso · Nudo de la estela sol
+OK    Se sueltan las tres raíces. La Guardiana vive y todavía puede dar su consentimiento
+OK    Acción visible · Escuchar a la Guardiana
+OK    Se escucha la petición de la Guardiana
+OK    La petición abre la conversación de la Guardiana con su propio plano
+OK    Al cerrar el diálogo vuelve el mando en la terraza
+OK    Desde la terraza hasta los cristales a pie · 24.0 m recorridos
+OK    Acción visible · Leer la inscripción del santuario
+OK    Un pulso interrumpido deja el sello pendiente
+OK    El sostén completo abre el santuario de Cambio
+OK    El testimonio inicia el corto de la última vuelta
+OK    Omitir con el mando cierra la proyección en el estado final
+OK    La fuente termina su última vuelta y apaga su grabación
+OK    Guardar y cargar · El testimonio de Cambio
+OK    Con Cambio ya en el cuaderno la antigua pista de Lira cede el turno a la expedición
+OK    La carga conserva el jardín liberado y una sola prueba de Cambio

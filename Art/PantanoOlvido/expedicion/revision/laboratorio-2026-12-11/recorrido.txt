@@ -1,0 +1,52 @@
+0.5 s · 0.0 m · (-6.07, 0.02, -16.08) · OK · Muestra del Pantano sin campaña cargada
+0.6 s · 0.0 m · (7.56, 1.40, 10.56) · OK · Guardar y cargar · En la escalera, con los tres conductos rotos antes de la descarga
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · OK · La aguja y la puerta se pueden elegir por orientación en la escalera
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · OK · Romper los conductos no abre la sala ni entrega la bobina
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Sonda · pies=(7.560, 1.398, 10.560) mira=(0.515, 0.000, 0.857) puerta=(7.900, 2.344, 11.160) fachada=(7.990, 0.984, 11.304) hacia fuera=(-0.530, 0.000, -0.848) distancia=0.689 altura=0.946 foco=pantano.laboratorio.entrada cámara=Iso mando=True
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Rayo · salida=0.00 resto=-1.000 colision=libre punto=(7.900, 2.344, 11.160)
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Rayo · salida=0.10 resto=-1.000 colision=libre punto=(7.847, 2.344, 11.075)
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Rayo · salida=0.20 resto=-1.000 colision=libre punto=(7.794, 2.344, 10.990)
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Rayo · salida=0.30 resto=-1.000 colision=libre punto=(7.741, 2.344, 10.905)
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Rayo · salida=0.40 resto=-1.000 colision=libre punto=(7.688, 2.344, 10.820)
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · OK · El picaporte indica la presión en la escalera
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · OK · El botón no permite pasar a través de la puerta cerrada
+0.7 s · 0.0 m · (7.56, 1.40, 10.56) · Inicio a pie · Del laboratorio a las máscaras por la pasarela
+10.2 s · 18.5 m · (-2.87, 0.02, 17.43) · OK · Del laboratorio a las máscaras por la pasarela a pie · 18.5 m recorridos
+10.9 s · 20.2 m · (-2.97, 0.65, 19.27) · OK · Acción visible · Bajar la palanca de descarga
+11.1 s · 20.2 m · (-2.97, 0.65, 19.27) · OK · El mando baja la palanca y desbloquea solo el umbral
+11.1 s · 20.2 m · (-2.97, 0.65, 19.27) · OK · La descarga se guarda y el objetivo señala la puerta desbloqueada
+11.1 s · 20.2 m · (-2.97, 0.65, 19.27) · Inicio a pie · Del Coro al lector por el meandro
+20.7 s · 38.9 m · (6.68, 0.80, 9.14) · OK · Del Coro al lector por el meandro a pie · 18.7 m recorridos
+21.3 s · 40.1 m · (7.40, 1.25, 10.27) · OK · Desde fuera solo se puede entrar, sin alcanzar la bobina
+21.3 s · 40.1 m · (7.40, 1.25, 10.27) · OK · Acción visible · Entrar en el laboratorio
+22.5 s · 40.1 m · (81.43, 8.02, -0.68) · OK · El picaporte conduce a la sala TER y devuelve el mando
+22.5 s · 40.1 m · (81.43, 8.02, -0.68) · OK · Hay que recorrer la sala hasta el banco de la bobina
+22.5 s · 40.1 m · (81.43, 8.02, -0.68) · OK · En la sala, el objetivo señala el banco de instrumentos
+22.6 s · 40.2 m · (81.46, 8.02, -0.67) · OK · Acción visible · Salir a la pasarela del laboratorio
+23.9 s · 40.2 m · (7.73, 1.55, 10.88) · OK · El gato vuelve a la escalera por delante de la madera y del aro
+23.9 s · 40.2 m · (7.73, 1.55, 10.88) · OK · La salida devuelve el mando en ISO sobre la escalera
+23.9 s · 40.2 m · (7.73, 1.55, 10.88) · OK · Es posible salir sin recoger la bobina
+23.9 s · 40.2 m · (7.73, 1.55, 10.88) · OK · Guardar y cargar · En el umbral exterior con la puerta abierta
+23.9 s · 40.2 m · (7.73, 1.55, 10.88) · OK · Cargar fuera conserva el paso abierto sin adelantar la recogida
+24.3 s · 40.3 m · (7.46, 1.47, 10.81) · OK · Acción visible · Entrar en el laboratorio
+25.5 s · 40.3 m · (81.43, 8.02, -0.68) · OK · El picaporte conduce a la sala TER y devuelve el mando
+26.6 s · 43.2 m · (78.73, 8.02, 0.51) · OK · Acción visible · Examinar el manómetro
+27.2 s · 43.2 m · (78.38, 8.02, 0.66) · OK · El manómetro tiene una lectura INS independiente
+29.1 s · 43.2 m · (78.38, 8.02, 0.66) · OK · Cerrar la lectura devuelve TER sin acreditar la firma de Lira
+29.4 s · 43.4 m · (78.38, 8.02, 0.42) · OK · El stick mueve al gato dentro de la sala · Cerrar el manómetro
+29.4 s · 43.4 m · (78.38, 8.02, 0.42) · OK · Guardar y cargar · En la sala tras leer el manómetro
+30.1 s · 43.4 m · (78.38, 8.02, 0.42) · OK · La carga devuelve al mismo punto en TER con control · En la sala tras leer el manómetro
+30.1 s · 43.4 m · (78.38, 8.02, 0.42) · OK · La carga interior mantiene posición, cámara, lectura y bobina pendiente
+30.4 s · 43.6 m · (78.61, 8.02, 0.42) · OK · El stick mueve al gato dentro de la sala · Cargar tras leer el manómetro
+31.1 s · 44.7 m · (79.59, 8.02, 1.05) · OK · Acción visible · Extraer la bobina maestra
+31.2 s · 44.7 m · (79.60, 8.02, 1.06) · OK · El mando extrae una sola bobina dentro, sin resolver el cotejo
+31.2 s · 44.7 m · (79.60, 8.02, 1.06) · OK · La recogida se guarda y el objetivo señala la salida
+31.2 s · 44.7 m · (79.60, 8.02, 1.06) · OK · Guardar y cargar · Bobina extraída dentro del laboratorio
+31.9 s · 44.7 m · (79.60, 8.02, 1.06) · OK · La carga devuelve al mismo punto en TER con control · Bobina extraída dentro del laboratorio
+31.9 s · 44.7 m · (79.60, 8.02, 1.06) · OK · Cargar en TER deja vacío el soporte y permite salir
+32.9 s · 46.9 m · (81.67, 8.02, -0.01) · OK · Acción visible · Salir a la pasarela del laboratorio
+34.2 s · 46.9 m · (7.73, 1.55, 10.88) · OK · El gato vuelve a la escalera por delante de la madera y del aro
+34.2 s · 46.9 m · (7.73, 1.55, 10.88) · OK · La salida devuelve el mando en ISO sobre la escalera
+34.2 s · 46.9 m · (7.73, 1.55, 10.88) · Inicio a pie · Bajar al rellano del lector
+35.3 s · 48.9 m · (6.52, 0.80, 9.03) · OK · Bajar al rellano del lector a pie · 2.0 m recorridos
+35.3 s · 48.9 m · (6.52, 0.80, 9.03) · OK · El regreso a la pasarela conserva la bobina y la descarga

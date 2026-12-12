@@ -1,0 +1,43 @@
+0.6 s · 0.0 m · (-15.41, 0.02, 19.13) · OK · Guardado anterior a la salida; Mora ya reconoció la grabación
+0.6 s · 0.0 m · (-15.41, 0.02, 19.13) · OK · Se ofrece valdara.pantano.mora
+0.6 s · 0.0 m · (-15.41, 0.02, 19.13) · OK · El dibujo y la ficha están sobre la mesa
+0.7 s · 0.0 m · (7.88, 0.02, 0.27) · OK · Acción visible · Examinar el dibujo y la ficha de Eira
+1.1 s · 0.0 m · (7.88, 0.02, 0.27) · OK · El botón abre la ficha sobre la mesa del fonógrafo
+1.6 s · 0.0 m · (7.88, 0.02, 0.27) · OK · B devuelve el control sin consumir pruebas ni resolver el ancla
+1.6 s · 0.0 m · (7.88, 0.02, 0.27) · OK · Puerta disponible valdara.pantano.mapa
+2.0 s · 0.0 m · PantanoOlvido · OK · Escena de llegada PantanoOlvido
+2.3 s · 0.0 m · (-6.07, 0.02, -16.08) · OK · El refugio y la decisión esperan al ancla y los testimonios
+6.8 s · 9.9 m · (-3.45, 0.02, -7.47) · OK · Acción visible · Activar el ancla de retorno
+9.1 s · 13.2 m · (-4.33, 0.02, -4.13) · OK · Acción visible · Escuchar a la mujer de la estación
+9.2 s · 13.2 m · (-4.33, 0.02, -4.13) · OK · Junco explicó dónde vive Eira
+10.3 s · 14.4 m · (-1.93, 0.02, 17.07) · OK · Acción visible · Leer el libro de guardias y la ficha de la venda
+10.5 s · 14.4 m · (-1.95, 0.02, 17.07) · OK · La ficha del libro quedó registrada
+10.5 s · 14.4 m · (-1.95, 0.02, 17.07) · OK · Guardar y cargar · Registro de la sanadora leído
+10.6 s · 14.4 m · (-1.95, 0.02, 17.07) · OK · La carga conserva la ficha y las dos personas
+11.2 s · 15.5 m · (-3.03, 0.06, 17.50) · OK · Acción visible · Contrastar la ficha y abrir el refugio
+11.3 s · 15.5 m · (-3.04, 0.07, 17.51) · OK · El rescate no decide por Junco
+11.8 s · 16.3 m · (-2.25, 0.02, 17.21) · OK · Acción visible · Llamar al ancla para volver a la estación
+12.7 s · 16.3 m · (-4.12, 0.02, -4.07) · OK · Acción visible · Entregar la declaración de Eira
+12.8 s · 16.3 m · (-4.86, 0.02, -2.73) · OK · Acción visible · Dejar a Junco provisiones para quedarse en la estación
+12.9 s · 16.3 m · (-5.20, 0.02, -2.48) · OK · Guardar y cargar · Retorno de las dos hermanas
+13.6 s · 16.3 m · (-5.19, 0.02, -2.48) · OK · Una decisión persistente, sin fuente alternativa para la otra rama
+13.6 s · 16.3 m · (-5.19, 0.02, -2.48) · OK · Puerta disponible pantano.regreso
+14.2 s · 16.3 m · Valdara · OK · Escena de llegada Valdara
+14.4 s · 16.3 m · (18.16, 0.02, 23.84) · OK · Eira y Mora esperan junto al pozo
+14.5 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Acción visible · Sentarse con Eira y Mora junto al pozo
+14.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · La acción del pozo inicia el plano de las hermanas
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Presencia en plano · Mora con el mapa
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Encuadre de Mora con el mapa · cabeza/centro (0.45, 0.57, 3.00), apoyo (0.45, 0.34, 3.15)
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Presencia en plano · Eira
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Encuadre de Eira · cabeza/centro (0.33, 0.50, 2.39), apoyo (0.33, 0.20, 2.52)
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Presencia en plano · Mapa desplegado en el brocal
+15.6 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Encuadre de Mapa desplegado en el brocal · cabeza/centro (0.49, 0.34, 2.60), apoyo (0.49, 0.34, 2.60)
+16.1 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Omitir entrega la ruta dibujada por Eira
+16.1 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Guardar y cargar · El mapa de Eira y Mora junto al pozo
+16.4 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · La carga conserva el canal y la reunión terminada
+16.4 s · 16.3 m · (-2.85, 0.02, -3.50) · OK · Puerta disponible valdara.pantano.mapa
+16.8 s · 16.3 m · PantanoOlvido · OK · Escena de llegada PantanoOlvido
+17.1 s · 16.3 m · (-3.99, 0.02, -14.81) · OK · Acción visible · Seguir la ruta cartografiada a la estación
+17.2 s · 16.3 m · (-3.65, 0.02, -7.03) · OK · La corriente deja al gato en las tablas de la estación
+17.2 s · 16.3 m · (-3.27, 0.02, -7.39) · OK · Acción visible · Volver al embarcadero por el canal
+17.3 s · 16.3 m · (-5.99, 0.02, -16.01) · OK · La ruta inversa devuelve al embarcadero con la decisión de Junco intacta

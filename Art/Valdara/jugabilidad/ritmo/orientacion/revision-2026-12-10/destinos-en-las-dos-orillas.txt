@@ -1,0 +1,31 @@
+escena=Valdara
+OK | depósito · camino este entre la plaza y D | (24.8,36) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | depósito · camino este sobre z=37 | (24.7,37) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | depósito · todavía en la orilla del depósito | (24.6,41) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | depósito · giro final hacia el tablero D | (23.6,44.2) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | depósito · cabecera este, antes de cruzar D | (22.4,45.6) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | depósito · cabecera oeste, D ya cruzado | (14,45.6) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | depósito · camino del patio tras D | (6,52.4) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | depósito · boca lejana del puente B al perder el camino | (-33.2,30.7) | Puente de la biblioteca (B) | ¿Qué une el molino del norte con la casa de Pip? — Vuelve por el puente del árbol hasta la orilla de la plaza.
+OK | depósito · boca sur de C | (-18,37.5) | Llegada a la plaza | ¿Qué une el molino del norte con la casa de Pip? — Vuelve a la plaza. Por su camino este llegarás al puente de piedra junto al depósito.
+OK | depósito · orilla del molino al salir de C | (-18,44.7) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | atajo · camino este entre la plaza y D | (24.8,36) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | atajo · camino este sobre z=37 | (24.7,37) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | atajo · todavía en la orilla del depósito | (24.6,41) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | atajo · giro final hacia el tablero D | (23.6,44.2) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | atajo · cabecera este, antes de cruzar D | (22.4,45.6) | Puente de piedra (D) | ¿Qué une el molino del norte con la casa de Pip? — Cruza el puente de piedra junto a la cascada. Sigue el canal hasta la puerta del molino.
+OK | atajo · cabecera oeste, D ya cruzado | (14,45.6) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | atajo · camino del patio tras D | (6,52.4) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | atajo · boca lejana del puente B al perder el camino | (-33.2,30.7) | Puente de la biblioteca (B) | ¿Qué une el molino del norte con la casa de Pip? — Vuelve por el puente del árbol hasta la orilla de la plaza.
+OK | atajo · boca sur de C | (-18,37.5) | valdara.ficha_pasarela | ¿Qué une el molino del norte con la casa de Pip? — Sigue la rueda en la bifurcación. Su pasarela cruza el río hacia el molino.
+OK | atajo · orilla del molino al salir de C | (-18,44.7) | valdara.molino.puerta | ¿Qué une el molino del norte con la casa de Pip? — Sigue las placas hasta el patio del molino. La raíz pasa bajo su puerta.
+OK | depósito con raíces · salida del patio de Mora | (-18.5,50.5) | Farol del camino norte del molino | ¿Qué sabrá Lira de la marca del molino? — Rodea el molino por el farol del camino norte.
+OK | depósito con raíces · regreso por el ramal de la biblioteca | (-22.6,26.4) | Puente de la biblioteca (B) | ¿Qué sabrá Lira de la marca del molino? — Sigue el libro tallado y cruza el puente del árbol.
+OK | depósito con raíces · ya cruzado B hacia la biblioteca | (-37,31.4) | Pie de la escalera del árbol | ¿Qué sabrá Lira de la marca del molino? — Rodea la barandilla y sube por la escalera del árbol.
+OK | depósito con cuerda usada · salida del patio de Mora | (-18.5,50.5) | Pasarela (variantes) | ¿Qué sabrá Lira de la marca del molino? — Vuelve a la plaza por la pasarela de la rueda.
+OK | depósito con cuerda usada · regreso por el ramal de la biblioteca | (-22.6,26.4) | Puente de la biblioteca (B) | ¿Qué sabrá Lira de la marca del molino? — Sigue el libro tallado y cruza el puente del árbol.
+OK | depósito con cuerda usada · ya cruzado B hacia la biblioteca | (-37,31.4) | Pie de la escalera del árbol | ¿Qué sabrá Lira de la marca del molino? — Rodea la barandilla y sube por la escalera del árbol.
+OK | atajo con placa · salida del patio de Mora | (-18.5,50.5) | Pasarela (variantes) | ¿Qué sabrá Lira de la marca del molino? — Vuelve a la plaza por la pasarela de la rueda.
+OK | atajo con placa · regreso por el ramal de la biblioteca | (-22.6,26.4) | Puente de la biblioteca (B) | ¿Qué sabrá Lira de la marca del molino? — Sigue el libro tallado y cruza el puente del árbol.
+OK | atajo con placa · ya cruzado B hacia la biblioteca | (-37,31.4) | Pie de la escalera del árbol | ¿Qué sabrá Lira de la marca del molino? — Rodea la barandilla y sube por la escalera del árbol.
+TERMINADO OK | 29 comprobaciones, 0 fallos

@@ -1,0 +1,50 @@
+Aldea Sumergida · reloj OK
+OK    Bajar la terraza a pie · 3.4 m recorridos
+OK    Senda seca hasta el manantial a pie · 25.6 m recorridos
+OK    Las pasarelas del recinto a pie · 34.4 m recorridos
+OK    Subir a casa del relojero a pie · 10.2 m recorridos
+OK    Acción visible · Entrar por la terraza del relojero
+OK    La entrada frontal conduce al taller TER
+OK    Acción visible · Volver a la pasarela lateral
+OK    El costado desemboca en la pasarela exterior
+OK    Acción visible · Abrir la puerta lateral del relojero
+OK    Ambos accesos quedan abiertos desde sus propias plataformas
+OK    La familia dejó abiertos ambos accesos
+OK    Acción visible · Reconocer el equipaje de la familia
+OK    Vestigio reconocido desde la planta baja · el equipaje de la familia
+OK    Acción visible · Reconocer la orden tras la reja
+OK    Vestigio reconocido desde la planta baja · la orden tras la reja
+OK    La escalera a pie lleva al nivel de lectura
+OK    Acción visible · Reconocer el pliego rasgado
+OK    El sello roto se reconoce desde el rellano
+OK    Antes de leer tres fechas el cotejo explica qué falta
+OK    Acción visible · Orientar la aguja · Víspera · una muesca
+OK    La aguja encaja en Primer día · dos muescas
+OK    Guardar y cargar · Segundo registro seleccionado sin leer
+OK    Tras cargar, el selector conserva la fecha sin marcarla como leída
+OK    Acción visible · Orientar la aguja · Primer día · dos muescas
+OK    La aguja encaja en Víspera · una muesca
+OK    El selector presenta Víspera · una muesca
+OK    Pliego sin fundido en TER · Víspera · una muesca
+OK    Acción visible · Examinar víspera · una muesca
+OK    INS desde la posición física · sumergida.fecha_0
+OK    Registro archivado · sumergida.fecha_0
+OK    Acción visible · Orientar la aguja · Víspera · una muesca
+OK    La aguja encaja en Primer día · dos muescas
+OK    El selector presenta Primer día · dos muescas
+OK    Pliego sin fundido en TER · Primer día · dos muescas
+OK    Acción visible · Examinar primer día · dos muescas
+OK    INS desde la posición física · sumergida.fecha_1
+OK    Registro archivado · sumergida.fecha_1
+OK    Acción visible · Orientar la aguja · Primer día · dos muescas
+OK    La aguja encaja en Segundo día · tres muescas
+OK    El selector presenta Segundo día · tres muescas
+OK    Pliego sin fundido en TER · Segundo día · tres muescas
+OK    Acción visible · Examinar segundo día · tres muescas
+OK    INS desde la posición física · sumergida.fecha_2
+OK    Registro archivado · sumergida.fecha_2
+OK    Acción visible · Reproducir y cotejar las tres fechas
+OK    Se escucha el testimonio del relojero antes de guardar
+OK    Autoguardado y carga · Las tres fechas del relojero
+OK    Control recuperado al cargar · Las tres fechas del relojero
+OK    Prueba única de retención al cargar

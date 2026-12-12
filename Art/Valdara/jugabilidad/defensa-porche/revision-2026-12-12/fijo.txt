@@ -1,0 +1,8 @@
+Guardado de combate pendiente.
+/tmp/legibilidad-corteza-1212/toma-LIYjSG0x/guardado.json
+Preparación única · gato=(31.79, 0.02, -1.29) · atacante=(30.31, 0.08, -1.30) · guardia=(30.99, 0.08, -1.30)
+Atasco observado · 0.45 s · gato=(31.79, 0.02, -1.29) · atacante=(30.31, 0.08, -1.30) · guardia=(30.99, 0.08, -1.30)
+HUD · aviso visible 1 · frame=90
+Sale del atasco · 1.79 s · distancia=1.286 · gato=(31.79, 0.02, -1.29) · atacante=(30.64, 0.08, -1.87)
+HUD · retirado 1 · frame=115
+FIN · misma atacante sale del atasco con gato quieto y retira su banderín

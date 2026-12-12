@@ -1,0 +1,6 @@
+Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
+Prueba de mirador de C08 desde /home/usuario/Projects-SSD/Game/Art/CumbresEco/expedicion/revision-2026-12-10/torre-varillas-235435/ascenso/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/CumbresEco/expedicion/revision-2026-12-10/mirador-campana-235841/mirador
+Recorrido de C08 completado · mirador.
+Partidas restauradas y verificadas por SHA-256.
+Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
+Resultado del turno: 0

@@ -1,0 +1,121 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Partida de entrada cargada con SaveSystem
+0.9 s · 0.0 m · (2.19, 0.02, -2.17) · OK · La firma y la foto exterior proceden de la partida de entrada
+0.9 s · 0.0 m · (2.19, 0.02, -2.17) · OK · El guardado de la defensa permite bajar por el pozo antes del rescate
+1.6 s · 1.1 m · (2.31, 0.02, -0.96) · OK · Acción visible · Descender por la escalera del pozo
+2.2 s · 1.1 m · Subbosque · OK · El pozo conduce al Subbosque
+2.5 s · 1.1 m · (-10.74, 0.02, -20.73) · OK · Partida activa que llegó al Subbosque
+2.5 s · 1.1 m · (-10.74, 0.02, -20.73) · OK · Puede regresar sin abrir el atajo ni el refugio
+3.0 s · 1.9 m · (-10.58, 0.02, -19.89) · OK · Acción visible · Fijar el regreso y consultar el mapa del mercado
+3.4 s · 1.9 m · (-10.58, 0.02, -19.89) · OK · Fijar el regreso abre el plano del mercado
+3.4 s · 1.9 m · (-10.58, 0.02, -19.89) · OK · Cerrar el plano devuelve el control al gato
+5.0 s · 6.4 m · (-8.06, 0.02, -16.06) · OK · Acción visible · Abrir el paso marcado hacia la calle media
+5.3 s · 6.4 m · (-8.05, 0.02, -16.05) · OK · Acción visible · Cruzar el umbral hasta la calle media
+5.7 s · 6.4 m · (0.13, 1.42, 1.80) · OK · Un cruce no registra la vuelta
+6.2 s · 6.6 m · (-0.18, 1.42, 1.61) · OK · Acción visible · Volver por el umbral de la luz del mercado
+6.6 s · 6.6 m · (-7.86, 0.02, -15.62) · OK · El atajo conduce en ambos sentidos
+6.6 s · 6.6 m · (-7.86, 0.02, -15.62) · OK · Acción visible · Cruzar el umbral hasta la calle media
+7.1 s · 6.6 m · (0.13, 1.42, 1.80) · OK · La puerta física está cerrada al llegar
+10.3 s · 13.8 m · (3.02, 1.42, 9.02) · OK · Las hojas cerradas detienen al gato frente a las tablas · profundidad respecto a la puerta -0.27 m
+10.6 s · 14.4 m · (3.03, 1.42, 8.38) · OK · Acción visible · Comparar las fibras del cerrojo con la cinta
+11.7 s · 15.9 m · (1.35, 1.42, 8.62) · OK · Acción visible · Girar la derivación hacia la puerta
+12.2 s · 15.9 m · (1.49, 1.42, 8.59) · OK · Acción visible · Sostener el cerrojo mientras Elio empuja
+14.2 s · 15.9 m · (1.58, 1.42, 8.58) · OK · Pip y Elio aparecen físicamente en el refugio
+16.0 s · 17.3 m · (3.10, 1.42, 9.77) · OK · Atravesar las hojas abiertas y pisar el zaguán · profundidad respecto a la puerta 0.47 m
+16.7 s · 18.6 m · (3.03, 1.42, 8.40) · OK · Acción visible · Escuchar a quien ordena las entregas detrás del vano
+17.4 s · 18.6 m · (3.03, 1.42, 8.40) · Voz del cuarto contiguo · Elio, ya anoté el agua de hoy. Os dejo una jarra para el camino.
+17.5 s · 18.6 m · (3.03, 1.42, 8.40) · OK · El subtítulo distingue una voz viva y reciente del cuarto contiguo
+18.3 s · 20.3 m · (1.24, 1.42, 8.17) · OK · Acción visible · Examinar las entregas del refugio
+20.6 s · 20.3 m · (1.23, 1.42, 8.17) · OK · Las entregas se leen y cierran con mando
+21.1 s · 20.9 m · (2.14, 1.42, 8.40) · OK · Acción visible · Escuchar lo que recuerdan Pip y Elio
+21.8 s · 20.9 m · (2.15, 1.42, 8.40) · Pip · Pensé que si tú también te olvidabas, ya no habría nadie buscándonos.
+21.9 s · 20.9 m · (2.15, 1.42, 8.40) · Tú · Guardamos tu cinta. Y después aprendimos a guardar más que eso.
+22.1 s · 20.9 m · (2.15, 1.42, 8.40) · Elio · Quienes llegaron antes dejaban agua y escribían las entregas. Pip y yo hemos seguido anotándolas.
+22.2 s · 20.9 m · (2.15, 1.42, 8.40) · OK · Pip cuenta su vivencia
+22.8 s · 21.5 m · (2.36, 1.42, 8.07) · OK · Acción visible · Poner la cinta de Pip en el soporte de salida
+25.5 s · 25.0 m · (1.66, 1.42, 4.62) · OK · Pip y Elio alcanzaron con el jugador el apoyo 1
+26.8 s · 27.2 m · (0.63, 1.42, 2.53) · OK · Pip y Elio alcanzaron con el jugador el apoyo 2
+27.1 s · 27.5 m · (0.46, 1.42, 2.08) · OK · Pip y Elio alcanzaron con el jugador el apoyo 3
+28.0 s · 28.2 m · (0.34, 1.42, 2.08) · OK · Acción visible · Pedir a la familia que espere
+28.4 s · 28.2 m · (0.35, 1.42, 2.08) · OK · Al esperar, el cuaderno indica · Pip y Elio te esperan donde os detuvisteis. Habla con Elio para seguir.
+28.4 s · 28.2 m · (0.35, 1.42, 2.08) · OK · Acción visible · Continuar con Pip y Elio
+29.1 s · 28.5 m · (0.14, 1.42, 2.39) · OK · Acción visible · Volver por el umbral de la luz del mercado
+29.5 s · 28.5 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio alcanzaron con el jugador el apoyo 4
+30.2 s · 29.0 m · (-8.36, 0.02, -16.03) · OK · Pip y Elio alcanzaron con el jugador el apoyo 5
+30.9 s · 30.3 m · (-9.58, 0.02, -17.13) · OK · Pip y Elio alcanzaron con el jugador el apoyo 6
+32.1 s · 31.9 m · (-10.30, 0.02, -18.70) · OK · Pip y Elio alcanzaron con el jugador el apoyo 7
+32.1 s · 31.9 m · (-10.30, 0.02, -18.70) · OK · Junto al pozo, el cuaderno indica · Junto al pozo, puedes devolverle la cinta a Pip o anudarla con él en el poste.
+32.2 s · 31.9 m · (-10.30, 0.02, -18.70) · OK · Partida guardada · C11.02 · elección de la cinta junto al pozo
+32.8 s · 32.2 m · (-10.40, 0.02, -18.74) · OK · Acción visible · Anudar la cinta aquí con Pip
+33.2 s · 32.2 m · (-10.40, 0.02, -18.74) · OK · La familia sale hacia Valdara con la cinta anudada al poste
+33.3 s · 32.2 m · (-10.40, 0.02, -18.74) · OK · Partida guardada · C11.02 · cinta anudada en el poste del pozo
+33.3 s · 32.2 m · (-10.40, 0.02, -18.74) · OK · Se carga el guardado del poste
+33.6 s · 32.2 m · (-10.40, 0.02, -18.74) · OK · La recarga conserva al gato en el poste y la cinta anudada
+34.9 s · 35.5 m · (-8.24, 0.02, -16.15) · OK · Acción visible · Cruzar el umbral hasta la calle media
+35.3 s · 35.5 m · (0.13, 1.42, 1.80) · Inicio a pie · Puente de los estandartes
+40.5 s · 48.5 m · (-9.78, 1.42, 7.14) · OK · Puente de los estandartes a pie · 13.0 m recorridos
+42.2 s · 52.7 m · (-13.02, 1.42, 4.99) · OK · Desde el poste, el gato llega a la puerta de la fotografía en la calle oeste
+42.2 s · 52.7 m · (-13.02, 1.42, 5.00) · OK · Partida guardada · C11.03 · puerta de la fotografía desde el poste
+42.2 s · 52.7 m · (-13.02, 1.42, 5.00) · OK · C11.03 pendiente en la calle oeste
+42.2 s · 52.7 m · (-13.02, 1.42, 5.00) · OK · Salida desde la calle en ISO
+44.5 s · 55.9 m · (-14.86, 1.47, 7.65) · OK · Entrada a pie por la puerta lateral hasta el banco en TER
+44.5 s · 55.9 m · (-14.86, 1.47, 7.66) · OK · Acción visible · Examinar la emulsión
+44.9 s · 55.9 m · (-14.86, 1.47, 7.66) · OK · INS · subbosque.foto_emulsion
+47.1 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · El stick mueve al gato dentro de la sala · Cerrar INS · subbosque.foto_emulsion
+47.1 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · Lectura cerrada con mando · subbosque.foto_emulsion
+47.1 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · El acople queda libre tras observar la emulsión
+47.1 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · Guardar y cargar · Emulsión observada con la raíz conectada
+47.9 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · La carga devuelve al mismo punto en TER con control · Emulsión observada con la raíz conectada
+47.9 s · 56.1 m · (-15.00, 1.47, 7.47) · OK · La carga conserva la emulsión y deja pendiente el corte
+48.2 s · 56.4 m · (-15.13, 1.47, 7.28) · OK · El stick mueve al gato dentro de la sala · Cargar antes del corte
+48.4 s · 56.5 m · (-14.90, 1.47, 7.39) · OK · Acción visible · Separar de la raíz la alimentación de esta copia
+48.5 s · 56.5 m · (-14.90, 1.47, 7.40) · OK · La raíz se corta antes de fechar las capas
+49.4 s · 56.5 m · (-14.90, 1.47, 7.40) · OK · Acción visible · Examinar la copia y la fotografía exterior
+49.8 s · 56.5 m · (-14.90, 1.47, 7.40) · OK · INS · subbosque.foto_contrastada
+52.0 s · 56.8 m · (-15.04, 1.47, 7.20) · OK · El stick mueve al gato dentro de la sala · Cerrar INS · subbosque.foto_contrastada
+52.0 s · 56.8 m · (-15.04, 1.47, 7.20) · OK · Lectura cerrada con mando · subbosque.foto_contrastada
+52.0 s · 56.8 m · (-15.04, 1.47, 7.20) · OK · Cotejo registrado de vuelta en TER
+54.1 s · 59.4 m · (-13.12, 1.42, 5.22) · OK · Regreso a pie a la calle en ISO con la prueba
+54.1 s · 59.4 m · (-13.12, 1.42, 5.22) · OK · El cotejo abre el recorrido hacia las placas
+54.1 s · 59.4 m · (-13.12, 1.42, 5.22) · Inicio a pie · Calle oeste al archivo de las órdenes
+57.7 s · 67.4 m · (-7.03, 2.60, 10.13) · OK · Calle oeste al archivo de las órdenes a pie · 7.9 m recorridos
+57.7 s · 67.4 m · (-7.03, 2.60, 10.13) · OK · Inscripción disponible · subbosque.archivo_evacuacion
+58.1 s · 68.3 m · (-7.83, 2.29, 9.50) · OK · Acción visible · Examinar el relieve y su inscripción
+58.6 s · 68.3 m · (-7.96, 2.23, 9.43) · OK · Inspección de campo · subbosque.archivo_evacuacion
+60.4 s · 68.3 m · (-7.96, 2.23, 9.43) · OK · Inscripción leída con el mando · subbosque.archivo_evacuacion
+60.4 s · 68.3 m · (-7.96, 2.23, 9.43) · OK · Inscripción disponible · subbosque.archivo_reparacion
+60.8 s · 68.8 m · (-7.42, 2.44, 9.67) · OK · Acción visible · Examinar el relieve y su inscripción
+61.3 s · 68.8 m · (-7.41, 2.44, 9.67) · OK · Inspección de campo · subbosque.archivo_reparacion
+63.1 s · 68.8 m · (-7.41, 2.44, 9.67) · OK · Inscripción leída con el mando · subbosque.archivo_reparacion
+63.1 s · 68.8 m · (-7.41, 2.44, 9.67) · OK · Inscripción disponible · subbosque.archivo_despedida
+63.8 s · 69.9 m · (-6.29, 2.72, 10.01) · OK · Acción visible · Examinar el relieve y su inscripción
+64.2 s · 69.9 m · (-6.28, 2.72, 10.01) · OK · Inspección de campo · subbosque.archivo_despedida
+66.1 s · 69.9 m · (-6.28, 2.72, 10.01) · OK · Inscripción leída con el mando · subbosque.archivo_despedida
+66.1 s · 69.9 m · (-6.28, 2.72, 10.01) · OK · Inscripción disponible · subbosque.orden_retencion
+66.8 s · 71.3 m · (-5.47, 2.72, 11.23) · OK · Acción visible · Examinar la orden reciente
+67.3 s · 71.3 m · (-5.47, 2.72, 11.24) · OK · Inspección de campo · subbosque.orden_retencion
+69.1 s · 71.3 m · (-5.47, 2.72, 11.24) · OK · Inscripción leída con el mando · subbosque.orden_retencion
+69.1 s · 71.3 m · (-5.47, 2.72, 11.24) · OK · La orden cotejada queda en el cuaderno
+69.1 s · 71.3 m · (-5.47, 2.72, 11.24) · OK · C11.05 pendiente en el acceso al campanario
+69.1 s · 71.3 m · (-5.47, 2.72, 11.24) · Inicio a pie · Subida al campanario
+72.0 s · 76.3 m · (-3.14, 3.62, 12.00) · OK · Subida al campanario a pie · 5.1 m recorridos
+72.0 s · 76.3 m · (-3.14, 3.62, 12.00) · OK · Rellano de la espadaña a 3,60 m
+74.2 s · 79.5 m · (-3.84, 3.69, 14.97) · OK · Entrada bajo el arco hasta la mordaza en TER
+74.2 s · 79.5 m · (-3.84, 3.69, 14.97) · OK · Acción visible · Encajar la segunda mitad de la mordaza
+75.4 s · 79.5 m · (-3.84, 3.69, 14.98) · OK · La reparación habilita el registro sin reproducirlo
+75.4 s · 79.5 m · (-3.84, 3.69, 14.98) · OK · Guardar y cargar · Mordaza reparada antes del registro
+76.2 s · 79.5 m · (-3.84, 3.69, 14.98) · OK · La carga devuelve al mismo punto en TER con control · Mordaza reparada antes del registro
+76.2 s · 79.5 m · (-3.84, 3.69, 14.98) · OK · La carga conserva la mordaza y deja pendiente el registro
+76.5 s · 79.8 m · (-3.88, 3.69, 14.74) · OK · El stick mueve al gato dentro de la sala · Cargar antes del registro
+76.5 s · 79.8 m · (-3.88, 3.69, 14.74) · OK · Acción visible · Reproducir el registro protegido de Nara
+76.6 s · 79.8 m · (-3.88, 3.69, 14.74) · OK · Registro protegido abierto desde el banco
+76.6 s · 79.8 m · (-3.88, 3.69, 14.74) · Nara · registro · No puedes llamar protección a impedir que alguien se marche.
+76.8 s · 79.8 m · (-3.88, 3.69, 14.74) · Conservador · registro · Si salen, volveré a perderlos.
+76.9 s · 79.8 m · (-3.88, 3.69, 14.74) · Nara · registro · No te pertenecen.
+77.1 s · 79.8 m · (-3.88, 3.69, 14.74) · Nara · nota firmada en la herramienta · La evacuación la conozco por los registros que heredé. La barrera la vi yo. Allí le pedí que abriera el paso.
+77.2 s · 79.8 m · (-3.88, 3.69, 14.74) · Registro protegido · Nara llegó a la barrera. Los soportes de la aldea habrían caído con el núcleo; la red comunitaria los sostiene ahora.
+77.3 s · 79.8 m · (-3.88, 3.69, 14.74) · OK · Nara, el Conservador y la razón del fallo constan en el registro
+77.7 s · 80.0 m · (-3.92, 3.69, 14.51) · OK · El stick mueve al gato dentro de la sala · Cerrar el registro de Nara
+78.5 s · 81.3 m · (-4.17, 3.62, 13.04) · Inicio a pie · Descenso por el campanario
+83.7 s · 89.9 m · (-9.81, 1.53, 8.80) · OK · Descenso por el campanario a pie · 8.6 m recorridos
+83.7 s · 89.9 m · (-9.82, 1.52, 8.80) · OK · Regreso a pie a la calle en ISO con el registro
+83.8 s · 89.9 m · (-9.82, 1.52, 8.80) · OK · Partida guardada · C11.05 · regreso del campanario con el registro

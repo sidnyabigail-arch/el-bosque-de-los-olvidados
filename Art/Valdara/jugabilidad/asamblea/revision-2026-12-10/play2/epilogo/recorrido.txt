@@ -1,0 +1,63 @@
+4.9 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Existe la copia de partida · r7-pacto-restaurado.json
+4.9 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la copia · epilogo
+5.4 s · 0.0 m · (0.27, 0.82, 0.29) · Cargada r7-pacto-restaurado.json en CorazonBlanco
+5.4 s · 0.0 m · (0.27, 0.82, 0.29) · OK · Partida con el pacto restaurado
+5.4 s · 0.0 m · (0.27, 0.82, 0.29) · OK · Acción disponible · corazon.desde_valdara «Volver a Valdara»
+5.6 s · 0.1 m · (1.48, -3.75, -68.11) · OK · Acción visible · Volver a Valdara
+6.3 s · 0.1 m · Valdara · OK · El poste lleva a Valdara
+6.4 s · 0.1 m · (4.50, 0.02, 54.40) · OK · C13.06 · empieza el amanecer sobre Valdara
+6.4 s · 0.1 m · (4.50, 0.02, 54.40) · OK · Valdara tiene luz de amanecer durante el vuelo
+11.4 s · 0.1 m · (4.50, 0.02, 54.40) · OK · El vuelo avanza hasta el plano de 4 s
+17.5 s · 0.1 m · (4.50, 0.02, 54.40) · OK · El vuelo avanza hasta el plano de 10 s
+23.7 s · 0.1 m · (4.50, 0.02, 54.40) · OK · El vuelo avanza hasta el plano de 16 s
+29.3 s · 0.1 m · (4.50, 0.02, 54.40) · OK · El vuelo llega al último medio segundo
+29.8 s · 0.1 m · (4.50, 0.02, 54.40) · OK · El amanecer termina y devuelve el control al gato
+29.8 s · 0.1 m · (4.50, 0.02, 54.40) · OK · Semanas después · «Semanas después. El cierre de la cabaña que me prestó Brumo todavía cruje.»
+29.8 s · 0.1 m · (-29.50, 0.05, 3.03) · Llegada al porche de Brumo
+30.0 s · 0.1 m · (-29.50, 0.02, 3.03) · OK · Acción visible · Abrir puerta
+30.9 s · 0.1 m · (-29.50, 0.02, 3.03) · OK · La puerta de la cabaña está abierta
+32.1 s · 1.6 m · (-29.50, 0.06, 4.56) · OK · El gato entra por la puerta y la cámara pasa a tercera persona
+32.1 s · 1.6 m · (-29.50, 0.06, 4.56) · OK · Acción disponible · valdara.final.hinge.0 «Arreglar el cierre de la cabaña»
+32.8 s · 2.6 m · (-28.60, 0.06, 4.92) · OK · Acción visible · Arreglar el cierre de la cabaña
+33.3 s · 2.6 m · (-28.60, 0.06, 4.92) · OK · E01 · el cierre de la cabaña
+33.3 s · 2.6 m · (-28.60, 0.06, 4.92) · OK · Acción disponible · valdara.final.letter.0 «Terminar la carta para Alma»
+33.5 s · 2.7 m · (-28.60, 0.06, 5.05) · OK · Acción visible · Terminar la carta para Alma
+33.9 s · 2.7 m · (-28.60, 0.06, 5.05) · Tú · «Alma: el camino llega hasta la casa de Nara. Te he dibujado los puentes».
+34.3 s · 2.7 m · (-28.60, 0.06, 5.05) · Tú · Falta alguien que la lleve.
+34.4 s · 2.7 m · (-28.60, 0.06, 5.05) · OK · La carta se escribe dentro de la cabaña
+34.6 s · 2.7 m · (-28.60, 0.06, 5.05) · OK · E01 · la carta para Alma
+34.6 s · 2.7 m · (-28.60, 0.06, 5.05) · OK · Acción disponible · valdara.final.messenger.0 «Dar la carta a Timo»
+35.6 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Acción visible · Dar la carta a Timo
+35.9 s · 2.8 m · (17.52, 0.02, 24.49) · OK · E01 · Timo lleva la carta por el camino exterior
+35.9 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Guardar y cargar · La carta toma el camino exterior
+36.3 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Al cargar, el amanecer sigue visto y el vuelo está apagado
+36.3 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Cargar conserva la carta enviada
+36.3 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Valdara tiene luz de amanecer tras recargar la carta enviada
+36.3 s · 2.8 m · (17.52, 0.02, 24.49) · OK · Acción disponible · valdara.final.visit.0 «Abrir la puerta»
+36.5 s · 2.8 m · (-15.18, 0.02, 19.17) · OK · Acción visible · Abrir la puerta
+36.7 s · 2.8 m · (-15.18, 0.02, 19.17) · OK · E02 · Alma llega a la puerta y empieza a caminar
+39.2 s · 2.9 m · (-15.05, 0.02, 19.15) · OK · E02 · Alma camina con el jugador hasta la mesa
+39.2 s · 2.9 m · (-15.05, 0.02, 19.15) · OK · Acción disponible · valdara.final.table.0 «Sentarse a la mesa con Alma y Nara»
+39.5 s · 2.9 m · (-14.89, 0.02, 19.25) · OK · Acción visible · Sentarse a la mesa con Alma y Nara
+39.7 s · 2.9 m · (-14.89, 0.02, 19.25) · Nara · Alma…
+39.8 s · 2.9 m · (-14.89, 0.02, 19.25) · Alma · Esta vez pude seguir el camino hasta el final.
+40.0 s · 2.9 m · (-14.89, 0.02, 19.25) · OK · E02 · dos tazas en la mesa de Nara
+40.7 s · 2.9 m · (-14.89, 0.02, 19.25) · OK · Acción disponible · valdara.final.home.0 «Acompañar a Alma hasta el camino»
+47.8 s · 13.8 m · (-13.69, 0.02, 18.68) · OK · Acción visible · Acompañar a Alma hasta el camino
+48.0 s · 13.8 m · (-13.63, 0.02, 18.78) · Alma · ¿Vendrás a verme?
+48.1 s · 13.8 m · (-13.63, 0.02, 18.78) · Tú · Quiero quedarme un tiempo.
+48.3 s · 13.8 m · (-13.63, 0.02, 18.78) · Alma · Entonces ven a verme cuando puedas.
+48.5 s · 13.8 m · (-13.63, 0.02, 18.78) · Tú · Ahora puedo.
+48.6 s · 13.8 m · (-13.63, 0.02, 18.78) · OK · E03 · un hogar con puertas abiertas
+48.7 s · 13.8 m · (-13.63, 0.02, 18.78) · OK · Vuelta a la exploración libre en ISO
+49.3 s · 13.8 m · (-13.63, 0.02, 18.78) · OK · Guardar en la ranura de prueba · Un hogar con puertas abiertas → r7-epilogo.json
+49.3 s · 13.8 m · (-13.63, 0.02, 18.78) · OK · Existe la copia de partida · r7-pacto-restaurado.json
+49.3 s · 13.8 m · (-13.63, 0.02, 18.78) · OK · Cargar la copia · epílogo con movimiento reducido
+49.8 s · 13.8 m · (0.27, 0.82, 0.29) · Cargada r7-pacto-restaurado.json en CorazonBlanco
+49.8 s · 13.8 m · (0.27, 0.82, 0.29) · OK · Acción disponible · corazon.desde_valdara «Volver a Valdara»
+50.0 s · 13.9 m · (1.48, -3.75, -68.18) · OK · Acción visible · Volver a Valdara
+50.7 s · 13.9 m · Valdara · OK · El poste lleva a Valdara
+53.1 s · 13.9 m · (4.50, 0.02, 54.40) · OK · Movimiento reducido · fundido del amanecer sin vuelo
+53.9 s · 13.9 m · (4.50, 0.02, 54.40) · OK · El fundido devuelve la vista, el mando y el objetivo de la cabaña
+53.9 s · 13.9 m · (4.50, 0.02, 54.40) · OK · Valdara tiene luz de amanecer al terminar el fundido con movimiento reducido
+54.1 s · 13.9 m · (4.50, 0.02, 54.40) · Atajos usados: 0

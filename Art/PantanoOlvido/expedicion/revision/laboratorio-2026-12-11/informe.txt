@@ -1,0 +1,44 @@
+Pantano · la sala del laboratorio OK
+OK    Muestra del Pantano sin campaña cargada
+OK    Guardar y cargar · En la escalera, con los tres conductos rotos antes de la descarga
+OK    La aguja y la puerta se pueden elegir por orientación en la escalera
+OK    Romper los conductos no abre la sala ni entrega la bobina
+OK    El picaporte indica la presión en la escalera
+OK    El botón no permite pasar a través de la puerta cerrada
+OK    Del laboratorio a las máscaras por la pasarela a pie · 18.5 m recorridos
+OK    Acción visible · Bajar la palanca de descarga
+OK    El mando baja la palanca y desbloquea solo el umbral
+OK    La descarga se guarda y el objetivo señala la puerta desbloqueada
+OK    Del Coro al lector por el meandro a pie · 18.7 m recorridos
+OK    Desde fuera solo se puede entrar, sin alcanzar la bobina
+OK    Acción visible · Entrar en el laboratorio
+OK    El picaporte conduce a la sala TER y devuelve el mando
+OK    Hay que recorrer la sala hasta el banco de la bobina
+OK    En la sala, el objetivo señala el banco de instrumentos
+OK    Acción visible · Salir a la pasarela del laboratorio
+OK    El gato vuelve a la escalera por delante de la madera y del aro
+OK    La salida devuelve el mando en ISO sobre la escalera
+OK    Es posible salir sin recoger la bobina
+OK    Guardar y cargar · En el umbral exterior con la puerta abierta
+OK    Cargar fuera conserva el paso abierto sin adelantar la recogida
+OK    Acción visible · Entrar en el laboratorio
+OK    El picaporte conduce a la sala TER y devuelve el mando
+OK    Acción visible · Examinar el manómetro
+OK    El manómetro tiene una lectura INS independiente
+OK    Cerrar la lectura devuelve TER sin acreditar la firma de Lira
+OK    El stick mueve al gato dentro de la sala · Cerrar el manómetro
+OK    Guardar y cargar · En la sala tras leer el manómetro
+OK    La carga devuelve al mismo punto en TER con control · En la sala tras leer el manómetro
+OK    La carga interior mantiene posición, cámara, lectura y bobina pendiente
+OK    El stick mueve al gato dentro de la sala · Cargar tras leer el manómetro
+OK    Acción visible · Extraer la bobina maestra
+OK    El mando extrae una sola bobina dentro, sin resolver el cotejo
+OK    La recogida se guarda y el objetivo señala la salida
+OK    Guardar y cargar · Bobina extraída dentro del laboratorio
+OK    La carga devuelve al mismo punto en TER con control · Bobina extraída dentro del laboratorio
+OK    Cargar en TER deja vacío el soporte y permite salir
+OK    Acción visible · Salir a la pasarela del laboratorio
+OK    El gato vuelve a la escalera por delante de la madera y del aro
+OK    La salida devuelve el mando en ISO sobre la escalera
+OK    Bajar al rellano del lector a pie · 2.0 m recorridos
+OK    El regreso a la pasarela conserva la bobina y la descarga

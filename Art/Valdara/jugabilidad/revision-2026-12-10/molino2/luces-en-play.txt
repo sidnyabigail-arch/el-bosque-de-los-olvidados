@@ -1,0 +1,7 @@
+otrasLuces | Molino · mecha del farol | (0.00, 0.00, 0.00) | activa=True
+otrasLuces | Mecha de lectura | (0.00, 0.32, 0.00) | activa=True
+faroles | Mecha de Molino_Fachada 1 | (1.00, 1.80, -0.33) | activa=False
+faroles | Luz interior | (0.00, 2.54, 3.60) | activa=False
+faroles | Luz interior | (0.00, 4.14, 11.00) | activa=False
+faroles | Mecha de Farol 1 | (0.00, 1.68, 0.00) | activa=False
+

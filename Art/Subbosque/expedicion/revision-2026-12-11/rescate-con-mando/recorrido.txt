@@ -1,0 +1,50 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Partida de entrada cargada con SaveSystem
+0.9 s · 0.0 m · (2.19, 0.02, -2.17) · OK · La firma y la foto exterior proceden de la partida de entrada
+0.9 s · 0.0 m · (2.19, 0.02, -2.17) · OK · El guardado de la defensa permite bajar por el pozo antes del rescate
+1.6 s · 1.2 m · (2.31, 0.02, -0.91) · OK · Acción visible · Descender por la escalera del pozo
+2.2 s · 1.2 m · Subbosque · OK · El pozo conduce al Subbosque
+2.5 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Partida activa que llegó al Subbosque
+2.5 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Puede regresar sin abrir el atajo ni el refugio
+2.9 s · 1.9 m · (-10.58, 0.02, -19.90) · OK · Acción visible · Fijar el regreso y consultar el mapa del mercado
+4.7 s · 6.2 m · (-8.20, 0.02, -16.27) · OK · Acción visible · Abrir el paso marcado hacia la calle media
+5.0 s · 6.2 m · (-8.19, 0.02, -16.26) · OK · Acción visible · Cruzar el umbral hasta la calle media
+5.4 s · 6.2 m · (0.13, 1.42, 1.80) · OK · Un cruce no registra la vuelta
+5.8 s · 6.4 m · (-0.17, 1.42, 1.61) · OK · Acción visible · Volver por el umbral de la luz del mercado
+6.3 s · 6.4 m · (-7.86, 0.02, -15.62) · OK · El atajo conduce en ambos sentidos
+6.3 s · 6.4 m · (-7.86, 0.02, -15.62) · OK · Acción visible · Cruzar el umbral hasta la calle media
+8.8 s · 12.4 m · (1.85, 1.42, 7.55) · OK · Acción visible · Reparar la conexión exterior del refugio
+10.0 s · 12.4 m · (1.86, 1.42, 7.56) · OK · Pip y Elio aparecen físicamente en el refugio
+10.0 s · 12.4 m · (1.86, 1.42, 7.56) · OK · Acción visible · Escuchar a quien ordena las entregas detrás del vano
+10.2 s · 12.4 m · (1.86, 1.42, 7.56) · Voz del cuarto contiguo · Elio, ya anoté el agua de hoy. Os dejo una jarra para el camino.
+10.4 s · 12.4 m · (1.86, 1.42, 7.56) · OK · El subtítulo distingue una voz viva y reciente del cuarto contiguo
+11.0 s · 13.3 m · (0.88, 1.42, 7.91) · OK · Acción visible · Examinar las entregas del refugio
+13.3 s · 13.3 m · (0.86, 1.42, 7.92) · OK · Las entregas se leen y cierran con mando
+13.8 s · 14.3 m · (1.88, 1.42, 7.72) · OK · Acción visible · Escuchar lo que recuerdan Pip y Elio
+14.1 s · 14.3 m · (1.90, 1.42, 7.72) · Pip · Pensé que si tú también te olvidabas, ya no habría nadie buscándonos.
+14.3 s · 14.3 m · (1.90, 1.42, 7.72) · Tú · Guardamos tu cinta. Y después aprendimos a guardar más que eso.
+14.4 s · 14.3 m · (1.90, 1.42, 7.72) · Elio · Quienes llegaron antes dejaban agua y escribían las entregas. Pip y yo hemos seguido anotándolas.
+14.5 s · 14.3 m · (1.90, 1.42, 7.72) · OK · Pip cuenta su vivencia
+15.2 s · 14.7 m · (2.44, 1.42, 8.11) · OK · Acción visible · Poner la cinta de Pip en el soporte de salida
+17.0 s · 18.2 m · (1.66, 1.42, 4.61) · OK · Pip y Elio alcanzaron con el jugador el apoyo 1
+18.3 s · 20.4 m · (0.64, 1.42, 2.55) · OK · Pip y Elio alcanzaron con el jugador el apoyo 2
+18.7 s · 20.9 m · (0.44, 1.42, 2.02) · OK · Pip y Elio alcanzaron con el jugador el apoyo 3
+19.5 s · 22.4 m · (0.40, 1.42, 2.19) · OK · Acción visible · Pedir a la familia que espere
+19.8 s · 22.4 m · (0.41, 1.42, 2.18) · OK · Al esperar, el cuaderno indica · Pip y Elio te esperan donde os detuvisteis. Habla con Elio para seguir.
+19.8 s · 22.4 m · (0.41, 1.42, 2.18) · OK · Acción visible · Continuar con Pip y Elio
+20.6 s · 22.8 m · (-0.01, 1.42, 2.34) · OK · Acción visible · Volver por el umbral de la luz del mercado
+21.0 s · 22.8 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio alcanzaron con el jugador el apoyo 4
+21.6 s · 23.3 m · (-8.37, 0.02, -16.04) · OK · Pip y Elio alcanzaron con el jugador el apoyo 5
+22.4 s · 24.5 m · (-9.31, 0.02, -16.88) · OK · Pip y Elio alcanzaron con el jugador el apoyo 6
+23.6 s · 26.4 m · (-10.25, 0.02, -18.65) · OK · Pip y Elio alcanzaron con el jugador el apoyo 7
+23.6 s · 26.4 m · (-10.25, 0.02, -18.65) · OK · Junto al pozo, el cuaderno indica · Junto al pozo, puedes devolverle la cinta a Pip o anudarla con él en el poste.
+23.7 s · 26.4 m · (-10.25, 0.02, -18.65) · OK · Partida guardada · C11.02 · elección de la cinta junto al pozo
+24.3 s · 26.8 m · (-10.22, 0.02, -18.84) · OK · Acción visible · Anudar la cinta aquí con Pip
+24.4 s · 26.8 m · (-10.21, 0.02, -18.83) · OK · La familia sale hacia Valdara con la cinta anudada al poste
+24.4 s · 26.8 m · (-10.21, 0.02, -18.83) · OK · Partida guardada · C11.02 · cinta anudada en el poste del pozo
+24.4 s · 26.8 m · (-10.21, 0.02, -18.83) · OK · Se carga el guardado del poste
+24.4 s · 26.8 m · (-10.21, 0.02, -18.83) · OK · La recarga conserva al gato en el poste y la cinta anudada
+25.7 s · 30.0 m · (-8.21, 0.02, -16.19) · OK · Acción visible · Cruzar el umbral hasta la calle media
+26.1 s · 30.0 m · (0.13, 1.42, 1.80) · Inicio a pie · Puente de los estandartes
+31.3 s · 43.0 m · (-9.76, 1.42, 7.15) · OK · Puente de los estandartes a pie · 12.9 m recorridos
+33.5 s · 51.6 m · (-13.20, 1.42, 5.16) · OK · Desde el poste, el gato llega a la puerta de la fotografía en la calle oeste
+33.5 s · 51.6 m · (-13.20, 1.42, 5.16) · OK · Partida guardada · C11.03 · puerta de la fotografía desde el poste

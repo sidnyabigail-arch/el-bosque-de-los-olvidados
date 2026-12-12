@@ -1,0 +1,12 @@
+Inicio (-2.950, 0.908, 20.400) rumbo a (-2.520, 0.910, 19.860) y (-2.070, 0.910, 19.220) lado firmado=-0.687
+pos=(-2.942, 0.908, 20.390) lado=-0.674 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.466 contacto=0.00
+pos=(-2.805, 0.908, 20.217) lado=-0.454 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.246 contacto=0.00
+pos=(-2.711, 0.908, 20.083) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.084 contacto=0.03
+pos=(-2.719, 0.908, 20.075) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.17
+pos=(-2.726, 0.908, 20.068) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.30
+pos=(-2.732, 0.908, 20.062) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.43
+pos=(-2.738, 0.908, 20.056) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.57
+pos=(-2.743, 0.908, 20.051) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.70
+pos=(-2.748, 0.908, 20.046) lado=-0.293 piso=Terrasse-coro barrera=Unión de la baranda este del Coro distancia=0.083 contacto=0.83
+Final (-2.749, 0.908, 20.045) extremo alcanzado=-0.293 barrera=Unión de la baranda este del Coro distancia mínima=0.083
+FIN · La barrera bloquea el hueco entre tramos sin caída ni retorno

@@ -1,0 +1,5 @@
+archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
+molino2_palanca_amanecer	molino2_palanca	amanecer	ter	11.60	13.73	42.62	150	0	6322	3192872	178	1920x1080	-7.10,0.06,46.00	6.3	
+molino2_palanca_noche	molino2_palanca	noche	ter	10.02	11.01	22.32	150	0	4538	2718900	172	1920x1080	-7.10,0.06,46.00	12.2	
+molino_cuarto_amanecer	molino_cuarto	amanecer	ter	7.48	8.21	8.81	150	0	2770	1461920	105	1920x1080	-3.90,0.06,47.50	17.8	
+molino_cuarto_noche	molino_cuarto	noche	ter	7.49	8.46	9.44	150	0	2314	1112382	106	1920x1080	-3.90,0.06,47.50	23.3	

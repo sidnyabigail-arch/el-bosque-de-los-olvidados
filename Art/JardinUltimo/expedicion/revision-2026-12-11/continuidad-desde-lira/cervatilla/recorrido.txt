@@ -1,0 +1,83 @@
+54.1 s · 0.0 m · (3.10, 0.62, 15.53) · OK · Guardado situado en el Jardín, después de C05.01 y antes de la primera observación
+54.1 s · 0.0 m · (3.10, 0.62, 15.53) · OK · Guardar y cargar · A la entrada, con las tres estelas examinadas
+54.5 s · 0.0 m · (3.10, 0.62, 15.53) · OK · La pregunta inicial deja la posición y las respuestas por descubrir
+80.0 s · 0.0 m · (3.10, 0.62, 15.53) · OK · Tras 24 s sin avanzar el HUD ofrece la pista precisa
+80.0 s · 0.0 m · (3.10, 0.62, 15.53) · OK · Ocultar el objetivo suprime la orientación automática
+80.2 s · 0.0 m · (3.10, 0.62, 15.53) · OK · El cuaderno admite consultar una pista sin revelar las pruebas
+80.3 s · 0.0 m · (3.10, 0.62, 15.53) · OK · La primera consulta invita a observar sin revelar el punto de investigación
+80.3 s · 0.0 m · (3.10, 0.62, 15.53) · OK · Confirmar en Objetivo ofrece una pista sin acreditar observaciones
+80.3 s · 0.0 m · (3.10, 0.62, 15.53) · Inicio a pie · De la última estela al camino sur
+89.2 s · 24.3 m · (-0.88, 0.02, -6.17) · OK · De la última estela al camino sur a pie · 24.3 m recorridos
+89.2 s · 24.3 m · (-0.88, 0.02, -6.17) · Inicio a pie · Salir del arco sur y tomar el camino de la alcoba oeste
+93.1 s · 34.8 m · (-4.29, 0.02, -5.97) · OK · Salir del arco sur y tomar el camino de la alcoba oeste a pie · 10.5 m recorridos
+93.1 s · 34.8 m · (-4.30, 0.02, -5.96) · OK · Acción visible · Sacar la bandeja del armario
+93.2 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · Acción visible · Examinar el registro familiar
+94.2 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · El primer pliego muestra el accidente y el testimonio de la madre
+94.9 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · Abrir y cerrar el primer pliego deja la prueba pendiente
+94.9 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · Acción visible · Examinar el registro familiar
+97.6 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · La familia queda registrada sin prejuzgar a la figura
+98.0 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · Guardar y cargar · Solo el registro del armario
+98.3 s · 34.8 m · (-4.31, 0.02, -5.96) · OK · El guardado conserva el legajo en orden libre
+99.7 s · 38.2 m · (-2.05, 0.02, -3.28) · OK · Acción visible · Observar una espera completa
+99.8 s · 38.2 m · (-2.04, 0.02, -3.27) · Inicio a pie · Alejarse de la concha antes de cerrar la vuelta
+101.4 s · 41.7 m · (-1.63, 0.02, -6.83) · OK · Alejarse de la concha antes de cerrar la vuelta a pie · 3.5 m recorridos
+106.5 s · 41.7 m · (-1.62, 0.02, -6.85) · OK · Una vuelta fuera de alcance queda pendiente
+107.7 s · 45.0 m · (-1.51, 0.02, -3.47) · OK · Acción visible · Observar una espera completa
+112.9 s · 45.0 m · (-1.51, 0.02, -3.46) · OK · Vuelta completa con mando · jardin_cervatilla_espera
+112.9 s · 45.0 m · (-1.51, 0.02, -3.46) · OK · Acción visible · Preguntar por el color de mi bufanda
+122.5 s · 45.0 m · (-1.51, 0.02, -3.46) · OK · Vuelta completa con mando · jardin_cervatilla_pregunta
+122.5 s · 45.0 m · (-1.51, 0.02, -3.46) · OK · Antes de recogerlo, el guijarro está en el banco y la concha está vacía
+123.3 s · 46.6 m · (-2.98, 0.02, -3.63) · OK · Acción visible · Recoger el guijarro azul
+125.4 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · Acción visible · Dejar el guijarro en la concha
+125.6 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · El guijarro queda colocado antes de dar por observada la respuesta
+125.6 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · Pausa inmoviliza la observación de la figura
+126.3 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · El guijarro llega a su asiento en la concha antes de completar la observación
+132.1 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · La figura cumplió la misma secuencia con el objeto presente
+132.1 s · 48.4 m · (-1.79, 0.02, -3.36) · OK · El cuaderno conserva ambas observaciones en el orden elegido
+133.0 s · 50.7 m · (0.61, 0.02, -3.37) · OK · Acción visible · Grabar una vuelta en el cilindro
+141.7 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Vuelta completa con mando · jardin_cilindro_grabado
+141.7 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Grabar conserva una vuelta sin acreditarla como cotejada
+141.7 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Guardar y cargar · Cilindro grabado antes de reproducir
+141.9 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Carga restaura la grabación y el guijarro
+141.9 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Tras cargar, el guijarro sigue en el asiento inicial de la concha y el banco está vacío
+141.9 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Acción visible · Reproducir y comparar la espera
+146.3 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Ha comenzado la reproducción desde la primera gota
+146.7 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Figura y copia · 03a-espera · vuelta 1 · fase 0.40 s
+148.2 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Figura y copia · 03b-inclinacion · vuelta 1 · fase 1.90 s
+149.7 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Figura y copia · 03c-giro-y-frase · vuelta 1 · fase 3.40 s
+151.1 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Todas las pruebas habilitan la anotación, que aún requiere la acción del gato
+151.1 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Acción visible · Anotar qué es la cervatilla
+151.2 s · 50.7 m · (0.62, 0.02, -3.37) · OK · Guardar y cargar · Eco anotado en el cuaderno
+151.6 s · 50.7 m · (0.62, 0.02, -3.37) · OK · El objetivo señala la estela oriental tras la recarga
+151.6 s · 50.7 m · (0.62, 0.02, -3.37) · OK · El catálogo restituyó ambas pruebas con su procedencia
+151.6 s · 50.7 m · (0.62, 0.02, -3.37) · OK · La carga conserva tiza, inventario y pruebas anteriores
+151.7 s · 50.7 m · (0.62, 0.02, -3.37) · Inicio a pie · Del cilindro al relieve oriental
+158.1 s · 66.5 m · (1.82, 0.62, 8.84) · OK · Del cilindro al relieve oriental a pie · 15.8 m recorridos
+158.1 s · 66.5 m · (1.82, 0.62, 8.84) · OK · La guía indica volver a mirar para seguir las raíces y la estela ofrece esa relectura con A
+159.4 s · 69.9 m · (4.50, 0.62, 11.03) · OK · Acción visible · Volver a mirar las tres gotas
+159.5 s · 69.9 m · (4.51, 0.62, 11.04) · OK · La relectura revela el conducto y permite seguir hasta el invernadero o visitar a Lira
+159.5 s · 69.9 m · (4.51, 0.62, 11.04) · Inicio a pie · Bajar de la terraza y regresar por el arco sur
+170.2 s · 98.8 m · (-1.55, 0.02, -14.22) · OK · Bajar de la terraza y regresar por el arco sur a pie · 28.9 m recorridos
+170.5 s · 99.3 m · (-1.18, 0.02, -14.62) · OK · Acción visible · Volver al arco de Lira
+171.2 s · 99.3 m · Valdara · OK · El poste devuelve al gato y las pruebas a Valdara
+171.4 s · 99.3 m · (-43.80, 0.02, 33.40) · Inicio a pie · Del arco a la puerta de Lira
+174.3 s · 105.0 m · (-41.81, 0.97, 38.18) · OK · Del arco a la puerta de Lira a pie · 5.7 m recorridos
+174.7 s · 105.0 m · (-41.81, 0.97, 38.18) · OK · Acción visible · Entrar en la biblioteca
+175.9 s · 105.0 m · (-38.50, -23.99, 39.82) · OK · El gato recupera el mando en el archivo de Lira con la carta y su anotación personal
+177.1 s · 106.8 m · (-39.68, -23.99, 41.22) · OK · Acción visible · Hablar con Lira
+177.6 s · 106.8 m · (-39.68, -23.99, 41.22) · Tú · Dejé un guijarro en la concha. La figura siguió esperando y el cilindro repitió su gesto. Su familia la había perdido antes.
+178.0 s · 106.8 m · (-39.68, -23.99, 41.22) · Tú · Seguí las raíces de la estela que lleva el sello del cilindro. Entran en el invernadero.
+178.2 s · 106.8 m · (-39.68, -23.99, 41.22) · OK · Lira reconoce el conducto de la estela en su diálogo
+178.2 s · 106.8 m · (-39.68, -23.99, 41.22) · Lira · Entonces ya sabes adónde lleva el conducto de las tres gotas. Anota dónde termina, junto al testimonio de su familia.
+178.4 s · 106.8 m · (-39.68, -23.99, 41.22) · OK · Lira recibe la conclusión y reconoce el sello oriental en voz del diálogo
+178.4 s · 106.8 m · (-39.68, -23.99, 41.22) · OK · Guardar y cargar · Tras contarle a Lira qué obliga a repetir la espera
+178.9 s · 106.8 m · (-39.68, -23.99, 41.22) · OK · La guía manda salir por la puerta hacia el arco
+178.9 s · 106.8 m · (-39.68, -23.99, 41.22) · Antes de salir: gato (-39.68, -23.99, 41.22), quieto=False, charla=False, gameplay=True
+178.9 s · 106.8 m · (-39.68, -23.99, 41.22) · Inicio a pie · Hasta la puerta de la biblioteca
+179.6 s · 108.1 m · (-38.73, -23.99, 40.08) · OK · Hasta la puerta de la biblioteca a pie · 1.4 m recorridos
+180.4 s · 109.6 m · (-38.58, -23.99, 38.56) · OK · Acción visible · Salir a Valdara
+181.9 s · 109.6 m · (-41.48, 0.97, 38.52) · Inicio a pie · De la puerta al pie de la escalera
+183.6 s · 113.7 m · (-44.52, 0.02, 35.48) · OK · De la puerta al pie de la escalera a pie · 4.1 m recorridos
+184.3 s · 114.8 m · (-44.12, 0.02, 34.30) · OK · Acción visible · Viajar al Jardín
+185.8 s · 114.8 m · JardinUltimo · OK · El arco permite volver al Jardín
+186.1 s · 114.8 m · (-1.60, 0.02, -14.50) · OK · El viaje conserva las pruebas y la nota del conducto. El invernadero queda como destino, sin flecha hacia una estela ya leída

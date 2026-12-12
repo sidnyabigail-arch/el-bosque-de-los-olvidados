@@ -1,0 +1,2 @@
+agarre t=0.7007605 s; taza=(107.756, 4.439, 31.065); padre=LeftHand; viewport=(0.203, 0.369, 3.043)
+apoyo t=1.170028 s; taza=(108.180, 4.792, 30.690); padre=Estancia de la campanera y umbral exterior; viewport=(0.243, 0.457, 2.622)

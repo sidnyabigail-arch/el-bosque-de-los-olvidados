@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="500" viewBox="0 0 840 500">
+ <defs>
+  <linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#f2db9e"/><stop offset=".57" stop-color="#ecd09a"/><stop offset="1" stop-color="#d2a776"/></linearGradient>
+  <g id="post" stroke-linejoin="round"><path d="M-24 26h48l-7-9H9v-40h-18v40h-8z" fill="#8d633e"/><path d="M-23-23h46v-7h-46z" fill="#493725"/><ellipse cy="-7" rx="13" ry="5" fill="#f7d57b"/></g>
+ </defs>
+ <rect width="840" height="500" rx="9" fill="url(#paper)"/>
+ <g fill="none" stroke="#b19369" stroke-width="3"><rect x="12" y="12" width="816" height="476" rx="4"/><path d="M38 87q190-8 383 0t379-2"/></g>
+ <g font-family="DejaVu Serif,serif" fill="#493725" text-anchor="middle">
+  <text x="420" y="63" font-size="43" font-weight="bold">Los apoyos de Valdara</text>
+  <g fill="none" stroke="#a14f32" stroke-width="10" stroke-linecap="round"><path d="M420 203v54q0 19-24 19H176q-25 0-25 29v20M420 203v122M420 257q0 19 24 19h220q25 0 25 29v20"/></g>
+  <path d="M400 198h40l-3-47-17-26-17 26z" stroke="#493725" stroke-width="5" fill="#ac7850"/>
+  <path d="M393 153l27-37 27 37z" stroke="#493725" stroke-width="5" fill="#764937"/>
+  <path d="M413 193v-15q7-14 14 0v15" fill="#493725"/>
+  <text x="420" y="231" font-size="26" stroke="#e9ce94" stroke-width="5" paint-order="stroke">Nara · Torre</text>
+  <g stroke="#493725" stroke-width="3"><use href="#post" x="151" y="354"/><use href="#post" x="420" y="354"/><use href="#post" x="689" y="354"/></g>
+  <g font-size="35" font-weight="bold"><text x="151" y="423">Oeste</text><text x="420" y="423">Noreste</text><text x="689" y="423">Sureste</text></g>
+  <text x="420" y="466" font-size="22" font-style="italic">Mientras siga en la frontera, los tres responden.</text>
+ </g>
+</svg>

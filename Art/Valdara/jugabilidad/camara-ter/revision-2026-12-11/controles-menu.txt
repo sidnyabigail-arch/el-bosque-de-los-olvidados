@@ -1,0 +1,16 @@
+Movimiento y órbita TER OK
+OK    El mirador transitable entra en TER
+OK    Mirador · giro pleno 38.4°, stick al 45 % 10.5°
+OK    Mirador · W y ratón: 0.34 m; yaw 12.0°, pitch 5.6°
+OK    Límite interior 60.0°
+OK    La conversación conserva el encuadre
+OK    El claro del sendero entra en TER exterior
+OK    Paso lateral exterior 2.16 m; giro involuntario 0.0°
+OK    Dos sticks con rumbo de entrada mantenido · desfase rumbo/vista 0.0°
+OK    Movimiento reducido en una curva: giro automático 0.0°
+OK    Órbita exterior continua 240.1°
+OK    El mando selecciona Opciones
+OK    El mando selecciona Movimiento reducido
+OK    El interruptor del menú aplica la preferencia al juego
+OK    Guardar y cargar · Opción de movimiento reducido
+OK    La escena recargada conserva la preferencia y su encuadre reducido

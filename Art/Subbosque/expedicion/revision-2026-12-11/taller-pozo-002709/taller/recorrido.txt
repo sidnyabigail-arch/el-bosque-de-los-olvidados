@@ -1,0 +1,52 @@
+7.8 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Partida de entrada cargada con SaveSystem
+8.5 s · 0.0 m · (2.19, 0.02, -2.17) · OK · La firma y la foto exterior proceden de la partida de entrada
+8.5 s · 0.0 m · (2.19, 0.02, -2.17) · OK · El guardado de la defensa permite bajar por el pozo antes del rescate
+9.3 s · 1.2 m · (2.31, 0.02, -0.91) · OK · Acción visible · Descender por la escalera del pozo
+10.2 s · 1.2 m · Subbosque · OK · El pozo conduce al Subbosque
+10.5 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Partida activa que llegó al Subbosque
+10.7 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Puede regresar sin abrir el atajo ni el refugio
+10.7 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.fijar_regreso
+10.8 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.abrir_atajo
+10.8 s · 1.2 m · (-10.74, 0.02, -20.73) · OK · Acción disponible · subbosque.atajo_mercado
+11.4 s · 1.2 m · (0.13, 1.42, 1.80) · OK · Un cruce no registra la vuelta
+11.4 s · 1.2 m · (0.13, 1.42, 1.80) · OK · Acción disponible · subbosque.atajo_terraza
+12.0 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · El atajo conduce en ambos sentidos
+12.0 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Acción disponible · subbosque.reparar_entrada
+12.1 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio aparecen físicamente en el refugio
+12.1 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Acción disponible · subbosque.voz_cuarto_contiguo
+12.1 s · 1.2 m · (-7.86, 0.02, -15.62) · Voz del cuarto contiguo · Elio, ya anoté el agua de hoy. Os dejo una jarra para el camino.
+12.3 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · El subtítulo distingue una voz viva y reciente del cuarto contiguo
+12.3 s · 1.2 m · (-7.86, 0.02, -15.62) · OK · Lectura disponible · subbosque.leer_entregas
+12.9 s · 1.2 m · (0.43, 1.42, 8.07) · OK · INS encuadra subbosque.leer_entregas
+14.7 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Se conservó la lectura · subbosque.leer_entregas
+14.7 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Las entregas no sustituyen el relato de la familia
+14.8 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.vivencia_pip_elio
+14.8 s · 1.2 m · (0.43, 1.42, 8.07) · Pip · Pensé que si tú también te olvidabas, ya no habría nadie buscándonos.
+15.0 s · 1.2 m · (0.43, 1.42, 8.07) · Tú · Guardamos tu cinta. Y después aprendimos a guardar más que eso.
+15.3 s · 1.2 m · (0.43, 1.42, 8.07) · Elio · Quienes llegaron antes dejaban agua y escribían las entregas. Pip y yo hemos seguido anotándolas.
+15.5 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Pip conserva su línea del reencuentro
+15.5 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.cinta_salida
+15.6 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Acción disponible · subbosque.esperar_familia
+15.7 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Guardar y cargar · Subbosque · la familia espera en la galería
+16.2 s · 1.2 m · (0.43, 1.42, 8.07) · OK · Cargar conserva el punto seguro y la espera de la familia
+16.9 s · 1.2 m · (1.60, 1.42, 4.34) · OK · La espera conserva a la familia en su apoyo
+16.9 s · 1.2 m · (2.44, 1.42, 7.62) · OK · Acción disponible · subbosque.esperar_familia
+18.8 s · 4.3 m · (1.64, 1.42, 4.49) · OK · Pip y Elio alcanzaron con el jugador el apoyo 1
+19.3 s · 4.3 m · (-10.40, 0.02, -18.93) · OK · El grupo espera si el jugador abandona el camino
+20.6 s · 6.3 m · (0.65, 1.42, 2.55) · OK · Pip y Elio alcanzaron con el jugador el apoyo 2
+21.1 s · 6.8 m · (0.44, 1.42, 2.00) · OK · Pip y Elio alcanzaron con el jugador el apoyo 3
+21.1 s · 6.8 m · (0.44, 1.42, 2.00) · OK · Acción disponible · subbosque.atajo_terraza
+21.8 s · 6.8 m · (-7.86, 0.02, -15.62) · OK · Pip y Elio alcanzaron con el jugador el apoyo 4
+22.4 s · 7.3 m · (-8.31, 0.02, -15.99) · OK · Pip y Elio alcanzaron con el jugador el apoyo 5
+23.2 s · 8.6 m · (-9.24, 0.02, -16.82) · OK · Pip y Elio alcanzaron con el jugador el apoyo 6
+24.6 s · 10.6 m · (-10.25, 0.02, -18.65) · OK · Pip y Elio alcanzaron con el jugador el apoyo 7
+25.1 s · 10.8 m · (-10.25, 0.02, -18.72) · OK · Acción visible · Anudar la cinta aquí con Pip
+25.6 s · 10.8 m · (-10.25, 0.02, -18.72) · OK · La familia sale hacia Valdara; la cinta queda en el destino elegido
+25.6 s · 10.8 m · (-10.25, 0.02, -18.72) · OK · Lectura disponible · subbosque.foto_emulsion
+30.7 s · 10.8 m · (-14.84, 1.47, 7.65) · FALLO · INS encuadra subbosque.foto_emulsion
+30.8 s · 10.8 m · (-14.84, 1.47, 7.65) · OK · Dos de los tres relieves aún no permiten cotejar la orden
+30.9 s · 10.8 m · (-14.84, 1.47, 7.65) · OK · Los dos edificios existen
+31.6 s · 10.8 m · (-10.04, 1.43, 8.62) · OK · El punto de partida está en la calle
+31.7 s · 10.8 m · (-10.04, 1.43, 8.62) · OK · SaveSystem escribió la partida de calle tras jugar los requisitos
+31.7 s · 10.8 m · (-10.04, 1.43, 8.62) · OK · Se carga el archivo de calle del recorrido
+32.3 s · 10.8 m · (-10.04, 1.43, 8.62) · FALLO · C11.05 pendiente al pie de la subida

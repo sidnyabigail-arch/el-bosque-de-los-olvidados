@@ -1,0 +1,10 @@
+captura	contexto	camara	objetivo visible	acción ofrecida	signos ! visibles	flecha visible
+S00-inicio	Exploration	Ter	(oculto)		0	False
+S00-marca-de-tiza	Exploration	Ter	(oculto)	Examinar la marca de tiza	0	False
+S00-mora-puente	Exploration	Ter	Sigue el sendero y habla con Mora en el puente.	Hablar con Mora	1	False
+S00-saludo	Dialogue	Ter	(oculto)		0	False
+S01-mora-primera-tabla	Dialogue	Ter	(oculto)		0	False
+S01-mora-segunda-tabla	Dialogue	Ter	(oculto)		0	False
+S01-dos-tablas	Exploration	Ter	Busca las tablas junto a la piedra blanca del puente y en el claro del mojón.	Hablar con Mora	0	False
+S01-tabla-del-rio	Exploration	Ter	Recoge la tabla del claro del mojón, camino atrás.		0	False
+S02-corteza	Combat	Iso	Desarma la Corteza del mojón.		0	False

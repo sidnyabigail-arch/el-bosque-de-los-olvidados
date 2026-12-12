@@ -1,0 +1,10 @@
+1.3 s · 0.0 m · (125.00, 3.99, 30.00) · OK · El mirador transitable entra en TER
+2.8 s · 0.0 m · (125.00, 3.99, 30.00) · OK · Mirador · giro pleno 38.4°, stick al 45 % 10.5°
+3.4 s · 0.0 m · (125.33, 3.99, 29.95) · OK · Mirador · W y ratón: 0.34 m; yaw 12.0°, pitch 5.6°
+5.1 s · 0.0 m · (125.33, 3.99, 29.95) · OK · Límite interior 60.0°
+5.5 s · 0.0 m · (125.33, 3.99, 29.95) · OK · La conversación conserva el encuadre
+5.9 s · 0.0 m · (-4.60, 0.81, -122.40) · OK · El claro del sendero entra en TER exterior
+7.4 s · 0.0 m · (-2.57, 0.02, -121.66) · OK · Paso lateral exterior 2.16 m; giro involuntario 0.0°
+8.0 s · 0.0 m · (-4.16, 0.02, -121.28) · OK · Dos sticks con rumbo de entrada mantenido · desfase rumbo/vista 0.0°
+9.0 s · 0.0 m · (3.53, 0.02, -124.36) · OK · Movimiento reducido en una curva: giro automático 0.0°
+11.4 s · 0.0 m · (-4.60, 0.73, -122.40) · OK · Órbita exterior continua 240.1°

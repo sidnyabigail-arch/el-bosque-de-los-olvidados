@@ -1,0 +1,104 @@
+preguntar · OK · Control tras la carga
+preguntar · OK · Semilla de la cinta antes del corto
+preguntar · OK · La proximidad activa el corto real
+preguntar · OK · La elección aparece sin confirmar una línea previa
+preguntar · OK · Las dos opciones preceden a la voz de Tú y a la contradicción
+preguntar · OK · El mando enfoca la rama preguntar
+preguntar · OK · La pregunta de Tú aparece tras elegirla
+preguntar · OK · Pip responde a la pregunta
+preguntar · OK · El corto concluye por su salida natural
+preguntar · OK · Secuencia de voces observada: Tú|¿Viste lo del cobertizo? / Pip|¿Qué cobertizo? Ahí nunca hubo nada.
+preguntar · OK · La elección de Pip corresponde a la rama
+preguntar · OK · El cuaderno conserva la versión correcta del solar
+preguntar · OK · El corto devuelve la exploración y dirige a Brumo
+preguntar · OK · El stick mueve al gato después del corto
+preguntar · OK · Brumo está disponible en el porche
+preguntar · OK · El interactor enfoca al carpintero
+preguntar · OK · Se localizó la acción Interact del lector actual
+preguntar · OK · Mando, A libre y foco estables antes de hablar · frame=437, mando=True/True, asignado=True, A=False, Interact=Waiting, contexto=Exploration, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=/False
+preguntar · OK · A ejecutó Interact en Brumo · evento=True, receptor=Hablar con Brumo · frame=438, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+preguntar · OK · Se abrió el menú del carpintero · frame=438, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+preguntar · OK · El menú ofrece una sola vez el tema del cobertizo
+preguntar · OK · El mando selecciona el relato del cobertizo
+preguntar · Tú | Vi un cobertizo deshacerse entre raíces blancas. Solo quedó la hierba.
+preguntar · Brumo | No recuerdo ningún cobertizo. El soporte de bronce junto al pozo de la plaza solo puede sostener un ramal.
+preguntar · Brumo | El ramal que proteges con la campanilla sigue en su sitio al amanecer.
+preguntar · OK · El carpintero explica el límite del soporte
+preguntar · OK · La charla vuelve al menú y consume solo el tema
+preguntar · OK · B cierra la charla y devuelve el control
+preguntar · OK · El cuaderno dirige al soporte del pozo
+preguntar · OK · Se guarda esta rama
+preguntar · OK · Se recarga la misma ranura privada
+preguntar · OK · Control tras la carga
+preguntar · OK · La elección de Pip corresponde a la rama
+preguntar · OK · El cuaderno conserva la versión correcta del solar
+preguntar · OK · El guardado conserva el tema de Brumo ya contado
+preguntar · OK · La recarga conserva el objetivo del pozo
+seguir · OK · Siguiente rama desde la misma semilla
+seguir · OK · Control tras la carga
+seguir · OK · Semilla de la cinta antes del corto
+seguir · OK · La proximidad activa el corto real
+seguir · OK · La elección aparece sin confirmar una línea previa
+seguir · OK · Las dos opciones preceden a la voz de Tú y a la contradicción
+seguir · OK · El mando enfoca la rama seguir
+seguir · OK · El corto concluye por su salida natural
+seguir · OK · Secuencia de voces observada: silencio
+seguir · OK · La elección de Pip corresponde a la rama
+seguir · OK · El cuaderno conserva la versión correcta del solar
+seguir · OK · El corto devuelve la exploración y dirige a Brumo
+seguir · OK · El stick mueve al gato después del corto
+seguir · OK · Brumo está disponible en el porche
+seguir · OK · El interactor enfoca al carpintero
+seguir · OK · Se localizó la acción Interact del lector actual
+seguir · OK · Mando, A libre y foco estables antes de hablar · frame=799, mando=True/True, asignado=True, A=False, Interact=Waiting, contexto=Exploration, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=/False
+seguir · OK · A ejecutó Interact en Brumo · evento=True, receptor=Hablar con Brumo · frame=800, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+seguir · OK · Se abrió el menú del carpintero · frame=800, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+seguir · OK · El menú ofrece una sola vez el tema del cobertizo
+seguir · OK · El mando selecciona el relato del cobertizo
+seguir · Tú | Vi un cobertizo deshacerse entre raíces blancas. Solo quedó la hierba.
+seguir · Brumo | No recuerdo ningún cobertizo. El soporte de bronce junto al pozo de la plaza solo puede sostener un ramal.
+seguir · Brumo | El ramal que proteges con la campanilla sigue en su sitio al amanecer.
+seguir · OK · El carpintero explica el límite del soporte
+seguir · OK · La charla vuelve al menú y consume solo el tema
+seguir · OK · B cierra la charla y devuelve el control
+seguir · OK · El cuaderno dirige al soporte del pozo
+seguir · OK · Se guarda esta rama
+seguir · OK · Se recarga la misma ranura privada
+seguir · OK · Control tras la carga
+seguir · OK · La elección de Pip corresponde a la rama
+seguir · OK · El cuaderno conserva la versión correcta del solar
+seguir · OK · El guardado conserva el tema de Brumo ya contado
+seguir · OK · La recarga conserva el objetivo del pozo
+omitir · OK · Siguiente rama desde la misma semilla
+omitir · OK · Control tras la carga
+omitir · OK · Semilla de la cinta antes del corto
+omitir · OK · La proximidad activa el corto real
+omitir · OK · B omite el corto antes de la pregunta
+omitir · OK · Secuencia de voces observada: silencio
+omitir · OK · La elección de Pip corresponde a la rama
+omitir · OK · El cuaderno conserva la versión correcta del solar
+omitir · OK · El corto devuelve la exploración y dirige a Brumo
+omitir · OK · El stick mueve al gato después del corto
+omitir · OK · Brumo está disponible en el porche
+omitir · OK · El interactor enfoca al carpintero
+omitir · OK · Se localizó la acción Interact del lector actual
+omitir · OK · Mando, A libre y foco estables antes de hablar · frame=893, mando=True/True, asignado=True, A=False, Interact=Waiting, contexto=Exploration, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=/False
+omitir · OK · A ejecutó Interact en Brumo · evento=True, receptor=Hablar con Brumo · frame=894, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+omitir · OK · Se abrió el menú del carpintero · frame=894, mando=True/True, asignado=True, A=True, Interact=Performed, contexto=Dialogue, cámara=Iso/True, gato ocupado=False, bloqueado=False, foco=Hablar con Brumo/Ready, distancia=0.88, diálogo=Brumo/True
+omitir · OK · El menú ofrece una sola vez el tema del cobertizo
+omitir · OK · El mando selecciona el relato del cobertizo
+omitir · Tú | Vi un cobertizo deshacerse entre raíces blancas. Solo quedó la hierba.
+omitir · Brumo | No recuerdo ningún cobertizo. El soporte de bronce junto al pozo de la plaza solo puede sostener un ramal.
+omitir · Brumo | El ramal que proteges con la campanilla sigue en su sitio al amanecer.
+omitir · OK · El carpintero explica el límite del soporte
+omitir · OK · La charla vuelve al menú y consume solo el tema
+omitir · OK · B cierra la charla y devuelve el control
+omitir · OK · El cuaderno dirige al soporte del pozo
+omitir · OK · Se guarda esta rama
+omitir · OK · Se recarga la misma ranura privada
+omitir · OK · Control tras la carga
+omitir · OK · La elección de Pip corresponde a la rama
+omitir · OK · El cuaderno conserva la versión correcta del solar
+omitir · OK · El guardado conserva el tema de Brumo ya contado
+omitir · OK · La recarga conserva el objetivo del pozo
+omitir · FIN · tres variantes, charla, objetivo y recarga comprobados

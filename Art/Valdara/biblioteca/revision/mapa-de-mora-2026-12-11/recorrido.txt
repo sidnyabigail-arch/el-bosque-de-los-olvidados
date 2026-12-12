@@ -1,0 +1,7 @@
+0.6 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Al empezar, el cobertizo y su colisión existen sin pista registrada
+1.0 s · 0.0 m · (24.33, 0.02, -0.56) · OK · Al amanecer en la misma escena el bloqueo desaparece sin atribuir el testimonio
+1.4 s · 0.0 m · (24.33, 0.02, -0.56) · OK · Guardar y cargar · C04 · plaza después de oír a Mora, sin testimonio del cobertizo
+1.8 s · 0.0 m · (24.33, 0.02, -0.56) · OK · Al cargar C04 el apoyo del mapa está libre y el cuaderno conserva la ausencia de esa pista
+2.0 s · 0.3 m · (24.64, 0.02, -0.40) · OK · Acción visible · Examinar mapa del encargo
+2.5 s · 0.3 m · (24.74, 0.02, -0.35) · OK · El mando abre la inspección de Mora · Mapa del encargo
+3.0 s · 0.3 m · (24.74, 0.02, -0.35) · OK · El paso del farol coteja el testimonio de Mora y conserva la historia del cobertizo

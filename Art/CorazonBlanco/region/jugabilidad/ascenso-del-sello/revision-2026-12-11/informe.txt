@@ -1,0 +1,21 @@
+Dos entradas al Conservador OK
+OK    Empieza en la plaza de pruebas
+OK    Viaje real al Corazón 0
+OK    Llegada por TP al Conservador · variante 0 · (-0.70, -0.35, -12.90)
+OK    Enfoque real del círculo · Entrar en el anillo
+OK    El mando abre la arena · Defensa · soportes 0
+OK    Ataque de raíces y respuesta real con mando · Barrido · impactos 1 · soportes 1 · ligaduras rotas 0
+OK    Vuelta a la plaza
+OK    Viaje real al Corazón 1
+OK    Llegada por TP al Conservador · variante 1 · (-0.70, -0.35, -12.90)
+OK    Enfoque real del círculo · Volver al sello del Conservador
+OK    El mando abre la arena · Defensa · soportes 3
+OK    La voz sin huella devuelve al último apoyo sin estabilizar el sector
+OK    El pulso sobre las raíces asienta el peldaño 1 · altura 0.11
+OK    Un zarpazo real libera la atadura del peldaño 2
+OK    El pulso sobre las raíces asienta el peldaño 2 · altura 0.20
+OK    Un zarpazo real libera la atadura del peldaño 3
+OK    El pulso sobre las raíces asienta el peldaño 3 · altura 0.02
+OK    La subida devuelve el control al combate por las tres ligaduras
+OK    Ataque de raíces y respuesta real con mando · Cerco · impactos 1 · soportes 3 · ligaduras rotas 1
+OK    Vuelta a la plaza

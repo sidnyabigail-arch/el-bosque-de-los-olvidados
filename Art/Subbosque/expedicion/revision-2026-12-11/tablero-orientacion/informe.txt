@@ -1,0 +1,16 @@
+SUPERADO · Para la posición del tablero, el croquis y las pruebas vigentes del 12 de diciembre, consultar ../../revision-2026-12-12/tablero-orientacion/informe.md. Esta versión recoge el montaje anterior.
+
+Tablero de orientación del mercado · revisión del 12 de diciembre de 2026
+
+Punto de partida
+La escena aprobada Subbosque.unity contiene la mesa del mercado y la etapa de la expedición. El constructor previo añadía un LineRenderer a la raíz del tablero. Asignarle un nombre al componente renombraba el GameObject que el siguiente paso intentaba encontrar. El trazado cerrado, los destinos impresos y ocho luces tampoco correspondían al plano progresivo de la partida.
+
+Cambios
+ArchiveExpedition monta un poste y una tabla al activar la expedición en el mercado, en el punto del plano (618, 726), con la madera existente de la mesa de comedor. La inscripción «Mercado / Camino del pozo» mira hacia el desembarco. El punto de interacción queda delante de la tabla. La comprobación del nombre bajo la etapa impide añadirla dos veces. Los constructores SandboxBuilder.SubbosqueEscena y SandboxBuilder.ArchivoVivo ya no generan ni exigen la versión anterior.
+
+ArchiveStation conserva el ID subbosque.tablero_orientacion y usa una acción independiente de lectura. La placa del pozo sigue siendo la que fija el regreso y registra la nota. SubbosquePlanoVista pasa la ubicación de la consulta a SubbosquePlanoDibujo para colocar el halo y el texto «Estás aquí» en el mercado o el pozo. Los destinos y los trayectos siguen los requisitos de SubbosquePlano.
+
+Comprobaciones
+Se cotejaron en el YAML de la escena la mesa de comedor y su material de tabla. Las siete fuentes modificadas se compilaron primero fuera de Assets con EXTRA_RUNTIME y EXTRA_CS y «bash tools/region/compila.sh tablero_mercado_1212». Resultado: cuatro DLL; dos avisos CS0618 existentes en SandboxBuilder.Sendero.cs. Se comparó byte a byte cada fuente instalada con su copia compilada.
+
+SubbosquePlanoTest incorpora la consulta desde el mercado antes de fijar el regreso, verifica la posición del rótulo con respecto a «Mercado», comprueba las banderas y conserva la prueba de la placa del pozo. En esta intervención no se ejecutó Play. Quedan pendientes la observación de la inscripción y el alcance con mando en la escena activa, además de la reapertura tras cargar una partida de prueba. La escena aprobada y los perfiles permanecen sin editar.

@@ -1,0 +1,21 @@
+Final de la campaña · pacto OK
+OK    Existe la copia de partida · antes-de-la-campanilla.json
+OK    Cargar la copia · pacto
+OK    La orden se detuvo y el pacto sigue pendiente
+OK    El sello recibe Memoria
+OK    El sello recibe Cambio
+OK    El sello recibe Despedida
+OK    El sello del árbol
+OK    La campanilla abre el filtro: pacto restaurado (C13.05)
+OK    La campanilla inicia el corto del pacto
+OK    La partida previa sigue disponible mientras se proyecta la despedida
+OK    La silueta del Conservador se disuelve durante la despedida
+OK    Nara levanta del atril el registro de órdenes con la mano izquierda
+OK    La tinta cabe entre los cantos del volumen (0.49 × 0.14 m en la encuadernación)
+OK    El corto devuelve el mando y queda visto
+OK    El anillo se calma y el sendero vuelve a Valdara
+OK    El autoguardado del pacto incluye la despedida tras recuperar el control
+OK    Guardar en la ranura de prueba · El pacto restaurado → r7-pacto-restaurado.json
+OK    Existe la copia de partida · r7-pacto-restaurado.json
+OK    Cargar la copia · Pacto después del corto
+OK    Recargar conserva el pacto y la despedida vista

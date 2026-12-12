@@ -1,0 +1,7 @@
+2026-12-11T20:37:28.4128930Z · Inicio · pacto-registro
+2026-12-11T20:37:51.8315610Z · Controles · pacto-registro · Valdara
+2026-12-11T20:38:26.1476160Z · OK · pacto-registro
+2026-12-11T20:38:28.3390520Z · Inicio · pacto-saltar
+2026-12-11T20:38:36.8397930Z · Controles · pacto-saltar · Valdara
+2026-12-11T20:38:47.3691970Z · OK · pacto-saltar
+2026-12-11T20:38:47.9640310Z · FINAL · casos fallidos 0

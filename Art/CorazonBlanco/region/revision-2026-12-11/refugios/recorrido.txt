@@ -1,0 +1,24 @@
+0.6 s · 0.0 m · (0.00, -3.80, -68.20) · OK · La partida del arco norte llega al pie del árbol con los dos claros pendientes
+0.6 s · 0.0 m · (0.00, -3.80, -68.20) · Inicio a pie · Desde la señal de llegada hasta la primera grada
+4.3 s · 10.2 m · (2.66, -2.55, -58.24) · OK · Desde la señal de llegada hasta la primera grada a pie · 10.2 m recorridos
+5.9 s · 15.0 m · (6.22, -2.58, -54.95) · OK · Acción visible · Escuchar a la familia del vado
+6.4 s · 15.0 m · (6.23, -2.58, -54.94) · OK · La conversación abre una petición y deja pendiente la ayuda
+6.9 s · 15.8 m · (5.39, -2.58, -54.58) · OK · Acción visible · Levantar el farol del borde seco
+7.0 s · 15.8 m · (5.39, -2.58, -54.58) · OK · La tarea del terreno precede a la respuesta de sus habitantes
+7.0 s · 15.8 m · (5.39, -2.58, -54.58) · OK · Guardar y cargar · Farol de la familia en camino
+7.3 s · 15.8 m · (5.39, -2.58, -54.58) · OK · La familia sigue esperando y el gato conserva el farol tras cargar
+7.7 s · 16.3 m · (6.00, -2.58, -54.48) · OK · Acción visible · Colgar el farol al alcance de la familia
+7.8 s · 16.3 m · (6.02, -2.58, -54.48) · OK · La familia recibe su farol
+7.8 s · 16.3 m · (6.02, -2.58, -54.48) · Inicio a pie · Subir hasta el relevo de las dos vigías
+13.8 s · 33.1 m · (-2.87, -1.35, -40.34) · OK · Subir hasta el relevo de las dos vigías a pie · 16.8 m recorridos
+15.1 s · 35.4 m · (-5.08, -1.38, -39.78) · OK · Acción visible · Hablar con quienes levantaron el segundo refugio
+15.9 s · 35.4 m · (-5.08, -1.38, -39.78) · OK · La conversación abre una petición y deja pendiente la ayuda
+16.8 s · 35.8 m · (-4.68, -1.38, -39.61) · OK · Acción visible · Tensar la cuerda entre los puestos
+17.8 s · 35.8 m · (-4.68, -1.38, -39.61) · OK · La tarea del terreno precede a la respuesta de sus habitantes
+18.6 s · 35.8 m · (-4.68, -1.38, -39.61) · OK · Las dos vigías responden a la campanilla
+18.6 s · 35.8 m · (-4.68, -1.38, -39.61) · Inicio a pie · Regresar al surco del primer claro
+23.2 s · 48.8 m · (1.98, -2.55, -50.96) · OK · Regresar al surco del primer claro a pie · 13.0 m recorridos
+24.9 s · 50.4 m · (2.76, -2.55, -52.41) · OK · Acercarse a pie revela las grietas, antes de distinguir el terreno firme
+25.6 s · 52.4 m · (0.93, -2.58, -53.50) · OK · El desplazamiento lateral registra el alcance de la raíz sin pulsar acción
+27.3 s · 57.6 m · (3.00, -2.55, -58.29) · OK · Acción visible · Cruzar el claro hacia el conducto
+27.4 s · 57.6 m · (3.01, -2.55, -58.31) · OK · Comienza el primer encuentro y el segundo claro sigue pendiente

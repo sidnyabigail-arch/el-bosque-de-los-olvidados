@@ -1,0 +1,56 @@
+0.6 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Guardar y cargar · Punto inicial de C04.02 tras la primera noche, antes de la entrega
+1.0 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · El solar está en su variante de amanecer, sin la casa física de Pip
+1.7 s · 0.0 m · (-16.40, 0.02, 48.45) · Inicio situado en el patio con la cinta y el recibo de C04.02; a partir de aquí se usa el mando.
+1.7 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · La entrega y ambas misiones están por jugar
+1.7 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Acción visible · Hablar con Mora
+1.8 s · 0.0 m · (-16.40, 0.02, 48.45) · Tú · Mira el sello y el cierre. La ficha que fijamos con Lira acompaña tres sacos de harina y uno de sal.
+2.0 s · 0.0 m · (-16.40, 0.02, 48.45) · Mora · Ese giro en el cordón… Lo vi cuando repartíamos. ¿Adónde los llevaban?
+2.1 s · 0.0 m · (-16.40, 0.02, 48.45) · Tú · Al refugio de mantenimiento del este. Aquí está el recibo.
+2.3 s · 0.0 m · (-16.40, 0.02, 48.45) · Mora · Entonces alguien les lleva comida. Guarda el recibo. Volvamos por el puente de piedra. Voy a extender mi mapa junto al solar de Pip.
+2.4 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · Mora recibe el recibo y se puede salir hacia la plaza sin pantalla final
+2.4 s · 0.0 m · (-16.40, 0.02, 48.45) · OK · La guía conduce desde el patio a la plaza · Rodea el molino por detrás. Cruza el puente de piedra y baja a la plaza con Mora.
+3.1 s · 0.0 m · (-16.09, 0.02, 48.36) · OK · Mora ha caminado más de un metro desde donde entregamos el recibo
+3.1 s · 0.0 m · (-16.07, 0.02, 48.36) · Inicio a pie · Patio, puente de piedra y borde oriental de la plaza
+42.2 s · 110.5 m · (22.68, 0.02, -3.38) · OK · Patio, puente de piedra y borde oriental de la plaza a pie · 110.5 m recorridos
+44.2 s · 116.3 m · (27.35, 0.02, -0.29) · OK · Acción visible · Extender la cinta y el recibo
+44.4 s · 116.3 m · (27.36, 0.02, -0.28) · OK · La cinta y el recibo abren el contraste
+62.6 s · 116.3 m · (27.36, 0.02, -0.28) · OK · Mora ha llegado al solar con su propio diálogo
+62.6 s · 116.3 m · (27.36, 0.02, -0.28) · Instantes de llegada, Mora presente en 1 puesto(s) en el primer cuadro
+62.7 s · 116.3 m · (27.36, 0.02, -0.28) · OK · Mora en un solo puesto · (23.52, 0.00, 0.68)
+62.7 s · 116.3 m · (27.36, 0.02, -0.28) · OK · Brumo en un solo puesto · (23.93, 0.00, -2.60)
+62.7 s · 116.3 m · (27.36, 0.02, -0.28) · OK · Lira en un solo puesto · (31.84, 0.00, -1.69)
+64.2 s · 126.4 m · (23.81, 0.02, -2.95) · OK · Acción visible · Hablar con Brumo
+64.4 s · 126.4 m · (23.83, 0.02, -2.95) · Brumo · Ajusté estas dos hojas a la ventana de esa casa. Lo saben mis manos, aunque no recuerdo para quién. Pasé la lima de una a otra por detrás: al cerrarlas, las dos rayas hacen una sola.
+64.5 s · 126.4 m · (23.83, 0.02, -2.95) · Brumo · Te presto el herraje. Gíralo y enséñame en qué cara se juntan las dos rayas.
+64.7 s · 126.4 m · (23.83, 0.02, -2.95) · OK · Testimonio de Brumo oído antes del cotejo
+64.7 s · 126.4 m · (23.83, 0.02, -2.95) · OK · El testigo da una pista reconocible antes de examinar su objeto · por detrás
+65.7 s · 126.7 m · (24.16, 0.02, -3.12) · OK · Acción visible · Examinar cierre de dos hojas
+66.7 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Inspección de cierre accesible
+66.8 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Una comparación equivocada permite volver a examinar la prueba
+67.2 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Cancelar conserva lo que dijo el testigo
+67.2 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Acción visible · Examinar cierre de dos hojas
+67.7 s · 126.7 m · (25.13, 0.02, -3.58) · OK · La inspección comienza señalando la primera opción · Anverso
+67.7 s · 126.7 m · (25.13, 0.02, -3.58) · OK · El mando muestra cómo girar o seleccionar y cómo volver
+68.4 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Se puede elegir a partir de la pista y del rótulo visible · Reverso de la bisagra   ·   ← → Girar el cierre   ·   A Señalar   ·   B Volver
+68.4 s · 126.7 m · (25.13, 0.02, -3.58) · OK · La selección física coincide con la opción visible · reverso del herraje
+68.8 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Objeto y testimonio de Brumo contrastados
+68.8 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Guardar y cargar · Primer testimonio, cierre contrastado
+69.2 s · 126.7 m · (25.13, 0.02, -3.58) · OK · Recargar tras comenzar por Brumo respeta la primera prueba y deja dos testimonios pendientes
+71.2 s · 132.7 m · (31.00, 0.02, -2.12) · OK · Acción visible · Hablar con Lira
+71.3 s · 132.7 m · (31.01, 0.02, -2.12) · Lira · Vi el cordón violeta cuando entró el paquete de víveres. Guardé el registro en mi armario; todavía se ven las dos puntadas al lado del sello.
+71.5 s · 132.7 m · (31.01, 0.02, -2.12) · Lira · Abre el registro y señala el asiento que coincide con el recibo de harina y sal que le enseñaste a Mora.
+71.6 s · 132.7 m · (31.01, 0.02, -2.12) · OK · Testimonio de Lira oído antes del cotejo
+71.6 s · 132.7 m · (31.01, 0.02, -2.12) · OK · El testigo da una pista reconocible antes de examinar su objeto · harina y sal
+72.7 s · 133.1 m · (30.47, 0.02, -2.25) · OK · Acción visible · Examinar registro de paquetes
+73.3 s · 133.1 m · (30.55, 0.02, -2.57) · OK · Inspección de paquete accesible
+73.3 s · 133.1 m · (30.55, 0.02, -2.57) · OK · La inspección comienza señalando la primera opción · Aceite · rueda
+73.3 s · 133.1 m · (30.55, 0.02, -2.57) · OK · El mando muestra cómo girar o seleccionar y cómo volver
+73.5 s · 133.1 m · (30.55, 0.02, -2.57) · OK · Se puede elegir a partir de la pista y del rótulo visible · Harina y sal · casa   ·   ← → Resguardo   ·   A Señalar   ·   B Volver
+73.5 s · 133.1 m · (30.55, 0.02, -2.57) · OK · La selección física coincide con la opción visible · marca central del tablero
+74.0 s · 133.1 m · (30.55, 0.02, -2.57) · OK · Objeto y testimonio de Lira contrastados
+76.3 s · 140.0 m · (24.34, 0.02, 0.13) · OK · Acción visible · Hablar con Mora
+76.4 s · 140.0 m · (24.33, 0.02, 0.13) · Mora · Cuando salí con el primer carro, vi un farol encendido al este. Allí pasé los sacos al carro del refugio. El barro de las ruedas sigue en mi mapa. La casa, no.
+76.5 s · 140.0 m · (24.33, 0.02, 0.13) · Mora · Yo llegué hasta el relevo. Señala en mi mapa dónde hice la entrega; el recibo cuenta adónde llegó el otro carro.
+76.7 s · 140.0 m · (24.33, 0.02, 0.13) · OK · Testimonio de Mora oído antes del cotejo
+76.7 s · 140.0 m · (24.33, 0.02, 0.13) · OK · El testigo da una pista reconocible antes de examinar su objeto · farol
+76.7 s · 140.0 m · (24.33, 0.02, 0.13) · FALLO · No pude enfocar Mapa del encargo ((24.75, 0.50, 0.28)), se ofrece «Hablar con Mora». 

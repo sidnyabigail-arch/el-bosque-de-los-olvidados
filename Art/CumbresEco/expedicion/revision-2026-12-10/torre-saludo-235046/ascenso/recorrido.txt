@@ -1,0 +1,26 @@
+6.0 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Cargar la llegada con el mando en reposo
+6.4 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Campaña de la Aldea con la llave y una sola prueba cotejada
+6.4 s · 0.0 m · (0.30, 0.02, -14.41) · OK · Llegada al pie de la escalera con regreso disponible
+6.4 s · 0.0 m · (0.30, 0.02, -14.41) · OK · La primera visita comienza sin signos y con el pórtico cerrado
+6.6 s · 0.0 m · (0.30, 0.02, -14.41) · Inicio a pie · Primera grada
+14.1 s · 15.3 m · (-0.75, 1.12, -0.71) · OK · Primera grada a pie · 15.3 m recorridos
+14.2 s · 15.3 m · (-0.75, 1.12, -0.71) · OK · Acción visible · Tocar la secuencia del campanario bajo
+14.4 s · 15.3 m · (-0.75, 1.12, -0.71) · OK · El atril incorpora solo su signo · 1
+15.4 s · 15.3 m · (-0.75, 1.12, -0.71) · Inicio a pie · Rastrillo y anilla
+23.9 s · 30.3 m · (5.03, 1.77, 8.68) · OK · Rastrillo y anilla a pie · 15.0 m recorridos
+24.0 s · 30.3 m · (5.03, 1.77, 8.68) · OK · La campanilla recoge las raíces
+24.0 s · 30.3 m · (5.03, 1.77, 8.68) · Inicio a pie · Segunda grada
+29.9 s · 40.2 m · (1.46, 3.12, 16.50) · OK · Segunda grada a pie · 9.9 m recorridos
+29.9 s · 40.2 m · (1.46, 3.12, 16.50) · OK · Acción visible · Tocar la secuencia del campanario medio
+30.1 s · 40.2 m · (1.46, 3.12, 16.50) · OK · El atril incorpora solo su signo · 2
+31.1 s · 40.2 m · (1.46, 3.12, 16.50) · Inicio a pie · Cornisa y grada alta
+47.6 s · 74.7 m · (-4.50, 4.82, 45.36) · OK · Cornisa y grada alta a pie · 34.6 m recorridos
+47.7 s · 74.7 m · (-4.50, 4.82, 45.36) · OK · Acción visible · Tocar la secuencia del campanario alto
+47.9 s · 74.7 m · (-4.50, 4.82, 45.36) · OK · El atril incorpora solo su signo · 3
+48.9 s · 74.7 m · (-4.50, 4.82, 45.36) · Inicio a pie · Regreso al puente alto
+67.1 s · 113.5 m · (21.25, 4.00, 27.27) · OK · Regreso al puente alto a pie · 38.8 m recorridos
+67.4 s · 113.8 m · (21.24, 4.00, 26.92) · OK · Acción visible · Accionar la palanca de retorno
+67.6 s · 113.8 m · (21.24, 4.00, 26.92) · OK · El retorno queda abierto desde la meseta
+67.6 s · 113.8 m · (21.24, 4.00, 26.92) · Inicio a pie · Mecanismo del oficio
+70.0 s · 118.5 m · (24.74, 4.00, 30.52) · OK · Mecanismo del oficio a pie · 4.8 m recorridos
+73.4 s · 121.7 m · (22.20, 4.00, 31.34) · FALLO · No pude enfocar Disco_Oficio_1 ((22.50, 7.01, 31.26)), se ofrece ninguno. 

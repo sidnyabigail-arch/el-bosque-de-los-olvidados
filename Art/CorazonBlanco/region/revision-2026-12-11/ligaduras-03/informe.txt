@@ -1,0 +1,8 @@
+Final de la campaña · ligaduras con 1 fallo(s)
+OK    Existe la copia de partida · r7-fase2-sello.json
+OK    Cargar la copia · ligaduras
+OK    La casa está resuelta y faltan las ligaduras
+OK    Acción disponible · corazon.final.meetkeeper.0 «Volver al sello del Conservador»
+OK    Acción visible · Volver al sello del Conservador
+OK    El Conservador comienza con tres ligaduras pendientes
+FALLO Las tres ligaduras ceden con movimiento, zarpazo y campanilla

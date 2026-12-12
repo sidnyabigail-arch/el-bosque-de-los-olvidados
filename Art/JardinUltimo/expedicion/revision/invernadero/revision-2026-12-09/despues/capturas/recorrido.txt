@@ -1,0 +1,86 @@
+5.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · El ensayo se inicia en JardinUltimo
+5.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Escena instalada, partida situada anterior al conducto
+5.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · La puerta no adelanta el hallazgo de las raíces
+5.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Se puede seguir la pista antes de hablar con Lira
+6.0 s · 0.7 m · (-5.64, 0.11, 2.21) · OK · Acción visible · Entrar en el invernadero
+7.5 s · 0.7 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+7.5 s · 0.7 m · (94.00, 0.02, -2.90) · OK · La reja y el registro empiezan cerrados
+8.3 s · 1.6 m · (93.21, 0.02, -2.21) · OK · Acción visible · Orientar el espejo del rosetón
+8.4 s · 1.6 m · (93.21, 0.02, -2.21) · OK · El primer espejo conserva su posición discreta
+9.1 s · 2.8 m · (93.66, 0.02, -3.37) · OK · Acción visible · Volver al Jardín
+10.6 s · 2.8 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+10.6 s · 2.8 m · (-5.35, 0.02, 1.84) · OK · Guardar y cargar · Fuera del invernadero con un espejo dirigido
+10.8 s · 2.8 m · (-5.35, 0.02, 1.84) · OK · El ajuste permanece al salir y cargar
+11.2 s · 3.2 m · (-5.66, 0.12, 2.21) · OK · Acción visible · Entrar en el invernadero
+12.7 s · 3.2 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+13.3 s · 4.2 m · (94.85, 0.02, -2.16) · OK · Acción visible · Orientar el espejo del cilindro
+14.1 s · 4.2 m · (94.85, 0.02, -2.16) · OK · Desviar un haz a la otra pared deja el cilindro apagado
+14.1 s · 4.2 m · (94.85, 0.02, -2.16) · OK · Acción visible · Orientar el espejo del cilindro
+15.3 s · 6.7 m · (93.89, 0.02, 0.27) · OK · Acción visible · Girar el selector (primavera)
+16.2 s · 6.7 m · (93.89, 0.02, 0.28) · OK · Acertar por tanteo conserva la lectura del desgaste
+16.4 s · 6.8 m · (94.00, 0.02, 0.35) · OK · Acción visible · Examinar el tope pulido
+17.1 s · 6.8 m · (94.51, 0.02, 0.69) · OK · La inscripción se puede leer en INS · jardin.invernadero.desgaste
+17.6 s · 6.8 m · (94.51, 0.02, 0.69) · OK · El parche pulido destella al examinar el desgaste
+18.7 s · 6.8 m · (94.51, 0.02, 0.69) · OK · Lectura persistente · jardin.invernadero.desgaste
+18.7 s · 6.8 m · (94.51, 0.02, 0.69) · OK · Los haces y el desgaste dan acceso al registro, la reja sigue cerrada
+19.7 s · 8.6 m · (92.56, 0.02, 0.85) · OK · Acción visible · Examinar el cilindro de la Guardiana
+20.5 s · 8.6 m · (91.88, 0.02, 0.91) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+21.1 s · 8.6 m · (91.88, 0.02, 0.91) · OK · El cilindro da su vuelta al examinarlo
+22.1 s · 8.6 m · (91.88, 0.02, 0.91) · OK · Lectura persistente · jardin.invernadero.conversacion
+23.4 s · 8.6 m · (91.88, 0.02, 0.91) · OK · Al leer la conversación se abre el paso al altar
+24.6 s · 11.3 m · (93.66, 0.02, 2.92) · OK · Acción visible · Examinar el sello del altar
+25.4 s · 11.3 m · (93.99, 0.02, 3.36) · OK · La inscripción se puede leer en INS · jardin.invernadero.altar
+26.8 s · 11.3 m · (93.99, 0.02, 3.36) · OK · Lectura persistente · jardin.invernadero.altar
+26.8 s · 11.3 m · (93.99, 0.02, 3.36) · OK · Guardar y cargar · El sello del altar
+27.3 s · 11.3 m · (93.99, 0.02, 3.36) · OK · La recarga devuelve al altar dentro de la sala abierta
+28.0 s · 13.2 m · (92.61, 0.02, 1.77) · OK · Acción visible · Examinar el cilindro de la Guardiana
+29.1 s · 13.2 m · (91.87, 0.02, 0.92) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+29.5 s · 13.2 m · (91.87, 0.02, 0.92) · OK · Con movimiento reducido el cilindro no gira
+30.4 s · 13.2 m · (91.87, 0.02, 0.92) · OK · Lectura persistente · jardin.invernadero.conversacion
+30.4 s · 13.2 m · (91.87, 0.02, 0.92) · OK · Releer conserva una sola prueba con procedencia
+32.3 s · 17.8 m · (93.65, 0.02, -3.34) · OK · Acción visible · Volver al Jardín
+33.8 s · 17.8 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+33.8 s · 17.8 m · (-5.35, 0.02, 1.84) · OK · Salida libre con el testimonio sin alterar la visita a Lira
+3.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · El ensayo se inicia en JardinUltimo
+3.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Escena instalada, partida situada anterior al conducto
+3.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · La puerta no adelanta el hallazgo de las raíces
+3.3 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Se puede seguir la pista antes de hablar con Lira
+3.9 s · 0.7 m · (-5.65, 0.12, 2.22) · OK · Acción visible · Entrar en el invernadero
+5.4 s · 0.7 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+5.4 s · 0.7 m · (94.00, 0.02, -2.90) · OK · La reja y el registro empiezan cerrados
+6.2 s · 1.7 m · (93.17, 0.02, -2.17) · OK · Acción visible · Orientar el espejo del rosetón
+6.3 s · 1.7 m · (93.16, 0.02, -2.17) · OK · El primer espejo conserva su posición discreta
+7.0 s · 2.9 m · (93.66, 0.02, -3.40) · OK · Acción visible · Volver al Jardín
+8.5 s · 2.9 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+8.5 s · 2.9 m · (-5.35, 0.02, 1.84) · OK · Guardar y cargar · Fuera del invernadero con un espejo dirigido
+8.7 s · 2.9 m · (-5.35, 0.02, 1.84) · OK · El ajuste permanece al salir y cargar
+9.1 s · 3.3 m · (-5.66, 0.13, 2.22) · OK · Acción visible · Entrar en el invernadero
+10.6 s · 3.3 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+11.1 s · 4.3 m · (94.77, 0.02, -2.23) · OK · Acción visible · Orientar el espejo del cilindro
+11.9 s · 4.3 m · (94.77, 0.02, -2.23) · OK · Desviar un haz a la otra pared deja el cilindro apagado
+12.0 s · 4.3 m · (94.77, 0.02, -2.23) · OK · Acción visible · Orientar el espejo del cilindro
+13.1 s · 6.7 m · (93.90, 0.02, 0.17) · OK · Acción visible · Girar el selector (primavera)
+14.0 s · 6.7 m · (93.90, 0.02, 0.18) · OK · Acertar por tanteo conserva la lectura del desgaste
+14.2 s · 7.0 m · (94.18, 0.02, 0.42) · OK · Acción visible · Examinar el tope pulido
+14.9 s · 7.0 m · (94.51, 0.02, 0.69) · OK · La inscripción se puede leer en INS · jardin.invernadero.desgaste
+15.4 s · 7.0 m · (94.51, 0.02, 0.69) · OK · El parche pulido destella al examinar el desgaste
+16.5 s · 7.0 m · (94.51, 0.02, 0.69) · OK · Lectura persistente · jardin.invernadero.desgaste
+16.5 s · 7.0 m · (94.51, 0.02, 0.69) · OK · Los haces y el desgaste dan acceso al registro, la reja sigue cerrada
+17.5 s · 8.9 m · (92.55, 0.02, 0.85) · OK · Acción visible · Examinar el cilindro de la Guardiana
+18.3 s · 8.9 m · (91.87, 0.02, 0.91) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+18.8 s · 8.9 m · (91.87, 0.02, 0.91) · OK · El cilindro da su vuelta al examinarlo
+19.9 s · 8.9 m · (91.87, 0.02, 0.91) · OK · Lectura persistente · jardin.invernadero.conversacion
+21.2 s · 8.9 m · (91.87, 0.02, 0.91) · OK · Al leer la conversación se abre el paso al altar
+22.5 s · 11.6 m · (93.71, 0.02, 2.98) · OK · Acción visible · Examinar el sello del altar
+23.1 s · 11.6 m · (93.99, 0.02, 3.36) · OK · La inscripción se puede leer en INS · jardin.invernadero.altar
+24.7 s · 11.6 m · (93.99, 0.02, 3.36) · OK · Lectura persistente · jardin.invernadero.altar
+24.7 s · 11.6 m · (93.99, 0.02, 3.36) · OK · Guardar y cargar · El sello del altar
+25.4 s · 11.6 m · (93.99, 0.02, 3.36) · OK · La recarga devuelve al altar dentro de la sala abierta
+26.1 s · 13.4 m · (92.62, 0.02, 1.77) · OK · Acción visible · Examinar el cilindro de la Guardiana
+27.2 s · 13.4 m · (91.87, 0.02, 0.92) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+27.7 s · 13.4 m · (91.87, 0.02, 0.92) · OK · Con movimiento reducido el cilindro no gira
+28.6 s · 13.4 m · (91.87, 0.02, 0.92) · OK · Lectura persistente · jardin.invernadero.conversacion
+28.6 s · 13.4 m · (91.87, 0.02, 0.92) · OK · Releer conserva una sola prueba con procedencia
+30.4 s · 18.0 m · (93.64, 0.02, -3.31) · OK · Acción visible · Volver al Jardín
+32.0 s · 18.0 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+32.0 s · 18.0 m · (-5.35, 0.02, 1.84) · OK · Salida libre con el testimonio sin alterar la visita a Lira

@@ -1,0 +1,4 @@
+Dial enfocado y listo en el rellano
+FALLO · System.InvalidOperationException: Queda un objetivo del reloj enfocado abajo: Orientar la aguja · Segundo día · tres muescas
+  at Script+<Sequence>d__15.MoveNext () [0x002a2] in eval.cs:78 
+  at Script+<Guard>d__16.MoveNext () [0x00055] in eval.cs:104 

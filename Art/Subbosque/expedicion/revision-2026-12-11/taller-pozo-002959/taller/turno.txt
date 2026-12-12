@@ -1,0 +1,6 @@
+Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
+Prueba de taller de C11 desde /home/usuario/Projects-SSD/Game/Art/Valdara/jugabilidad/regreso/revision-2026-12-11/campana-pozo-0016/plaza/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/Subbosque/expedicion/revision-2026-12-11/taller-pozo-002959/taller
+FALLO al completar taller
+Partidas restauradas y verificadas por SHA-256.
+Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
+Resultado del turno: 1

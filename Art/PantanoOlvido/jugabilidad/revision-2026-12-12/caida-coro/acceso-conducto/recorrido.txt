@@ -1,0 +1,29 @@
+Desde (-3.194, 0.056, 17.570) sobre Cinta-coro-centro; conducto oriental (-2.003, 0.888, 21.577)
+Paso 1 (-3.197, 0.079, 17.588) piso=Cinta-coro-centro y=0.058 barrera=Cinta-coro-centro y=0.193 grounded=True
+Paso 1 (-3.236, 0.120, 17.797) piso=Cinta-coro-centro y=0.088 barrera=Cinta-coro-centro y=0.234 grounded=True
+Paso 1 (-3.281, 0.214, 18.039) piso=Cinta-coro-centro y=0.181 barrera=Cinta-coro-centro y=0.328 grounded=True
+Paso 1 (-3.326, 0.309, 18.284) piso=Cinta-coro-centro y=0.276 barrera=Cinta-coro-centro y=0.423 grounded=True
+Paso 1 (-3.371, 0.403, 18.527) piso=Cinta-coro-centro y=0.370 barrera=Cinta-coro-centro y=0.517 grounded=True
+Paso 1 (-3.416, 0.497, 18.770) piso=Cinta-coro-centro y=0.465 barrera=Cinta-coro-centro y=0.611 grounded=True
+Paso 1 (-3.460, 0.591, 19.012) piso=Cinta-coro-centro y=0.558 barrera=Cinta-coro-centro y=0.705 grounded=True
+Paso 1 (-3.506, 0.686, 19.259) piso=Cinta-coro-centro y=0.654 barrera=Cinta-coro-centro y=0.800 grounded=True
+Paso 1 (-3.551, 0.851, 19.500) piso=Cinta-coro-centro y=0.748 barrera=ninguno grounded=True
+Paso 1 (-3.596, 0.908, 19.743) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Hito 1 destino=(-3.618, 0.888, 19.864) real=(-3.614, 0.908, 19.840) piso=Terrasse-coro y=0.888
+Paso 2 (-3.547, 0.908, 19.938) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 2 (-3.387, 0.908, 20.127) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Hito 2 destino=(-3.200, 0.888, 20.350) real=(-3.244, 0.908, 20.297) piso=Cinta-coro-centro y=0.888
+Paso 3 (-3.190, 0.908, 20.313) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 3 (-2.952, 0.908, 20.380) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 3 (-2.712, 0.908, 20.448) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 3 (-2.474, 0.908, 20.516) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 3 (-2.238, 0.908, 20.582) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Hito 3 destino=(-2.000, 0.888, 20.650) real=(-2.022, 0.908, 20.644) piso=Terrasse-coro y=0.888
+Paso 4 (-1.990, 0.908, 20.687) piso=Terrasse-coro y=0.888 barrera=ninguno grounded=True
+Paso 4 (-1.990, 0.908, 20.935) piso=Terrasse-coro y=0.888 barrera=Conducto del este y=1.148 grounded=True
+Hito 4 destino=(-1.990, 0.888, 21.260) real=(-1.990, 0.908, 21.098) piso=Terrasse-coro y=0.888
+Aproximación final (-1.990, 0.908, 21.098) distancia=0.48 ángulo frontal=1.5 conductoEnVisor=(0.50, 0.53, 40.58) focoInteracción=ninguno
+Pulso con mando · abierto=True roto=False
+Zarpazo con mando · roto=True bandera oriental=True
+Final físico (-1.990, 0.908, 21.112) piso=Terrasse-coro y=0.888 grounded=True
+FIN · Escalera central, centro de la terraza y conducto oriental roto con pulso y zarpazo

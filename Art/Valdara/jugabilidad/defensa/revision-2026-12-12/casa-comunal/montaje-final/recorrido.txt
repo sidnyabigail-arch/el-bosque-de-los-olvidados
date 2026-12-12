@@ -1,0 +1,17 @@
+Interacción · Ver trabajar al verdadero Brumo
+Línea 1 · Brumo · La reparación aguantará. Cada golpe es para sostener una casa en la que vive alguien.
+Línea 2 · Tú · Veo cómo sujeta la tabla con una mano. Dentro de la casa comunal suena ese mismo martillo.
+Montaje tras encontrar a Brumo · CasaComunal_v1 · (-2.28, 0.02, 3.41)
+Interacción · Entrar en la casa comunal
+Interacción · Escuchar la frase que repite la casa
+Línea 1 · Eco de Brumo · Cada golpe es para sostener una casa en la que vive alguien.
+Encuadre TER · gato (0.500, 0.260, 1.999) · Brumo (0.394, 0.373, 2.649) · cámara (179.620, 1.020, -41.499)
+Contraplano · gato (0.452, 0.324, 3.231) · Brumo (0.588, 0.332, 2.850) · entrada (0.383, 0.581, 7.248) · hastial sur True · cámara (180.700, 1.580, -36.570)
+Línea 2 · Eco de Brumo · Cada golpe es para sostener una casa en la que vive alguien.
+Línea 3 · Tú · Es la misma frase que oí en la plaza, hasta la pausa. ¿Por qué la repite sin tomar otra tabla?
+Interacción · Examinar el surco de la puerta
+Interacción · Acompañar a los refugiados hasta la salida
+Línea 1 · Eco de Brumo · Déjame quedarme. Todavía puedo clavar esta tabla.
+Línea 2 · Tú · Te escucho. Voy a soltar los conductos que tiran de la casa.
+Interacción · Descender a los dos conductos
+FIN · charla, evacuación, dos conductos en ISO · montaje nuevo

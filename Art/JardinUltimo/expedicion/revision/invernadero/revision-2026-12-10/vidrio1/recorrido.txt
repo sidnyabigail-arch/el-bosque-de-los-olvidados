@@ -1,0 +1,43 @@
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · El ensayo se inicia en JardinUltimo
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Escena instalada, partida situada anterior al conducto
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · La puerta no adelanta el hallazgo de las raíces
+5.9 s · 0.0 m · (-1.60, 0.02, -14.50) · OK · Se puede seguir la pista antes de hablar con Lira
+7.0 s · 0.8 m · (-5.70, 0.16, 2.28) · OK · Acción visible · Entrar en el invernadero
+8.5 s · 0.8 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+8.5 s · 0.8 m · (94.00, 0.02, -2.90) · OK · La reja y el registro empiezan cerrados
+9.3 s · 1.8 m · (93.16, 0.02, -2.16) · OK · Acción visible · Orientar el espejo del rosetón
+9.4 s · 1.8 m · (93.16, 0.02, -2.16) · OK · El primer espejo conserva su posición discreta
+10.2 s · 3.0 m · (93.63, 0.02, -3.34) · OK · Acción visible · Volver al Jardín
+11.7 s · 3.0 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+11.7 s · 3.0 m · (-5.35, 0.02, 1.84) · OK · Guardar y cargar · Fuera del invernadero con un espejo dirigido
+11.9 s · 3.0 m · (-5.35, 0.02, 1.84) · OK · El ajuste permanece al salir y cargar
+12.3 s · 3.6 m · (-5.76, 0.19, 2.34) · OK · Acción visible · Entrar en el invernadero
+13.8 s · 3.6 m · (94.00, 0.02, -2.90) · OK · Cruce de umbral · jardin.invernadero.entrada
+14.5 s · 4.6 m · (94.84, 0.02, -2.17) · OK · Acción visible · Orientar el espejo del cilindro
+15.4 s · 4.6 m · (94.84, 0.02, -2.17) · OK · Desviar un haz a la otra pared deja el cilindro apagado
+15.4 s · 4.6 m · (94.84, 0.02, -2.17) · OK · Acción visible · Orientar el espejo del cilindro
+16.6 s · 7.1 m · (93.90, 0.02, 0.25) · OK · Acción visible · Girar el selector (primavera)
+17.5 s · 7.1 m · (93.90, 0.02, 0.25) · OK · Acertar por tanteo conserva la lectura del desgaste
+17.7 s · 7.3 m · (94.12, 0.02, 0.42) · OK · Acción visible · Examinar el tope pulido
+18.4 s · 7.3 m · (94.51, 0.02, 0.69) · OK · La inscripción se puede leer en INS · jardin.invernadero.desgaste
+18.9 s · 7.3 m · (94.51, 0.02, 0.69) · OK · El parche pulido destella al examinar el desgaste
+20.0 s · 7.3 m · (94.51, 0.02, 0.69) · OK · Lectura persistente · jardin.invernadero.desgaste
+20.0 s · 7.3 m · (94.51, 0.02, 0.69) · OK · Los haces y el desgaste dan acceso al registro, la reja sigue cerrada
+21.0 s · 9.1 m · (92.57, 0.02, 0.85) · OK · Acción visible · Examinar el cilindro de la Guardiana
+21.8 s · 9.1 m · (91.87, 0.02, 0.91) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+22.3 s · 9.1 m · (91.87, 0.02, 0.91) · OK · El cilindro da su vuelta al examinarlo
+23.4 s · 9.1 m · (91.87, 0.02, 0.91) · OK · Lectura persistente · jardin.invernadero.conversacion
+24.7 s · 9.1 m · (91.87, 0.02, 0.91) · OK · Al leer la conversación se abre el paso al altar
+26.0 s · 11.8 m · (93.67, 0.02, 2.93) · OK · Acción visible · Examinar el sello del altar
+26.7 s · 11.8 m · (93.99, 0.02, 3.36) · OK · La inscripción se puede leer en INS · jardin.invernadero.altar
+28.2 s · 11.8 m · (93.99, 0.02, 3.36) · OK · Lectura persistente · jardin.invernadero.altar
+28.2 s · 11.8 m · (93.99, 0.02, 3.36) · OK · Guardar y cargar · El sello del altar
+28.9 s · 11.8 m · (93.99, 0.02, 3.36) · OK · La recarga devuelve al altar dentro de la sala abierta
+29.6 s · 13.7 m · (92.59, 0.02, 1.75) · OK · Acción visible · Examinar el cilindro de la Guardiana
+30.7 s · 13.7 m · (91.87, 0.02, 0.92) · OK · La inscripción se puede leer en INS · jardin.invernadero.conversacion
+31.1 s · 13.7 m · (91.87, 0.02, 0.92) · OK · Con movimiento reducido el cilindro no gira
+32.0 s · 13.7 m · (91.87, 0.02, 0.92) · OK · Lectura persistente · jardin.invernadero.conversacion
+32.0 s · 13.7 m · (91.87, 0.02, 0.92) · OK · Releer conserva una sola prueba con procedencia
+34.0 s · 18.5 m · (93.72, 0.02, -3.54) · OK · Acción visible · Volver al Jardín
+35.5 s · 18.5 m · (-5.35, 0.02, 1.84) · OK · Cruce de umbral · jardin.invernadero.salida
+35.5 s · 18.5 m · (-5.35, 0.02, 1.84) · OK · Salida libre con el testimonio sin alterar la visita a Lira

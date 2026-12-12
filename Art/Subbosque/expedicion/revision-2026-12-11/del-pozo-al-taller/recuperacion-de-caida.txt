@@ -1,0 +1,5 @@
+0.5 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Carga en la calle oeste
+0.9 s · 0.0 m · (0.13, 1.40, 1.80) · OK · La caída de ensayo vuelve al umbral de la calle media
+1.2 s · 0.0 m · (0.13, 1.42, 1.33) · OK · Hay cámara y desplazamiento después de recuperar
+1.2 s · 0.0 m · (0.13, 1.42, 1.33) · OK · La recuperación conserva el estado de la cinta y el objetivo
+1.2 s · 0.0 m · (0.13, 1.42, 1.33) · OK · La caída conserva el archivo de guardado byte a byte

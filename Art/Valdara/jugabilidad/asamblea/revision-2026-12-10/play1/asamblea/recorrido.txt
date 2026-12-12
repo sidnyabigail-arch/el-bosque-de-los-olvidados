@@ -1,0 +1,72 @@
+4.8 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Existe la copia de partida · asamblea-anudar-copia-compuesta.json
+4.8 s · 0.0 m · (21.60, 0.02, -141.40) · OK · Cargar la copia · asamblea
+5.3 s · 0.0 m · (-27.83, 0.06, 5.69) · Cargada asamblea-anudar-copia-compuesta.json en Valdara
+5.3 s · 0.0 m · (-27.83, 0.06, 5.69) · OK · C11 terminado: el lector está preparado y la autoridad todavía no está repartida
+5.3 s · 0.0 m · (-27.83, 0.06, 5.69) · OK · El objetivo lleva a la asamblea · «La asamblea espera en la plaza. Mora guarda sitio en su puesto de mapas.»
+5.3 s · 0.0 m · (-27.83, 0.06, 5.69) · OK · El arco del norte sigue cerrado antes del consentimiento
+5.3 s · 0.0 m · (-27.83, 0.06, 5.69) · OK · Mora espera la asamblea en su puesto de mapas
+6.3 s · 0.0 m · (5.69, 0.02, -0.32) · OK · Acción disponible · valdara.final.assembly.0 «Presentar las pruebas a la asamblea»
+6.5 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Acción visible · Presentar las pruebas a la asamblea
+6.7 s · 0.1 m · (7.05, 0.02, -0.56) · Nara · Lo que has traído lo puede comprobar cualquiera. Por eso estamos todos aquí.
+6.9 s · 0.1 m · (7.05, 0.02, -0.56) · Nara · Si devolvemos el pacto, los ecos que solo repiten se apagarán. Llevan años gastando lo que sostiene a los demás.
+7.1 s · 0.1 m · (7.05, 0.02, -0.56) · Nara · Quien se reconozca a sí mismo, aunque lo haya rehecho el archivo, conserva su nombre. Eso no lo decide nadie por él.
+7.3 s · 0.1 m · (7.05, 0.02, -0.56) · Elio · ¿Qué pasará con mi casa si me voy?
+7.5 s · 0.1 m · (7.05, 0.02, -0.56) · Mora · Seguirá en mi mapa. Con tu nombre en la puerta.
+7.7 s · 0.1 m · (7.05, 0.02, -0.56) · Pip · ¡El camino de fuera está abierto! Por ahí se sale. Y por ahí se vuelve.
+7.9 s · 0.1 m · (7.05, 0.02, -0.56) · Nara · Nadie tiene que contestar ahora. Cada portavoz decide por los suyos, y quien necesite tiempo lo tendrá.
+8.1 s · 0.1 m · (7.05, 0.02, -0.56) · Tú · Iré a escucharlos.
+8.3 s · 0.1 m · (7.05, 0.02, -0.56) · OK · La asamblea se presenta en la plaza (C12.01)
+8.3 s · 0.1 m · (7.05, 0.02, -0.56) · OK · El soporte espera a que cada portavoz decida
+8.3 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Acción disponible · valdara.final.speaker.0 «Escuchar a Mora»
+8.3 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Acción visible · Escuchar a Mora
+8.5 s · 0.1 m · (7.05, 0.02, -0.56) · Mora · Llevo semanas borrando caminos de mi mapa y volviéndolos a dibujar. Se me gasta antes el lápiz que la paciencia.
+8.8 s · 0.1 m · (7.05, 0.02, -0.56) · Elección · ¿Qué decides?
+9.0 s · 0.1 m · (7.05, 0.02, -0.56) · Mora · Quiero caminos que puedan cambiar. Y poder medirlos cuando cambien.
+9.2 s · 0.1 m · (7.05, 0.02, -0.56) · Mora · El puesto de mapas entra. El ancla de los caminos la sostenemos entre todos.
+9.3 s · 0.1 m · (7.05, 0.02, -0.56) · Mora · Cuando hayas oído a los demás, lleva los testimonios al soporte de la plaza.
+9.5 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Mora decide por su cuenta
+9.5 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Farol encendido para Mora (forma y luz, no solo color)
+10.2 s · 0.1 m · (7.05, 0.02, -0.56) · OK · Acción disponible · valdara.final.speaker.1 «Escuchar a Brumo»
+10.4 s · 0.2 m · (-16.20, 0.02, 5.25) · OK · Acción visible · Escuchar a Brumo
+10.9 s · 0.2 m · (-16.20, 0.02, 5.25) · Brumo · Casa que nadie habita se cae antes que la vieja. Eso lo sabe cualquier carpintero.
+11.1 s · 0.2 m · (-16.20, 0.02, 5.25) · Elección · ¿Qué decides?
+11.3 s · 0.2 m · (-16.20, 0.02, 5.25) · Brumo · Quiero casas para los que están vivos. Para los que se quedan y para los que aún no saben si se quedan.
+11.5 s · 0.2 m · (-16.20, 0.02, 5.25) · Brumo · La casa comunal se queda abierta como refugio mientras lo piensan. Yo la mantengo en pie. Eso sí sé hacerlo.
+11.7 s · 0.2 m · (-16.20, 0.02, 5.25) · OK · Brumo decide por su cuenta
+11.7 s · 0.2 m · (-16.20, 0.02, 5.25) · OK · Farol encendido para Brumo (forma y luz, no solo color)
+11.7 s · 0.2 m · (-16.20, 0.02, 5.25) · OK · Acción disponible · valdara.final.speaker.2 «Escuchar a Lira»
+12.7 s · 0.2 m · (-39.72, -23.99, 41.06) · OK · Acción visible · Escuchar a Lira
+13.0 s · 0.2 m · (-39.72, -23.99, 41.06) · Lira · He anotado cada cambio de los registros. Bueno: cada cambio que noté. No es lo mismo.
+13.1 s · 0.2 m · (-39.72, -23.99, 41.06) · Elección · ¿Qué decides?
+13.3 s · 0.2 m · (-39.72, -23.99, 41.06) · Lira · Quiero registros que no sustituyan a nadie. Si una ficha y una persona no coinciden, se corrige la ficha.
+13.5 s · 0.2 m · (-39.72, -23.99, 41.06) · Lira · La biblioteca entra con esa condición. Sostendremos el ancla de los registros.
+13.7 s · 0.2 m · (-39.72, -23.99, 41.06) · OK · Lira decide por su cuenta
+13.7 s · 0.2 m · (-39.72, -23.99, 41.06) · OK · Farol encendido para Lira (forma y luz, no solo color)
+13.7 s · 0.2 m · (-39.72, -23.99, 41.06) · OK · Acción disponible · valdara.final.speaker.3 «Escuchar a Timo»
+14.7 s · 0.3 m · (17.50, 1.10, 25.16) · OK · Acción visible · Escuchar a Timo
+14.9 s · 0.3 m · (17.50, 1.10, 25.16) · Timo · ¿Has visto el camino de fuera? ¡Aguanta! Lo he medido con la carretilla dos veces. Bueno, una y media.
+15.1 s · 0.3 m · (17.50, 1.10, 25.16) · Elección · ¿Qué decides?
+15.2 s · 0.3 m · (17.50, 1.10, 25.16) · Timo · Quiero poder irme y volver. Sin que nadie tenga que quedarse quieto para que lo demás exista.
+15.4 s · 0.3 m · (17.50, 1.10, 25.16) · Timo · Yo los llevo por el camino de fuera. Y si quieren volver, los traigo. Eso también es decidir.
+15.6 s · 0.3 m · (17.50, 1.10, 25.16) · OK · Timo decide por su cuenta
+15.6 s · 0.3 m · (17.50, 1.10, 25.16) · OK · Farol encendido para Timo (forma y luz, no solo color)
+15.6 s · 0.3 m · (17.50, 1.10, 25.16) · OK · Acción disponible · valdara.final.witness.0 «Llevar Memoria, Cambio y Despedida al soporte de la plaza»
+15.8 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · Acción visible · Llevar Memoria, Cambio y Despedida al soporte de la plaza
+16.2 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · Los testimonios reparten la autoridad; nadie ha partido aún
+16.2 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · El soporte de la plaza late con tres mechas
+17.0 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · Guardar y cargar · La aldea reparte el sostén
+17.4 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · Cargar conserva el reparto y a Nara en la plaza
+17.4 s · 0.4 m · (-1.54, 0.02, -0.43) · OK · Acción disponible · valdara.final.leave.0 «Hablar con Nara antes de partir»
+17.6 s · 0.5 m · (2.43, 0.02, 0.64) · OK · Acción visible · Hablar con Nara antes de partir
+17.8 s · 0.5 m · (2.43, 0.02, 0.64) · Nara · Ya no sostengo yo sola la aldea. Lo noto en las manos: pesan menos.
+18.0 s · 0.5 m · (2.43, 0.02, 0.64) · Nara · Iré contigo hasta el árbol, a un sitio protegido junto al núcleo. Desde allí sostendré lo que la aldea me preste.
+18.1 s · 0.5 m · (2.43, 0.02, 0.64) · Nara · Mora marcará la ruta. Los demás se quedan en sus anclas.
+18.3 s · 0.5 m · (2.43, 0.02, 0.64) · Tú · ¿Y si tengo que volver?
+18.5 s · 0.5 m · (2.43, 0.02, 0.64) · Nara · Vuelves. Ese camino no se cierra detrás de ti. Revisa lo que llevas y ve cuando quieras.
+18.7 s · 0.5 m · (2.43, 0.02, 0.64) · OK · Nara habla antes de partir
+18.7 s · 0.5 m · (2.43, 0.02, 0.64) · OK · Acción disponible · valdara.final.depart.0 «Pedir a Mora la ruta al Corazón Blanco»
+18.9 s · 0.6 m · (7.06, 0.02, -0.50) · OK · Acción visible · Pedir a Mora la ruta al Corazón Blanco
+19.1 s · 0.6 m · (7.06, 0.02, -0.50) · OK · corazon_partida_acordada tras el consentimiento
+19.1 s · 0.6 m · (7.06, 0.02, -0.50) · OK · El poste del arco norte ofrece «Subir al Corazón Blanco»
+20.0 s · 0.6 m · (4.59, 0.02, 54.13) · OK · Guardar en la ranura de prueba · Preparados para el Corazón Blanco → r7-partida-acordada.json
+20.0 s · 0.6 m · (4.59, 0.02, 54.13) · Atajos usados: 0

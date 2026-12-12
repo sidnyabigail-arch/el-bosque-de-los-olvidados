@@ -1,0 +1,7 @@
+Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
+Prueba de reloj de C07 desde /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/aldea-ssd-210140/refugio/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/aldea-ssd-210140/reloj
+FALLO al completar reloj
+Partidas restauradas y verificadas por SHA-256.
+Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
+FALLO de continuidad reloj → barquero. /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/aldea-ssd-210140/reloj/ultima-partida.json · Faltan hitos del recorrido: sumergida.fecha_0, sumergida.fecha_1, sumergida.fecha_2, sumergida_acceso_frontal, sumergida_acceso_lateral, sumergida_retencion
+Resultado del turno: 1

@@ -1,0 +1,68 @@
+Aldea Sumergida · barquero OK
+OK    Acción visible · Volver a la terraza
+OK    Desde el taller se vuelve a la terraza del relojero
+OK    Deshacer la pasarela alta a pie · 27.5 m recorridos
+OK    Acción visible · Hablar con el Barquero
+OK    Checkpoint antes de tocar un solo nudo
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    La marca del tirón avisa con movimiento reducido
+OK    El tirón devuelve al último borde seco y conserva al menos una vida
+OK    Esquiva física del tirón 1
+OK    Acción visible · Trepar al peldaño 1 · fase 2.59 · «Trepar al peldaño 1»
+OK    En el peldaño 1 a tiempo para el pulso · fase 3.05
+OK    Campanilla lista para el nudo 1 · fase 3.06
+OK    El pulso libera un único nudo desde lo alto
+OK    Sólo se suelta la cuerda cortada
+OK    Esquiva física del tirón 2
+OK    Acción visible · Trepar al peldaño 2 · fase 3.11 · «Trepar al peldaño 2»
+OK    En el peldaño 2 a tiempo para el pulso · fase 3.58
+OK    Campanilla lista para el nudo 2 · fase 4.01
+OK    El pulso libera un único nudo desde lo alto
+OK    Sólo se suelta la cuerda cortada
+OK    Esquiva física del tirón 3
+OK    Acción visible · Trepar al peldaño 3 · fase 3.17 · «Trepar al peldaño 3»
+OK    En el peldaño 3 a tiempo para el pulso · fase 3.63
+OK    Campanilla lista para el nudo 3 · fase 4.01
+OK    El pulso libera un único nudo desde lo alto
+OK    Sólo se suelta la cuerda cortada
+OK    Acción visible · Elegir destino con el Barquero
+OK    Se puede volver al refugio sin aceptar la llave
+OK    Senda seca hasta el manantial a pie · 32.9 m recorridos
+OK    Escalera para regresar al refugio a pie · 2.9 m recorridos
+OK    Acción visible · Descansar junto al manantial
+OK    Guardar y cargar · El Barquero espera al regreso del refugio
+OK    Dejar el refugio para elegir destino a pie · 3.0 m recorridos
+OK    Senda seca hasta el manantial a pie · 25.5 m recorridos
+OK    Volver a la proa a pie · 5.8 m recorridos
+OK    Acción visible · Elegir destino con el Barquero
+OK    El Barquero entrega un único objeto al elegir el último camino
+OK    Guardar y cargar · Llave del último camino
+OK    La llave persiste y el guardián no repite la entrega
+OK    Acción visible · Mantener el agarre para ascender
+OK    Soltar el primer agarre devuelve al borde bajo
+OK    El mando recupera el agarre a pie con el aviso visible
+OK    Mantener completa el primer ascenso
+OK    El agarre inferior deja libre la placa en el rellano
+OK    Acción visible · Examinar placa de la llave
+OK    INS desde la posición física · sumergida.placa_de_ruta
+OK    Registro archivado · sumergida.placa_de_ruta
+OK    Autoguardado y carga · Placa de la llave del último camino
+OK    Control recuperado al cargar · Placa de la llave del último camino
+OK    La carga conserva el ascenso y la placa sobre el embarcadero
+OK    Senda seca hasta el manantial a pie · 32.9 m recorridos
+OK    Terraza de la carta a pie · 2.9 m recorridos
+OK    La carpeta deja leer la carta antes de ofrecer el cotejo
+OK    Acción visible · Examinar carta y nota posterior de nara
+OK    INS desde la posición física · sumergida.carta_de_nara
+OK    Registro archivado · sumergida.carta_de_nara
+OK    Autoguardado y carga · Carta de Nara bajo el sello
+OK    Control recuperado al cargar · Carta de Nara bajo el sello
+OK    La carta y la placa permiten cotejar tras volver al refugio
+OK    Acción visible · Cotejar la placa con la carta de Nara
+OK    La placa y la carta cotejadas abren el camino
+OK    Autoguardado y carga · Rumbo a las Cumbres del Eco
+OK    Control recuperado al cargar · Rumbo a las Cumbres del Eco
+OK    El camino de las Cumbres se prepara con una sola prueba

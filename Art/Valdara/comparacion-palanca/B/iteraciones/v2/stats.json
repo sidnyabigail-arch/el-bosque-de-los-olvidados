@@ -1,0 +1,32 @@
+{
+ "triangulos": 24722,
+ "mallas": 33,
+ "materiales": [
+  "Arpillera",
+  "Cera",
+  "CristalFarol",
+  "Cuerda",
+  "Hierro",
+  "Laton",
+  "Llama",
+  "MaderaClara",
+  "MaderaPulida",
+  "MaderaRoble",
+  "MaderaSuelo",
+  "MaderaViga",
+  "Mortero",
+  "Piedra",
+  "Pomo",
+  "Vano"
+ ],
+ "luces_propias": [
+  "Luz_Farol"
+ ],
+ "materiales_emisivos": [
+  "Cera",
+  "CristalFarol",
+  "Llama"
+ ],
+ "fuera_del_volumen": [],
+ "gato_importado": true
+}

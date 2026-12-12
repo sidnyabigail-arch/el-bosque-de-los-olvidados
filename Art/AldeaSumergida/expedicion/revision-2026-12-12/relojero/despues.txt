@@ -1,0 +1,3 @@
+Dial enfocado y listo en el rellano
+Desde la planta baja se pierde el foco y el botón no inicia el giro
+FIN · foco del selector y del documento recuperado en el rellano

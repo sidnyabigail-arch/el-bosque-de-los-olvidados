@@ -1,0 +1,25 @@
+Cámara TER · colisiones y recuperación · 11 de diciembre de 2026
+Unity 6000.5.5f1. Ensayo físico en un clon privado, sin gráficos. Se cargaron CumbresEco y Valdara y se evaluó la posición que devuelve CameraRigTER.Evaluate con los componentes de escena.
+
+En el taller se situó el gato en coordenadas locales (−2,65; 0; −2,64), junto al muro sur. Se midió la cobertura del cuerpo y la ropa con la pose cargada en el Editor. En Valdara se comprobó el collider de la roca visible y se probaron aparte un volumen invisible y una superficie visible. Los contactos intermitentes y la recuperación a 30/120 Hz se reprodujeron con una barrera controlada.
+
+Referencia previa: límite de 0.35 m sobre el mismo contacto, z local -2.987, distancia golpe 0.101 m.
+OK Pared de la torre · cámara local z -2.720, cara interior -2.860, brazo 0.081 m
+Ocupación geométrica del gato en la esquina · 22/273 rayos de pantalla; rayo central despejado; 2 mallas activas en la pose cargada.
+OK Giro de ida y vuelta junto a la pared real de la torre · 120 posiciones seguras
+OK Aperturas alternas de un fotograma, 30 Hz · variación máxima 0.000 m
+OK Salida despejada 30 Hz · a 0,5 s 1.396 m, a 2 s 2.000 m, incremento máximo 0.077 m/fotograma
+OK Contacto al reaparecer una pared a 30 Hz · brazo 0.730 m; máximo seguro 0.730 m
+OK Aperturas alternas de un fotograma, 120 Hz · variación máxima 0.000 m
+OK Salida despejada 120 Hz · a 0,5 s 1.411 m, a 2 s 2.000 m, incremento máximo 0.020 m/fotograma
+OK Contacto al reaparecer una pared a 120 Hz · brazo 0.730 m; máximo seguro 0.730 m
+OK Recuperación a 30/120 Hz · diferencia a medio segundo 0.016 m
+OK El collider hijo del personaje no retrae el brazo
+OK Valdara · Roca_A en (-18.17, 0.30, -4.05) · roca a 0.240 m, brazo 0.095 m; con mínimo previo de 0.350 m la cámara atravesaba la cara
+OK Giro junto a la roca a 180°/s · 39 fotogramas con la roca en la línea de cámara, sin atravesar su superficie
+OK Valdara · un límite de juego invisible permite la distancia exterior completa
+OK Valdara · un obstáculo visible detrás del límite invisible se resuelve a 1.880 m
+OK Valdara · al despejarse el primer fotograma conserva el brazo y la recuperación gradual termina en 3.800 m
+
+Verificación visual en Play: el mando recorre 0,84 m junto al muro sur, a 2,20 m/s, con un brazo de 0,47 m. La cámara pasa de (108,04; 5,06; 27,38) a (108,31; 4,69; 27,38), sin mover al protagonista entre ambas comparaciones. En el sendero abierto se recorren 6,9 m hasta la roca y se sale por su costado. La marcha mantiene el brazo de 3,80 m. Se muestran las dos vistas en comparativa-en-marcha.jpg y el mismo paso junto al muro en taller-antes-y-despues.jpg.
+En este fotograma del taller, Nara queda alineada tras la cabeza del gato. Se distinguen el perfil completo, la chalina, la mesa y el banco.

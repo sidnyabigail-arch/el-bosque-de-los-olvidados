@@ -1,0 +1,11 @@
+5.6 s · 0.0 m · (118.22, 3.99, 30.29) · OK · La ruta del mirador se conserva y las despedidas no han comenzado
+8.1 s · 0.0 m · (118.22, 3.99, 30.29) · Conversación al volver al juego · Nara
+8.1 s · 0.0 m · (118.22, 3.99, 30.29) · Nara · Tu madre escondía una taza para retrasar la hora de dormir.
+8.3 s · 0.0 m · (118.22, 3.99, 30.29) · Tú · En casa también tarda mucho en juntarlas.
+8.5 s · 0.0 m · (118.22, 3.99, 30.29) · Nara · Así que todavía lo hace.
+11.2 s · 5.7 m · (113.38, 3.99, 28.16) · OK · Acción visible · Seguir el sendero sur hasta Valdara
+12.2 s · 5.7 m · (-3.80, 0.00, -20.10) · OK · La escena reconoce la llegada desde el mirador
+12.2 s · 5.7 m · (-3.80, 0.00, -20.10) · OK · El regreso deja las cuatro despedidas por descubrir y conserva el camino abierto
+12.5 s · 5.7 m · (-3.80, 0.02, -20.10) · OK · Desde el cruce se puede volver a Cumbres; aún no se baja al pozo · Ready / Hidden  · mando Exploration, cámara Iso, plano False, voz 
+12.5 s · 5.7 m · (-3.80, 0.02, -20.10) · OK · Guardar y cargar · Regreso desde el mirador al cruce de Valdara
+13.1 s · 5.7 m · (-3.80, 0.02, -20.10) · OK · El guardado conserva el punto de regreso sin adelantar los preparativos
