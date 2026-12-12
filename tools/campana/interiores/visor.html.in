@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interiores de campaña · El bosque de los olvidados</title>
+<style>
+@font-face{font-family:Alegreya;src:url('@@FUENTE@@');font-weight:500}
+:root{color-scheme:dark;--ink:#f5efdc;--dim:#aec1c2;--gold:#f6cf85;--edge:#324450;--mint:#88ccc0;--paper:#0e181f;--book:500 1em/1.15 Alegreya,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#1a3038,transparent 52%),var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+button,a{font:inherit;cursor:pointer;color:inherit}
+button{border:none;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button:hover,a:hover{color:var(--gold)}
+header,main{width:min(94%,1470px);margin:auto}
+header,.line,.step,footer,.switch{display:flex;align-items:center}
+header{gap:13px;border-bottom:1px solid var(--edge);padding:16px 0}
+header svg{width:36px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linejoin:round}
+.brand{font:var(--book);font-size:24px}
+.meta,nav h2,#mode{font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+.meta{margin-left:auto;color:var(--dim)}
+main{display:grid;grid-template-columns:clamp(222px,21vw,312px) minmax(0,1fr);gap:clamp(20px,3.3vw,56px);padding:24px 0 34px}
+nav{max-height:calc(100dvh - 123px);overflow:auto;padding:2px 13px 12px 3px;scrollbar-width:thin;scrollbar-color:#3a535c transparent}
+nav h2{color:var(--mint);margin:20px 0 9px 6px}
+nav h2:first-child{margin-top:0}
+nav button{width:100%;text-align:left;display:flex;align-items:center;gap:12px;font:var(--book);font-size:18px;padding:6px;border-radius:4px;color:#cedad7}
+nav img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+nav button[aria-current]{background:#f6cf8514;box-shadow:inset 2px 0 var(--gold);color:var(--gold)}
+article{min-width:0}
+.line,footer{justify-content:space-between;gap:10px}
+.step{gap:10px;flex-shrink:0;font-size:13px;letter-spacing:.07em;color:var(--dim);font-variant-numeric:tabular-nums}
+.step button{border:1px solid var(--edge);width:37px;height:37px;border-radius:50%;font-size:22px;line-height:1}
+h1{font:var(--book);font-size:clamp(28px,3.3vw,52px);margin:4px 0 0}
+#mode{color:var(--mint)}
+.frame{position:relative;margin:18px 0 13px;background:#070f14;box-shadow:0 12px 40px #0004;border-radius:5px;overflow:hidden;isolation:isolate;--cut:0%}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;user-select:none}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#cut{appearance:none;position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+#cut::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#cut::-moz-range-thumb{width:1px;height:100%;border:0}
+.frame:has(:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+#divider{position:absolute;inset:0 auto 0 var(--cut);width:2px;transform:translateX(-50%);background:var(--gold);box-shadow:0 0 3px #131212}
+#divider::after{content:'‹  ›';display:grid;place-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:40px;height:40px;font-size:24px;font-weight:500;color:var(--paper);background:var(--gold);box-shadow:0 2px 15px #0005}
+.switch{border:1px solid var(--edge);border-radius:5px;padding:3px;gap:3px}
+.switch button,footer a{font-size:13px;font-weight:550;padding:7px 15px;color:var(--dim)}
+.switch button[aria-pressed=true]{border-radius:3px;background:var(--gold);color:#142129}
+footer a{padding-right:0;color:var(--gold)}
+#note{font:var(--book);font-size:clamp(18px,1.55vw,23px);max-width:80ch;line-height:1.36;margin:17px 0 9px}
+.hint{color:var(--dim);font-size:13px;margin:0}
+#details{margin:9px 0 0;display:flex;gap:5px 18px;flex-wrap:wrap;font-size:13px;color:var(--mint)}
+#details a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#507872}
+@media(max-width:800px){
+header{padding:13px 0;gap:8px}header svg{width:28px}.brand{font-size:20px}.meta{display:none}
+main{display:flex;flex-direction:column;padding:20px 0;gap:18px;width:92%}article{order:-1}
+nav{max-height:none;padding:3px}nav img{width:22%}nav h2:first-child{margin-top:8px}
+nav button{font-size:20px}.line{align-items:end}.step{gap:6px;font-size:11px}.step button{width:30px;height:30px;font-size:18px}
+#mode{font-size:10px;letter-spacing:.09em;display:block}h1{font-size:26px}.frame{margin:14px 0 10px}
+.switch button,footer a{font-size:12px;padding:6px 8px}footer{gap:4px;flex-wrap:wrap}footer a{padding-right:1px}
+#divider::after{width:30px;height:30px;font-size:19px}#note{margin:12px 0 7px}
+}
+.controls,article,nav,main{display:block}
+.controls,main{display:none}
+#plates{max-width:1180px;margin:30px auto;width:92%}
+#plates img{display:block;width:100%;height:auto;margin:8px 0 22px}
+#plates section{margin-bottom:40px}
+#plates section+section{border-top:1px solid var(--edge)}
+.prepared main{display:grid}
+.prepared .controls{display:flex}
+.prepared #plates{display:none}
+#scope{gap:10px;flex-wrap:wrap;align-items:center;margin:0 auto;padding:14px 3% 0;max-width:1565px}
+select{background:#14262f;border:1px solid var(--edge);border-radius:4px;color:var(--ink);padding:6px 12px;font:inherit;max-width:100%}
+#scope label{font-size:14px;color:var(--dim)}
+#summary{color:var(--mint);font-size:14px;margin-left:auto}
+nav{max-height:calc(100dvh - 178px)}
+nav button{font-size:17px}
+nav button span{flex:1}
+nav button.small{font-size:16px}
+nav button[data-single] span::after{content:'Vista actual';display:block;font:11px/1.4 system-ui,sans-serif;color:var(--dim)}
+#details button{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+#full{padding:7px 0 7px 5px;color:var(--gold);font-size:14px;margin-left:auto}
+[hidden]{display:none!important}
+dialog{background:var(--paper);padding:0 0 4px;border:1px solid var(--edge);max-width:98vw;max-height:98dvh;color:var(--ink);margin:auto}
+dialog::backdrop{background:#060d11ef}
+dialog div{display:flex;align-items:center;justify-content:space-between;padding:5px 16px;gap:20px}
+dialog img{display:block;max-width:96vw;max-height:84dvh;width:auto;height:auto}
+#exit{font-size:17px;padding:6px 4px;color:var(--gold)}
+footer{justify-content:flex-start}
+footer p{font-size:14px;color:var(--mint);margin:0}
+#details:empty{display:none}
+#mode,nav h2,.meta{text-transform:none;font-size:13px;letter-spacing:.056em}
+#note{font-size:clamp(18px,1.4vw,22px);margin:12px 0 8px}
+@media(max-width:800px){
+  .prepared main{display:flex}
+  #scope{padding:12px 4% 0;gap:7px}
+  #scope select{flex:1;min-width:0;font-size:13px;padding:6px}
+  #summary{margin:0;font-size:12px;width:100%}
+  #scope label{font-size:13px}
+  #mode{font-size:12px}
+  #full{font-size:13px}
+  nav{max-height:none}
+  nav button{font-size:19px}
+  article{width:100%}
+  h1{font-size:25px}
+  .hint{font-size:12px}
+}
+</style>
+</head>
+<body>
+<script type="text/plain" id="alegreya-license">@@OFL@@</script>
+<header>
+<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 3 36 20 20 41 4 20Z" opacity=".4"/><path d="M20 5v5m-9 17c6-5-1-16 9-16s3 11 9 16H11Zm6 2c0 4 6 4 6 0m-7-6 4-5 4 5M0 17l5-7 5 7-5-2zm30 0 5-7 5 7-5-2z"/></svg>
+<div class="brand">El bosque de los olvidados</div><div class="meta">Cuaderno de arte &nbsp; · &nbsp; 12 dic 2026</div>
+</header>
+<div id="scope" class="controls">
+<label for="region">Mapa</label><select id="region"><option value="">Todos los mapas</option></select>
+<label for="type">Vistas</label><select id="type"><option value="">Todas</option><option value="pairs">Antes y después</option><option value="single">Conservadas</option></select>
+<div id="summary" aria-live="polite"></div></div>
+<main>
+<nav id="index" aria-label="Lugares del recorrido"></nav>
+<article>
+<div class="line">
+<div aria-live="polite"><span id="mode"></span><h1 id="title"></h1></div>
+<div class="step"><button id="prev" aria-label="Toma anterior">←</button><span id="count"></span><button id="next" aria-label="Toma siguiente">→</button></div>
+</div>
+<div class="frame" id="frame" style="aspect-ratio:16/9">
+<img id="after" alt=""><img id="before" alt="">
+<span id="divider" hidden></span>
+<input type="range" id="cut" aria-label="Porcentaje visible de la toma anterior, a la izquierda" min="0" max="100" value="0">
+</div>
+<footer>
+<div class="switch" aria-label="Versión" role="group">
+<button data-cut="100">Antes</button><button data-cut="50">Comparar</button><button data-cut="0">Después</button>
+</div>
+<p id="status" hidden>Se conserva el diseño</p><button id="full">Ampliar ↗</button>
+</footer>
+<p id="note"></p>
+<div id="details"></div>
+<p class="hint" id="hint">Capturas de Unity. Arrastra sobre la imagen para revelar el antes a la izquierda. Usa las flechas para recorrer las tomas.</p>
+</article>
+</main>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+<div><span id="zoomTitle"></span><button id="exit">Cerrar ×</button></div>
+<img alt="" id="big">
+</dialog>
+<div id="plates">
+<h1>Interiores de campaña</h1>
+<p>Capturas de Unity. Para comparar con el deslizador, abre este archivo en el navegador.</p>
+@@VISTAS@@
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const shots=[...document.querySelectorAll('#plates section')].map(item=>({
+  ...item.dataset,
+  title:item.querySelector('h2').textContent,
+  note:item.querySelector('p').textContent,
+  now:item.querySelector('.now').src,
+  old:item.querySelector('.old')?.src,
+  thumb:item.querySelector('.now').dataset.thumb,
+  details:[...item.querySelectorAll('figure')].map(f=>[f.querySelector('figcaption').textContent,f.querySelector('img').src])
+}));
+const areas=[...new Set(shots.map(s=>s.region))];
+for(const name of areas)$('region').add(new Option(name,name));
+let listed=[],current=0,lastSplit=0;
+const slider=$('cut'),buttons=[...document.querySelectorAll('[data-cut]')];
+function split(percent){
+  slider.value=percent;
+  $('frame').style.setProperty('--cut',percent+'%');
+  $('divider').hidden=percent===0||percent===100;
+  const target=percent===0||percent===100?percent:50;
+  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.cut)===target);
+  $('full').textContent=target===50?'Ampliar después ↗':'Ampliar ↗';
+}
+function enlarge(title,src){
+  $('big').src=src;$('big').alt=title;$('zoomTitle').textContent=title;
+  $('zoom').showModal();
+}
+$('exit').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+function select(i){
+  current=(i+listed.length)%listed.length;
+  const s=listed[current],nav=$('index');
+  nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  const active=nav.querySelectorAll('button')[current];
+  active.setAttribute('aria-current','true');
+  const top=active.getBoundingClientRect().top-nav.getBoundingClientRect().top;
+  if(top<0||top+active.offsetHeight>nav.clientHeight)nav.scrollTop+=top-nav.clientHeight/2;
+  $('title').textContent=s.title;
+  $('mode').textContent=s.region+'  ·  '+s.mode;
+  $('count').textContent=String(current+1).padStart(2,'0')+' / '+listed.length;
+  $('note').textContent=s.note;
+  $('details').replaceChildren();
+  for(const [name,path] of s.details){
+    const b=document.createElement('button');
+    b.textContent=name+' ↗';b.onclick=()=>enlarge(name,path);
+    $('details').append(b);
+  }
+  $('before').src=s.old||s.now;$('before').alt=s.title+' antes';
+  $('after').src=s.now;$('after').alt=s.title;
+  $('before').hidden=slider.hidden=$('hint').hidden=document.querySelector('.switch').hidden=!s.old;
+  $('status').hidden=!!s.old;
+  split(s.old?lastSplit:0);
+  try{history.replaceState(null,'','#'+s.id)}catch{}
+}
+function filter(id){
+  const area=$('region').value,kind=$('type');
+  const items=shots.filter(s=>!area||s.region===area);
+  for(const option of kind.options){
+    option.disabled=option.value==='pairs'?!items.some(s=>s.old):option.value==='single'?!items.some(s=>!s.old):false;
+  }
+  if(kind.selectedOptions[0]?.disabled)kind.value='';
+  listed=items.filter(s=>!kind.value||(kind.value==='pairs'?!!s.old:!s.old));
+  const nav=$('index');
+  nav.replaceChildren();
+  const count=listed.filter(s=>s.old).length;
+  $('summary').textContent=count+' '+(count===1?'comparación':'comparaciones')+'  ·  '+(listed.length-count)+' '+(listed.length-count===1?'vista conservada':'vistas conservadas');
+  let last;
+  for(const [i,s] of listed.entries()){
+    if(last!==s.region){
+      const h=document.createElement('h2');
+      h.textContent=last=s.region;
+      nav.append(h);
+    }
+    const b=document.createElement('button'),thumb=document.createElement('img'),label=document.createElement('span');
+    thumb.src=s.thumb;thumb.alt='';
+    label.textContent=s.title;
+    if(!s.old)b.dataset.single='';
+    b.append(thumb,label);
+    b.onclick=()=>{select(i);if(matchMedia('(max-width:800px)').matches)window.scrollTo(0,0)};
+    nav.append(b);
+  }
+  select(Math.max(0,listed.findIndex(s=>s.id===id)));
+}
+$('region').onchange=$('type').onchange=()=>{filter(listed[current].id);$('index').scrollTop=0};
+$('full').onclick=()=>{
+  const s=listed[current],old=slider.value==='100';
+  enlarge(s.title+(s.old?(old?' · Antes':' · Después'):''),old?s.old:s.now);
+};
+$('after').onload=()=>{$('frame').style.aspectRatio=$('after').naturalWidth+' / '+$('after').naturalHeight};
+slider.oninput=()=>split(lastSplit=Number(slider.value));
+for(const b of buttons)b.onclick=()=>split(lastSplit=Number(b.dataset.cut));
+$('prev').onclick=()=>select(current-1);
+$('next').onclick=()=>select(current+1);
+document.addEventListener('keydown',e=>{
+  if($('zoom').open||e.target===slider||e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1))}
+});
+filter(location.hash.slice(1));
+document.body.classList.add('prepared');
+</script>
+</body>
+</html>

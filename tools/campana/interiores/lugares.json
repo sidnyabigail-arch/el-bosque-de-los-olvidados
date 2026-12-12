@@ -1,0 +1,513 @@
+[
+  {
+    "id": "comunal",
+    "region": "Valdara",
+    "title": "La casa comunal",
+    "old": "../../Valdara/jugabilidad/defensa/revision-2026-12-12/casa-comunal/charla.png",
+    "now": "../../Valdara/jugabilidad/defensa/revision-2026-12-12/casa-comunal/montaje-final/charla.png",
+    "note": "Un tapiz bordado con el roble enmarca la charla con el eco de Brumo. Los muros de madera y yeso cierran el espacio entre los postes.",
+    "mode": "Juego",
+    "details": [
+      [
+        "Vista desde el otro extremo de la sala",
+        "../../Valdara/jugabilidad/defensa/revision-2026-12-12/casa-comunal/montaje-final/contraplano.png"
+      ]
+    ]
+  },
+  {
+    "id": "sotano",
+    "region": "Valdara",
+    "title": "Los dos conductos",
+    "old": "../../Valdara/jugabilidad/defensa/revision-2026-12-12/casa-comunal/sotano.png",
+    "now": "../../Valdara/jugabilidad/defensa/revision-2026-12-12/casa-comunal/montaje-final/sotano.png",
+    "note": "En la planta inferior, una canaleta de cobre une las dos tapas. Las lámparas de pared delimitan el sótano en la vista desde arriba.",
+    "mode": "Juego"
+  },
+  {
+    "id": "valdara-comedor-pip",
+    "title": "El comedor tras la cerradura de Pip",
+    "note": "Tras la cerradura se ve al doble de Pip, entre la vela y la taza. Un platero de madera reúne la vajilla de la familia sobre el respaldo de la silla.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-comedor-pip.jpg",
+    "old": "interiores/antes/valdara-comedor-pip.jpg"
+  },
+  {
+    "id": "valdara-cabana",
+    "title": "La cabaña de huéspedes de Brumo",
+    "note": "La cama está recogida al fondo y los paños cuelgan junto al vano. Desde la entrada se ve el suelo de tablones hasta el lecho.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-cabana.jpg"
+  },
+  {
+    "id": "valdara-altillo",
+    "title": "El altillo de Pip y Elio",
+    "note": "Un herbario de tres flores enmarca los lechos. Sobre la mesa se secan los ramos, y al pie de las camas hay un tapete azul.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-altillo.jpg",
+    "old": "interiores/antes/valdara-altillo.jpg"
+  },
+  {
+    "id": "valdara-refugio",
+    "title": "La casa de viajeros de Brumo",
+    "note": "El catre tiene almohada, largueros y una colcha azul con rombos. Un tapiz de montañas y luna cuelga sobre la cabecera, frente a la tarima despejada.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-refugio.jpg",
+    "old": "interiores/antes/valdara-refugio.jpg",
+    "details": [
+      [
+        "Vista desde el camino",
+        "interiores/despues/valdara-refugio-exterior-izq.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "valdara-molino-vestibulo",
+    "title": "El vestíbulo del molino",
+    "note": "Dos cedazos de distinto tamaño cuelgan del entramado de madera. Desde la entrada se ve al fondo la compuerta, iluminada por el farol.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-molino-vestibulo.jpg",
+    "old": "interiores/antes/valdara-molino-vestibulo.jpg"
+  },
+  {
+    "id": "valdara-molino-cuarto",
+    "title": "El cuarto de mantenimiento del molino",
+    "note": "Una muela de repuesto descansa en su cuna junto a las piquetas de mango de madera. Los tres diales siguen a la vista en el muro del fondo.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-molino-cuarto.jpg",
+    "old": "interiores/antes/valdara-molino-cuarto.jpg"
+  },
+  {
+    "id": "valdara-vision-refugio",
+    "title": "La visión del refugio oriental",
+    "note": "La memoria del molino muestra a Elio acercando el farol a Pip frente a la casa. El tablón del este lleva el mismo dibujo de una puerta que aparece en el diario.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-vision-refugio.jpg"
+  },
+  {
+    "id": "valdara-biblioteca",
+    "title": "La biblioteca de Lira",
+    "note": "Las estanterías siguen la curva del tronco. Una vidriera redonda ilumina los libros y deja ver el espacio entre las mesas de lectura.",
+    "mode": "Cámara de detalle",
+    "region": "Valdara",
+    "now": "interiores/despues/valdara-biblioteca.jpg",
+    "details": [
+      [
+        "Sandbox · Casa de pruebas",
+        "interiores/despues/sandbox-cabana.jpg"
+      ],
+      [
+        "Sandbox · Mesa de pruebas",
+        "interiores/despues/sandbox-casa.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "valdara-epilogo",
+    "region": "Valdara",
+    "title": "La casa de Nara en Valdara",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/valdara-epilogo.jpg",
+    "now": "interiores/despues/valdara-epilogo.jpg",
+    "note": "En el comedor que comparten Nara y Alma, los objetos que viajaron desde Cumbres recuerdan el oficio de la campanera."
+  },
+  {
+    "id": "valdara-reencuentro",
+    "region": "Valdara",
+    "title": "La mesa del reencuentro",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/valdara-reencuentro.jpg",
+    "now": "interiores/despues/valdara-reencuentro.jpg",
+    "note": "Aquí cada una recupera su propia taza. Las dos piezas son distintas, a diferencia de las que ofrece el Conservador."
+  },
+  {
+    "id": "valdara-recibidor",
+    "region": "Valdara",
+    "title": "El recibidor de Nara",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/valdara-recibidor.jpg",
+    "now": "interiores/despues/valdara-recibidor.jpg",
+    "note": "El camino de lana une la puerta con la mesa. Las repisas dejan libre el paso para que Alma y el michi puedan entrar juntos."
+  },
+  {
+    "id": "jardin-invernadero",
+    "title": "La galería de los espejos",
+    "note": "Al fondo, el rosetón de hojas se alza sobre la verja del archivo. Las cestas de esquejes cuelgan a los lados del haz que une los espejos.",
+    "mode": "Cámara de detalle",
+    "region": "Jardín del Último Atardecer",
+    "now": "interiores/despues/jardin-invernadero.jpg",
+    "old": "interiores/antes/jardin-invernadero.jpg"
+  },
+  {
+    "id": "pantano-antesala",
+    "title": "El rellano de los tres contactos",
+    "note": "La bobina de prueba, el lector y los tres contactos ocupan el rellano al aire libre, al pie de la puerta del laboratorio.",
+    "mode": "Cámara de detalle",
+    "region": "Pantano del Olvido",
+    "now": "interiores/despues/pantano-antesala.jpg"
+  },
+  {
+    "id": "pantano-bobinas",
+    "title": "La sala de las bobinas",
+    "note": "Los cables y los carretes de repuesto cubren la pared izquierda. Entre las ventanas, el registrador dibuja tres trazas sobre los bancos de la aguja y de la bobina maestra.",
+    "mode": "Cámara de detalle",
+    "region": "Pantano del Olvido",
+    "now": "interiores/despues/pantano-bobinas.jpg",
+    "old": "interiores/antes/pantano-bobinas.jpg"
+  },
+  {
+    "id": "taller",
+    "region": "Aldea Sumergida",
+    "title": "El taller del relojero",
+    "old": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/02-puerta-lateral.png",
+    "now": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/umbral-final/02-puerta-lateral.png",
+    "note": "El reloj de latón, la orden y la reja forman un solo banco de trabajo. Desde el acceso lateral se distinguen la esfera y el lacre de la orden.",
+    "mode": "Juego"
+  },
+  {
+    "id": "equipaje",
+    "region": "Aldea Sumergida",
+    "title": "La maleta del viajero",
+    "old": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/01-puerta-terraza.png",
+    "now": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/umbral-final/01-puerta-terraza.png",
+    "note": "Desde la terraza, la maleta queda al pie del banco. El encuadre permite relacionar sus muescas con las del reloj.",
+    "mode": "Juego"
+  },
+  {
+    "id": "orden",
+    "region": "Aldea Sumergida",
+    "title": "El registro del taller",
+    "old": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/07-INS-2.png",
+    "now": "../../AldeaSumergida/expedicion/revision-2026-12-12/diseno-taller/montaje-integrado/07-INS-2.png",
+    "note": "Al examinar la fecha, la hoja queda de frente con su sello, el tintero y la pluma. El texto de lectura ocupa el margen derecho.",
+    "mode": "Inspección"
+  },
+  {
+    "id": "aldea-porche-compuerta",
+    "title": "El porche de la compuerta",
+    "note": "La pasarela llega a un pequeño suelo de tablas bajo el alero de la casa de piedra. Al fondo del porche se ve la puerta cerrada.",
+    "mode": "Cámara de detalle",
+    "region": "Aldea Sumergida",
+    "now": "interiores/despues/aldea-porche-compuerta.jpg"
+  },
+  {
+    "id": "galeria",
+    "region": "Cumbres del Eco",
+    "title": "La galería del pacto",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/ida-5.25.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/pasada-final/ida-5.25.png",
+    "note": "El arco de madera conduce a la bóveda iluminada. Desde el mismo punto donde antes se veía la torre cortada desde arriba, ahora se ve a Nara junto al portón.",
+    "mode": "Juego · Cambio de cámara",
+    "details": [
+      [
+        "Entrada",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/00-desde-la-entrada.png"
+      ],
+      [
+        "Despensa",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/despensa/despensa.png"
+      ],
+      [
+        "Puerta de madera",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/02-contraplano-dirigido.png"
+      ]
+    ]
+  },
+  {
+    "id": "regreso",
+    "region": "Cumbres del Eco",
+    "title": "De vuelta a la casa",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/vuelta-9.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/pasada-final/vuelta-9.png",
+    "note": "Al volver del mirador, las tablillas y las lámparas señalan el camino de regreso. La cámara sigue al michi por el pasillo y la nieve se queda afuera.",
+    "mode": "Juego · Cambio de cámara",
+    "details": [
+      [
+        "Entrada",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/00-desde-la-entrada.png"
+      ],
+      [
+        "Despensa",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/despensa/despensa.png"
+      ],
+      [
+        "Puerta de madera",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/02-contraplano-dirigido.png"
+      ]
+    ]
+  },
+  {
+    "id": "mesa",
+    "region": "Cumbres del Eco",
+    "title": "La mesa de Nara",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/mesa-antes/charla-juego.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/mesa-final/charla-juego.png",
+    "note": "Una cortina recoge la luz detrás de Nara. Entre los libros, los frascos y las herramientas de la campanera hay un sitio preparado para el michi.",
+    "mode": "Juego",
+    "details": [
+      [
+        "Entrada",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/00-desde-la-entrada.png"
+      ],
+      [
+        "Despensa",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/despensa/despensa.png"
+      ],
+      [
+        "Puerta de madera",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/02-contraplano-dirigido.png"
+      ]
+    ]
+  },
+  {
+    "id": "tazas",
+    "region": "Cumbres del Eco",
+    "title": "Las dos tazas",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/mesa-antes/charla-dos-tazas.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/mesa-final/charla-dos-tazas.png",
+    "note": "Una taza es de Nara y la otra, de Alma. Después de escuchar al michi, Nara desliza la suya sobre la mesa.",
+    "mode": "Cámara de detalle",
+    "details": [
+      [
+        "Gesto de Nara",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/mesa-final/gesto.png"
+      ]
+    ]
+  },
+  {
+    "id": "banco",
+    "region": "Cumbres del Eco",
+    "title": "El banco de trabajo",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/retablo-antes/banco-ter.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/retablo-final/banco-ter.png",
+    "note": "Los tres signos de latón miran al jugador desde el banco. La mesa, el estante y el retablo comparten el mismo roble oscuro.",
+    "mode": "Juego",
+    "details": [
+      [
+        "Entrada",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/00-desde-la-entrada.png"
+      ],
+      [
+        "Despensa",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/despensa/despensa.png"
+      ],
+      [
+        "Puerta de madera",
+        "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/portico-herraje/02-contraplano-dirigido.png"
+      ]
+    ]
+  },
+  {
+    "id": "tablillas",
+    "region": "Cumbres del Eco",
+    "title": "Las tres tablillas",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/retablo-antes/soporte-detalle.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/hogar-de-nara/retablo-final/soporte-detalle.png",
+    "note": "En la pared, cada relieve conserva su dibujo y su sitio en el conjunto. Antes las caras grabadas quedaban contra el muro.",
+    "mode": "Cámara de detalle"
+  },
+  {
+    "id": "mirador",
+    "region": "Cumbres del Eco",
+    "title": "El mirador",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/ida-13.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/galeria/cierre-balizas/ida-13.png",
+    "note": "Los faroles y los pretiles nevados acompañan la salida al aire libre. Tres espadañas recortan las campanas contra las cumbres.",
+    "mode": "Juego"
+  },
+  {
+    "id": "senda",
+    "region": "Cumbres del Eco",
+    "title": "La senda nevada",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/02-jugador-nevado.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/pasada-final/02-jugador-nevado.png",
+    "note": "Vista desde el camino con la nevada en marcha. La nieve se acumula también sobre los tejados y las ramas altas.",
+    "mode": "Juego"
+  },
+  {
+    "id": "tejas",
+    "region": "Cumbres del Eco",
+    "title": "El tejado de la espadaña",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/04-tejado-con-capa.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/pasada-final/04-tejado-con-capa.png",
+    "note": "La nieve cubre la pendiente y deja asomar la arcilla de las tejas en el borde. La nevada está activa en ambas capturas.",
+    "mode": "Cámara de detalle",
+    "details": [
+      [
+        "Tejado de la torre de Nara",
+        "../../CumbresEco/expedicion/revision-2026-12-12/nieve/pasada-final/04-tejado-taller-con-capa.png"
+      ]
+    ]
+  },
+  {
+    "id": "pinos",
+    "region": "Cumbres del Eco",
+    "title": "Las ramas del pinar",
+    "old": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/04-pino-con-capa.png",
+    "now": "../../CumbresEco/expedicion/revision-2026-12-12/nieve/pasada-final/04-pino-con-capa.png",
+    "note": "La capa blanca se posa sobre las ramas expuestas. Las agujas de abajo conservan el verde del bosque.",
+    "mode": "Cámara de detalle",
+    "details": [
+      [
+        "Pino del mirador",
+        "../../CumbresEco/expedicion/revision-2026-12-12/nieve/pasada-final/04-pino-mirador-con-capa.png"
+      ]
+    ]
+  },
+  {
+    "id": "cumbres-invernadero",
+    "title": "El invernadero de latón",
+    "note": "A través del vidrio ámbar se ven las hojas y los frutos entre las macetas de los bancos de cultivo. Los travesaños dibujan cada paño de la nave.",
+    "mode": "Cámara de detalle",
+    "region": "Cumbres del Eco",
+    "now": "interiores/despues/cumbres-invernadero.jpg"
+  },
+  {
+    "id": "subbosque-fotografia",
+    "title": "Casa de la fotografía",
+    "note": "Dos retratos de gato y un paisaje ocupan los marcos de la pared. Sobre el banco de revelado se secan cinco copias junto a los frascos y el farol rojo.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-fotografia.jpg",
+    "old": "interiores/antes/subbosque-fotografia.jpg"
+  },
+  {
+    "id": "subbosque-refugio",
+    "title": "Zaguán del refugio oriental",
+    "note": "Entre las hojas abiertas se ve la alacena de reparto. Un farol ilumina los casilleros, la garrafa y las escudillas apiladas sobre la balda.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-refugio.jpg",
+    "old": "interiores/antes/subbosque-refugio.jpg"
+  },
+  {
+    "id": "subbosque-taller",
+    "title": "Taller de Nara",
+    "note": "Detrás de la mordaza cuelgan tres campanas de distinto tamaño. Las herramientas se ordenan a su derecha bajo el tejadillo de piedra.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-taller.jpg",
+    "old": "interiores/antes/subbosque-taller.jpg"
+  },
+  {
+    "id": "subbosque-mercado",
+    "title": "Trastienda del mercado",
+    "note": "Sacos y botellas ocupan las baldas del costado. En el mostrador del fondo, la fruta se separa por colores bajo los manojos de hierbas y el paño de rayas.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-mercado.jpg",
+    "old": "interiores/antes/subbosque-mercado.jpg"
+  },
+  {
+    "id": "subbosque-archivo",
+    "title": "Archivo de piedra",
+    "note": "Desde la escalera se ven las etiquetas de los legajos en dos estantes. Debajo, tres paneles de madera guardan una gavilla, una bisagra y una hoja.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-archivo.jpg",
+    "old": "interiores/antes/subbosque-archivo.jpg"
+  },
+  {
+    "id": "subbosque-biblioteca",
+    "title": "Galería de la biblioteca",
+    "note": "El paso entre estanterías dobla al fondo. Los cajones y avisos enmarcados quedan por encima del pavimento de losas.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-biblioteca.jpg"
+  },
+  {
+    "id": "subbosque-pozo",
+    "title": "Galería de retorno del pozo",
+    "note": "La galería desemboca en una puerta de madera encajada en la pared curva. Una luz en la hornacina señala el final del recorrido.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-pozo.jpg"
+  },
+  {
+    "id": "subbosque-porton",
+    "title": "Zaguán del portón de raíces",
+    "note": "La bóveda de piedra conduce hasta una reja a contraluz. Dos luces pequeñas ocupan los nichos laterales.",
+    "mode": "Cámara de detalle",
+    "region": "Subbosque",
+    "now": "interiores/despues/subbosque-porton.jpg"
+  },
+  {
+    "id": "corazon-refugio-b",
+    "title": "El refugio de la familia del vado",
+    "note": "Detrás de la madre y su hija cuelga un paño naranja bordado con ondas. La luz del farol alcanza sus caras y las vasijas de la repisa cuando la familia recibe ayuda.",
+    "mode": "Cámara de detalle",
+    "region": "Corazón Blanco",
+    "now": "interiores/despues/corazon-refugio-b.jpg",
+    "old": "interiores/antes/corazon-refugio-b.jpg",
+    "details": [
+      [
+        "Tras ayudar al refugio",
+        "interiores/despues/corazon-refugio-b-luz.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "corazon-refugio-a",
+    "title": "El puesto de las vigías",
+    "note": "Dos chevrones claros distinguen el paño granate de este refugio. La cuerda de aviso sale hacia el camino junto a las dos vigías.",
+    "mode": "Cámara de detalle",
+    "region": "Corazón Blanco",
+    "now": "interiores/despues/corazon-refugio-a.jpg",
+    "old": "interiores/antes/corazon-refugio-a.jpg",
+    "details": [
+      [
+        "Tras ayudar al refugio",
+        "interiores/despues/corazon-refugio-a-luz.jpg"
+      ]
+    ]
+  },
+  {
+    "id": "corazon-refugio-este",
+    "title": "El refugio del este",
+    "note": "Desde el arco se ven el jergón a rayas, las mantas dobladas y la tinaja. La alfombra se prolonga desde el lecho hasta el umbral bajo la luz del farol.",
+    "mode": "Cámara de detalle",
+    "region": "Corazón Blanco",
+    "now": "interiores/despues/corazon-refugio-este.jpg"
+  },
+  {
+    "id": "corazon-campanario",
+    "title": "El campanario de Nara en el anillo",
+    "note": "Las campanas pequeñas cuelgan de un bastidor bajo la bóveda abierta. La campana mayor descansa a la derecha sobre su pedestal.",
+    "mode": "Cámara de detalle",
+    "region": "Corazón Blanco",
+    "now": "interiores/despues/corazon-campanario.jpg"
+  },
+  {
+    "id": "corazon-cocina",
+    "region": "Corazón Blanco",
+    "title": "La cocina que recuerda el michi",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/corazon-cocina.jpg",
+    "now": "interiores/despues/corazon-cocina.jpg",
+    "note": "El Conservador recompone la cocina de Alma al otro lado del anillo. La ventana queda enfrente del hogar, en una pared que contradice el croquis."
+  },
+  {
+    "id": "corazon-hogar",
+    "region": "Corazón Blanco",
+    "title": "Frente al hogar",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/corazon-hogar.jpg",
+    "now": "interiores/despues/corazon-hogar.jpg",
+    "note": "Los leños, el caldero de hierro y la repisa de cocina enmarcan el arco de salida. El umbral sigue libre para volver al anillo."
+  },
+  {
+    "id": "corazon-tazas",
+    "region": "Corazón Blanco",
+    "title": "La grieta repetida",
+    "mode": "Cámara de detalle",
+    "old": "interiores/antes/corazon-tazas.jpg",
+    "now": "interiores/despues/corazon-tazas.jpg",
+    "note": "Las dos copias tienen la misma grieta y dos grapas a la misma altura. El paño deja visibles las marcas y la campanilla falsa."
+  }
+]
