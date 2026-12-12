@@ -332,6 +332,12 @@ namespace ElBosque.UI
             AddButton("Guardar", Save, SaveBlocked);
             AddButton("Cargar", () => Ask("¿Cargar la última partida guardada?", "Perderás lo que hayas hecho desde entonces.", "Cargar", LoadGame), LoadBlocked);
             AddButton("Opciones", ShowOptions);
+#if BOSQUE_PRUEBAS_PLAZA
+            if (ElBosque.DevTools.PlazaTestRoutes.AwayFromPlaza)
+                AddButton("Volver a la plaza de pruebas", () =>
+                    Ask("¿Terminar la visita de prueba?", "Volverás al puesto de Valdara donde empezaste esta visita.",
+                        "Volver a la plaza", () => { Close(); ElBosque.DevTools.PlazaTestRoutes.ReturnToPlaza(); }));
+#endif
             AddButton("Volver al título", () => Ask("¿Volver a la pantalla de título?", "Perderás lo que no hayas guardado.", "Volver al título", ToTitle), TitleBlocked);
             AddButton("Salir", () => Ask("¿Salir del juego?", "Perderás lo que no hayas guardado.", "Salir", Quit));
             SelectNearest(select);
@@ -364,6 +370,7 @@ namespace ElBosque.UI
             AddSlider("Efectos", () => GameAudio.EffectsVolume, v => GameAudio.EffectsVolume = v);
             AddSlider("Ambiente", () => GameAudio.AmbienceVolume, v => GameAudio.AmbienceVolume = v);
             AddToggle("Pantalla completa", () => GameSettings.Fullscreen, v => GameSettings.Fullscreen = v);
+            AddToggle("Movimiento reducido", () => GameSettings.ReducedMotion, v => GameSettings.ReducedMotion = v);
             AddSlider("Sacudidas de cámara", () => GameSettings.CameraShake, v => GameSettings.CameraShake = v);
             AddToggle("Alternar resonancia sostenida con un toque", () => GameSettings.ToggleResonance, GameSettings.SetToggleResonance);
             AddToggle("Mostrar objetivo", () => GameSettings.ShowObjective, GameSettings.SetShowObjective);

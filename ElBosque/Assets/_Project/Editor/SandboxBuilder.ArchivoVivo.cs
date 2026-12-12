@@ -317,7 +317,7 @@ namespace ElBosque.EditorTools
             var k = prop.gameObject.AddComponent<ArchiveStation>();
             SetString(k, "persistentId", id);
             SetString(k, "caption", label);
-            SetInt(k, "priority", 3);
+            SetInt(k, "priority", action == A.Finalize ? 5 : 3);
             Set(k, "action", p => p.enumValueIndex = (int)action);
             SetInt(k, "index", index);
             SetRef(k, "expedition", u);
@@ -421,10 +421,13 @@ namespace ElBosque.EditorTools
             SetRefs(u, "reliefs", reliefs);
             SetRefs(u, "figures", figures);
             SetRefs(u, "leaves", gates);
-            ReadArchive(at("La corrección más reciente", 719, 233, 2.7f), u, A.Order, U.Order, "la orden reciente",
+            var order = ReadArchive(at("La corrección más reciente", 719, 221, 2.7f), u, A.Order, U.Order, "la orden reciente",
                         "Retención y corrección",
                         "El sello más reciente sustituye la evacuación y la salida permitida. Ordena retener y corregir a " +
                         "quien cruza. Su fecha es posterior a los tres relieves. En el margen figura la firma de Nara: «De la evacuación doy cuenta por los registros que heredé. Yo vi cerrarse la barrera».");
+            // La cara escrita mira al sur. El pilar queda delante del tablero en el eje central.
+            order.transform.Find("Relieve y letras").localPosition = Vector3.up * .68f;
+            order.transform.Find("Lado de lectura").localPosition = new Vector3(-.70f, 0, -.45f);
             var tool = at("La mordaza y el registro de Nara", 726, 175, 3.6f);
             var jaw=Instrument(tool,"Lengueta_Contacto",new Vector3(.22f,.69f,-.11f),.64f);
             SetRef(u,"toolJaw",jaw.transform);

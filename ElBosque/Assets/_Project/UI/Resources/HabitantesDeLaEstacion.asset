@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecac6ec3b00f4e4fa68c711b22f90c07, type: 3}
+  m_Name: HabitantesDeLaEstacion
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Mission.EiraAppearance
+  body: {fileID: 919132149155446097, guid: d6661c39e17243629d19993b7f9d0244, type: 3}
+  juncoBody: {fileID: 919132149155446097, guid: 242e32b79e764411b3e9446a3bcfcd60, type: 3}
+  idle: {fileID: 9100000, guid: 0d1ff167fb2eed3169362807be169297, type: 2}
+  fabrics:
+  - {fileID: 2100000, guid: 7288a6af059d6273fa40b70afece3f2a, type: 2}
+  - {fileID: 2100000, guid: ed4b1f3ff64fe50849f4f180ab6962ee, type: 2}
+  - {fileID: 2100000, guid: aa9f7af75f01edd379f84674ac7b8f09, type: 2}
+  - {fileID: 2100000, guid: a9cc4b0e3ab39f51da43c260940963ff, type: 2}
+  - {fileID: 2100000, guid: 72ff4469972e8f92297112f7c13305f3, type: 2}
+  - {fileID: 2100000, guid: 0b99b3bc7a5732398ae1db6bc014c1b9, type: 2}
+  - {fileID: 2100000, guid: 9c1f2e2bd00429fdc915860abb2fb770, type: 2}
+  - {fileID: 2100000, guid: 6fa98cab7a10d13fea6011067b317df3, type: 2}
+  - {fileID: 2100000, guid: 54309266751a91001baacde63457ec14, type: 2}
+  - {fileID: 2100000, guid: 3b26108b6c711a7b0aa9c06e9034cb41, type: 2}
+  - {fileID: 2100000, guid: 95e87eed624b75445aa874fe629f03e0, type: 2}
+  - {fileID: 2100000, guid: a774d5deb80acfdf7bb305e0538bcfae, type: 2}
+  - {fileID: 2100000, guid: 276ac815352f0d0b1a9bfe90cd755d3e, type: 2}
+  - {fileID: 2100000, guid: a2a14d6278599caddb3b1a993d59f5ea, type: 2}
+  - {fileID: 2100000, guid: 8cbd1ba74ca85e14c9f2e6ad3f2da10d, type: 2}
+  - {fileID: 2100000, guid: 2472c61fe573366e2ba278b53795c469, type: 2}
+  - {fileID: 2100000, guid: ec7b08cb661c59a019356d9978e0f7d2, type: 2}
+  - {fileID: 2100000, guid: 84742febf756c86819e9b747b73977ff, type: 2}
+  box: {fileID: -24834630477079530, guid: eebe7155d3bf56249b0884335b314fb7, type: 3}
+  boxPaint:
+  - {fileID: 2100000, guid: 16fe16193c4afa20084d42f57a9b0625, type: 2}
+  - {fileID: 2100000, guid: b18565f0a6cb95074a74a709b96006de, type: 2}
+  - {fileID: 2100000, guid: 8ce9490c6bc08d43983a2f5e50ea1ffa, type: 2}
+  sheet: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+  block: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  pages: {fileID: 2100000, guid: 744df5536614337998e477ea82153809, type: 2}
+  chalk: {fileID: 2100000, guid: 22e5b296957ae743587f9bb5468410d0, type: 2}

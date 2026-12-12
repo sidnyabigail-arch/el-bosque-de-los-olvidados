@@ -67,21 +67,46 @@ namespace ElBosque.Core
         string pendingLabel;
         string pendingConfirmation;
 
-        public string FilePath => Path.Combine(Application.persistentDataPath,
+        string SaveDirectory =>
+#if BOSQUE_PRUEBAS_PLAZA
+            ElBosque.DevTools.PlazaTestRoutes.Active ? ElBosque.DevTools.PlazaTestRoutes.SaveDirectory :
+#endif
+            Application.persistentDataPath;
+        public string FilePath => Path.Combine(SaveDirectory,
             !string.IsNullOrEmpty(standaloneFile) && !GameState.HasFlag(campaignFlag) ? standaloneFile : fileName);
         public bool HasSave => File.Exists(FilePath);
         public bool SavePending => pendingLabel != null;
         public int SavesWritten { get; private set; }
         public string LastLabel { get; private set; }
 
+        // Solo los mapas que registran una cota de rescate tienen este límite. Hay
+        // interiores válidos bajo el origen en otras escenas, incluida Valdara.
+        float lowestFloor = float.NegativeInfinity;
+        Func<Vector3, Vector3> safeLanding;
+
+        internal void SetFallRecovery(float floor, Func<Vector3, Vector3> landing)
+        {
+            lowestFloor = floor;
+            safeLanding = landing;
+        }
+
+        bool OutsideFloor(Vector3 feet) => safeLanding != null && feet.y < lowestFloor;
+
         // Con el menú de pausa abierto cuenta el contexto de debajo: desde la pausa se guarda lo mismo que fuera (§12.5).
-        bool IsSafe => director.IsCameraSafe && input.IsGameplayIgnoringPause && !director.CombatActive && !player.IsBusy && !player.IsLocked;
+        bool IsSafe => director.IsCameraSafe && input.IsGameplayIgnoringPause && !director.CombatActive && !player.IsBusy && !player.IsLocked
+            && !OutsideFloor(player.transform.position);
 
         void Start()
         {
             if (spawnAfterLoad == null) return;
             Transform fallback = (spawnAfterLoad.layout ?? "") == (layout ?? "") ? null : FallbackPoint();
-            if (fallback != null)
+            bool recover = fallback == null && OutsideFloor(spawnAfterLoad.position);
+            if (recover)
+            {
+                player.Teleport(safeLanding(spawnAfterLoad.position), Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
+                Messages.Show("Partida recuperada. Vuelves a suelo firme con tus hallazgos.");
+            }
+            else if (fallback != null)
             {
                 player.Teleport(fallback.position, fallback.rotation);
                 Messages.Show($"Partida cargada: {spawnAfterLoad.label}. El lugar cambió desde que guardaste: sigues en un punto seguro");
@@ -91,14 +116,23 @@ namespace ElBosque.Core
                 player.Teleport(spawnAfterLoad.position, Quaternion.Euler(0f, spawnAfterLoad.yaw, 0f));
                 Messages.Show($"Partida cargada: {spawnAfterLoad.label}");
             }
-            director.EncuadrarPosicionGuardada(fallback == null ? spawnAfterLoad.zonaDeVuelta : null);
+            director.EncuadrarPosicionGuardada(!recover && fallback == null ? spawnAfterLoad.zonaDeVuelta : null);
             if (spawnAfterLoad.hearts > 0 && player.TryGetComponent<ElBosque.Combat.Health>(out var health))
                 health.Restore(spawnAfterLoad.hearts,0);
+#if BOSQUE_PRUEBAS_PLAZA
+            ElBosque.DevTools.PlazaTestRoutes.SeedSlotOnArrival(gameObject.scene.name,FilePath);
+#endif
             spawnAfterLoad = null;
         }
 
         void Update()
         {
+            if (safeLanding != null && OutsideFloor(player.transform.position))
+            {
+                player.Teleport(safeLanding(player.transform.position), player.transform.rotation);
+                director.RestoreTravelView();
+                Messages.Show("Has vuelto a suelo firme.");
+            }
             if (pendingLabel != null && IsSafe)
             {
                 Write(pendingLabel, pendingConfirmation);
@@ -176,7 +210,7 @@ namespace ElBosque.Core
             if (HasSave) File.Delete(FilePath);
         }
 
-        void Write(string label, string confirmation)
+        SaveData Capture(string label)
         {
             var data = new SaveData
             {
@@ -192,7 +226,17 @@ namespace ElBosque.Core
             GameState.Export(data.consumed, data.flags, data.valueKeys, data.values);
             Inventory.Export(data.itemIds, data.itemCounts);
             Notebook.Export(data.evidenceIds, data.evidenceWhere, data.placeNames, data.placeNotes, data.unreadEvidence, data.unreadPlaces);
-            File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            return data;
+        }
+
+#if BOSQUE_PRUEBAS_PLAZA
+        internal void WritePlazaReturn(string path) =>
+            File.WriteAllText(path, JsonUtility.ToJson(Capture("Regreso a los puestos de Valdara"), true));
+#endif
+
+        void Write(string label, string confirmation)
+        {
+            File.WriteAllText(FilePath, JsonUtility.ToJson(Capture(label), true));
             SavesWritten++;
             LastLabel = label;
             if (confirmation != string.Empty) Messages.Show(confirmation ?? $"Partida guardada: {label}");

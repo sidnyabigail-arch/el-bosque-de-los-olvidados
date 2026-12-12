@@ -16,8 +16,7 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "Gracias por mand\xE1rmelo a casa antes de que oscurezca. No para de
-        hablar de tu farol."
+      text: "Desde que llegó no para de hablar de tu farol. ¿Le puso uno de sus lazos?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

@@ -1,4 +1,6 @@
 using ElBosque.Resonance;
+using ElBosque.Interaction;
+using ElBosque.Vfx;
 using UnityEngine;
 
 namespace ElBosque.Combat
@@ -34,6 +36,10 @@ namespace ElBosque.Combat
         [SerializeField] GameObject telegraph;
         [Tooltip("Se activa al desarmarla (fragmento de soporte, C01.03).")]
         [SerializeField] GameObject dropOnDisarm;
+        Pickup botin;
+        Renderer piezaBotin;
+        ParticleSystem brilloBotin;
+        ParticleSystem.Particle[] puntosBotin;
 
         [Header("Patrón: raíces")]
         [SerializeField] float moveSpeed = 1.1f;
@@ -92,6 +98,11 @@ namespace ElBosque.Combat
 
         Corteza pareja;
         bool tieneTurno;
+        bool parejaDelPorche;
+        bool contactoConPareja;
+        float tiempoAtascada, recorridoLateral;
+        int ladoDePaso = 1;
+        Vector3 direccionLateral;
         bool cedeAlRecobrarse;
         bool ensenaReplica;
         int saludAlExponer;
@@ -106,6 +117,8 @@ namespace ElBosque.Combat
         internal void Emparejar(Corteza otra, bool primera, bool porcheDeValdara)
         {
             pareja = otra;
+            parejaDelPorche = porcheDeValdara;
+            ladoDePaso = 1;
             tieneTurno = primera;
             ensenaReplica = porcheDeValdara && primera;
             cedeAlRecobrarse = false;
@@ -191,6 +204,8 @@ namespace ElBosque.Combat
             if (controller == null) controller = GetComponent<CharacterController>();
             if (sealBlock != null) return;
             sealBlock = new MaterialPropertyBlock();
+            if (dropOnDisarm && dropOnDisarm.TryGetComponent(out botin))
+                piezaBotin = dropOnDisarm.GetComponentInChildren<Renderer>(true);
             // La luz propia de las grietas del sello (sus materiales emisivos, después de la piedra): se apaga con él.
             if (seal == null) return;
             Material[] materials = seal.sharedMaterials;
@@ -235,6 +250,7 @@ namespace ElBosque.Combat
                 body.localRotation = Quaternion.identity;
                 body.localScale = Vector3.one;
             }
+            ApagarBrilloBotin();
             if (dropOnDisarm != null) dropOnDisarm.SetActive(false);
             pattern = Pattern.Roots;
             Enter(State.Dormant);
@@ -291,6 +307,7 @@ namespace ElBosque.Combat
 
         void OnDisable()
         {
+            ApagarBrilloBotin();
             Resonants.Unregister(this);
             if (attacker == this) attacker = null;
         }
@@ -326,6 +343,7 @@ namespace ElBosque.Combat
                 }
             }
             GuardaElFlanco = false;
+            tiempoAtascada = recorridoLateral = 0f;
             state = next;
             stateTime = 0f;
             // El turno de atacar: se toma al avisar y se suelta al acabar el golpe (o si algo lo corta).
@@ -368,7 +386,56 @@ namespace ElBosque.Combat
                 Enter(State.Windup);
                 return;
             }
+            if (parejaDelPorche && tieneTurno && pareja && pareja.isActiveAndEnabled &&
+                pareja.Current == State.Approach && toTarget.magnitude > engageDistance)
+            {
+                AvanzarEnElPorche(toTarget);
+                return;
+            }
+            tiempoAtascada = recorridoLateral = 0f;
             controller.Move((toTarget.normalized * moveSpeed + Vector3.down * 2f) * Time.deltaTime);
+        }
+
+        void OnControllerColliderHit(ControllerColliderHit hit)
+        {
+            if (parejaDelPorche && pareja && hit.collider == pareja.controller)
+                contactoConPareja = true;
+        }
+
+        void AvanzarEnElPorche(Vector3 alGato)
+        {
+            Vector3 haciaGato = alGato.normalized;
+            if (recorridoLateral > 0f)
+            {
+                Vector3 aLaPareja = Vector3.ProjectOnPlane(pareja.transform.position - transform.position, Vector3.up);
+                float tramo = Vector3.Dot(aLaPareja, haciaGato);
+                float ancho = controller.bounds.extents.x + pareja.controller.bounds.extents.x;
+                if (tramo <= 0f || tramo >= alGato.magnitude || (aLaPareja - haciaGato * tramo).sqrMagnitude > ancho * ancho)
+                    tiempoAtascada = recorridoLateral = 0f;
+            }
+            bool rodeando = recorridoLateral > 0f;
+            Vector3 direccion = rodeando ? direccionLateral : haciaGato;
+            float paso = moveSpeed * Time.deltaTime;
+            Vector3 antes = transform.position;
+            contactoConPareja = false;
+            controller.Move(direccion * paso + Vector3.down * (2f * Time.deltaTime));
+            float avance = Vector3.Dot(transform.position - antes, direccion);
+            if (rodeando)
+            {
+                recorridoLateral = Mathf.Max(0f, recorridoLateral - Mathf.Max(0f, avance));
+                // Al encontrar una pared lateral, vuelve a medir el atasco y prueba el lado contrario.
+                tiempoAtascada = avance < paso * .2f ? tiempoAtascada + Time.deltaTime : 0f;
+                if (tiempoAtascada >= .45f) recorridoLateral = 0f;
+                if (recorridoLateral <= .01f) tiempoAtascada = recorridoLateral = 0f;
+                return;
+            }
+            tiempoAtascada = contactoConPareja && avance < paso * .2f ? tiempoAtascada + Time.deltaTime : 0f;
+            if (tiempoAtascada < .75f) return;
+
+            direccionLateral = Vector3.Cross(Vector3.up, haciaGato) * ladoDePaso;
+            ladoDePaso = -ladoDePaso;
+            recorridoLateral = controller.bounds.extents.x + pareja.controller.bounds.extents.x + .12f;
+            tiempoAtascada = 0f;
         }
 
         void UpdateReturn()
@@ -435,6 +502,7 @@ namespace ElBosque.Combat
         /// <summary>El sello parpadea y se apaga; tras <see cref="vanishDelay"/> los restos se hunden y desaparecen.</summary>
         void UpdateDisarmed()
         {
+            ActualizarBrilloBotin();
             if (vanished) return;
             if (!sealOut)
             {
@@ -454,6 +522,53 @@ namespace ElBosque.Combat
             // Hundida a medias ya no estorba al gato.
             if (s > 0.25f && controller.enabled) controller.enabled = false;
             if (s >= 1f) Vanish();
+        }
+
+        // El botín tiene su propio hito. En el porche, por ejemplo, la primera astilla
+        // aún no puede recogerse mientras siga en pie la segunda Corteza.
+        void ActualizarBrilloBotin()
+        {
+            if (!botin || !botin.isActiveAndEnabled || !piezaBotin || !piezaBotin.enabled
+                || !piezaBotin.gameObject.activeInHierarchy || piezaBotin.forceRenderingOff
+                || Core.GameState.IsConsumed(botin.PersistentId) || botin.GetAvailability(null, out _) != Availability.Ready)
+            {
+                ApagarBrilloBotin();
+                return;
+            }
+            if (!brilloBotin)
+            {
+                // Un dibujo sobre la pieza real. Sin luces puntuales ni material por objeto.
+                var b = new VfxLibrary.Builder(VfxKey.Recoger, botin.transform, VfxAssets.Shared);
+                puntosBotin = new ParticleSystem.Particle[2];
+                brilloBotin = b.Layer("Brillo del botín", true, VfxShape.Brillo, 1f, puntosBotin.Length);
+                b.Look(brilloBotin, AnimationCurve.Linear(0f, 0f, 1f, 0f), .92f, 0f, .88f, .04f);
+                var principal = brilloBotin.main;
+                principal.loop = true;
+                principal.scalingMode = ParticleSystemScalingMode.Shape;
+            }
+            if (!brilloBotin.isPlaying) brilloBotin.Play(false);
+            Bounds limites = piezaBotin.bounds;
+            Vector3 encima = limites.center + Vector3.up * (limites.extents.y + .025f);
+            float pulso = Vfx.Vfx.ReducedMotion ? 0f : Mathf.Sin(Time.time * 2.6f);
+            puntosBotin[0] = new ParticleSystem.Particle
+            {
+                position = encima, startSize = .51f + .035f * pulso,
+                startColor = new Color(1f, .58f, .12f, .43f + .05f * pulso),
+                startLifetime = 1f, remainingLifetime = 1f, randomSeed = 1
+            };
+            puntosBotin[1] = new ParticleSystem.Particle
+            {
+                position = encima + Vector3.up * (.10f + .018f * pulso), startSize = .135f,
+                startColor = new Color(1f, .91f, .62f, .93f),
+                startLifetime = 1f, remainingLifetime = 1f, randomSeed = 2
+            };
+            brilloBotin.SetParticles(puntosBotin, puntosBotin.Length);
+        }
+
+        void ApagarBrilloBotin()
+        {
+            if (brilloBotin && brilloBotin.isPlaying)
+                brilloBotin.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         void Vanish()

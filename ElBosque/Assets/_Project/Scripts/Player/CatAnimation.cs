@@ -12,7 +12,7 @@ namespace ElBosque.Player
     /// Traduce el estado del gato a su Animator (§14.1). La animación no mueve al gato: el desplazamiento sigue siendo de
     /// CatMotor y CatCombat.
     /// - Locomoción: «Velocidad» mezcla reposo, marcha y carrera de forma continua (el árbol de CharacterImport ajusta cada
-    ///   ciclo para que no resbale); girando en el sitio recibe una velocidad pequeña para que los pies den pasitos.
+    ///   ciclo al ritmo de sus apoyos); girando en el sitio recibe una velocidad pequeña para que los pies den pasitos.
     /// - Golpes de la cadena, esquiva (adelante o atrás), golpe recibido y derrota: cada uno su estado (tabla de clips de
     ///   <see cref="CatMoves"/>), puesto en el fotograma en que empieza; al terminar se vuelve a la locomoción. Con un
     ///   controlador antiguo, sin esos estados, los disparadores de siempre (Ataque, Esquiva, Impacto).
@@ -80,7 +80,12 @@ namespace ElBosque.Player
 
         bool Drawn => steppedInIso && director.Target == CameraDirector.Mode.Iso && !director.IsTransitioning;
 
-        void Awake() => animator.keepAnimatorStateOnDisable = true;
+        void Awake()
+        {
+            animator.keepAnimatorStateOnDisable = true;
+            if (!TryGetComponent<CatScarfMotion>(out var scarf)) scarf = gameObject.AddComponent<CatScarfMotion>();
+            scarf.Bind(animator, motor, director);
+        }
 
         void Start()
         {
@@ -183,8 +188,10 @@ namespace ElBosque.Player
                     }
                     break;
                 case Action.Pivot:
-                case Action.RunStart:
                     if (Time.time >= actionUntil) EndAction(0.08f);
+                    break;
+                case Action.RunStart:
+                    if (!motor.IsRunning || Time.time >= actionUntil) EndAction(0.08f);
                     break;
                 case Action.Brake:
                     // Si vuelve a andar a mitad de la frenada, la locomoción manda.
@@ -315,8 +322,8 @@ namespace ElBosque.Player
 
         void OnInteracted(IInteractable target)
         {
-            // Empujar tiene su propio ciclo; el resto alcanza el objeto con la mano.
-            if (!(target is RailPushable)) animator.SetTrigger(Use);
+            // La sesión de empuje y el ascenso del motor ya activan su propia animación.
+            if (!motor.IsBusy && !(target is RailPushable)) animator.SetTrigger(Use);
         }
     }
 }

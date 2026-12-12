@@ -576,7 +576,114 @@ ModelImporter:
       takeName: Gato|Caminar
       internalID: -3261448515123376078
       firstFrame: 0
-      lastFrame: 8
+      lastFrame: 18
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 1
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: ''
+        weight: 1
+      - path: Gato
+        weight: 1
+      - path: Gato/Hips
+        weight: 1
+      - path: Gato/Hips/LeftUpLeg
+        weight: 1
+      - path: Gato/Hips/LeftUpLeg/LeftLeg
+        weight: 1
+      - path: Gato/Hips/LeftUpLeg/LeftLeg/LeftFoot
+        weight: 1
+      - path: Gato/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase
+        weight: 1
+      - path: Gato/Hips/RightUpLeg
+        weight: 1
+      - path: Gato/Hips/RightUpLeg/RightLeg
+        weight: 1
+      - path: Gato/Hips/RightUpLeg/RightLeg/RightFoot
+        weight: 1
+      - path: Gato/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase
+        weight: 1
+      - path: Gato/Hips/Spine
+        weight: 1
+      - path: Gato/Hips/Spine/Bolso
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Bufanda1
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Bufanda1/Bufanda2
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Bufanda1/Bufanda2/Bufanda3
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Bufanda1/Bufanda2/Bufanda3/Bufanda4
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/LeftShoulder
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/LeftShoulder/LeftArm
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/LeftShoulder/LeftArm/LeftForeArm
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/LeftShoulder/LeftArm/LeftForeArm/LeftHand
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/LeftShoulder/LeftArm/LeftForeArm/LeftHand/Dedos.L
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Neck
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Neck/Campanita
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Neck/Head
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Neck/Head/Oreja.L
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/Neck/Head/Oreja.R
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/RightShoulder
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/RightShoulder/RightArm
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/RightShoulder/RightArm/RightForeArm
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/RightShoulder/RightArm/RightForeArm/RightHand
+        weight: 1
+      - path: Gato/Hips/Spine/Spine1/RightShoulder/RightArm/RightForeArm/RightHand/Dedos.R
+        weight: 1
+      - path: Gato/Hips/Tail1
+        weight: 1
+      - path: Gato/Hips/Tail1/Tail2
+        weight: 1
+      - path: Gato/Hips/Tail1/Tail2/Tail3
+        weight: 1
+      - path: Gato/Hips/Tail1/Tail2/Tail3/Tail4
+        weight: 1
+      - path: Gato/Hips/Tail1/Tail2/Tail3/Tail4/Tail5
+        weight: 1
+      - path: Gato_Malla
+        weight: 1
+      maskType: 0
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: CaminarLento
+      takeName: Gato|CaminarLento
+      internalID: -4485060340428101232
+      firstFrame: 0
+      lastFrame: 18
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -683,7 +790,7 @@ ModelImporter:
       takeName: Gato|Correr
       internalID: -572129120967254866
       firstFrame: 0
-      lastFrame: 8
+      lastFrame: 14
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

@@ -31,7 +31,7 @@ namespace ElBosque.Regions.Archive
         Slide,
         Filter,
         Finalize,
-        AtHome, Loft, Cabin, Neighbour, RememberBrumo, RememberMora
+        AtHome, Loft, Cabin, Neighbour, RememberBrumo, RememberMora, ShelterFeed, MarketBoard
     }
 
     public sealed class ArchiveStation : PersistentInteractable
@@ -50,9 +50,32 @@ namespace ElBosque.Regions.Archive
         }
         [SerializeField]
         int index;
-        public override string Prompt => action == ArchiveAction.Escort ? expedition.EscortPrompt : caption;
+        public const string FeedId = "subbosque.derivacion_refugio";
+        public const string BoardId = "subbosque.tablero_orientacion";
+        public void ConfigureMarketBoard(ArchiveExpedition owner)
+        {
+            expedition = owner;
+            action = ArchiveAction.MarketBoard;
+            caption = "Consultar el plano del mercado";
+            SetRuntimeId(BoardId);
+            SetRuntimePriority(2);
+        }
+        public void ConfigureShelterFeed(ArchiveExpedition owner)
+        {
+            expedition = owner;
+            action = ArchiveAction.ShelterFeed;
+            caption = "Girar la derivación hacia la puerta";
+            SetRuntimeId(FeedId);
+            SetRuntimePriority(4);
+        }
+        public override string Prompt => action == ArchiveAction.ShelterDoor
+                                             ? Has(FeedRestored) ? "Sostener el cerrojo mientras Elio empuja" : "Comparar las fibras del cerrojo con la cinta"
+                                         : action == ArchiveAction.Escort ? expedition.EscortPrompt
+                                         : action == ArchiveAction.ReturnMark && Has(ReturnMarked)
+                                             ? "Consultar el plano del mercado"
+                                             : caption;
         public override float HoldSeconds =>
-            action == ArchiveAction.ShelterDoor || action == ArchiveAction.RepairTool ? .7f : 0;
+            (action == ArchiveAction.ShelterDoor && Has(FeedRestored)) || action == ArchiveAction.RepairTool ? .7f : 0;
 
         public static bool Visible(ArchiveAction a, int i)
         {
@@ -64,16 +87,17 @@ namespace ElBosque.Regions.Archive
                 return Has(Rescued);
             if (!Has(Started))
                 return false;
-            return a switch { ArchiveAction.ReturnMark => !Has(ReturnMarked),
+            return a switch { ArchiveAction.ReturnMark or ArchiveAction.MarketBoard => true,
                               ArchiveAction.ShortcutLatch => Has(ReturnMarked) && !Has(ShortcutOpen),
                               ArchiveAction.MarketMouth or ArchiveAction.TerraceMouth => Has(ShortcutOpen),
                               ArchiveAction.ShelterDoor => BothCrossings && !Has(ArchiveExpedition.Door),
+                              ArchiveAction.ShelterFeed => BothCrossings && Has(LatchRead) && !Has(FeedRestored) && !Has(ArchiveExpedition.Door),
                               ArchiveAction.Neighbour => Has(ArchiveExpedition.Door) && !Has(Rescued),
                               ArchiveAction.Records or ArchiveAction.Family => Has(ArchiveExpedition.Door) && !Has(Ribbon),
                               ArchiveAction.RibbonMount => Has(Food) && Has(NewWitness) && !Has(Ribbon),
                               ArchiveAction.Escort => Has(Ribbon) && !Has(FamilyAtWell),
                               ArchiveAction.Give or ArchiveAction.Tie => Has(FamilyAtWell) && !Has(Rescued),
-                              ArchiveAction.Emulsion => Has(Rescued) && !Has(Cut),
+                              ArchiveAction.Emulsion => Has(Rescued) && !Has(Emulsion) && !Has(Cut),
                               ArchiveAction.PowerCut => Has(Emulsion) && !Has(Cut),
                               ArchiveAction.Photo => Has(Cut),
                               ArchiveAction.OldEvacuation or ArchiveAction.OldRepair or ArchiveAction.OldFarewell =>
@@ -90,6 +114,8 @@ namespace ElBosque.Regions.Archive
         {
             if (a == ArchiveAction.ShelterDoor && (!RibbonProof || !Evidence("envio_refugio")))
                 return "El soporte conserva fibras violetas. Compara la cinta y el registro de los envíos del molino.";
+            if (a == ArchiveAction.ShelterDoor && Has(LatchRead) && !Has(FeedRestored))
+                return "Sigue el tubo violeta hasta la llave de paso junto a las entregas.";
             if (a == ArchiveAction.Photo && (!Evidence("foto_alma_nara") || !Has(CeremonyStation.Registered)))
                 return "Lira guarda el registro de la ceremonia. Compáralo también con la fotografía exterior de Alma y " +
                        "Nara.";
@@ -102,6 +128,8 @@ namespace ElBosque.Regions.Archive
             blockedReason = null;
             if (!Visible(action, index) || expedition.Crossing || (witness && !witness.gameObject.activeInHierarchy))
                 return Availability.Hidden;
+            if ((action is ArchiveAction.ReturnMark or ArchiveAction.MarketBoard) && SubbosquePlanoVista.Abierta)
+                return Availability.Hidden;
             blockedReason = Locked(action, index);
             return blockedReason == null ? Availability.Ready : Availability.Blocked;
         }
@@ -111,10 +139,17 @@ namespace ElBosque.Regions.Archive
                 return null;
             switch (action)
             {
+            case ArchiveAction.MarketBoard:
+                SubbosquePlanoVista.Abrir(interactor, SubbosquePlano.Mercado);
+                break;
             case ArchiveAction.ReturnMark:
-                Notebook.NotePlace("El pozo y el mercado", "Una placa repite el signo de la plaza. La luz del mercado " +
-                                                           "señala la entrada del atajo hacia el refugio.");
-                expedition.Mark(ReturnMarked, "Has fijado el regreso al pozo. La luz del mercado marca el otro umbral.");
+                if (!Has(ReturnMarked))
+                {
+                    Notebook.NotePlace("El pozo y el mercado", "Una placa repite el signo de la plaza. La luz del mercado " +
+                                                               "señala la entrada del atajo hacia el refugio.");
+                    expedition.Mark(ReturnMarked, "Has fijado el regreso al pozo. La luz del mercado marca el otro umbral.");
+                }
+                SubbosquePlanoVista.Abrir(interactor);
                 break;
             case ArchiveAction.ShortcutLatch:
                 expedition.Mark(ShortcutOpen,
@@ -127,8 +162,10 @@ namespace ElBosque.Regions.Archive
                 expedition.Cross(true);
                 break;
             case ArchiveAction.ShelterDoor:
-                expedition.Mark(ArchiveExpedition.Door,
-                                "El circuito reconoce la cinta y el trazado. El cerrojo cede y oyes movimiento dentro.");
+                expedition.WorkShelterLatch();
+                break;
+            case ArchiveAction.ShelterFeed:
+                expedition.RestoreShelterFeed();
                 break;
             case ArchiveAction.Family:
                 expedition.TellFamily();
@@ -163,7 +200,7 @@ namespace ElBosque.Regions.Archive
                                 "La ranura reconoce el testimonio y lo enfrenta con el original del lector.");
                 break;
             case ArchiveAction.Finalize:
-                expedition.SealMandate();
+                expedition.SealMandate(transform);
                 break;
             case ArchiveAction.Loft:
             case ArchiveAction.Cabin:

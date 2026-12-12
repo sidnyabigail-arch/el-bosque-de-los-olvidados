@@ -11,8 +11,11 @@ namespace ElBosque.Combat
         static readonly Color Tinta = new Color(.09f,.04f,.11f);
         static readonly Color Marfil = new Color(.97f,.84f,.59f);
         static readonly Color Menta = new Color(.38f,1f,.81f);
-        readonly Transform grupo, sello, huellas, arco;
+        readonly Transform grupo, sello, romboMovil, guia, huellas, arco;
         readonly LineRenderer caraSello;
+        Corteza avisando;
+        int lado;
+        static readonly Vector3 Desplazamiento = new Vector3(.34f, .42f, 0f);
         readonly MaterialPropertyBlock papel = new MaterialPropertyBlock();
 
         internal GuiaDelSelloNocturno(Transform encuentro)
@@ -23,7 +26,10 @@ namespace ElBosque.Combat
             papel.SetTexture("_MainTex", Texture2D.whiteTexture);
             papel.SetTexture("_BaseMap", Texture2D.whiteTexture);
             var rombo = new[] { new Vector3(0,-.14f,0), new Vector3(.105f,0,0), new Vector3(0,.14f,0), new Vector3(-.105f,0,0) };
-            caraSello = Trazar(sello, rombo, true, Vector3.back * .009f);
+            romboMovil = Hijo("Rombo", sello);
+            guia = Hijo("Trazo hacia la atacante", sello);
+            Trazar(guia, new[] { Vector3.zero, Desplazamiento + Vector3.down * .14f }, false, Vector3.back * .009f);
+            caraSello = Trazar(romboMovil, rombo, true, Vector3.back * .009f);
             for (int i=0; i<2; i++)
             {
                 float z=.74f+i*.50f;
@@ -74,13 +80,29 @@ namespace ElBosque.Combat
 
         internal void Ocultar() { if (grupo.gameObject.activeSelf) grupo.gameObject.SetActive(false); }
 
-        internal void Situar(Transform gato, Transform camara, Corteza defensa, Vector3 destino)
+        internal void Situar(Transform gato, Transform camara, Corteza defensa, Corteza companera, Vector3 destino)
         {
             if (!grupo.gameObject.activeSelf) grupo.gameObject.SetActive(true);
             if (sello.gameObject.activeSelf != (defensa != null)) sello.gameObject.SetActive(defensa != null);
+            if (avisando != defensa || !defensa || defensa.Current != Corteza.State.Windup ||
+                !companera || !companera.isActiveAndEnabled || companera.IsDisarmed)
+                lado = 0;
+            avisando = defensa;
             if (defensa)
             {
                 sello.SetPositionAndRotation(defensa.PuntoSobreElSello,camara.rotation);
+                if (lado == 0 && defensa.Current == Corteza.State.Windup && companera &&
+                    companera.isActiveAndEnabled && !companera.IsDisarmed)
+                {
+                    var delta = camara.InverseTransformDirection(defensa.PuntoSobreElSello - companera.PuntoSobreElSello);
+                    // Una vez separado el rombo, conserva el lado hasta que termina este aviso.
+                    if (Mathf.Abs(delta.x) <= .72f && Mathf.Abs(delta.y) <= .55f)
+                        lado = delta.x < 0f ? -1 : 1;
+                }
+                if (guia.gameObject.activeSelf != (lado != 0)) guia.gameObject.SetActive(lado != 0);
+                if (lado != 0) guia.localScale = new Vector3(lado, 1f, 1f);
+                romboMovil.localPosition = lado == 0 ? Vector3.zero :
+                    new Vector3(lado * Desplazamiento.x, Desplazamiento.y, 0f);
                 caraSello.startColor = caraSello.endColor = defensa.SelloExpuesto ? Menta : Marfil;
             }
             Vector3 paso = Vector3.ProjectOnPlane(destino-gato.position, Vector3.up);

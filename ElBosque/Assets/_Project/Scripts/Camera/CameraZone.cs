@@ -27,6 +27,8 @@ namespace ElBosque.Cameras
 
         [Tooltip("Zona al aire libre (un bosque, un camino): la cámara gira sin tope, sigue el rumbo del gato y se aleja más.")]
         [SerializeField] bool openAir;
+        [Tooltip("Permite el pulso de resonancia en TER mientras esta zona gobierna la cámara estable.")]
+        [SerializeField] bool allowTerResonance;
         [Tooltip("Centros consecutivos de la senda, en el espacio de la zona y separados un metro. La cámara puede encuadrar la siguiente curva al caminar.")]
         [SerializeField] Vector2[] ejeDelSendero;
         [Tooltip("Huecos del volumen, en su espacio local, donde no hay tercera persona (el claro del mojón del sendero, que es de " +
@@ -38,7 +40,35 @@ namespace ElBosque.Cameras
         public static IReadOnlyList<CameraZone> All => all;
         public string ZoneId => zoneId;
         public bool OpenAir => openAir;
+        public bool AllowTerResonance => allowTerResonance;
         public float BaseYaw => (baseForward != null ? baseForward : transform).eulerAngles.y;
+
+        // El BoxCollider del interior define sus límites y la salida conserva la histéresis de TER.
+        public void ConfigureInterior(string id, float pitch = 8f, Transform forward = null, bool allowResonance = false)
+        {
+            // Un padre inactivo retrasa Awake hasta que se abre la puerta.
+            volume = GetComponent<BoxCollider>();
+            volume.isTrigger = true;
+            zoneId = id;
+            baseForward = forward;
+            frameEntrance = true;
+            entrancePitch = Mathf.Clamp(pitch, -15f, 25f);
+            openAir = false;
+            allowTerResonance = allowResonance;
+        }
+
+        public bool ProtegerGiroDeGaleria { get; private set; }
+        internal CameraZone GaleriaContigua { get; set; }
+
+        public void ConfigurarGaleriaDelPacto()
+        {
+            volume = GetComponent<BoxCollider>();
+            volume.size = new Vector3(2.05f, 3.2f, 8f);
+            exitMargin = .08f;
+            encuadrarSegunUmbral = true;
+            allowTerResonance = true;
+            ProtegerGiroDeGaleria = true;
+        }
 
         public bool EntraPorElFondo(Vector3 posicion)
         {
@@ -91,6 +121,9 @@ namespace ElBosque.Cameras
 
         public bool Contains(Vector3 point, bool withExitMargin)
         {
+            // En el umbral compartido se cede el control a la galería. La consulta
+            // física del clima (sin margen de salida) conserva el volumen real.
+            if (withExitMargin && GaleriaContigua && GaleriaContigua.Contains(point, false)) return false;
             Vector3 p = transform.InverseTransformPoint(point);
             Vector3 local = p - volume.center;
             Vector3 half = volume.size * 0.5f;

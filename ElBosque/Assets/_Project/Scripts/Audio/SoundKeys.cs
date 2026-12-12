@@ -77,6 +77,14 @@ namespace ElBosque.Audio
         public const string PushStop = "empujar_tope";
         /// <summary>Alguien llama a una puerta (la noche; el golpe al cerrar el diario del molino).</summary>
         public const string Knock = "golpes_puerta";
+        /// <summary>Llamada de Pip en el porche, con el timbre oído al despertar.</summary>
+        public const string PipKnock = "llamada_pip";
+        /// <summary>El golpe en la viga alta del molino al cerrar el diario (C03.03): grave, hueco y de un solo disparo; no es el de Pip.</summary>
+        public const string MillBeamKnock = "golpe_viga_molino";
+        /// <summary>El agua que arranca en la toma y baja por el canal hasta las palas (C03.04), unos 8 s.</summary>
+        public const string MillRaceFall = "caida_canal_molino";
+        /// <summary>El cilindro de la Guardiana (invernadero del Jardín) da su única vuelta: trinquete, zumbido de latón y tres púas, ≈1,15 s.</summary>
+        public const string GlassCylinder = "cilindro_guardiana";
         /// <summary>La casa que se pliega en la noche (C02.04): crujido grave, sin golpe final.</summary>
         public const string HouseFolds = "casa_se_pliega";
 

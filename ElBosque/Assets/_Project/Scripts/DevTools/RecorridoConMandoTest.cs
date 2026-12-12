@@ -49,6 +49,7 @@ namespace ElBosque.DevTools
 
         protected IEnumerator Photo(string name)
         {
+            if (Application.isBatchMode) yield break;
             yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(Path.Combine(OutputFolder, name+".png"));
             yield return Frames(2);
@@ -70,7 +71,7 @@ namespace ElBosque.DevTools
 
         // Desvío local cuando una silla, un testigo o la esquina de una mesa corta el tramo directo.
         // Todos los pasos de la ruta se ejecutan con el stick; el sondeo solo elige una dirección.
-        List<Vector3> Detour(Vector3 goal, float radius)
+        protected List<Vector3> Detour(Vector3 goal, float radius, bool requireFloor = false)
         {
             Vector3 origin = Motor.transform.position;
             const float cell = .40f;
@@ -93,6 +94,8 @@ namespace ElBosque.DevTools
                     var next = node+offset;
                     if (Mathf.Abs(next.x)>extent || Mathf.Abs(next.y)>extent || previous.ContainsKey(next)) continue;
                     if (!Motor.IsSpaceFree(World(next))) continue;
+                    if (requireFloor && !Physics.Raycast(World(next) + Vector3.up * .22f,
+                            Vector3.down, .50f, ~0, QueryTriggerInteraction.Ignore)) continue;
                     previous[next]=node; queue.Enqueue(next);
                 }
             }
@@ -149,7 +152,30 @@ namespace ElBosque.DevTools
             Check(true,$"{name} a pie · {metres-start:F1} m recorridos");
         }
 
-        protected IEnumerator Use(Interactable target)
+        protected IEnumerator CaminoDeBrumoALira()
+        {
+            yield return Route("De la carpintería a la biblioteca", P(-15.4f, 3.1f), P(-13.2f, 2.4f), P(-9, 1.1f),
+                               P(-7, 4.8f), P(-6.3f, 6.6f), P(-9.6f, 12), P(-12.6f, 17.5f), P(-14.6f, 23),
+                               P(-18.2f, 25.1f), P(-22.6f, 26.4f), P(-26.4f, 27.2f), P(-30f, 29), P(-33.2f, 30.7f),
+                               P(-37f, 31.4f), P(-41.5f, 33.2f));
+            var entry = Spot("valdara.biblioteca.entrada");
+            foreach (float approach in new[] { -5.45f, -2.75f, -1f })
+                yield return Travel(entry.transform.TransformPoint(new Vector3(0, 0, approach)), .59f);
+            yield return Use(entry);
+            yield return Wait(1.3f);
+        }
+
+        protected IEnumerator CaminoDeLiraATimo()
+        {
+            yield return Use(Spot("valdara.biblioteca.salida"));
+            yield return Wait(1.3f);
+            yield return Route("Del archivo al taller de Timo", P(-41.5f, 33.2f), P(-37f, 31.4f), P(-33.2f, 30.7f),
+                               P(-30f, 29), P(-26.4f, 27.2f), P(-22.6f, 26.4f), P(-18.2f, 25.1f), P(-14.6f, 23),
+                               P(-12.6f, 17.5f), P(-9.6f, 12), P(-6.3f, 6.6f), P(-3.8f, 8.2f), P(2.8f, 8.2f),
+                               P(6.3f, 6.6f), P(10f, 11f), P(13.4f, 16.8f), P(16.8f, 22f));
+        }
+
+        protected IEnumerator Use(Interactable target,bool keepHeld=false,bool completeHold=false)
         {
             if (blocked) yield break;
             if (!target) { Stop("Falta un objeto activo en la etapa actual · "+Objective()); yield break; }
@@ -174,7 +200,16 @@ namespace ElBosque.DevTools
             { Stop($"No pude enfocar {target.name} ({target.InteractionPoint}), se ofrece {Describe(Interactor.Current)}. {Interactor.BlockedReason}"); yield break; }
             yield return WaitFor(()=>PromptText()==target.Prompt,1.5f);
             Check(PromptText()==target.Prompt,"Acción visible · "+target.Prompt);
-            yield return Press(GamepadButton.South);
+            if(keepHeld)
+            {
+                yield return HoldState(new GamepadState().WithButton(GamepadButton.South),.12f,false);
+                if(!ReferenceEquals(Interactor.ActiveSession,target))Stop("El agarre no corresponde a "+target.name);
+                yield break;
+            }
+            if (completeHold && target.HoldSeconds > 0f)
+                yield return HoldState(new GamepadState().WithButton(GamepadButton.South),target.HoldSeconds+.15f);
+            else
+                yield return Press(GamepadButton.South);
             yield return Wait(.12f);
         }
 
@@ -201,6 +236,43 @@ namespace ElBosque.DevTools
             Log("Elección · "+talk.Choices[talk.Selected].text);
             yield return Press(GamepadButton.South);
             yield return Wait(.13f);
+        }
+
+        protected bool ControlsInRoom(string zoneId) =>
+            Reader.IsGameplay && !Motor.IsBusy && !Motor.IsLocked && director.CanInspect &&
+            director.OverlayFade <= .01f && director.Target == CameraDirector.Mode.Ter &&
+            director.Zone && director.Zone.ZoneId == zoneId && director.Zone.Contains(Motor.transform.position, false);
+
+        // El margen de salida de la cámara puede mantener TER ya fuera de la sala. Comprobar
+        // los pies antes de mover el stick y exigir desplazamiento real hacia el pasillo.
+        protected IEnumerator CheckRoomControl(string zoneId, Vector3 towardAisle, string step)
+        {
+            if (blocked) yield break;
+            yield return WaitFor(() => ControlsInRoom(zoneId), 5);
+            if (!ControlsInRoom(zoneId)) { Stop("Sin control en la sala · " + step); yield break; }
+            var start = Motor.transform.position;
+            var direction = Flat(towardAisle).normalized;
+            yield return Hold(StickFor(direction), .13f);
+            yield return Hold(Vector2.zero, .18f);
+            var moved = Flat(Motor.transform.position - start);
+            metres += moved.magnitude;
+            if (!Check(ControlsInRoom(zoneId) && Vector3.Dot(moved, direction) > .055f,
+                       "El stick mueve al gato dentro de la sala · " + step))
+                blocked = true;
+        }
+
+        protected IEnumerator ReloadRoom(string zoneId, string step)
+        {
+            if (blocked) yield break;
+            if (!ControlsInRoom(zoneId)) { Stop("Fuera de la sala antes de guardar · " + step); yield break; }
+            var feet = Motor.transform.position;
+            var previous = Motor;
+            yield return Reload(step);
+            if (blocked) yield break;
+            yield return WaitFor(() => ControlsInRoom(zoneId), 5);
+            if (!Check(!previous && ControlsInRoom(zoneId) && Vector3.Distance(feet, Motor.transform.position) < .20f,
+                       "La carga devuelve al mismo punto en TER con control · " + step))
+                blocked = true;
         }
 
         protected IEnumerator Reload(string step)

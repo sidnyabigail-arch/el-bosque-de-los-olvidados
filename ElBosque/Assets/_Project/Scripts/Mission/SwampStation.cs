@@ -7,7 +7,7 @@ using static ElBosque.Mission.SwampInvestigation;
 
 namespace ElBosque.Mission
 {
-    public sealed class SwampStation : PersistentInteractable
+    public sealed class SwampStation : PersistentInteractable, IInteractionSession
     {
         public enum Action
         {
@@ -27,7 +27,9 @@ namespace ElBosque.Mission
             Mora,
             Order,
             MasterStamp,
-            ProtectedStamp
+            ProtectedStamp,
+            LaboratoryEnter,
+            LaboratoryExit
         }
         [SerializeField]
         Action action;
@@ -38,6 +40,44 @@ namespace ElBosque.Mission
         [SerializeField]
         Transform movable;
         Quaternion rest;
+        Vector3 restPoint;
+        Vector2 slider;
+        bool sliding;
+        Vector2 Socket => index==0 ? Vector2.left : index==1 ? Vector2.up : Vector2.right;
+        string SocketName => index==0 ? "izquierda" : index==1 ? "arriba" : "derecha";
+
+        void Start()
+        {
+            if(action!=Action.Contact || !movable)return;
+            restPoint=movable.localPosition;
+            // La pista y el asiento se ven aunque la lengüeta esté levantada.
+            var mats=movable.GetComponentInChildren<MeshRenderer>().sharedMaterials;
+            var metal=mats[mats.Length-1];
+            Vector3 direction=new Vector3(Socket.x,0,Socket.y);
+            for(int mark=0;mark<=index+1;mark++)
+            {
+                var pin=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var c=pin.GetComponent<Collider>();c.enabled=false;Destroy(c);
+                pin.name=mark==0?"Carril del contacto":"Muesca del asiento";
+                pin.transform.SetParent(transform,false);
+                pin.transform.localRotation=Quaternion.LookRotation(direction);
+                pin.transform.localPosition=restPoint+direction*(mark==0?.15f:.24f+(mark-1)*.045f)
+                    +Vector3.up*(mark==0?-.05f:-.027f);
+                pin.transform.localScale=mark==0?new Vector3(.035f,.025f,.30f):new Vector3(.15f,.042f,.027f);
+                pin.GetComponent<Renderer>().sharedMaterial=metal;
+            }
+        }
+
+        // Las dos caras del umbral se montan también sobre las escenas de campaña ya guardadas.
+        internal static void Door(Transform point, SwampInvestigation owner, bool exit)
+        {
+            var station = point.gameObject.AddComponent<SwampStation>();
+            station.action = exit ? Action.LaboratoryExit : Action.LaboratoryEnter;
+            station.investigation = owner;
+            // Misma prioridad que SwampUse. En la escalera se elige la aguja o el picaporte al mirar.
+            station.SetRuntimePriority(3);
+            station.SetRuntimeId(exit ? LaboratoryExit : LaboratoryEntry);
+        }
 
         void Awake()
         {
@@ -60,6 +100,8 @@ namespace ElBosque.Mission
                                 investigation.Replaying ? "Pausar la grabación" : "Escuchar los contactos anotados",
                             Action.Order => "Comprobar la aguja del detector",
                             Action.Discharge => "Bajar la palanca de descarga",
+                            Action.LaboratoryEnter => Has(Off) ? "Entrar en el laboratorio" : "Puerta del laboratorio",
+                            Action.LaboratoryExit => "Salir a la pasarela del laboratorio",
                             Action.Master => "Extraer la bobina maestra",
                             Action.MasterStamp => "Girar la bobina para leer el sello",
                             Action.ProtectedStamp => "Leer la hoja del registro aislado",
@@ -84,7 +126,11 @@ namespace ElBosque.Mission
                                  Has(SwampInvestigation.Contact + "2"),
                 Action.Order => Has(Recording),
                 Action.Discharge => Has(Recording) && !Has(Off),
-                Action.Master => Has(Off) && !Has(SwampInvestigation.Master),
+                Action.LaboratoryEnter => Has(Started) && investigation.LaboratoryReady && !investigation.InLaboratory,
+                Action.LaboratoryExit => investigation.LaboratoryReady && investigation.InLaboratory,
+                Action.Master => Has(Off) && !Has(SwampInvestigation.Master) &&
+                                 (investigation.ExteriorBench ? Has(Started) :
+                                  investigation.InLaboratory && investigation.LaboratoryReady),
                 Action.MasterStamp => Has(SwampInvestigation.Master) && !Has(SwampInvestigation.MasterStamp),
                 Action.ProtectedStamp => Has(SwampInvestigation.Master) && !Has(SwampInvestigation.ProtectedStamp),
                 Action.Compare => Has(SwampInvestigation.Master) && Has(SwampInvestigation.MasterStamp) &&
@@ -99,6 +145,11 @@ namespace ElBosque.Mission
                 reason = "Timo te espera en la pasarela. Acerquémonos juntos a la caseta.";
                 return Availability.Blocked;
             }
+            if (action == Action.LaboratoryEnter && !Has(Off))
+            {
+                reason = "La presión del Coro mantiene cerrada la sala. La descarga está junto a las máscaras.";
+                return Availability.Blocked;
+            }
             if (action == Action.Discharge && !Three(Pipe))
             {
                 reason = "Tres conductos llevan presión a esta palanca. Las máscaras vibran con su descarga.";
@@ -111,6 +162,11 @@ namespace ElBosque.Mission
         {
             if (GetAvailability(interactor, out _) != Availability.Ready)
                 return null;
+            if (action is Action.LaboratoryEnter or Action.LaboratoryExit or Action.Master)
+            {
+                if (!interactor || Vector3.Distance(interactor.transform.position, InteractionPoint) > 1.8f)
+                    return null;
+            }
             if (interactor)
                 interactor.Motor.FaceTowards(transform.position - interactor.transform.position);
             switch (action)
@@ -142,9 +198,7 @@ namespace ElBosque.Mission
                 Mark(TimoVoice, "A tu lado · Timo levanta la mano: «¿Escuchas?» La voz y el gesto coinciden.");
                 break;
             case Action.Window:
-                investigation.HearTimo(InteractionPoint, true);
-                Mark(Echo, "Ventana · " + investigation.Direction(InteractionPoint) +
-                               " · «¿Escuchas?» El destello viaja por la raíz hacia la caseta vacía.");
+                investigation.RaiseLamp();
                 break;
             case Action.Coil:
                 Mark(Spare, "La bobina abollada conserva tres contactos. El lector está en este rellano.");
@@ -153,8 +207,14 @@ namespace ElBosque.Mission
                 Mark(Mounted, "La aguja oscila. Tres contactos llevan una señal interrumpida.");
                 break;
             case Action.Contact:
-                investigation.Align(index, transform.position);
-                break;
+                if(Has(SwampInvestigation.Contact+index+".puesto"))
+                {
+                    investigation.Align(index,transform.position);
+                    break;
+                }
+                sliding=true;slider=Vector2.zero;
+                Messages.Show("Sujeta la lengüeta. Deslízala hacia "+SocketName+" hasta el asiento de "+(index+1)+" muescas. Al soltar vuelve al centro.");
+                return this;
             case Action.Replay:
                 investigation.ReplayFragments(transform.position);
                 break;
@@ -163,10 +223,16 @@ namespace ElBosque.Mission
                 break;
             case Action.Discharge:
                 Mark(Off,
-                     "El Coro pierde presión. Las máscaras quedan inmóviles y se abre el resguardo de la bobina maestra.");
+                     "El Coro pierde presión. Las máscaras quedan inmóviles. Ya puedes volver a la escalera y entrar al laboratorio.");
                 GameAudio.PlayAt(SoundKeys.GateSlide, transform.position);
+                investigation.ShowDischarge(movable);
+                break;
+            case Action.LaboratoryEnter:
+            case Action.LaboratoryExit:
+                investigation.CrossLaboratory(action == Action.LaboratoryExit);
                 break;
             case Action.Master:
+                GameAudio.PlayAt(SoundKeys.Pickup, InteractionPoint);
                 Mark(SwampInvestigation.Master,
                      "Timo: «Ahora sí puedo llevar el detector. Lira conserva un registro aislado de esta firma».");
                 Notebook.NotePlace("Bobina maestra", "Recuperada en la sala interior después de descargar el Coro. Para " +
@@ -192,15 +258,31 @@ namespace ElBosque.Mission
                 investigation.Report(InteractionPoint);
                 break;
             }
-            if (action == Action.Gesture || action == Action.Window)
-                if (Voices)
-                    Notebook.NotePlace(
-                        "La voz en dos sitios",
-                        "El gesto de Timo coincide con su voz. Las raíces llevan la misma frase hasta la ventana vacía.");
+            if (action == Action.Gesture) investigation.RecordVoices();
             if (gameObject.scene.name == "PantanoOlvido")
-                Notebook.SetObjective(LocalQuestion);
+            {
+                Notebook.SetObjective(investigation.LocalQuestion);
+                if (action == Action.Discharge) investigation.SaveCheckpoint("El Coro queda en silencio");
+                if (action == Action.Master) investigation.SaveCheckpoint("La bobina maestra del laboratorio");
+            }
             return null;
         }
+        public bool Tick(Interactor player,float dt)
+        {
+            slider=Vector2.ClampMagnitude(slider+player.Input.Move*(dt*2.15f),1f);
+            if(movable)movable.localPosition=restPoint+new Vector3(slider.x,0,slider.y)*.30f;
+            if(Vector2.Distance(slider,Socket)>.22f)return true;
+            investigation.Align(index,transform.position);
+            return false;
+        }
+
+        public void End(Interactor player)
+        {
+            sliding=false;
+            if(movable) movable.localPosition=Has(SwampInvestigation.Contact+index+".puesto")
+                ?restPoint+new Vector3(Socket.x,0,Socket.y)*.30f:restPoint;
+        }
+
         void Update()
         {
             if (!movable)
@@ -213,6 +295,8 @@ namespace ElBosque.Mission
             }
             bool lowered = action == Action.Contact ? Has(SwampInvestigation.Contact + index + ".puesto")
                                                     : action == Action.Discharge && Has(Off);
+            if(action==Action.Contact && !sliding)
+                movable.localPosition=lowered?restPoint+new Vector3(Socket.x,0,Socket.y)*.30f:restPoint;
             movable.localRotation = Quaternion.RotateTowards(
                 movable.localRotation, rest * Quaternion.Euler(lowered ? 64 : 0, 0, 0), Time.deltaTime * 180);
         }

@@ -1,4 +1,5 @@
 using ElBosque.Audio;
+using ElBosque.Combat;
 using ElBosque.Interaction;
 using ElBosque.Vfx;
 using ElBosque.Weather;
@@ -17,7 +18,17 @@ namespace ElBosque.Player
         static readonly int LocomotionState = Animator.StringToHash("Locomoción");
         const float MinSpeed = 0.5f;
         const float RunDustSpeed = 3.0f;
-        const float WalkStride = 0.44f;
+        // Medio ciclo a la velocidad nominal de la marcha y la carrera.
+        internal const float WalkStepDistance = 2.2f * CatMoves.Locomotion.WalkCycleFrames / (2f * CatMoves.ClipFps);
+        internal const float RunStepDistance = 3.8f * CatMoves.Locomotion.RunCycleFrames / (2f * CatMoves.ClipFps);
+
+        internal static float DistancePerStep(float speed, float walkSpeed, float runSpeed, float walkDistance, float runDistance)
+        {
+            // El paso corto y el largo tienen el mismo período. Por debajo de la marcha lenta se mezcla con reposo.
+            if (speed < walkSpeed && walkSpeed > 1f)
+                return walkDistance * Mathf.Max(1f, speed) / walkSpeed;
+            return Mathf.Lerp(walkDistance, runDistance, Mathf.InverseLerp(walkSpeed, runSpeed, speed));
+        }
 
         CatMotor motor;
         CharacterController controller;
@@ -63,7 +74,8 @@ namespace ElBosque.Player
             if (interactor != null) interactor.Interacted -= OnInteracted;
         }
 
-        void Update()
+        // Mecanim ya evaluó los huesos del pie y la fase de contacto de este fotograma.
+        void LateUpdate()
         {
             if (motor == null) return;
             bool busy = motor.IsBusy;
@@ -85,7 +97,8 @@ namespace ElBosque.Player
                 return;
             }
             travelled += speed * Time.deltaTime;
-            float stride = sounds ? sounds.Zancada(speed) : WalkStride;
+            float stride = sounds ? sounds.Zancada(speed) : DistancePerStep(speed, motor.WalkSpeed, motor.RunSpeed,
+                WalkStepDistance, RunStepDistance);
             if (travelled < stride) return;
             travelled -= stride;
             Footfall(leftNext, speed);

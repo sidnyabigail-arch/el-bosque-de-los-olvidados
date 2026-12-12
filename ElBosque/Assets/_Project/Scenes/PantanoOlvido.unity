@@ -73996,6 +73996,8 @@ MonoBehaviour:
   eiraCall: {fileID: 8300000, guid: 04da93bf8fce5d23ad3913dc65bcf5ea, type: 3}
   voice: {fileID: 172819698}
   window: {fileID: 489471567}
+  casetaWood: {fileID: 2100000, guid: b18565f0a6cb95074a74a709b96006de, type: 2}
+  casetaGlass: {fileID: 2100000, guid: 76619bd0e3c0d381a86c53adaa432a20, type: 2}
   movingGlint: {fileID: 1249169209}
   glintRoute:
   - {fileID: 280895279}
@@ -166762,7 +166764,7 @@ Transform:
   m_GameObject: {fileID: 2036147275}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.8708444, y: 0.7770002, z: 10.244045}
+  m_LocalPosition: {x: 5.3708444, y: 0.7770002, z: 9.904045}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -30,13 +30,26 @@ MonoBehaviour:
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Le faltan dos tablas. Una qued\xF3 junto a esa piedra blanca. La otra
-        cay\xF3 en el claro del moj\xF3n."
+      text: "Hoy prefiero cruzarlo antes de discutir con \xE9l."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Le faltan dos tablas. Una qued\xF3 junto a esa piedra blanca."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -0.1, y: 0.14, z: -37.65}
       detailCameraOffset: {x: 1.3, y: 1.22, z: 1.15}
       hideDetailAfter: valdara.tabla_1
+    - speaker: 
+      text: "La otra cay\xF3 en el claro del moj\xF3n, por aquel ramal."
+      gesture: Senalar
+      aimGesture: 1
+      gestureTarget: {x: 11, y: 0.18, z: -50.3}
+      detailCameraOffset: {x: -1.4, y: 1.8, z: -2.8}
+      hideDetailAfter: valdara.tabla_2
     choices: []
     focusFirstChoice: 0
     next: menu
@@ -76,8 +89,15 @@ MonoBehaviour:
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Nara\u2026 No me suena. Pero ese emblema de tu carta es de los campaneros.
-        Pregunta a Lira en la biblioteca."
+      text: "Nara\u2026 No me suena. Pero ese signo de tu carta es de campanera.
+        Lira guarda libros de ese oficio, en el \xE1rbol de la aldea."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: Primero necesitamos las dos tablas para cruzar.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

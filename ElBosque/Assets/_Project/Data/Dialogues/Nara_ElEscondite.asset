@@ -22,7 +22,7 @@ MonoBehaviour:
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
-    - speaker: Protagonista
+    - speaker: "T\xFA"
       text: "En casa tambi\xE9n tarda mucho en juntarlas."
       gesture: 
       aimGesture: 0

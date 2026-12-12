@@ -22,7 +22,7 @@ MonoBehaviour:
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "Esto proteg\xEDa el camino. Alguien le est\xE1 dando \xF3rdenes equivocadas."
+      text: "Eso protegía el camino. Alguien le está dando órdenes equivocadas."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

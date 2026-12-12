@@ -16,7 +16,7 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: "T\xFA"
-      text: "O\xED a Elio. Le dec\xEDa a Pip que se quedara junto a la luz."
+      text: "Traje la copia. \xBFReconoces la marca?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

@@ -441,7 +441,7 @@ namespace ElBosque.EditorTools
                 Dialogue("Mora_Sello", Node("inicio", lines: new[]
                 {
                     Line("Tú", "Del mojón roto salió una Corteza. Tenía una marca blanca, como un sello."),
-                    Line("", "Esto protegía el camino. Alguien le está dando órdenes equivocadas."),
+                    Line("", "Eso protegía el camino. Alguien le está dando órdenes equivocadas."),
                 })), speaker: "Mora");
             SetString(seal, "playWhen", "mora_tras_corteza");
         }

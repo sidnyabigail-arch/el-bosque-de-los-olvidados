@@ -100,7 +100,11 @@ namespace ElBosque.Cameras
         float inspectedSeconds;
         Renderer[] catRenderers;
 
+        bool capturedTerMouse;
+        CursorLockMode previousCursorMode;
+        bool previousCursorVisible;
         bool transitioning;
+        bool protegerGiroDeGaleria;
         float elapsed;
         float duration;
         CameraPose fromPose;
@@ -136,6 +140,10 @@ namespace ElBosque.Cameras
         /// <summary>Encuadre isométrico que propone el rig ahora (el del primer fotograma de juego al volver a ISO).</summary>
         public CameraPose IsoPose => iso.Pose;
         public CameraZone Zone => zone;
+        /// <summary>Permiso de pulso de la zona que solicita realmente el encuadre TER estable.</summary>
+        public bool AllowTerResonance => target == Mode.Ter && IsCameraSafe && inspection == null
+            && !CombatActive && !CinematicActive && zone != null && zone.isActiveAndEnabled
+            && zone.AllowTerResonance && ResolveZone() == zone;
         public CameraRigTER Ter => ter;
         public float InspectionYaw => inspectionYaw;
         public float InspectionPitch => inspectionPitch;
@@ -149,7 +157,7 @@ namespace ElBosque.Cameras
         public float LastShakeOffset { get; private set; }
         public bool ReducedTransitions
         {
-            get => reducedTransitions;
+            get => reducedTransitions || GameSettings.ReducedMotion;
             set => reducedTransitions = value;
         }
 
@@ -175,6 +183,7 @@ namespace ElBosque.Cameras
 
         void OnDisable()
         {
+            SetTerMouseCapture(false);
             if (Reading) Reading.Release();
             Reading = null;
             RenderPipelineManager.beginCameraRendering -= LimitShadows;
@@ -199,7 +208,11 @@ namespace ElBosque.Cameras
             if (aligning != null) UpdateAlignment(dt);
             // CloseInspection también llega desde fuera (un encuentro que empieza): sin inspección no hay vista que mover.
             if (!transitioning && target == Mode.Ins && inspection != null) UpdateInspection(dt);
-            else if (!transitioning && target == Mode.Ter) ter.AddLook(LookDegrees(dt));
+            else if (!transitioning && target == Mode.Ter && input.IsGameplay && !CinematicActive)
+            {
+                var look = LookDegrees(dt, preciseStick: true);
+                motor.TrackManualOrbit(ter.AddLook(look));
+            }
 
             CameraZone desiredZone = ResolveZone();
             Mode desired = inspection != null ? Mode.Ins : desiredZone != null ? Mode.Ter : Mode.Iso;
@@ -224,6 +237,31 @@ namespace ElBosque.Cameras
             bool despejarCopa = !transitioning && !CinematicActive && target == Mode.Ter &&
                 zone && zone.ZoneId == "valdara.sendero.bosque";
             occlusion.Tick(target != Mode.Ins, despejarCopa);
+            SetTerMouseCapture(!Application.isBatchMode && Application.isFocused && target == Mode.Ter &&
+                IsCameraSafe && input.IsGameplay && !CinematicActive && input.LastDevice == InputDeviceKind.KeyboardMouse);
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) SetTerMouseCapture(false);
+        }
+
+        void SetTerMouseCapture(bool capture)
+        {
+            if (capture == capturedTerMouse) return;
+            capturedTerMouse = capture;
+            if (capture)
+            {
+                previousCursorMode = Cursor.lockState;
+                previousCursorVisible = Cursor.visible;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+            else
+            {
+                Cursor.lockState = previousCursorMode;
+                Cursor.visible = previousCursorVisible;
+            }
         }
 
         // ---------- solicitudes ----------
@@ -272,7 +310,7 @@ namespace ElBosque.Cameras
             inspectedSeconds += dt;
             if (Reading)
             {
-                if (Reading.Tick(dt, input, reducedTransitions)) { CloseInspection(); return; }
+                if (Reading.Tick(dt, input, ReducedTransitions)) { CloseInspection(); return; }
             }
             Vector2 look = LookDegrees(dt);
             inspectionYaw = Mathf.Clamp(inspectionYaw + look.x, -inspection.YawLimit, inspection.YawLimit);
@@ -300,7 +338,9 @@ namespace ElBosque.Cameras
             if (zone != null && zone.isActiveAndEnabled && zone.Contains(body, withExitMargin: true)) return zone;
             foreach (CameraZone candidate in CameraZone.All)
             {
-                if (candidate.Contains(body, withExitMargin: false)) return candidate;
+                if (candidate.Contains(body, withExitMargin: false))
+                    return candidate.GaleriaContigua && candidate.GaleriaContigua.Contains(body, false)
+                        ? candidate.GaleriaContigua : candidate;
             }
             return null;
         }
@@ -310,6 +350,8 @@ namespace ElBosque.Cameras
         void BeginTransition(Mode next, CameraZone previousZone)
         {
             Mode previous = target;
+            protegerGiroDeGaleria = previous == Mode.Ter && next == Mode.Ter &&
+                ((previousZone && previousZone.ProtegerGiroDeGaleria) || (zone && zone.ProtegerGiroDeGaleria));
             returningFromOpenAir = previous == Mode.Ter && next == Mode.Iso && previousZone != null && previousZone.OpenAir;
             TransitionsBegun++;
             // Una transición en curso se redirige desde la vista actual, no desde su origen (§11.8).
@@ -332,7 +374,7 @@ namespace ElBosque.Cameras
             elapsed += dt;
             float destinationOrthoMix = target == Mode.Iso ? 1f : 0f;
 
-            if (reducedTransitions)
+            if (ReducedTransitions)
             {
                 // Encuadres estables con un fundido breve en lugar de un recorrido de cámara.
                 bool firstHalf = elapsed < fadeSeconds;
@@ -345,6 +387,7 @@ namespace ElBosque.Cameras
 
             float t = Mathf.Clamp01(elapsed / duration);
             CameraPose pose = Blend(fromPose, fromOrthoMix, destination, destinationOrthoMix, Mathf.SmoothStep(0f, 1f, t), out float orthoMix);
+            if (protegerGiroDeGaleria) pose = ter.RecortarGiroInterior(pose);
             Apply(pose, orthoMix);
             if (t >= 1f) FinishTransition();
         }
@@ -380,7 +423,7 @@ namespace ElBosque.Cameras
             {
                 input.SetContext(InputContext.Inspection);
                 Reading = inspection.GetComponent<BookReading>();
-                if (Reading) Reading.Open(cam, reducedTransitions);
+                if (Reading) Reading.Open(cam, ReducedTransitions);
                 inspectedSeconds = 0f;
                 return;
             }
@@ -393,7 +436,13 @@ namespace ElBosque.Cameras
         {
             switch (which)
             {
-                case Mode.Ter: return ter.Evaluate(dt);
+                case Mode.Ter:
+                    // Lateral y retroceso pertenecen al jugador. Girar hacia esas zancadas convertiría
+                    // un desplazamiento recto relativo a la cámara en una espiral.
+                    var move = input.Move;
+                    bool follow = !ReducedTransitions && input.IsGameplay && !transitioning &&
+                                  move.y > .2f && Mathf.Abs(move.x) < .30f * move.y;
+                    return ter.Evaluate(dt, follow);
                 // El gato ya está alineado e inmóvil: sus ojos reales son el origen de la primera persona.
                 case Mode.Ins: return inspection.Pose(eyes.position, inspectionYaw, inspectionPitch);
                 default: return isoPose;
@@ -410,7 +459,12 @@ namespace ElBosque.Cameras
         {
             Vector3 focus = Vector3.Lerp(a.Focus, b.Focus, s);
             Quaternion rotation = Quaternion.Slerp(a.Rotation, b.Rotation, s);
-            float height = Mathf.Exp(Mathf.Lerp(Mathf.Log(VisibleHeight(a)), Mathf.Log(VisibleHeight(b)), s));
+            // En una esquina el brazo puede retraerse hasta el foco. Desplazar el origen del
+            // logaritmo solo en ese tramo conserva ambos extremos, incluso a distancia cero.
+            float heightA = VisibleHeight(a);
+            float heightB = VisibleHeight(b);
+            float offset = Mathf.Max(0f, .05f - Mathf.Min(heightA, heightB));
+            float height = Mathf.Max(0f, Mathf.Exp(Mathf.Lerp(Mathf.Log(heightA + offset), Mathf.Log(heightB + offset), s)) - offset);
             float strength = Mathf.Lerp(Strength(a, aOrthoMix), Strength(b, bOrthoMix), s);
             float equivalentStrength = Mathf.Tan(isoEquivalentFov * 0.5f * Mathf.Deg2Rad);
 
@@ -425,7 +479,7 @@ namespace ElBosque.Cameras
                 // Con matrices mezcladas en proporción m, la fuerza real es u·(1−m)/((1−m) + m/d), muy
                 // poco lineal en m: casi no cambia y luego cae de golpe. Se despeja m para obtener r = u/u₀.
                 fov = isoEquivalentFov;
-                float distance = height / (2f * equivalentStrength);
+                float distance = Mathf.Max(.0001f, height / (2f * equivalentStrength));
                 float r = strength / equivalentStrength;
                 orthoMix = (1f - r) / ((1f - r) + r / distance);
             }
@@ -441,8 +495,8 @@ namespace ElBosque.Cameras
             if (pose.Orthographic || orthoMix >= 1f) return 0f;
             float strength = Mathf.Tan(pose.FieldOfView * 0.5f * Mathf.Deg2Rad);
             if (orthoMix <= 0f) return strength;
-            float distance = Vector3.Distance(pose.Position, pose.Focus);
-            return strength * (1f - orthoMix) / ((1f - orthoMix) + orthoMix / distance);
+            float weightedDistance = (1f - orthoMix) * Vector3.Distance(pose.Position, pose.Focus);
+            return strength * weightedDistance / (weightedDistance + orthoMix);
         }
 
         /// <summary>Altura visible en el foco; con matrices mezcladas es la del tamaño ortográfico equivalente.</summary>
@@ -612,10 +666,12 @@ namespace ElBosque.Cameras
             transform.rotation = Quaternion.AngleAxis(r * shakeMaxRoll * strength, transform.forward) * transform.rotation;
         }
 
-        Vector2 LookDegrees(float dt)
+        Vector2 LookDegrees(float dt, bool preciseStick = false)
         {
             // Ratón y stick se suman con su propia escala: usar los dos a la vez no cambia la sensibilidad.
-            Vector2 degrees = input.LookDelta * mouseSensitivity + input.LookStick * (stickDegreesPerSecond * dt);
+            var stick = input.LookStick;
+            if (preciseStick) stick *= Mathf.Lerp(.45f, 1f, stick.magnitude);
+            Vector2 degrees = input.LookDelta * mouseSensitivity + stick * (stickDegreesPerSecond * dt);
             if (invertY) degrees.y = -degrees.y;
             return degrees;
         }

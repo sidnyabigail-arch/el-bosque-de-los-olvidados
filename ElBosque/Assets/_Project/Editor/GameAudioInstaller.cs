@@ -207,6 +207,13 @@ namespace ElBosque.EditorTools
             // Lo que pasa lejos y tiene que oírse (§14.4: «golpes con contexto»): distancias largas, sin variar el tono.
             else if (key == SoundKeys.HouseFolds) Set(0.85f, 10f, 70f, 1f, 1, 0f, 0f);
             else if (key == SoundKeys.Knock) Set(0.9f, 12f, 90f, 0.5f, 1, 0.02f, 0.05f);
+            else if (key == SoundKeys.PipKnock) Set(0.9f, 12f, 90f, 0.5f, 1, 0f, 0f);
+            // Un solo disparo de viga alta, siempre igual para reconocerlo; se oye desde el patio.
+            else if (key == SoundKeys.MillBeamKnock) Set(0.85f, 6f, 60f, 1f, 1, 0f, 0f);
+            // Fondo del corto del agua: no varía de tono ni se solapa.
+            else if (key == SoundKeys.MillRaceFall) Set(0.9f, 10f, 80f, 2f, 1, 0f, 0f);
+            // Una vuelta del cilindro del invernadero: siempre igual (las tres púas son el motivo de las gotas), sin solaparse.
+            else if (key == SoundKeys.GlassCylinder) Set(0.7f, 2.5f, 18f, 1.5f, 1, 0f, 0f);
             // Pájaros que huyen (FleeOnApproach, 2026-11-27): ruido pequeño, de cerca. Caída lineal hasta 14 m, una voz y 2,5 s
             // entre dos (FleeOnApproach ya suena una vez por bandada y espera lo mismo).
             else if (key == SoundKeys.BirdsFlee || key == SoundKeys.BirdAlarm)

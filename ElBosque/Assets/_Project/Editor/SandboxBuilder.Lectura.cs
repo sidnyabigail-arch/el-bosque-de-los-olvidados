@@ -28,6 +28,53 @@ namespace ElBosque.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
         }
 
+        /// <summary>
+        /// Textos de la ronda 2 (C02.06, C04.01, C04.03, C04.05 y rótulo «Tú») sobre los diálogos ya instalados, sin
+        /// reconstruir la escena. Idempotente. En la escena solo cambia el recordatorio de Lira: quien lo llama la guarda.
+        /// </summary>
+        [MenuItem("El Bosque/Valdara/Aplicar textos de Mora, Lira y testigos")] // también la ceremonia C04.04
+        public static void ApplyTextosValdara()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Abre Valdara en edición.");
+            var world = scene.GetRootGameObjects().Single(g => g.name == "Mundo").transform;
+            for (int i = 0; i < 3; i++) TestigoDialogue(i);
+            MoraPlazaDialogue();
+            MoraEntranceDialogue();
+
+            var room = world.Find("Aldea/Biblioteca de Lira/Sala de lectura");
+            var lira = room.Find("Puesto de Lira/Lira").GetComponent<Talker>();
+            var dialogue = lira.Conversation;
+            var cupboard = room.GetComponentsInChildren<InspectionPoint>(true).Single(x => x.PersistentId == "valdara.biblioteca.armario");
+            dialogue.Nodes.RemoveAll(n => NodosDeDosCopias.Contains(n.id));
+            dialogue.Nodes.InsertRange(0, DosCopiasDeLira(cupboard.InteractionPoint));
+            var papers = room.Find("Mesa de cotejo/Carta de Alma y nota aislada");
+            foreach (var node in DialogoDeLaFirma(papers.position))
+            {
+                int at = dialogue.Nodes.FindIndex(n => n.id == node.id);
+                if (at >= 0) dialogue.Nodes[at] = node;
+                else dialogue.Nodes.Add(node);
+            }
+            PreguntasDeNara(dialogue);
+            AplicarNodosDeLaCeremonia(dialogue);
+            ConsentimientoDeLaCeremonia();
+            EditorUtility.SetDirty(dialogue);
+            SetString(lira, "reminder", RecordatorioDeLira);
+
+            foreach (var nombre in new[] { "Nara_ElSaludo", "Nara_LasDosTazas", "Nara_ElEscondite", "Nara_ElSendero" })
+            {
+                var nara = AssetDatabase.LoadAssetAtPath<DialogueAsset>($"{DataFolder}/Dialogues/{nombre}.asset");
+                if (!nara) continue;
+                foreach (var node in nara.Nodes)
+                    foreach (var line in node.lines)
+                        if (line.speaker == "Protagonista") line.speaker = "Tú";
+                EditorUtility.SetDirty(nara);
+            }
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
         [MenuItem("El Bosque/Sandbox/Aplicar lectura al diario")]
         public static void ApplyDiarioSandbox()
         {
@@ -69,7 +116,7 @@ namespace ElBosque.EditorTools
                 Dialogue(
                     "Mora_Placa",
                     Node("inicio", next: "camino",
-                         lines: new[] { Line("Tú", "Oí a Elio. Le decía a Pip que se quedara junto a la luz."),
+                         lines: new[] { Line("Tú", "Traje la copia. ¿Reconoces la marca?"),
                                         Line("",
                                              "Acerca la placa. Esta marca coincide con el camino del este de mi mapa.") }),
                     Node("camino", setFlag: "lira_espera",
@@ -108,6 +155,7 @@ namespace ElBosque.EditorTools
         {
             var spots = room.GetComponentsInChildren<InspectionPoint>(true);
             var table = spots.Single(x => x.PersistentId == "valdara.biblioteca.copias");
+            Set(table, "readFromReach", p => p.boolValue = true);
             SetString(table, "requiredFlag", ArchiveCopy);
             ConfigureBook(table, "Registro", 3);
             var book = table.GetComponent<BookReading>();
@@ -169,42 +217,49 @@ namespace ElBosque.EditorTools
                 Gate(post, lira.gameObject, "lira_espera");
             }
             var npc = lira.GetComponent<Talker>();
-            var gesture = Line("", "Trae la copia antigua del armario con apoyos de cerámica. En la mesa podrás cotejarla " +
-                                   "con el registro de la raíz.");
-            gesture.gesture = "Senalar";
-            gesture.aimGesture = true;
-            gesture.gestureTarget = cupboard.InteractionPoint;
-            SetRef(
-                npc, "dialogue",
-                Dialogue(
-                    "Lira_DosCopias",
-                    Node("inicio", next: "armario",
-                         lines: new[] { Line("Tú", "Mora reconoció esta marca. Viene del molino."),
-                                        Line("", "Esta es la marca de los repartos. Ayer leí un nombre aquí. Hoy este " +
-                                                 "registro deja el espacio vacío.") }),
-                    Node("armario", setFlag: "lira_placa", lines: new[] { gesture }),
-                    Node("hallazgos", next: "acuerdo",
-                         lines: new
-                         [] { Line("Tú", "La copia guardaba el nombre de Elio. El envío iba al sector este. Y alguien " +
-                                         "debía hacer el relevo en la torre de campanas."),
-                              Line("",
-                                   "No sé cuál cuenta toda la verdad. Sí sé que una cambió después de que la guardara.") }),
-                    Node("recibo", lines: new[] { Line("", "La ficha ya está a salvo. Mora conoce los repartos. La encontrarás en el patio del molino.") }),
-                    Node("constancia", lines: new[] { Line("", "Guardamos el envío tal como llegó. Si el archivo lo corrige mañana, tendremos con qué compararlo.") }),
-                    Node("cajones", lines: new[] { Line("", "Cuando oigas la campanilla, mira cómo la raíz recorre los tiradores. Cambia las etiquetas. El sello grabado en cada ficha permanece."),
-                        Line("", "Trae las tres a la mesa y busca el mismo sello y cierre que lleva la cinta de Pip. Marca su estante y guarda la ficha en la caja.") }),
-                    Node("acuerdo", next: "cajones", setFlag: "biblioteca_concluida",
-                         lines: new[] { Line("", "Guardemos ambas. Si alguien vuelve a cambiar un nombre, quedará otra " +
-                                                 "mano que pueda señalarlo.") })));
-            SetString(npc, "reminder",
-                      "El registro de la raíz está en la mesa y la copia antigua viene del armario. Compara los renglones " +
-                      "de cada folio.");
+            SetRef(npc, "dialogue", Dialogue("Lira_DosCopias", DosCopiasDeLira(cupboard.InteractionPoint)));
+            SetString(npc, "reminder", RecordatorioDeLira);
             ShippingDialogue(npc, ("refugio_entregado", "constancia", true), ("registro_refugios", "recibo", true),
                             ("biblioteca_concluida", "cajones", true));
             PrepareShippingArchive(room, table);
             SetString(npc, "branchFlag", "biblioteca_cotejada");
             SetString(npc, "branchNode", "hallazgos");
             Set(npc, "branchWhenReached", p => p.boolValue = true);
+        }
+
+        // C04.01: en la primera visita, una sola anomalía (un nombre que ayer estaba y hoy no) y una sola tarea (traer la
+        // copia vieja). La palabra «archivo», las fichas y el sello llegan después de que el jugador vea el nombre perdido.
+        const string RecordatorioDeLira = "La copia vieja está en el armario del fondo. Llévala a la mesa, junto a la página de hoy.";
+        internal static readonly string[] NodosDeDosCopias = { "inicio", "armario", "hallazgos", "recibo", "constancia", "cajones", "acuerdo" };
+
+        static DialogueNode[] DosCopiasDeLira(Vector3 armario)
+        {
+            var pideLaCopia = Line("", "Tráeme la copia vieja del armario del fondo. Si el nombre sigue ahí, no lo he perdido yo.");
+            pideLaCopia.gesture = "Senalar";
+            pideLaCopia.aimGesture = true;
+            pideLaCopia.gestureTarget = armario;
+            return new[]
+            {
+                Node("inicio", next: "armario", lines: new[] {
+                    Line("Tú", "Mora dice que esta marca viene del molino."),
+                    Line("", "Ayer había un nombre junto a esta marca. Hoy no está."),
+                    Line("Tú", "¿Quién lo borró?"),
+                    Line("", "No lo sé. Y no es la primera vez.") }),
+                Node("armario", setFlag: "lira_placa", lines: new[] { pideLaCopia }),
+                Node("hallazgos", next: "acuerdo", lines: new[] {
+                    Line("Tú", "La copia vieja dice Elio. Y habla de la torre de campanas."),
+                    Line("", "Elio… No sé quién es. Pero el envío iba al este."),
+                    Line("", "No sé cuál cuenta toda la verdad. Sí sé que una cambió después de que la guardara."),
+                    Line("", "Esto no es una errata. Alguien está reescribiendo el pueblo.") }),
+                Node("recibo", lines: new[] { Line("", "La ficha ya está a salvo. Mora llevaba esos repartos; está en el patio del molino.") }),
+                Node("constancia", lines: new[] { Line("", "Guardamos el envío tal como llegó. Si mañana cambia, tendremos con qué compararlo.") }),
+                // C04.02: «las etiquetas cambian al ser alcanzadas por una pulsación anunciada»; el sello de la ficha no cambia.
+                Node("cajones", lines: new[] {
+                    Line("", "Esto es el archivo: una ficha por envío. Cuando suena la campanilla, las etiquetas cambian; el sello grabado en la ficha, no."),
+                    Line("", "Busca la ficha con el mismo sello que la cinta de Pip. Marca su estante y guárdala en la caja.") }),
+                Node("acuerdo", next: "cajones", setFlag: "biblioteca_concluida", lines: new[] {
+                    Line("", "Guardemos ambas. Si alguien vuelve a cambiar un nombre, habrá otra mano que lo señale.") }),
+            };
         }
 
         static void ConfigureBook(InspectionPoint spot, string prefix, int count)

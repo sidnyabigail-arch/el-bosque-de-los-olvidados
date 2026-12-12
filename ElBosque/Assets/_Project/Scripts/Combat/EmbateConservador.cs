@@ -12,6 +12,8 @@ namespace ElBosque.Combat
         static readonly int TiempoEmbate = Animator.StringToHash("TiempoEmbate");
 
         Health gato;
+        RaycastHit[] suelo;
+        float baseArena, alturaDisco;
         Animator figura;
         CapsuleCollider cuerpo;
         EstelaDelEmbate estela;
@@ -24,9 +26,14 @@ namespace ElBosque.Combat
         public float Tiempo { get; private set; }
         internal Vector3 Direccion => direccion;
 
-        public void Configurar(Health salud, Material material)
+        public void Configurar(Health salud, Material material, bool conGradas = false)
         {
             gato = salud;
+            if (conGradas)
+            {
+                suelo = new RaycastHit[12];
+                alturaDisco = transform.position.y;
+            }
             figura = GetComponentInChildren<Animator>();
             cuerpo = GetComponent<CapsuleCollider>();
             originalTrigger = cuerpo.isTrigger;
@@ -40,6 +47,7 @@ namespace ElBosque.Combat
         {
             if (Ocupado) return;
             salida = transform.position;
+            baseArena = centro.y;
             Vector3 delta = Vector3.ProjectOnPlane(objetivo - salida, Vector3.up);
             direccion = delta.sqrMagnitude > .01f ? delta.normalized : figura.transform.forward;
             Vector3 radial = Vector3.ProjectOnPlane(salida - centro, Vector3.up);
@@ -119,7 +127,7 @@ namespace ElBosque.Combat
             {
                 float t = Mathf.Clamp01((Tiempo - aviso) / recorrido);
                 float distancia = DistanciaNormalizada(t);
-                transform.position = Vector3.Lerp(salida, llegada, distancia);
+                transform.position = Apoyar(Vector3.Lerp(salida, llegada, distancia));
                 estela.Avanzar(transform.position);
                 if (t >= InicioFrenada)
                     estela.Frenar(Vector3.Lerp(salida, llegada, DistanciaNormalizada(InicioFrenada)));
@@ -141,6 +149,24 @@ namespace ElBosque.Combat
             figura.SetFloat(TiempoEmbate, Mathf.Lerp(PoseLlegada, 1f, reposo));
             estela.Asentar(reposo);
             if (reposo >= 1f) TerminarMovimiento();
+        }
+
+        // En el Corazón el sello está elevado. El pie y el medallón bajan juntos hasta el adoquín.
+        Vector3 Apoyar(Vector3 punto)
+        {
+            if (suelo == null) return punto;
+            punto.y = alturaDisco + .15f;
+            int count = Physics.RaycastNonAlloc(punto, Vector3.down, suelo, punto.y - baseArena + .1f,
+                                                ~0, QueryTriggerInteraction.Ignore);
+            punto.y = baseArena;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = suelo[i];
+                if (hit.normal.y < .75f || hit.point.y > alturaDisco + .02f ||
+                    hit.transform.IsChildOf(transform) || hit.transform.IsChildOf(gato.transform)) continue;
+                punto.y = Mathf.Max(punto.y, hit.point.y);
+            }
+            return punto;
         }
 
         void ComprobarContacto(Vector3 frente)

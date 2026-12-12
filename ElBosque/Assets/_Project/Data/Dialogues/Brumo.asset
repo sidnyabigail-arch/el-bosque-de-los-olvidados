@@ -16,16 +16,15 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "Descansa aqu\xED. Si ma\xF1ana quieres ayudarme con el tejado, nos vendr\xE1
-        bien a los dos."
+      text: "Bienvenido. Soy Brumo, el carpintero. \xBFMe ayudas con algo antes de
+        que oscurezca?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Pip te ayudar\xE1 con el farol. Cuando est\xE9is los dos en el porche,
-        cu\xE9lgalo en ese gancho."
+      text: "Toma este farol. Pip te ayudar\xE1 a colgarlo en ese gancho del porche."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -27.45, y: 0, z: 2.9}
@@ -45,14 +44,34 @@ MonoBehaviour:
       requiresFlag: mora_explanada
       alsoRequiresFlag: 
       hiddenAfter: 
-    - text: "\xBFQu\xE9 es esa caja?"
-      target: caja
+    - text: Vi un cobertizo deshacerse en el este.
+      target: cobertizo
+      requiresFlag: contradiccion_objeto_este
+      alsoRequiresFlag: 
+      hiddenAfter: brumo_cobertizo
+    - text: "\xBFPara qu\xE9 sirve esta campanilla?"
+      target: campanilla
       requiresFlag: 
       alsoRequiresFlag: 
-      hiddenAfter: 
+      hiddenAfter: brumo_campanilla
+    - text: "\xBFQu\xE9 es esa caja?"
+      target: caja
+      requiresFlag: valdara.pip_farol
+      alsoRequiresFlag: 
+      hiddenAfter: prueba_cinta_preservada
+    - text: "\xBFQu\xE9 qued\xF3 en la caja?"
+      target: caja_guardada
+      requiresFlag: prueba_cinta_preservada
+      alsoRequiresFlag: 
+      hiddenAfter: amanecer
+    - text: "\xBFPuedo quedarme a dormir?"
+      target: dormir_sin_cinta
+      requiresFlag: 
+      alsoRequiresFlag: 
+      hiddenAfter: prueba_cinta_preservada
     - text: "\xBFPuedo quedarme a dormir?"
       target: dormir
-      requiresFlag: 
+      requiresFlag: prueba_cinta_preservada
       alsoRequiresFlag: 
       hiddenAfter: ancla/activada
     - text: "El ancla est\xE1 lista. \xBFPuedo descansar?"
@@ -78,7 +97,23 @@ MonoBehaviour:
   - id: descanso
     lines:
     - speaker: 
-      text: "S\xED. Has protegido lo que elegiste. La cama est\xE1 preparada."
+      text: Claro. Ya has hecho tu parte. Que descanses.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: dormir_sin_cinta
+    lines:
+    - speaker: 
+      text: "Claro, la cama de la caba\xF1a es tuya. Si ma\xF1ana quieres ayudarme
+        con el tejado, nos vendr\xE1 bien a los dos."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -93,16 +128,15 @@ MonoBehaviour:
   - id: dormir
     lines:
     - speaker: 
-      text: Claro. Primero registra la cinta en la caja. Luego lleva el fragmento
-        al soporte de bronce junto al pozo.
+      text: Claro. Te guardo la cama. Antes de dormir, pasa por el pozo de la plaza.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Mora dej\xF3 all\xED las dos fichas. Lee qu\xE9 puedes salvar y elige.
-        Despu\xE9s vuelve a descansar."
+      text: "Encaja el fragmento en el soporte de bronce. All\xED podr\xE1s elegir
+        qu\xE9 lugar proteger esta noche."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -117,15 +151,16 @@ MonoBehaviour:
   - id: caja
     lines:
     - speaker: 
-      text: "Una caja de testigos. El recuerdo de alguien puede fallar. Por eso guardamos
-        tambi\xE9n una prueba."
+      text: Es mi caja de testigos. La uso para guardar las cosas que me traen los
+        viajeros.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: Pon dentro algo que te hayan dado hoy y haz sonar la campanilla.
+      text: "Prueba con la cinta que te regal\xF3 Pip. Ponla sobre la hoja y toca
+        la campanilla."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -137,11 +172,115 @@ MonoBehaviour:
     setFlag: 
     giveItem: {fileID: 0}
     giveAmount: 1
+  - id: caja_guardada
+    lines:
+    - speaker: 
+      text: "\xBFViste las dos puntadas que quedaron en la hoja? Son las de la cinta
+        de Pip."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Te dej\xE9 la caja en la caba\xF1a, junto a la cama."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: campanilla
+    lines:
+    - speaker: 
+      text: "Es de las que usaban las campaneras. Al anochecer las hac\xEDan sonar
+        junto a los soportes."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "As\xED proteg\xEDan un lugar durante la noche. Al amanecer segu\xEDa
+        tal como lo hab\xEDan dejado."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Nara sub\xEDa a hacerlo cada tarde."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: Nara es mi abuela.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "\xBFTu abuela? Hace tiempo que no la vemos bajar."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: brumo_campanilla
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: cobertizo
+    lines:
+    - speaker: "T\xFA"
+      text: "Vi un cobertizo deshacerse entre raíces blancas. Solo quedó la hierba."
+      gesture:
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter:
+    - speaker:
+      text: "No recuerdo ningún cobertizo. El soporte de bronce junto al pozo de la plaza solo puede sostener un ramal."
+      gesture:
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter:
+    - speaker:
+      text: "El ramal que proteges con la campanilla sigue en su sitio al amanecer."
+      gesture:
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter:
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: brumo_cobertizo
+    giveItem: {fileID: 0}
+    giveAmount: 1
   - id: marca_de_mora
     lines:
     - speaker: 
-      text: "Mora est\xE1 comparando el terreno del este con su mapa. Busca la marca
-        del solar y ll\xE9vale tu cinta."
+      text: "\xBFPip? No, ese nombre no me suena."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "En el solar del este hay una losa con una marca. F\xEDjate bien en el
+        dibujo y cu\xE9ntaselo a Mora. Ella hizo el mapa del pueblo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -156,24 +295,52 @@ MonoBehaviour:
   - id: pip
     lines:
     - speaker: 
-      text: "\xBFPip? No\u2026 Pero esta cinta lleva la firma que guardamos en la
-        caja."
+      text: "\xBFPip? No, no me acuerdo de \xE9l."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Me regal\xF3 esta cinta. Anoche la pusimos juntos en tu caja."
+      gesture: MostrarCinta
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Una puntada larga y otra corta\u2026 S\xED, mira. Aqu\xED en la hoja
+        quedaron las dos."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Mora dibuj\xF3 una rueda de agua junto a su casa. \xBFSabes por qu\xE9?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Lo que protegiste resisti\xF3. La ra\xEDz del este fall\xF3 m\xE1s all\xE1
-        de este soporte."
+      text: "Es la rueda del molino. De all\xED salen las ra\xEDces que llegan a
+        las casas del este."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Si alguien lo sac\xF3 de su sitio, el molino lo sabr\xE1: guarda los
-        caminos de la aldea. Te lo marco en el mapa, al norte."
+      text: "La que pasa por el pozo se cort\xF3 un poco m\xE1s all\xE1. Si pones
+        la rueda en marcha, ver\xE1s d\xF3nde se interrumpe."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "El molino est\xE1 al norte. Cruza el r\xEDo y sigue las placas del camino."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

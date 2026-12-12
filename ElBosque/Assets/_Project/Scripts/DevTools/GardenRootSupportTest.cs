@@ -41,21 +41,51 @@ namespace ElBosque.DevTools
             var loop = FindAnyObjectByType<GardenFountainLoop>();
             yield return Use(loop);
             yield return WaitFor(() => GameState.HasFlag(GardenFountainLoop.Observed), 12);
+            var chalk = FindObjectsByType<MeshFilter>(FindObjectsInactive.Include).First(f => f.name == "Marca de tiza del gato");
+            var original = chalk.sharedMesh;
             yield return Use(loop);
+            yield return WaitFor(() => Cutscene.AnyPlaying, 4);
+            if (!Check(Cutscene.AnyPlaying && loop.ChalkVisible, "El corto enfoca la huella recién dibujada")) yield break;
+            yield return Wait(.7f);
+            var drawn = chalk.sharedMesh.GetIndexCount(0);
+            if (!GameSettings.ReducedMotion)
+                Check(drawn > 0 && drawn < original.GetIndexCount(0), "La tiza traza la huella poco a poco sobre la losa");
+            yield return Press(GamepadButton.East);
+            yield return WaitFor(() => !Cutscene.AnyPlaying && Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked, 1.5f);
+            Check(chalk.sharedMesh == original, "Omitir deja en la losa la huella completa");
+            if (!Check(!Cutscene.AnyPlaying && Reader.IsGameplay && !Motor.IsLocked && GameState.IsConsumed(GardenFountainLoop.ChalkFilm),
+                "Omitir el plano devuelve el mando antes del final natural y conserva la huella")) yield break;
             yield return WaitFor(() => loop.CanCompare, 12);
             yield return Use(loop);
             if (blocked || !Check(GameState.HasFlag(GardenFountainLoop.Confirmed) && loop.ChalkVisible,
                 "La huella del gato sigue en la losa al repetirse el agua")) yield break;
             var path = GameObject.Find("Mundo/Fuente/La luz que repite/Flores hacia la terraza");
-            var bulbs = path.GetComponentsInChildren<SkinnedMeshRenderer>();
-            float[] peak = new float[bulbs.Length];
+            var bulbs = path.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            var beds = Enumerable.Range(1,4).Select(i => bulbs.SingleOrDefault(b => b.name == "Corolas del camino "+i)).ToArray();
+            var trail = bulbs.Where(b => b.name == "Corolas bajas hacia el siguiente macizo").ToArray();
+            if (!Check(beds.All(b => b && b.enabled && b.gameObject.activeInHierarchy) && trail.Length == 4 &&
+                trail.All(b => b.enabled && b.gameObject.activeInHierarchy), "Cuatro macizos y cuatro corolas bajas visibles después del cotejo")) yield break;
+            var ordered = beds.Concat(trail).ToArray();
+            float[] peak = new float[ordered.Length];
+            float[] floor = Enumerable.Repeat(100f,ordered.Length).ToArray();
             int cycle = loop.Cycles;
             while (loop.Cycles <= cycle + 1)
             {
-                for (int i=0; i<bulbs.Length; i++) peak[i] = Mathf.Max(peak[i], bulbs[i].GetBlendShapeWeight(0));
+                for (int i=0; i<ordered.Length; i++)
+                {
+                    float weight=ordered[i].GetBlendShapeWeight(0);
+                    peak[i]=Mathf.Max(peak[i],weight);
+                    floor[i]=Mathf.Min(floor[i],weight);
+                }
                 yield return null;
             }
-            Check(peak.Length == 4 && peak.All(p => p > 98f), "Las cuatro corolas de la segunda senda abren en el ciclo de la fuente");
+            Check(peak.Take(4).All(p => p > 98f) && floor.Take(4).All(p => p < 2f),
+                "Los cuatro macizos abren y cierran en el ciclo de la fuente");
+            bool reduced=ElBosque.Vfx.Vfx.ReducedMotion;
+            Check(Enumerable.Range(4,4).All(i=>reduced ? Mathf.Abs(peak[i]-82f)<1 && Mathf.Abs(floor[i]-82f)<1 :
+                peak[i]>98f && Mathf.Abs(floor[i]-55f)<2), reduced ?
+                "Las cuatro corolas bajas conservan la apertura de movimiento reducido" :
+                "Las cuatro corolas bajas señalan los recodos con su propio pulso");
             yield return Route("Desde la huella se bordea la fuente hasta la escalinata",
                 P(.6f,-5.1f), P(3.65f,-3.05f), P(4.3f,.95f), P(3.05f,4.55f), P(1.80f,7.08f), P(1.80f,9.18f));
             if (blocked) yield break;

@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Final_Asamblea
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: Nara
+      text: "Lo que has tra\xEDdo lo puede comprobar cualquiera. Por eso estamos
+        todos aqu\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Nara
+      text: "Si devolvemos el pacto, los ecos que solo repiten se apagar\xE1n. Llevan
+        a\xF1os gastando lo que sostiene a los dem\xE1s."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Nara
+      text: "Quien se reconozca a s\xED mismo, aunque lo haya rehecho el archivo,
+        conserva su nombre. Eso no lo decide nadie por \xE9l."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Elio
+      text: "\xBFQu\xE9 pasar\xE1 con mi casa si me voy?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Mora
+      text: "Seguir\xE1 en mi mapa. Con tu nombre en la puerta."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Pip
+      text: "\xA1El camino de fuera est\xE1 abierto! Por ah\xED se sale. Y por ah\xED
+        se vuelve."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Nara
+      text: "Nadie tiene que contestar ahora. Cada portavoz decide por los suyos,
+        y quien necesite tiempo lo tendr\xE1."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "Ir\xE9 a escucharlos."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

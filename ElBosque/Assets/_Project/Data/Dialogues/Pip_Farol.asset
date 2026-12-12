@@ -21,7 +21,7 @@ MonoBehaviour:
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "Toma: una cinta violeta. As\xED me distinguir\xE1s entre los de la plaza."
+      text: "Toma: una cinta violeta. As\xED reconocer\xE1s tu farol."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

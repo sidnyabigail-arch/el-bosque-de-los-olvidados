@@ -13,6 +13,7 @@
             half _ShadeSoftness;
             half _HighlightBoost;
             half _EscarchaFloral;
+            half _PerfilDeNieve;
             half _PatchStrength;
             half4 _PatchDark;
             half4 _PatchLight;

@@ -15,6 +15,7 @@ namespace ElBosque.UI
     public class NotebookView : MonoBehaviour
     {
         const string Hidden = "hidden";
+        const int TravelSketchTab = 3;
         [SerializeField] PlayerInputReader input;
         [SerializeField] CameraDirector director;
         [SerializeField] DialogueRunner dialogue;
@@ -23,6 +24,7 @@ namespace ElBosque.UI
         VisualElement[] tabs;
         ScrollView indexScroll, readingScroll;
         Image illustration, enlargedIllustration;
+        Texture2D travelSketch;
         Label title, text, meta, category, indexTitle, folio, controls, closeKey, enlargeHint, readMore, zoomHelp;
         VisualElement newEvidence, newPlaces, padKey;
         readonly PanelNavigation navigation = new PanelNavigation();
@@ -34,6 +36,9 @@ namespace ElBosque.UI
 
         public bool IsOpen { get; private set; }
         public int Tab => tab;
+        internal bool HasTravelSketch => travelSketch != null;
+        internal bool HasSeenTravelSketch { get; private set; }
+        internal bool OpenToTravelSketch { get; set; }
         public string OpenPlaceName => IsOpen && tab == 2 && selected >= 0 && selected < Notebook.Places.Count
             ? Notebook.Places[selected].Name : null;
         bool CanConsultGardenHint => tab == 0 && gameObject.scene.name == GardenPassage.Garden && GardenFawnInvestigation.Investigating;
@@ -46,7 +51,12 @@ namespace ElBosque.UI
         void OnEnable()
         {
             panel = GetComponent<UIDocument>().rootVisualElement.Q("notebook");
-            tabs = new[] { panel.Q("sectionObjective"), panel.Q("sectionEvidence"), panel.Q("sectionPlaces") };
+            travelSketch = gameObject.scene.name == "Sandbox" ? null : Resources.Load<Texture2D>("MapaDeViaje");
+            var mapTab = panel.Q("sectionTravelSketch");
+            mapTab.EnableInClassList(Hidden, !HasTravelSketch);
+            tabs = HasTravelSketch
+                ? new[] { panel.Q("sectionObjective"), panel.Q("sectionEvidence"), panel.Q("sectionPlaces"), mapTab }
+                : new[] { panel.Q("sectionObjective"), panel.Q("sectionEvidence"), panel.Q("sectionPlaces") };
             list = panel.Q("notebookList");
             indexScroll = panel.Q<ScrollView>("notebookIndexScroll");
             readingScroll = panel.Q<ScrollView>("notebookReading");
@@ -121,6 +131,7 @@ namespace ElBosque.UI
             if (input.ConfirmPressedThisFrame)
             {
                 if (CanConsultGardenHint && hintLevel < 2) ConsultHint();
+                else if (tab == TravelSketchTab && HasImage) SetIllustrationZoom(true);
                 else if (HasOverflow && !reading) SetReading(true);
                 else if (HasImage) SetIllustrationZoom(true);
                 else if (tab == 0 && Notebook.Entries.Count > 0 && !reading) OpenLastEvidence();
@@ -167,7 +178,8 @@ namespace ElBosque.UI
             panel.EnableInClassList("folio-fold", !still);
             if (!still) pendingFold = panel.schedule.Execute(() => panel.RemoveFromClassList("folio-fold")).StartingIn(16);
             GameAudio.Play(SoundKeys.NotebookOpen);
-            Refresh();
+            if (OpenToTravelSketch && HasTravelSketch && tab != TravelSketchTab) SelectTab(TravelSketchTab);
+            else Refresh();
         }
 
         void Close()
@@ -252,6 +264,7 @@ namespace ElBosque.UI
         {
             if (!IsOpen) return;
             for (int i = 0; i < tabs.Length; i++) tabs[i].EnableInClassList("folio-tab--active", i == tab);
+            panel.EnableInClassList("notebook--sketch", tab == TravelSketchTab);
             selected = Mathf.Clamp(selected, 0, Mathf.Max(0, ItemCount - 1));
             if (tab != indexTab || (tab != 0 && ItemCount != list.childCount))
             {
@@ -259,7 +272,7 @@ namespace ElBosque.UI
                 indexTab = tab;
             }
             indexTitle.text = tab == 0 ? "Última prueba" : tab == 1 ? "Índice de pruebas" : "Índice de lugares";
-            category.EnableInClassList(Hidden, tab == 0);
+            category.EnableInClassList(Hidden, tab == 0 || tab == TravelSketchTab);
             category.text = tab == 0 ? "Objetivo" : tab == 1 ? "Prueba reunida" : "Lugar anotado";
             illustration.image = null;
             meta.text = "";
@@ -273,6 +286,13 @@ namespace ElBosque.UI
                     text.text += GardenFawnInvestigation.Observations();
                     ShowObjectiveHint();
                 }
+            }
+            else if (tab == TravelSketchTab)
+            {
+                title.text = "Croquis del bosque";
+                text.text = "Tu viaje empieza en el sendero de Valdara. Irás descubriendo los demás lugares durante la aventura.";
+                illustration.image = travelSketch;
+                HasSeenTravelSketch = true;
             }
             else if (ItemCount == 0)
             {
@@ -384,8 +404,8 @@ namespace ElBosque.UI
             padKey.EnableInClassList(Hidden, !pad);
             padKey.tooltip = "Botón de vista";
             zoomHelp.text = input.ConfirmGlyph + " · Volver al cuaderno";
-            enlargeHint.text = (reading || !HasOverflow ? input.ConfirmGlyph + " · " : "") + "Ampliar la imagen";
-            readMore.EnableInClassList(Hidden, !HasOverflow && !reading);
+            enlargeHint.text = (tab == TravelSketchTab || reading || !HasOverflow ? input.ConfirmGlyph + " · " : "") + "Ampliar la imagen";
+            readMore.EnableInClassList(Hidden, tab == TravelSketchTab || !HasOverflow && !reading);
             readMore.text = reading ? input.CancelGlyph + " · Volver al índice" : input.ConfirmGlyph + " · Leer la ficha";
             string horizontal = pad ? "<size=145%>◀ ▶</size>" : "<size=120%>← →</size>";
             string vertical = pad ? "<size=145%>▲ ▼</size>" : "<size=120%>↑ ↓</size>";

@@ -123,7 +123,9 @@ namespace ElBosque.Combat
             if (guiaDelPorche == null) guiaDelPorche = new GuiaDelSelloNocturno(transform);
             var atacante = AmenazaNocturna;
             // Fuera del encuentro se señala el centro del patio, que sí rearma el combate.
-            guiaDelPorche.Situar(player.transform, director.transform, atacante,
+            Corteza companera = atacante && enemies.Length == 2
+                ? (atacante == enemies[0] ? enemies[1] : enemies[0]) : null;
+            guiaDelPorche.Situar(player.transform, director.transform, atacante, companera,
                 atacante ? atacante.transform.position : transform.TransformPoint(volume.center));
         }
 

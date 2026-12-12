@@ -4,6 +4,7 @@ using ElBosque.Interaction;
 using ElBosque.Player;
 using ElBosque.UI;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ElBosque.Mission
 {
@@ -15,6 +16,7 @@ namespace ElBosque.Mission
         public const string Observed = "jardin_fuente_observada";
         public const string Marked = "jardin_losa_marcada";
         public const string Confirmed = "jardin_marca_persistente";
+        public const string ChalkFilm = "jardin.corto.huella_de_tiza";
         const string Watching = "jardin_fuente_atenta";
         const string WitnessedAgain = "jardin_gota_repetida";
         const string MarkSurvivedReset = "jardin_tiza_tras_reinicio";
@@ -36,6 +38,15 @@ namespace ElBosque.Mission
         PlayerInputReader player;
         [SerializeField]
         Camera view;
+        Cutscene chalkFilm;
+        MeshFilter chalkFilter;
+        Mesh originalChalk, drawingChalk;
+        SubMeshDescriptor wholeStroke;
+        // Corolas bajas entre los macizos altos. La inclinación señala el siguiente recodo
+        // incluso con el ciclo quieto o con movimiento reducido.
+        SkinnedMeshRenderer[] pathBlooms;
+        public bool PathInBloom => pathBlooms != null && pathBlooms[0].gameObject.activeSelf;
+        public Vector3 FirstPathBloom => pathBlooms[0].transform.position;
         bool wasNear;
         float visibleApproach;
         int lastArchivedCycle = -1;
@@ -99,14 +110,22 @@ namespace ElBosque.Mission
                     "Fuente del Último Atardecer",
                     "Las flores se abren en tres tandas y el agua repite los tres saltos. La huella que dibujé después sigue sobre la losa. El jardín repite su recuerdo. Yo puedo añadir algo nuevo.");
                 GameAudio.Play(SoundKeys.EvidenceNoted);
-                Messages.Show("Mi huella sigue aquí. Mira… las flores también se abren hacia la terraza.");
+                Messages.Show("Mi huella sigue aquí. Por el lado de las flores bajas se puede rodear el agua hasta la escalera.");
             }
             else if (GameState.HasFlag(Observed))
             {
+                bool firstMark = !GameState.HasFlag(Marked);
                 GameState.SetFlag(Marked);
                 chalk.SetActive(true);
                 GameAudio.PlayAt(SoundKeys.Place, chalk.transform.position, 0f, .52f);
-                Messages.Show("Dibujé mi huella con tiza. A ver si el agua también la borra al repetirse.");
+                if (firstMark)
+                {
+                    chalkFilm = ShowLandmark(gameObject, interactor.Motor, ChalkFilm, chalk.transform,
+                        new Vector3(1.05f, 1.40f, -1.8f), (spill.position - chalk.transform.position) * .35f,
+                        "Mi huella está junto al agua. Esperaré aquí.");
+                    BeginChalkStroke();
+                }
+                Messages.Show("¿Seguirá la tiza en la losa después de la próxima gota?");
             }
             else
             {
@@ -117,14 +136,92 @@ namespace ElBosque.Mission
             return null;
         }
 
+        internal static Cutscene ShowLandmark(GameObject owner, CatMotor cat, string id, Transform landmark,
+            Vector3 offset, Vector3 aim, string caption)
+        {
+            var film = Cutscene.CreateManual(owner, id, cat);
+            film.Steps.Add(new CutsceneStep {
+                kind = CutsceneStepKind.Shot, frame = CutsceneFrame.Follow, target = landmark,
+                from = offset, lookAt = aim, fieldOfView = 45f, blend = .4f, stillWhenReduced = true
+            });
+            film.Steps.Add(new CutsceneStep {
+                kind = CutsceneStepKind.Line, start = .2f, seconds = 2.6f, speaker = "Gato", text = caption
+            });
+            film.Steps.Add(new CutsceneStep { kind = CutsceneStepKind.ReturnToGame, start = 2.85f, seconds = .65f });
+            film.Play();
+            return film;
+        }
+
+        void BeginChalkStroke()
+        {
+            if (GameSettings.ReducedMotion || !chalk.TryGetComponent(out chalkFilter)) return;
+            originalChalk = chalkFilter.sharedMesh;
+            if (!originalChalk || !originalChalk.isReadable || originalChalk.subMeshCount != 1) return;
+            // La geometría está trazada en orden: primero la palma y después los dedos.
+            // Solo la copia de esta losa se dibuja. La malla del escenario queda completa.
+            drawingChalk = Instantiate(originalChalk);
+            wholeStroke = originalChalk.GetSubMesh(0);
+            chalkFilter.sharedMesh = drawingChalk;
+            AdvanceChalkStroke();
+        }
+
+        void AdvanceChalkStroke()
+        {
+            if (!drawingChalk) return;
+            float progress = Mathf.Clamp01((chalkFilm.CurrentTime - .25f) / 1.2f);
+            if (GameSettings.ReducedMotion || (chalkFilm.HasPlayed && !chalkFilm.IsPlaying) || progress >= 1f)
+            {
+                FinishChalkStroke();
+                return;
+            }
+            var visible = wholeStroke;
+            visible.indexCount = Mathf.FloorToInt(wholeStroke.indexCount / 3 * progress) * 3;
+            drawingChalk.SetSubMesh(0, visible, MeshUpdateFlags.DontRecalculateBounds);
+        }
+
+        void FinishChalkStroke()
+        {
+            if (!drawingChalk) return;
+            if (chalkFilter) chalkFilter.sharedMesh = originalChalk;
+            Destroy(drawingChalk);
+            drawingChalk = null;
+        }
+
+        protected override void OnDisable()
+        {
+            FinishChalkStroke();
+            base.OnDisable();
+        }
+
         void Start()
         {
+            PrepareFlowerPath();
             if(GameState.HasFlag(GardenGuardian.Change)) { chalk.SetActive(GameState.HasFlag(Marked)); EndLastCycle(); return; }
             Phase = Mathf.Repeat(GameState.GetValue(LocalTime, 0f), Period);
             chalk.SetActive(GameState.HasFlag(Marked));
             if (GameState.HasFlag(Expedition))
                 Notebook.SetObjective(GuideText);
             DrawCycle();
+        }
+
+        void PrepareFlowerPath()
+        {
+            if (flowers.Length == 0 || terraceFlowers == null || terraceFlowers.Length == 0) return;
+            pathBlooms = new SkinnedMeshRenderer[terraceFlowers.Length];
+            var previous = flowers[flowers.Length - 1].transform;
+            for (int i = 0; i < terraceFlowers.Length; i++)
+            {
+                var next = terraceFlowers[i].transform;
+                var bloom = Instantiate(terraceFlowers[i], next.parent);
+                bloom.name = "Corolas bajas hacia el siguiente macizo";
+                bloom.transform.position = Vector3.Lerp(previous.position, next.position, .55f);
+                Vector3 direction = Vector3.ProjectOnPlane(next.position - previous.position, Vector3.up);
+                bloom.transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(20f, 0, 0);
+                bloom.transform.localScale *= .64f;
+                bloom.gameObject.SetActive(GameState.HasFlag(Confirmed));
+                pathBlooms[i] = bloom;
+                previous = next;
+            }
         }
 
         public void EndLastCycle()
@@ -136,11 +233,14 @@ namespace ElBosque.Mission
             foreach (var drop in drops) drop.gameObject.SetActive(false);
             foreach (var flower in flowers) flower.SetBlendShapeWeight(0,100);
             foreach (var flower in terraceFlowers) flower.SetBlendShapeWeight(0,100);
+            if (pathBlooms != null)
+                foreach (var bed in pathBlooms) bed.SetBlendShapeWeight(0, 100f);
             enabled = false;
         }
 
         void Update()
         {
+            AdvanceChalkStroke();
             if ((!player.IsGameplay && !GameState.HasFlag(GardenGuardian.Change)) || Time.deltaTime <= 0f)
                 return;
             if (GameState.HasFlag(GardenGuardian.Change) && lastArchivedCycle < 0) lastArchivedCycle = Cycles;
@@ -208,6 +308,18 @@ namespace ElBosque.Mission
                     float age = Phase - .45f - i * .58f;
                     float opening = GameState.HasFlag(Confirmed) ? Ease(age / .52f) * (1f - Ease((age - 1.58f) / .74f)) : 0f;
                     terraceFlowers[i].SetBlendShapeWeight(0, 100f * opening);
+                    if (pathBlooms != null)
+                    {
+                        var low = pathBlooms[i];
+                        bool visible = GameState.HasFlag(Confirmed);
+                        if (low.gameObject.activeSelf != visible) low.gameObject.SetActive(visible);
+                        if (visible)
+                        {
+                            float between = age + .29f;
+                            float wave = Ease(between / .52f) * (1f - Ease((between - 1.58f) / .74f));
+                            low.SetBlendShapeWeight(0, reduced ? 82f : 55f + 45f * wave);
+                        }
+                    }
                 }
             float after = Phase - Impact;
             float fall = Mathf.Clamp01((after + .76f) / .76f);

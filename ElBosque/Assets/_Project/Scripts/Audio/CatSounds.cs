@@ -14,10 +14,8 @@ namespace ElBosque.Audio
     /// <see cref="CatCombat"/>, <see cref="Health"/> e <see cref="Interactor"/> como hace <see cref="CatAnimation"/>.
     /// Si falta, el servicio lo añade al cargar la escena.
     ///
-    /// - Pasos: mientras el Animator está en «Locomoción», suenan cuando el ciclo pasa por un contacto (Caminar y
-    ///   Correr apoyan en el dibujo 0 y en la mitad: Art/scripts/gato_animaciones.py); así coinciden con el dibujo
-    ///   también en ISO, donde la animación avanza a 12 dibujos por segundo. Sin ese estado (empujar, atacar
-    ///   andando) se cuentan por distancia, con la zancada de los mismos ciclos (0,44 m al paso, 0,63 m a la carrera).
+    /// - Pasos: CatMotionFx sigue los dos contactos de cada ciclo de locomoción. Durante otros movimientos
+    ///   cuenta la distancia entre apoyos con la misma longitud de paso que la marcha y la carrera.
     /// - Paso contextual: impulso al empezar y dos apoyos al llegar. Esquiva y daño, por sus cambios. El zarpazo lo pone
     ///   CatCombat en el primer fotograma activo de cada golpe de la cadena (y el remate, el suyo).
     /// - Interacciones (<see cref="Interactor.Interacted"/>, ya ejecutadas): puerta (abrir o cerrar según quedó),
@@ -47,10 +45,10 @@ namespace ElBosque.Audio
         [SerializeField] float minSpeed = 0.5f;
         [SerializeField] float walkSpeed = 2.2f;
         [SerializeField] float runSpeed = 3.8f;
-        [SerializeField] float walkStride = 0.44f;
-        [SerializeField] float runStride = 0.63f;
-        [SerializeField, Range(0f, 1f)] float walkVolume = 0.55f;
-        [SerializeField, Range(0f, 1f)] float runVolume = 0.7f;
+        [SerializeField] float walkStride = CatMotionFx.WalkStepDistance;
+        [SerializeField] float runStride = CatMotionFx.RunStepDistance;
+        [SerializeField, Range(0f, 1f)] float walkVolume = 0.45f;
+        [SerializeField, Range(0f, 1f)] float runVolume = 0.54f;
         [SerializeField] LayerMask groundMask = ~0;
 
         CatMotor motor;
@@ -69,7 +67,7 @@ namespace ElBosque.Audio
         internal float VelocidadMinima => minSpeed;
         internal int MascaraSuelo => groundMask;
         internal float Zancada(float velocidad) =>
-            Mathf.Lerp(walkStride, runStride, Mathf.InverseLerp(walkSpeed, runSpeed, velocidad));
+            CatMotionFx.DistancePerStep(velocidad, walkSpeed, runSpeed, walkStride, runStride);
 
         void Awake()
         {

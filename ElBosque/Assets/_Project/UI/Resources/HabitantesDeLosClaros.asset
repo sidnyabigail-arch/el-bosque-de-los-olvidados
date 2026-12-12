@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2acf73100f84b6cb86b4a1e949fc595, type: 3}
+  m_Name: HabitantesDeLosClaros
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Mission.HeartShelterResidents
+  body: {fileID: 919132149155446097, guid: 9a2ec38fe9e58800681ddbecbb7cacbe, type: 3}
+  fabric: {fileID: 2100000, guid: bd9082dc92a8ec7f7b1d1ab9449a1037, type: 2}
+  idle: {fileID: 9100000, guid: 9d7de9972ca3df3d3bda4bc3bd0457d6, type: 2}

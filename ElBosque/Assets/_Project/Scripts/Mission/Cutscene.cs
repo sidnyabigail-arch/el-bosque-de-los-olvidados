@@ -228,6 +228,20 @@ namespace ElBosque.Mission
             return false;
         }
 
+        /// <summary>Corto de una interacción que aporta sus planos y subtítulos al activarse.</summary>
+        internal static Cutscene CreateManual(GameObject owner, string id, CatMotor cat)
+        {
+            var film = owner.AddComponent<Cutscene>();
+            film.persistentId = id;
+            film.player = cat;
+            film.input = cat.GetComponent<PlayerInputReader>();
+            film.director = Camera.main.GetComponent<CameraDirector>();
+            film.runner = FindAnyObjectByType<DialogueRunner>();
+            var fonts = PauseMenuAssets.Load();
+            if (fonts) { film.nameFont = fonts.titleFont; film.textFont = fonts.textFont; }
+            return film;
+        }
+
         /// <summary>Lo pide (un evento de escena): empieza en cuanto se pueda, si no se ha visto.</summary>
         public void Play()
         {
@@ -489,6 +503,7 @@ namespace ElBosque.Mission
                     break;
                 case CutsceneStepKind.Line:
                     ReadLine(step, out string speaker, out string text);
+                    if (persistentId == "valdara.corto.ventana_refugio" && speaker == "Elio") speaker = "Voz de Elio";
                     overlay.ShowLine(speaker, text);
                     lineShown = i;
                     CutsceneActors.SetTalking(step.target, true);
@@ -1092,10 +1107,12 @@ namespace ElBosque.Mission
             float local = time - step.start;
             CameraPose pose = ShotPose(step, run, local);
             float pose0 = 0f;
-            if (step.blend > 0f && local < step.blend)
+            if (step.blend > 0f && local < step.blend && !Still(step))
                 pose = director.Blend(run.blendFrom, run.blendFromMix, pose, 0f, step.curve.Evaluate(Mathf.Clamp01(local / step.blend)), out pose0);
             PlaceCamera(pose, pose0);
         }
+
+        static bool Still(CutsceneStep step) => step.stillWhenReduced && ElBosque.Vfx.Vfx.ReducedMotion;
 
         static CameraPose ShotPose(CutsceneStep step, Run run, float local)
         {
@@ -1103,7 +1120,7 @@ namespace ElBosque.Mission
             float fov = step.fieldOfView;
             if (step.moves && step.seconds > 0f)
             {
-                float u = step.curve.Evaluate(Mathf.Clamp01(local / step.seconds));
+                float u = Still(step) ? 1f : step.curve.Evaluate(Mathf.Clamp01(local / step.seconds));
                 from = Vector3.LerpUnclamped(step.from, step.to, u);
                 look = Vector3.LerpUnclamped(step.lookAt, step.lookTo, u);
                 fov = Mathf.LerpUnclamped(step.fieldOfView, step.fieldOfViewTo, u);
@@ -1118,7 +1135,7 @@ namespace ElBosque.Mission
         {
             switch (step.frame)
             {
-                case CutsceneFrame.Follow: return (step.target != null ? step.target.position : Vector3.zero) + v;
+                case CutsceneFrame.Follow: return (step.target == null ? Vector3.zero : Still(step) ? run.origin : step.target.position) + v;
                 case CutsceneFrame.Facing: return (step.target != null ? step.target.position : run.origin) + run.right * v.x + Vector3.up * v.y + run.forward * v.z;
                 case CutsceneFrame.Pair: return run.origin + run.right * (v.x * run.side) + Vector3.up * v.y + run.forward * (v.z * run.distance);
                 default: return v;

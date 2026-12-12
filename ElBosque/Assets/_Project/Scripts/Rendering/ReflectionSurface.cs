@@ -100,6 +100,11 @@ namespace ElBosque.Rendering
 
         void Start()
         {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            {
+                enabled = false;
+                return;
+            }
             if (gameObject.scene.name == "AldeaSumergida")
             {
                 lakePass = new ReflectionLakePass();

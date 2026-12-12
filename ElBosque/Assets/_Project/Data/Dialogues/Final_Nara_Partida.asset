@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f467e308e484aa68812e5973ab7c4d, type: 3}
+  m_Name: Final_Nara_Partida
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Dialogue.DialogueAsset
+  nodes:
+  - id: inicio
+    lines:
+    - speaker: 
+      text: 'Ya no sostengo yo sola la aldea. Lo noto en las manos: pesan menos.'
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Ir\xE9 contigo hasta el \xE1rbol, a un sitio protegido junto al n\xFAcleo.
+        Desde all\xED sostendr\xE9 lo que la aldea me preste."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Mora marcar\xE1 la ruta. Los dem\xE1s se quedan en sus anclas."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "\xBFY si tengo que volver?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Vuelves. Ese camino no se cierra detr\xE1s de ti. Revisa lo que llevas
+        y ve cuando quieras."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: 
+    setFlag: 
+    giveItem: {fileID: 0}
+    giveAmount: 1

@@ -2650,6 +2650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.TutorialHint
   action: 1
   text: Cuando el suelo se marque, esquiva
+  hideAfterFlag: 
 --- !u!65 &195363682
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4144,6 +4145,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &320744208
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4327,6 +4329,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 329274606}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &331567545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 331567546}
+  - component: {fileID: 331567548}
+  - component: {fileID: 331567547}
+  m_Layer: 0
+  m_Name: Tabla
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &331567546
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331567545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.22, z: 0}
+  m_LocalScale: {x: 1.2, y: 0.36, z: 0.08}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551297918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &331567547
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331567545}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 269e7d5d323027cddbc673b42d11cd18, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &331567548
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331567545}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &332924625
 GameObject:
   m_ObjectHideFlags: 0
@@ -5624,6 +5716,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &435662276
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -10677,8 +10770,11 @@ MonoBehaviour:
   baseForward: {fileID: 0}
   exitMargin: 0.6
   frameEntrance: 0
+  encuadrarSegunUmbral: 0
   entrancePitch: 0
   openAir: 0
+  allowTerResonance: 0
+  ejeDelSendero: []
   cutouts: []
 --- !u!65 &738351646
 BoxCollider:
@@ -14577,11 +14673,14 @@ MonoBehaviour:
   skipFadeOut: 0.2
   skipFadeIn: 0.3
   returnSeconds: 1.2
+  returnInsideRoom: 0
   pausedBehaviours: []
   farClip: 140
   decorDistance: 45
   skyMaterial: {fileID: 0}
   barSeconds: 0.45
+  blackoutStart: -1
+  blackoutEnd: -1
   nameFont: {fileID: 12800000, guid: 26e69ac2a1aad13acbb630a23e68f0fc, type: 3}
   textFont: {fileID: 12800000, guid: 54849e8654522265f802610bb41c1910, type: 3}
   steps:
@@ -15584,6 +15683,7 @@ MonoBehaviour:
   protectedVisual: {fileID: 1821099658}
   variant: {fileID: 2046879390}
   view: {fileID: 357834315}
+  seEligeEnLaPlaza: 0
   dawnNoteProtected: "El atajo resisti\xF3 la noche: el paso corto sigue abierto."
   dawnNoteLost: "Las ra\xEDces blancas cubren el atajo. Rodear la zanja sigue llevando
     al otro lado."
@@ -15897,8 +15997,10 @@ MonoBehaviour:
   safePoint: {fileID: 1326071821}
   houseFocus: {fileID: 1401435477}
   wakePoint: {fileID: 934531510}
+  pipWakePoint: {fileID: 0}
   cinematicSeconds: 3.2
   dawnObjective: "Encuentra una prueba de d\xF3nde est\xE1 la casa de Pip."
+  requireNightBeforeRest: 0
   nightFlag: noche
   fightFlag: noche_combate
   displacedFlag: pip_desplazado
@@ -17313,6 +17415,7 @@ MonoBehaviour:
   emerges: 0
   emergeSeconds: 0.9
   emergeDepth: 1.2
+  origenDeSalida: {x: 0, y: 0}
   sealFlickerSeconds: 0.9
   vanishDelay: 4.2
   sinkSeconds: 1.4
@@ -17689,6 +17792,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1175173777}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1176231059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1176231060}
+  m_Layer: 0
+  m_Name: "Punto de interacci\xF3n"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1176231060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176231059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.79, z: -0.11}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551297918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1183198531
 GameObject:
   m_ObjectHideFlags: 0
@@ -18357,6 +18491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.TutorialHint
   action: 0
   text: "Golpea la ra\xEDz"
+  hideAfterFlag: 
 --- !u!65 &1236670622
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19805,6 +19940,7 @@ MonoBehaviour:
   emerges: 0
   emergeSeconds: 0.9
   emergeDepth: 1.2
+  origenDeSalida: {x: 0, y: 0}
   sealFlickerSeconds: 0.9
   vanishDelay: 4.2
   sinkSeconds: 1.4
@@ -21636,6 +21772,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &1480161127
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -22767,6 +22904,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1546670695}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1551297916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1551297918}
+  - component: {fileID: 1551297917}
+  m_Layer: 0
+  m_Name: Poste de viaje al Sandbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1551297917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551297916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3443798028c8aa18b019d842902ae9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Interaction.SandboxPassage
+  priority: 0
+  point: {fileID: 1176231060}
+  returnToValdara: 1
+  database: {fileID: 11400000, guid: 817b40d5d41e3109a9dad495bcc3fee5, type: 2}
+  saves: {fileID: 1083143790}
+  director: {fileID: 1701722392}
+--- !u!4 &1551297918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551297916}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.8, y: 0, z: -6.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2016756657}
+  - {fileID: 331567546}
+  - {fileID: 1679069686}
+  - {fileID: 1176231060}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1565010635
 GameObject:
   m_ObjectHideFlags: 0
@@ -23023,8 +23214,11 @@ MonoBehaviour:
   baseForward: {fileID: 0}
   exitMargin: 0.6
   frameEntrance: 0
+  encuadrarSegunUmbral: 0
   entrancePitch: 0
   openAir: 0
+  allowTerResonance: 0
+  ejeDelSendero: []
   cutouts: []
 --- !u!65 &1607040436
 BoxCollider:
@@ -23198,6 +23392,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &1611051029
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -24326,6 +24521,110 @@ Transform:
   m_Children: []
   m_Father: {fileID: 337573253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1679069685
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1679069686}
+  - component: {fileID: 1679069688}
+  - component: {fileID: 1679069687}
+  m_Layer: 0
+  m_Name: "R\xF3tulo"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1679069686
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679069685}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.22, z: -0.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551297918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!102 &1679069687
+TextMesh:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679069685}
+  m_Text: Valdara
+  m_OffsetZ: 0
+  m_CharacterSize: 0.14
+  m_LineSpacing: 1
+  m_Anchor: 4
+  m_Alignment: 0
+  m_TabSize: 4
+  m_FontSize: 64
+  m_FontStyle: 0
+  m_RichText: 1
+  m_Font: {fileID: 12800000, guid: eba5a51d1e0ba6b0590be28e5d81da82, type: 3}
+  m_Color:
+    serializedVersion: 2
+    rgba: 4290309116
+--- !u!23 &1679069688
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679069685}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: eba5a51d1e0ba6b0590be28e5d81da82, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1683922140
 GameObject:
   m_ObjectHideFlags: 0
@@ -24617,6 +24916,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Cameras.OcclusionFader
   target: {fileID: 907641851}
+  encounter: {fileID: 0}
+  opponent: {fileID: 0}
   targetOffset: {x: 0, y: 0.45, z: 0}
   cameraClearance: 0.3
   orthographicRange: 60
@@ -25867,6 +26168,7 @@ MonoBehaviour:
   protectedVisual: {fileID: 511459418}
   variant: {fileID: 1512228194}
   view: {fileID: 357834315}
+  seEligeEnLaPlaza: 0
   dawnNoteProtected: "El dep\xF3sito resisti\xF3: el lote de provisiones te espera
     dentro."
   dawnNoteLost: "Las ra\xEDces han entrado en el dep\xF3sito y el lote se ha perdido.
@@ -26607,6 +26909,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &1819649014
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27610,6 +27913,7 @@ MonoBehaviour:
   amount: 1
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &1870093894
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29888,6 +30192,7 @@ MonoBehaviour:
   emerges: 0
   emergeSeconds: 0.9
   emergeDepth: 1.2
+  origenDeSalida: {x: 0, y: 0}
   sealFlickerSeconds: 0.9
   vanishDelay: 4.2
   sinkSeconds: 1.4
@@ -30079,6 +30384,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015967180}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2016756656
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2016756657}
+  - component: {fileID: 2016756659}
+  - component: {fileID: 2016756658}
+  m_Layer: 0
+  m_Name: Poste
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2016756657
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016756656}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 0.13, y: 1.4, z: 0.13}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1551297918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2016756658
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016756656}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 269e7d5d323027cddbc673b42d11cd18, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2016756659
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016756656}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &2018715408
 GameObject:
   m_ObjectHideFlags: 0
@@ -30300,6 +30695,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 631c334d75caae802971b7c37e5dea61, type: 3}
   paperShader: {fileID: 4800000, guid: c6693f6ba182d1e3bad84dab9bb38342, type: 3}
   desk: {fileID: 2024699646}
+  foliosEnMesa: {fileID: 0}
   differingRows: 
   discoveries: []
   completeFlag: 
@@ -31294,6 +31690,7 @@ MonoBehaviour:
   amount: 2
   companionItem: {fileID: 0}
   bundleLabel: 
+  requiredFlag: 
 --- !u!23 &2086210619
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31920,3 +32317,4 @@ SceneRoots:
   - {fileID: 1701722391}
   - {fileID: 1083143787}
   - {fileID: 1034741135}
+  - {fileID: 1551297918}

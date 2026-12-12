@@ -22,6 +22,8 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: objeto
@@ -36,6 +38,8 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -45,11 +49,13 @@ MonoBehaviour:
   - id: espera
     lines:
     - speaker: 
-      text: "Extiende la cinta y el recibo en el pa\xF1o violeta. As\xED podremos
-        comparar lo que trajo cada uno."
+      text: "Prefiero no decir nada hasta ver la cinta sobre la mesa. Si hablo antes,
+        podr\xEDa equivocarme."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -59,11 +65,12 @@ MonoBehaviour:
   - id: gracias
     lines:
     - speaker: 
-      text: "Esa marca ya est\xE1 en tu cuaderno. Cuando est\xE9n las tres, volvamos
-        a la mesa de la cinta."
+      text: La puntada es la misma. El nombre, no.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -73,11 +80,12 @@ MonoBehaviour:
   - id: despues
     lines:
     - speaker: 
-      text: "Puedo recordar la casa y tambi\xE9n olvidar una parte. Por eso guardamos
-        el mapa, el cierre y el recibo. La marca sigue aqu\xED."
+      text: Lo he anotado dos veces, en dos libros distintos. Por si uno cambia.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -87,11 +95,13 @@ MonoBehaviour:
   - id: despedida
     lines:
     - speaker: 
-      text: "Sigamos en la biblioteca del \xE1rbol. La conexi\xF3n principal est\xE1
-        dentro del archivo."
+      text: "La casa no se abre todav\xEDa: lo que la sostiene est\xE1 dentro del
+        archivo. Reun\xE1monos en la biblioteca del \xE1rbol, con Brumo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 

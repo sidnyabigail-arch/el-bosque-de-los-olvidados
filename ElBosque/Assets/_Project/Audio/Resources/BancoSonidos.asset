@@ -145,6 +145,18 @@ MonoBehaviour:
     cooldown: 2.5
     maxVoices: 1
     linearRolloff: 1
+  - key: caida_canal_molino
+    clips:
+    - {fileID: 8300000, guid: fd27fcd025561d3649b2035d5eb9c204, type: 3}
+    category: 0
+    volume: 0.9
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 10
+    maxDistance: 80
+    cooldown: 2
+    maxVoices: 1
+    linearRolloff: 0
   - key: campanilla_respuesta
     clips:
     - {fileID: 8300000, guid: 5c2528cd1733a398b9831b2493bd813b, type: 3}
@@ -204,6 +216,18 @@ MonoBehaviour:
     maxDistance: 30
     cooldown: 0.04
     maxVoices: 4
+    linearRolloff: 0
+  - key: cilindro_guardiana
+    clips:
+    - {fileID: 8300000, guid: d4685005ce63d68e8b9f2c0fe80db4b6, type: 3}
+    category: 0
+    volume: 0.7
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 2.5
+    maxDistance: 18
+    cooldown: 1.5
+    maxVoices: 1
     linearRolloff: 0
   - key: colocar
     clips:
@@ -328,8 +352,22 @@ MonoBehaviour:
   - key: corteza_aviso
     clips:
     - {fileID: 8300000, guid: c6fce127bd687fca6b806696c77dd4ec, type: 3}
+    - {fileID: 8300000, guid: 4b11f5dee8ac566aa16aa54085ab9fa0, type: 3}
     category: 0
     volume: 0.7
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_barrido
+    clips:
+    - {fileID: 8300000, guid: 0baa95640f805fee9b617014f55c9b7d, type: 3}
+    - {fileID: 8300000, guid: f5157ec8995d5c6e95450941ce9f1564, type: 3}
+    category: 0
+    volume: 0.85
     volumeJitter: 0.08
     pitchJitter: 0.04
     minDistance: 5
@@ -340,6 +378,7 @@ MonoBehaviour:
   - key: corteza_cae
     clips:
     - {fileID: 8300000, guid: c0e766f02dfac19119349c0a3e7aeb27, type: 3}
+    - {fileID: 8300000, guid: 8680d999af9a51949c6c97cac8b685af, type: 3}
     category: 0
     volume: 0.85
     volumeJitter: 0.08
@@ -352,6 +391,7 @@ MonoBehaviour:
   - key: corteza_emerge
     clips:
     - {fileID: 8300000, guid: 5b91efe52f0fa4b588560a210e69d1b8, type: 3}
+    - {fileID: 8300000, guid: 1253fa5072505e3893734b9dde35df42, type: 3}
     category: 0
     volume: 0.85
     volumeJitter: 0.08
@@ -373,11 +413,48 @@ MonoBehaviour:
     cooldown: 0.08
     maxVoices: 3
     linearRolloff: 0
+  - key: corteza_raices
+    clips:
+    - {fileID: 8300000, guid: 059617380bd257a0a1d2fe4e56ca2ac3, type: 3}
+    - {fileID: 8300000, guid: ee500d07ea2850f3908ce6deb3e152ab, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
   - key: corteza_recibe
     clips:
     - {fileID: 8300000, guid: cf42422bb96964ae6a9835e0293ce9e5, type: 3}
     - {fileID: 8300000, guid: cdfee1c88f60aca9e8887b252856b618, type: 3}
     - {fileID: 8300000, guid: 2a1eebf7767b3d64d9bf66ba017e0c6d, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_se_hunde
+    clips:
+    - {fileID: 8300000, guid: 011a9cc7fabb5636b77bdd30ad0cefa9, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0.08
+    pitchJitter: 0.04
+    minDistance: 5
+    maxDistance: 40
+    cooldown: 0.08
+    maxVoices: 3
+    linearRolloff: 0
+  - key: corteza_sello_apaga
+    clips:
+    - {fileID: 8300000, guid: 300fed78e67a561e86bda2297be8cb01, type: 3}
     category: 0
     volume: 0.85
     volumeJitter: 0.08
@@ -593,6 +670,18 @@ MonoBehaviour:
     cooldown: 0.04
     maxVoices: 4
     linearRolloff: 0
+  - key: golpe_viga_molino
+    clips:
+    - {fileID: 8300000, guid: f11d2f8bd02382a1883b338eeb277576, type: 3}
+    category: 0
+    volume: 0.85
+    volumeJitter: 0
+    pitchJitter: 0
+    minDistance: 6
+    maxDistance: 60
+    cooldown: 1
+    maxVoices: 1
+    linearRolloff: 0
   - key: golpes_puerta
     clips:
     - {fileID: 8300000, guid: b0ac036fb5e5d8b609f99c3a469901db, type: 3}
@@ -601,6 +690,18 @@ MonoBehaviour:
     volume: 0.9
     volumeJitter: 0.05
     pitchJitter: 0.02
+    minDistance: 12
+    maxDistance: 90
+    cooldown: 0.5
+    maxVoices: 1
+    linearRolloff: 0
+  - key: llamada_pip
+    clips:
+    - {fileID: 8300000, guid: 975d0f8ef36047c581201c8a957a986e, type: 3}
+    category: 0
+    volume: 0.9
+    volumeJitter: 0
+    pitchJitter: 0
     minDistance: 12
     maxDistance: 90
     cooldown: 0.5

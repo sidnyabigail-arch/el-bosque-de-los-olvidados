@@ -164,31 +164,11 @@ namespace ElBosque.EditorTools
             if (!timo || !lira || !mora)
                 throw new InvalidOperationException("Falta Timo, Mora o la mesa aislada de la biblioteca.");
             var talker = world.Find("Aldea/Biblioteca de Lira/Sala de lectura/Puesto de Lira/Lira").GetComponent<Talker>();
+            // C04.05: el Pantano AÑADE su pregunta a la conversación de la firma; las líneas canónicas de nara_rutas
+            // (Cambio y Memoria, «Tu abuela no dejó una respuesta…») son de SandboxBuilder.FirmaNara y no se tocan.
             var dialogue = talker.Conversation;
-            var branches = dialogue.Find("nara_rutas");
-            var reminder = dialogue.Find("nara_mapa");
-            if (branches != null && reminder != null)
-            {
-                branches.lines = new System.Collections.Generic.List<DialogueLine> {
-                    Line("Tú", "La misma o abierta y las dos muescas. La nota es de Nara."),
-                    Line("Lira", "El plano de la flor lleva a la fuente del Jardín. Timo, en el taller del alambique, " +
-                                     "conoce el camino del Pantano.")
-                };
-                foreach (var node in new[] { branches, reminder })
-                    node.choices = new System.Collections.Generic.List<DialogueChoice> {
-                        Choice("¿Qué retiene la luz en el Jardín?", "nara_pista_jardin"),
-                        Choice("¿De quién es la voz en el Pantano?", "nara_pista_pantano")
-                    };
-                dialogue.Nodes.RemoveAll(n => n.id == "nara_pista_jardin" || n.id == "nara_pista_pantano");
-                dialogue.Nodes.Add(Node("nara_pista_jardin", setFlag: "jardin_mapa_elegido",
-                                        lines: new[] { Line("Lira", "El plano de la flor está en el librero de la puerta. " +
-                                                                        "La carta del Pantano también seguirá aquí.") }));
-                dialogue.Nodes.Add(
-                    Node("nara_pista_pantano", setFlag: "pantano_mapa_elegido",
-                         lines: new[] { Line("Lira", "Ve al taller del alambique, al nordeste del pozo. Timo buscaba a " +
-                                                         "alguien para acompañarlo. El plano del Jardín seguirá aquí.") }));
-                EditorUtility.SetDirty(dialogue);
-            }
+            if (dialogue.Find("nara_rutas") != null && dialogue.Find("nara_mapa") != null)
+                PreguntasDeNara(dialogue);
             var villageSpeaker = timo.GetComponent<NpcAnimator>();
             if (!villageSpeaker)
                 villageSpeaker = AnimateNpc(timo, "Timo", Object.FindAnyObjectByType<DialogueRunner>());
@@ -320,6 +300,8 @@ namespace ElBosque.EditorTools
                   .034f, PMat("MascaraLuz"));
             SetRef(q, "luminousRoot", trace.gameObject);
             SetRef(q, "window", window);
+            SetRef(q, "casetaWood", PMat("MaderaPantano"));
+            SetRef(q, "casetaGlass", PMat("CristalPincelada"));
             var glint = Instrument(trace, "Mecha_Encendida", scale: .8f);
             SetRef(q, "movingGlint", glint.transform);
             var route = trace.GetComponentInChildren<LineRenderer>();
@@ -352,10 +334,11 @@ namespace ElBosque.EditorTools
             var replay = P("Auricular de la bobina", 1101, 318, .42f);
             Instrument(replay, "Auricular_De_Timon");
             SwampUse(replay, q, Act.Replay, "pantano.antesala.auricular", Vector3.up * .35f);
-            for (int i = 0; i < 3; i++)
+            // La primera lengüeta debe quedar en el lado pisable de la baranda oeste.
+            var contactOffsets = new[] { new Vector3(-.52f, 0, -.87f), new Vector3(-.06f, 0, -.53f), new Vector3(.90f, 0, -.53f) };
+            for (int i = 0; i < contactOffsets.Length; i++)
             {
-                var contact =
-                    SwampProp(g, "Contacto " + (i + 1), reader.position + new Vector3(-1.02f + i * .96f, 0, -.53f));
+                var contact = SwampProp(g, "Contacto " + (i + 1), reader.position + contactOffsets[i]);
                 Instrument(contact, "Asiento_Contacto_" + (i + 1));
                 var handle = Instrument(contact, "Lengueta_Contacto", Vector3.up * .34f);
                 SetRef(SwampUse(contact, q, Act.Contact, "pantano.antesala.contacto_" + (i + 1), Vector3.up * .39f, i),

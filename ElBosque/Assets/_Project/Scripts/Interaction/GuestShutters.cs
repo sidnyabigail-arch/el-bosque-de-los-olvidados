@@ -1,5 +1,6 @@
 using ElBosque.Audio;
 using ElBosque.Core;
+using ElBosque.Mission;
 using UnityEngine;
 
 namespace ElBosque.Interaction
@@ -9,8 +10,9 @@ namespace ElBosque.Interaction
     {
         [SerializeField] Transform left, right;
         float angle, target;
-        bool repaired => GameState.Reached(PersistentId);
-        bool closed => repaired && GameState.GetValue(PersistentId, 1) > .5f;
+        // E01 ajusta el mismo cierre. Si nunca se usaron los postigos, siguen abiertos.
+        bool repaired => GameState.Reached(PersistentId) || GameState.Reached(HeartJourney.Hinge);
+        bool closed => repaired && GameState.GetValue(PersistentId, GameState.Reached(PersistentId) ? 1f : 0f) > .5f;
         public override string Prompt => !repaired ? "Arreglar el cierre de la ventana" : closed ? "Abrir los postigos" : "Cerrar los postigos";
         public override float HoldSeconds => repaired ? 0f : .65f;
 
@@ -35,6 +37,7 @@ namespace ElBosque.Interaction
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {
             blockedReason = null;
+            if (!repaired && GameState.Reached(HeartJourney.Restored)) return Availability.Hidden;
             return Availability.Ready;
         }
 

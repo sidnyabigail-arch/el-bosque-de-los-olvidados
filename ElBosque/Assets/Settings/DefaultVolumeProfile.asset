@@ -146,6 +146,85 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
+--- !u!114 &-6487946987483046536
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7aabfa1bd0227f0fbdcd52c0d1e7358, type: 3}
+  m_Name: VolumetricLight
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.VolumetricLight
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  density:
+    m_OverrideState: 1
+    m_Value: 0.02
+  baseHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  heightFalloff:
+    m_OverrideState: 1
+    m_Value: 3
+  maxOpacity:
+    m_OverrideState: 1
+    m_Value: 0.5
+  groundFogDensity:
+    m_OverrideState: 1
+    m_Value: 0
+  groundFogHeight:
+    m_OverrideState: 1
+    m_Value: 0
+  groundFogFalloff:
+    m_OverrideState: 1
+    m_Value: 0.3
+  groundFogDiffuse:
+    m_OverrideState: 1
+    m_Value: 0
+  sunStrength:
+    m_OverrideState: 1
+    m_Value: 1
+  sunTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  anisotropy:
+    m_OverrideState: 1
+    m_Value: 0.2
+  ambientStrength:
+    m_OverrideState: 1
+    m_Value: 0.6
+  ambientTint:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 1, b: 1, a: 1}
+  ambientInShadow:
+    m_OverrideState: 1
+    m_Value: 0.6
+  noiseStrength:
+    m_OverrideState: 1
+    m_Value: 0.4
+  noiseSize:
+    m_OverrideState: 1
+    m_Value: 9
+  wind:
+    m_OverrideState: 1
+    m_Value: {x: 0.24, y: 0.18}
+  localLightStrength:
+    m_OverrideState: 1
+    m_Value: 1
+  localLightDensity:
+    m_OverrideState: 1
+    m_Value: 0.04
+  localLightCore:
+    m_OverrideState: 1
+    m_Value: 0.35
+  localLightRange:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-6335409530604852063
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -468,6 +547,8 @@ MonoBehaviour:
   - {fileID: -6288072647309666549}
   - {fileID: 7518938298396184218}
   - {fileID: -1410297666881709256}
+  - {fileID: 4056229457282775330}
+  - {fileID: -6487946987483046536}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -822,6 +903,82 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 1
   bladeRotation:
+    m_OverrideState: 1
+    m_Value: 0
+--- !u!114 &4056229457282775330
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5272d1379c033a462bce107dbe5a78d1, type: 3}
+  m_Name: FocusBlur
+  m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.Rendering.FocusBlur
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  isoNearSharp:
+    m_OverrideState: 1
+    m_Value: 3
+  isoFarSharp:
+    m_OverrideState: 1
+    m_Value: 3
+  isoNearRamp:
+    m_OverrideState: 1
+    m_Value: 3.5
+  isoFarRamp:
+    m_OverrideState: 1
+    m_Value: 3.5
+  isoNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.55
+  isoFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.5
+  terNearSharp:
+    m_OverrideState: 1
+    m_Value: 1
+  terFarSharp:
+    m_OverrideState: 1
+    m_Value: 1.5
+  terNearRamp:
+    m_OverrideState: 1
+    m_Value: 0.8
+  terFarRamp:
+    m_OverrideState: 1
+    m_Value: 3
+  terNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.4
+  terFarRadius:
+    m_OverrideState: 1
+    m_Value: 0.6
+  insNearSharp:
+    m_OverrideState: 1
+    m_Value: 0.25
+  insFarSharp:
+    m_OverrideState: 1
+    m_Value: 0.25
+  insNearRamp:
+    m_OverrideState: 1
+    m_Value: 0.3
+  insFarRamp:
+    m_OverrideState: 1
+    m_Value: 0.8
+  insNearRadius:
+    m_OverrideState: 1
+    m_Value: 0.5
+  insFarRadius:
+    m_OverrideState: 1
+    m_Value: 2.4
+  highlightThreshold:
+    m_OverrideState: 1
+    m_Value: 1.2
+  highlightBoost:
     m_OverrideState: 1
     m_Value: 0
 --- !u!114 &4251301726029935498

@@ -38,20 +38,20 @@ namespace ElBosque.Mission
             blockedReason = null;
             if (!Available || kind == Kind.Stone && Has(TookStone) || kind == Kind.Cupboard && Has(Drawer))
                 return Availability.Hidden;
-            if (encounter.Busy && (kind == Kind.Rim || kind == Kind.Recorder))
-            {
-                blockedReason = "Quédate a mirar hasta que termine la vuelta.";
-                return Availability.Blocked;
-            }
+            // El cartel de interacción tapa el brocal durante la comparación.
+            // La observación sigue siendo libre: alejarse la interrumpe.
+            if ((kind == Kind.Rim || kind == Kind.Recorder) &&
+                (encounter.Busy || Has(GardenGuardian.Change))) return Availability.Hidden;
             return Availability.Ready;
         }
         public override IInteractionSession Interact(Interactor interactor)
         {
             if (GetAvailability(interactor, out _) != Availability.Ready) return null;
+            interactor.Motor.FaceTowards(InteractionPoint - interactor.transform.position);
             switch (kind)
             {
                 case Kind.Stone:
-                    GameState.SetFlag(TookStone);
+                    encounter.PickUpStone();
                     Messages.Show("Guardé el guijarro azul. Cabe en la concha junto al agua.");
                     break;
                 case Kind.Cupboard:
@@ -65,10 +65,7 @@ namespace ElBosque.Mission
                 case Kind.Rim:
                     if (!Has(Watched)) encounter.Begin(Action.Observe);
                     else if (Has(TookStone) && !Has(Ignored))
-                    {
-                        GameState.SetFlag(Placed);
                         encounter.Begin(Action.WithStone);
-                    }
                     else encounter.Begin(Has(Asked) ? Action.Observe : Action.Ask);
                     break;
             }

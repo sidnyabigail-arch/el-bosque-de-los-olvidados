@@ -10,22 +10,24 @@ using ElBosque.Mission;
 using ElBosque.Resonance;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 
 namespace ElBosque.DevTools
 {
     public sealed class GardenGuardianTest : RecorridoConMandoTest
     {
         static string folder;
-        static bool situated;
+        static bool situated, returnJourney;
         protected override string OutputFolder => folder;
         protected override string Title => "Las sujeciones y el testimonio de Cambio";
         GardenGuardian Encounter => FindAnyObjectByType<GardenGuardian>();
         GardenBinding[] Bindings => FindObjectsByType<GardenBinding>().OrderBy(b=>b.transform.position.x).ToArray();
 
-        public static void Run(string output,bool afterAltar = false)
+        public static void Run(string output, bool afterAltar = false, bool returnToValdara = false)
         {
             folder=output;
-            situated=!afterAltar;
+            situated = !afterAltar;
+            returnJourney = returnToValdara;
             Directory.CreateDirectory(output);
             Launch<GardenGuardianTest>();
         }
@@ -39,8 +41,8 @@ namespace ElBosque.DevTools
             var combat = Motor.GetComponent<CatCombat>();
             for(int attempt=0;attempt<3 && binding.IsAlive;attempt++)
             {
-                yield return Hold(StickFor(Flat(knot-Motor.transform.position)),.12f);
-                yield return Press(GamepadButton.West);
+                var aim = StickFor(Flat(knot - Motor.transform.position));
+                yield return HoldState(new GamepadState { leftStick = aim }.WithButton(GamepadButton.West), .12f);
                 yield return Wait(.65f);
             }
             if (!Check(binding.CanRelease && !binding.Freed,"El golpe despeja la raíz sin liberar el relieve · "+binding.name)) {blocked=true;yield break;}
@@ -66,6 +68,7 @@ namespace ElBosque.DevTools
                     GameState.SetFlag(old.PersistentId+".abierto");
                     GameState.SetFlag(old.PersistentId);
                 }
+                if (returnJourney) GameState.SetFlag("nara_rutas_leidas");
                 // Punto de partida junto al exterior del invernadero; toda la terraza se recorre a pie.
                 Motor.Teleport(new Vector3(-5.35f,.05f,1.84f),Quaternion.Euler(0,140,0));
                 yield return Frames(4);
@@ -89,6 +92,8 @@ namespace ElBosque.DevTools
             var bindings=Bindings;
             yield return CutAndRing(bindings[2]);
             if (blocked) yield break;
+            Check(Encounter.BindingsLeft == 2 && !Encounter.MarkedByRoot(Motor.transform.position),
+                "El primer surco permite aprender la esquiva sin hojas de la última raíz");
             yield return Photo("01-primer-surco");
             int rolls=Motor.GetComponent<CatCombat>().DodgesStarted;
             yield return HoldState(new GamepadState{leftStick=StickFor(Vector3.left)}.WithButton(GamepadButton.East),.20f);
@@ -106,6 +111,29 @@ namespace ElBosque.DevTools
             if (blocked) yield break;
             yield return CutAndRing(Bindings[0]);
             if (blocked) yield break;
+            var center = GardenRootWarnings.Center;
+            var stem = Flat(Bindings[1].transform.position-center).normalized*2.4f;
+            Vector3 right = Quaternion.Euler(0,GardenRootWarnings.BranchAngle,0)*stem;
+            Vector3 left = Quaternion.Euler(0,-GardenRootWarnings.BranchAngle,0)*stem;
+            bool firstRight = Encounter.MarkedByRoot(center+right);
+            Check(Encounter.BindingsLeft==1 && Encounter.MarkedByRoot(center+stem)
+                && firstRight != Encounter.MarkedByRoot(center+left) && !Encounter.MarkedByRoot(center)
+                && !Encounter.MarkedByRoot(center-stem), "La última estela señala dos hojas y deja libre el sector opuesto");
+            Check(GardenGuardian.CurrentObjective.Contains("Queda una sujeción"), "La guía y las muescas cuentan solo las sujeciones que quedan");
+            int beforeCharge = Motor.GetComponent<Health>().HitsTaken;
+            yield return Photo("01b-ultima-raiz");
+            yield return WaitFor(()=>Encounter.Window,4);
+            Check(Motor.GetComponent<Health>().HitsTaken == beforeCharge+1,
+                "Quedarse en el surco marcado descuenta un único impacto en la fase final");
+            Check(Encounter.Window && !Encounter.MarkedByRoot(center+stem), "Los sectores se apagan durante el descanso");
+            yield return WaitFor(()=>!Encounter.Window,7);
+            Check(Encounter.MarkedByRoot(center+stem) && firstRight!=Encounter.MarkedByRoot(center+right)
+                && firstRight==Encounter.MarkedByRoot(center+left), "La segunda embestida cambia de lado sin perder la referencia de la estela");
+            yield return Travel(center - stem, .3f);
+            if (blocked) yield break;
+            yield return WaitFor(() => Encounter.Window, 4);
+            if (!Check(Encounter.InEncounter && Encounter.Window && catHealth.Current > 0,
+                "El gato sale del surco y espera el descanso antes del último nudo")) yield break;
             yield return CutAndRing(Bindings[1]);
             if (blocked || !Check(Encounter.AllFree && !director.CombatActive && !GameState.HasFlag(GardenGuardian.Consent),
                 "Se sueltan las tres raíces. La Guardiana vive y todavía puede dar su consentimiento")) yield break;
@@ -164,6 +192,51 @@ namespace ElBosque.DevTools
             Check(Encounter.AllFree && GameState.HasFlag(GardenGuardian.Consent) &&
                 Notebook.Entries.Count(e=>e.Evidence.Id==GardenGuardian.Change)==1 && !FindAnyObjectByType<GardenFountainLoop>().enabled,
                 "La carga conserva el jardín liberado y una sola prueba de Cambio");
+            if (returnJourney) yield return ReturnToValdara();
+        }
+
+        IEnumerator ReturnToValdara()
+        {
+            var guide = ValdaraGuide.Garden();
+            if (!Check(guide.Target == GardenPassage.Sign && guide.Text.Contains("poste junto al arco"),
+                "Con Cambio, la guía indica el poste de regreso a Valdara")) yield break;
+
+            int hearts = Motor.GetComponent<Health>().Current;
+            string bag = Bag();
+            yield return Route("Del santuario al poste de Valdara",
+                P(1.55f,-7.45f), P(-1.65f,-8.8f), P(-1.65f,-10.4f), P(-1.6f,-14.25f));
+            if (blocked) yield break;
+            yield return Photo("04-poste-de-regreso");
+            yield return Use(Spot(GardenPassage.Sign));
+            if (blocked) yield break;
+            yield return WaitFor(() => SceneManager.GetActiveScene().name == "Valdara", 30);
+            if (!Check(SceneManager.GetActiveScene().name == "Valdara",
+                "El poste lleva a Valdara")) yield break;
+            yield return Frames(6);
+            Bind();
+            yield return WaitFor(() => Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked, 8);
+
+            var arch = Spot(GardenPassage.Map);
+            if (!Check(arch && Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked &&
+                Flat(Motor.transform.position - arch.transform.position).magnitude < 1.4f,
+                "El regreso devuelve el mando bajo el arco de Lira")) yield break;
+            var save = FindAnyObjectByType<SaveSystem>();
+            yield return WaitFor(() => save.SavesWritten > 0, 8);
+            if (!Check(save.HasSave && save.SavesWritten > 0 && File.ReadAllText(save.FilePath).Contains("Llegada · Valdara"),
+                "El punto de llegada queda guardado en Valdara")) yield break;
+            yield return Photo("05-arco-de-lira");
+            yield return Reload("Regreso del santuario de Cambio");
+            if (blocked) yield break;
+            Check(SceneManager.GetActiveScene().name == "Valdara" &&
+                GameState.HasFlag(GardenGuardian.Change) &&
+                Notebook.Entries.Count(e => e.Evidence.Id == GardenGuardian.Change) == 1 &&
+                Bag() == bag && Motor.GetComponent<Health>().Current == hearts,
+                "Recargar en Valdara conserva Cambio, el inventario y los corazones");
+
+            var next = ValdaraGuide.Current(position: Motor.transform.position);
+            bool knowsNext = SwampInvestigation.TryVillageGuide(false, out _, out var expeditionTarget);
+            Check(knowsNext && next.Target == expeditionTarget && Spot(next.Target),
+                "Tras volver con Cambio, Valdara señala el siguiente destino de la expedición");
         }
     }
 }

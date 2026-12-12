@@ -26,6 +26,9 @@ namespace ElBosque.Combat
         public Vector3 PuntoDeGolpe => conducto.transform.TransformPoint(conducto.center);
         public Vector3 PuntoDePulso => transform.position + Vector3.up * 0.45f;
         public event Action Restauracion;
+        /// <summary>En la campaña, el testimonio que alcanza el núcleo por este soporte (C13.01). Vacío en el ensayo.</summary>
+        public string Testimonio => testimonio;
+        [SerializeField] string testimonio;
 
         public void Configurar(BoxCollider conductoGolpeable, GameObject roto, GameObject entero, GameObject glifo, GameObject raiz)
         {
@@ -43,6 +46,20 @@ namespace ElBosque.Combat
             marcado = abierto = false;
             ConductoRoto = false;
             Restaurado = false;
+            bloqueoHasta = 0f;
+            ActualizarVisuales();
+        }
+
+        /// <summary>
+        /// Un soporte que ya quedó estable en la campaña: entero y sin aviso. Dentro del combate (un reintento) o fuera de él
+        /// (al salir del anillo, al cargar o con el pacto restaurado).
+        /// </summary>
+        public void ConservarRestaurado(bool enCombate = true)
+        {
+            this.enCombate = enCombate;
+            marcado = abierto = false;
+            ConductoRoto = true;
+            Restaurado = true;
             bloqueoHasta = 0f;
             ActualizarVisuales();
         }

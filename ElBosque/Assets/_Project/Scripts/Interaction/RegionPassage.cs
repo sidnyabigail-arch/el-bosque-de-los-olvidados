@@ -33,6 +33,26 @@ namespace ElBosque.Interaction
         static GameDatabase fallbackDatabase;
         static bool returningToSafety;
         bool busy;
+        Vector3? rescueEdge;
+
+        // En el borde donde acaba de caer el gato, una pulsación para trepar
+        // puede enfocar el barco. El HUD ya explica las acciones mantenidas.
+        internal void RequireHoldAtRescueEdge(Vector3 edge)
+        {
+            bool watching = rescueEdge.HasValue;
+            rescueEdge = edge;
+            if (!watching) StartCoroutine(WatchRescueEdge());
+        }
+
+        IEnumerator WatchRescueEdge()
+        {
+            while (cat && rescueEdge.HasValue &&
+                Vector3.ProjectOnPlane(cat.transform.position - rescueEdge.Value, Vector3.up).sqrMagnitude < .55f * .55f)
+                yield return null;
+            rescueEdge = null;
+        }
+
+        public override float HoldSeconds => rescueEdge.HasValue ? .65f : 0f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnPlay()

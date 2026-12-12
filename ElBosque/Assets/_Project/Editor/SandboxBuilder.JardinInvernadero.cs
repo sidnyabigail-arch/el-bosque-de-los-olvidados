@@ -156,23 +156,38 @@ namespace ElBosque.EditorTools
                 sign.localScale=Vector3.one*.53f;
             }
             Station(room,"Manecilla estacional",GardenGreenhouse.Selector,new Vector3(-.42f,.64f,1.07f));
-            Model("SurcosDelOtono",room,new Vector3(.40f,.551f,1.39f),bronze);
+            Model("SurcosDelOtono",room,new Vector3(.40f,.551f,1.39f),Surface("Oro"));
 
-            InspectionPoint Read(string name,string id,string flag,string title,string body,Vector3 where,Vector3 feet)
+            // Encuadre INS por inspección (R6): primera persona desde los ojos del gato, pero cada pieza fija cuánto se inclina
+            // (lean), su campo de visión, cuánto se puede girar la mirada y hacia qué punto mira (frame). Con frame algo a un
+            // lado del objeto, este queda en la mitad izquierda de la imagen, libre del cuadro de texto de la derecha.
+            InspectionPoint Read(string name,string id,string flag,string title,string body,Vector3 where,Vector3 feet,
+                float lean=0,float fov=45,float yaw=25,Vector2? pitch=null,Vector3? frame=null)
             {
                 var point=At(room,name,where);
                 var stand=At(room,"Lugar para "+name,feet);
-                stand.rotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(point.position-stand.position,Vector3.up));
+                var look=frame.HasValue ? At(point,"Encuadre INS",frame.Value-where) : point;
+                stand.rotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(look.position-stand.position,Vector3.up));
                 var inspect=point.gameObject.AddComponent<InspectionPoint>();
                 SetString(inspect,"persistentId",id);SetString(inspect,"label",name);SetString(inspect,"title",title);SetString(inspect,"body",body);
                 SetString(inspect,"requiredFlag",flag);SetInt(inspect,"priority",5);
-                SetRef(inspect,"director",director);SetRef(inspect,"actorPoint",stand);SetRef(inspect,"subject",point);
+                SetRef(inspect,"director",director);SetRef(inspect,"actorPoint",stand);SetRef(inspect,"subject",look);
                 SetFloat(inspect,"readSeconds",.45f);
+                SetFloat(inspect,"lean",lean);SetFloat(inspect,"fieldOfView",fov);SetFloat(inspect,"yawLimit",yaw);
+                Set(inspect,"pitchLimits",p=>p.vector2Value=pitch ?? new Vector2(-15,20));
                 return inspect;
             }
+            // El desgaste se ve: placa del tope en el canto del banco, inclinada hacia el gato. Flor y copo con pátina; la hoja
+            // pulida con los tres arañazos. En primera persona se lee de frente (la superficie de la mesa quedaba a ras de ojo).
+            var plate=At(room,"Placa del tope",new Vector3(.34f,.48f,1.02f));
+            plate.localRotation=Quaternion.Euler(30,0,0);
+            Part(PrimitiveType.Cube,"Chapa de latón",plate,Vector3.zero,new Vector3(.332f,.119f,.012f),bronze);
+            var wearPatch=Part(PrimitiveType.Quad,"Grabado de las estaciones",plate,new Vector3(0,0,-.0066f),
+                new Vector3(.32f,.107f,1f),WearPatchMaterial());
             Read("el tope pulido",GardenGreenhouse.Wear,GardenFawnInvestigation.Conduit,"Una estación gastada",
                 "La flor y el copo conservan toda su pátina. Tres arañazos de la manecilla llegan a la hoja caída; el latón brilla en esa única posición.",
-                new Vector3(.47f,.61f,1.30f),new Vector3(.52f,.01f,.70f));
+                new Vector3(.47f,.61f,1.30f),new Vector3(.52f,.01f,.70f),lean:.05f,fov:63,yaw:16,pitch:new Vector2(-12,14),
+                frame:new Vector3(.36f,.503f,1.02f));
             var playerMesh=AssetDatabase.LoadAllAssetsAtPath(folder+"EcoDeLaFuente.fbx").OfType<Mesh>().First(m=>m.name=="Cilindro");
             var disk=At(room,"Cilindro del pedido original",new Vector3(-2.14f,.73f,1.69f));
             disk.gameObject.AddComponent<MeshFilter>().sharedMesh=playerMesh;
@@ -189,7 +204,8 @@ namespace ElBosque.EditorTools
             SetRef(circuit,"archiveLamp",lamp.gameObject);
             var record=Read("el cilindro de la Guardiana",GardenGreenhouse.Record,GardenGreenhouse.Lit,"Dos voces bajo el mismo sello",
                 "Guardiana: «Quiero guardar esta tarde para que su familia pueda recordarla». Campanero: «Una vuelta, cuando ellos lo pidan». Otra mano añadió al surco: «Repetir sin interrupción».",
-                new Vector3(-2.14f,.77f,1.51f),new Vector3(-2.14f,.01f,.91f));
+                new Vector3(-2.14f,.77f,1.51f),new Vector3(-2.14f,.01f,.91f),fov:62,yaw:18,pitch:new Vector2(-12,16),
+                frame:new Vector3(-2.045f,.745f,1.51f));
             var evidence=Evidence("PeticionDelInvernadero","jardin_peticion_guardiana","La petición de la Guardiana",
                 "El cilindro de la familia conserva la petición original y la orden posterior de repetir el recuerdo para siempre.",Provenance.ProtectedAnchor);
             if (!database.Evidence.Contains(evidence)) {database.Evidence.Add(evidence);EditorUtility.SetDirty(database);}
@@ -198,7 +214,7 @@ namespace ElBosque.EditorTools
 
             var gate=At(room,"Reja del altar",new Vector3(0,0,3));
             SetRef(circuit,"gate",gate);
-            Model("RejaDeLaHoja",gate,Vector3.zero,bronze);
+            Model("RejaDeLaHoja",gate,Vector3.zero,GateMetal(bronze));
             Blocker("Paso cerrado",gate,new Vector3(0,.84f,0),new Vector3(2.21f,1.68f,.12f));
             foreach(int s in new[]{-1,1})
                 Furniture("PretilMoldurado",new Vector3(s*2.44f,0,3),new Vector3(2.74f,.80f,.20f),stone,.4f);
@@ -206,8 +222,64 @@ namespace ElBosque.EditorTools
             Kit("Invernadero_Cristal_Grande",room,new Vector3(0,.78f,3.93f),scale:.28f,shadows:false);
             var altar=Read("el sello del altar",GardenGreenhouse.Altar,GardenGreenhouse.Record,"Las sujeciones de la terraza",
                 "Tres nervaduras parten del engaste y vuelven hacia la terraza. La Guardiana sigue atada a la orden que escuchaste en el cilindro.",
-                new Vector3(0,.75f,3.83f),new Vector3(0,.01f,3.37f));
+                new Vector3(0,.75f,3.83f),new Vector3(0,.01f,3.37f),fov:50,yaw:18,pitch:new Vector2(-8,18),
+                frame:new Vector3(.10f,.80f,3.83f));
             UnityEventTools.AddPersistentListener(altar.FirstReadClosed,circuit.ReadAltar);
+
+            // Respuesta al inspeccionar: el cilindro da su vuelta con sonido y el parche pulido destella (movimiento reducido: no).
+            var feedback=room.gameObject.AddComponent<GardenGlassFeedback>();
+            SetRef(feedback,"director",director);SetRef(feedback,"cylinder",disk);SetRef(feedback,"wearPatch",wearPatch.GetComponent<MeshRenderer>());
+        }
+
+        const string GlassFolder=Root+"/Art/Models/ExpedicionJardin";
+
+        /// <summary>Grabado de la placa del tope (Art/JardinUltimo/expedicion/generar_desgaste_tope.py).</summary>
+        static Material WearPatchMaterial()
+        {
+            const string texturePath=GlassFolder+"/DesgasteDelTope.png", path=JardinMaterialFolder+"/Desgaste del tope.mat";
+            AssetDatabase.ImportAsset(texturePath);
+            var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            if (!texture) throw new InvalidOperationException("Falta "+texturePath+": python3 -I Art/JardinUltimo/expedicion/generar_desgaste_tope.py");
+            if (AssetImporter.GetAtPath(texturePath) is TextureImporter importer && importer.wrapMode!=TextureWrapMode.Clamp)
+            {
+                importer.wrapMode=TextureWrapMode.Clamp; importer.mipmapEnabled=true;
+                importer.SaveAndReimport();
+                texture=AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            }
+            var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!material)
+            {
+                material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                AssetDatabase.CreateAsset(material,path);
+            }
+            material.SetTexture("_BaseMap",texture);
+            material.SetColor("_BaseColor",new Color(.86f,.82f,.78f,1f));
+            // Opaco (una versión anterior del mismo material era una calcomanía transparente).
+            material.SetFloat("_Surface",0f);
+            material.SetFloat("_SrcBlend",(float)UnityEngine.Rendering.BlendMode.One);
+            material.SetFloat("_DstBlend",(float)UnityEngine.Rendering.BlendMode.Zero);
+            material.SetFloat("_ZWrite",1f);
+            material.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.renderQueue=-1;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>Bronce envejecido de la reja: el latón del resto, más oscuro, para que se recorte sobre el cristal anaranjado.</summary>
+        static Material GateMetal(Material brass)
+        {
+            const string path=JardinMaterialFolder+"/Reja del invernadero.mat";
+            var material=AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!material)
+            {
+                material=new Material(brass);
+                AssetDatabase.CreateAsset(material,path);
+            }
+            else material.CopyPropertiesFromMaterial(brass);
+            Color tone=brass.GetColor("_BaseColor");
+            material.SetColor("_BaseColor",new Color(tone.r*.52f,tone.g*.46f,tone.b*.5f,1f));
+            EditorUtility.SetDirty(material);
+            return material;
         }
     }
 }

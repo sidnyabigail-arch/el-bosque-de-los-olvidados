@@ -85,6 +85,8 @@ namespace ElBosque.EditorTools
             Transform world = new GameObject("Mundo").transform;
             BuildCorazonWorld(world);
             BuildCorazonReviewCamera(world);
+            // El final de la campaña (SandboxBuilder.CorazonCampana.cs): también se instala solo, sin reconstruir la región.
+            BuildCorazonCampana(world);
 
             MontaAmbienteRegional(scene, "CorazonBlanco");
             EditorSceneManager.SaveScene(scene, CorazonPath);

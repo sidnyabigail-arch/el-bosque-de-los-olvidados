@@ -5,30 +5,33 @@ using UnityEngine.Rendering;
 
 namespace ElBosque.Combat
 {
-    /// <summary>Dos ligaduras del sello sujetas al pecho. Cada apertura admite un zarpazo y un pulso.</summary>
+    /// <summary>Ligaduras del sello sujetas al pecho: dos en el ensayo de Sandbox y tres en la campaña (una por testimonio).
+    /// Cada apertura admite un zarpazo y un pulso.</summary>
     public sealed class SelloDelConservador : MonoBehaviour, IDamageable, IResonant
     {
-        const int Nudos = 2;
         static readonly int ColorBase = Shader.PropertyToID("_BaseColor");
         static readonly int Emision = Shader.PropertyToID("_EmissionColor");
         static readonly Color Guardia = new Color(.46f, .21f, .57f);
         static readonly Color Expuesto = new Color(1f, .68f, .22f);
         static readonly Color Resuena = new Color(.54f, 1f, .93f);
 
-        readonly LineRenderer[] ligaduras = new LineRenderer[Nudos];
+        LineRenderer[] ligaduras = new LineRenderer[0];
         MaterialPropertyBlock propiedades;
         Transform medallon;
         bool activo;
         bool abierto;
         bool usada;
 
+        public int Nudos { get; private set; } = 2;
         public int NudosRotos { get; private set; }
         public bool Cortado { get; private set; }
         public bool IsAlive => activo && abierto && !usada && !Cortado && NudosRotos < Nudos;
 
-        public void Configurar(Animator figura, Material material)
+        public void Configurar(Animator figura, Material material, int nudos = 2)
         {
             if (medallon) return;
+            Nudos = Mathf.Clamp(nudos, 1, 3);
+            ligaduras = new LineRenderer[Nudos];
             var piel = figura.GetComponentInChildren<SkinnedMeshRenderer>(true);
             Transform torso = null;
             foreach (Transform hueso in piel.bones)
@@ -43,7 +46,7 @@ namespace ElBosque.Combat
             propiedades = new MaterialPropertyBlock();
             for (int i = 0; i < Nudos; i++)
             {
-                var go = new GameObject(i == 0 ? "Ligadura izquierda" : "Ligadura derecha");
+                var go = new GameObject(Nudos == 3 && i == 1 ? "Ligadura central" : i == 0 ? "Ligadura izquierda" : "Ligadura derecha");
                 go.transform.SetParent(medallon, false);
                 var hilo = go.AddComponent<LineRenderer>();
                 hilo.sharedMaterial = material;
@@ -146,12 +149,25 @@ namespace ElBosque.Combat
                 propiedades.SetColor(Emision, color * (siguiente ? .75f : .18f));
                 hilo.SetPropertyBlock(propiedades);
                 hilo.widthMultiplier = siguiente ? .064f : .039f;
-                Trazar(hilo, i == 0 ? -1f : 1f, suelto);
+                Trazar(hilo, Nudos == 3 ? i - 1f : i == 0 ? -1f : 1f, suelto);
             }
         }
 
         static void Trazar(LineRenderer hilo, float lado, bool suelto)
         {
+            if (lado == 0f)
+            {
+                // Tercera ligadura (campaña): un lazo que sube por el centro de la coraza, entre las otras dos.
+                float baja = suelto ? -.27f : 0f;
+                Vector3[] lazo = {
+                    new Vector3(0f, .025f + baja, .06f), new Vector3(.05f, .12f + baja * .5f, .10f), new Vector3(.10f, .24f, .08f),
+                    new Vector3(.07f, .35f, .03f), new Vector3(0f, .40f, -.01f), new Vector3(-.07f, .35f, .03f),
+                    new Vector3(-.10f, .24f, .08f), new Vector3(-.05f, .12f, .10f), new Vector3(0f, .07f, .07f),
+                    new Vector3(0f, .03f, -.18f), new Vector3(0f, .02f, -.40f)
+                };
+                for (int i = 0; i < lazo.Length; i++) hilo.SetPosition(i, lazo[i]);
+                return;
+            }
             // Dos lazos sobre la coraza. Al soltarse el extremo interior cae y deja un hueco sobre el sello.
             float caida = suelto ? -.29f : 0f;
             hilo.SetPosition(0, new Vector3((suelto ? .28f : .045f) * lado, .025f + caida, .055f));

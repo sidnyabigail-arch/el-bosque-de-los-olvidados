@@ -30,6 +30,11 @@
             <ui:Label name="hintKey" class="keycap" picking-mode="Ignore" />
             <ui:Label name="hintText" class="hint__text" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="senderoCoach" class="sendero-coach hidden" picking-mode="Ignore">
+            <ui:Label name="senderoTitle" class="sendero-coach__title" picking-mode="Ignore" />
+            <ui:Label name="senderoKey" class="sendero-coach__key" picking-mode="Ignore" />
+            <ui:Label name="senderoBody" class="sendero-coach__body" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="inspection" class="inspection hidden" picking-mode="Ignore">
             <ui:Label name="inspectionTitle" class="inspection__title" picking-mode="Ignore" />
             <ui:Label name="inspectionBody" class="inspection__body" picking-mode="Ignore" />
@@ -53,6 +58,7 @@
                         <ui:VisualElement name="sectionObjective" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabObjective" text="Objetivo" /></ui:VisualElement>
                         <ui:VisualElement name="sectionEvidence" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabEvidence" text="Pruebas" /><ui:Label name="newEvidence" class="folio-unread hidden" text="Sin leer" /></ui:VisualElement>
                         <ui:VisualElement name="sectionPlaces" class="folio-tab"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label name="tabPlaces" text="Lugares" /><ui:Label name="newPlaces" class="folio-unread hidden" text="Sin leer" /></ui:VisualElement>
+                        <ui:VisualElement name="sectionTravelSketch" class="folio-tab hidden"><ui:VisualElement class="folio-active-sign" picking-mode="Ignore" /><ui:Label text="Croquis" /></ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="folio-spread">

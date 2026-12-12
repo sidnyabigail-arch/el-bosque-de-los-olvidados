@@ -68,7 +68,7 @@ namespace ElBosque.Lighting
         int farolConSombra = -1, siguienteFarolConSombra = -1;
         float mezclaSombraFarol;
         float proximaVisibilidad;
-        float pesoDeVentanas = -1;
+        float pesoDeVentanas = -1, ultimaEscolta = 1f;
         readonly Plane[] planos = new Plane[6];
         Camera vista;
 
@@ -160,6 +160,7 @@ namespace ElBosque.Lighting
 
         void CambiaEscena(Scene anterior, Scene actual)
         {
+            if (gameObject.scene != actual) ApagarMechas();
             if (propietaria == this && gameObject.scene != actual)
             {
                 Neutralizar();
@@ -169,6 +170,7 @@ namespace ElBosque.Lighting
 
         void OnDisable()
         {
+            ApagarMechas();
             SceneManager.activeSceneChanged -= CambiaEscena;
             if (dia) dia.FaseAplicada -= AplicarFaseInmediata;
             if (propietaria == this) { Neutralizar(); propietaria = null; }
@@ -182,6 +184,7 @@ namespace ElBosque.Lighting
 
         void RestaurarFaroles()
         {
+            ApagarMechas();
             if (luzBajoFarol) luzBajoFarol.enabled = false;
             datosSol.usePipelineSettings = usarSesgoDeURP;
             dia.Solar.shadowBias = sesgoOriginal;
@@ -242,7 +245,7 @@ namespace ElBosque.Lighting
                     for (int i = 0; i < faroles.Length; i++)
                         if (faroles[i] && vidriosFarol.Length > 0)
                         {
-                            faroles[i].range = 11f;
+                            faroles[i].range = 13f;
                             faroles[i].color = new Color(1f,.62f,.28f);
                         }
                     foreach (Light l in ventanas)
@@ -310,8 +313,13 @@ namespace ElBosque.Lighting
             bool encendido = peso > .001f;
             if (!encendido && farolesApagados) { SombrasInteriores(false); return; }
             farolesApagados = !encendido;
-            bool recortar = encendido && (Time.unscaledTime >= proximaVisibilidad || pesoDeVentanas <= 0);
-            if (recortar) SeleccionarLocales();
+            bool inicial = pesoDeVentanas <= .001f;
+            int cupo = encendido ? CupoDisponible() : 0;
+            bool recortar = encendido && (Time.unscaledTime >= proximaVisibilidad || inicial || cupo != cupoAnterior);
+            if (encendido) ActualizarCentroVisible();
+            if (recortar) SeleccionarLocales(cupo);
+            bool fundiendo = encendido && FundirLocales(cupo, dt, inicial);
+            if (!encendido) ApagarMechas();
             if (!encendido || Nivel < Calidad.Alta)
             {
                 farolConSombra = siguienteFarolConSombra = -1;
@@ -319,18 +327,20 @@ namespace ElBosque.Lighting
             }
             else ActualizarMezclaFarol(dt);
             SombrasInteriores(farolConSombra >= 0);
-            ActualizarVidrios(peso);
+            float escolta = FactorEscolta(dt);
+            ActualizarVidrios(peso * escolta);
+            if (encendido) DibujarMechas(peso, escolta, reducido, dt);
             for (int i = 0; i < intensidades.Length; i++)
             {
                 Light l = faroles[i];
                 if (!l) continue;
-                bool activo = encendido && localesVisibles[i];
+                bool activo = encendido && fundidos[i] > 0f;
                 if (l.enabled != activo) l.enabled = activo;
                 if (l.shadows != LightShadows.None) l.shadows = LightShadows.None;
                 if (!activo) continue;
                 float vaiven = reducido || Nivel < Calidad.Media ? 1f : 1f + .028f * Mathf.Sin(relojFarol * 2.7f + i * 2.4f)
                     + .012f * Mathf.Sin(relojFarol * 5.1f + i);
-                float potencia = intensidades[i] * peso * vaiven;
+                float potencia = intensidades[i] * peso * vaiven * escolta * Mathf.SmoothStep(0f, 1f, fundidos[i]);
                 if (i == farolConSombra && l.gameObject.activeInHierarchy)
                 {
                     luzBajoFarol.transform.position = l.transform.position;
@@ -347,15 +357,17 @@ namespace ElBosque.Lighting
             }
             bool proxima = farolConSombra >= 0 && faroles[farolConSombra] && faroles[farolConSombra].isActiveAndEnabled;
             if (luzBajoFarol.enabled != proxima) luzBajoFarol.enabled = proxima;
-            if (!recortar && peso == pesoDeVentanas) return;
+            if (!recortar && !fundiendo && peso == pesoDeVentanas && escolta == ultimaEscolta) return;
             pesoDeVentanas = peso;
+            ultimaEscolta = escolta;
             for (int i = 0; i < ventanas.Length; i++)
             {
                 Light l = ventanas[i];
                 if (!l) continue;
-                bool activo = encendido && localesVisibles[intensidades.Length + i];
+                float fundido = fundidos[intensidades.Length + i];
+                bool activo = encendido && fundido > 0f;
                 if (l.enabled != activo) l.enabled = activo;
-                if (activo) l.intensity = 4.5f * peso;
+                if (activo) l.intensity = 4.5f * peso * escolta * Mathf.SmoothStep(0f, 1f, fundido);
             }
         }
     }

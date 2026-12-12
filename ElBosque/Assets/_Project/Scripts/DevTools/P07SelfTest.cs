@@ -110,12 +110,11 @@ namespace ElBosque.DevTools
         {
             // Esta orilla ya está dentro del disparador del sendero que se borra.
             // Hay que recuperar el mando para probar la colisión y pulsar ante la primera tabla.
-            var disappearance = FindObjectsByType<Cutscene>().Single(c => c.PersistentId == "valdara.corto_camino_borrado");
             var approach = new Vector3(-5f, 0f, -34f);
             Teleport(approach, 0f);
-            yield return WaitFor(() => disappearance.HasPlayed && !Cutscene.AnyPlaying && Reader.IsGameplay, 14f);
-            Expect(disappearance.HasPlayed && !Cutscene.AnyPlaying && Reader.IsGameplay,
-                "El camino se borra y devuelve el mando antes de probar el puente");
+            yield return WaitFor(() => GameState.HasFlag("sendero_camino_perdido") && !Cutscene.AnyPlaying && Reader.IsGameplay, 14f);
+            Expect(GameState.HasFlag("sendero_camino_perdido") && !Cutscene.AnyPlaying && Reader.IsGameplay,
+                "El camino se borra y el gato conserva el mando antes de probar el puente");
             yield return Walk(Vector3.forward, 2.5f);
             float stoppedAt = Motor.transform.position.z;
             Expect(stoppedAt > approach.z + .5f && stoppedAt < -30f,
@@ -369,14 +368,14 @@ namespace ElBosque.DevTools
             var mora = FindObjectsByType<Talker>().First(t => t.Conversation != null && t.Conversation.name == "Mora_Plaza");
             var temas = mora.Conversation.Find("menu").choices;
             var solar = temas.First(c => c.target == "explanada");
-            var buscar = temas.First(c => c.target == "buscar_marca");
-            Expect(buscar.Available && !solar.Available, "Mora manda buscar la marca antes de verla");
+            var losa = temas.First(c => c.target == "losa");
+            Expect(solar.Available && !losa.Available, "Al amanecer Mora ya ofrece la escena del solar; la losa es opcional");
             yield return Press(GamepadButton.South);
             yield return WaitFor(() => director.Target == CameraDirector.Mode.Ins && director.IsCameraSafe, 3f);
             yield return Wait(1.5f);
             yield return Press(GamepadButton.East);
             yield return WaitFor(() => mark.WasRead, 3f);
-            Expect(mark.WasRead && solar.Available && !buscar.Available, "Al cerrar la inspección, Mora ofrece cotejar el solar y la cinta");
+            Expect(mark.WasRead && solar.Available, "Leer la losa no bloquea la escena de Mora");
 
         }
 

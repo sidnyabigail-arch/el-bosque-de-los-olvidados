@@ -158,6 +158,8 @@ namespace ElBosque.Combat
         /// <summary>Locomoción (H01). Marcha y carrera (2,2 y 3,8 m/s) siguen en CatMotor, serializadas.</summary>
         public static class Locomotion
         {
+            public const int WalkCycleFrames = 18;
+            public const int RunCycleFrames = 14;
             /// <summary>m/s² al arrancar hasta la marcha: 2,2 m/s en 0,14 s.</summary>
             public const float StartAcceleration = 16f;
             /// <summary>m/s² de la marcha a la carrera: 0,29 s, lo bastante para que la mezcla de los dos ciclos se vea.</summary>
@@ -248,10 +250,10 @@ namespace ElBosque.Combat
                 Notes = "frenada desde la carrera: f0–f5 derrapa echado atrás con los pies por delante, f5–f9 se endereza al reposo. En el sitio (frena el código: 3,8 → 0 m/s en 0,22 s)." },
             new ClipSpec { State = "ArranqueCarrera", Clip = "ArranqueCarrera", Frames = 6, ContactFrame = -1, Substitute = "Correr", SubstituteSpeed = 1.3f,
                 Notes = "de parado a la carrera: impulso con el cuerpo muy inclinado; acaba en la pose del f0 de Correr para mezclar sin salto. En el sitio." },
-            new ClipSpec { State = "Caminar", Clip = "Caminar", Frames = 8, ContactFrame = 0, Loop = true, Substitute = "Caminar",
-                Notes = "ciclo de marcha que no resbala a 2,2 m/s: apoya el pie izquierdo en f0 y el derecho en f4; el pie de apoyo retrocede 0,293 m por paso respecto a la raíz (2 × recorrido del pie / duración = 2,2; lo mide CharacterImport.NaturalSpeed). Con las piernas del chibi, pasos cortos y rápidos. En el sitio. El de gato_chibi.py no resbala a 0,75 m/s." },
-            new ClipSpec { State = "Correr", Clip = "Correr", Frames = 8, ContactFrame = 0, Loop = true, Substitute = "Correr",
-                Notes = "ciclo de carrera que no resbala a 3,8 m/s, con vuelo: apoya el izquierdo en f0 y el derecho en f4; 0,507 m por paso. En el sitio." },
+            new ClipSpec { State = "Caminar", Clip = "Caminar", Frames = Locomotion.WalkCycleFrames, ContactFrame = 0, Loop = true, Substitute = "Caminar",
+                Notes = "Marcha en el sitio con transferencia de peso. Apoyo izquierdo en f0 y derecho en f9." },
+            new ClipSpec { State = "Correr", Clip = "Correr", Frames = Locomotion.RunCycleFrames, ContactFrame = 0, Loop = true, Substitute = "Correr",
+                Notes = "Carrera en el sitio con suspensión. Apoyo izquierdo en f0 y derecho en f7." },
         };
 
         public static ClipSpec ClipFor(string state)

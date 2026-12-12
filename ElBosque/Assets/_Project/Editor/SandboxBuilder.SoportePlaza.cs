@@ -16,13 +16,17 @@ namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
+        const string InvitacionAlPozo = "Ve a la plaza. Junto al pozo puedes proteger un lugar con tu campanilla.";
+        const string NotaInvitacionAlPozo = "Brumo explica el uso de la campanilla en la plaza";
         const string NombreSoporte = "Derivación junto al pozo";
         const string GuiaSoporte = "Lleva el fragmento al soporte de bronce junto al pozo. Allí eliges qué proteger.";
 
         const string MoraPresentaSoporte = "El fragmento cabe en la ranura de bronce junto al pozo. Solo alcanza para proteger un lugar.";
         const string MoraFirmaFichas = "Uso los dos lugares. Dejé las fichas firmadas en el soporte del pozo. Allí eliges.";
-        const string BrumoPresentaSoporte = "Claro. Primero registra la cinta en la caja. Luego lleva el fragmento al soporte de bronce junto al pozo.";
-        const string BrumoInvitaAElegir = "Mora dejó allí las dos fichas. Lee qué puedes salvar y elige. Después vuelve a descansar.";
+        // Orden: cinta → caja → fragmento → soporte. «dormir» solo se ofrece con la cinta ya registrada (prueba_cinta_preservada).
+        const string BrumoOfreceLaCama = "Claro, la cama de la cabaña es tuya. Si mañana quieres ayudarme con el tejado, nos vendrá bien a los dos.";
+        const string BrumoPresentaSoporte = "Claro. Te guardo la cama. Antes de dormir, pasa por el pozo de la plaza.";
+        const string BrumoInvitaAElegir = "Encaja el fragmento en el soporte de bronce. Allí podrás elegir qué lugar proteger esta noche.";
 
         [MenuItem("El Bosque/Valdara/Actualizar la elección junto al pozo")]
         public static void ApplySoporteDeLaPlaza()
@@ -52,21 +56,25 @@ namespace ElBosque.EditorTools
                 .Single(c => c.PersistentId == "valdara.corto_caja_testigos");
             var brumo = film.Steps.Single(s => s.note == "Brumo mira al gato").target;
             var closing = film.Steps.Last(s => s.kind == CutsceneStepKind.Line);
-            closing.start = 6.18f;
-            closing.seconds = 2.1f;
+            float packed = film.Steps.Single(s => s.kind == CutsceneStepKind.Piece && s.note == "La cinta vuelve al bolso").start;
+            closing.note = NotaInvitacionAlPozo;
+            closing.start = packed + 1.2f;
+            closing.seconds = 4.15f;
             closing.target = brumo;
             closing.speaker = "Brumo";
-            closing.text = "Las dos fichas, junto al pozo.";
+            closing.text = InvitacionAlPozo;
+            film.Steps.Single(s => s.kind == CutsceneStepKind.ReturnToGame).start = closing.start + closing.seconds + .05f;
             // Termina la mirada antes de señalar y muestra cómo vuelve la cinta al bolso antes del contraplano.
-            film.Steps.Single(s => s.note == "Brumo mira al gato").seconds = 4.63f;
+            var look = film.Steps.Single(s => s.note == "Brumo mira al gato");
+            look.seconds = packed - .77f - look.start;
             const string turn = "Brumo se orienta hacia el pozo";
             const string point = "Brumo señala sus fichas";
             const string shot = "El destino de su gesto junto al pozo";
             film.Steps.RemoveAll(s => s.note == turn || s.note == point || s.note == shot);
             var cue = new CutsceneScript();
-            cue.Turn(5.68f, turn, brumo, post, .47f);
-            cue.Animate(6.03f, point, brumo, "Senalar|Hablar");
-            cue.Shot(6.91f, shot, CutsceneFrame.World, post.position + new Vector3(-2.9f, 1.68f, -2.75f),
+            cue.Turn(packed - .72f, turn, brumo, post, .47f);
+            cue.Animate(packed - .37f, point, brumo, "Senalar|Hablar");
+            cue.Shot(packed + 1.83f, shot, CutsceneFrame.World, post.position + new Vector3(-2.9f, 1.68f, -2.75f),
                 post.position + new Vector3(.6f, .69f, .39f), 48f);
             film.Steps.AddRange(cue.Steps);
             EditorUtility.SetDirty(film);

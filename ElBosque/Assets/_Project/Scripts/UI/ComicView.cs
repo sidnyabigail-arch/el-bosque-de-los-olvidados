@@ -24,6 +24,7 @@ namespace ElBosque.UI
     {
         // Página y cámara. Las páginas están una al lado de otra, como hojas sobre una mesa oscura, separadas por una
         // calle ancha: pasar de página es un viaje de la cámara de una hoja a la siguiente.
+        const float ControlsHeight = 72f;
         const float PageGap = 360f;
         const float FrameMarginX = 0.07f;   // margen alrededor de la viñeta encuadrada, en fracción de la pantalla
         const float FrameMarginY = 0.085f;
@@ -157,7 +158,6 @@ namespace ElBosque.UI
         Label title;
         VisualElement prompt;
         Label promptKey;
-        Label promptArrow;
         Label skipHint;
         VisualElement skipOverlay;
         Label skipQuestion;
@@ -213,7 +213,7 @@ namespace ElBosque.UI
         float titleOutTime;
 
         public bool IsPlaying => comic != null;
-        public bool ReducedMotion { get => reducedMotion; set => reducedMotion = value; }
+        public bool ReducedMotion { get => reducedMotion || ElBosque.Core.GameSettings.ReducedMotion; set => reducedMotion = value; }
         /// <summary>Multiplica el paso del tiempo del cómic (1 = normal). Para pruebas y capturas a cámara lenta.</summary>
         public float Speed { get; set; } = 1f;
         /// <summary>Página actual (0…), para pruebas.</summary>
@@ -277,6 +277,7 @@ namespace ElBosque.UI
             document.Add(root);
 
             stage = Fill(new VisualElement { name = "stage", pickingMode = PickingMode.Ignore });
+            stage.style.bottom = ControlsHeight;
             stage.style.overflow = Overflow.Hidden;
             root.Add(stage);
 
@@ -313,35 +314,36 @@ namespace ElBosque.UI
             titleGroup.Add(rule);
             root.Add(titleGroup);
 
-            prompt = new VisualElement { name = "advance-hint", pickingMode = PickingMode.Ignore };
+            prompt = new VisualElement { name = "advance-hint", pickingMode = PickingMode.Position };
             prompt.style.position = Position.Absolute;
-            prompt.style.right = 44f;
-            prompt.style.bottom = 30f;
+            prompt.style.right = 24f;
+            prompt.style.bottom = 8f;
+            prompt.style.height = ControlsHeight - 16f;
             prompt.style.flexDirection = FlexDirection.Row;
             prompt.style.alignItems = Align.Center;
+            Pad(prompt, 0f, 14f);
+            prompt.style.backgroundColor = new Color(.16f, .12f, .09f);
+            Border(prompt, 2f, new Color(.8f, .64f, .36f), 6f);
             prompt.style.opacity = 0f;
-            promptKey = Text(21, new Color(0.95f, 0.9f, 0.78f));
+            promptKey = Text(32f, new Color(1f, .87f, .61f));
             SetFont(promptKey, LabelFont);
-            promptKey.style.paddingLeft = 9f;
-            promptKey.style.paddingRight = 9f;
-            promptKey.style.paddingTop = 2f;
-            promptKey.style.paddingBottom = 3f;
-            Border(promptKey, 1.5f, new Color(0.95f, 0.9f, 0.78f, 0.7f), 5f);
-            promptKey.style.backgroundColor = new Color(0f, 0f, 0f, 0.5f);
             prompt.Add(promptKey);
-            promptArrow = Text(32, new Color(0.95f, 0.78f, 0.42f));
-            promptArrow.text = "›";
-            promptArrow.style.marginLeft = 10f;
-            prompt.Add(promptArrow);
+            var advanceLabel = Text(32f, new Color(.99f, .95f, .85f));
+            SetFont(advanceLabel, captionFont);
+            advanceLabel.text = "Avanzar";
+            advanceLabel.style.marginLeft = 12f;
+            prompt.Add(advanceLabel);
             root.Add(prompt);
 
-            skipHint = Text(22f, new Color(.98f, .93f, .82f));
+            skipHint = Text(30f, new Color(.98f, .93f, .82f));
             skipHint.name = "comic-omitir";
             skipHint.pickingMode = PickingMode.Position;
             SetFont(skipHint, LabelFont);
             skipHint.style.position = Position.Absolute;
-            skipHint.style.right = 32f;
-            skipHint.style.top = 20f;
+            skipHint.style.left = 24f;
+            skipHint.style.bottom = 8f;
+            skipHint.style.height = ControlsHeight - 16f;
+            skipHint.style.unityTextAlign = TextAnchor.MiddleCenter;
             Pad(skipHint, 4f, 12f);
             skipHint.style.backgroundColor = new Color(.07f, .055f, .08f, .85f);
             skipHint.RegisterCallback<PointerDownEvent>(e =>
@@ -394,6 +396,7 @@ namespace ElBosque.UI
             bool open = menu != SkipMenu.Closed;
             skipOverlay.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             skipHint.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+            prompt.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
             if (!open) return;
             bool choices = menu == SkipMenu.Choices;
             bool page = menu == SkipMenu.Page;
@@ -552,7 +555,7 @@ namespace ElBosque.UI
             }
             clicked = false;
 
-            Vector2 size = root.layout.size;
+            Vector2 size = stage.layout.size;
             if (size != viewport)
             {
                 viewport = size;
@@ -731,10 +734,10 @@ namespace ElBosque.UI
             moveFrom = cam;
             moveTo = to;
             moveTime = 0f;
-            moveDuration = reducedMotion ? CutSeconds : duration;
+            moveDuration = ReducedMotion ? CutSeconds : duration;
             movePageTurn = pageTurn;
             movePageSound = pageTurn;
-            moveCut = reducedMotion;
+            moveCut = ReducedMotion;
             moveEntrance = entrancePanel;
             // La primera viñeta de la hoja nueva empieza a entrar durante el viaje de cámara.
             moveEntranceAt = moveCut ? 0.45f : pageTurn ? 0.45f : 0.5f;
@@ -869,23 +872,16 @@ namespace ElBosque.UI
 
         void UpdatePrompt(bool waiting, float dt)
         {
-            float now = prompt.resolvedStyle.opacity;
-            if (!waiting)
-            {
-                prompt.style.opacity = Mathf.MoveTowards(now, 0f, dt * 6f);
-                return;
-            }
-            float target = 0.6f + 0.25f * Mathf.Sin(Time.unscaledTime * 3.2f);
-            prompt.style.opacity = Mathf.MoveTowards(Mathf.Max(now, 0.3f), target, dt * 3f);
-            promptKey.text = input != null ? input.ConfirmGlyph : "Clic";
-            promptArrow.style.translate = new Translate(4f * Mathf.Sin(Time.unscaledTime * 3.2f), 0f);
+            float target = waiting ? 1f : 0f;
+            prompt.style.opacity = ReducedMotion ? target : Mathf.MoveTowards(prompt.resolvedStyle.opacity, target, dt * 8f);
+            if (waiting) promptKey.text = input != null ? input.ConfirmGlyph : "Clic";
         }
 
         // ---------------------------------------------------------------- cámara
 
         bool ViewportReady()
         {
-            Rect layout = root.layout;
+            Rect layout = stage.layout;
             return !float.IsNaN(layout.width) && layout.width > 1f && layout.height > 1f;
         }
 
@@ -919,7 +915,7 @@ namespace ElBosque.UI
 
         void Shake(float amplitude, float seconds)
         {
-            if (reducedMotion) return;
+            if (ReducedMotion) return;
             shakeTime = 0f;
             shakeDuration = seconds;
             shakeAmplitude = amplitude;
@@ -1032,7 +1028,7 @@ namespace ElBosque.UI
             }
 
             particles.RemoveFromHierarchy();
-            ComicParticleKind kind = reducedMotion ? ComicParticleKind.None : view.data.particles;
+            ComicParticleKind kind = ReducedMotion ? ComicParticleKind.None : view.data.particles;
             particles.Configure(kind, 1f / view.frameScale, view.polygon);
             if (kind != ComicParticleKind.None && view.fx != null) view.fx.Add(particles);
             if (view.data.motion == ComicMotion.Shake && view.data.entrance != ComicEntrance.Slam) Shake(12f, 0.55f);
@@ -1065,7 +1061,7 @@ namespace ElBosque.UI
         void ShowEntrance(PanelView view, float t)
         {
             VisualElement panel = view.root;
-            ComicEntrance kind = reducedMotion ? ComicEntrance.Fade : view.data.entrance;
+            ComicEntrance kind = ReducedMotion ? ComicEntrance.Fade : view.data.entrance;
             float u = Mathf.Clamp01(t / EntranceSeconds);
             Vector2 offset = Vector2.zero;
             float scale = 1f;
@@ -1120,7 +1116,7 @@ namespace ElBosque.UI
             float w = view.rect.width;
             float h = view.rect.height;
             var c = new Vector2(w * 0.5f, h * 0.5f);
-            if (!reducedMotion)
+            if (!ReducedMotion)
             {
                 switch (view.data.motion)
                 {

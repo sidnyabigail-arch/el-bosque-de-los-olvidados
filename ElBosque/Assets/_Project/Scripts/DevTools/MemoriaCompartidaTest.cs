@@ -20,15 +20,17 @@ namespace ElBosque.DevTools
     public sealed class MemoriaCompartidaTest : RecorridoConMandoTest
     {
         static string folder;
-        static bool segundaRuta;
+        static bool segundaRuta, terminarEnBiblioteca, continuarEnPatio;
         protected override string OutputFolder => folder;
         readonly HashSet<string> indicaciones = new HashSet<string>();
         protected override string Title => "La plaza y la decisión de Lira";
 
-        public static void Run(string output, bool alternativa = false)
+        public static void Run(string output, bool alternativa = false, bool hastaCeremonia = false, bool desdePartida = false)
         {
             folder = output;
+            continuarEnPatio = desdePartida;
             segundaRuta = alternativa;
+            terminarEnBiblioteca = hastaCeremonia;
             Directory.CreateDirectory(folder);
             Launch<MemoriaCompartidaTest>();
         }
@@ -39,8 +41,15 @@ namespace ElBosque.DevTools
                 || Interactor.CurrentAvailability!=Availability.Blocked || !indicaciones.Add(witness.PersistentId)) yield break;
             string reason=Interactor.BlockedReason;
             var hint=FindAnyObjectByType<HudView>().Root.Q<Label>("promptReason");
+            // Travel conserva el stick entre pasos. Soltarlo al enfocar el mueble evita
+            // que el gato siga de largo mientras el plano de conversación devuelve el HUD.
             yield return Hold(Vector2.zero,.06f);
+            yield return WaitFor(()=>!Cutscene.AnyPlaying,2f);
             yield return WaitFor(()=>hint!=null && !hint.ClassListContains("hidden") && hint.text==reason,.6f);
+            if(hint==null||hint.ClassListContains("hidden")||hint.text!=reason)
+                Log("Durante el aviso: foco "+Describe(Interactor.Current)+" · "+Interactor.CurrentAvailability+
+                    " · HUD "+PromptText()+" · motivo visible "+hint?.text+" · plano "+Cutscene.AnyPlaying+
+                    " · entrada "+Reader.Context+" · posición "+Motor.transform.position);
             Check(hint!=null && !hint.ClassListContains("hidden") && hint.text==reason && !string.IsNullOrWhiteSpace(reason),
                   "Si falta rodear la mesa, el HUD explica el acceso desde aquí · "+reason);
         }
@@ -57,10 +66,13 @@ namespace ElBosque.DevTools
             if(!Check(GameState.Reached(witnessFlag),"Testimonio de "+witness+" oído antes del cotejo")){blocked=true;yield break;}
             Check(string.Join(" ",spoken).ToLowerInvariant().Contains(clue),
                   "El testigo da una pista reconocible antes de examinar su objeto · "+clue);
-            yield return Use(Spot(stationId));
+            var objeto=Spot(stationId) as WitnessInspection;
+            if(title=="mapa" && !Check(objeto && Motor.IsSpaceFree(objeto.ActorPosition),
+                "Hay sitio ante el mapa de Mora tras escuchar su testimonio")){blocked=true;yield break;}
+            yield return Use(objeto);
             if(blocked)yield break;
-            yield return WaitFor(()=>Inspecting,3);
-            if(!Check(Inspecting,"Inspección de "+title+" accesible")){blocked=true;yield break;}
+            yield return WaitFor(()=>director.ActiveInspection==objeto && Inspecting,3);
+            if(!Check(director.ActiveInspection==objeto && Inspecting,"Inspección del objeto de "+witness+" · "+objeto.Title)){blocked=true;yield break;}
             if(exerciseError)
             {
                 yield return Photo("02-comparar-"+title);
@@ -144,20 +156,90 @@ namespace ElBosque.DevTools
                 $"{name} en un solo puesto · "+string.Join(", ",positions.Select(point=>point.ToString())));
         }
 
+        IEnumerator VerCortoDelSolar(bool omitir)
+        {
+            var vision = FindObjectsByType<Cutscene>(FindObjectsInactive.Exclude)
+                .FirstOrDefault(f => f.PersistentId == PlazaTestigos.HouseFilm);
+            if (!Check(vision && vision.IsPlaying && Motor.IsLocked, "La mesa inicia el corto del solar al reunir las tres marcas"))
+            { blocked = true; yield break; }
+            var overlay = FindAnyObjectByType<HudView>().Root.Q("corto");
+            var casa = GameObject.Find("Contorno de la casa de Pip");
+            yield return WaitFor(() => vision.CurrentTime >= 1f, 3f);
+            bool EnPlano(LineRenderer line)
+            {
+                for (int i=0; i<line.positionCount; i++)
+                {
+                    var screen = View.WorldToViewportPoint(line.transform.TransformPoint(line.GetPosition(i)));
+                    if (screen.z <= 0 || screen.x < .05f || screen.x > .95f || screen.y < .12f || screen.y > .88f) return false;
+                }
+                return true;
+            }
+            var trazos=casa.GetComponentsInChildren<LineRenderer>();
+            Check(trazos.Any(l=>l.name=="Cumbrera") && trazos.Any(l=>l.name=="Puerta cerrada") &&
+                  trazos.Any(l=>l.name=="Marco de la ventana") && trazos.All(EnPlano),
+                  "El tejado, la ventana y la puerta entran completos en el plano del solar");
+            var ventana = trazos.First(l => l.name == "Marco de la ventana");
+            var puerta = trazos.First(l => l.name == "Puerta cerrada");
+            Check(trazos.First(l => l.name == "Cumbrera").enabled &&
+                  ventana.enabled == GameSettings.ReducedMotion && puerta.enabled == GameSettings.ReducedMotion,
+                  "El tejado entra con Mora; movimiento reducido presenta el dibujo completo");
+            if (omitir)
+            {
+                yield return Press(GamepadButton.East);
+                yield return WaitFor(() => !vision.IsPlaying, 2f);
+                Check(!vision.IsPlaying, "Cancelar omite el corto antes del segundo subtítulo");
+            }
+            else
+            {
+                foreach (var line in vision.Steps.Where(s => s.kind == CutsceneStepKind.Line))
+                {
+                    bool Visible() => overlay != null && overlay.Query<Label>().ToList().Any(l => l.text == line.text && l.resolvedStyle.display == DisplayStyle.Flex)
+                        && overlay.Query<Label>().ToList().Any(l => l.text == line.speaker);
+                    yield return WaitFor(Visible, 6f);
+                    if (!Check(Visible(), line.speaker + " · " + line.text)) { blocked = true; yield break; }
+                    if (line.speaker == "Brumo" && !GameSettings.ReducedMotion)
+                    {
+                        yield return Wait(.3f);
+                        Check(ventana.enabled && !puerta.enabled, "Brumo dibuja la ventana antes de que Lira recuerde la puerta");
+                    }
+                }
+                yield return WaitFor(() => !vision.IsPlaying, 9f);
+            }
+            yield return Frames(1);
+            Check(trazos.All(line => line.enabled), "El solar conserva todos los trazos durante el paseo");
+            Check(vision.HasPlayed && !vision.IsPlaying && Reader.IsGameplay && !Motor.IsLocked,
+                  "El corto devuelve la cámara y el mando junto al solar");
+        }
+
         protected override IEnumerator Checks()
         {
-            Bind(); PreparePriorChapter();
-            yield return Frames(8);
-            var patio=Npc("Mora_Placa");
-            if(!patio) {Stop("Falta Mora en el patio antes de la entrega");yield break;}
-            Teleport(patio.transform.position+Vector3.left*.85f,90);
-            yield return Reload("Punto inicial de C04.02 tras la primera noche, antes de la entrega"); if(blocked) yield break;
-            patio=Npc("Mora_Placa");
-            if(!patio){Stop("Falta Mora al restaurar el capítulo anterior");yield break;}
+            Bind();
+            if (!continuarEnPatio)
+            {
+                var cobertizo = FindAnyObjectByType<ObjetoAusenteCorto>();
+                var bloqueo = cobertizo ? cobertizo.GetComponentsInChildren<BoxCollider>().FirstOrDefault(c=>c.name=="Cobertizo (bloqueo)") : null;
+                if (!Check(bloqueo && bloqueo.enabled,"El cobertizo del este tiene colisión antes del primer anochecer")) yield break;
+                PreparePriorChapter();
+                yield return Frames(8);
+                var arranque = Npc("Mora_Placa");
+                if (!arranque) { Stop("Falta Mora en el patio antes de la entrega"); yield break; }
+                Teleport(arranque.transform.position+Vector3.left*.85f,90);
+                yield return Reload("Punto inicial de C04.02 tras la primera noche, antes de la entrega");
+                if (blocked) yield break;
+                cobertizo = FindAnyObjectByType<ObjetoAusenteCorto>();
+                bloqueo = cobertizo ? cobertizo.GetComponentsInChildren<BoxCollider>(true).FirstOrDefault(c=>c.name=="Cobertizo (bloqueo)") : null;
+                if (!Check(bloqueo && !bloqueo.enabled && !GameState.HasFlag(ObjetoAusenteCorto.EvidenceFlag) &&
+                    !Notebook.Places.Any(p=>p.Name=="Este de Valdara" && p.Note.Contains("cobertizo")),
+                    "Al cargar el amanecer sin ver el cobertizo, desaparece su colisión sin añadir una pista al cuaderno")) yield break;
+            }
+            var patio = Npc("Mora_Placa");
+            if (!Check(patio && Flat(Motor.transform.position-patio.transform.position).magnitude < 5f &&
+                       Notebook.Entries.Any(e=>e.Evidence.Id=="envio_refugio"),
+                       "El gato está en el patio de Mora con el recibo del refugio")) yield break;
             if(!Check(SolarSinCasa(),"El solar está en su variante de amanecer, sin la casa física de Pip")) yield break;
             Vector3 puestoPatio=patio.transform.position;
             yield return Wait(.65f);
-            Log("Inicio situado en el patio con la cinta y el recibo de C04.02; a partir de aquí se usa el mando.");
+            Log("La entrega comienza en el patio de Mora.");
             if(!Check(!GameState.Reached("refugio_entregado") && !GameState.Reached("memoria_compartida") &&
                 !GameState.Reached("protagonista_registrado"),"La entrega y ambas misiones están por jugar"))yield break;
             yield return Use(patio); if(blocked)yield break;
@@ -207,6 +289,8 @@ namespace ElBosque.DevTools
             }
             tray=Spot("valdara.testigos.cinta");
             yield return Use(tray); if(blocked)yield break;
+            yield return VerCortoDelSolar(segundaRuta);
+            if (blocked) yield break;
             yield return WaitFor(()=>GameObject.Find("Contorno de la casa de Pip"),2f);
             var outline=GameObject.Find("Contorno de la casa de Pip");
             bool drawn=outline && outline.GetComponentsInChildren<LineRenderer>().Any(r=>r.enabled && r.positionCount>1);
@@ -225,14 +309,23 @@ namespace ElBosque.DevTools
             Check(SolarSinCasa(),"Durante la aparición solo se dibuja el contorno sobre la explanada");
             yield return Photo("03-casa-de-pip");
             Check(!outline.GetComponentsInChildren<Collider>().Any(c=>c.enabled && !c.isTrigger),"El contorno carece de paso o colisión nuevos");
+            if (segundaRuta)
+            {
+                yield return Reload("Paseo por el contorno de la casa de Pip");
+                if (blocked) yield break;
+                Check(GameState.IsConsumed(PlazaTestigos.HouseFilm) && !Cutscene.AnyPlaying && !PlazaTestigos.VisionVisible &&
+                      !GameObject.Find("Contorno de la casa de Pip") && Notebook.Places.Count(p=>p.Name=="Solar de Pip")==1,
+                      "Cargar durante el paseo conserva la memoria sin repetir el corto ni duplicar el apunte");
+            }
             yield return WaitFor(()=>GameState.Reached("memoria_compartida"),14);
             yield return Frames(3);
             if(!Check(GameState.Reached("memoria_compartida") && (!outline || !outline.activeInHierarchy),
                 "La casa se desvanece y queda la restauración colectiva · "+(Time.time-time).ToString("F2")+" s observados"))yield break;
             Check(GameState.Reached("arraigos_comunitarios") && !GameState.Reached("red_arraigos_compartidos"),
                   "Los tres testimonios permiten preparar arraigos; el vínculo con la red aún espera al gato");
-            yield return WaitFor(()=>Reader.IsGameplay && Objective().Contains("Lira") && Objective().Contains("puente"),3);
-            Check(Objective().Contains("Lira") && Objective().Contains("puente"),"Al desvanecerse la casa, la guía nombra a Lira y el puente del árbol · "+Objective());
+            yield return WaitFor(()=>Reader.IsGameplay && Objective().Contains("Lira") && Notebook.Objective.Contains("puente"),3);
+            Check(Objective().Contains("Lira") && Notebook.Objective.Contains("puente"),
+                  "Al desvanecerse la casa, la guía nombra a Lira y el cuaderno guarda el puente del árbol · "+Objective()+" · "+Notebook.Objective);
             yield return Route("Solar de Pip, puente de la biblioteca y escalera del árbol",
                 P(23,-3.4f),P(18.5f,-3.2f),P(14,-2.2f),P(9,-.8f),P(7,1),P(6.3f,6.6f),P(3.7f,7),P(0,7),
                 P(-6.3f,6.6f),P(-9.6f,12),P(-12.6f,17.5f),P(-14.6f,23),P(-18.2f,25.1f),P(-22.6f,26.4f),
@@ -336,6 +429,7 @@ namespace ElBosque.DevTools
             Check(GameState.Reached("protagonista_registrado") && GameState.Reached("red_arraigos_compartidos") && Notebook.Entries.Count(e=>e.Evidence.Id=="cuaderno_enlazado")==1
                 && !FindAnyObjectByType<EndCardView>().IsOpen,"Cargar el final conserva el vínculo sin repetir la ceremonia ni el resumen");
             OneWitness("Brumo",Npc("Lira_DosCopias").transform.position);
+            if (terminarEnBiblioteca) yield break;
             yield return Use(Spot("valdara.biblioteca.salida")); if(blocked)yield break;
             yield return WaitFor(()=>Motor.transform.position.y>-10 && !Motor.IsLocked && GameState.IsConsumed("ceremonia/testigo_regresa"),5);
             var brumoPorche=FindObjectsByType<Talker>().FirstOrDefault(t=>t.DisplayName=="Brumo" && t.Conversation && t.transform.position.y>-10);

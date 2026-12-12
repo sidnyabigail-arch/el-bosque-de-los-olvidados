@@ -26,6 +26,132 @@ namespace ElBosque.EditorTools
             PrepareNaraTower(world);
             EditorSceneManager.MarkSceneDirty(scene);
         }
+        // Mismo montaje al reconstruir la torre o actualizar solo los detalles de la escena existente.
+        [MenuItem("El Bosque/Cumbres del Eco/Actualizar retratos, plano y apoyos de la torre")]
+        public static void ApplyTowerMemories()
+        {
+            var scene=SceneManager.GetActiveScene();
+            if(scene.name!="CumbresEco" || Application.isPlaying) throw new InvalidOperationException("Abre CumbresEco en edición.");
+            var tower=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<NaraTower>(true)).Single();
+            TowerMemories(tower);
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        public static void ApplyTowerSupportMap()
+        {
+            if(SceneManager.GetActiveScene().name!="CumbresEco" || Application.isPlaying) throw new InvalidOperationException("Abre CumbresEco en edición.");
+            TowerSupportMap(Object.FindAnyObjectByType<NaraTower>());
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        }
+        static void TowerSupportMap(NaraTower tower)
+        {
+            const string label="Plano de las conexiones de Nara";
+            Remove(tower.transform,label);
+            var stand=Group(label,tower.transform);
+            stand.localPosition=new Vector3(1.58f,1.66f,2.03f);
+            stand.localRotation=Quaternion.Euler(14f,0,0);
+            var oak=AssetDatabase.LoadAssetAtPath<Material>(MaterialFolder+"/Madera de los apoyos del sendero.mat");
+            if(!oak) oak=Mat("Madera de los apoyos del sendero",new Color(.28f,.15f,.08f));
+            foreach(float x in new[]{1.04f,2.12f})
+            {
+                var foot=stand.InverseTransformPoint(tower.transform.TransformPoint(new Vector3(x,1.13f,2.13f)));
+                Part(PrimitiveType.Cube,"Pie del portaplanos",stand,foot,new Vector3(.065f,.72f,.12f),oak,Quaternion.Inverse(stand.localRotation));
+            }
+            var paper=Mat("Plano de los apoyos de Valdara",Color.white);
+            paper.shader=Shader.Find("ElBosque/DibujoPersonaje");
+            var ink=AssetDatabase.LoadAssetAtPath<Texture2D>(Root+"/Art/Lectura/ApoyosDeValdara.png");
+            if(!ink) throw new InvalidOperationException("Falta el esquema de los apoyos de Valdara.");
+            paper.SetTexture("_BaseMap",ink);EditorUtility.SetDirty(paper);
+            Part(PrimitiveType.Quad,"Nara y los tres sectores de la plaza",stand,Vector3.zero,new Vector3(1.52f,.90f,1),paper);
+            var station=stand.gameObject.AddComponent<TowerStation>();
+            var lip=Group("Lectura desde el borde del banco",stand);
+            lip.position=tower.transform.TransformPoint(new Vector3(1.23f,.93f,1.24f));
+            SetRef(station,"point",lip);SetRef(station,"tower",tower);SetInt(station,"priority",7);
+            SetString(station,"persistentId","cumbres.torre.SupportMap.0");
+            Set(station,"action",v=>v.enumValueIndex=(int)TowerAction.SupportMap);
+        }
+
+        static void FrameAlmaPrint(Transform room)
+        {
+            // La misma viñeta ilustra el sobre. Solo la copia colgada recorta el papel inclinado.
+            var panels=room.GetComponentsInChildren<MeshFilter>(true);
+            var wall=panels.Single(f=>f.name=="La torre de la carta");
+            var original=panels.Single(f=>f.name=="Fotografía de la carta").sharedMesh;
+            const string path=Root+"/Art/Models/PapelSepiaDeLaTorre.asset";
+            var print=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if(!print)
+            {
+                print=Object.Instantiate(original);
+                print.name="Papel sepia de la torre";
+                AssetDatabase.CreateAsset(print,path);
+            }
+            // Esquinas del encuadre, en UV de la viñeta: evita tanto la mano como el marco exterior.
+            print.uv=original.uv.Select(uv=>Vector2.Lerp(
+                Vector2.Lerp(new Vector2(.30f,.34f),new Vector2(.84f,.41f),uv.x),
+                Vector2.Lerp(new Vector2(.25f,.74f),new Vector2(.79f,.81f),uv.x),uv.y)).ToArray();
+            EditorUtility.SetDirty(print);
+            wall.sharedMesh=print;
+            panels.Single(f=>f.name=="Alma ante la jamba").sharedMesh=original;
+        }
+
+        static void TowerMemories(NaraTower tower)
+        {
+            TowerSupportMap(tower);
+            var room=tower.transform;
+            var workshop=room.Find("Vestíbulo").GetComponent<CameraZone>();
+            Set(workshop,"allowTerResonance",p=>p.boolValue=true);
+            SetRef(tower,"galleryQuestions",Dialogue("Nara_PreguntasDelSendero",
+                Node("preguntas",choices:new[]{
+                    Choice("¿Dónde escondía Alma la taza?","alma"),
+                    Choice("¿Qué hacías aquí como campanera?","oficio"),
+                    Choice("¿Cómo era el sendero antes del cierre?","sendero"),
+                    Choice("Sigamos andando.","")}),
+                Node("alma",next:"preguntas",lines:new[]{Line("Nara","Detrás de la jarra. Dejaba el asa por fuera para que yo la encontrara.")}),
+                Node("oficio",next:"preguntas",lines:new[]{Line("Nara","Escuchaba los dos extremos del camino. Si solo contestaba uno, dejaba la campana en su gancho y salía a ver qué pasaba.")}),
+                Node("sendero",next:"preguntas",lines:new[]{Line("Nara","Al atardecer volvían con las cestas vacías. A veces recogía el puesto y todavía quedaba alguien en el escalón, terminando la merienda.")})));
+            const string second="Alma junto a las marcas de altura";
+            Remove(room,second);
+            var first=room.GetComponentsInChildren<Transform>().Single(t=>t.name=="La torre de la carta");
+            // La cara impresa del quad mira hacia -Z local; el taller queda al este de esta pared.
+            first.parent.localRotation=Quaternion.Euler(0,-90,0);
+            var photoShader=Shader.Find("ElBosque/DibujoPersonaje");
+            var letterMaterial=first.GetComponent<Renderer>().sharedMaterial;
+            letterMaterial.shader=photoShader;
+            EditorUtility.SetDirty(letterMaterial);
+            var frame=Object.Instantiate(first.parent,room);
+            frame.name=second;
+            frame.localPosition+=new Vector3(0,.08f,.85f);
+            var picture=frame.Find(first.name);
+            picture.name="Alma ante la jamba";
+            var aged=Mat("Fotografía de Alma ante la jamba",Color.white);
+            var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(Root+"/Art/Lectura/AlmaEnLaJamba.png");
+            if(!texture) throw new InvalidOperationException("Falta la segunda fotografía de Alma.");
+            aged.shader=photoShader;
+            aged.SetTexture("_BaseMap",texture);
+            picture.GetComponent<Renderer>().sharedMaterial=aged;
+            EditorUtility.SetDirty(aged);
+            FrameAlmaPrint(room);
+
+            const string sight="Apoyos de Valdara visibles desde el mirador";
+            Remove(room,sight);
+            var vista=Group(sight,room);
+            var rock=Mat("Roca del umbral exterior",new Color(.29f,.27f,.32f));
+            Part(PrimitiveType.Sphere,"Saliente de los tres apoyos",vista,new Vector3(21,-2.72f,.1f),new Vector3(6.3f,1.9f,5.7f),rock);
+            var supports=new Transform[3];
+            var timber=Mat("Madera de los apoyos del sendero",new Color(.28f,.15f,.08f));
+            var brass=Mat("Bronce vivo de los apoyos del sendero",new Color(.86f,.58f,.21f),true);
+            for(int i=0;i<supports.Length;i++)
+            {
+                var pivot=Group("Apoyo de Valdara "+(i+1),vista);
+                pivot.localPosition=new Vector3(19.9f+i*1.04f,-1.9f,-1.35f+i*1.38f);
+                Part(PrimitiveType.Cylinder,"Fuste",pivot,Vector3.up*1.56f,new Vector3(.24f,1.56f,.24f),timber);
+                Part(PrimitiveType.Cube,"Horquilla",pivot,Vector3.up*3.12f,new Vector3(.24f,.15f,1f),timber);
+                Part(PrimitiveType.Sphere,"Anillo de enlace",pivot,Vector3.up*2.86f,new Vector3(.42f,.18f,.42f),brass);
+                supports[i]=pivot;
+            }
+            SetRefs(tower,"villageSupports",supports);
+        }
+
         static AnimationClip NaraSetTableClip(Transform nara)
         {
             const string path=Root+"/Art/Animations/Nara/PrepararLasTazas.anim";
@@ -160,13 +286,13 @@ namespace ElBosque.EditorTools
             Model("VentanalDeNara",new Vector3(-3.80f,1.1f,.35f),90);
             var table=Ground("MesaDeLasDosTazas",-1.42f,.70f);
             Blocker("Mesa de Nara",table,new Vector3(0,.38f,0),new Vector3(1.59f,.76f,.8f));
-            Ground("SillaDeNara",-1.42f,1.55f);
+            Ground("SillaDeNara",-1.42f,1.36f);
             Model("SillaDeNara",new Vector3(-1.42f,0,-.08f),180);
-            var cup = Model("TazaDelTaller",new Vector3(-2.00f,.812f,.69f));
+            var cup = Model("TazaDelTaller",new Vector3(-1.28f,.812f,1.015f));
             SetRef(tower,"cup",cup);
             Model("TazaDelTaller",new Vector3(-1.02f,.812f,.69f));
-            var chair=Point("Lugar de Nara en la mesa",new Vector3(-2.38f,0,.95f));SetRef(tower,"chair",chair);
-            var nara=Point("Nara",chair.localPosition);nara.localRotation=Quaternion.Euler(0,116,0);
+            var chair=Point("Lugar de Nara en la mesa",new Vector3(-1.45f,.497f,1.17f));SetRef(tower,"chair",chair);
+            var nara=Point("Nara",chair.localPosition);nara.localRotation=Quaternion.Euler(0,180,0);
             NpcModel(nara,"Nara"); AnimateNpc(nara,"Nara",Object.FindAnyObjectByType<DialogueRunner>());
             SetRef(tower,"nara",nara);
             var runner=Object.FindAnyObjectByType<DialogueRunner>();
@@ -179,21 +305,21 @@ namespace ElBosque.EditorTools
             SetRef(stage,"puestoDerecho",Point("Vista al pie de la mesa",new Vector3(-2.46f,1.25f,-1.38f)));
             SetRef(tower,"greeting",SimpleDialogue("Nara_ElSaludo",
                 Line("Nara","Alma, te he dicho que no vuelvas con las patas llenas de barro."),
-                Line("Protagonista","No soy Alma. Soy su hijo."),
+                Line("Tú","No soy Alma. Soy su hijo."),
                 Line("Nara","Esa campanilla… ¿qué más llevas ahí?")));
             SetRef(tower,"reunion",SimpleDialogue("Nara_LasDosTazas",
                 Line("Nara","Es su letra en el reverso de la foto. Mi hija todavía…"),
-                Line("Protagonista","Está viva. He venido a buscarte."),
+                Line("Tú","Está viva. He venido a buscarte."),
                 Line("Nara","Entonces encontró un lugar donde vivir.")));
             SetRef(tower,"supporting",SimpleDialogue("Nara_ElApoyo",
                 Line("Nara","Creí que podría arreglarlo antes de que Alma creciera. Después seguí diciéndome que solo faltaba un poco más."),
                 Line("Nara","Sujeta la abrazadera. Ahí. Ahora puedo acompañarte dentro del bosque.")));
             SetRef(tower,"galleryStory",SimpleDialogue("Nara_ElEscondite",
                 Line("Nara","Tu madre escondía una taza para retrasar la hora de dormir."),
-                Line("Protagonista","En casa también tarda mucho en juntarlas."),
+                Line("Tú","En casa también tarda mucho en juntarlas."),
                 Line("Nara","Así que todavía lo hace.")));
             SetRef(tower,"crossingStory",SimpleDialogue("Nara_ElSendero",
-                Line("Protagonista","He visto el otro cielo. Desde allí también se puede volver."),
+                Line("Tú","He visto el otro cielo. Desde allí también se puede volver."),
                 Line("Nara","El camino funciona. Lo que aún no hemos arreglado es lo que depende de mí.")));
             SetRef(tower,"galleryCorner",Point("Descanso en la galería",new Vector3(4.65f,0,.12f)));
             SetRef(tower,"setTable",NaraSetTableClip(nara));
@@ -236,7 +362,7 @@ namespace ElBosque.EditorTools
             for(int i=0;i<3;i++)
             {
                 float x=.73f+i*1.0f;
-                tabletModels[i]=Model(names[i],new Vector3(x,.82f,1.70f));
+                tabletModels[i]=Model(names[i],new Vector3(x,.82f,1.70f),180);
                 Use(TowerAction.Plaque,new Vector3(x,.96f,1.41f),"Tablilla en el banco "+i,i);
                 float targetX=-1.5f+i*.95f;
                 marks[i]=Point("Engaste del mapa "+i,new Vector3(targetX,1.02f,2.80f));
@@ -245,10 +371,10 @@ namespace ElBosque.EditorTools
                 Use(TowerAction.Slot,new Vector3(targetX,1.12f,2.58f),"Inscripción del mapa "+i,i);
             }
             SetRefs(tower,"tablets",tabletModels);SetRefs(tower,"footprints",marks);
-            var showPhoto=Model("MarcoDelRetrato",new Vector3(-1.43f,.96f,.68f));showPhoto.localScale=Vector3.one*.46f;
+            var showPhoto=Model("MarcoDelRetrato",new Vector3(-2f,.96f,.90f));showPhoto.localScale=Vector3.one*.46f;
             Part(PrimitiveType.Quad,"Fotografía de la carta",showPhoto,Vector3.back*.045f,new Vector3(.64f,.45f,1),picture.GetComponent<Renderer>().sharedMaterial);
             SetRef(tower,"photoOnTable",showPhoto.gameObject);
-            var mini=ext["Campana_De_La_Torre"].Colocar(room,"Campanilla del viaje",room.TransformPoint(new Vector3(-1.1f,.94f,.7f)),0);
+            var mini=ext["Campana_De_La_Torre"].Colocar(room,"Campanilla del viaje",room.TransformPoint(new Vector3(-1.08f,.812f,.42f)),0);
             mini.transform.localScale=Vector3.one*.105f;SetRef(tower,"bellOnTable",mini);
             Model("SoportePortatil",new Vector3(2.69f,.81f,1.91f));
             Use(TowerAction.Lantern,new Vector3(2.98f,.78f,1.54f),"El soporte de la campanera");
@@ -273,7 +399,7 @@ namespace ElBosque.EditorTools
             for(int i=0;i<3;i++)
             {
                 float x=8.8f+.68f*i;
-                sockets[i]=Model(names[i],new Vector3(x,.58f,-.72f),180).gameObject;
+                sockets[i]=Model(names[i],new Vector3(x,.58f,-.72f)).gameObject;
                 var socket=Model("MarcoDelRetrato",new Vector3(x,.80f,-.81f),180);socket.localScale=Vector3.one*.65f;
                 Use(TowerAction.Socket,new Vector3(x,.7f,-.59f),"Receptáculo exterior "+i,i);
             }
@@ -291,8 +417,10 @@ namespace ElBosque.EditorTools
                 var boundary=trigger.gameObject.AddComponent<TowerBoundary>();SetRef(boundary,"saves",saves);
                 Set(boundary,"exterior",p=>p.boolValue=i==1);
             }
+            Zone("Galería",new Vector3(8f,1.37f,0),new Vector3(2.05f,3.2f,8f),90);
             Zone("Mirador",new Vector3(15,1.37f,0),new Vector3(2.1f,3.2f,6.0f),90);
             for(int i=0;i<7;i++) LocalPiece(i%2==0?"Pino_De_Risco":"Pino_Joven",new Vector3(14+i%3*2.18f,-1.6f,(i%2==0?1:-1)*(3.1f+.32f*i)),.76f);
+            TowerMemories(tower);
         }
     }
 }

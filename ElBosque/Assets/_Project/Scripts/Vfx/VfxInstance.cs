@@ -92,7 +92,8 @@ namespace ElBosque.Vfx
         {
             if (!emitting) return;
             emitting = false;
-            for (int i = 0; i < systems.Length; i++) systems[i].Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            for (int i = 0; i < systems.Length; i++)
+                if (systems[i]) systems[i].Stop(false, ParticleSystemStopBehavior.StopEmitting);
             StopAt = float.PositiveInfinity;
             CheckAt = Mathf.Min(CheckAt, Time.time);
         }
@@ -100,7 +101,9 @@ namespace ElBosque.Vfx
         internal void ClearNow()
         {
             emitting = false;
-            for (int i = 0; i < systems.Length; i++) systems[i].Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            // Al salir de Play la reserva puede destruirse antes que quien guarda el asa (CortezaReaction.OnDisable).
+            for (int i = 0; i < systems.Length; i++)
+                if (systems[i]) systems[i].Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             StopAt = float.PositiveInfinity;
             CheckAt = 0f;
         }

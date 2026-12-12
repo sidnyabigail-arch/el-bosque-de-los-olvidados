@@ -21,22 +21,22 @@ MonoBehaviour:
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "Soy Pip. ¿A quién buscas con esa campanilla?"
+      text: "¡Qué bonita campanilla! Yo soy Pip. ¿Eres nuevo en el pueblo?"
       gesture: "Oreja"
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: "Tú"
-      text: "A mi abuela, Nara."
+      text: "Sí. Vine a buscar a mi abuela, Nara."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "No la conozco. Mi padre, Elio, y yo vivimos al este, en la casa de las flores."
+      text: "No la conozco. Papá y yo vivimos en la casa de las flores, al este."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "Brumo aloja a los viajeros al oeste de la plaza. ¡Ven, que hoy me toca sujetarte el farol!"
+      text: "Brumo aloja a los viajeros al otro lado de la plaza. ¡Ven, te enseño el camino!"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

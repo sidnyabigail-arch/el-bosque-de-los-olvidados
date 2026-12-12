@@ -11,6 +11,12 @@ namespace ElBosque.Interaction
         Ready,
     }
 
+    /// <summary>Una acción separada del cuerpo visible puede compartir su línea de visión.</summary>
+    public interface IInteractionBody
+    {
+        bool OwnsCollider(Collider hit);
+    }
+
     /// <summary>Contrato de un objeto con el que el gato puede interactuar (§10.4–10.5).</summary>
     public interface IInteractable
     {

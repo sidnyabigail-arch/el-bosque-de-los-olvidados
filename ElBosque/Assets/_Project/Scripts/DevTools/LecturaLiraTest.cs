@@ -64,6 +64,19 @@ namespace ElBosque.DevTools
                 yield return Press(GamepadButton.South);
         }
 
+        // TravelArrival puede recolocar al gato hasta que termina el cruce. Esperar también
+        // el desbloqueo evita que el viaje al patio quede deshecho al acabar el fundido.
+        bool FueraDelArchivo => (!director.Zone || director.Zone.ZoneId != "valdara.biblioteca.archivo")
+            && !Motor.IsLocked && director.IsCameraSafe && Reader.IsGameplay;
+
+        IEnumerator SalirDelArchivo(float suelo)
+        {
+            var salida = FindObjectsByType<LibraryPassage>().Single(x => x.PersistentId == "valdara.biblioteca.salida");
+            yield return Use(salida, suelo);
+            yield return WaitFor(() => FueraDelArchivo, TravelArrival.MaximumWait + 2f);
+            Expect(FueraDelArchivo, "La salida de la biblioteca devuelve el mando en el exterior");
+        }
+
         IEnumerator FilmPage()
         {
             string folder = Path.Combine(output, "paso-de-hoja");
@@ -161,17 +174,37 @@ namespace ElBosque.DevTools
             yield return OpenBook(diary);
             var filmPage = StartCoroutine(FilmPage());
             yield return Wait(.22f);
-            var keyboard = InputSystem.AddDevice<Keyboard>();
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.RightArrow));
-            yield return Frames(2);
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-            yield return Frames(1);
-            InputSystem.RemoveDevice(keyboard);
+            // Como en NotebookFieldTest, dirigir el teclado virtual a Game aunque el Editor
+            // esté en segundo plano. La copia de ajustes vive solo durante esta pulsación.
+            var original = InputSystem.settings;
+            var temporal = Instantiate(original);
+            temporal.hideFlags = HideFlags.HideAndDontSave;
+            temporal.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            temporal.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            Keyboard keyboard = null;
+            try
+            {
+                InputSystem.settings = temporal;
+                keyboard = InputSystem.AddDevice<Keyboard>();
+                InputSystem.EnableDevice(keyboard);
+                yield return Frames(2);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.RightArrow));
+                yield return Frames(2);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return Frames(2);
+            }
+            finally
+            {
+                if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
+                InputSystem.settings = original;
+                Destroy(temporal);
+            }
             yield return Wait(.12f);
             yield return Photo("02-hoja-en-movimiento");
-            yield return Wait(.85f);
-            Expect(director.Reading && director.Reading.Spread == 1,
-                   "La flecha derecha del teclado llega al diagrama del segundo pliego");
+            bool DiagramaLeido() => director.Reading && director.Reading.Spread == 1 &&
+                director.Reading.Settled && director.Reading.ReadyToRecord;
+            yield return WaitFor(DiagramaLeido, 3f);
+            Expect(DiagramaLeido(), "La flecha derecha del teclado llega al diagrama del segundo pliego");
             yield return Photo("03-diagrama");
             yield return filmPage;
             yield return CloseBook();
@@ -179,9 +212,16 @@ namespace ElBosque.DevTools
             Expect(diary.WasRead, "El diagrama leído consume la primera lectura");
             GameState.TryConsume("valdara.molino.simbolos");
             var anchor = FindAnyObjectByType<ElBosque.Resonance.MillAnchor>();
+            bool CortoTerminado(string id) =>
+                GameState.IsConsumed(id) && !Cutscene.AnyPlaying && !Cinematics.Playing && Reader.IsGameplay;
+            const string figura = "valdara.corto.figura_molino", refugio = "valdara.corto.ventana_refugio";
+            yield return WaitFor(() => CortoTerminado(figura), 20f);
+            Expect(CortoTerminado(figura), "La figura cruza el molino y el gato recupera el mando");
+            if (!CortoTerminado(figura)) yield break;
             anchor.Resonate(null);
-            yield return Wait(.6f);
-            yield return FinishTalk();
+            yield return WaitFor(() => CortoTerminado(refugio), 30f);
+            Expect(CortoTerminado(refugio), "La ventana del refugio termina antes de hablar con Mora");
+            if (!CortoTerminado(refugio)) yield break;
             Expect(anchor.IsRestored && GameState.HasFlag("molino_restaurado"),
                    "La restauración real activa la copia de la placa y las voces");
             var patio = FindObjectsByType<Talker>().Single(t => t.Conversation && t.Conversation.name == "Mora_Placa");
@@ -266,10 +306,8 @@ namespace ElBosque.DevTools
             float floor = lira.transform.position.y;
             yield return Use(Slot(2), floor);
             Expect(GameState.Reached(ArchiveDrawer.Card(2)) && !ArchiveDrawer.AllCards, "Se puede empezar por el estante III");
-            var exit = FindObjectsByType<LibraryPassage>().Single(x=>x.PersistentId=="valdara.biblioteca.salida");
-            yield return Use(exit,floor);
-            yield return WaitFor(()=>!director.Zone || director.Zone.ZoneId != "valdara.biblioteca.archivo",5);
-            yield return Wait(.6f);
+            yield return SalirDelArchivo(floor);
+            if (!FueraDelArchivo) yield break;
             entrance = FindObjectsByType<LibraryPassage>().Single(x=>x.PersistentId=="valdara.biblioteca.entrada");
             yield return Use(entrance,entrance.InteractionPoint.y-.56f);
             yield return WaitFor(()=>director.Zone && director.Zone.ZoneId=="valdara.biblioteca.archivo" && !Motor.IsLocked,5);
@@ -312,11 +350,13 @@ namespace ElBosque.DevTools
             yield return Use(box,floor);
             Expect(GameState.Reached(ArchiveDrawer.Sealed) && Notebook.Entries.Count(e=>e.Evidence.Id=="envio_refugio")==1,
                    "La caja guarda un único registro con procedencia");
-            exit = FindObjectsByType<LibraryPassage>().Single(x=>x.PersistentId=="valdara.biblioteca.salida");
-            yield return Use(exit,floor);
-            yield return Wait(.8f);
+            yield return SalirDelArchivo(floor);
+            if (!FueraDelArchivo) yield break;
             patio=FindObjectsByType<Talker>().Single(t=>t.Conversation && t.Conversation.name=="Mora_Placa");
             yield return Use(patio,patio.transform.position.y);
+            yield return WaitFor(() => dialogue.IsRunning, 3f);
+            Expect(dialogue.IsRunning, "Mora recibe al gato en el patio del molino");
+            if (!dialogue.IsRunning) yield break;
             yield return Wait(.65f);
             yield return Photo("08-recibo-de-mora");
             yield return FinishTalk();
@@ -333,7 +373,7 @@ namespace ElBosque.DevTools
                    && !FindAnyObjectByType<EndCardView>().IsOpen, "La prueba se recupera del catálogo y el resumen no se repite");
             Rebind();
             director = View.GetComponent<CameraDirector>(); dialogue = FindAnyObjectByType<DialogueRunner>();
-            Expect(!string.IsNullOrEmpty(ValdaraGuide.Current().Target) && !GameState.Reached("memoria_compartida"),
+            Expect(ValdaraGuide.Current().Target == PlazaTestigos.Table && !GameState.Reached(PlazaTestigos.Complete),
                    "La partida reanuda la invitación a la plaza con el recibo conservado");
         }
     }

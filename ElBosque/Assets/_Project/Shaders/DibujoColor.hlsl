@@ -1,4 +1,9 @@
 float _ElBosqueNieveEnFlores;
+#ifdef CUMBRES_NIEVE_ALTURA
+            TEXTURE2D(_ElBosqueAlturasNevadas);
+            SAMPLER(sampler_ElBosqueAlturasNevadas);
+            float4 _ElBosqueRectNieve;
+#endif
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             #include "Luz/LuzComun.hlsl"
@@ -94,6 +99,69 @@ float _ElBosqueNieveEnFlores;
                 f = f * f * (3.0 - 2.0 * f);
                 return lerp(lerp(Hash21(i), Hash21(i + float2(1, 0)), f.x), lerp(Hash21(i + float2(0, 1)), Hash21(i + float2(1, 1)), f.x), f.y);
             }
+
+            #ifdef CUMBRES_NIEVE_ALTURA
+            // Distancia vertical a la superficie que intercepta la precipitación. Las ramas bajo
+            // otras copas guardan verde; en las tejas, el borde de un faldón deja ver la arcilla.
+            half3 NieveEnAltura(Varyings v, float3 n, half3 fondo, half iluminada, half3 luzEscena)
+            {
+                float2 uv = (v.restWS.xz - _ElBosqueRectNieve.xy) * _ElBosqueRectNieve.zw;
+                UNITY_BRANCH if (_ElBosqueNieveEnFlores <= .002 || _ElBosqueRectNieve.z <= 0) return fondo;
+                bool enCarta = all(uv >= 0) && all(uv <= 1);
+                // Los siete pinos del mirador exterior comparten los pigmentos de acícula,
+                // pero se dibujan fuera del mapa cenital de la expedición.
+                UNITY_BRANCH if (!enCarta && _PerfilDeNieve < 1.5h) return fondo;
+                float3 cara = normalize(cross(ddy(v.restWS), ddx(v.restWS)));
+                if (dot(cara, GetWorldSpaceNormalizeViewDir(v.positionWS)) < 0) cara = -cara;
+                // Los haces de acículas se dibujan por ambos lados. El envés y los cortes verticales
+                // no retienen nieve aunque su normal de vértice se haya suavizado hacia arriba.
+                half copa = step(1.5h, _PerfilDeNieve);
+                float pendiente = lerp(cara.y, max(0, n.y), .20) * smoothstep(.02, .24, cara.y);
+                float abrigo = 1;
+                UNITY_BRANCH if (enCarta)
+                {
+                    float techo = SAMPLE_TEXTURE2D_LOD(_ElBosqueAlturasNevadas, sampler_ElBosqueAlturasNevadas, uv, 0).r * 128 - 60;
+                    abrigo = 1 - smoothstep(lerp(.22,.38,copa),lerp(.58,1.36,copa),techo-v.restWS.y);
+                }
+                float2 veta = float2(dot(v.restWS.xz,float2(.80,.60)),dot(v.restWS.xz,float2(-.60,.80)));
+                float campo = ValueNoise(veta * lerp(float2(1.55,3.0),float2(2.1,1.2),copa));
+                float grano = ValueNoise(veta * 7.5 + v.restWS.y * .57);
+                float carga = _ElBosqueNieveEnFlores * abrigo;
+                float perfil = carga * (.49 + .54*pendiente) + .22*(campo-.5) + .08*(grano-.5);
+                perfil -= lerp(.48,.55,copa) + .34*(1-pendiente);
+                half huella = smoothstep(-.07,.065,perfil) * smoothstep(.08,.42,pendiente) * abrigo * smoothstep(.01,.14,carga);
+                UNITY_BRANCH if (copa < .5h)
+                {
+                    // A barlovento, una caída respecto al plano del faldón delata
+                    // un alero o una cumbrera expuesta. La distancia varía en metros.
+                    float irregular = .68 * campo + .32 * grano;
+                    float2 paso = -float2(.80,.60) * lerp(.24,.56,irregular);
+                    float2 uvBorde = uv + paso * _ElBosqueRectNieve.zw;
+                    float vecino = SAMPLE_TEXTURE2D_LOD(_ElBosqueAlturasNevadas,
+                        sampler_ElBosqueAlturasNevadas,saturate(uvBorde),0).r * 128 - 60;
+                    float plano = v.restWS.y - dot(cara.xz,paso) / max(.24,cara.y);
+                    float borde = smoothstep(.20,.65,plano-vecino) * smoothstep(.26,.69,irregular);
+                    huella *= 1 - .94 * borde;
+
+                    // La luz de escena conserva las fases y los faroles. El límite
+                    // recorta solo el exceso de intensidad y mantiene su color.
+                    half espesor = saturate(.40*smoothstep(.025,.17,perfil) + .60*irregular - .40*borde);
+                    half3 sombraTeja = lerp(half3(.24,.39,.57),half3(.46,.59,.73),espesor);
+                    half3 luzTeja = lerp(half3(.58,.70,.81),half3(.76,.82,.87),espesor);
+                    half pico = max(luzEscena.r,max(luzEscena.g,luzEscena.b));
+                    half3 capaTeja = lerp(sombraTeja,luzTeja,iluminada) *
+                        (luzEscena * min(1.0h,1.12h / max(.001h,pico)));
+                    return lerp(fondo,capaTeja,huella * .98h);
+                }
+                // El borde inferior de la almohadilla recibe cielo reflejado. La cresta recibe
+                // la luz principal; al fundirse la nieve reaparecen las juntas y grupos de agujas.
+                half cresta = smoothstep(.025,.17,perfil);
+                half3 sombra = lerp(half3(.24,.32,.47),half3(.48,.59,.72),cresta);
+                half3 sol = lerp(half3(.65,.72,.81),half3(.92,.93,.90),cresta);
+                half3 capa = lerp(sombra,sol,iluminada) * luzEscena * (.95+.05*grano);
+                return lerp(fondo,capa,huella * lerp(.98,.93,copa));
+            }
+            #endif
 
             // Textura pintada, filtrada y con mipmaps. El mip sale de la posición (continua), no de la UV, que
             // salta al cambiar de eje y entre desplazamientos: así no aparecen líneas en esos cortes.
@@ -216,6 +284,9 @@ float _ElBosqueNieveEnFlores;
                     half brillo = pow(saturate(dot(normal, h)), 12.0h) * shadow;
                     color = color * (1.0h - 0.09h * humedad) + mainLight.color * (0.09h * brillo * humedad);
                 }
+                #ifdef CUMBRES_NIEVE_ALTURA
+                color = NieveEnAltura(input,normal,color,lit,light);
+                #endif
                 color = MixFog(color, input.fog);
                 #ifdef ELBOSQUE_FANTASMA
                 float2 uvPantalla = GetNormalizedScreenSpaceUV(input.positionCS);

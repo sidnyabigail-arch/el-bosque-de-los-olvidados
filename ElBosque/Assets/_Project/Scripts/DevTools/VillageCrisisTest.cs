@@ -212,26 +212,9 @@ namespace ElBosque.DevTools
                         yield return Route("A la carpintería por el borde sur del pozo", P(4.2f, -4.2f), P(.55f, -5.3f),
                                            P(-4.6f, -5.0f), P(-9.8f, -2.5f), P(-13.4f, 2.4f), P(-15.4f, 4.0f));
                     else if (i == 2)
-                    {
-                        yield return Route("De la carpintería a la biblioteca", P(-15.4f, 3.1f), P(-13.2f, 2.4f), P(-9, 1.1f),
-                                           P(-7, 4.8f), P(-6.3f, 6.6f), P(-9.6f, 12), P(-12.6f, 17.5f), P(-14.6f, 23),
-                                           P(-18.2f, 25.1f), P(-22.6f, 26.4f), P(-26.4f, 27.2f), P(-30f, 29), P(-33.2f, 30.7f),
-                                           P(-37f, 31.4f), P(-41.5f, 33.2f));
-                        var entry = Spot("valdara.biblioteca.entrada");
-                        foreach (float approach in new[] { -5.45f, -2.75f, -1f })
-                            yield return Travel(entry.transform.TransformPoint(new Vector3(0, 0, approach)), .59f);
-                        yield return Use(entry);
-                        yield return Wait(1.3f);
-                    }
+                        yield return CaminoDeBrumoALira();
                     else
-                    {
-                        yield return Use(Spot("valdara.biblioteca.salida"));
-                        yield return Wait(1.3f);
-                        yield return Route("Del archivo al taller de Timo", P(-41.5f, 33.2f), P(-37f, 31.4f), P(-33.2f, 30.7f),
-                                           P(-30f, 29), P(-26.4f, 27.2f), P(-22.6f, 26.4f), P(-18.2f, 25.1f), P(-14.6f, 23),
-                                           P(-12.6f, 17.5f), P(-9.6f, 12), P(-6.3f, 6.6f), P(-3.8f, 8.2f), P(2.8f, 8.2f),
-                                           P(6.3f, 6.6f), P(10f, 11f), P(13.4f, 16.8f), P(16.8f, 22f));
-                    }
+                        yield return CaminoDeLiraATimo();
                     if (blocked)
                         yield break;
                 }
@@ -422,9 +405,17 @@ namespace ElBosque.DevTools
             yield return Wait(1.05f);
             yield return Press(GamepadButton.East);
             yield return WaitFor(() => !Inspecting && Has(VillageCrisis.EchoExamined), 6);
-            yield return Action(Act.DismissRefugees);
+            yield return Action(Act.DismissRefugees, read: false);
             yield return WaitFor(() => Has(VillageCrisis.HouseEmpty), 6);
             if (!Check(Has(VillageCrisis.HouseEmpty), "Se vacía la sala antes de abrir el sótano"))
+                yield break;
+            if (!Check(talk.IsRunning && talk.Speaker == "Eco de Brumo" &&
+                       talk.CurrentLine?.text.StartsWith("Déjame quedarme") == true,
+                       "Tras salir los refugiados, el eco pide permanecer"))
+                yield break;
+            yield return Lines();
+            yield return WaitFor(() => Has(VillageCrisis.BrumoStay), 3);
+            if (!Check(Has(VillageCrisis.BrumoStay), "El cuaderno registra la petición del eco"))
                 yield break;
             yield return Action(Act.EnterCellar);
             yield return Wait(1.3f);

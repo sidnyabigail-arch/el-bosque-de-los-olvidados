@@ -176,7 +176,8 @@ namespace ElBosque.Interaction
             if (!Physics.Linecast(eye, candidate.InteractionPoint, out RaycastHit hit, sightBlockers, QueryTriggerInteraction.Ignore))
                 return false;
             // Chocar con el propio objeto no lo oculta; una pared intermedia sí.
-            return hit.collider.GetComponentInParent<IInteractable>() != candidate;
+            if (hit.collider.GetComponentInParent<IInteractable>() == candidate) return false;
+            return !(candidate is IInteractionBody body && body.OwnsCollider(hit.collider));
         }
     }
 }

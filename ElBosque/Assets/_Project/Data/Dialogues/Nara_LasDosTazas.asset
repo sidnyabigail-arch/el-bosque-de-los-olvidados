@@ -22,7 +22,7 @@ MonoBehaviour:
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
-    - speaker: Protagonista
+    - speaker: "T\xFA"
       text: "Est\xE1 viva. He venido a buscarte."
       gesture: 
       aimGesture: 0

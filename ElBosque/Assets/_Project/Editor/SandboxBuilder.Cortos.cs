@@ -320,10 +320,10 @@ namespace ElBosque.EditorTools
         static DialogueAsset PipThanksDialogue() => Dialogue("Pip_Carrete", Node("inicio", setFlag: "pip_conocido", lines: new[]
         {
             Line("", "¡Gracias! Si se moja, papá dice que se convierte en una sopa carísima."),
-            Line("", "Soy Pip. ¿A quién buscas con esa campanilla?", "Oreja"),
-            Line("Tú", "A mi abuela, Nara."),
-            Line("", "No la conozco. Mi padre, Elio, y yo vivimos al este, en la casa de las flores."),
-            Line("", "Brumo aloja a los viajeros al oeste de la plaza. ¡Ven, que hoy me toca sujetarte el farol!"),
+            Line("", "¡Qué bonita campanilla! Yo soy Pip. ¿Eres nuevo en el pueblo?", "Oreja"),
+            Line("Tú", "Sí. Vine a buscar a mi abuela, Nara."),
+            Line("", "No la conozco. Papá y yo vivimos en la casa de las flores, al este."),
+            Line("", "Brumo aloja a los viajeros al otro lado de la plaza. ¡Ven, te enseño el camino!"),
         }));
 
         /// <summary>
@@ -357,7 +357,7 @@ namespace ElBosque.EditorTools
             Transform after = ChatChild(pip, "Charla (con carrete)");
             AddTalker(after, "Pip", Dialogue("Pip_Camino", Node("inicio", setFlag: "pip_conocido", lines: new[]
             {
-                Line("", "La cabaña de Brumo es la del oeste, pasada la plaza. Yo sujeto el farol y tú lo cuelgas."),
+                Line("", "¡Por aquí! Pasamos el puesto de rayas y ya casi estamos."),
             })), runner);
             // En la cabaña calla: a su lado está el gancho del farol, y «Colgar farol» no tiene que competir con él.
             Gate(plaza, after.gameObject, shownFrom: Id("carrete_devuelto"), hiddenFrom: "pip_en_cabana");

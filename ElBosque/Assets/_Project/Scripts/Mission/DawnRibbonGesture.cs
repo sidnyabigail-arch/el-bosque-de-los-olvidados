@@ -1,4 +1,5 @@
 using UnityEngine;
+using ElBosque.Dialogue;
 
 namespace ElBosque.Mission
 {
@@ -10,10 +11,26 @@ namespace ElBosque.Mission
         [SerializeField] Transform actor, upperArm, forearm, hand, knot, head;
         Quaternion upperRest, foreRest, headRest;
         bool posed;
+        DialogueRunner runner;
+        GameObject ribbon;
+        float offer;
+        bool presenting;
+
+        void Awake()
+        {
+            runner = FindAnyObjectByType<DialogueRunner>();
+            if (knot && knot.childCount > 0) ribbon = knot.GetChild(0).gameObject;
+        }
 
         // Devolver la pose antes de que el Animator evalúe el fotograma siguiente.
         void Update() => Restore();
-        void OnDisable() => Restore();
+        void OnDisable()
+        {
+            Restore();
+            if (presenting && ribbon) ribbon.SetActive(false);
+            presenting = false;
+            offer = 0f;
+        }
         void Restore()
         {
             if (!posed) return;
@@ -25,10 +42,27 @@ namespace ElBosque.Mission
 
         void LateUpdate()
         {
-            if (!film.ShowingSteps || !upperArm || !forearm || !hand) return;
-            float t = film.CurrentTime;
-            float weight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.82f, 1.47f, t))
-                * (1-Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.96f, 3.48f, t)));
+            if (!film || !upperArm || !forearm || !hand || !knot || !actor) return;
+            float weight;
+            if (film.ShowingSteps)
+            {
+                // El corto controla su propia pieza, también al saltarlo.
+                float t = film.CurrentTime;
+                weight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.82f, 1.47f, t))
+                    * (1-Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.96f, 3.48f, t)));
+            }
+            else
+            {
+                bool show = runner && runner.IsRunning && !runner.ShowingChoices
+                    && runner.CurrentLine?.gesture == "MostrarCinta";
+                if (!show && !presenting) return;
+                if (runner && runner.IsRunning)
+                    offer = Mathf.MoveTowards(offer, show ? 1f : 0f, Time.deltaTime * 3.8f);
+                else offer = 0f;
+                presenting = offer > 0f;
+                if (ribbon && ribbon.activeSelf != presenting) ribbon.SetActive(presenting);
+                weight = Mathf.SmoothStep(0f, 1f, offer);
+            }
             if (weight <= 0) return;
             upperRest=upperArm.localRotation;
             foreRest=forearm.localRotation;
@@ -38,7 +72,7 @@ namespace ElBosque.Mission
                 head.rotation=Quaternion.AngleAxis(21f*weight,actor.right)*head.rotation;
             }
             posed=true;
-            Vector3 target = actor.position + actor.right * .105f + Vector3.up * .49f + actor.forward * .22f;
+            Vector3 target = actor.position + actor.right * .105f + Vector3.up * .49f + actor.forward * (presenting ? .34f : .22f);
             Vector3 axis = (target - upperArm.position).normalized;
             float arm = Vector3.Distance(upperArm.position, forearm.position);
             float fore = Vector3.Distance(forearm.position, hand.position);

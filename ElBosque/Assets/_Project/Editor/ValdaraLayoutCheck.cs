@@ -18,8 +18,10 @@ namespace ElBosque.EditorTools
     public static class ValdaraLayoutCheck
     {
         const float Cell = 0.4f, Radius = 0.18f, Height = 0.85f, MaxRise = 0.3f;
-        const float MinX = -50f, MaxX = 46f, MinZ = -98f, MaxZ = 62f;
-        static readonly int Nx = Mathf.CeilToInt((MaxX - MinX) / Cell), Nz = Mathf.CeilToInt((MaxZ - MinZ) / Cell);
+        const float MinX = -50f, MaxX = 46f, MaxZ = 62f;
+        static readonly int Nx = Mathf.CeilToInt((MaxX - MinX) / Cell);
+        static int Nz;
+        static float MinZ => MaxZ - Nz * Cell;
 
         static float[] floor;
         static bool[] walkable;
@@ -49,7 +51,10 @@ namespace ElBosque.EditorTools
             try
             {
                 Vector3 spawn = Object.FindAnyObjectByType<Player.CatMotor>().transform.position;
-                var targets = Targets();
+                // Incluye el arco del sendero (z = −144) y deja margen si vuelve a alargarse la llegada.
+                Nz = Mathf.CeilToInt((MaxZ - Mathf.Min(-150f, spawn.z - 6f)) / Cell);
+                report.AppendLine($"Salida del gato {spawn:F1}, rejilla desde z = {MinZ:F1}.");
+                var targets = Targets(world.transform);
 
                 gap.enabled = true;
                 roots.SetActive(false);
@@ -87,13 +92,15 @@ namespace ElBosque.EditorTools
             return report.ToString();
         }
 
-        static Dictionary<string, Vector3> Targets()
+        static Dictionary<string, Vector3> Targets(Transform world)
         {
+            var entrance = world.Find("Entrada");
+            Vector3 Point(string path) => entrance.Find(path).GetComponent<Interactable>().InteractionPoint;
             var t = new Dictionary<string, Vector3>
             {
-                ["Mora (entrada)"] = new Vector3(-9.4f, 0f, -46.4f),
-                ["Tabla 1"] = new Vector3(-13.5f, 0f, -36.2f),
-                ["Tabla 2"] = new Vector3(5.2f, 0f, -37.2f),
+                ["Mora (entrada)"] = Point("Mora (entrada)/Mora"),
+                ["Tabla 1"] = Point("Tabla 1"),
+                ["Tabla 2"] = Point("Tabla 2"),
                 ["Puente A (orilla sur)"] = new Vector3(-5f, 0f, -33.4f),
                 ["Arco (dentro)"] = new Vector3(-5f, 0f, -25f),
                 ["Corteza"] = new Vector3(-3.2f, 0f, -16.4f),
@@ -164,7 +171,8 @@ namespace ElBosque.EditorTools
         {
             var distance = Enumerable.Repeat(int.MaxValue, Nx * Nz).ToArray();
             int start = Nearest(from, 1.5f);
-            if (start < 0) return distance;
+            if (start < 0)
+                throw new System.InvalidOperationException($"No hay suelo libre a 1,5 m del origen {from:F2}. Revisa la rejilla antes de medir rutas.");
             var buckets = new List<List<int>> { new List<int> { start } };
             distance[start] = 0;
             for (int d = 0; d < buckets.Count; d++)

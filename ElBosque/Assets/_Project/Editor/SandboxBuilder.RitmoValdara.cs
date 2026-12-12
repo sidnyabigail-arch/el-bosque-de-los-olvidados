@@ -12,10 +12,19 @@ namespace ElBosque.EditorTools
     {
         static DialogueLine MoraSenalaLaPrimeraTabla()
         {
-            var linea = Line("", AvisoDeLasTablas, "Senalar", PrimeraTablaDelCamino + Vector3.up * .08f);
+            var linea = Line("", "Le faltan dos tablas. Una quedó junto a esa piedra blanca.", "Senalar", PrimeraTablaDelCamino + Vector3.up * .08f);
             // Desde el lado del camino. El tablón y la piedra comparten el centro por encima de los subtítulos.
             linea.detailCameraOffset = new Vector3(1.3f, 1.22f, 1.15f);
             linea.hideDetailAfter = "valdara.tabla_1";
+            return linea;
+        }
+
+        static DialogueLine MoraSenalaElClaro()
+        {
+            // Desde el acceso: encuadra el ramal y la madera sin introducir al jugador en la arena.
+            var linea = Line("", "La otra cayó en el claro del mojón, por aquel ramal.", "Senalar", SenderoPlank + Vector3.up * .15f);
+            linea.detailCameraOffset = new Vector3(-1.4f, 1.8f, -2.8f);
+            linea.hideDetailAfter = "valdara.tabla_2";
             return linea;
         }
 

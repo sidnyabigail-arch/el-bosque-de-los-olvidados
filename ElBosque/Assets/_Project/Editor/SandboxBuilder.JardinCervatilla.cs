@@ -28,7 +28,7 @@ namespace ElBosque.EditorTools
                 Line("Tú","Dejé un guijarro en la concha. La figura siguió esperando y el cilindro repitió su gesto. Su familia la había perdido antes."),
                 Line("Tú","Seguí las raíces de la estela que lleva el sello del cilindro. Entran en el invernadero."),
                 Line("Lira","Entonces ya sabes adónde lleva el conducto de las tres gotas. Anota dónde termina, junto al testimonio de su familia.") }));
-            dialogue.Nodes.Add(Node(again, lines:new[]{Line("Lira","El mapa de la flor dorada te devuelve al Jardín. Llévate lo que averiguaste sobre la niña y las tres gotas.")}));
+            dialogue.Nodes.Add(Node(again, lines:new[]{Line("Lira","Vuelve al Jardín por el arco de raíces bajo este árbol. Llévate lo que averiguaste sobre la niña y las tres gotas.")}));
             EditorUtility.SetDirty(dialogue);
             var entries = new List<(string flag,string node,bool quiet)> {
                 (GardenFawnInvestigation.ToldLira,again,true), (GardenFawnInvestigation.Conduit,found,false), (GardenFawnInvestigation.Classified,first,false) };

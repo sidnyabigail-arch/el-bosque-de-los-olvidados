@@ -36,6 +36,7 @@ namespace ElBosque.Weather
         static ClimaRegional dueña;
         Camera camara;
         CameraRigISO iso;
+        CameraZone vestibulo, galeria;
         AudioSource sonido;
         MeshRenderer trazos;
         Material material;
@@ -97,6 +98,14 @@ namespace ElBosque.Weather
             }
             if (camara == null || iso == null) { enabled = false; return; }
 
+            if (nieve)
+                foreach (var zona in CameraZone.All)
+                {
+                    if (zona.gameObject.scene != escena) continue;
+                    if (zona.ZoneId == "cumbres.Vestíbulo") vestibulo = zona;
+                    else if (zona.ZoneId == "cumbres.Galería") galeria = zona;
+                }
+
             var campo = new GameObject(nieve ? "Copos al viento" : "Lluvia, gotas y salpicaduras");
             campo.transform.SetParent(transform, false);
             semillas = CrearSemillas();
@@ -147,7 +156,15 @@ namespace ElBosque.Weather
             float intensidad = nieve ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(6f, 16f, edad));
             humedad = nieve ? 0f : .82f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, edad));
             Shader.SetGlobalFloat(Mojado, humedad);
-            trazos.enabled = intensidad > 0f;
+            // La estancia sigue teniendo techo durante una inspección o una cinemática;
+            // el modo de la cámara puede cambiar sin que se haya movido el gato.
+            bool bajoTecho = false;
+            if (nieve && iso.Target)
+            {
+                Vector3 pies = iso.Target.position;
+                bajoTecho = (vestibulo && vestibulo.Contains(pies,false)) || (galeria && galeria.Contains(pies,false));
+            }
+            trazos.enabled = intensidad > 0f && !bajoTecho;
             if (sonido)
             {
                 sonido.volume = .34f * intensidad * GameAudio.AmbienceVolume;

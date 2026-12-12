@@ -121,7 +121,7 @@ namespace ElBosque.DevTools
                 yield return WalkTo(point, .30f);
         }
 
-        void CheckResidentsAtHome()
+        void CheckResidentsAtNight(bool brumoOnPorch)
         {
             var markers = FindAnyObjectByType<VillageTalkMarkers>();
             var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
@@ -133,6 +133,13 @@ namespace ElBosque.DevTools
                 bool available = speakers.Any(t => t.isActiveAndEnabled || InteractableRegistry.All.Contains(t));
                 bool icon = people.Where((p, i) => speakers.Contains(p) && badges[i].resolvedStyle.display != DisplayStyle.None).Any();
                 var visual = resident.transform.Find("Visual");
+                if (brumoOnPorch && speakers.Any(t => t.Conversation && t.Conversation.name == "Brumo"))
+                {
+                    Expect(visual && visual.gameObject.activeInHierarchy &&
+                        speakers.Any(t => t.isActiveAndEnabled && InteractableRegistry.All.Contains(t)),
+                        "Antes de dormir, Brumo sigue visible y disponible para conversar en el porche");
+                    continue;
+                }
                 Expect(visual && !visual.gameObject.activeInHierarchy && !available && !icon,
                     $"{resident.name} en casa con su modelo oculto, sin interlocutor en el registro y sin icono (visible={visual && visual.gameObject.activeInHierarchy}, diálogo={available}, marca={icon}).");
             }
@@ -277,7 +284,7 @@ namespace ElBosque.DevTools
             Expect(!mora.isActiveAndEnabled, "Mora ya ha entrado en casa al anochecer.");
             var station = FindAnyObjectByType<SoporteDeLaPlaza>();
             var site = FindTarget<AnchorSite>("ancla_deposito");
-            CheckResidentsAtHome();
+            CheckResidentsAtNight(true);
             yield return WalkTo(door.transform.position + Vector3.forward * .65f);
             yield return WalkTo(door.transform.position + Vector3.back * .9f);
             yield return RoadToWell(false);
@@ -298,6 +305,8 @@ namespace ElBosque.DevTools
             yield return Film("S05-despertar");
             yield return Wait(1.2f);
             yield return Capture("S05-control");
+            yield return WaitFor(() => !brumo.isActiveAndEnabled, 10f);
+            CheckResidentsAtNight(false);
             ExpectGoal("Habla con Pip en la puerta de la cabaña. Ha oído golpes y necesita ayuda.");
             Expect(cameraDirector.Target == CameraDirector.Mode.Ter && Reader.IsGameplay && !Motor.IsLocked, "Control seguro en TER");
             var pip = GameObject.Find("Mundo/Sector de Pip/Pip").GetComponent<Talker>();
@@ -374,23 +383,37 @@ namespace ElBosque.DevTools
             Expect(Cinematics.Playing && distanceWalked>10f,"Retirada a pie por el camino este, "+distanceWalked.ToString("F1")+" m");
             yield return Film("S07-amanecer");
             yield return Frames(4);
-            ExpectGoal("Encuentra una prueba de dónde está la casa\nVuelve al solar de Pip, al este de la plaza.");
+            ExpectGoal("Encuentra una prueba de dónde está la casa.");
             Expect(FindAnyObjectByType<HudView>().Root.Q<Label>("toast").text.Contains(AnchorNetwork.Chosen.Benefit),
                 "La confirmación del guardado indica la consecuencia de la elección");
             var toast=FindAnyObjectByType<HudView>().Root.Q<Label>("toast");
             Expect(!notice.worldBound.Overlaps(toast.worldBound), "El guardado y el objetivo ocupan zonas distintas del HUD");
+            yield return WaitFor(() => brumo.isActiveAndEnabled && InteractableRegistry.All.Contains(brumo), 10f);
+            Expect(brumo.isActiveAndEnabled && brumo.transform.Find("Visual").gameObject.activeInHierarchy &&
+                InteractableRegistry.All.Contains(brumo), "Brumo vuelve a ser visible y accesible durante el mismo amanecer");
             yield return Capture("S07-consecuencia");
             yield return Read(FindTarget<InspectionPoint>("marca_explanada"));
             yield return Capture("S07-explanada");
+            yield return Read(FindTarget<InspectionPoint>("mapa_de_la_plaza"));
             yield return Near(mora);
             mora.Interact(Interactor);
             yield return Topic("explanada");
             yield return Wait(0.4f);
+            Expect(dialogue.Speaker == "Mora" && dialogue.CurrentLine?.text.StartsWith("No recuerdo") == true,
+                "Mora contesta antes de consultar su mapa");
             yield return Capture("S07-ayer");
             yield return Press(GamepadButton.South);
             yield return Wait(0.4f);
             yield return Capture("S07-marca");
+            for (int i = 0; i < 6 && dialogue.IsRunning && dialogue.CurrentLine?.gesture != "MostrarCinta"; i++)
+                yield return Press(GamepadButton.South);
+            yield return Wait(.45f);
+            Expect(dialogue.Speaker == "Tú" && GameObject.Find("Nudo y cabos de la cinta"),
+                "El gato le muestra la cinta a Mora");
+            yield return Capture("S07-cinta-mora");
             yield return CloseTalk();
+            yield return WaitFor(() => !Cutscene.AnyPlaying && !Cinematics.Playing, 16f);
+            Expect(!GameObject.Find("Nudo y cabos de la cinta"), "El gato vuelve a guardar la cinta");
             yield return Near(brumo);
             brumo.Interact(Interactor);
             yield return Topic("pip");

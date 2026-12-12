@@ -82,12 +82,14 @@ namespace ElBosque.Mission
                 return;
             }
             elapsed += Time.deltaTime;
-            bool windup = elapsed >= interval - .9f && elapsed < interval;
+            float warningSeconds = TimoMachineQuest.Rewarded ? 1.65f : .9f;
+            float warningProgress = Mathf.Clamp01((elapsed - interval + warningSeconds) / warningSeconds);
+            bool windup = elapsed >= interval - warningSeconds && elapsed < interval;
             bool blink = windup && !Open;
             warning.gameObject.SetActive(blink);
-            warning.localScale = Vector3.one * Mathf.Lerp(.45f, 1f, Mathf.Clamp01((elapsed - interval + .9f) / .9f));
+            warning.localScale = Vector3.one * Mathf.Lerp(.45f, 1f, warningProgress);
             shell.localRotation =
-                Quaternion.Euler(blink ? -18f * Mathf.SmoothStep(0, 1, (elapsed - interval + .9f) / .9f) : 0, 0, 0);
+                Quaternion.Euler(blink ? -18f * Mathf.SmoothStep(0, 1, warningProgress) : 0, 0, 0);
             seam.gameObject.SetActive(Open);
             if (elapsed >= .6f && !audible && !Open)
             {

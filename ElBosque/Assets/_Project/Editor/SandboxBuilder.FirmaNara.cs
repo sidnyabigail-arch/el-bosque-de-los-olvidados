@@ -88,30 +88,45 @@ namespace ElBosque.EditorTools
             PrepareDialogoFirma(lira,dossier.position);
         }
 
+        // C04.05: Lira deja abiertas dos preguntas. Cada respuesta nombra primero el principio y después el camino.
+        static readonly string[] PistaDelJardin = {
+            "Cambio: que un lugar pueda transformarse. Allí el atardecer se repite sin terminar. Cruza el arco de raíces bajo este árbol para llegar al Jardín." };
+        static readonly string[] PistaDelPantano = {
+            "Memoria: que nadie desaparezca porque incomode. Allí hay una voz guardada; habrá que saber de quién es. Timo conoce el camino: su taller está al nordeste del pozo." };
+
+        /// <summary>
+        /// Pone las dos preguntas en nara_rutas y nara_mapa sin tocar sus líneas, y escribe las dos respuestas. Idempotente:
+        /// lo llaman FirmaNara y la expedición del Pantano, en cualquier orden.
+        /// </summary>
+        static void PreguntasDeNara(DialogueAsset dialogue)
+        {
+            foreach (var id in new[] { "nara_rutas", "nara_mapa" })
+            {
+                var node = dialogue.Find(id);
+                if (node == null) continue;
+                node.choices = new List<DialogueChoice> {
+                    Choice("¿Qué retiene la luz en el Jardín?", "nara_pista_jardin"),
+                    Choice("¿De quién es la voz en el Pantano?", "nara_pista_pantano") };
+            }
+            dialogue.Nodes.RemoveAll(n => n.id == "nara_pista_jardin" || n.id == "nara_pista_pantano");
+            dialogue.Nodes.Add(Node("nara_pista_jardin", setFlag: "jardin_mapa_elegido",
+                                    lines: PistaDelJardin.Select(t => Line("Lira", t)).ToArray()));
+            dialogue.Nodes.Add(Node("nara_pista_pantano", setFlag: "pantano_mapa_elegido",
+                                    lines: PistaDelPantano.Select(t => Line("Lira", t)).ToArray()));
+            EditorUtility.SetDirty(dialogue);
+        }
+
         static void PrepareDialogoFirma(Talker lira,Vector3 papers)
         {
-            var pointToTable=Line("Lira","Pon la carta que trajiste de casa junto a esta nota del armario. Te las dejo en la carpeta de la mesa de cotejo, junto al ramo.");
-            pointToTable.gesture="Senalar"; pointToTable.aimGesture=true; pointToTable.gestureTarget=papers;
             var dialogue=lira.Conversation;
             dialogue.Nodes.RemoveAll(node=>node.id.StartsWith("nara_",StringComparison.Ordinal));
+            dialogue.Nodes.AddRange(DialogoDeLaFirma(papers));
             dialogue.Nodes.AddRange(new[]{
-                Node("nara_presenta",setFlag:"nara_nota_ofrecida",lines:new[]{
-                    Line("Lira","Encontré esta nota entre los turnos de la fuente. Llevaba años guardada en el armario aislado."),
-                    pointToTable,
-                    Line("Tú","Mi abuela casi nunca cerraba la o. ¿Y esa señal debajo de la despedida?"),
-                    Line("Lira","Míralas juntas. En el primer pliego está la letra. En el segundo, las marcas que dejaba quien firmaba.") }),
-                Node("nara_mesa",lines:new[]{Line("Lira","La carpeta está en la mesa de cotejo, junto al ramo. Compara cómo acaba «camino» y luego mira el badajo al pie de cada hoja.")}),
-                Node("nara_rutas",setFlag:"nara_rutas_leidas",lines:new[]{
-                    Line("Tú","La misma o abierta. Y esas dos muescas bajo el badajo… La nota es de Nara."),
-                    Line("Lira","Tu abuela no dejó una respuesta. Dejó una forma de comprobarla."),
-                    Line("Tú","Un testimonio de Cambio en el Jardín y otro de Memoria en el Pantano. Quiero ver esa fuente."),
-                    Line("Lira","En el librero bajo, junto a la puerta, hay un mapa con una flor dorada. Desde ahí parte el camino al Jardín.") }),
-                Node("nara_mapa",lines:new[]{Line("Lira","El mapa con la flor dorada está en el librero bajo de la puerta. Tu cuaderno conserva las dos pistas.")}),
                 Node("nara_soportes", next:"nara_soportes_anotados", setFlag:"jardin_fuente_compartida", lines:new[]{
                     Line("Tú","La tiza sigue en la fuente. En la terraza encontré la flor, las gotas y el sol tallados en tres piedras."),
-                    Line("Lira","Ya sabemos qué sostiene el atardecer. ¿Qué repite la figura sobre el agua? Vuelve por el mapa y obsérvala desde el brocal.") }),
+                    Line("Lira","Ya sabemos qué sostiene el atardecer. ¿Qué repite la figura sobre el agua? Vuelve por el arco y obsérvala desde el brocal.") }),
                 Node("nara_soportes_anotados", setFlag:GardenRootSupport.Reported),
-                Node("nara_soportes_recuerdo", lines:new[]{Line("Lira","Tus dibujos están en el cuaderno. El mapa de la flor dorada te lleva de vuelta a la fuente.")}),
+                Node("nara_soportes_recuerdo", lines:new[]{Line("Lira","Tus dibujos están en el cuaderno. Vuelve por el arco de raíces bajo este árbol para llegar a la fuente.")}),
                 Node("nara_fuente",next:"nara_fuente_cierre",lines:new[]{
                     Line("Tú","Dibujé mi huella con tiza junto a la fuente. Vi caer las mismas tres gotas otra vez, cada una en su sitio."),
                     Line("Lira","¿Y tu huella?"),
@@ -120,7 +135,7 @@ namespace ElBosque.EditorTools
                 Node("nara_fuente_cierre",setFlag:"jardin_fuente_compartida"),
                 Node("nara_fuente_recordada",lines:new[]{Line("Lira","Al volver a tu marca, mira qué flores se abren después de las del brocal. Te mostrarán por dónde seguir.")})
             });
-            EditorUtility.SetDirty(dialogue);
+            PreguntasDeNara(dialogue);
             var entries = new List<(string flag,string node,bool quiet)>{
                 (GardenRootSupport.Reported,"nara_soportes_recuerdo",true), (GardenRootSupport.Complete,"nara_soportes",false),
                 ("jardin_fuente_compartida","nara_fuente_recordada",true), ("jardin_marca_persistente","nara_fuente",false),
@@ -137,6 +152,29 @@ namespace ElBosque.EditorTools
             }
             ShippingDialogue(lira,entries.ToArray());
             PrepareGardenFawnReport(lira);
+        }
+
+        /// <summary>
+        /// C04.05 con las líneas del guion: la nota nombra el testimonio de Cambio del Jardín y el de Memoria del Pantano,
+        /// y Lira cierra con «Tu abuela no dejó una respuesta…». La solución del cotejo no se dicta: la mesa la enseña.
+        /// </summary>
+        static DialogueNode[] DialogoDeLaFirma(Vector3 papers)
+        {
+            var pointToTable=Line("Lira","Te la dejo en la mesa, junto al ramo, al lado de la carta que trajiste.");
+            pointToTable.gesture="Senalar"; pointToTable.aimGesture=true; pointToTable.gestureTarget=papers;
+            return new[]{
+                Node("nara_presenta",setFlag:"nara_nota_ofrecida",lines:new[]{
+                    Line("Lira","Esta nota estaba en el armario aislado. Lleva años ahí."),
+                    pointToTable,
+                    Line("Tú","Mi abuela casi nunca cerraba la o. ¿Y esa señal bajo la despedida?"),
+                    Line("Lira","Míralas juntas. Prefiero que lo veas tú.") }),
+                Node("nara_mesa",lines:new[]{Line("Lira","La carpeta sigue en la mesa, junto al ramo.")}),
+                Node("nara_rutas",setFlag:"nara_rutas_leidas",lines:new[]{
+                    Line("Tú","Es su letra. Y su firma. La nota es de Nara."),
+                    Line("Lira","Y dice algo más: «En el Jardín hay un testimonio de Cambio. En el Pantano, uno de Memoria»."),
+                    Line("Lira","Tu abuela no dejó una respuesta. Dejó una forma de comprobarla.") }),
+                Node("nara_mapa",lines:new[]{Line("Lira","Las dos pistas siguen en tu cuaderno. ¿Cuál quieres seguir?")}),
+            };
         }
     }
 }

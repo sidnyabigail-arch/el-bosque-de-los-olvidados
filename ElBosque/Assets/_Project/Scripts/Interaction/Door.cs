@@ -1,4 +1,5 @@
 using System.Collections;
+using ElBosque.Audio;
 using ElBosque.Core;
 using UnityEngine;
 
@@ -40,6 +41,17 @@ namespace ElBosque.Interaction
         }
 
         Quaternion TargetRotation => Quaternion.Euler(0f, IsOpen ? openAngle : 0f, 0f);
+
+        /// <summary>Cierra y guarda la hoja antes del descanso; no modifica el acceso al despertar.</summary>
+        public void CloseForRest()
+        {
+            bool wasOpen = IsOpen;
+            if (swing != null) StopCoroutine(swing);
+            swing = null;
+            GameState.SetFlag(PersistentId, false);
+            hinge.localRotation = TargetRotation;
+            if (wasOpen) GameAudio.PlayAt(SoundKeys.DoorClose, hinge ? hinge.position : transform.position);
+        }
 
         public override Availability GetAvailability(Interactor interactor, out string blockedReason)
         {

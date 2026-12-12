@@ -45,10 +45,14 @@ namespace ElBosque.Mission
             if (nightWindow != null) nightWindow.enabled = false;
         }
 
-        int Destination()
+        // La cinta trae el anochecer antes de que el gato elija el ramal. Brumo aún
+        // atiende en el porche durante esa visita y al cargar una partida de esa tarde.
+        bool GoesHomeAtNight => resident != Resident.Brumo || !GameState.HasFlag("prueba_cinta_preservada")
+            || GameState.HasFlag(NightSequence.WakeFlag);
+
+        int DayDestination()
         {
             bool dawn = GameState.HasFlag("amanecer");
-            if (!dawn && GameState.HasFlag("noche")) return path.Length - 1;
             if (resident == Resident.Elio)
                 return GameState.HasFlag("brumo_conocido") ? storyStop : visiting ? 0 : 1;
             if (resident == Resident.Brumo)
@@ -67,7 +71,8 @@ namespace ElBosque.Mission
         {
             if (path == null || path.Length < 2 || player == null || Time.deltaTime <= 0f) return;
             bool night = GameState.HasFlag("noche") && !GameState.HasFlag("amanecer");
-            if (!night && nightAtHome)
+            bool retiring = night && GoesHomeAtNight;
+            if (!retiring && nightAtHome)
             {
                 nightAtHome = false;
                 nightHomeSeconds = 0f;
@@ -75,7 +80,7 @@ namespace ElBosque.Mission
                 if (visual != null) visual.gameObject.SetActive(true);
                 SetTalkers(true);
             }
-            int goal = Destination();
+            int goal = night ? (retiring ? path.Length - 1 : storyStop) : DayDestination();
             if (!initialized)
             {
                 stop = goal;
@@ -106,7 +111,7 @@ namespace ElBosque.Mission
                 return;
             }
 
-            if (night)
+            if (retiring)
             {
                 if (!nightAtHome)
                 {

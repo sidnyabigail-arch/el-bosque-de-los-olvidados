@@ -102,6 +102,8 @@ namespace ElBosque.EditorTools
             ["HumoAldea"] = SSheet("humo", SSeen(214, 220, 224, sun: true)),
 
             // Kit de hitos.
+            ["AguaDeCarta"] = SM("agua de la carta del muelle", SSeen(55, 141, 143, sun: true)),
+            ["ClarosDeCarta"] = SM("orilla de la carta del muelle", SSeen(120, 193, 180, sun: true)),
             ["EsferaReloj"] = SM("esfera del reloj", SSeen(238, 218, 178, sun: true)),
             ["BronceAldea"] = SM("bronce", SSeen(160, 112, 70)),
             ["PiedraCalida"] = STile("mampostería parda", SSeen(150, 112, 84), "Sillar", 2f),

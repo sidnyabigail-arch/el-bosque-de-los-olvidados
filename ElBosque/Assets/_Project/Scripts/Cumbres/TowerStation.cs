@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ElBosque.Regiones.Cumbres
 {
-    public enum TowerAction { Enter, Exit, Pantry, FamilyPhoto, Table, Plaque, Slot, Lantern, Gallery, Key, Socket, Bell, Lookout, Return }
+    public enum TowerAction { Enter, Exit, Pantry, FamilyPhoto, Table, Plaque, Slot, Lantern, Gallery, Key, Socket, Bell, Lookout, Return, SupportMap }
     public sealed class TowerStation : PersistentInteractable, IResonant
     {
         [SerializeField] NaraTower tower;
@@ -18,12 +18,13 @@ namespace ElBosque.Regiones.Cumbres
             if (GetAvailability(actor,out _) == Availability.Ready) tower.Use(action,index);
             return null;
         }
-        protected override void OnEnable() { base.OnEnable(); if(action==TowerAction.Bell || action==TowerAction.Table) Resonants.Register(this); }
+        protected override void OnEnable() { base.OnEnable(); if(action==TowerAction.Bell || action==TowerAction.Table || action==TowerAction.Lantern) Resonants.Register(this); }
         protected override void OnDisable() { Resonants.Unregister(this);base.OnDisable(); }
         public float ResonanceDistance(Vector3 origin) => Vector3.Distance(origin,InteractionPoint);
         public void Resonate(ResonancePulse pulse)
         {
             if(action==TowerAction.Bell && tower.AvailabilityOf(action,index,out _)==Availability.Ready) tower.Ring();
+            if(action==TowerAction.Lantern && tower.AvailabilityOf(action,index,out _)==Availability.Ready) tower.CompareSources();
         }
     }
 }

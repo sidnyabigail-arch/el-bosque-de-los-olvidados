@@ -20,6 +20,13 @@ prune(){ local t; t=$(mktemp); while IFS= read -r l; do if [[ "$l" =~ ^\"(Assets
 sed -e "s#-out:\"$D/ElBosque.Runtime.dll\"#-out:\"$C/ElBosque.Runtime.dll\"#" -e "s#-refout:\"$D/ElBosque.Runtime.ref.dll\"#-refout:\"$C/ElBosque.Runtime.ref.dll\"#" "$D/ElBosque.Runtime.rsp" > "$C/runtime.rsp"
 prune "$C/runtime.rsp"
 find Assets/_Project/Scripts -name '*.cs' | while IFS= read -r f; do grep -qF "\"$f\"" "$C/runtime.rsp" || printf '\n"%s"\n' "$f" >> "$C/runtime.rsp"; done
+# Igual que EXTRA_CS para Editor, pero para copias del código de juego fuera de Assets.
+# EXTRA_RUNTIME acepta rutas absolutas separadas por espacios, sin espacios en el nombre.
+for f in ${EXTRA_RUNTIME:-}; do
+  [[ "$f" = /* && -f "$f" ]] || { echo "Falta la copia de Runtime: $f"; exit 2; }
+  grep -vF "/$(basename "$f")\"" "$C/runtime.rsp" > "$C/runtime.rsp.tmp" && mv "$C/runtime.rsp.tmp" "$C/runtime.rsp" || exit 2
+  printf '\n"%s"\n' "$f" >> "$C/runtime.rsp"
+done
 "$U/DotNetSdk/dotnet" "$CSC" -nologo @"$C/runtime.rsp" 2>&1 | grep -E "error CS|warning CS" | head -20
 sed -e "s#-out:\"$D/ElBosque.Editor.dll\"#-out:\"$C/ElBosque.Editor.dll\"#" -e "s#-refout:\"$D/ElBosque.Editor.ref.dll\"#-refout:\"$C/ElBosque.Editor.ref.dll\"#" \
     -e "s#-r:\"$D/ElBosque.Runtime.ref.dll\"#-r:\"$C/ElBosque.Runtime.ref.dll\"#" "$D/ElBosque.Editor.rsp" > "$C/editor.rsp"

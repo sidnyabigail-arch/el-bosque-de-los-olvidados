@@ -4,6 +4,8 @@ using ElBosque.Core;
 using ElBosque.Interaction;
 using ElBosque.Resonance;
 using ElBosque.UI;
+using ElBosque.Mission;
+using ElBosque.Player;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -32,6 +34,14 @@ namespace ElBosque.Regiones.Cumbres
         CumbresInscripcion inscripcion;
         Coroutine lectura;
         int campanaEnMovimiento=-1;
+        int instrumento=-1, paso, cuerda, frameDeEntrada;
+        CuerdasDeAtril[] atriles;
+        bool navegando;
+        Coroutine balanceo;
+        InputContext previo;
+        SignoCumbres[] cuerdas;
+        public int PasoMusical => paso;
+        public int CuerdaSeleccionada => cuerda;
 
         public void Configurar(Interactor interactor,ResonancePulse firma,UIDocument hud,Transform[] bronces,Transform[] ruedas)
         {
@@ -59,10 +69,80 @@ namespace ElBosque.Regiones.Cumbres
                 ejesCampanas[i]=campana.parent.InverseTransformPoint(apoyo);
                 ColocarDisco(i);
             }
+            var materiales=Resources.FindObjectsOfTypeAll<Material>();
+            var respaldo=campanas[0].GetComponentInChildren<Renderer>().sharedMaterial;
+            Material fibra=materiales.FirstOrDefault(m=>m.name=="LinoCuerda Cierres") ?? respaldo;
+            Material bronce=materiales.FirstOrDefault(m=>m.name=="Bronce Cierres") ?? respaldo;
+            atriles=new CuerdasDeAtril[partituras.Length];
+            foreach(var p in FindObjectsByType<CumbresPunto>())
+                if(p.Accion==AccionCumbres.Atril)
+                    atriles[p.Indice]=new CuerdasDeAtril(p.transform,partituras[p.Indice].Length,fibra,bronce);
         }
+        sealed class CuerdasDeAtril
+        {
+            readonly Transform[] nudos;
+            readonly LineRenderer[] hilos;
+            readonly Vector3[] anclajes;
+            readonly Material fibra, bronce;
+            int seleccion=-1;
+            float golpe;
+
+            public CuerdasDeAtril(Transform atril,int cantidad,Material hilo,Material metal)
+            {
+                fibra=hilo; bronce=metal;
+                nudos=new Transform[cantidad]; hilos=new LineRenderer[cantidad]; anclajes=new Vector3[cantidad];
+                for(int n=0;n<cantidad;n++)
+                {
+                    // El canto de lectura de los tres pupitres mira a −Z local.
+                    float x=Mathf.Lerp(-1.08f,1.08f,n/(cantidad-1f));
+                    anclajes[n]=new Vector3(x,.94f,-.49f);
+                    var go=new GameObject("Cuerda "+(n+1));
+                    go.transform.SetParent(atril,false);
+                    var trazo=go.AddComponent<LineRenderer>();
+                    trazo.useWorldSpace=false;trazo.positionCount=3;trazo.numCapVertices=4;
+                    trazo.sharedMaterial=fibra;trazo.widthMultiplier=.05f;hilos[n]=trazo;
+                    var punta=new GameObject("Tirador con "+(n+1)+" nudos").transform;
+                    punta.SetParent(atril,false);nudos[n]=punta;
+                    for(int k=0;k<=n;k++)
+                    {
+                        var bola=GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                        var col=bola.GetComponent<Collider>();col.enabled=false;Object.Destroy(col);
+                        bola.transform.SetParent(punta,false);
+                        bola.transform.localPosition=new Vector3(0,k*.075f,0);
+                        bola.transform.localScale=new Vector3(.17f,.105f,.14f);
+                        bola.GetComponent<Renderer>().sharedMaterial=bronce;
+                    }
+                }
+                Colocar();
+            }
+            public void Elegir(int n){seleccion=n;golpe=0f;Colocar();}
+            public void Tocar(){golpe=1f;Colocar();}
+            public void Actualizar()
+            {
+                if(golpe<=0)return;
+                golpe=Mathf.MoveTowards(golpe,0f,Time.deltaTime*3.1f);Colocar();
+            }
+            void Colocar()
+            {
+                for(int i=0;i<nudos.Length;i++)
+                {
+                    bool tomada=seleccion==i;
+                    Vector3 anclaje=anclajes[i];
+                    Vector3 punta=anclaje+new Vector3(0,tomada?-.58f-.12f*golpe:-.46f,tomada?-.52f-.08f*golpe:-.22f);
+                    nudos[i].localPosition=punta;
+                    hilos[i].widthMultiplier=tomada?.067f:.05f;
+                    hilos[i].sharedMaterial=tomada?bronce:fibra;
+                    hilos[i].SetPosition(0,anclaje);
+                    hilos[i].SetPosition(1,Vector3.Lerp(anclaje,punta,.54f)+Vector3.down*(tomada?.008f:.045f));
+                    hilos[i].SetPosition(2,punta);
+                }
+            }
+        }
+
         void OnDisable()
         {
-            PararLectura(); inscripcion?.Quitar(); inscripcion=null;
+            if(balanceo!=null){StopCoroutine(balanceo);balanceo=null;}
+            CerrarInstrumento(); PararLectura(); inscripcion?.Quitar(); inscripcion=null;
         }
         void OnEnable()
         {
@@ -111,19 +191,9 @@ namespace ElBosque.Regiones.Cumbres
             switch(accion)
             {
                 case AccionCumbres.Campana:
-                    bool nueva=!GameState.HasFlag(claves[i]);
-                    if(nueva)
-                    {
-                        GameState.SetFlag(claves[i]);
-                        string nota=$"Signo del oficio: {CumbresInscripcion.Nombre(firmas[i])}. Tablilla: {CumbresInscripcion.Texto(partituras[i])}.";
-                        Notebook.NotePlace(lugares[i],nota);
-                        Messages.Show(new[]{"El rastrillo sube. Queda anotado el círculo con ondas.","La hoja encadenada se abre. Queda anotada la espiral.","El puente alto queda libre. Queda anotado el doble arco."}[i]);
-                    }
-                    Reproducir(i,true);
-                    break;
                 case AccionCumbres.Atril:
-                    if(!GameState.HasFlag(claves[i])) Usar(AccionCumbres.Campana,i);
-                    else Reproducir(i,false);
+                    if(GameState.HasFlag(claves[i])) Reproducir(i,true);
+                    else AbrirInstrumento(i);
                     break;
                 case AccionCumbres.Anilla: Contener(); break;
                 case AccionCumbres.Palanca:
@@ -151,6 +221,117 @@ namespace ElBosque.Regiones.Cumbres
                     break;
             }
         }
+        void AbrirInstrumento(int i)
+        {
+            PararLectura();
+            instrumento=i;
+            cuerdas=partituras[i].OrderBy(signo=>(int)signo).ToArray();
+            paso=0; cuerda=cuerdas.Length-1;
+            previo=jugador.Input.Context;
+            jugador.Input.SetContext(InputContext.Inspection);
+            jugador.Input.DeviceChanged+=ActualizarGlifos;
+            frameDeEntrada=Time.frameCount; navegando=false;
+            inscripcion.Abrir(lugares[i]+" · Lee de izquierda a derecha",partituras[i]);
+            MostrarCuerda("");
+        }
+
+        string respuestaActual;
+        void ActualizarGlifos(InputDeviceKind _) => MostrarCuerda(respuestaActual);
+
+        void MostrarCuerda(string respuesta)
+        {
+            respuestaActual=respuesta;
+            string elegir=jugador.Input.LastDevice==InputDeviceKind.Gamepad?"Cruceta o stick ←/→":"A/D o flechas ←/→";
+            atriles[instrumento]?.Elegir(cuerda);
+            inscripcion.Marcar(paso);
+            inscripcion.Indicar(respuesta+"Toque "+(paso+1)+" de "+cuerdas.Length+
+                "    ◀  "+CumbresInscripcion.Nombre(cuerdas[cuerda])+"  ▶"+
+                "\n"+elegir+" elegir cuerda    "+jugador.Input.ConfirmGlyph+" tocar    "+jugador.Input.CancelGlyph+" salir");
+        }
+
+        void CerrarInstrumento()
+        {
+            if(instrumento<0)return;
+            atriles[instrumento]?.Elegir(-1);
+            instrumento=-1;
+            if(jugador && jugador.Input)jugador.Input.DeviceChanged-=ActualizarGlifos;
+            if(jugador && jugador.Input && jugador.Input.Context==InputContext.Inspection)
+                jugador.Input.SetContext(previo);
+            inscripcion?.Ocultar();
+        }
+
+        void Update()
+        {
+            if(instrumento<0 || Time.frameCount==frameDeEntrada)return;
+            atriles[instrumento]?.Actualizar();
+            var input=jugador.Input;
+            if(input.IsPaused)return;
+            if(input.Context!=InputContext.Inspection){CerrarInstrumento();return;}
+            if(input.CancelPressedThisFrame){CerrarInstrumento();return;}
+            float x=input.Navigate.x;
+            if(Mathf.Abs(x)<.35f)navegando=false;
+            else if(!navegando && Mathf.Abs(x)>.55f)
+            {
+                navegando=true;
+                cuerda=(cuerda+(x>0?1:-1)+cuerdas.Length)%cuerdas.Length;
+                MostrarCuerda("");
+            }
+            if(!input.ConfirmPressedThisFrame)return;
+            int i=instrumento;
+            SignoCumbres nota=cuerdas[cuerda];
+            if(balanceo!=null)StopCoroutine(balanceo);
+            balanceo=StartCoroutine(Balancear(i));
+            CumbresSonido.TocarNota(nota,i,campanas[i].position,.8f);
+            if(nota!=partituras[i][paso])
+            {
+                paso=0;
+                MostrarCuerda("El eco se corta. Vuelve al primer signo.\n");
+                atriles[i]?.Tocar();
+                return;
+            }
+            if(++paso<partituras[i].Length){MostrarCuerda("");atriles[i]?.Tocar();return;}
+            CerrarInstrumento();
+            GameState.SetFlag(claves[i]);
+            Notebook.NotePlace(lugares[i],"Signo del oficio: "+CumbresInscripcion.Nombre(firmas[i])+
+                ". Tablilla: "+CumbresInscripcion.Texto(partituras[i])+".");
+            if(i==0) MostrarRastrillo();
+            else Messages.Show(i==1?"La hoja encadenada se abre.":"El puente alto queda libre.");
+            FindAnyObjectByType<SaveSystem>()?.RequestSave(lugares[i]);
+        }
+
+        IEnumerator Balancear(int i)
+        {
+            campanaEnMovimiento=i;
+            for(float t=0;t<.42f;t+=Time.deltaTime)
+            {
+                Inclinar(i,Mathf.Sin(t/.42f*Mathf.PI*2f)*(1f-t/.42f)*9f);
+                yield return null;
+            }
+            Reposar(); balanceo=null;
+        }
+
+        void Inclinar(int i,float angulo)
+        {
+            Quaternion rot=Quaternion.AngleAxis(angulo,girosCampanas[i]*Vector3.forward);
+            campanas[i].SetLocalPositionAndRotation(ejesCampanas[i]+rot*(basesCampanas[i]-ejesCampanas[i]),rot*girosCampanas[i]);
+        }
+
+        void MostrarRastrillo()
+        {
+            var vano=GetComponentsInChildren<CumbresBarrera>().FirstOrDefault(b=>b.Id=="rastrillo");
+            if(!vano || vano.Obstaculos.Length==0){Messages.Show("El rastrillo sube.");return;}
+            Vector3 centro=vano.Obstaculos[0].bounds.center;
+            Vector3 lado=Vector3.ProjectOnPlane(jugador.transform.position-centro,Vector3.up).normalized;
+            var corto=Cutscene.CreateManual(gameObject,"cumbres.c08.eco_del_rastrillo",jugador.Motor);
+            corto.Steps.Add(new CutsceneStep {kind=CutsceneStepKind.Shot,frame=CutsceneFrame.World,
+                from=centro+lado*5+Vector3.up*2.5f,lookAt=centro+Vector3.up*.65f,
+                fieldOfView=49, blend=.12f, stillWhenReduced=true});
+            corto.Steps.Add(new CutsceneStep {kind=CutsceneStepKind.Line,start=.12f,seconds=2.6f,
+                speaker="Lira",text="¡El rastrillo! Desde aquí se oye el bronce de la siguiente terraza."});
+            corto.Steps.Add(new CutsceneStep {kind=CutsceneStepKind.ReturnToGame,start=2.9f,seconds=.35f});
+            corto.Play();
+        }
+
         internal void Responder(AccionCumbres accion)
         {
             if(accion==AccionCumbres.Anilla) {Contener();return;}
@@ -208,9 +389,7 @@ namespace ElBosque.Regiones.Cumbres
                     if(hacerSonar)
                     {
                         float angulo=Mathf.Sin(Mathf.PI*2*t/duracion)*(1f-t/duracion)*11f;
-                        Quaternion rot=Quaternion.AngleAxis(angulo,girosCampanas[i]*Vector3.forward);
-                        campanas[i].localRotation=rot*girosCampanas[i];
-                        campanas[i].localPosition=ejesCampanas[i]+rot*(basesCampanas[i]-ejesCampanas[i]);
+                        Inclinar(i,angulo);
                     }
                     yield return null;
                 }
@@ -220,6 +399,7 @@ namespace ElBosque.Regiones.Cumbres
         }
         void PararLectura()
         {
+            if(balanceo!=null){StopCoroutine(balanceo);balanceo=null;}
             if(lectura!=null) { StopCoroutine(lectura); lectura=null; }
             Reposar(); inscripcion?.Ocultar();
         }

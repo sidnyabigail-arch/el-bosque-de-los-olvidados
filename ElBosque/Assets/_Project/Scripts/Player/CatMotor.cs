@@ -41,6 +41,7 @@ namespace ElBosque.Player
         Vector3 latchedForward;
         Vector3 latchedRight;
         Vector2 latchedStick;
+        float manualTurnSinceLatch;
 
         float pivotTime = -1f;
         Quaternion pivotFrom;
@@ -71,6 +72,7 @@ namespace ElBosque.Player
         public event Action Pivoted;
         /// <summary>Arranca a correr desde casi parado.</summary>
         public event Action RunStarted;
+        public event Action Teleported;
 
         void Awake() => controller = GetComponent<CharacterController>();
 
@@ -99,7 +101,16 @@ namespace ElBosque.Player
             if (stick.sqrMagnitude < 0.04f) return;
             (latchedForward, latchedRight) = BasisAxes();
             latchedStick = stick.normalized;
+            manualTurnSinceLatch = 0f;
             basisLatched = true;
+        }
+
+        // Una mirada horizontal deliberada termina la protección del rumbo al cruzar un umbral.
+        public void TrackManualOrbit(float horizontalDegrees)
+        {
+            if (!basisLatched) return;
+            manualTurnSinceLatch += horizontalDegrees;
+            if (Mathf.Abs(manualTurnSinceLatch) >= 2f) basisLatched = false;
         }
 
         void Update()
@@ -119,7 +130,7 @@ namespace ElBosque.Player
             float runFactor = Mathf.InverseLerp(walk, run, speed);
 
             if (IsLocked) pivotTime = -1f;
-            if (pivotTime >= 0f) UpdatePivot(dt);
+            if (pivotTime >= 0f) UpdatePivot(dt, wantsMove);
             else if (wantsMove && speed > CatMoves.Locomotion.PivotMinSpeed * SpeedScale && Vector3.Angle(Flat(transform.forward), desired) > CatMoves.Locomotion.PivotAngle)
                 StartPivot(desired);
             else UpdateVelocity(desired, wantsMove, walk, run, speed, runFactor, dt);
@@ -180,7 +191,7 @@ namespace ElBosque.Player
         }
 
         /// <summary>Frena en seco, gira 180° de forma lineal y sale andando en la dirección nueva.</summary>
-        void UpdatePivot(float dt)
+        void UpdatePivot(float dt, bool wantsMove)
         {
             pivotTime += dt;
             float u = Mathf.Clamp01(pivotTime / CatMoves.Locomotion.PivotSeconds);
@@ -188,7 +199,7 @@ namespace ElBosque.Player
             planarVelocity = Vector3.MoveTowards(planarVelocity, Vector3.zero, CatMoves.Locomotion.PivotBrake * dt);
             if (u < 1f) return;
             pivotTime = -1f;
-            planarVelocity = pivotDirection * CatMoves.Locomotion.PivotExitSpeed * SpeedScale;
+            planarVelocity = wantsMove ? pivotDirection * CatMoves.Locomotion.PivotExitSpeed * SpeedScale : Vector3.zero;
         }
 
         void Signal(bool wantsMove, float speed, float walk)
@@ -231,6 +242,7 @@ namespace ElBosque.Player
             verticalVelocity = 0f;
             pivotTime = -1f;
             controller.enabled = true;
+            Teleported?.Invoke();
         }
 
         /// <summary>

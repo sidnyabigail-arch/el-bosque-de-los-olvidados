@@ -42,6 +42,8 @@ namespace ElBosque.Mission
         [SerializeField] BoxCollider cuerpoDeLaCaja;
         static RouteProgress recorridoDelMolino;
 
+        internal static RailPushable CajaDelMolino => recorridoDelMolino ? recorridoDelMolino.cajaDelMolino : null;
+
         internal static Transform EstriboAlTope =>
             recorridoDelMolino && recorridoDelMolino.cajaDelMolino && recorridoDelMolino.estriboDelPasillo
             && recorridoDelMolino.cajaDelMolino.AtEnd ? recorridoDelMolino.estriboDelPasillo : null;
@@ -68,7 +70,12 @@ namespace ElBosque.Mission
         void Start()
         {
             valdara = gameObject.scene.name == "Valdara";
-            if (valdara) director = FindAnyObjectByType<ElBosque.Cameras.CameraDirector>();
+            if (valdara)
+            {
+                director = FindAnyObjectByType<ElBosque.Cameras.CameraDirector>();
+                // Guardados hechos después del disparador antiguo y antes del cambio de camino en el corto.
+                if (GameState.HasFlag("sendero_fuera_de_vista")) GameState.SetFlag("sendero_camino_perdido");
+            }
             // Lo ya alcanzado (al cargar) no vuelve a cambiar el objetivo guardado.
             foreach (Step step in steps)
                 if (GameState.Reached(step.key)) reached.Add(step.key);
@@ -90,16 +97,19 @@ namespace ElBosque.Mission
                 Notebook.SetObjective(ValdaraGuide.Current(director && director.CombatActive).Text);
             // También actualiza una partida anterior con el texto antiguo o con fichas leídas en otro orden.
             if (valdara && GameState.HasFlag("prueba_cinta_preservada") && NightSequence.Current < NightSequence.Step.Fight)
-                Notebook.SetObjective(ValdaraGuide.Current().Text);
+                Notebook.SetObjective(ValdaraGuide.Current().ForNotebook);
             // Las partidas de la antigua vista previa también pueden llevar su placa al archivo.
             if (valdara && !GameState.HasFlag("lira_espera") && GameState.HasFlag("fin_vista_previa")
                 && GameState.Reached("valdara.molino.copia_placa"))
                 GameState.SetFlag("lira_espera");
-            if (valdara && (GameState.HasFlag("amanecer") && !GameState.HasFlag("brumo_mapa")
+            if (!valdara) return;
+            // El cuaderno guarda el paso exacto que el aviso del HUD solo enseña tras un rato sin avanzar (ValdaraGuide.Step).
+            var guia = ValdaraGuide.Current(inLibrary: director && director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo",
+                position: director && director.Subject ? director.Subject.position : (Vector3?)null);
+            if (!string.IsNullOrEmpty(guia.Step) || GameState.HasFlag("amanecer") && !GameState.HasFlag("brumo_mapa")
                 || GameState.HasFlag("molino_restaurado") || GameState.HasFlag("refugio_entregado")
-                || ValdaraGuide.PendientePalanca))
-                Notebook.SetObjective(ValdaraGuide.Current(inLibrary: director && director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo",
-                    position: director && director.Subject ? director.Subject.position : (Vector3?)null).Text);
+                || ValdaraGuide.PendientePalanca)
+                Notebook.SetObjective(guia.ForNotebook);
         }
     }
 }

@@ -74,7 +74,7 @@ namespace ElBosque.DevTools
         {
             // La caja de testigos y el arraigo se prueban en P05: aquí se hacen por el camino corto.
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
-            Expect(Interactor.BlockedReason == "Antes: registra la cinta en la caja de testigos", $"Pip no puede desaparecer antes de registrar la prueba: «{Interactor.BlockedReason}»");
+            Expect(Interactor.CurrentAvailability == Availability.Blocked && Interactor.BlockedReason?.Contains("cinta a salvo en su caja") == true, $"Pip no puede desaparecer antes de registrar la prueba: «{Interactor.BlockedReason}»");
             WitnessBox box = FindAnyObjectByType<WitnessBox>();
             Inventory.Add(GameObject.Find("Cinta violeta").GetComponent<Pickup>().Item, 1);
             box.Interact(Interactor);

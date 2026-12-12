@@ -32,11 +32,16 @@ MonoBehaviour:
   - id: menu
     lines: []
     choices:
-    - text: "Ayer aqu\xED viv\xEDan Pip y Elio."
+    - text: "\xBFTe acuerdas de Pip y de Elio?"
       target: explanada
+      requiresFlag: amanecer
+      alsoRequiresFlag: 
+      hiddenAfter: mora_explanada
+    - text: La losa del solar tiene tu marca.
+      target: losa
       requiresFlag: valdara.marca_explanada
-      alsoRequiresFlag: amanecer
-      hiddenAfter: 
+      alsoRequiresFlag: mora_explanada
+      hiddenAfter: mora_losa
     - text: Quiero proteger un lugar.
       target: arraigo
       requiresFlag: prueba_cinta_preservada
@@ -57,11 +62,6 @@ MonoBehaviour:
       requiresFlag: ancla/eleccion/valdara.ancla_deposito
       alsoRequiresFlag: amanecer
       hiddenAfter: 
-    - text: "\xBFQu\xE9 pas\xF3 con la casa de Pip?"
-      target: buscar_marca
-      requiresFlag: amanecer
-      alsoRequiresFlag: 
-      hiddenAfter: valdara.marca_explanada
     - text: "Nada m\xE1s, gracias."
       target: 
       requiresFlag: 
@@ -152,41 +152,47 @@ MonoBehaviour:
     setFlag: 
     giveItem: {fileID: 0}
     giveAmount: 1
-  - id: buscar_marca
+  - id: explanada
     lines:
     - speaker: 
-      text: "Al este de la plaza hay una marca en el suelo. M\xEDrala y la compararemos
-        con mi mapa."
+      text: "No recuerdo a nadie con esos nombres. \xBFD\xF3nde viv\xEDan?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "En la casa de las flores, al este. Ayer estaban aqu\xED."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Espera\u2026 En mi mapa hay una casa justo ah\xED. Y junto al tejado
+        dibuj\xE9 una rueda de agua."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: 28.5, y: 0, z: 3.5}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
-    choices: []
-    focusFirstChoice: 0
-    next: 
-    setFlag: 
-    giveItem: {fileID: 0}
-    giveAmount: 1
-  - id: explanada
-    lines:
+    - speaker: 
+      text: No recuerdo la casa, pero esta marca la hice yo.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: "T\xFA"
-      text: "Ayer estaban aqu\xED."
-      gesture: 
+      text: "Mira, Pip me regal\xF3 esta cinta. \xBFLa reconoces?"
+      gesture: MostrarCinta
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: Yo no lo recuerdo. Pero esta marca la hice yo.
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-      detailCameraOffset: {x: 0, y: 0, z: 0}
-      hideDetailAfter: 
-    - speaker: 
-      text: "Pasa el puesto de rayas, al oeste del pozo. Brumo guarda el registro
-        en su caba\xF1a. Ens\xE9\xF1ale la cinta para comprobar la firma."
+      text: "No, lo siento. \xBFSe la has ense\xF1ado a Brumo? A lo mejor \xE9l se
+        acuerda."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -27.45, y: 0, z: 2.9}
@@ -196,5 +202,28 @@ MonoBehaviour:
     focusFirstChoice: 0
     next: 
     setFlag: mora_explanada
+    giveItem: {fileID: 0}
+    giveAmount: 1
+  - id: losa
+    lines:
+    - speaker: "T\xFA"
+      text: "La losa del solar tiene tu marca. Tejado, bifurcaci\xF3n y rueda."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: Entonces el suelo y mi mapa dicen lo mismo. A ninguno de los dos se le
+        da bien inventar.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    choices: []
+    focusFirstChoice: 0
+    next: menu
+    setFlag: mora_losa
     giveItem: {fileID: 0}
     giveAmount: 1

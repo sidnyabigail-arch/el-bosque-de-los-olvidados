@@ -52,6 +52,7 @@ namespace ElBosque.DevTools
             yield return CheckEnterWithHeldInput();
             yield return CheckTerLookLimits();
             yield return CheckTerCollision();
+            CheckFullyRetractedTransition();
             yield return CheckExit();
             yield return CheckDoorwayBackAndForth();
             yield return CheckInspectionsFromTer();
@@ -139,6 +140,27 @@ namespace ElBosque.DevTools
                 || hit.collider.transform.IsChildOf(Motor.transform);
             Expect(director.Zone.Contains(cam.transform.position, withExitMargin: false) && clear,
                 $"Junto a una pared la cámara se acerca sin atravesarla (z cámara {cam.transform.position.z:0.00}, muro interior en 0,35)");
+        }
+
+        void CheckFullyRetractedTransition()
+        {
+            CameraPose outside = director.IsoPose;
+            CameraPose tight = CameraPose.Perspective(outside.Focus, Quaternion.identity, 0f, 55f);
+            bool finite = true;
+            float previousHeight = 0f;
+            for (int i = 0; i <= 60; i++)
+            {
+                float t = i / 60f;
+                CameraPose opening = director.Blend(tight, 0f, outside, 1f, t, out float outwardMix);
+                CameraPose closing = director.Blend(outside, 1f, tight, 0f, 1f - t, out float inwardMix);
+                float height = opening.OrthographicSize * 2f;
+                finite &= height >= previousHeight && Mathf.Abs(height - closing.OrthographicSize * 2f) < .001f
+                    && Vector3.Distance(opening.Position, closing.Position) < .001f
+                    && Mathf.Abs(outwardMix - inwardMix) < .001f && outwardMix >= 0f && outwardMix <= 1f;
+                previousHeight = height;
+            }
+            Expect(finite && Mathf.Abs(previousHeight - outside.VisibleHeight) < .001f,
+                "Con la cámara pegada al foco, la transición hacia y desde ISO mantiene una proyección finita y continua");
         }
 
         IEnumerator CheckExit()

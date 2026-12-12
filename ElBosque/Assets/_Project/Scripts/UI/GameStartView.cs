@@ -68,7 +68,11 @@ namespace ElBosque.UI
             }
             root.Add(title);
 
+#if BOSQUE_PRUEBAS_PLAZA
+            actions = HasSave ? new[] { "continuar", "nueva", "plaza", "salir" } : new[] { "nueva", "plaza", "salir" };
+#else
             actions = HasSave ? new[] { "continuar", "nueva", "salir" } : new[] { "nueva", "salir" };
+#endif
             options = new Label[actions.Length];
             for (int i = 0; i < actions.Length; i++)
             {
@@ -119,6 +123,17 @@ namespace ElBosque.UI
             if (busy) return;
             switch (actions[selected])
             {
+#if BOSQUE_PRUEBAS_PLAZA
+                case "plaza":
+                    busy = true;
+                    if (!ElBosque.DevTools.PlazaTestRoutes.EnterPlaza())
+                    {
+                        busy = false;
+                        loadStatus.text = "No se pudo abrir la plaza de pruebas.";
+                        loadStatus.style.display = DisplayStyle.Flex;
+                    }
+                    break;
+#endif
                 case "nueva":
                     busy = true;
                     root.style.display = DisplayStyle.None;
@@ -177,6 +192,14 @@ namespace ElBosque.UI
                 senderoPreparado.allowSceneActivation = true;
         }
 
-        static string Name(string action) => action == "nueva" ? "Nueva partida" : action == "continuar" ? "Continuar" : "Salir";
+        static string Name(string action) => action switch
+        {
+            "nueva" => "Nueva partida",
+            "continuar" => "Continuar",
+#if BOSQUE_PRUEBAS_PLAZA
+            "plaza" => "Plaza de pruebas",
+#endif
+            _ => "Salir"
+        };
     }
 }

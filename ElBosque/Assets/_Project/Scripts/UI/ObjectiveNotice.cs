@@ -12,12 +12,13 @@ namespace ElBosque.UI
     /// <summary>Rótulo de tinta en la esquina del HUD. La aguja se orienta según la cámara actual.</summary>
     internal sealed class ObjectiveNotice : VisualElement
     {
-        const float CardWidthFraction = .35f;
-        const float CardMaxWidth = 540f;
+        const float CardWidthFraction = .28f;
+        const float CardMaxWidth = 440f;
         const float SideInset = 28f;
         const float Delay = 24f;
         const float ProgressMetres = 2f;
         readonly FloodedVillage flooded;
+        readonly SwampInvestigation swamp;
         readonly bool inGarden;
         readonly Transform player;
         readonly Camera camera;
@@ -43,8 +44,6 @@ namespace ElBosque.UI
         float reveal;
         float nextLookup;
         Transform destination;
-        bool besideInspection;
-
         public ObjectiveNotice(VisualElement hud, Transform player, Camera camera)
         {
             this.hud = hud;
@@ -55,6 +54,7 @@ namespace ElBosque.UI
             toast.style.unityTextAlign = TextAnchor.MiddleCenter;
             this.player = player;
             if (player.gameObject.scene.name == "AldeaSumergida") flooded = Object.FindAnyObjectByType<FloodedVillage>();
+            if (player.gameObject.scene.name == "PantanoOlvido") swamp = Object.FindAnyObjectByType<SwampInvestigation>();
             inGarden = player.gameObject.scene.name == GardenPassage.Garden;
             this.camera = camera;
             if (inGarden)
@@ -97,14 +97,14 @@ namespace ElBosque.UI
             style.right = SideInset;
             style.width = Length.Percent(CardWidthFraction * 100f);
             style.maxWidth = CardMaxWidth;
-            style.minHeight = 70f;
+            style.minHeight = 54f;
             style.display = DisplayStyle.None;
             style.flexDirection = FlexDirection.Row;
             style.alignItems = Align.Center;
-            style.paddingLeft = 23f;
-            style.paddingRight = 27f;
-            style.paddingTop = 9f;
-            style.paddingBottom = 12f;
+            style.paddingLeft = 18f;
+            style.paddingRight = 21f;
+            style.paddingTop = 7f;
+            style.paddingBottom = 9f;
             generateVisualContent += PaintPaper;
             hud.Insert(0, this);
 
@@ -120,7 +120,7 @@ namespace ElBosque.UI
             message = new Label { name = "objectiveText", pickingMode = PickingMode.Ignore };
             message.style.whiteSpace = WhiteSpace.Normal;
             message.style.flexShrink = 1;
-            message.style.fontSize = 37f;
+            message.style.fontSize = 30f;
             message.style.color = (Color)new Color32(255, 245, 222, 255);
             var assets = PauseMenuAssets.Load();
             if (assets != null && assets.textFont != null)
@@ -128,11 +128,13 @@ namespace ElBosque.UI
             Add(message);
         }
 
-        public void Tick(bool exploring, CameraDirector director)
+        public void Tick(bool exploring, bool talking, CameraDirector director, bool senderoGuiado)
         {
             bool comparandoDestinos = eleccionDeArraigo != null && !eleccionDeArraigo.ClassListContains("hidden");
             bool notebookOpen = notebookPanel != null && !notebookPanel.ClassListContains("hidden");
-            if (notebookOpen || comparandoDestinos || !GameSettings.ShowObjective || director.Reading || director.ActiveInspection is WitnessInspection || Cinematics.Playing || Cutscene.AnyPlaying)
+            bool ocupado = talking || notebookOpen || comparandoDestinos || director.Reading
+                || director.Target == CameraDirector.Mode.Ins || Cinematics.Playing || Cutscene.AnyPlaying;
+            if (ocupado || senderoGuiado || !GameSettings.ShowObjective)
             {
                 style.display = DisplayStyle.None;
                 FitToast(false);
@@ -141,7 +143,7 @@ namespace ElBosque.UI
             bool porch = director.Zone != null && director.Zone.ZoneId == "valdara.porche_pip";
             ValdaraGuide current = flooded ? (flooded.InCampaign ? ValdaraGuide.Flooded(flooded) : default) : player.gameObject.scene.name switch
             {
-                "PantanoOlvido" => ValdaraGuide.Swamp(),
+                "PantanoOlvido" => ValdaraGuide.Swamp(swamp),
                 "JardinUltimo" => ValdaraGuide.Garden(),
                 "Valdara" => ValdaraGuide.Current(director.CombatActive, porch,
                     director.Zone != null && director.Zone.ZoneId == "valdara.biblioteca.archivo", player.position),
@@ -152,18 +154,12 @@ namespace ElBosque.UI
             FitToast(!string.IsNullOrEmpty(current.Text));
             if (string.IsNullOrEmpty(current.Text)) return;
 
-            // La ficha de INS ocupa la esquina derecha. Conserva ambas lecturas en esquinas opuestas.
-            bool inspecting = director.ActiveInspection != null;
-            if (inspecting != besideInspection)
-            {
-                besideInspection = inspecting;
-                StyleLength automatic = new StyleLength(StyleKeyword.Auto);
-                style.left = inspecting ? new StyleLength(SideInset) : automatic;
-                style.right = inspecting ? automatic : new StyleLength(SideInset);
-            }
-
+            // Pista retardada: el objetivo dice la pregunta y, tras Delay segundos sin acercarse al destino, el rótulo pasa
+            // al paso exacto (ValdaraGuide.Step o la pista de la cervatilla) a la vez que aparece la aguja.
             bool fawn = inGarden && GardenFawnInvestigation.Investigating;
-            string precise = fawn ? GardenFawnInvestigation.NextHint : null;
+            string precise = fawn ? GardenFawnInvestigation.NextHint : current.Step;
+            // En el vestíbulo del molino la pista retardada es la palanca resaltada; el texto no cambia.
+            bool delayed = !string.IsNullOrEmpty(precise) && !(player.gameObject.scene.name == "Valdara" && ValdaraGuide.PendientePalanca);
             if (current.Text != previous.Text || current.Target != previous.Target || current.Alternative != previous.Alternative || previousGardenHint != precise)
             {
                 if (current.Text != previous.Text) reveal = 1f;
@@ -183,7 +179,7 @@ namespace ElBosque.UI
             }
             if (!exploring || current.Target == null)
             {
-                if (fawn && message.text != current.Text) message.text = current.Text;
+                if (delayed && message.text != current.Text) message.text = current.Text;
                 bearing.style.display = DisplayStyle.None;
                 return;
             }
@@ -203,7 +199,7 @@ namespace ElBosque.UI
             }
             if (destination == null || !destination.gameObject.activeInHierarchy)
             {
-                if (fawn && message.text != current.Text) message.text = current.Text;
+                if (delayed && message.text != current.Text) message.text = current.Text;
                 bearing.style.display = DisplayStyle.None;
                 return;
             }
@@ -219,12 +215,17 @@ namespace ElBosque.UI
             }
             else idle += Time.deltaTime;
 
-            if (fawn)
+            if (delayed)
             {
                 string clue = idle >= Delay ? precise : current.Text;
-                if (message.text != clue) message.text = clue;
+                if (message.text != clue)
+                {
+                    message.text = clue;
+                    if (clue == precise) reveal = 1f;
+                }
             }
-            bool point = idle >= Delay && distance > 2.2f;
+            bool millPuzzle = player.gameObject.scene.name == "Valdara" && ValdaraGuide.PendientePalanca;
+            bool point = idle >= Delay && distance > 2.2f && !millPuzzle;
             bearing.style.display = point ? DisplayStyle.Flex : DisplayStyle.None;
             if (point)
             {

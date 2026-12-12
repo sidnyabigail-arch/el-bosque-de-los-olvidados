@@ -47,20 +47,7 @@ namespace ElBosque.EditorTools
                     Line("Tú","«Conté dos puntadas en la cinta de Pip».") }),
                 Node("lapiz",lines:new[]{ Line("Tú","Al margen escribo dónde dejo el lápiz: junto a la campanilla."),
                     Line("Lira","Ya tiene tu letra. Acerca la pata al soporte de cera bajo la caja de testigos. Aún podrás pensarlo.") }));
-            var bellTalk = Dialogue("Registro_Consentimiento",
-                Node("confirmar",lines:new[]{ Line("Lira","Tu hoja y tu huella están listas. Si haces sonar la campanilla, el archivo aprenderá tu firma. ¿Quieres enlazar tu cuaderno?") },
-                     choices:new[]{ Choice("Quiero pensarlo un poco más.","registro_aplazar"),
-                                    Choice("Sí. Quiero registrarme.","registro_firmar"), Choice("Apartar la pata.","") }),
-                Node("registro_aplazar",lines:new[]{ Line("Lira","La hoja se queda aquí. Vuelve cuando tú decidas.") }),
-                Node("registro_firmar",setFlag:CeremonyStation.Registered,lines:new[]{
-                    Line("Brumo","Oigo dos notas. Una aquí, en el atril; la otra viene de la caja."),
-                    Line("Tú","Un momento… ¿Dónde dejé el lápiz? Acabo de tenerlo entre las patas."),
-                    Line("Lira","Mira el margen. Esa letra es tuya."),
-                    Line("Tú","«Dejé el lápiz junto a la campanilla, en el atril». Aquí está."),
-                    Line("Brumo","Y la hoja sigue aquí. Cuando quieras probar el vínculo, toca el soporte de la caja. Escucha qué le contesta.") }));
-
-            bellTalk.Find("confirmar").focusFirstChoice = true;
-            EditorUtility.SetDirty(bellTalk);
+            var bellTalk = ConsentimientoDeLaCeremonia();
 
             CeremonyStation Station(Transform furniture,string name,string id,Vector3 local,CeremonyStation.Step step,DialogueAsset talk)
             {
@@ -91,29 +78,62 @@ namespace ElBosque.EditorTools
             brumo.gameObject.SetActive(false);
         }
 
+        /// <summary>
+        /// C04.04 con el glosario del informe (§6): «el archivo» es el lugar; lo que aprende la firma es la caja (el cuaderno
+        /// queda enlazado con la caja y la campanilla); ninguna voz amiga dice «corregir». El canon (precio, testigos) no cambia.
+        /// </summary>
+        static DialogueNode[] NodosDeLaCeremonia() => new[]{
+            Node("registro_propuesta",next:"registro_preguntas",lines:new[]{
+                Line("Lira","Viste la casa porque tres personas sostuvieron el mismo recuerdo. Podemos dejarte unido a esa red."),
+                Line("Lira","Hasta hoy el archivo no podía tocar tus recuerdos. Si te registras, podrá cambiarlos como los de todos. Lo que fijemos en tu cuaderno quedará a salvo.") }),
+            Node("registro_preguntas",choices:new[]{ Choice("¿Podré dejar de recordar?","registro_precio"),
+                Choice("¿Qué conserva la caja?","registro_testigos"), Choice("Quiero preparar mi anotación.","registro_preparar"),
+                Choice("Necesito pensarlo. Volveré.","") }),
+            Node("registro_precio",next:"registro_preguntas",lines:new[]{ Line("Tú","¿Podré dejar de recordar?"),
+                Line("Lira","Sí. Por eso no vamos a confiar solo en tu memoria."), Line("Brumo","Esta vez habrá más de un testigo.") }),
+            Node("registro_testigos",next:"registro_preguntas",lines:new[]{
+                Line("Lira","Guardará lo que anotes. Si mañana cambia una palabra en un libro del archivo, podremos compararla con la tuya."),
+                Line("Brumo","Y yo estaré aquí para dar fe de que la escribiste tú.") }),
+            Node("registro_preparar",setFlag:CeremonyStation.Prepared,lines:new[]{
+                Line("Lira","El atril está junto a Brumo, frente a la caja. Toma el lápiz y escribe algo que tú mismo hayas visto."),
+                Line("Lira","La última palabra la tendrás cuando toques la campanilla. Puedes marcharte y volver.") }),
+            Node("registro_anotado",lines:new[]{ Line("Lira","Ahora toca el soporte de cera en el frente de la caja. Aún puedes dejarlo aquí y volver más tarde.") }),
+            Node("registro_listo",lines:new[]{ Line("Lira","Vuelve a la campanilla del atril cuando estés listo. La decisión es tuya.") }),
+            Node("registro_hecho",lines:new[]{ Line("Lira","Tu letra permanece en el atril. La caja responde cuando la tocas. Ya podemos sostener un arraigo entre varios.") })
+        };
+
+        static DialogueAsset ConsentimientoDeLaCeremonia()
+        {
+            var bellTalk = Dialogue("Registro_Consentimiento",
+                Node("confirmar",lines:new[]{ Line("Lira","Tu hoja y tu huella están listas. Si haces sonar la campanilla, la caja aprenderá tu firma. ¿Quieres enlazar tu cuaderno?") },
+                     choices:new[]{ Choice("Quiero pensarlo un poco más.","registro_aplazar"),
+                                    Choice("Sí. Quiero registrarme.","registro_firmar"), Choice("Apartar la pata.","") }),
+                Node("registro_aplazar",lines:new[]{ Line("Lira","La hoja se queda aquí. Vuelve cuando tú decidas.") }),
+                Node("registro_firmar",setFlag:CeremonyStation.Registered,lines:new[]{
+                    Line("Brumo","Oigo dos notas. Una aquí, en el atril; la otra viene de la caja."),
+                    Line("Tú","Un momento… ¿Dónde dejé el lápiz? Acabo de tenerlo entre las patas."),
+                    Line("Lira","Mira el margen. Esa letra es tuya."),
+                    Line("Tú","«Dejé el lápiz junto a la campanilla, en el atril». Aquí está."),
+                    Line("Brumo","Y la hoja sigue aquí. Cuando quieras probar el vínculo, toca el soporte de cera de la caja. Escucha qué le contesta.") }));
+            bellTalk.Find("confirmar").focusFirstChoice = true;
+            EditorUtility.SetDirty(bellTalk);
+            return bellTalk;
+        }
+
+        /// <summary>Sustituye los nodos registro_* de Lira en su sitio (idempotente; no toca las entradas de la escena).</summary>
+        static void AplicarNodosDeLaCeremonia(DialogueAsset dialogue)
+        {
+            int at = dialogue.Nodes.FindIndex(n => n.id.StartsWith("registro_",StringComparison.Ordinal));
+            dialogue.Nodes.RemoveAll(n => n.id.StartsWith("registro_",StringComparison.Ordinal));
+            dialogue.Nodes.InsertRange(at < 0 ? dialogue.Nodes.Count : Mathf.Min(at, dialogue.Nodes.Count), NodosDeLaCeremonia());
+            EditorUtility.SetDirty(dialogue);
+        }
+
         static void CeremonyInvitation(Talker lira)
         {
             var dialogue = lira.Conversation;
             dialogue.Nodes.RemoveAll(n => n.id.StartsWith("registro_",StringComparison.Ordinal));
-            dialogue.Nodes.AddRange(new[]{
-                Node("registro_propuesta",next:"registro_preguntas",lines:new[]{
-                    Line("Lira","Viste la casa porque tres personas sostuvieron el mismo recuerdo. Podemos dejarte unido a esa red."),
-                    Line("Lira","Hasta hoy el archivo no sabía leerte. Si te registras, podrá corregir también tus recuerdos. Lo que fijemos en tu cuaderno quedará a salvo.") }),
-                Node("registro_preguntas",choices:new[]{ Choice("¿Podré dejar de recordar?","registro_precio"),
-                    Choice("¿Qué conserva la caja?","registro_testigos"), Choice("Quiero preparar mi anotación.","registro_preparar"),
-                    Choice("Necesito pensarlo. Volveré.","") }),
-                Node("registro_precio",next:"registro_preguntas",lines:new[]{ Line("Tú","¿Podré dejar de recordar?"),
-                    Line("Lira","Sí. Por eso no vamos a confiar solo en tu memoria."), Line("Brumo","Esta vez habrá más de un testigo.") }),
-                Node("registro_testigos",next:"registro_preguntas",lines:new[]{
-                    Line("Lira","Guardará lo que anotes. Si mañana una palabra cambia en el archivo, podremos compararla con la tuya."),
-                    Line("Brumo","Y yo estaré aquí para dar fe de que la escribiste tú.") }),
-                Node("registro_preparar",setFlag:CeremonyStation.Prepared,lines:new[]{
-                    Line("Lira","El atril está junto a Brumo, frente a la caja. Toma el lápiz y escribe algo que tú mismo hayas visto."),
-                    Line("Lira","La última palabra la tendrás cuando toques la campanilla. Puedes marcharte y volver.") }),
-                Node("registro_anotado",lines:new[]{ Line("Lira","Ahora toca el soporte de cera en el frente de la caja. Aún puedes dejarlo aquí y volver más tarde.") }),
-                Node("registro_listo",lines:new[]{ Line("Lira","Vuelve a la campanilla del atril cuando estés listo. La decisión es tuya.") }),
-                Node("registro_hecho",lines:new[]{ Line("Lira","Tu letra permanece en el atril. La caja responde cuando la tocas. Ya podemos sostener un arraigo entre varios.") })
-            });
+            dialogue.Nodes.AddRange(NodosDeLaCeremonia());
             EditorUtility.SetDirty(dialogue);
             var saved = new List<(string flag,string node,bool quiet)>();
             var props = new SerializedObject(lira).FindProperty("laterEntries");

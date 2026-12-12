@@ -28,6 +28,7 @@ namespace ElBosque.DevTools
         const string Checked = "jardin_marca_persistente";
         static string folder;
         static bool fromCeremony;
+        static int plazaVisit = -1;
         string originalBag;
         string[] originalEvidence;
         string originalNote;
@@ -39,10 +40,58 @@ namespace ElBosque.DevTools
 
         public static void Run(string output,bool useCeremonySave=false)
         {
+            plazaVisit = -1;
             folder = output;
             fromCeremony=useCeremonySave;
             Directory.CreateDirectory(output);
             Launch<JardinExpedicionTest>();
+        }
+
+        public static void RunPlaza(string output,int visit)
+        {
+            folder = output;
+            plazaVisit = visit;
+            Directory.CreateDirectory(output);
+            Launch<JardinExpedicionTest>();
+        }
+
+        IEnumerator LlegadaDePlaza(int visit)
+        {
+            bool fuente = visit == 0;
+            if(!Check(Scene=="JardinUltimo" && GameState.HasFlag(GardenFountainLoop.Expedition),"La expedición del Jardín está activa")) yield break;
+            var target=Spot(fuente ? GardenFountainLoop.StationId : GardenGuardian.Stag);
+            yield return WaitFor(()=>Reader.IsGameplay && director.IsCameraSafe && ReferenceEquals(Interactor.Current,target),5);
+            if(!Check(target && ReferenceEquals(Interactor.Current,target) && Interactor.CurrentAvailability==Availability.Ready,
+                "El enfoque inicial ofrece la acción: "+target?.Prompt))yield break;
+            if(fuente && !Check(!GameState.HasFlag(GardenFountainLoop.Observed),"Todavía no se ha observado la fuente"))yield break;
+            if(!fuente && !Check(GardenGreenhouse.Finished && !GameState.HasFlag(GardenGuardian.Consent),
+                "El altar está leído y la Guardiana sigue esperando"))yield break;
+            yield return Press(GamepadButton.South);
+            if(fuente)
+            {
+                yield return WaitFor(()=>GameState.HasFlag(GardenFountainLoop.Observed),9);
+                if (!Check(GameState.HasFlag(GardenFountainLoop.Observed) && !GameState.HasFlag(GardenFountainLoop.Marked),
+                    "A permite observar la salpicadura y deja la tiza pendiente")) yield break;
+                var loop = Fountain;
+                if (!Check(!loop.PathInBloom, "La hilera baja sigue cerrada antes del cotejo")) yield break;
+                yield return Use(loop);
+                yield return WaitFor(() => loop.CanCompare && Reader.IsGameplay && director.IsCameraSafe, 20);
+                if (!Check(loop.CanCompare && loop.ChalkVisible, "La gota se repite junto a la huella de tiza")) yield break;
+                yield return Use(loop);
+                yield return WaitFor(() => loop.PathInBloom, 2);
+                if (!Check(loop.PathInBloom, "Al comparar aparece el camino de corolas bajas")) yield break;
+                var first = loop.FirstPathBloom;
+                yield return Travel(first, .7f);
+                if (blocked) yield break;
+                Check(Flat(Motor.transform.position - first).magnitude < .85f, "El mando alcanza las primeras flores del rodeo desde el brocal");
+            }
+            else
+            {
+                var guardian=FindAnyObjectByType<GardenGuardian>();
+                yield return WaitFor(()=>guardian && guardian.InEncounter,4);
+                Check(guardian && guardian.InEncounter && guardian.BindingsLeft==3,
+                    "A inicia el encuentro con las tres raíces sujetas");
+            }
         }
 
         static string Scene => SceneManager.GetActiveScene().name;
@@ -53,6 +102,7 @@ namespace ElBosque.DevTools
         protected override IEnumerator Checks()
         {
             Bind();
+            if (plazaVisit >= 0) { yield return LlegadaDePlaza(plazaVisit); yield break; }
             if (!Check(Scene == "Valdara", "El ensayo comienza en Valdara")) yield break;
             if (fromCeremony)
             {
@@ -63,6 +113,8 @@ namespace ElBosque.DevTools
             else yield return SituarEnLaBiblioteca();
             if (blocked) yield break;
             yield return Cotejar();
+            if (blocked) yield break;
+            yield return SalirDeLaBiblioteca();
             if (blocked) yield break;
             yield return Pasaje(TravelOut, "JardinUltimo");
             if (blocked) yield break;
@@ -78,10 +130,15 @@ namespace ElBosque.DevTools
             if (blocked) yield break;
             yield return Pasaje(TravelBack, "Valdara");
             if (blocked) yield break;
-            yield return WaitFor(() => director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo", 5);
-            Check(director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo", "Regresar deja al gato dentro de la biblioteca con sus controles");
+            var arco = Spot(TravelOut);
+            Check(arco && Flat(Motor.transform.position - arco.transform.position).magnitude < 1.4f && arco.GetAvailability(Interactor, out _) == Availability.Ready,
+                "Regresar deja al gato bajo el arco de Lira, con sus controles");
+            yield return WaitFor(() => File.ReadAllText(FindAnyObjectByType<SaveSystem>().FilePath).Contains("Llegada · Valdara"), 4);
+            Check(File.ReadAllText(FindAnyObjectByType<SaveSystem>().FilePath).Contains("Llegada · Valdara"), "La captura de destino queda en Valdara al volver");
             ConservaLaPartida();
-            yield return Photo("11-regreso-a-la-biblioteca");
+            yield return Photo("11-regreso-al-arco");
+            yield return EntrarEnLaBiblioteca();
+            if (blocked) yield break;
             yield return ConversarSobreLaFuente();
             if (blocked) yield break;
             yield return Use(Spot("valdara.registro.cuaderno_casa"));
@@ -127,6 +184,46 @@ namespace ElBosque.DevTools
             if (!Check(coherent,"Partida situada con la carta exterior, la nota propia y la expedición por descubrir")) blocked = true;
             var trip = Spot(TravelOut);
             Check(!trip || trip.GetAvailability(Interactor, out _) != Availability.Ready, "Antes del cotejo no se ofrece viajar al Jardín");
+        }
+
+        // El viaje sale por el arco de raíces del claro: la puerta, el pie de la escalera (rodeando la barandilla) y el arco.
+        IEnumerator SalirDeLaBiblioteca()
+        {
+            // Si queda abierta una conversación (con sus opciones), el gato está quieto: se cierra con B antes de andar.
+            Log($"Antes de salir: gato {Motor.transform.position:F2}, quieto={Motor.IsLocked}, charla={talk && talk.IsRunning}, gameplay={Reader.IsGameplay}");
+            if (talk && talk.IsRunning)
+            {
+                yield return Lines();
+                // Las dos preguntas sobre la nota de Nara no ofrecen salida: se pregunta por el Jardín, que es adonde va.
+                if (talk.ShowingChoices && talk.Choices.Any(c => c.target == "nara_pista_jardin"))
+                {
+                    yield return Choose("nara_pista_jardin");
+                    yield return Lines();
+                }
+                else yield return Press(GamepadButton.East);
+                yield return WaitFor(() => !talk.IsRunning, 4);
+            }
+            // Desde la mesa o desde Lira, primero al paso libre delante de la puerta (el mismo punto donde se llega al entrar).
+            var puerta = Spot("valdara.biblioteca.salida");
+            var paso = puerta.InteractionPoint + new Vector3(0, 0, 2.15f);
+            paso.y = Motor.transform.position.y;
+            yield return Route("Hasta la puerta de la biblioteca", paso);
+            if (blocked) { Log($"Parado en {Motor.transform.position:F2}, quieto={Motor.IsLocked}, charla={talk && talk.IsRunning}, gameplay={Reader.IsGameplay}, libre el destino={Motor.IsSpaceFree(paso)}"); yield break; }
+            yield return Use(puerta);
+            if (blocked) yield break;
+            yield return WaitFor(() => Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked, 6);
+            var umbral = Spot("valdara.biblioteca.entrada").transform;
+            yield return Route("De la puerta al pie de la escalera", umbral.TransformPoint(new Vector3(0,0,-2.75f)), umbral.TransformPoint(new Vector3(0,0,-5.45f)));
+        }
+
+        IEnumerator EntrarEnLaBiblioteca()
+        {
+            var umbral = Spot("valdara.biblioteca.entrada").transform;
+            yield return Route("Del arco a la puerta de Lira", umbral.TransformPoint(new Vector3(0,0,-5.45f)), umbral.TransformPoint(new Vector3(0,0,-2.75f)), umbral.TransformPoint(new Vector3(0,0,-1f)));
+            if (blocked) yield break;
+            yield return Use(Spot("valdara.biblioteca.entrada"));
+            if (blocked) yield break;
+            yield return WaitFor(() => director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo" && !Motor.IsLocked && director.IsCameraSafe, 6);
         }
 
         IEnumerator Cotejar()
@@ -266,7 +363,7 @@ namespace ElBosque.DevTools
 
         IEnumerator CapturarCiclo(GardenFountainLoop loop)
         {
-            var flowers = FindObjectsByType<SkinnedMeshRenderer>().Where(r=>r.name.StartsWith("Corolas del")).OrderBy(r=>r.name).ToArray();
+            var flowers = FindObjectsByType<SkinnedMeshRenderer>().Where(r=>r.name.StartsWith("Corolas del") && !r.name.StartsWith("Corolas del camino")).OrderBy(r=>r.name).ToArray();
             var shapes = Resources.FindObjectsOfTypeAll<Transform>()
                 .Where(t=>t.gameObject.scene == loop.gameObject.scene && t.name.StartsWith("Gota lateral"))
                 .OrderBy(t=>t.name).ToArray();
@@ -304,9 +401,10 @@ namespace ElBosque.DevTools
         IEnumerator CargarSlotDelJardinDesdeValdara()
         {
             var save=FindAnyObjectByType<SaveSystem>();
-            // El viaje de vuelta no pide otro guardado: el slot manual sigue siendo el del Jardín.
-            if (!Check(save.HasSave && File.ReadAllBytes(save.FilePath).SequenceEqual(gardenSlot),
-                   "El regreso a la biblioteca conserva el slot manual que se escribió en el Jardín")) {blocked=true;yield break;}
+            // La vuelta actualiza la captura de destino. Para comprobar que una partida guardada en el Jardín se sigue abriendo desde
+            // Valdara, se restituye ese slot manual antes de cargarlo.
+            if (!Check(save.HasSave && gardenSlot != null, "Se conserva la captura manual escrita en el Jardín")) {blocked=true;yield break;}
+            File.WriteAllBytes(save.FilePath, gardenSlot);
             if(!save.Load()) {Stop("No se pudo cargar el slot del Jardín desde Valdara");yield break;}
             yield return WaitFor(()=>Scene=="JardinUltimo",10);
             if(Scene!="JardinUltimo") {Stop("Cargar desde la biblioteca abrió "+Scene);yield break;}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dc3928dd6addee3da73454f3dd60c09, type: 3}
   m_Name: Apertura
   m_EditorClassIdentifier: ElBosque.Runtime::ElBosque.UI.ComicAsset
-  pageSize: {x: 1000, y: 1500}
   lecturaPorEncuadres: 1
+  pageSize: {x: 1000, y: 1500}
   pages:
   - title: La Noche Sin Cielo
     time: 0
@@ -96,7 +96,7 @@ MonoBehaviour:
       particles: 2
       sound: {fileID: 8300000, guid: df63ca59d9f360b69b9188a3e0211761, type: 3}
       captions:
-      - text: "La llamaron la Noche Sin Cielo. Hasta las casas se partían."
+      - text: "La llamaron la Noche Sin Cielo. Hasta las casas se part\xEDan."
         anchor: {x: 0.04, y: 0.22}
         kind: 0
         tail: {x: 0, y: 0}
@@ -281,7 +281,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
       captions:
-      - text: "Los caminos también se cortaban."
+      - text: "Los caminos tambi\xE9n se cortaban."
         anchor: {x: 0.42, y: 0.82}
         kind: 0
         tail: {x: 0, y: 0}
@@ -357,7 +357,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
       captions:
-      - text: "Las familias perdieron sus casas y las pruebas de haber vivido allí."
+      - text: "Las familias perdieron sus casas y las pruebas de haber vivido all\xED."
         anchor: {x: 0.24, y: 0.1}
         kind: 0
         tail: {x: 0, y: 0}
@@ -431,7 +431,8 @@ MonoBehaviour:
       particles: 1
       sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
       captions:
-      - text: "En el bosque, los caminos seguían enteros. Bajo el árbol blanco, los refugiados hicieron un pacto y se quedaron."
+      - text: "En el bosque, los caminos segu\xEDan enteros. Bajo el \xE1rbol blanco,
+          los refugiados hicieron un pacto y se quedaron."
         anchor: {x: 0.04, y: 0.06}
         kind: 0
         tail: {x: 0, y: 0}
@@ -530,7 +531,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "Los campaneros guardan en su torre la historia de cada familia."
+      - text: Los campaneros guardan en su torre la historia de cada familia.
         anchor: {x: 0.03, y: 0.69}
         kind: 0
         tail: {x: 0, y: 0}
@@ -571,7 +572,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 99a1818abfb42d3d185b3afb1f4fde31, type: 3}
       captions:
-      - text: "Fuera, aquella noche terminó. Al bosque aún se entra. Casi nadie sale."
+      - text: "Fuera, aquella noche termin\xF3. Al bosque a\xFAn se entra. Casi nadie
+          sale."
         anchor: {x: 0.03, y: 0.26}
         kind: 0
         tail: {x: 0, y: 0}
@@ -616,7 +618,7 @@ MonoBehaviour:
       particles: 3
       sound: {fileID: 0}
       captions:
-      - text: "Tú creciste lejos, junto al río, con tu madre Alma."
+      - text: "T\xFA creciste lejos, junto al r\xEDo, con tu madre Alma."
         anchor: {x: 0.04, y: 0.12}
         kind: 0
         tail: {x: 0, y: 0}
@@ -661,12 +663,12 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Siempre dejas la ventana abierta."
+      - text: Siempre dejas la ventana abierta.
         anchor: {x: 0.56, y: 0.035}
         kind: 2
         tail: {x: 0.75, y: 0.475}
         hasTail: 1
-      - text: "Así escucho cuándo deja de llover."
+      - text: "As\xED escucho cu\xE1ndo deja de llover."
         anchor: {x: 0.04, y: 0.72}
         kind: 2
         tail: {x: 0.325, y: 0.51}
@@ -704,10 +706,10 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Entonces avísame cuando el río vuelva a estar tranquilo."
+      - text: "Entonces av\xEDsame cuando el r\xEDo vuelva a estar tranquilo."
         anchor: {x: 0.07, y: 0.65}
         kind: 2
-        tail: {x: 1.0, y: 0.86}
+        tail: {x: 1, y: 0.86}
         hasTail: 1
     - id: h_reparacion
       rect:
@@ -732,7 +734,7 @@ MonoBehaviour:
         width: 0
         height: 0
       image: {fileID: 2800000, guid: 2695fdd13cc94f8b9dca79ce33090ab7, type: 3}
-      note: "Dos grapas oscuras sujetan una grieta junto al borde de la taza de hojas."
+      note: Dos grapas oscuras sujetan una grieta junto al borde de la taza de hojas.
       focus: {x: 0.5, y: 0.5}
       zoom: 1
       entrance: 0
@@ -844,7 +846,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Una campanilla sonó dentro del cofre."
+      - text: "Una campanilla son\xF3 dentro del cofre."
         anchor: {x: 0.04, y: 0.05}
         kind: 0
         tail: {x: 0, y: 0}
@@ -890,7 +892,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Junto a la campanilla había un sobre manchado de tierra."
+      - text: "Junto a la campanilla hab\xEDa un sobre manchado de tierra."
         anchor: {x: 0.07, y: 0.79}
         kind: 0
         tail: {x: 0, y: 0}
@@ -960,7 +962,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Una marca de raíz se apagaba en la madera. ¿Habría llegado por ahí el sobre?"
+      - text: "Una marca de ra\xEDz se apagaba en la madera. \xBFHabr\xEDa llegado
+          por ah\xED el sobre?"
         anchor: {x: 0.05, y: 0.05}
         kind: 0
         tail: {x: 0, y: 0}
@@ -996,12 +999,15 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 3e5de92eaf4ee38b5956302c9fefc7c5, type: 3}
       captions:
-      - text: "«Alma: los caminos están perdiendo sus nombres. Pronto no podré sostenerlos. Si aún tienes mi campanilla, conserva su sonido y busca la torre."
+      - text: "\xABAlma: los caminos est\xE1n perdiendo sus nombres. Pronto no podr\xE9
+          sostenerlos. Si a\xFAn tienes mi campanilla, conserva su sonido y busca
+          la torre."
         anchor: {x: 0.065, y: 0.045}
         kind: 1
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "He intentado volver. No quiero olvidarte antes de que sepas por qué me quedé. Mamá»."
+      - text: "He intentado volver. No quiero olvidarte antes de que sepas por qu\xE9
+          me qued\xE9. Mam\xE1\xBB."
         anchor: {x: 0.09, y: 0.63}
         kind: 1
         tail: {x: 0, y: 0}
@@ -1038,7 +1044,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "En la foto, tu madre de niña y Nara, tu abuela."
+      - text: "En la foto, tu madre de ni\xF1a y Nara, tu abuela."
         anchor: {x: 0.06, y: 0.73}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1082,15 +1088,20 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Mi madre me dio esa campanilla el día que salí del bosque."
+      - text: "Mi madre me dio esa campanilla el d\xEDa que sal\xED del bosque."
         anchor: {x: 0.035, y: 0.075}
         kind: 2
         tail: {x: 0.415, y: 0.5}
         hasTail: 1
-      - text: "Entonces está viva."
+      - text: "Entonces est\xE1 viva."
         anchor: {x: 0.72, y: 0.66}
         kind: 2
         tail: {x: 0.58, y: 0.565}
+        hasTail: 1
+      - text: "Suena distinto cuando algo no est\xE1 donde debe."
+        anchor: {x: 0.035, y: 0.62}
+        kind: 2
+        tail: {x: 0.415, y: 0.5}
         hasTail: 1
   - title: "Lo que Alma no cont\xF3"
     time: 0
@@ -1129,7 +1140,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "¿Por qué nunca volviste?"
+      - text: "\xBFPor qu\xE9 nunca volviste?"
         anchor: {x: 0.05, y: 0.7}
         kind: 2
         tail: {x: 0.485, y: 0.41}
@@ -1174,7 +1185,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: 85909584d9d2f0704adcbfed47b6bc56, type: 3}
       captions:
-      - text: "«Yo nací en ese bosque.\nHace 22 años quise marcharme, pero el bosque ya no dejaba salir a nadie»."
+      - text: "\xABYo nac\xED en ese bosque.\nHace 22 a\xF1os quise marcharme, pero
+          el bosque ya no dejaba salir a nadie\xBB."
         anchor: {x: 0.025, y: 0.045}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1221,12 +1233,13 @@ MonoBehaviour:
       particles: 2
       sound: {fileID: 8300000, guid: f768571b4955d1199b1329df0343345b, type: 3}
       captions:
-      - text: "«Tu abuela conocía un paso viejo que ya nadie usaba»."
+      - text: "\xABTu abuela conoc\xEDa un paso viejo que ya nadie usaba\xBB."
         anchor: {x: 0.035, y: 0.035}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "«Lo abrió con su sello de campanera.\nEl sello se consumió mientras yo cruzaba»."
+      - text: "\xABLo abri\xF3 con su sello de campanera.\nEl sello se consumi\xF3
+          mientras yo cruzaba\xBB."
         anchor: {x: 0.46, y: 0.72}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1264,7 +1277,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "«Antes de separarnos me puso su campanilla en las manos»."
+      - text: "\xABAntes de separarnos me puso su campanilla en las manos\xBB."
         anchor: {x: 0.04, y: 0.68}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1303,7 +1316,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: c5db855efa7054b9e8965db9b812b75a, type: 3}
       captions:
-      - text: "«Ella se quedó dentro.\nAlguien tenía que seguir cuidando de Valdara, nuestra aldea»."
+      - text: "\xABElla se qued\xF3 dentro.\nAlguien ten\xEDa que seguir cuidando
+          de Valdara, nuestra aldea\xBB."
         anchor: {x: 0.045, y: 0.68}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1342,7 +1356,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "«El paso se cerró detrás de mí.\nNo he vuelto a verla»."
+      - text: "\xABEl paso se cerr\xF3 detr\xE1s de m\xED.\nNo he vuelto a verla\xBB."
         anchor: {x: 0.06, y: 0.08}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1381,7 +1395,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Porque allí todavía saben cómo retenerme.\nY porque tuve miedo de no poder regresar contigo."
+      - text: "Porque all\xED todav\xEDa saben c\xF3mo retenerme.\nY porque tuve
+          miedo de no poder regresar contigo."
         anchor: {x: 0.03, y: 0.04}
         kind: 2
         tail: {x: 0.32, y: 0.545}
@@ -1423,17 +1438,19 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "El bosque recuerda a todos los que vivieron en él, y así los retiene.\nA ti nunca te ha visto."
+      - text: "El bosque recuerda a todos los que vivieron en \xE9l, y as\xED los
+          retiene.\nA ti nunca te ha visto."
         anchor: {x: 0.035, y: 0.035}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "Yo no estoy en sus recuerdos."
+      - text: Yo no estoy en sus recuerdos.
         anchor: {x: 0.025, y: 0.64}
         kind: 2
         tail: {x: 0.35, y: 0.44}
         hasTail: 1
-      - text: "Por eso no podrá hacerte olvidar.\nPero tampoco te abrirá los caminos."
+      - text: "Por eso no podr\xE1 hacerte olvidar.\nPero tampoco te abrir\xE1 los
+          caminos."
         anchor: {x: 0.44, y: 0.78}
         kind: 2
         tail: {x: 0.68, y: 0.3}
@@ -1505,7 +1522,7 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Alma intentó detenerte. Luego te ayudó a preparar el bolso."
+      - text: "Alma intent\xF3 detenerte. Luego te ayud\xF3 a preparar el bolso."
         anchor: {x: 0.05, y: 0.03}
         kind: 0
         tail: {x: 0, y: 0}
@@ -1546,12 +1563,14 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 8300000, guid: f0e4a4a1a9f98aab0b478729f712eddd, type: 3}
       captions:
-      - text: "Al amanecer te entregó la campanilla y te enseñó a sujetarla para que no sonara sin querer."
+      - text: "Al amanecer te entreg\xF3 la campanilla y te ense\xF1\xF3 a sujetarla
+          para que no sonara sin querer."
         anchor: {x: 0.03, y: 0.02}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "Si algo cambia y tú lo recuerdas distinto, apúntalo y guárdalo junto a la campanilla."
+      - text: "Si algo cambia y t\xFA lo recuerdas distinto, ap\xFAntalo y gu\xE1rdalo
+          junto a la campanilla."
         anchor: {x: 0.57, y: 0.65}
         kind: 2
         tail: {x: 0.635, y: 0.465}
@@ -1588,7 +1607,9 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "Voy a encontrarla.\nY volveremos."
+      - text: 'Voy a encontrarla.
+
+          Y volveremos.'
         anchor: {x: 0.035, y: 0.68}
         kind: 2
         tail: {x: 0.7, y: 0.44}
@@ -1628,7 +1649,8 @@ MonoBehaviour:
       particles: 0
       sound: {fileID: 0}
       captions:
-      - text: "No prometas que podrás arreglarlo todo.\nPromete que pedirás ayuda."
+      - text: "No prometas que podr\xE1s arreglarlo todo.\nPromete que pedir\xE1s
+          ayuda."
         anchor: {x: 0.06, y: 0.7}
         kind: 2
         tail: {x: 0.66, y: 0.55}
@@ -1743,12 +1765,13 @@ MonoBehaviour:
       particles: 1
       sound: {fileID: 8300000, guid: 210c3dd1c40f0c7abbcd916ee6eda199, type: 3}
       captions:
-      - text: "Has venido a Valdara para buscar a Nara, tu abuela."
+      - text: Has venido a Valdara para buscar a Nara, tu abuela.
         anchor: {x: 0.08, y: 0.615}
         kind: 0
         tail: {x: 0, y: 0}
         hasTail: 0
-      - text: "Tu madre te dio una campanilla y una advertencia: conserva pruebas de lo que recuerdas."
+      - text: 'Tu madre te dio una campanilla y una advertencia: conserva pruebas
+          de lo que recuerdas.'
         anchor: {x: 0.08, y: 0.8}
         kind: 0
         tail: {x: 0, y: 0}

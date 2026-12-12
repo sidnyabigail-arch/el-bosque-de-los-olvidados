@@ -19,6 +19,8 @@ namespace ElBosque.Weather
         static readonly int Huellas = Shader.PropertyToID("_Huellas");
         static readonly int VentanaHuellas = Shader.PropertyToID("_VentanaHuellas");
         static readonly int Senda = Shader.PropertyToID("_Senda");
+        static MantoNieve mantoPublicado;
+        readonly Texture2D cartaRegional;
         readonly Texture2D tramos;
         float depositoPrevio = -1f, edadPrevia = -1f;
         const int Capacidad = 96;
@@ -47,6 +49,8 @@ namespace ElBosque.Weather
             if (!camino || !tramos.LoadImage(camino.bytes)) throw new FileNotFoundException("Falta el plano de nieve de Cumbres.");
             suelo = LeeSuperficies(recurso);
             pintura = new Material(shader) { name = "Nieve reciente y pisadas de Cumbres" };
+            // La cobertura pintada de los materiales exteriores consulta el mismo techo cenital.
+            cartaRegional = carta;
             pintura.SetTexture(Carta, carta);
             pintura.SetTexture(Senda, tramos);
             pintura.SetVector(Rectangulo, ClimaRegional.RectanguloCarta(true));
@@ -131,6 +135,13 @@ namespace ElBosque.Weather
 
         public void Actualizar(float tiempo, float cantidad)
         {
+            if (mantoPublicado != this)
+            {
+                Shader.SetGlobalTexture("_ElBosqueAlturasNevadas", cartaRegional);
+                Shader.SetGlobalVector("_ElBosqueRectNieve", ClimaRegional.RectanguloCarta(true));
+                mantoPublicado = this;
+                depositoPrevio = -1f;
+            }
             capa.enabled = cantidad > .002f;
             if (depositoPrevio != cantidad) { pintura.SetFloat(Deposito, cantidad); Shader.SetGlobalFloat(Escarcha, cantidad); depositoPrevio = cantidad; }
             float edad = Mathf.Clamp01((tiempo - ultimaImpresion) / Recubrimiento);
@@ -199,7 +210,13 @@ namespace ElBosque.Weather
         public void Ocultar()
         {
             if (capa) capa.enabled = false;
-            Shader.SetGlobalFloat(Escarcha, 0f);
+            if (mantoPublicado == this)
+            {
+                Shader.SetGlobalFloat(Escarcha, 0f);
+                Shader.SetGlobalVector("_ElBosqueRectNieve", Vector4.zero);
+                Shader.SetGlobalTexture("_ElBosqueAlturasNevadas", (Texture)null);
+                mantoPublicado = null;
+            }
             depositoPrevio = -1f;
         }
 

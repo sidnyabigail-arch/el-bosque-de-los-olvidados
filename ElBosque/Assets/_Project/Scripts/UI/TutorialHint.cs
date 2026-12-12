@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ElBosque.Core;
 using UnityEngine;
 
 namespace ElBosque.UI
@@ -10,12 +11,13 @@ namespace ElBosque.UI
     [RequireComponent(typeof(BoxCollider))]
     public class TutorialHint : MonoBehaviour
     {
-        public enum Action { Attack, Dodge, Interact, Resonate, Run, Notebook }
+        public enum Action { Attack, Dodge, Interact, Resonate, Run, Notebook, Move }
 
         static readonly List<TutorialHint> all = new List<TutorialHint>();
 
         [SerializeField] Action action;
         [SerializeField] string text = "Golpear";
+        [SerializeField] string hideAfterFlag;
 
         BoxCollider volume;
 
@@ -39,7 +41,8 @@ namespace ElBosque.UI
             {
                 Vector3 local = hint.transform.InverseTransformPoint(point) - hint.volume.center;
                 Vector3 half = hint.volume.size * 0.5f;
-                if (Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z) return hint;
+                if (Mathf.Abs(local.x) <= half.x && Mathf.Abs(local.y) <= half.y && Mathf.Abs(local.z) <= half.z
+                    && (string.IsNullOrEmpty(hint.hideAfterFlag) || !GameState.HasFlag(hint.hideAfterFlag))) return hint;
             }
             return null;
         }

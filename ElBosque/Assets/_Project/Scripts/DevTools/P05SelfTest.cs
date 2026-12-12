@@ -110,7 +110,7 @@ namespace ElBosque.DevTools
             Expect(Same(Interactor.Current, box) && Interactor.BlockedReason == "Necesitas algo que registrar", $"Caja de testigos sin prueba: «{Interactor.BlockedReason}»");
 
             yield return Approach(bed.InteractionPoint, CameraDirector.Mode.Ter);
-            Expect(Same(Interactor.Current, bed) && Interactor.BlockedReason == "Antes: registra la cinta en la caja de testigos",
+            Expect(Same(Interactor.Current, bed) && Interactor.CurrentAvailability == Availability.Blocked && Interactor.BlockedReason?.Contains("cinta a salvo en su caja") == true,
                 $"No se puede descansar sin registrar la cinta: «{Interactor.BlockedReason}»");
 
             yield return Approach(new Vector3(-6.9f, 0.03f, -1.1f), CameraDirector.Mode.Iso);

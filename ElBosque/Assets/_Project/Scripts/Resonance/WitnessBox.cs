@@ -25,7 +25,8 @@ namespace ElBosque.Resonance
         [SerializeField] float ceremonySeconds = 1.2f;
 
         public bool IsRegistered => GameState.IsConsumed(PersistentId);
-        public override string Prompt => $"Registrar la {proofItem.DisplayName}";
+        bool GuestBox => PersistentId == "valdara.caja_testigos.cinta";
+        public override string Prompt => GuestBox ? "Poner la cinta y tocar la campanilla" : $"Registrar la {proofItem.DisplayName}";
 
         void Awake()
         {
@@ -38,6 +39,7 @@ namespace ElBosque.Resonance
             blockedReason = null;
             if (IsRegistered) return Availability.Hidden;
             if (Inventory.Has(proofItem, 1)) return Availability.Ready;
+            if (GuestBox) return Availability.Hidden;
             blockedReason = "Necesitas algo que registrar";
             return Availability.Blocked;
         }
@@ -48,7 +50,7 @@ namespace ElBosque.Resonance
             GameState.SetFlag(preservedFlag);
             Notebook.Record(evidence, where);
             Notebook.SetObjective(objectiveAfter);
-            Messages.Show($"Prueba registrada: {evidence.Title}");
+            if (!GuestBox) Messages.Show($"Prueba registrada: {evidence.Title}");
             StartCoroutine(Ceremony());
             return null;
         }

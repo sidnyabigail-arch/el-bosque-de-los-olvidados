@@ -12,6 +12,7 @@ namespace ElBosque.Mission
         public enum Sign { Corola, Gotas, Atardecer }
         public const string Complete = "jardin_tres_soportes_examinados";
         public const string Conduit = "jardin_conducto_del_soporte_visto";
+        public const string ConduitFilm = "jardin.corto.entrada_de_cristal";
         public const string Reported = "jardin_soportes_compartidos";
         const string Corola = "jardin.ciclo.corola", Gotas = "jardin.ciclo.gotas", Sol = "jardin.ciclo.sol";
         const float TravelSeconds = .78f;
@@ -124,6 +125,11 @@ namespace ElBosque.Mission
                     if (!GameState.HasFlag(Conduit))
                     {
                         GameState.SetFlag(Conduit);
+                        var landing = GardenGreenhouse.ExteriorLanding;
+                        if (landing)
+                            GardenFountainLoop.ShowLandmark(gameObject, interactor.Motor, ConduitFilm, landing,
+                                landing.forward * 4f + landing.right * 1.4f + Vector3.up * 2.4f,
+                                -landing.forward + Vector3.up * 1.1f, "El conducto llega hasta esa puerta de cristal.");
                         Notebook.NotePlace("Conducto de la estela oriental", "El cilindro y la estela llevan el mismo signo. Las raíces siguen tensas. El conducto de luz continúa hasta el invernadero.");
                     }
                     Messages.Show("Las mismas tres gotas que en el cilindro. Las raíces siguen tensas y el conducto entra en el invernadero.");

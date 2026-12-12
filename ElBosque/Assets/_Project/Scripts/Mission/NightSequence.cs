@@ -76,6 +76,8 @@ namespace ElBosque.Mission
         bool sleepRequested;
         bool foldRequested;
 
+        const string FoldReactionId = "valdara.reaccion_casa_plegada";
+        bool foldReactionPending;
         bool dialoguePending;
         bool dialogueRunning;
         bool cinematic;
@@ -95,7 +97,9 @@ namespace ElBosque.Mission
         {
             if (requireNightBeforeRest) RestoreValdaraNight();
             Step step = Current;
-            timeOfDay.Apply(step >= Step.Dawn ? TimeOfDay.Phase.Dawn : step >= Step.Night ? TimeOfDay.Phase.Night : TimeOfDay.Phase.Evening);
+            // C13.06 prevalece sobre el paso de la primera noche que conservan algunas partidas de campaña.
+            bool morning = step >= Step.Dawn || (requireNightBeforeRest && GameState.Reached(HeartJourney.Restored));
+            timeOfDay.Apply(morning ? TimeOfDay.Phase.Dawn : step >= Step.Night ? TimeOfDay.Phase.Night : TimeOfDay.Phase.Evening);
             if (requireNightBeforeRest && step == Step.Night && GameState.HasFlag(WakeFlag)
                 && !GameState.HasFlag(DoorFlag) && pipWakePoint != null)
                 pip.transform.SetPositionAndRotation(pipWakePoint.position, pipWakePoint.rotation);
@@ -132,20 +136,32 @@ namespace ElBosque.Mission
 
         // ---------- descanso ----------
 
+        // La cama no es una lista de requisitos: cada bloqueo es un motivo de Brumo con su señal en el mundo (el borde dorado de la
+        // caja mientras la cinta espera; las raíces y la ranura de bronce junto al pozo mientras falta elegir). El paso exacto, en el cuaderno.
+        const string PendingRibbonReason = "Brumo no apagará la lámpara sin dejar la cinta a salvo en su caja, junto al farol.";
+        const string PendingChoiceReason = "Antes de dormir, elige qué lugar proteger esta noche en el soporte del pozo.";
+
+        string BeforeRibbon()
+        {
+            if (!requireNightBeforeRest) return PendingRibbonReason;
+            if (!GameState.Reached("brumo_conocido")) return "Primero debería pedirle a Brumo un sitio para pasar la noche.";
+            if (!GameState.Reached("valdara.pip_farol")) return "Me falta colgar el farol con Pip en el porche.";
+            return "Brumo me espera junto al farol. Voy a poner la cinta de Pip en su caja.";
+        }
+
         /// <summary>Qué se puede hacer en la cama ahora. Null = se puede dormir.</summary>
         public string RestBlockedReason(string requiredFlag)
         {
             switch (Current)
             {
                 case Step.Evening:
-                    if (requireNightBeforeRest && !GameState.HasFlag(nightFlag))
-                        return "Vuelve a la cabaña. Brumo quiere terminar el registro de la cinta.";
+                    if (requireNightBeforeRest && !GameState.HasFlag(nightFlag)) return BeforeRibbon();
                     goto case Step.Night;
                 case Step.Night:
                     if (GameState.HasFlag(WakeFlag))
                         return requireNightBeforeRest ? "Pip te espera. Acompáñalo hasta su puerta." : "Los golpes vienen de la puerta de Pip.";
-                    if (!GameState.HasFlag(requiredFlag)) return "Antes: registra la cinta en la caja de testigos";
-                    if (!AnchorNetwork.HasChoice) return "Antes de dormir, confirma con el soporte de Mora qué proteger: el atajo o el depósito.";
+                    if (!GameState.HasFlag(requiredFlag)) return BeforeRibbon();
+                    if (!AnchorNetwork.HasChoice) return PendingChoiceReason;
                     return null;
                 case Step.Displaced:
                     return null;
@@ -166,6 +182,11 @@ namespace ElBosque.Mission
         {
             // Guardado previo (§12.2): cargar aquí vuelve a la tarde con todo preparado.
             bool playsWake = sleepCutscene != null && !sleepCutscene.HasPlayed;
+            if (playsWake && requireNightBeforeRest && wakePoint && wakePoint.parent)
+            {
+                var cabinDoor = wakePoint.parent.Find("Puerta");
+                if (cabinDoor && cabinDoor.TryGetComponent(out Door door)) door.CloseForRest();
+            }
             saves.RequestSave("Antes de la noche", playsWake && requireNightBeforeRest ? string.Empty : null);
             if (playsWake)
             {
@@ -250,6 +271,15 @@ namespace ElBosque.Mission
 
         void Update()
         {
+            // Al volver de INS ya hemos oído al eco. Pip, el del porche, busca al gato
+            // desde la primera réplica. También funciona al cargar en LockSeen.
+            if (requireNightBeforeRest && (dialoguePending || dialogueRunning) && pip && pip.activeInHierarchy)
+            {
+                Vector3 toCat = Vector3.ProjectOnPlane(player.transform.position - pip.transform.position, Vector3.up);
+                if (toCat.sqrMagnitude > .001f)
+                    pip.transform.rotation = Quaternion.RotateTowards(pip.transform.rotation,
+                        Quaternion.LookRotation(toCat), 480f * Time.deltaTime);
+            }
             // El diálogo espera a que la cámara vuelva de la inspección y haya control (§11.7).
             if (dialoguePending && director.IsCameraSafe && input.IsGameplay && !runner.IsRunning)
             {
@@ -265,6 +295,11 @@ namespace ElBosque.Mission
 
             if (Current == Step.Fight && !foldRequested && !cinematic && encounter.Current == EncounterController.State.Completed) BeginCinematic();
             if (cinematic) UpdateCinematic();
+            if (foldReactionPending && director.IsCameraSafe && input.IsGameplay && !runner.IsRunning && !Cinematics.Playing)
+            {
+                foldReactionPending = false;
+                Messages.Show("¿Pip…? ¿Elio?");
+            }
         }
 
         void BeginFight()
@@ -359,6 +394,8 @@ namespace ElBosque.Mission
         public void FinishDisplacement()
         {
             foldRequested = false;
+            // Se consume antes de solicitar el guardado: al cargar no se vuelve a iniciar.
+            foldReactionPending = GameState.TryConsume(FoldReactionId);
             Notebook.SetObjective(RetreatObjective);
             saves.RequestSave("Tras la desaparición");
         }

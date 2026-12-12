@@ -62,10 +62,10 @@ namespace ElBosque.EditorTools
             {
                 var c=Pieza(id).AddComponent<HojaMovil>(); c.Configurar(flag,delta,bisagra,grados); return c;
             }
-            void Uso(string id,AccionCumbres tipo,int indice,Vector3 ubicacion,float cota,int prioridad=0)
+            void Uso(string id,AccionCumbres tipo,int indice,Vector3 ubicacion,float cota,int prioridad=0,Transform soporte=null)
             {
                 GameObject objeto=Pieza(id);
-                Transform punto=Group("Punto de interacción · "+tipo,objeto.transform); punto.position=ubicacion;
+                Transform punto=Group("Punto de interacción · "+tipo,soporte ? soporte : objeto.transform); punto.position=ubicacion;
                 var accion=objeto.AddComponent<PuntoDeUso>(); accion.Configurar(recorrido,tipo,indice,punto,cota);
                 Set(accion,"priority",property=>property.intValue=prioridad);
             }
@@ -103,7 +103,7 @@ namespace ElBosque.EditorTools
             var palanca=Pieza("Palanca_De_Retorno").transform;
             Vector3 meseta=estaciones["palanca"];
             Vector3 haciaMeseta=Vector3.ProjectOnPlane(meseta-palanca.position,Vector3.up).normalized;
-            Uso("Palanca_De_Retorno",AccionCumbres.Palanca,0,palanca.position+haciaMeseta*.52f+Vector3.up*.70f,meseta.y);
+            Uso("Palanca_De_Retorno",AccionCumbres.Palanca,0,palanca.position+haciaMeseta*1.07f+Vector3.up*.70f,meseta.y);
             Vector3 pie=estaciones["pie_retorno"],centro=vanos["atajo"].mundo;
             Uso("Candado_De_Campana",AccionCumbres.Candado,0,centro+(pie-centro).normalized*.30f+Vector3.up*.58f,pie.y);
 
@@ -130,7 +130,7 @@ namespace ElBosque.EditorTools
                 // Las ruedas visibles están a 2,23 m. La interacción está en la varilla baja de cada tambor.
                 float lateral=Vector3.Dot(Pieza(ruedas[i]).transform.position-mecanismo.position,mecanismo.right);
                 Vector3 punto=mando+mecanismo.right*lateral;
-                Uso(ruedas[i],AccionCumbres.Disco,i,punto,pieTorre.y,1);
+                Uso(ruedas[i],AccionCumbres.Disco,i,punto,pieTorre.y,1,mecanismo);
             }
             Uso("Mecanismo_Del_Oficio",AccionCumbres.Firma,0,mando-mecanismo.forward*.07f,pieTorre.y,-1);
             Vector3 roca=vanos["gruta"].mundo;

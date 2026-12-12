@@ -52,6 +52,31 @@ namespace ElBosque.Interaction
 
         BookReading book;
         void Awake() => book = GetComponent<BookReading>();
+        public void ConfigureInterior(string id, string objectLabel, string heading, string text,
+            Transform stand, Transform detail)
+        {
+            SetRuntimeId(id);
+            label = objectLabel;
+            title = heading;
+            body = text;
+            actorPoint = stand;
+            subject = detail;
+            director = FindAnyObjectByType<CameraDirector>();
+        }
+
+        // Marco de las tres cartas de C07, activado al montar el arte del escritorio.
+        Camera camaraDelRegistro;
+        public void EnmarcarDocumentoDelRelojero()
+        {
+            camaraDelRegistro = director.GetComponent<Camera>();
+            readFromReach = false;
+            actorPoint.localPosition = new Vector3(0f, .02f, -.83f);
+            actorPoint.localRotation = Quaternion.identity;
+            lean = 0f;
+            yawLimit = 1.5f;
+            pitchLimits = new Vector2(-3f, 3f);
+        }
+
         public string Title => title;
         public string Body => body;
         public Vector3 ActorPosition => actorPoint.position;
@@ -71,6 +96,9 @@ namespace ElBosque.Interaction
             blockedReason = null;
             if (!director.CanInspect || (!string.IsNullOrEmpty(hiddenFrom) && GameState.Reached(hiddenFrom))) return Availability.Hidden;
             if (!string.IsNullOrEmpty(requiredFlag) && !GameState.Reached(requiredFlag)) return Availability.Hidden;
+            if (camaraDelRegistro && (!interactor || !interactor.Motor ||
+                Mathf.Abs(interactor.Motor.transform.position.y - actorPoint.position.y) > .22f))
+                return Availability.Hidden;
             if (readFromReach || interactor.Motor.IsSpaceFree(actorPoint.position)) return Availability.Ready;
             blockedReason = "Algo ocupa el sitio";
             return Availability.Blocked;
@@ -97,15 +125,29 @@ namespace ElBosque.Interaction
         public CameraPose Pose(Vector3 eyes, float yaw, float pitch)
         {
             Vector3 position = EyePosition(eyes);
-            Quaternion look = Quaternion.LookRotation(subject.position - position, Vector3.up);
+            Vector3 objetivo = subject.position;
+            float fov = fieldOfView;
+            float sesgo = 0f;
+            if (camaraDelRegistro)
+            {
+                objetivo = transform.TransformPoint(new Vector3(0f, .519f, .068f));
+                // La cartela comienza en x=.59. Apuntar a x=.31 deja espacio para todo el pliego.
+                // Se conserva al menos el ángulo horizontal de una cámara 1,8:1 al estrechar la ventana.
+                float aspecto = camaraDelRegistro.aspect;
+                float tangente = Mathf.Tan(29f * Mathf.Deg2Rad) * Mathf.Max(1f, 1.8f / aspecto);
+                sesgo = Mathf.Atan(.38f * Mathf.Min(aspecto, 2.33f) * tangente) * Mathf.Rad2Deg;
+                fov = 2f * Mathf.Atan(tangente) * Mathf.Rad2Deg;
+            }
+            Quaternion look = Quaternion.LookRotation(objetivo - position, Vector3.up);
+            if (camaraDelRegistro) look *= Quaternion.AngleAxis(sesgo, Vector3.up);
             Quaternion rotation = Quaternion.AngleAxis(yaw, Vector3.up) * look * Quaternion.AngleAxis(pitch, Vector3.right);
-            float distance = Vector3.Distance(position, subject.position);
+            float distance = Vector3.Distance(position, objetivo);
             return new CameraPose
             {
                 Position = position,
                 Rotation = rotation,
                 Focus = position + rotation * Vector3.forward * distance,
-                FieldOfView = fieldOfView,
+                FieldOfView = fov,
             };
         }
 

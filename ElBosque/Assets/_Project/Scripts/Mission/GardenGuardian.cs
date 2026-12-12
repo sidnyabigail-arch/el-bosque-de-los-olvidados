@@ -42,12 +42,22 @@ namespace ElBosque.Mission
         float timer, held, energy = 1, consentGesture;
         bool struck, wasWindow, running, restored, toggledOn;
         int released;
+        const float ChargeRadius = .72f;
+        static GardenGuardian active;
+        LineRenderer chargeArea;
+        GardenRootWarnings roots;
+        bool otherSide;
+        public int BindingsLeft => bindings.Length - released;
+        internal bool MarkedByRoot(Vector3 point) => roots != null && roots.Contains(point);
         public bool InEncounter => running;
         public bool Window => released == 0 || timer >= Anticipation + Charge;
         public CatMotor Cat => cat;
         public bool AllFree => released == 3;
-        public static string CurrentObjective => GameState.HasFlag(Change) ? "El Jardín vuelve a crecer. Llevas el testimonio de Cambio en el cuaderno." :
+        public static string CurrentObjective => GameState.HasFlag(Change) ? "Tienes el testimonio de Cambio. Vuelve a Valdara por el poste junto al arco de entrada." :
             GameState.HasFlag(Consent) ? "¿Qué principio protege el sello de los cristales? La Guardiana te ha pedido terminar la espera." :
+            active && active.AllFree ? "Las tres raíces se han soltado. Acércate a escuchar a la Guardiana." :
+            active && active.released == 2 ? "Queda una sujeción. Cuando las astas descansen, haz sonar la campanilla junto al relieve descubierto." :
+            active && active.released == 1 ? "Quedan dos sujeciones. Busca los nudos de las otras dos estelas." :
             "Las tres estelas sujetan a la Guardiana. Las raíces alcanzan sus astas. ¿Qué ocurre cuando se aflojan?";
         void Start()
         {
@@ -67,8 +77,21 @@ namespace ElBosque.Mission
         }
         void OnDisable()
         {
-            if (health != null) health.Died -= Fall;
-            if (running && director) director.CombatActive = false;
+            if (active == this) active = null;
+            if (health) health.Died -= Fall;
+            if (running && director && lane && surge && stagBody && antlers) Leave();
+            else if (running && director) director.CombatActive = false;
+            roots?.Hide();
+        }
+        void OnEnable()
+        {
+            active = this;
+            if (health) health.Died += Fall;
+        }
+        void OnDestroy()
+        {
+            roots?.Dispose();
+            if (chargeArea) Destroy(chargeArea.gameObject);
         }
         public void Approach()
         {
@@ -109,7 +132,7 @@ namespace ElBosque.Mission
                 timer = 0;
                 BeginCharge();
                 Messages.Show(released == 1 ? "La cuerda se tensa y marca el suelo. Puedes apartarte antes de que tire." :
-                    "La segunda estela cede. La última raíz tira con fuerza por el surco marcado.");
+                    "Evita el surco y las dos hojas encendidas.");
             }
             DrawBindings();
         }
@@ -149,10 +172,12 @@ namespace ElBosque.Mission
             bool warning = timer < Anticipation;
             bool moving = !warning && !Window;
             lane.enabled = warning || moving;
+            if (chargeArea) chargeArea.enabled = lane.enabled;
             surge.gameObject.SetActive(moving);
             if (warning) Pose(.38f * Mathf.SmoothStep(0,1,timer / Anticipation));
-            if (moving)
+            if (moving || (timer >= Anticipation + Charge && !wasWindow))
             {
+                // Incluye el último tramo aunque un fotograma caiga ya en la pausa.
                 float t = Mathf.Clamp01((timer - Anticipation) / Charge);
                 float last = Mathf.Clamp01((timer - Anticipation - Time.deltaTime) / Charge);
                 Vector3 p = Vector3.Lerp(from,to,t);
@@ -162,14 +187,20 @@ namespace ElBosque.Mission
                 Vector3 step = p-tail;
                 float ratio = step.sqrMagnitude > .00001f ? Mathf.Clamp01(Vector3.Dot(pos-tail,step)/step.sqrMagnitude) : 0;
                 Vector3 delta = pos - (tail + step*ratio);
-                if (!struck && delta.x*delta.x+delta.z*delta.z < .72f*.72f)
+                bool inLane = delta.x*delta.x + delta.z*delta.z < ChargeRadius*ChargeRadius;
+                if (!struck && (inLane || MarkedByRoot(pos)))
                 {
                     struck = true;
-                    if (released >= 2) health.TakeHit(new Hit { Source = gameObject, Direction = (to-from).normalized, Amount = 1 });
+                    if (released >= 2)
+                    {
+                        Vector3 push = inLane ? to-from : Vector3.ProjectOnPlane(pos-GardenRootWarnings.Center,Vector3.up);
+                        health.TakeHit(new Hit { Source = gameObject, Direction = push.normalized, Amount = 1 });
+                        if (!running) return; // Fall ya devolvió al gato a la escalinata.
+                    }
                 }
             }
             if (wasWindow != Window) { wasWindow = Window; DrawBindings(); }
-            if (Window) Pose(0);
+            if (Window) { roots?.Hide(); Pose(0); }
         }
         void BeginCharge()
         {
@@ -177,9 +208,46 @@ namespace ElBosque.Mission
             wasWindow = false;
             from = new Vector3(5.8f, .66f, 14.8f);
             Vector3 direction = Vector3.ProjectOnPlane(cat.transform.position-from,Vector3.up).normalized;
-            to = from + direction * 8f;
+            if (direction == Vector3.zero) direction = (GardenRootWarnings.Center-from).normalized;
+            // Limita tanto el surco como la embestida a la terraza, antes de la escalinata.
+            Vector3 local = from - GardenRootWarnings.Center;
+            Vector2 o = new Vector2(local.x / 5.25f, local.z / 3.70f);
+            Vector2 d = new Vector2(direction.x / 5.25f, direction.z / 3.70f);
+            float b = Vector2.Dot(o,d);
+            float exit = (Mathf.Sqrt(b*b + d.sqrMagnitude*(1-o.sqrMagnitude))-b)/d.sqrMagnitude;
+            to = from + direction * Mathf.Min(8f,exit);
+            if (released == 2)
+            {
+                roots ??= new GardenRootWarnings(transform);
+                foreach (var binding in bindings)
+                    if (!binding.Freed) { roots.Show(binding.transform.position, otherSide); break; }
+                otherSide = !otherSide;
+            }
             lane.SetPosition(0,from);
             lane.SetPosition(1,to);
+            if (!chargeArea)
+            {
+                // El hilo central conserva el material del santuario. La huella de
+                // abajo ocupa el ancho real del paso, con ambos extremos redondos.
+                chargeArea = new GameObject("Huella de la embestida").AddComponent<LineRenderer>();
+                chargeArea.transform.SetParent(transform,false);
+                chargeArea.transform.rotation = Quaternion.Euler(90,0,0);
+                chargeArea.alignment = LineAlignment.TransformZ;
+                chargeArea.useWorldSpace = true;
+                chargeArea.positionCount = 2;
+                chargeArea.numCapVertices = 12;
+                chargeArea.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                chargeArea.receiveShadows = false;
+                chargeArea.widthMultiplier = ChargeRadius*2;
+                chargeArea.sharedMaterial = ElBosque.Vfx.VfxAssets.Shared.Material;
+                var block = new MaterialPropertyBlock();
+                block.SetTexture("_MainTex",Texture2D.whiteTexture);
+                chargeArea.SetPropertyBlock(block);
+                chargeArea.startColor = chargeArea.endColor = new Color(.92f,.31f,.08f,.44f);
+            }
+            chargeArea.SetPosition(0,from);
+            chargeArea.SetPosition(1,to);
+            chargeArea.enabled = lane.enabled = true;
             GameAudio.PlayAt(SoundKeys.CortezaWindup, from);
             DrawBindings();
         }
@@ -194,12 +262,18 @@ namespace ElBosque.Mission
             antlers.localRotation = rotation * antlersRotation;
         }
         void DrawBindings() { foreach (var binding in bindings) binding.Draw(); }
-        void ShowLane(bool show) { lane.enabled = show; surge.gameObject.SetActive(show); }
+        void ShowLane(bool show)
+        {
+            lane.enabled = show;
+            if (chargeArea) chargeArea.enabled = show;
+            surge.gameObject.SetActive(show);
+        }
         void Leave()
         {
             running = false;
             director.CombatActive = false;
             ShowLane(false);
+            roots?.Hide();
             Pose(0);
         }
         void Fall()
@@ -280,6 +354,95 @@ namespace ElBosque.Mission
             exteriorLight.enabled = true;
             exteriorLight.LuzViva = true;
             if (blend) exteriorLight.TransitionTo(phase); else exteriorLight.Apply(phase);
+        }
+    }
+
+    // Dos hojas del mosaico señalan la raíz aún sujeta y el lado que va a ocupar.
+    // El dibujo y el contacto comparten las mismas secciones, incluso en las puntas.
+    sealed class GardenRootWarnings
+    {
+        internal static readonly Vector3 Center = new Vector3(2.6f, .66f, 13.2f);
+        const int Steps = 16;
+        internal const float BranchAngle = 66f;
+        const float Inner = .43f, Outer = 3.38f;
+        readonly float[] width = new float[Steps+1];
+        readonly Transform[] leaves = new Transform[2];
+        readonly Mesh mesh;
+
+        internal GardenRootWarnings(Transform parent)
+        {
+            var block = new MaterialPropertyBlock();
+            block.SetTexture("_MainTex", Texture2D.whiteTexture);
+            mesh = BuildLeaf();
+            for (int i=0; i<leaves.Length; i++)
+            {
+                var obj = new GameObject("Raíz en el mosaico",typeof(MeshFilter),typeof(MeshRenderer));
+                obj.GetComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = obj.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = ElBosque.Vfx.VfxAssets.Shared.Material;
+                renderer.SetPropertyBlock(block);
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                obj.transform.position = Center;
+                obj.transform.SetParent(parent,true);
+                leaves[i] = obj.transform;
+            }
+        }
+        Mesh BuildLeaf()
+        {
+            float[] columns = { -1, -.87f, -.82f, -.06f, 0, .06f, .82f, .87f, 1 };
+            int cols = columns.Length;
+            var vertices = new Vector3[(Steps+1)*cols];
+            var colors = new Color32[vertices.Length];
+            var triangles = new int[Steps*(cols-1)*6];
+            int index = 0;
+            for (int row=0; row<=Steps; row++)
+            {
+                float t = (float)row/Steps;
+                width[row] = Mathf.Max(0,1.02f*Mathf.Sin(Mathf.PI*t));
+                for (int col=0; col<cols; col++)
+                {
+                    int k = row*cols+col;
+                    vertices[k] = new Vector3(columns[col]*width[row],0,Mathf.Lerp(Inner,Outer,t));
+                    colors[k] = col==0 || col==cols-1 ? new Color32(68,13,34,248) :
+                        col==1 || col==cols-2 || col==4 ? new Color32(255,228,130,255) : new Color32(172,19,47,210);
+                    if (row==0 || col==0) continue;
+                    triangles[index++]=k-cols-1; triangles[index++]=k-1; triangles[index++]=k;
+                    triangles[index++]=k-cols-1; triangles[index++]=k; triangles[index++]=k-cols;
+                }
+            }
+            return new Mesh { name="Hoja de aviso", vertices=vertices, colors32=colors, triangles=triangles };
+        }
+        internal void Show(Vector3 root, bool otherSide)
+        {
+            var axis = Quaternion.LookRotation(Vector3.ProjectOnPlane(root-Center,Vector3.up));
+            for (int i=0; i<leaves.Length; i++)
+            {
+                leaves[i].rotation = axis * Quaternion.Euler(0,(otherSide ? -1 : 1) * (i==0 ? 0 : BranchAngle),0);
+                leaves[i].gameObject.SetActive(true);
+            }
+        }
+        internal bool Contains(Vector3 point)
+        {
+            foreach (var leaf in leaves)
+            {
+                if (!leaf.gameObject.activeInHierarchy) continue;
+                Vector3 local = leaf.InverseTransformPoint(point);
+                if (local.z <= Inner || local.z >= Outer) continue;
+                float t = (local.z-Inner)*Steps/(Outer-Inner);
+                int row = Mathf.Min(Steps-1,(int)t);
+                if (Mathf.Abs(local.x) <= Mathf.Lerp(width[row],width[row+1],t-row)) return true;
+            }
+            return false;
+        }
+        internal void Hide()
+        {
+            foreach (var leaf in leaves) if (leaf && leaf.gameObject.activeSelf) leaf.gameObject.SetActive(false);
+        }
+        internal void Dispose()
+        {
+            foreach (var leaf in leaves) if (leaf) Object.Destroy(leaf.gameObject);
+            Object.Destroy(mesh);
         }
     }
 }

@@ -139,7 +139,7 @@ namespace ElBosque.Player
             actions.Disable();
         }
 
-        void Update() => waitingRelease.RemoveWhere(action => !action.IsPressed());
+        void Update() => waitingRelease.RemoveWhere(action => !action.IsPressed() && !action.WasPressedThisFrame());
 
         public void SetContext(InputContext context)
         {
@@ -171,11 +171,11 @@ namespace ElBosque.Player
         {
             if (context == Context) return;
             Context = context;
-            // Lo que estaba pulsado al cambiar pertenece al contexto anterior: no cuenta hasta soltarlo.
-            // Evita que el E que cierra un diálogo vuelva a abrirlo en el mismo fotograma.
+            // Una pulsación corta puede empezar y terminar entre dos fotogramas.
+            // Escape pertenece a la ficha que acaba de cerrar, aunque también esté asociado a Pausa.
             foreach (InputAction button in buttons)
             {
-                if (button.IsPressed()) waitingRelease.Add(button);
+                if (button.IsPressed() || button.WasPressedThisFrame()) waitingRelease.Add(button);
             }
             ContextChanged?.Invoke(context);
         }

@@ -40,7 +40,10 @@ namespace ElBosque.Resonance
         /// <summary>Cuántas cosas respondieron al último pulso.</summary>
         public int LastResponders { get; private set; }
 
-        bool CanPulse => input.IsGameplay && director.Target == CameraDirector.Mode.Iso && director.IsCameraSafe
+        Vector3 Origin => transform.position + Vector3.up * originHeight;
+        internal bool CanReachNow(IResonant target) => isActiveAndEnabled && CanPulse && target.ResonanceDistance(Origin) <= radius;
+
+        bool CanPulse => input.IsGameplay && (director.Target == CameraDirector.Mode.Iso || director.AllowTerResonance) && director.IsCameraSafe
             && !motor.IsBusy && health.IsAlive && Time.time >= readyAt && (combat == null || !combat.BlocksPulse);
 
         void Awake()
@@ -64,7 +67,7 @@ namespace ElBosque.Resonance
             pressedUntil = -1f;
             readyAt = Time.time + cooldown;
             PulsesFired++;
-            Vector3 origin = transform.position + Vector3.up * originHeight;
+            Vector3 origin = Origin;
             GameAudio.PlayAt(SoundKeys.BellRing, origin);
             Vfx.Vfx.Play(VfxKey.PulsoResonancia, transform.position, transform.forward, radius / 2.5f);
             // Se copia la lista: responder a un pulso puede activar o desactivar objetos.

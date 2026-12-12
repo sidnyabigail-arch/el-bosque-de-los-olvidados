@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using ElBosque.Cameras;
 using ElBosque.Core;
 using ElBosque.Dialogue;
@@ -37,6 +38,8 @@ namespace ElBosque.EditorTools
             BuildPatio(mill, runner);
             BuildVestibule(mill);
             BuildMaintenanceRoom(mill, director, input, runner);
+            VestirInteriorDelMolino(mill);
+            MontarZonaTerDelCuarto(mill);
             BuildMillRace(world, mill);
         }
 
@@ -276,9 +279,6 @@ namespace ElBosque.EditorTools
             UnityEventTools.AddPersistentListener(component.Activated, sliding.Open);
             EditorUtility.SetDirty(component);
 
-            Transform hint = Hint(mill, "Ayuda: empujar", TutorialHint.Action.Interact, "Mantén y empuja la caja hacia la palanca",
-                new Vector3(-1.6f, 0.6f, 6f), new Vector3(2.4f, 1.2f, 2.4f));
-            Gate(mill, hint.gameObject, hiddenFrom: Id("molino.palanca"));
         }
 
         // ---------- Cuarto de mantenimiento (pasos 7–13) ----------
@@ -604,6 +604,9 @@ namespace ElBosque.EditorTools
             Material water = AguaMaterial.Get();
             Transform flow = Group("Agua del canal", race);
             Transform trickle = Group("Hilo de agua", race);
+            // Cada tramo de agua cuelga de un pivote en su comienzo: el corto del canal lo hace avanzar (CutsceneWaterFront, C03.04).
+            var pivots = new List<Transform>();
+            var lengths = new List<float>();
             // Caminos que pasan por debajo: ahí no hay caballetes.
             Vector3[] path = { new Vector3(14f, 0f, 45.6f), new Vector3(11f, 0f, 48.3f), new Vector3(6f, 0f, 52.4f), new Vector3(3f, 0f, 53.6f) };
             float length = Vector3.Distance(start, end);
@@ -619,7 +622,13 @@ namespace ElBosque.EditorTools
                 trough.transform.localRotation = rotation;
                 trough.transform.localScale = new Vector3(length / n / 3.04f, 1f, 1f);
                 Vector3 a = Vector3.Lerp(start, end, t0), b = Vector3.Lerp(start, end, t1);
-                Strip("Agua", flow, a, b, 0.78f, water, p.y + 0.36f);
+                Transform reach = Group("Tramo de agua", flow);
+                Vector3 run = b - a;
+                run.y = 0f;
+                reach.SetPositionAndRotation(new Vector3(a.x, p.y + 0.36f, a.z), Quaternion.LookRotation(run));
+                Part(PrimitiveType.Cube, "Agua", reach, new Vector3(0f, 0f, run.magnitude / 2f), new Vector3(0.78f, 0.01f, run.magnitude + 0.78f), water);
+                pivots.Add(reach);
+                lengths.Add(run.magnitude);
                 Strip("Hilo", trickle, a, b, 0.24f, water, p.y + 0.04f);
 
                 // Caballetes con zapata de piedra, salvo sobre el camino de la ribera y donde la artesa toca la loma.
@@ -661,6 +670,7 @@ namespace ElBosque.EditorTools
             Gate(race, trickle.gameObject, hiddenFrom: "molino_restaurado");
             foreach (Renderer renderer in race.GetComponentsInChildren<Renderer>(true))
                 if (renderer.transform.IsChildOf(flow) || renderer.transform.IsChildOf(trickle)) renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            MontarFrenteDeAgua(race, mill, pivots, lengths, fall.gameObject);
         }
 
         static float DistanceToSegment(Vector3 p, Vector3 a, Vector3 b)

@@ -16,11 +16,13 @@ namespace ElBosque.Mission
         const string EchoHeard = "valdara_casa_frase_repetida";
         public const string Ready = "valdara_reparto_confirmado", BrumoSeen = "valdara_brumo_en_plaza",
                             EchoExamined = "valdara_brumo_registro", HouseEmpty = "valdara_casa_evacuada",
-                            Network = "valdara_red_sincronizada";
+                            Network = "valdara_red_sincronizada",
+                            BrumoStay = "valdara_brumo_pide_quedarse";
         const string LampSlot = "valdara_plan_farol", UpgradeSlot = "valdara_plan_ayuda", SawPlan = "valdara_reparto_visto",
                      SawUpgrade = "valdara_ayuda_elegida";
         public const string RepairedLamp = "valdara_abrazadera_del_farol";
         bool NeedsLampRepair => !Has(RepairedLamp) && !Has(Ready);
+        static bool EchoCanAskToStay => Has(HouseEmpty) && !Has(BrumoStay) && !Has(Pipe(0)) && !Has(Pipe(1));
         static bool AllSupports => Has(Support(0)) && Has(Support(1)) && Has(Support(2));
         [SerializeField]
         Transform workshopLamp, workshopClamp;
@@ -163,7 +165,9 @@ namespace ElBosque.Mission
                                                     Act.WitnessBrumo => "Ver trabajar al verdadero Brumo",
                                                     Act.EnterHall => "Entrar en la casa comunal",
                                                     Act.LeaveHall => "Volver a la plaza",
-                                                    Act.InspectEcho => "Escuchar la frase que repite la casa",
+                                                    Act.InspectEcho => EchoCanAskToStay
+                                                        ? "Escuchar la petición del eco"
+                                                        : "Escuchar la frase que repite la casa",
                                                     Act.DismissRefugees => "Acompañar a los refugiados hasta la salida",
                                                     Act.EnterCellar => "Descender a los dos conductos",
                                                     Act.LeaveCellar => "Volver al vestíbulo",
@@ -182,7 +186,8 @@ namespace ElBosque.Mission
                                 Act.WitnessBrumo => BothRoads && !Has(BrumoSeen),
                                 Act.EnterHall => Has(BrumoSeen),
                                 Act.LeaveHall => true,
-                                Act.InspectEcho => Has(BrumoSeen) && !Has(EchoHeard),
+                                Act.InspectEcho => (Has(BrumoSeen) && !Has(EchoHeard)) ||
+                                                   EchoCanAskToStay,
                                 Act.DismissRefugees => Has(EchoExamined) && !Has(HouseEmpty),
                                 Act.EnterCellar => Has(HouseEmpty),
                                 Act.LeaveCellar => true,
@@ -288,6 +293,11 @@ namespace ElBosque.Mission
                 StartCoroutine(CrossHouse(2));
                 break;
             case Act.InspectEcho:
+                if (EchoCanAskToStay)
+                {
+                    HearEchoRequest();
+                    break;
+                }
                 Speak("Eco de Brumo",
                       new[] { "Cada golpe es para sostener una casa en la que vive alguien.",
                               "Eco de Brumo|Cada golpe es para sostener una casa en la que vive alguien.",
@@ -388,6 +398,20 @@ namespace ElBosque.Mission
             {
                 crossing = false;
             }
+            if (EchoCanAskToStay)
+                HearEchoRequest();
+        }
+        void HearEchoRequest()
+        {
+            Speak("Eco de Brumo",
+                  new[] { "Déjame quedarme. Todavía puedo clavar esta tabla.",
+                          "Tú|Te escucho. Voy a soltar los conductos que tiran de la casa." },
+                  () =>
+                  {
+                      Notebook.NotePlace("La petición del eco de Brumo",
+                                         "Cuando salió la última persona, el eco me pidió que lo dejara quedarse. Brumo seguía trabajando en la plaza.");
+                      Mark(BrumoStay, "El eco pide permanecer");
+                  });
         }
         public void ClearedPipe(int i)
         {
@@ -407,9 +431,18 @@ namespace ElBosque.Mission
             realBrumo.gameObject.SetActive(BothRoads);
             previewWalker.gameObject.SetActive(Has(Defence) && !Has(Ready));
             evacuationMora.gameObject.SetActive(walkingEscort >= 0);
-            houseDisplay.SetActive(Has(BrumoSeen));
+            bool abrirCasa = Has(BrumoSeen);
+            if (abrirCasa && !houseDisplay.GetComponent<InteriorKit>())
+            {
+                var casa = houseDisplay.transform;
+                var kit = InteriorKit.Load(casa, "CasaComunal_v1");
+                CasaComunal.Montar(casa.Find("El vestíbulo"), kit);
+                CasaComunal.Montar(casa.Find("El sótano"), kit);
+            }
+            houseDisplay.SetActive(abrirCasa);
             echoFigure.gameObject.SetActive(!BothPipes);
-            if (Has(DayFault) && !Has("subbosque_autoridad_distribuida") && daylight.Current != TimeOfDay.Phase.Night)
+            if (Has(DayFault) && !Has("subbosque_autoridad_distribuida") && !Has(HeartJourney.Restored) &&
+                daylight.Current != TimeOfDay.Phase.Night)
                 daylight.TransitionTo(TimeOfDay.Phase.Night);
             foreach (var person in hallRefugees)
                 person.gameObject.SetActive(!Has(HouseEmpty));

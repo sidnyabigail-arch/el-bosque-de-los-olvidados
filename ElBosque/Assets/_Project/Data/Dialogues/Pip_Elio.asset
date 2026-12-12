@@ -15,24 +15,18 @@ MonoBehaviour:
   nodes:
   - id: inicio
     lines:
-    - speaker: "T\xFA"
-      text: "\xBFY tu padre? \xBFNo te espera?"
+    - speaker: 
+      text: "Papá me enseñó a hacer ese nudo. Lo usa para atar los ramos de la plaza."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: "Pap\xE1 hace los ramos de toda la plaza. Siempre tiene las manos llenas
-        de tierra."
+      text: "Dice que cada ramo es para acordarse de alguien."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
     - speaker: 
-      text: Dice que cada ramo es para acordarse de alguien.
-      gesture: 
-      aimGesture: 0
-      gestureTarget: {x: 0, y: 0, z: 0}
-    - speaker: 
-      text: "\xA1Uy, que oscurece! Me espera en la puerta. \xA1Hasta ma\xF1ana!"
+      text: "¡Uy, que oscurece! Papá me espera en casa. ¡Hasta mañana!"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

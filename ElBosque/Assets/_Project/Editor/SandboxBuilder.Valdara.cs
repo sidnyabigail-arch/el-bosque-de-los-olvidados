@@ -99,6 +99,7 @@ namespace ElBosque.EditorTools
             Transform cabin = BuildCabin(world, runner);
             BuildChoiceSites(world, director, choiceView);
             SenalesDeLaOrilla(world);
+            MontarLetreros(world);
             DressAnchorSites(world.Find("Arraigo"));
 
             Transform sector = Group("Sector de Pip", world);
@@ -399,8 +400,9 @@ namespace ElBosque.EditorTools
             }
         }
 
-        // Las cuatro tallas siguen los dos caminos que nacen en (-14.6,23). La placa de cada
-        // acceso repite el emblema que se vio al elegir el ramal, incluso tras recuperar el atajo.
+        // Las losas guía del suelo (rueda y libro con flecha) se retiraron el 2026-12-09: los letreros de
+        // SandboxBuilder.Letreros.cs las sustituyen. Aquí solo queda el aspa «Paso cerrado» de la pasarela,
+        // que es un estado del mundo y no una guía. Los dos puntos conservan donde estaban las antiguas losas.
         public static void ApplySenalesDeLaOrilla()
         {
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
@@ -417,76 +419,24 @@ namespace ElBosque.EditorTools
             var variantes = world.Find("Arraigo/Pasarela (variantes)");
             var libre = variantes.Find("Pasarela");
             var cerrada = variantes.Find("Raíces sobre la pasarela");
-            Remove(caminos, nombre);
+            Remove(caminos, nombre);   // retira también las losas y flechas de versiones anteriores
             Remove(libre, nombre);
             Remove(cerrada, nombre);
-            var senales = Group(nombre, caminos);
-            var hierro = ExistingMat("Hierro del candil del torno", new Color(.21f,.16f,.12f));
-            var cal = ExistingMat("Cal de los hitos del sendero", new Color(.91f,.84f,.66f));
-            var laton = ExistingMat("Metal pulido del torno", new Color(.82f,.58f,.26f));
+            var bloqueado = Group(nombre, cerrada);
             var raiz = ExistingMat("Raíz blanca", new Color(.92f,.92f,.88f), true);
-
-            Transform Placa(string destino, Vector3 punto, Vector3 siguiente, bool rueda)
+            // Posición y rumbo de las dos antiguas losas con rueda: ahí cruza el camino el aspa cerrada.
+            var cruces = new[]
             {
-                var senal = Group(destino, senales);
+                (new Vector3(-14.62f,0,25.69f), new Vector3(-16.5f,0,29.5f)),
+                (Footbridge + new Vector3(-.58f,0,-4.62f), Footbridge),
+            };
+            foreach (var (punto, siguiente) in cruces)
+            {
                 Vector3 rumbo = siguiente - punto;
                 rumbo.y = 0;
-                senal.SetPositionAndRotation(OnGround(punto), Quaternion.LookRotation(rumbo));
-                // Losa a ras del camino. Las incisiones se leen desde la cámara elevada.
-                Part(PrimitiveType.Cube, "Losa de hierro", senal, new Vector3(0,.075f,0),
-                     new Vector3(1.02f,.13f,1.48f), hierro);
-                if (rueda)
-                {
-                    Vector3 centro = new Vector3(0,.159f,-.20f);
-                    for (int i = 0; i < 8; i++)
-                    {
-                        float angulo = 45f * i;
-                        var giro = Quaternion.Euler(0,angulo,0);
-                        Part(PrimitiveType.Cube,"Duela de la rueda",senal,centro + giro * Vector3.forward * .343f,
-                             new Vector3(.32f,.048f,.07f),laton,giro);
-                    }
-                    for (int i = 0; i < 4; i++)
-                        Part(PrimitiveType.Cube,"Radio de la rueda",senal,centro,new Vector3(.05f,.042f,.66f),cal,
-                             Quaternion.Euler(0,45f*i,0));
-                }
-                else
-                {
-                    foreach (int lado in new[]{-1,1})
-                    {
-                        var mitad = Group("Página del libro",senal);
-                        mitad.localPosition = new Vector3(lado*.191f,.178f,-.20f);
-                        mitad.localRotation = Quaternion.Euler(0,lado*9f,lado*-7f);
-                        Part(PrimitiveType.Cube,"Papel tallado",mitad,Vector3.zero,new Vector3(.365f,.046f,.52f),cal);
-                        foreach (float z in new[]{-.085f,.055f})
-                            Part(PrimitiveType.Cube,"Renglón",mitad,new Vector3(0,.028f,z),new Vector3(.225f,.014f,.033f),hierro);
-                    }
-                }
-                return senal;
-            }
-            void Flecha(Transform sobre, Transform padre)
-            {
-                var punta = Group("Flecha tallada", padre);
-                punta.SetPositionAndRotation(sobre.TransformPoint(new Vector3(0,.17f,.38f)),sobre.rotation);
-                foreach (int lado in new[]{-1,1})
-                    Part(PrimitiveType.Cube,"Brazo de la flecha",punta,new Vector3(lado*.099f,0,0),
-                         new Vector3(.092f,.052f,.34f),cal,Quaternion.Euler(0,-lado*43f,0));
-            }
-            Vector3 bifurcacionLibro = new Vector3(-16.20f,0,28.35f);
-            Vector3 bifurcacionRueda = new Vector3(-14.62f,0,25.69f);
-            var libro = Placa("Bifurcación · libro", bifurcacionLibro, new Vector3(-22.6f,0,26.4f), false);
-            var rueda = Placa("Bifurcación · rueda", bifurcacionRueda, new Vector3(-16.5f,0,29.5f), true);
-            var puente = Placa("Puente del árbol · libro", new Vector3(-25.49f,0,26.79f), BridgeB, false);
-            var pasarela = Placa("Pasarela del molino · rueda", Footbridge + new Vector3(-.58f,0,-4.62f), Footbridge, true);
-            Flecha(libro,libro);
-            Flecha(puente,puente);
-            // La flecha y el aspa heredan la apertura real de C; la cuerda también cambia el signo.
-            var abierto = Group(nombre,libre);
-            var bloqueado = Group(nombre,cerrada);
-            foreach (var placa in new[]{rueda,pasarela})
-            {
-                Flecha(placa,abierto);
+                var losa = Matrix4x4.TRS(OnGround(punto), Quaternion.LookRotation(rumbo), Vector3.one);
                 var aspa = Group("Paso cerrado", bloqueado);
-                aspa.SetPositionAndRotation(placa.TransformPoint(new Vector3(0,.18f,.38f)), placa.rotation);
+                aspa.SetPositionAndRotation(losa.MultiplyPoint3x4(new Vector3(0,.18f,.38f)), Quaternion.LookRotation(rumbo));
                 foreach (int lado in new[]{-1,1})
                     Part(PrimitiveType.Cube,"Raíz cruzada",aspa,Vector3.zero,new Vector3(.092f,.055f,.46f),raiz,
                          Quaternion.Euler(0,lado*47f,0));
@@ -601,6 +551,33 @@ namespace ElBosque.EditorTools
                  new Vector3(.14f, .024f, .035f), material, Quaternion.Euler(0, -12f, -9f));
         }
 
+        [MenuItem("El Bosque/Valdara/Actualizar tutorial del sendero")]
+        public static void ApplySenderoTutorial()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("Abre Valdara en edición.");
+            Transform entrance = scene.GetRootGameObjects().Single(o => o.name == "Mundo").transform.Find("Entrada");
+            ConfigurarTutorialDelSendero(entrance);
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        static void ConfigurarTutorialDelSendero(Transform entrance)
+        {
+            foreach (string name in new[] { "Ayuda: moverse", "Ayuda: correr", "Ayuda: cuaderno", "Ayuda: hablar con Mora" })
+                Remove(entrance, name);
+            Hint(entrance, "Ayuda: moverse", TutorialHint.Action.Move, "Muévete y sigue el sendero",
+                new Vector3(ValdaraSpawn.x, 1f, -142f), new Vector3(7f, 3f, 6f));
+            Hint(entrance, "Ayuda: correr", TutorialHint.Action.Run, "Mantén mientras te mueves para correr",
+                new Vector3(16f, 1f, -134f), new Vector3(14f, 3f, 9f));
+            Hint(entrance, "Ayuda: cuaderno", TutorialHint.Action.Notebook, "Abre el cuaderno para ver tu objetivo",
+                new Vector3(4f, 1f, -117f), new Vector3(10f, 3f, 9f));
+            var mora = Hint(entrance, "Ayuda: hablar con Mora", TutorialHint.Action.Interact, "Acércate a Mora y habla con ella",
+                new Vector3(-2f, 1f, -36f), new Vector3(6f, 3f, 6f));
+            // La charla ya se explica en el prompt al apuntar a Mora. El aviso abreviado solo es de llegada.
+            SetString(mora.GetComponent<TutorialHint>(), "hideAfterFlag", "mora_entrada");
+        }
+
         static void BuildEntrance(Transform world, DialogueRunner runner)
         {
             Transform entrance = Group("Entrada", world);
@@ -616,8 +593,7 @@ namespace ElBosque.EditorTools
             // C01.03: al volver junto a ella tras vencer a la Corteza, Mora habla del sello (SandboxBuilder.Capitulo1.cs).
             BuildMoraSeal(entrance, new Vector3(-2.6f, 0f, -34.9f), runner);
 
-            Hint(entrance, "Ayuda: correr", TutorialHint.Action.Run, "Mantén para correr", new Vector3(20.5f, 0.6f, -136f), new Vector3(7f, 1.2f, 8f));
-            Hint(entrance, "Ayuda: cuaderno", TutorialHint.Action.Notebook, "Cuaderno: objetivo y carta de Nara", new Vector3(1.5f, 0.6f, -38.5f), new Vector3(7f, 1.2f, 7f));
+            ConfigurarTutorialDelSendero(entrance);
 
             // Puente A: el de la llegada, con dos tablones que faltan (C01.02). El río corre de este a oeste.
             ItemDefinition plank = PlankItem();
@@ -814,11 +790,8 @@ namespace ElBosque.EditorTools
             var escena = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             if (escena.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new System.InvalidOperationException("Abre Valdara en edición.");
-            var dialogo = AssetDatabase.LoadAssetAtPath<DialogueAsset>($"{DataFolder}/Dialogues/Mora_Entrada.asset");
-            dialogo.Find("inicio").lines[2] = MoraSenalaLaPrimeraTabla();
-            var salida = dialogo.Find("menu").choices.Find(choice => string.IsNullOrEmpty(choice.target));
-            salida.text = "Me encargo del puente.";
-            EditorUtility.SetDirty(dialogo);
+            // El diálogo entero sale de MoraEntranceDialogue (las dos tablas señaladas y la frase de humor de C01.02).
+            MoraEntranceDialogue();
             var entrada = escena.GetRootGameObjects().Single(obj => obj.name == "Mundo").transform.Find("Entrada");
             DestacarPrimeraTabla(entrada);
             AjustarEncuentroDelPuente(entrada.Find("Junto a Mora tras la Corteza").GetComponent<BoxCollider>(),
@@ -845,7 +818,9 @@ namespace ElBosque.EditorTools
             {
                 Line("", "Ayer juraría que este puente era más largo."),
                 Line("Tú", "¿Y hoy?"),
+                Line("", "Hoy prefiero cruzarlo antes de discutir con él."),
                 MoraSenalaLaPrimeraTabla(),
+                MoraSenalaElClaro(),
             }),
             Node("menu", choices: new[]
             {
@@ -856,7 +831,9 @@ namespace ElBosque.EditorTools
             Node("nara", next: "menu", setFlag: "pista_lira", lines: new[]
             {
                 Line("Tú", "Busco a Nara, mi abuela. ¿La conoces?"),
-                Line("", "Nara… No me suena. Pero ese emblema de tu carta es de los campaneros. Pregunta a Lira en la biblioteca."),
+                // C01.02: «Ese signo es de campanera. Lira guarda libros de ese oficio, en el árbol de la aldea…».
+                Line("", "Nara… No me suena. Pero ese signo de tu carta es de campanera. Lira guarda libros de ese oficio, en el árbol de la aldea."),
+                Line("", "Primero necesitamos las dos tablas para cruzar."),
             }),
             Node("valdara", next: "menu", lines: new[]
             {
@@ -919,12 +896,13 @@ namespace ElBosque.EditorTools
             }),
             Node("menu", choices: new[]
             {
-                Choice("Ayer aquí vivían Pip y Elio.", "explanada", requiresFlag: "valdara.marca_explanada", alsoRequiresFlag: "amanecer"),
+                // C02.06: la escena de Mora ya no espera a la losa. La losa es una prueba opcional que se comenta después.
+                Choice("¿Te acuerdas de Pip y de Elio?", "explanada", requiresFlag: "amanecer", hiddenAfter: "mora_explanada"),
+                Choice("La losa del solar tiene tu marca.", "losa", requiresFlag: "valdara.marca_explanada", alsoRequiresFlag: "mora_explanada", hiddenAfter: "mora_losa"),
                 Choice("Quiero proteger un lugar.", "arraigo", requiresFlag: "prueba_cinta_preservada", hiddenAfter: "ancla/activada"),
                 Choice("¿Conoces a Nara?", "nara"),
                 Choice("¿Resistió lo que protegí?", "atajo", requiresFlag: "ancla/eleccion/valdara.ancla_atajo", alsoRequiresFlag: "amanecer"),
                 Choice("¿Resistió lo que protegí?", "deposito", requiresFlag: "ancla/eleccion/valdara.ancla_deposito", alsoRequiresFlag: "amanecer"),
-                Choice("¿Qué pasó con la casa de Pip?", "buscar_marca", requiresFlag: "amanecer", hiddenAfter: "valdara.marca_explanada"),
                 Choice("Nada más, gracias.", ""),
             }),
             // C02.03: el soporte portátil, su capacidad y el vínculo presente de Mora.
@@ -946,32 +924,46 @@ namespace ElBosque.EditorTools
             {
                 Line("", "El depósito aguantó. Lleva sus provisiones y la cuerda con gancho. Con ella podrás apartar las raíces al volver del molino."),
             }),
-            Node("buscar_marca", lines: new[] {
-                Line("", "Al este de la plaza hay una marca en el suelo. Mírala y la compararemos con mi mapa.", "Senalar", PipSectorCenter)
-            }),
+            // C02.06. Mora solo conoce su plano. El gato le enseña la cinta antes de que ella sugiera consultar a Brumo.
             Node("explanada", setFlag: "mora_explanada", lines: new[]
             {
-                Line("Tú", "Ayer estaban aquí."),
-                Line("", "Yo no lo recuerdo. Pero esta marca la hice yo."),
-                Line("", "Pasa el puesto de rayas, al oeste del pozo. Brumo guarda el registro en su cabaña. Enséñale la cinta para comprobar la firma.", "Senalar", LanternHook),
+                Line("", "No recuerdo a nadie con esos nombres. ¿Dónde vivían?"),
+                Line("Tú", "En la casa de las flores, al este. Ayer estaban aquí."),
+                Line("", "Espera… En mi mapa hay una casa justo ahí. Y junto al tejado dibujé una rueda de agua.", "Senalar", PipSectorCenter),
+                Line("", "No recuerdo la casa, pero esta marca la hice yo."),
+                Line("Tú", "Mira, Pip me regaló esta cinta. ¿La reconoces?", "MostrarCinta"),
+                Line("", "No, lo siento. ¿Se la has enseñado a Brumo? A lo mejor él se acuerda.", "Senalar", LanternHook),
+            }),
+            Node("losa", next: "menu", setFlag: "mora_losa", lines: new[]
+            {
+                Line("Tú", "La losa del solar tiene tu marca. Tejado, bifurcación y rueda."),
+                Line("", "Entonces el suelo y mi mapa dicen lo mismo. A ninguno de los dos se le da bien inventar."),
             }));
 
         static DialogueAsset BrumoDialogue() => Dialogue("Brumo",
                 Node("inicio", next: "menu", setFlag: "brumo_conocido", giveItem: Item("Farol", "farol", "farol", "faroles"), lines: new[]
                 {
-                    Line("", "Descansa aquí. Si mañana quieres ayudarme con el tejado, nos vendrá bien a los dos."),
-                    Line("", "Pip te ayudará con el farol. Cuando estéis los dos en el porche, cuélgalo en ese gancho.", "Senalar", LanternHook),
+                    Line("", "Bienvenido. Soy Brumo, el carpintero. ¿Me ayudas con algo antes de que oscurezca?"),
+                    Line("", "Toma este farol. Pip te ayudará a colgarlo en ese gancho del porche.", "Senalar", LanternHook),
                 }),
                 Node("menu", choices: new[]
                 {
                     Choice("Brumo, ¿te acuerdas de Pip?", "pip", requiresFlag: "mora_explanada"),
-                    Choice("¿Qué es esa caja?", "caja"),
-                    Choice("¿Puedo quedarme a dormir?", "dormir", hiddenAfter: "ancla/activada"),
+                    // C02.01: lo que el gato vio en el este (corto C01.05) solo se puede contar si lo vio.
+                    Choice("Vi un cobertizo deshacerse en el este.", "cobertizo", requiresFlag: "contradiccion_objeto_este", hiddenAfter: "brumo_cobertizo"),
+                    Choice("¿Para qué sirve esta campanilla?", "campanilla", hiddenAfter: "brumo_campanilla"),
+                    // C02.02: la caja guarda la prueba; el soporte es otra cosa. Antes y después de registrar la cinta se dice distinto.
+                    Choice("¿Qué es esa caja?", "caja", requiresFlag: "valdara.pip_farol", hiddenAfter: "prueba_cinta_preservada"),
+                    Choice("¿Qué quedó en la caja?", "caja_guardada", requiresFlag: "prueba_cinta_preservada", hiddenAfter: "amanecer"),
+                    Choice("¿Puedo quedarme a dormir?", "dormir_sin_cinta", hiddenAfter: "prueba_cinta_preservada"),
+                    Choice("¿Puedo quedarme a dormir?", "dormir", requiresFlag: "prueba_cinta_preservada", hiddenAfter: "ancla/activada"),
                     Choice("El ancla está lista. ¿Puedo descansar?", "descanso", requiresFlag: "ancla/activada", hiddenAfter: NightSequence.WakeFlag),
                     Choice("¿Recuerdas a Pip?", "marca_de_mora", requiresFlag: "amanecer", hiddenAfter: "mora_explanada"),
                     Choice("Hasta luego.", ""),
                 }),
-                Node("descanso", next: "menu", lines: new[] { Line("", "Sí. Has protegido lo que elegiste. La cama está preparada.") }),
+                Node("descanso", next: "menu", lines: new[] { Line("", "Claro. Ya has hecho tu parte. Que descanses.") }),
+                // Orden: cinta → caja → fragmento → soporte. La caja guarda la prueba; el soporte es donde se elige el ancla.
+                Node("dormir_sin_cinta", next: "menu", lines: new[] { Line("", BrumoOfreceLaCama) }),
                 Node("dormir", next: "menu", lines: new[]
                 {
                     Line("", BrumoPresentaSoporte),
@@ -979,17 +971,43 @@ namespace ElBosque.EditorTools
                 }),
                 Node("caja", next: "menu", lines: new[]
                 {
-                    Line("", "Una caja de testigos. El recuerdo de alguien puede fallar. Por eso guardamos también una prueba."),
-                    Line("", "Pon dentro algo que te hayan dado hoy y haz sonar la campanilla."),
+                    Line("", "Es mi caja de testigos. La uso para guardar las cosas que me traen los viajeros."),
+                    Line("", "Prueba con la cinta que te regaló Pip. Ponla sobre la hoja y toca la campanilla."),
+                }),
+                Node("caja_guardada", next: "menu", lines: new[]
+                {
+                    Line("", "¿Viste las dos puntadas que quedaron en la hoja? Son las de la cinta de Pip."),
+                    Line("", "Te dejé la caja en la cabaña, junto a la cama."),
+                }),
+                // C02.01 del guion: la campanilla de campanera y su función, limitada.
+                Node("campanilla", next: "menu", setFlag: "brumo_campanilla", lines: new[]
+                {
+                    Line("", "Es de las que usaban las campaneras. Al anochecer las hacían sonar junto a los soportes."),
+                    Line("", "Así protegían un lugar durante la noche. Al amanecer seguía tal como lo habían dejado."),
+                    Line("", "Nara subía a hacerlo cada tarde."),
+                    Line("Tú", "Nara es mi abuela."),
+                    Line("", "¿Tu abuela? Hace tiempo que no la vemos bajar."),
+                }),
+                // C02.01 del guion, tras el corto C01.05: Brumo no recuerda el cobertizo y explica el alcance del soporte.
+                Node("cobertizo", next: "menu", setFlag: "brumo_cobertizo", lines: new[]
+                {
+                    Line("Tú", "Vi un cobertizo deshacerse entre raíces blancas. Solo quedó la hierba."),
+                    Line("", "No recuerdo ningún cobertizo. El soporte de bronce junto al pozo de la plaza solo puede sostener un ramal."),
+                    Line("", "El ramal que proteges con la campanilla sigue en su sitio al amanecer."),
                 }),
                 Node("marca_de_mora", lines: new[] {
-                    Line("", "Mora está comparando el terreno del este con su mapa. Busca la marca del solar y llévale tu cinta.")
+                    Line("", "¿Pip? No, ese nombre no me suena."),
+                    Line("", "En el solar del este hay una losa con una marca. Fíjate bien en el dibujo y cuéntaselo a Mora. Ella hizo el mapa del pueblo."),
                 }),
                 Node("pip", setFlag: "brumo_mapa", lines: new[]
                 {
-                    Line("", "¿Pip? No… Pero esta cinta lleva la firma que guardamos en la caja."),
-                    Line("", "Lo que protegiste resistió. La raíz del este falló más allá de este soporte."),
-                    Line("", "Si alguien lo sacó de su sitio, el molino lo sabrá: guarda los caminos de la aldea. Te lo marco en el mapa, al norte."),
+                    Line("", "¿Pip? No, no me acuerdo de él."),
+                    Line("Tú", "Me regaló esta cinta. Anoche la pusimos juntos en tu caja.", "MostrarCinta"),
+                    Line("", "Una puntada larga y otra corta… Sí, mira. Aquí en la hoja quedaron las dos."),
+                    Line("Tú", "Mora dibujó una rueda de agua junto a su casa. ¿Sabes por qué?"),
+                    Line("", "Es la rueda del molino. De allí salen las raíces que llegan a las casas del este."),
+                    Line("", "La que pasa por el pozo se cortó un poco más allá. Si pones la rueda en marcha, verás dónde se interrumpe."),
+                    Line("", "El molino está al norte. Cruza el río y sigue las placas del camino."),
                 }));
 
         // ---------- S03: la cabaña de Brumo ----------
@@ -1240,7 +1258,7 @@ namespace ElBosque.EditorTools
                 ("llegada_plaza", "S03 llegada a la plaza", "Busca la cabaña de Brumo, al oeste de la plaza."),
                 ("brumo_conocido", "S03 Brumo", "Espera a Pip en el porche y colgad el farol en el gancho junto a la puerta."),
                 (Id("gancho_farol"), "S03 farol colgado", ""),
-                (Id("pip_farol"), "S03 cinta de Pip", "Guarda la cinta de Pip en la caja de testigos de la cabaña."),
+                (Id("pip_farol"), "S03 cinta de Pip", "Pon la cinta de Pip en la caja del porche y toca la campanilla."),
                 ("prueba_cinta_preservada", "S03 cinta registrada", ""),
                 ("mora_vinculo", "S04 soporte de Mora", GuiaSoporte),
                 ("ancla/activada", "S04 lugar protegido", ""),

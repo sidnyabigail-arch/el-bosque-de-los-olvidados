@@ -17,12 +17,63 @@ namespace ElBosque.DevTools
     /// <summary>Entra con un guardado situado después de las tres estelas; cada prueba se reúne desde los controles.</summary>
     public sealed class GardenFawnInvestigationTest : RecorridoConMandoTest
     {
+        // El viaje sale por el arco de raíces del claro: la puerta, el pie de la escalera (rodeando la barandilla) y el arco.
+        IEnumerator SalirDeLaBiblioteca()
+        {
+            // Si queda abierta una conversación (con sus opciones), el gato está quieto: se cierra con B antes de andar.
+            Log($"Antes de salir: gato {Motor.transform.position:F2}, quieto={Motor.IsLocked}, charla={talk && talk.IsRunning}, gameplay={Reader.IsGameplay}");
+            if (talk && talk.IsRunning)
+            {
+                yield return Lines();
+                // Las dos preguntas sobre la nota de Nara no ofrecen salida: se pregunta por el Jardín, que es adonde va.
+                if (talk.ShowingChoices && talk.Choices.Any(c => c.target == "nara_pista_jardin"))
+                {
+                    yield return Choose("nara_pista_jardin");
+                    yield return Lines();
+                }
+                else yield return Press(GamepadButton.East);
+                yield return WaitFor(() => !talk.IsRunning, 4);
+            }
+            // Desde la mesa o desde Lira, primero al paso libre delante de la puerta (el mismo punto donde se llega al entrar).
+            var puerta = Spot("valdara.biblioteca.salida");
+            var paso = puerta.InteractionPoint + new Vector3(0, 0, 2.15f);
+            paso.y = Motor.transform.position.y;
+            yield return Route("Hasta la puerta de la biblioteca", paso);
+            if (blocked) { Log($"Parado en {Motor.transform.position:F2}, quieto={Motor.IsLocked}, charla={talk && talk.IsRunning}, gameplay={Reader.IsGameplay}, libre el destino={Motor.IsSpaceFree(paso)}"); yield break; }
+            yield return Use(puerta);
+            if (blocked) yield break;
+            yield return WaitFor(() => Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked, 6);
+            var umbral = Spot("valdara.biblioteca.entrada").transform;
+            yield return Route("De la puerta al pie de la escalera", umbral.TransformPoint(new Vector3(0,0,-2.75f)), umbral.TransformPoint(new Vector3(0,0,-5.45f)));
+        }
+
+        IEnumerator EntrarEnLaBiblioteca()
+        {
+            var umbral = Spot("valdara.biblioteca.entrada").transform;
+            yield return Route("Del arco a la puerta de Lira", umbral.TransformPoint(new Vector3(0,0,-5.45f)), umbral.TransformPoint(new Vector3(0,0,-2.75f)), umbral.TransformPoint(new Vector3(0,0,-1f)));
+            if (blocked) yield break;
+            yield return Use(Spot("valdara.biblioteca.entrada"));
+            if (blocked) yield break;
+            yield return WaitFor(() => director.Zone && director.Zone.ZoneId == "valdara.biblioteca.archivo" && !Motor.IsLocked && director.IsCameraSafe, 6);
+        }
+
         static string folder;
         static bool continuous, stoneFirst, visitLira;
         protected override string OutputFolder => folder;
         protected override string Title => "La niña de la fuente";
         static Fawn Investigation => FindAnyObjectByType<Fawn>();
         static bool Has(string mark) => GameState.Reached(mark);
+        // El montaje deja el guijarro de la concha inactivo en su asiento. Al cargar,
+        // se vuelven a localizar ambas piezas para no consultar la escena anterior.
+        static Transform StoneAt(string id, string name)
+        {
+            var station = Spot(id);
+            return station && station.transform.parent ? station.transform.parent.Find(name) : null;
+        }
+        static bool VisibleStone(Transform stone) => stone && stone.gameObject.activeInHierarchy &&
+            stone.TryGetComponent<MeshRenderer>(out var surface) && surface.enabled &&
+            stone.TryGetComponent<MeshFilter>(out var model) && model.sharedMesh;
+
         public static void Run(string output,bool afterSupports=false,bool pebbleFirst=false,bool tellLira=true)
         {
             folder = output;
@@ -134,6 +185,13 @@ namespace ElBosque.DevTools
             if(blocked) yield break;
             if (!stoneFirst) yield return Observe(Fawn.Fawn, Fawn.Asked);
             if(blocked) yield break;
+            var rimStone = StoneAt(Fawn.Fawn, "Guijarro dejado por el gato");
+            var looseStone = StoneAt(Fawn.Pebble, "Guijarro azul sobre el banco");
+            if (!Check(rimStone && !rimStone.gameObject.activeSelf && VisibleStone(looseStone),
+                "Antes de recogerlo, el guijarro está en el banco y la concha está vacía")) yield break;
+            Vector3 seat = rimStone.localPosition;
+            bool Seated() => VisibleStone(rimStone) && Vector3.Distance(rimStone.localPosition, seat) < .001f &&
+                             looseStone && !looseStone.gameObject.activeInHierarchy;
             yield return Use(Spot(Fawn.Pebble));
             if(blocked) yield break;
             yield return Use(Spot(Fawn.Fawn));
@@ -147,8 +205,11 @@ namespace ElBosque.DevTools
             Check(Mathf.Abs(phase-water.Phase)<.005f && !Has(Fawn.Ignored),"Pausa inmoviliza la observación de la figura");
             yield return Press(GamepadButton.Start);
             yield return WaitFor(()=>Reader.IsGameplay,3);
+            yield return WaitFor(()=>Seated() || Has(Fawn.Ignored),3);
+            if (!Check(Seated() && Investigation.Busy && Has(Fawn.Placed) && !Has(Fawn.Ignored),
+                "El guijarro llega a su asiento en la concha antes de completar la observación")) yield break;
             yield return WaitFor(()=>Has(Fawn.Ignored),12);
-            if (!Check(Has(Fawn.Ignored) && Investigation.StoneOnRim,"La figura cumplió la misma secuencia con el objeto presente")) yield break;
+            if (!Check(Has(Fawn.Ignored) && Investigation.StoneOnRim && Seated(),"La figura cumplió la misma secuencia con el objeto presente")) yield break;
             if (stoneFirst)
             {
                 if (!Check(!Has(Fawn.Asked),"El guijarro se ensaya antes de la pregunta")) yield break;
@@ -163,7 +224,11 @@ namespace ElBosque.DevTools
             if (!Check(!Has(Fawn.Compared) && !Has(Fawn.Classified),"Grabar conserva una vuelta sin acreditarla como cotejada")) yield break;
             yield return Reload("Cilindro grabado antes de reproducir");
             if(blocked) yield break;
+            rimStone = StoneAt(Fawn.Fawn, "Guijarro dejado por el gato");
+            looseStone = StoneAt(Fawn.Pebble, "Guijarro azul sobre el banco");
             if (!Check(Has(Fawn.Recorded) && !Has(Fawn.Compared) && Investigation.StoneOnRim,"Carga restaura la grabación y el guijarro")) yield break;
+            if (!Check(Seated() && Has(Fawn.Placed) && Has(Fawn.Ignored),
+                "Tras cargar, el guijarro sigue en el asiento inicial de la concha y el banco está vacío")) yield break;
             yield return Use(Spot(Fawn.Cylinder));
             if (blocked) yield break;
             var current = Investigation;
@@ -197,6 +262,15 @@ namespace ElBosque.DevTools
             if (!Check(Has(Fawn.Conduit) && toast!=null && toast.text.Contains("invernadero") && ConduitInNotebook() &&
                        Fawn.GuideTarget==GardenGreenhouse.Entrance && Notebook.Objective.Contains("invernadero"),
                        "La relectura revela el conducto y permite seguir hasta el invernadero o visitar a Lira")) yield break;
+            yield return WaitFor(() => Cutscene.AnyPlaying, 4);
+            if (!Check(Cutscene.AnyPlaying, "La primera relectura presenta la entrada exterior del invernadero")) yield break;
+            yield return WaitFor(() => !Cutscene.AnyPlaying && Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked, 7);
+            if (!Check(!Cutscene.AnyPlaying && Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked &&
+                GameState.IsConsumed(GardenRootSupport.ConduitFilm), "El plano termina solo y devuelve cámara y mando")) yield break;
+            yield return Reload("Entrada del invernadero reconocida");
+            if (blocked || !Check(Has(Fawn.Conduit) && GameState.IsConsumed(GardenRootSupport.ConduitFilm) &&
+                !Cutscene.AnyPlaying && Fawn.GuideTarget == GardenGreenhouse.Entrance,
+                "Al cargar se conserva el acceso y el corto de la puerta sigue consumido")) yield break;
             if (!visitLira) yield break;
             string library = "Valdara";
             yield return Route("Bajar de la terraza y regresar por el arco sur",P(1.8f,9.18f),P(1.8f,7.08f),P(3.05f,4.55f),P(4.3f,.95f),P(3.65f,-3.05f),P(.2f,-5.2f),P(-1.15f,-6.4f),P(-1.65f,-10.4f),P(-1.55f,-14.48f));
@@ -206,6 +280,10 @@ namespace ElBosque.DevTools
             if (!Check(SceneManager.GetActiveScene().name == library,"El poste devuelve al gato y las pruebas a Valdara")) yield break;
             yield return Frames(5);
             Bind();
+            // La vuelta llega bajo el arco del claro; la biblioteca está subiendo la escalera.
+            yield return WaitFor(()=>Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked,6);
+            yield return EntrarEnLaBiblioteca();
+            if (blocked) yield break;
             bool InLibrary() => Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked && director.Zone && director.Zone.ZoneId=="valdara.biblioteca.archivo";
             yield return WaitFor(InLibrary,6);
             if (!Check(InLibrary() && PreservesCampaign(),"El gato recupera el mando en el archivo de Lira con la carta y su anotación personal")) yield break;
@@ -227,10 +305,12 @@ namespace ElBosque.DevTools
             if (!Check(Has(Fawn.ToldLira) && spoken.Any(line=>line.Contains("guijarro")) && spoken.Any(line=>line.Contains("tres gotas")),"Lira recibe la conclusión y reconoce el sello oriental en voz del diálogo")) yield break;
             yield return Reload("Tras contarle a Lira qué obliga a repetir la espera");
             if (blocked) yield break;
-            Check(Fawn.TryLibraryGuide(out _,out string destination) && destination == GardenPassage.Map,"El mapa sigue permitiendo reanudar la investigación regional");
+            Check(Fawn.TryLibraryGuide(out _,out string destination) && destination == "valdara.biblioteca.salida","La guía manda salir por la puerta hacia el arco");
+            yield return SalirDeLaBiblioteca();
+            if (blocked) yield break;
             yield return Use(Spot(GardenPassage.Map));
             yield return WaitFor(()=>SceneManager.GetActiveScene().name == GardenPassage.Garden,12);
-            if (!Check(SceneManager.GetActiveScene().name == GardenPassage.Garden,"El plano permite volver al Jardín")) yield break;
+            if (!Check(SceneManager.GetActiveScene().name == GardenPassage.Garden,"El arco permite volver al Jardín")) yield break;
             yield return Frames(5);
             Bind();
             yield return WaitFor(()=>Reader.IsGameplay && director.IsCameraSafe && !Motor.IsLocked,6);
@@ -269,7 +349,7 @@ namespace ElBosque.DevTools
             string[] names={"03a-espera","03b-inclinacion","03c-giro-y-frase"};
             float[] open={.35f,1.88f,3.32f}, close={1.12f,2.52f,3.98f};
             string dir=Path.Combine(OutputFolder,"fotogramas");
-            Directory.CreateDirectory(dir);
+            if (!Application.isBatchMode) Directory.CreateDirectory(dir);
             int cycle=water.Cycles, frame=0, next=0;
             float original=Time.captureDeltaTime;
             var csv=new System.Text.StringBuilder("archivo;vuelta;fase;gesto;gesto_copia\n");
@@ -279,19 +359,19 @@ namespace ElBosque.DevTools
                 Time.captureDeltaTime=.10f;
                 while (water.Cycles==cycle && current.Busy)
                 {
-                    yield return end;
+                    yield return Application.isBatchMode ? null : end;
                     if (water.Cycles!=cycle || !current.Busy) break;
                     float phase=water.Phase;
                     string filename=$"vuelta-{frame:000}.jpg";
-                    var texture=ScreenCapture.CaptureScreenshotAsTexture();
+                    var texture=Application.isBatchMode ? null : ScreenCapture.CaptureScreenshotAsTexture();
                     try
                     {
-                        File.WriteAllBytes(Path.Combine(dir,filename),texture.EncodeToJPG(86));
+                        if (texture) File.WriteAllBytes(Path.Combine(dir,filename),texture.EncodeToJPG(86));
                         csv.AppendLine(System.FormattableString.Invariant($"{filename};{cycle};{phase:F4};{current.LastLiveBeat};{current.LastCopyBeat}"));
                         if (next<names.Length && phase>=open[next] && phase<=close[next] &&
                             current.LastLiveBeat==next && current.LastCopyBeat==next)
                         {
-                            File.WriteAllBytes(Path.Combine(OutputFolder,names[next]+".png"),texture.EncodeToPNG());
+                            if (texture) File.WriteAllBytes(Path.Combine(OutputFolder,names[next]+".png"),texture.EncodeToPNG());
                             Check(true,$"Figura y copia · {names[next]} · vuelta {cycle} · fase {phase:F2} s");
                             next++;
                         }
@@ -303,7 +383,7 @@ namespace ElBosque.DevTools
             finally
             {
                 Time.captureDeltaTime=original;
-                File.WriteAllText(Path.Combine(dir,"tiempos.csv"),csv.ToString());
+                if (!Application.isBatchMode) File.WriteAllText(Path.Combine(dir,"tiempos.csv"),csv.ToString());
             }
             if (next!=names.Length) Stop("La misma reproducción no ofreció los tres encuadres asentados");
         }

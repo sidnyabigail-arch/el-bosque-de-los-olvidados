@@ -20,6 +20,7 @@ Shader "ElBosque/Dibujo"
         _LightWrap ("Rampa entre sombra y luz", Range(0, 1)) = 0.45
         _ShadeSoftness ("Suavidad extra de la rampa", Range(0, 0.5)) = 0.015
         _HighlightBoost ("Luz en las caras de frente al sol", Range(0, 0.5)) = 0
+        [HideInInspector] _PerfilDeNieve ("Teja 1, acículas 2", Float) = 0
         _EscarchaFloral ("Escarcha de Cumbres en los pétalos", Range(0,1)) = 0
         _PatchStrength ("Manchas grandes (hierba)", Range(0, 1)) = 0
         _PatchDark ("Tinte de la mancha oscura", Color) = (0.8, 0.9, 0.82, 1)
@@ -58,6 +59,7 @@ Shader "ElBosque/Dibujo"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #pragma multi_compile_fog
+            #pragma shader_feature_local_fragment _ CUMBRES_NIEVE_ALTURA
             #include "DibujoColor.hlsl"
             ENDHLSL
         }

@@ -11,6 +11,7 @@ namespace ElBosque.Interaction
 
         public abstract string Prompt { get; }
         public int Priority => priority;
+        protected void SetRuntimePriority(int value) => priority = value;
         public virtual Vector3 InteractionPoint => (point != null ? point : transform).position;
         public virtual float HoldSeconds => 0f;
 

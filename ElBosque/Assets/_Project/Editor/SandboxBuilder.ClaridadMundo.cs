@@ -106,16 +106,15 @@ namespace ElBosque.EditorTools
             PrepararGancho(variant, stage, rope, lot.transform,slate.transform);
             var all = world.GetComponentsInChildren<Transform>(true);
             var mora = all.Single(t => t.name == "Mora (entrada)").Find("Mora");
-            var trigger = all.Single(t => t.name == "Camino de fuera (deja de verse)").GetComponent<FlagTrigger>();
             var encounter = world.GetComponentsInChildren<EncounterController>(true).Single(e => e.PersistentId == "valdara.encuentro_corteza");
             var door = world.Find("Aldea/Biblioteca de Lira/Umbral de entrada");
             foreach (var passage in world.GetComponentsInChildren<LibraryPassage>(true))
                 SetString(passage, "requiredFlag", "");
             Vecino(stage, "Lira", LugarDeLiraEnElDescanso(door), door.eulerAngles.y+165f, "lira_espera");
             AplicarPelajeDeSala(stage.Find("Lira en su casa"));
-            Vecino(stage, "Timo", LugarDeTimoEnElTaller(), GiroDeTimoEnElTaller, "");
+            Vecino(stage, "Timo", LugarDeTimoEnElTaller(), PvTimoGiro, "");
             var map = PlanoDeMora(stage, world);
-            CortoSendero(stage, runner, cat, trigger);
+            MantenerCambioDelSendero(world);
             AlinearSalidaDelMojon(world);
             CortoMojon(stage, runner, cat, encounter, fragment, mora);
             PrepararSoportePlaza(world);
@@ -159,7 +158,7 @@ namespace ElBosque.EditorTools
             return mesh;
         }
 
-        const float GiroDeTimoEnElTaller = 206f;
+        const float GiroDeTimoEnElTaller = 72f;
 
         // Delante del extremo del banco, en la franja entre el toldo y el camino al depósito.
         static Vector3 LugarDeTimoEnElTaller() => OnGround(TinkererCenter + new Vector3(.96f,0f,-3.61f));
@@ -252,46 +251,37 @@ namespace ElBosque.EditorTools
 
         static Transform PlanoDeMora(Transform stage,Transform world)
         {
-            var table=world.GetComponentsInChildren<BoxCollider>(true)
-                .Where(c=> c.name.StartsWith("Mesa_Mapas",StringComparison.Ordinal))
-                .OrderBy(c=>Vector3.SqrMagnitude(c.transform.position-new Vector3(8.3f,0,1.2f))).First();
             var paper=GameObject.CreatePrimitive(PrimitiveType.Quad);
             paper.name="Mapa abierto de Mora";paper.transform.SetParent(stage,false);
             Object.DestroyImmediate(paper.GetComponent<Collider>());
-            paper.transform.SetPositionAndRotation(new Vector3(table.bounds.center.x,table.bounds.max.y+.018f,table.bounds.center.z),
-                Quaternion.Euler(90,90,0));
-            paper.transform.localScale=new Vector3(.79f,.585f,1);
             paper.GetComponent<Renderer>().sharedMaterial=TestimonyPage("PlanoTempranoDeMora");
             var feet=Group("Lugar para leer el mapa",stage);
-            feet.position=paper.transform.position+Vector3.right*.92f;feet.position=OnGround(feet.position);
-            feet.rotation=Quaternion.LookRotation(Vector3.left);
-            var point=Group("Borde del mapa",stage);point.position=paper.transform.position+Vector3.right*.26f;
+            var point=Group("Borde del mapa",stage);
             var inspection=paper.AddComponent<InspectionPoint>();
-            SetString(inspection,"persistentId","valdara.mapa_de_la_plaza");
+            SetString(inspection,"persistentId",MoraMapReading.Id);
             SetString(inspection,"label","mapa de Mora");SetString(inspection,"title","Mapa de Mora");
-            SetRef(inspection,"point",point);SetRef(inspection,"subject",paper.transform);SetRef(inspection,"actorPoint",feet);
-            SetRef(inspection,"director",Object.FindAnyObjectByType<CameraDirector>());
-            SetFloat(inspection,"fieldOfView",50);
+            ConfigurarMapaDeMora(world,inspection,feet,point);
             return paper.transform;
         }
 
-        static void CortoSendero(Transform stage,DialogueRunner runner,Transform cat,FlagTrigger trigger)
+        [MenuItem("El Bosque/Valdara/Quitar el corto del arco inicial")]
+        public static void ApplySenderoSinCorto()
         {
-            const string cue="sendero_fuera_de_vista";
-            SetString(trigger,"flag",cue);
-            var s=new CutsceneScript{VillageSky=false};
-            Vector3 from=OnGround(SenderoArch+new Vector3(1f,0,2.9f))+Vector3.up*1.38f;
-            Vector3 seen=OnGround(SenderoArch+new Vector3(1.0f,0,-5))+Vector3.up*.47f;
-            s.Shot(0,"Las piedras siguen hasta el otro lado del arco",CutsceneFrame.World,from,seen,53);
-            s.Sound(.4f,SoundKeys.BirdPhrase,trigger.transform,.7f);
-            s.Shot(2.25f,"Una rama hace que el gato vuelva la cabeza",CutsceneFrame.Facing,new Vector3(1.8f,.95f,1.4f),Vector3.up*.53f,38,cat);
-            s.Animate(2.4f,"Escucha detrás de él",cat,"Oreja|Reposo");
-            s.Sound(2.65f,SoundKeys.BirdsFlee,cat,.66f);
-            s.Milestone(3.05f,LostRoadFlag);
-            s.Shot(4.1f,"Mismo arco y mismo encuadre; las piedras han dado paso a árboles",CutsceneFrame.World,from,seen,53);
-            s.Return(7.6f,1.2f);
-            AddCutscene(stage,"Al otro lado del arco","valdara.corto_camino_borrado",s,runner,cat,cue,
-                new[]{LostRoadFlag,"mora_entrada","llegada_plaza"},null,0,.12f);
+            var scene = SceneManager.GetActiveScene();
+            if (scene.path != ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Abre Valdara en edición.");
+            var world = scene.GetRootGameObjects().Single(g => g.name == "Mundo").transform;
+            MantenerCambioDelSendero(world);
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        static void MantenerCambioDelSendero(Transform world)
+        {
+            var trigger = world.Find("Sendero/Camino de fuera (deja de verse)").GetComponent<FlagTrigger>();
+            SetString(trigger, "flag", LostRoadFlag);
+            var cut = world.GetComponentsInChildren<Cutscene>(true)
+                .SingleOrDefault(c => c.PersistentId == "valdara.corto_camino_borrado");
+            if (cut) Undo.DestroyObjectImmediate(cut.gameObject);
         }
 
         [MenuItem("El Bosque/Valdara/Alinear salida de la Corteza con el mojón")]
@@ -420,17 +410,34 @@ namespace ElBosque.EditorTools
         {
             var s=new CutsceneScript();
             var post=stage;
-            s.Shot(0,"El fragmento entre los aros de bronce",CutsceneFrame.World,post.position+new Vector3(-1.0f,1.08f,-1.18f),
-                post.position+Vector3.up*.85f,42);
+            Vector3 vistaSoporte = post.position + new Vector3(-1.0f, 1.08f, -1.18f);
+            Vector3 fragmento = post.position + Vector3.up * .85f;
+            s.Shot(0,"El fragmento entre los aros de bronce",CutsceneFrame.World,vistaSoporte,fragmento,42);
             s.Sound(.25f,SoundKeys.Place,post,.75f);
             s.Sound(.88f,SoundKeys.BellAnswer,post,.72f);
 
-            Vector3 eyeShed=DepositCenter+new Vector3(-4.7f,1.12f,0);
-            Vector3 insideShed=DepositCenter+new Vector3(-.1f,.37f,0);
+            // El depósito se mira desde la puerta y desde algo arriba: lo que guarda, delante; los muros, de fondo.
+            Vector3 eyeShed=DepositCenter+new Vector3(-3.55f,1.82f,-.3f);
+            Vector3 insideShed=DepositCenter+new Vector3(.1f,.18f,.03f);
             Vector3 eyeBridge=Footbridge+new Vector3(0,2.95f,-5.7f);
             Vector3 deck=Footbridge+Vector3.up*.40f;
             s.Shot(1.6f,"La entrada del depósito o el tablero real de la pasarela",CutsceneFrame.World,
-                storage?eyeShed:eyeBridge,storage?insideShed:deck,49);
+                storage?eyeShed:eyeBridge,storage?insideShed:deck,storage?44:49);
+            var stores=ProvisionesDelDeposito(stage,chosen.Label);
+            if (storage)
+            {
+                // Qué se protege (provisiones y cuerda) y cómo: las raíces ceden y un cerco de luz se cierra alrededor.
+                s.Piece(1.6f,"Las provisiones y la cuerda con gancho",stores,CutscenePieceAction.Show);
+                var ring=stores.Find("Cerco del arraigo");
+                for (int i=0;i<ring.childCount;i++)
+                    s.Piece(2.55f+.055f*i,"El arraigo cierra su cerco",ring.GetChild(i),CutscenePieceAction.Show);
+                s.Piece(5.55f,"Termina la mirada al depósito",stores,CutscenePieceAction.Hide);
+            }
+            else
+            {
+                s.Piece(5.64f,"En la visión se ve lo que quedaría sin ancla",stores,CutscenePieceAction.Show);
+                s.Piece(7.96f,"La visión se cierra",stores,CutscenePieceAction.Hide);
+            }
             var opening=Group("Raíces que se apartan de "+chosen.Label,stage);
             opening.position=storage ? DepositCenter+new Vector3(-1.65f,0,0) : Footbridge;
             RaicesDelPresagio(opening,!storage);
@@ -441,20 +448,112 @@ namespace ElBosque.EditorTools
                 opening.position,opening.position+edge,opening.position+edge*1.2f-Vector3.up*.20f);
             s.Add(CutsceneStepKind.Scale,2.3f,"Las ramas se recogen bajo el borde",opening,1.95f).scale=.065f;
             s.Piece(4.4f,"El paso ha quedado despejado",opening,CutscenePieceAction.Hide);
+            // Se nombra el destino elegido mientras está en pantalla, antes de enseñar el otro.
+            s.Line(2.65f, cat, "Tú", storage ? "El depósito estará a salvo esta noche." : "La pasarela estará a salvo esta noche.", 2.7f);
             var vision=Group("Visión del sitio sin fragmento: "+other.Label,stage);
             vision.position=storage ? Footbridge : DepositCenter+new Vector3(-1.65f,0,0);
             RaicesDelPresagio(vision,storage);
             vision.localScale=Vector3.one*.01f;
             vision.gameObject.SetActive(false);
             s.Shot(5.55f,"El lugar sin ancla, por un instante",CutsceneFrame.World,
-                storage?eyeBridge:eyeShed,storage?deck:insideShed,50);
+                storage?eyeBridge:eyeShed,storage?deck:insideShed,storage?50:44);
             s.Sound(5.8f,SoundKeys.BellNoAnswer,other.transform,.45f);
             s.Piece(5.65f,"Asoma la consecuencia del otro lugar",vision,CutscenePieceAction.Show);
             s.Add(CutsceneStepKind.Scale,5.67f,"Las raíces cierran el lugar de la visión",vision,1.1f).scale=1;
             s.Piece(7.96f,"La visión termina; el cambio real ocurre al amanecer",vision,CutscenePieceAction.Hide);
-            s.Return(8.0f,1.25f);
+            // La visión corta de vuelta a la plaza antes de devolver el mando. El trayecto
+            // desde el interior del depósito hasta el gato atravesaba el muro y la copa de un árbol.
+            s.Shot(7.96f,"La visión devuelve la mirada al fragmento",CutsceneFrame.World,vistaSoporte,fragmento,42);
+            s.Return(8.35f,1.25f);
             AddCutscene(stage,"El lugar protegido: "+chosen.Label,chosen.PersistentId+".corto",s,runner,cat,
                 "ancla/eleccion/"+chosen.PersistentId,new[]{"amanecer"},post,5,.25f);
+        }
+
+        // Antes del amanecer el depósito solo enseña una caja sellada: mientras el corto lo mira, lo que guarda está a la vista
+        // (dos sacos de provisiones y la cuerda con gancho) con el cerco de luz del arraigo, trazo a trazo y apagado.
+        static Transform ProvisionesDelDeposito(Transform stage,string choice)
+        {
+            string nombre="Lo que guarda el depósito: "+choice;
+            Remove(stage,nombre);
+            var stores=Group(nombre,stage);
+            stores.position=DepositCenter;
+            var sack=Mat("Arpillera de las provisiones",new Color(.50f,.40f,.26f));
+            var tie=Mat("Atadura del saco",new Color(.22f,.11f,.07f));
+            var wood=Mat("MaderaCalida",new Color(.55f,.36f,.22f));
+            foreach (var at in new[]{new Vector3(.02f,0,-.64f),new Vector3(.1f,0,.62f)})
+            {
+                // Saco lleno: cuerpo ancho y recto, cuello atado y dos orejas de tela.
+                var bag=Group("Saco de provisiones",stores);
+                bag.localPosition=at;
+                Part(PrimitiveType.Capsule,"Cuerpo",bag,new Vector3(0,.21f,0),new Vector3(.42f,.23f,.36f),sack);
+                Part(PrimitiveType.Cylinder,"Fondo asentado",bag,new Vector3(0,.07f,0),new Vector3(.40f,.07f,.34f),sack);
+                Part(PrimitiveType.Cylinder,"Cuello",bag,new Vector3(0,.46f,0),new Vector3(.13f,.05f,.12f),sack);
+                Part(PrimitiveType.Cylinder,"Atadura",bag,new Vector3(0,.47f,0),new Vector3(.16f,.018f,.15f),tie);
+                foreach (float side in new[]{-1f,1f})
+                    Part(PrimitiveType.Cube,"Oreja de tela",bag,new Vector3(0,.55f,side*.055f),new Vector3(.05f,.12f,.07f),sack,
+                        Quaternion.Euler(side*34f,0,0));
+                Part(PrimitiveType.Cube,"Marca cosida",bag,new Vector3(-.205f,.23f,0),new Vector3(.012f,.025f,.17f),tie);
+                Part(PrimitiveType.Cube,"Marca cosida",bag,new Vector3(-.205f,.23f,0),new Vector3(.012f,.17f,.025f),tie);
+            }
+            Part(PrimitiveType.Cube,"Caja baja",stores,new Vector3(-.4f,.1f,.02f),new Vector3(.44f,.2f,.56f),wood);
+            var rope=Group("Cuerda enrollada con su gancho",stores);
+            rope.localPosition=new Vector3(-.4f,.2f,.02f);
+            var fiber=Mat("Cáñamo claro de la cuerda",new Color(.80f,.62f,.34f));
+            var metal=Mat("Hierro claro del gancho",new Color(.66f,.72f,.74f));
+            var coil=new Vector3[52];
+            for (int i=0;i<coil.Length;i++)
+            {
+                float a=i*.39f;
+                coil[i]=new Vector3(Mathf.Cos(a)*.17f,.02f+i*.0013f,Mathf.Sin(a)*.21f);
+            }
+            Hebra(rope,"Cabo enrollado",coil,.04f,fiber);
+            // El gancho, de pie sobre el rollo y de frente a la mirada: se reconoce por su forma.
+            Hebra(rope,"Cabo hasta el gancho",new[]{coil[coil.Length-1],new Vector3(0,.14f,.02f),new Vector3(0,.2f,.02f)},.032f,fiber);
+            Hebra(rope,"Gancho curvo",new[]{new Vector3(0,.2f,.02f),new Vector3(0,.36f,.02f),new Vector3(0,.42f,.06f),
+                new Vector3(0,.43f,.13f),new Vector3(0,.39f,.19f),new Vector3(0,.31f,.2f),new Vector3(0,.28f,.16f)},.045f,metal);
+            var lamp=Group("Luz sobre las provisiones",stores).gameObject.AddComponent<Light>();
+            lamp.transform.localPosition=new Vector3(-.9f,1.2f,0);
+            lamp.type=LightType.Point;
+            lamp.color=new Color(1f,.9f,.74f);
+            lamp.range=3.2f;
+            lamp.intensity=1.0f;
+            lamp.shadows=LightShadows.None;
+            var glow=Mat("Luz del arraigo",new Color(1f,.72f,.28f),true);
+            var ring=Group("Cerco del arraigo",stores);
+            for (int i=0;i<28;i++)
+            {
+                float a=Mathf.PI+i*Mathf.PI*2f/28f;
+                Part(PrimitiveType.Cube,"Tramo del cerco",ring,new Vector3(.02f+Mathf.Cos(a)*.98f,.03f,Mathf.Sin(a)*1.05f),
+                    new Vector3(.06f,.03f,.18f),glow,Quaternion.Euler(0,-a*Mathf.Rad2Deg,0)).SetActive(false);
+            }
+            stores.gameObject.SetActive(false);
+            return stores;
+        }
+
+        /// <summary>Rehace solo los dos cortos de la elección del arraigo en la escena abierta (R2).</summary>
+        [MenuItem("El Bosque/Cortos/Rehacer los cortos del arraigo (R2)")]
+        public static void ApplyCortosDelArraigo()
+        {
+            var scene=SceneManager.GetActiveScene();
+            if (scene.path!=ValdaraPath || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Abre Valdara en edición.");
+            var world=scene.GetRootGameObjects().Single(g=>g.name=="Mundo").transform;
+            var post=world.Find(GrupoClaridad+"/Derivación junto al pozo");
+            var sites=world.GetComponentsInChildren<AnchorSite>(true);
+            var bridge=sites.Single(site=>site.PersistentId=="valdara.ancla_atajo");
+            var depot=sites.Single(site=>site.PersistentId=="valdara.ancla_deposito");
+            var runner=Object.FindAnyObjectByType<DialogueRunner>();
+            var cat=Object.FindAnyObjectByType<CatMotor>().transform;
+            foreach (var site in new[]{bridge,depot})
+            {
+                Remove(post,"El lugar protegido: "+site.Label);
+                Remove(post,"Raíces que se apartan de "+site.Label);
+                Remove(post,"Visión del sitio sin fragmento: "+site.Label);
+                Remove(post,"Lo que guarda el depósito: "+site.Label);
+            }
+            CortoArraigo(post,runner,cat,bridge,depot,false);
+            CortoArraigo(post,runner,cat,depot,bridge,true);
+            EditorSceneManager.MarkSceneDirty(scene);
         }
 
         [MenuItem("El Bosque/Valdara/Actualizar las raíces de los dos presagios")]

@@ -121,6 +121,7 @@ namespace ElBosque.EditorTools
             SubInspect(town,"herramienta de Nara",726,175,3.6f,"Una mordaza rota interrumpe el registro del taller. La otra mitad conserva la marca de la campanera.");
             SubInspect(town,"lector de testimonios",1339,555,2.4f,"Tres atriles rodean el lector. Una segunda cerradura conserva el sello de la comunidad.");
         }
+
         static void SubWick(Transform parent,Vector3 wick,float range,float intensity)
         {
             var lamp=Group("Mecha",parent).gameObject.AddComponent<Light>();

@@ -16,15 +16,28 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: "T\xFA"
-      text: "Mora reconoci\xF3 esta marca. Viene del molino."
+      text: Mora dice que esta marca viene del molino.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: "Esta es la marca de los repartos. Ayer le\xED un nombre aqu\xED. Hoy
-        este registro deja el espacio vac\xEDo."
+      text: "Ayer hab\xEDa un nombre junto a esta marca. Hoy no est\xE1."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: "T\xFA"
+      text: "\xBFQui\xE9n lo borr\xF3?"
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "No lo s\xE9. Y no es la primera vez."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -39,8 +52,8 @@ MonoBehaviour:
   - id: armario
     lines:
     - speaker: 
-      text: "Trae la copia antigua del armario con apoyos de cer\xE1mica. En la mesa
-        podr\xE1s cotejarla con el registro de la ra\xEDz."
+      text: "Tr\xE1eme la copia vieja del armario del fondo. Si el nombre sigue ah\xED,
+        no lo he perdido yo."
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -42.160637, y: -22.928, z: 42.790085}
@@ -55,8 +68,14 @@ MonoBehaviour:
   - id: hallazgos
     lines:
     - speaker: "T\xFA"
-      text: "La copia guardaba el nombre de Elio. El env\xEDo iba al sector este.
-        Y alguien deb\xEDa hacer el relevo en la torre de campanas."
+      text: La copia vieja dice Elio. Y habla de la torre de campanas.
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Elio\u2026 No s\xE9 qui\xE9n es. Pero el env\xEDo iba al este."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -65,6 +84,13 @@ MonoBehaviour:
     - speaker: 
       text: "No s\xE9 cu\xE1l cuenta toda la verdad. S\xED s\xE9 que una cambi\xF3
         despu\xE9s de que la guardara."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: 
+      text: "Esto no es una errata. Alguien est\xE1 reescribiendo el pueblo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -79,8 +105,8 @@ MonoBehaviour:
   - id: recibo
     lines:
     - speaker: 
-      text: "La ficha ya est\xE1 a salvo. Mora conoce los repartos. La encontrar\xE1s
-        en el patio del molino."
+      text: "La ficha ya est\xE1 a salvo. Mora llevaba esos repartos; est\xE1 en
+        el patio del molino."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -95,8 +121,8 @@ MonoBehaviour:
   - id: constancia
     lines:
     - speaker: 
-      text: "Guardamos el env\xEDo tal como lleg\xF3. Si el archivo lo corrige ma\xF1ana,
-        tendremos con qu\xE9 compararlo."
+      text: "Guardamos el env\xEDo tal como lleg\xF3. Si ma\xF1ana cambia, tendremos
+        con qu\xE9 compararlo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -111,16 +137,16 @@ MonoBehaviour:
   - id: cajones
     lines:
     - speaker: 
-      text: "Cuando oigas la campanilla, mira c\xF3mo la ra\xEDz recorre los tiradores.
-        Cambia las etiquetas. El sello grabado en cada ficha permanece."
+      text: "Esto es el archivo: una ficha por env\xEDo. Cuando suena la campanilla,
+        las etiquetas cambian; el sello grabado en la ficha, no."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: 
-      text: Trae las tres a la mesa y busca el mismo sello y cierre que lleva la
-        cinta de Pip. Marca su estante y guarda la ficha en la caja.
+      text: "Busca la ficha con el mismo sello que la cinta de Pip. Marca su estante
+        y gu\xE1rdala en la caja."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -135,8 +161,8 @@ MonoBehaviour:
   - id: acuerdo
     lines:
     - speaker: 
-      text: "Guardemos ambas. Si alguien vuelve a cambiar un nombre, quedar\xE1 otra
-        mano que pueda se\xF1alarlo."
+      text: "Guardemos ambas. Si alguien vuelve a cambiar un nombre, habr\xE1 otra
+        mano que lo se\xF1ale."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -159,8 +185,9 @@ MonoBehaviour:
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: Lira
-      text: "Hasta hoy el archivo no sab\xEDa leerte. Si te registras, podr\xE1 corregir
-        tambi\xE9n tus recuerdos. Lo que fijemos en tu cuaderno quedar\xE1 a salvo."
+      text: "Hasta hoy el archivo no pod\xEDa tocar tus recuerdos. Si te registras,
+        podr\xE1 cambiarlos como los de todos. Lo que fijemos en tu cuaderno quedar\xE1
+        a salvo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -232,8 +259,8 @@ MonoBehaviour:
   - id: registro_testigos
     lines:
     - speaker: Lira
-      text: "Guardar\xE1 lo que anotes. Si ma\xF1ana una palabra cambia en el archivo,
-        podremos compararla con la tuya."
+      text: "Guardar\xE1 lo que anotes. Si ma\xF1ana cambia una palabra en un libro
+        del archivo, podremos compararla con la tuya."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -327,31 +354,28 @@ MonoBehaviour:
   - id: nara_presenta
     lines:
     - speaker: Lira
-      text: "Encontr\xE9 esta nota entre los turnos de la fuente. Llevaba a\xF1os
-        guardada en el armario aislado."
+      text: "Esta nota estaba en el armario aislado. Lleva a\xF1os ah\xED."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: Lira
-      text: Pon la carta que trajiste de casa junto a esta nota del armario. Te las
-        dejo en la carpeta de la mesa de cotejo, junto al ramo.
+      text: Te la dejo en la mesa, junto al ramo, al lado de la carta que trajiste.
       gesture: Senalar
       aimGesture: 1
       gestureTarget: {x: -41.503315, y: -23.208, z: 39.92689}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: "T\xFA"
-      text: "Mi abuela casi nunca cerraba la o. \xBFY esa se\xF1al debajo de la despedida?"
+      text: "Mi abuela casi nunca cerraba la o. \xBFY esa se\xF1al bajo la despedida?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: Lira
-      text: "M\xEDralas juntas. En el primer pliego est\xE1 la letra. En el segundo,
-        las marcas que dejaba quien firmaba."
+      text: "M\xEDralas juntas. Prefiero que lo veas t\xFA."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -366,8 +390,7 @@ MonoBehaviour:
   - id: nara_mesa
     lines:
     - speaker: Lira
-      text: "La carpeta est\xE1 en la mesa de cotejo, junto al ramo. Compara c\xF3mo
-        acaba \xABcamino\xBB y luego mira el badajo al pie de cada hoja."
+      text: La carpeta sigue en la mesa, junto al ramo.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -382,15 +405,22 @@ MonoBehaviour:
   - id: nara_rutas
     lines:
     - speaker: "T\xFA"
-      text: La misma o abierta y las dos muescas. La nota es de Nara.
+      text: Es su letra. Y su firma. La nota es de Nara.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
       detailCameraOffset: {x: 0, y: 0, z: 0}
       hideDetailAfter: 
     - speaker: Lira
-      text: "El plano de la flor lleva a la fuente del Jard\xEDn. Timo, en el taller
-        del alambique, conoce el camino del Pantano."
+      text: "Y dice algo m\xE1s: \xABEn el Jard\xEDn hay un testimonio de Cambio.
+        En el Pantano, uno de Memoria\xBB."
+      gesture: 
+      aimGesture: 0
+      gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
+    - speaker: Lira
+      text: "Tu abuela no dej\xF3 una respuesta. Dej\xF3 una forma de comprobarla."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -415,8 +445,7 @@ MonoBehaviour:
   - id: nara_mapa
     lines:
     - speaker: Lira
-      text: "El mapa con la flor dorada est\xE1 en el librero bajo de la puerta.
-        Tu cuaderno conserva las dos pistas."
+      text: "Las dos pistas siguen en tu cuaderno. \xBFCu\xE1l quieres seguir?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -450,7 +479,7 @@ MonoBehaviour:
       hideDetailAfter: 
     - speaker: Lira
       text: "Ya sabemos qu\xE9 sostiene el atardecer. \xBFQu\xE9 repite la figura
-        sobre el agua? Vuelve por el mapa y obs\xE9rvala desde el brocal."
+        sobre el agua? Vuelve por el arco y obs\xE9rvala desde el brocal."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -473,8 +502,8 @@ MonoBehaviour:
   - id: nara_soportes_recuerdo
     lines:
     - speaker: Lira
-      text: "Tus dibujos est\xE1n en el cuaderno. El mapa de la flor dorada te lleva
-        de vuelta a la fuente."
+      text: "Tus dibujos est\xE1n en el cuaderno. Vuelve por el arco de ra\xEDces bajo
+        este \xE1rbol para llegar a la fuente."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -616,7 +645,7 @@ MonoBehaviour:
   - id: eco_fuente_regreso
     lines:
     - speaker: Lira
-      text: "El mapa de la flor dorada te devuelve al Jard\xEDn. Ll\xE9vate lo que
+      text: "Vuelve al Jard\xEDn por el arco de ra\xEDces bajo este \xE1rbol. Ll\xE9vate lo que
         averiguaste sobre la ni\xF1a y las tres gotas."
       gesture: 
       aimGesture: 0
@@ -632,8 +661,9 @@ MonoBehaviour:
   - id: nara_pista_jardin
     lines:
     - speaker: Lira
-      text: "El plano de la flor est\xE1 en el librero de la puerta. La carta del
-        Pantano tambi\xE9n seguir\xE1 aqu\xED."
+      text: "Cambio: que un lugar pueda transformarse. All\xED el atardecer se repite
+        sin terminar. Cruza el arco de ra\xEDces bajo este \xE1rbol para llegar al
+        Jard\xEDn."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
@@ -648,8 +678,9 @@ MonoBehaviour:
   - id: nara_pista_pantano
     lines:
     - speaker: Lira
-      text: "Ve al taller del alambique, al nordeste del pozo. Timo buscaba a alguien
-        para acompa\xF1arlo. El plano del Jard\xEDn seguir\xE1 aqu\xED."
+      text: "Memoria: que nadie desaparezca porque incomode. All\xED hay una voz
+        guardada; habr\xE1 que saber de qui\xE9n es. Timo conoce el camino: su taller
+        est\xE1 al nordeste del pozo."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

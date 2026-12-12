@@ -15,7 +15,7 @@ MonoBehaviour:
   nodes:
   - id: inicio
     lines:
-    - speaker: Protagonista
+    - speaker: "T\xFA"
       text: "He visto el otro cielo. Desde all\xED tambi\xE9n se puede volver."
       gesture: 
       aimGesture: 0

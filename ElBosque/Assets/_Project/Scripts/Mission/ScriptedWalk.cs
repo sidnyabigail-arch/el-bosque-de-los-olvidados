@@ -323,7 +323,7 @@ namespace ElBosque.Mission
         System.Collections.IEnumerator CallAtDoor(string arrivedFlag)
         {
             // El último paso deja sitio a los tres golpes del clip, antes de ofrecer la cerradura.
-            GameAudio.PlayAt(SoundKeys.Knock, feet, .70f);
+            GameAudio.PlayAt(SoundKeys.PipKnock, feet, .70f);
             yield return new WaitForSeconds(1.55f);
             Messages.Show("Pip: «¡Papá, abre!»");
             GameState.SetFlag(arrivedFlag);

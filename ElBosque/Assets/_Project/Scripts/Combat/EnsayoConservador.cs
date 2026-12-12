@@ -1,10 +1,12 @@
+using System;
 using UnityEngine;
 using ElBosque.Cameras;
 using ElBosque.Player;
 
 namespace ElBosque.Combat
 {
-    /// <summary>Primera defensa del Corazón en el Sandbox. Su progreso pertenece solo a este intento.</summary>
+    /// <summary>Defensa del Corazón. En el Sandbox es un ensayo aislado: su progreso pertenece solo a ese intento. En la
+    /// campaña (C13) los soportes estables se conservan entre intentos y el sello lleva tres ligaduras, una por testimonio.</summary>
     public sealed class EnsayoConservador : MonoBehaviour
     {
         public enum Fase { Fuera, Preparando, Defensa, Caida, Cedido }
@@ -15,7 +17,18 @@ namespace ElBosque.Combat
         [SerializeField] Animator figura;
         [SerializeField] SoporteConservador[] soportes;
         [SerializeField] Transform inicio;
+        [SerializeField] bool campaign;
+        bool finalStage, retreating;
+        /// <summary>Campaña: qué soportes quedaron estables en intentos anteriores (C13.01, «cada tramo conserva el último
+        /// soporte estable»).</summary>
+        public Func<int, bool> Conservado;
+        public bool Campana => campaign;
+        public bool FaseFinal => finalStage;
+        public SoporteConservador[] Soportes => soportes;
+        public int Ligaduras => sello ? sello.Nudos : 2;
+        public int LigadurasRotas => sello ? sello.NudosRotos : 0;
 
+        public PasosDelSello Pasos {get;private set;}
         CameraRigISO iso;
         Health salud;
         CatCombat combate;
@@ -79,9 +92,9 @@ namespace ElBosque.Combat
             combate = gato.GetComponent<CatCombat>();
             puestoOriginal = raices.transform.position;
             embate = raices.gameObject.AddComponent<EmbateConservador>();
-            embate.Configurar(salud, raices.MaterialAviso);
+            embate.Configurar(salud, raices.MaterialAviso, campaign);
             sello = raices.gameObject.AddComponent<SelloDelConservador>();
-            sello.Configurar(figura, raices.MaterialAviso);
+            sello.Configurar(figura, raices.MaterialAviso, campaign ? 3 : 2);
             var emisorEco = new GameObject("Eco del Conservador");
             emisorEco.transform.SetParent(raices.transform, false);
             Eco = emisorEco.AddComponent<AtaquesConservador>();
@@ -124,6 +137,14 @@ namespace ElBosque.Combat
             Preparar();
         }
 
+        /// <summary>Campaña, fase 3 (C13.03): con los tres soportes estables, el duelo empieza directamente en el sello.</summary>
+        public void EnterFinalSeal()
+        {
+            if (!campaign || !PuedeEntrar) return;
+            finalStage = true;
+            Entrar();
+        }
+
         void Preparar()
         {
             Estado = Fase.Preparando;
@@ -144,14 +165,31 @@ namespace ElBosque.Combat
             raices.Cancelar();
             combate.Cancel();
             gato.Unlock(this);
-            gato.Teleport(inicio.position, inicio.rotation);
+            if (!campaign || retreating || Vector3.Distance(gato.transform.position, inicio.position) > 4f)
+                gato.Teleport(inicio.position, inicio.rotation);
+            retreating = false;
             salud.Restore();
             iso.Snap();
             foreach (var soporte in soportes) soporte.Reiniciar(true);
+            if (campaign)
+                for (int i = 0; i < soportes.Length; i++)
+                    if (finalStage || (Conservado != null && Conservado(i))) soportes[i].ConservarRestaurado();
             pieAnterior = gato.transform.position;
             velocidad = Vector3.zero;
             velocidadDeGiro = 0f;
-            ElegirSoporte();
+            if (finalStage)
+            {
+                Pasos ??= gameObject.AddComponent<PasosDelSello>();
+                Pasos.Iniciar(gato,inicio.position,raices.MaterialMadera,raices.MaterialAviso);
+                Presion = soportes.Length;
+                sello.Activar();
+                foreach (var soporte in soportes) soporte.Proteger(false, false);
+            }
+            else
+            {
+                Presion = Restaurados;
+                ElegirSoporte();
+            }
             Gesto("Despertar", 1.6f);
             camara.CombatActive = true;
             camara.CloseInspection();
@@ -160,6 +198,7 @@ namespace ElBosque.Combat
         public void Salir()
         {
             if (Estado == Fase.Fuera) return;
+            Pasos?.Terminar();
             Estado = Fase.Fuera;
             LimpiarEco();
             sello.Reiniciar();
@@ -169,10 +208,15 @@ namespace ElBosque.Combat
             objetivo = null;
             raices.Cancelar();
             foreach (var soporte in soportes) soporte.Reiniciar(false);
+            if (campaign && Conservado != null)
+                for (int i = 0; i < soportes.Length; i++)
+                    if (Conservado(i)) soportes[i].ConservarRestaurado(false);
             gato.Unlock(this);
             combate.Cancel();
             salud.Restore(saludDeEntrada, proteccionDeEntrada);
-            gato.Teleport(regreso, orientacionRegreso);
+            // En la campaña el gato sale por el borde donde está (el sello de retorno o el final de una fase).
+            if (!campaign) gato.Teleport(regreso, orientacionRegreso);
+            finalStage = false;
             iso.OverrideFocus(null);
             iso.Snap();
             entrada.SetContext(InputContext.Exploration);
@@ -186,7 +230,7 @@ namespace ElBosque.Combat
             if (Estado == Fase.Caida)
             {
                 espera -= Time.deltaTime;
-                if (espera <= 0f) Preparar();
+                if (espera <= 0f) { retreating = true; Preparar(); }
                 return;
             }
             // Una esquiva contra el borde conserva el intento. El sello de retorno es la salida voluntaria.
@@ -208,6 +252,7 @@ namespace ElBosque.Combat
             if (Estado != Fase.Defensa) return;
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
+            if(Pasos && Pasos.Activo){Pasos.Observar();return;}
             ObservarTrayectoria(dt);
             figura.transform.rotation = Quaternion.RotateTowards(figura.transform.rotation, orientacionOrden, 630f * dt);
             if (DueloDelSello && sello.NudosRotos > nudosPrevios)
@@ -215,7 +260,7 @@ namespace ElBosque.Combat
                 nudosPrevios = sello.NudosRotos;
                 sello.Cerrar();
                 BrechaAbierta = false;
-                if (nudosPrevios == 2)
+                if (nudosPrevios == sello.Nudos)
                 {
                     Estado = Fase.Cedido;
                     embate.Cancelar();
@@ -474,13 +519,30 @@ namespace ElBosque.Combat
             espera = 1.25f;
         }
 
+        static readonly string[] Testimonios = { "Memoria", "Cambio", "Despedida" };
+        string MensajeDeCampana()
+        {
+            if(Pasos && Pasos.Activo)return Pasos.Ayuda(entrada);
+            string ligadura = Testimonios[Mathf.Clamp(sello.NudosRotos, 0, 2)];
+            return Estado switch
+            {
+                Fase.Caida => "Las raíces te alcanzaron. Vuelves al borde de la arena; los soportes estables siguen en pie.",
+                Fase.Cedido => "El Conservador deja de resistir.",
+                _ when cercoRematado => $"La grieta viene de la mano   ·   {entrada.DodgeGlyph} Esquiva de lado",
+                _ when DueloDelSello && BrechaAbierta => $"Sello {sello.NudosRotos}/{sello.Nudos}   ·   Ligadura de {ligadura}   ·   {entrada.AttackGlyph} Corta   ·   {entrada.ResonateGlyph} Campanilla junto al pecho",
+                _ when DueloDelSello => $"Sello {sello.NudosRotos}/{sello.Nudos}   ·   Sigue al Conservador   ·   El eco lavanda golpea después",
+                _ when BrechaAbierta => $"{Restaurados}/3   ·   {objetivo?.name} abierto   ·   {entrada.AttackGlyph} Corta   ·   {entrada.ResonateGlyph} Campanilla",
+                _ => $"{Restaurados}/3   ·   {objetivo?.name}   ·   {entrada.DodgeGlyph} Esquiva la cadena y acércate al glifo"
+            };
+        }
+
         void OnGUI()
         {
             if (Estado == Fase.Fuera || entrada.IsPaused) return;
             texto ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, wordWrap = true };
             texto.normal.textColor = new Color(1f, 0.96f, 0.84f);
             texto.fontSize = Mathf.Clamp(Screen.height / 54, 13, 22);
-            string mensaje = Estado switch
+            string mensaje = campaign ? MensajeDeCampana() : Estado switch
             {
                 Fase.Caida => "Las raíces te alcanzaron. Volvés a la entrada del anillo.",
                 Fase.Cedido => "El Conservador cede. La campanilla ha liberado el sello. Volvé por el cristal de la entrada.",

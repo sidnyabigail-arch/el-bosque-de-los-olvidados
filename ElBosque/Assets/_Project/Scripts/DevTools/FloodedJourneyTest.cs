@@ -24,17 +24,113 @@ namespace ElBosque.DevTools
             output=folder;route=chapter;Directory.CreateDirectory(output);Launch<FloodedJourneyTest>();
         }
 
+        IEnumerator PumpGarden(bool skip)
+        {
+            var station=Spot("sumergida.bomba");
+            yield return Use(station);
+            if(blocked) yield break;
+            var pump=station.GetComponent<FloodedGardenPump>();
+            var grip=new GamepadState().WithButton(GamepadButton.South);
+            yield return HoldState(grip,1.1f,false);
+            if(!pump || Q.H(Q.Pump)) { Stop("El agarre solo no debe resolver la bomba"); yield break; }
+            yield return HoldState(new GamepadState {leftStick=Vector2.up}.WithButton(GamepadButton.South),.65f,false);
+            if(!Check(pump.Primed,"El émbolo aspira agua al subir")) { blocked=true;yield break; }
+            yield return HoldState(new GamepadState {leftStick=Vector2.down}.WithButton(GamepadButton.South),.65f,false);
+            if(!Check(pump.Draining && !Q.H(Q.Pump),"La descarga por la purga es visible y permite reintentar")) { blocked=true;yield break; }
+            yield return HoldState(new GamepadState {leftStick=Vector2.left}.WithButton(GamepadButton.South),.23f,false);
+            if(!Check(pump.ToGarden,"La maneta selecciona el surco del huerto")) { blocked=true;yield break; }
+            yield return HoldState(new GamepadState {leftStick=Vector2.up}.WithButton(GamepadButton.South),.65f);
+            if(!Check(pump.Primed && !Motor.IsLocked,"Se puede soltar el agarre con el cilindro lleno")) {blocked=true;yield break;}
+            yield return HoldState(grip,.15f,false);
+            yield return HoldState(new GamepadState {leftStick=Vector2.down}.WithButton(GamepadButton.South),.65f);
+            yield return WaitFor(()=>Cutscene.AnyPlaying,5f);
+            if(!Check(Q.H(Q.Pump) && Cutscene.AnyPlaying,"El agua del huerto activa la reparación y el corto")) {blocked=true;yield break;}
+            var film=pump.GetComponent<Cutscene>();
+            // El corto limita su avance a 100 ms por frame. Las lecturas de GPU de la
+            // captura no deben contar como segundos de corto ni adelantar la pulsación.
+            if(skip)
+            {
+                for(int i=0;i<900 && film.IsPlaying && film.CurrentTime<1.02f;i++) yield return null;
+                if(!Check(film.ShowingSteps && film.CurrentTime>=.65f,"El corto ya acepta omisión")) {blocked=true; yield break;}
+                yield return Press(GamepadButton.East);
+                if(!Check(!film.ShowingSteps,"B inicia la salida anticipada del corto")) {blocked=true;yield break;}
+            }
+            for(int i=0;i<1500 && (film.IsPlaying || !Reader.IsGameplay || Motor.IsLocked);i++) yield return null;
+            if(!Check(film.HasPlayed && !film.IsPlaying && Reader.IsGameplay && !Motor.IsLocked,
+                (skip?"Omisión":"Final del corto")+" · mando "+Reader.Context+" · bloqueo "+Motor.IsLocked+" · tiempo "+film.CurrentTime)) blocked=true;
+        }
+
+        IEnumerator AimDate(int date)
+        {
+            var station=Spot("sumergida.selector");
+            yield return Use(station);
+            if(blocked) yield break;
+            var direction=date==0?Vector2.up:new Vector2(date==1?1:-1,-1).normalized;
+            var grip=new GamepadState{leftStick=direction}.WithButton(GamepadButton.South);
+            yield return HoldState(grip,.55f);
+            yield return Wait(.45f);
+            if(!Check(FindAnyObjectByType<Q>().DateIndex==date && !Motor.IsLocked,"La aguja encaja en "+Q.Dates[date]))
+                blocked=true;
+        }
+
         IEnumerator Read(string id)
         {
             var spot=Spot(id) as InspectionPoint;
             yield return Use(spot);
             if(blocked)yield break;
             yield return WaitFor(()=>Inspecting,5);
-            Check(Inspecting,"INS desde la posición física · "+id);
+            if (!Check(Inspecting,"INS desde la posición física · "+id)) { blocked=true; yield break; }
             yield return Wait(1.25f);yield return Photo(id);
             yield return Press(GamepadButton.East);
             yield return WaitFor(()=>Reader.IsGameplay && director.IsCameraSafe,5);
-            if(!Check(Q.H(id),"Registro archivado · "+id))blocked=true;
+            if(!Check(!director.ActiveInspection && Reader.IsGameplay && spot.WasRead,
+                "Registro archivado · "+id))blocked=true;
+        }
+
+        IEnumerator StampChart(string id)
+        {
+            var stamp = Spot(id);
+            // Entrar por el mismo frente que al leer, acercándose a la prensa.
+            yield return Travel(stamp.InteractionPoint - stamp.transform.forward * .26f, .07f, stamp, false);
+            if (blocked) yield break;
+            yield return Use(stamp);
+        }
+
+        IEnumerator ReloadCheckpoint(string label)
+        {
+            var saves=FindAnyObjectByType<SaveSystem>();
+            yield return WaitFor(()=>!saves.SavePending && saves.LastLabel==label,8);
+            if (!Check(saves.LastLabel==label && saves.HasSave && saves.Load(),"Autoguardado y carga · "+label))
+            {
+                blocked=true;
+                yield break;
+            }
+            yield return Frames(12);
+            Bind();
+            yield return WaitFor(()=>director.IsCameraSafe && Reader.IsGameplay && !Motor.IsLocked,6);
+            if (!Check(SceneManager.GetActiveScene().name=="AldeaSumergida" &&
+                director.IsCameraSafe && Reader.IsGameplay && !Motor.IsLocked,"Control recuperado al cargar · "+label))
+                blocked=true;
+        }
+
+        IEnumerator RefugeRegister()
+        {
+            if (!Check(Q.H(Q.Pump) && Q.H(Q.Part) && Q.H(Q.Refuge) && !Q.H(Q.Register),
+                "El refugio está anclado antes de leer el registro")) { blocked=true; yield break; }
+            var chapter=FindAnyObjectByType<Q>();
+            if (!Check(chapter.GuideTarget()==Q.Register,"La guía apunta al registro del manantial"))
+            {
+                blocked=true;
+                yield break;
+            }
+            var previousPosition=Motor.transform.position;
+            yield return Read(Q.Register);
+            if (blocked) yield break;
+            if (!Check(Vector3.Distance(previousPosition,Motor.transform.position)<3.5f,
+                "El gato sigue en la terraza después de leer")) { blocked=true; yield break; }
+            yield return ReloadCheckpoint(Q.RegisterCheckpoint);
+            if (!blocked) Check(Q.H(Q.Pump) && Q.H(Q.Refuge) && Q.H(Q.Part) && Q.H(Q.Register),
+                "Bomba, ancla y documento sobreviven al guardado");
         }
 
         IEnumerator Journey(string id,string destination)
@@ -106,12 +202,94 @@ namespace ElBosque.DevTools
                 yield break;
             }
             if(scene!="AldeaSumergida" || !Q.H(Q.Entered)){Stop("Se requiere el checkpoint de llegada de la campaña.");yield break;}
+            if (route == "ponton-regreso")
+            {
+                if (!Check(Q.H(Q.Order(0)) && Q.H(Q.Order(1)) && !Q.H(Q.Order(2)) && !Q.H(Q.Freed),
+                    "Semilla jugada: dos cabos libres y el tercero tenso")) yield break;
+                var passage = Spot(Q.FromValdara) as RegionPassage;
+                if (!Check(passage && passage.HoldSeconds == 0f, "Viaje normal antes del rescate")) yield break;
+                yield return Route("Registrar el tercer borde y volver al segundo pontón",
+                    P(-1.85f,-15.72f), P(-1.85f,-14.48f), P(-2.2f,-14.48f), P(-1.85f,-15.72f));
+                if (blocked || !Check((int)GameState.GetValue("sumergida/borde_seco",0)==2,
+                    "El último borde registrado es el que enfoca la barca")) yield break;
+                yield return Travel(P(.12f,-15.72f),.2f);
+                if (blocked) yield break;
+                yield return WaitFor(()=>Same(Interactor.Current,passage) && passage.HoldSeconds>0f,10);
+                if (!Check(Same(Interactor.Current,passage) && Interactor.CurrentAvailability==Availability.Ready &&
+                    passage.HoldSeconds>0f, "La devolución enfoca el embarque con confirmación mantenida")) yield break;
+                yield return Press(GamepadButton.South);
+                yield return Wait(1f);
+                if (!Check(SceneManager.GetActiveScene().name=="AldeaSumergida" &&
+                    !Interactor.IsActing && !Motor.IsLocked && Q.H(Q.Order(1)) && !Q.H(Q.Order(2)),
+                    "La pulsación para trepar conserva el control y los cabos en la Aldea")) yield break;
+                yield return Travel(P(-3.25f,-14.48f),.12f);
+                yield return Travel(P(-2.2f,-14.48f),.12f);
+                if (blocked || !Check(passage.HoldSeconds==0f,
+                    "Alejarse y regresar voluntariamente recupera la pulsación normal")) yield break;
+                yield return Travel(P(-1.85f,-15.72f),.13f);
+                yield return Travel(P(.12f,-15.72f),.18f);
+                yield return WaitFor(()=>Same(Interactor.Current,passage) && passage.HoldSeconds>0f,10);
+                if (blocked || !Check(Same(Interactor.Current,passage) && passage.HoldSeconds>0f,
+                    "Un nuevo rescate vuelve a proteger el borde")) yield break;
+                yield return HoldState(new GamepadState().WithButton(GamepadButton.South),.9f);
+                yield return WaitFor(()=>SceneManager.GetActiveScene().name=="Valdara",18);
+                Check(SceneManager.GetActiveScene().name=="Valdara","Mantener permite el regreso voluntario");
+                yield break;
+            }
+            if (route == "plaza-nutria")
+            {
+                var guest=Spot("sumergida.habitante");
+                if(!Check(guest && guest.GetComponentInChildren<SkinnedMeshRenderer>() && Q.H(Q.Part) && !Q.H(Q.Pump),
+                    "La nutria y su pieza están presentes antes de reparar la bomba")) yield break;
+                yield return Use(guest); if(blocked)yield break;
+                if(!Check(talk.IsRunning,"La nutria inicia su conversación frente al gato"))yield break;
+                yield return Lines();
+                if(!Check(spoken.Any(s=>s.Contains("bomba")) && !Q.H(Q.Refuge),"Encargo escuchado con la reparación pendiente"))yield break;
+                yield return Route("Bajar por los escalones del huerto",P(-10.7f,9.8f),P(-10.7f,7.6f),P(-10.7f,7.2f));
+                yield return PumpGarden(true);if(blocked)yield break;
+                yield return Route("Volver a la nutria",P(-10.7f,7.2f),P(-10.7f,7.6f),P(-10.7f,9.8f),P(-10.7f,10.2f));
+                yield return Use(guest);if(blocked)yield break;
+                yield return Lines();
+                yield return ReloadCheckpoint("Refugio del manantial");
+                Check(Q.H(Q.Refuge) && !Q.H(Q.Register),"Reanudación con el testimonio y el registro por leer");
+                yield break;
+            }
+            if (route == "plaza-barquero")
+            {
+                var heron=GameObject.Find("Barquero sin Nombre");
+                if(!Check(heron && heron.GetComponentInChildren<SkinnedMeshRenderer>() && Q.H(Q.Proof) && !Q.H(Q.BeforeBoat),
+                    "La garza espera al gato y los tres amarres siguen intactos"))yield break;
+                yield return Use(Spot("sumergida.encuentro_barquero"));if(blocked)yield break;
+                Check(talk.IsRunning,"La garza responde a A en el borde seco");
+                yield return Lines();
+                yield return ReloadCheckpoint("Antes del Barquero · borde seco del embarcadero");
+                Check(Q.H(Q.BeforeBoat) && !Q.H(Q.Order(0)) && !Q.H(Q.Freed),"Reanudación con los nudos pendientes");
+                yield break;
+            }
+            if (route == "plaza-muelle")
+            {
+                if(!Check(!Q.H(Q.MapOld) && !Q.H(Q.MapMatched),"Muelle anterior al cotejo de planos")) yield break;
+                yield return Read(Q.MapOld); if(blocked)yield break;
+                yield return Reload("Plano antiguo leído en el muelle");
+                Check(Q.H(Q.MapOld) && !Q.H(Q.MapNow),"Reanudación con el plano presente aún por leer");
+                yield break;
+            }
+            if(route=="refugio")
+            {
+                yield return RefugeRegister();
+                yield break;
+            }
             if(route=="planos")
             {
                 yield return Read(Q.MapOld);yield return Read(Q.MapNow);
                 var chapter=FindAnyObjectByType<Q>();
                 Check(chapter.GuideTarget()=="sumergida.manivela","La ayuda conduce al torno antes de revelar la solución");
-                yield return Use(Spot("sumergida.marca_calle")); Check(!Q.H(Q.MapMatched),"Equivocarse de plano permite otra lectura");
+                yield return StampChart("sumergida.marca_calle");
+                if (blocked || !Check(!Q.H(Q.MapMatched),"Equivocarse de plano permite otra lectura")) yield break;
+                yield return Read(Q.MapOld);
+                if (blocked) yield break;
+                yield return Read(Q.MapNow);
+                if (blocked) yield break;
                 yield return PierToGate(false);if(blocked)yield break;
                 yield return Use(Spot("sumergida.manivela"));yield return Wait(1.5f);
                 Check(chapter.GuideTarget()==Q.MapTable && Spot(Q.MapTable).GetAvailability(Interactor,out _)==Availability.Hidden,
@@ -123,59 +301,105 @@ namespace ElBosque.DevTools
                 Check(!Q.H(Q.Low)&&!Spot("sumergida.pieza"),"Subir vuelve a tapar la pieza desde el mismo rellano");
                 yield return Use(Spot("sumergida.manivela"));yield return Wait(1.5f);
                 yield return PierToGate(true);if(blocked)yield break;
-                yield return Use(Spot("sumergida.marca_pasarela"));Check(Q.H(Q.MapMatched),"Las marcas del recinto permiten reconocer la pasarela del presente");
+                yield return StampChart("sumergida.marca_pasarela");if(blocked)yield break;
+                Check(Q.H(Q.MapMatched),"Las marcas del recinto permiten reconocer la pasarela del presente");
                 yield return Reload("El nivel bajo y el plano contrastado");
                 Check(Q.H(Q.Low)&&Q.H(Q.MapMatched),"Se conservan el nivel elegido y la identificación del plano");
                 yield return PierToGate(false);if(blocked)yield break;
-                yield return Use(Spot("sumergida.pieza"));yield return Photo("cajon-estanco");
+                var descent=Spot("sumergida.pieza");
+                if(!Check(descent && descent.Prompt.StartsWith("Bajar por la escala") && Motor.transform.position.y>1f,
+                    "Al cargar, la escala se ofrece desde el rellano"))yield break;
+                yield return Use(descent);if(blocked)yield break;
+                yield return WaitFor(()=>!Motor.IsBusy && Motor.transform.position.y<.74f,2);
+                if(!Check(!Motor.IsBusy && Motor.transform.position.y<.74f && Motor.transform.position.y>.55f &&
+                    !Q.H(Q.Part) && descent.Prompt.StartsWith("Recoger"),"Bajar deja la pieza en el cajón hasta recogerla a mano"))yield break;
+                yield return Photo("cajon-estanco");
+                yield return Reload("Al pie de la escala, antes de recoger la pieza");if(blocked)yield break;
+                var part=Spot("sumergida.pieza");
+                if(!Check(part && part.Prompt.StartsWith("Recoger") && part.GetAvailability(Interactor,out _)==Availability.Ready &&
+                    !Q.H(Q.Part),"La carga al pie de la escala conserva el acceso a la pieza"))yield break;
+                yield return Use(part);if(blocked)yield break;
+                if(!Check(Q.H(Q.Part) && !Spot("sumergida.pieza"),"Se recoge una sola pieza de ancla"))yield break;
                 var ladder=FindObjectsByType<ContextualStep>().First(s=>s.Prompt.StartsWith("Volver al rellano"));
-                yield return Use(ladder);yield return Wait(.7f);Check(Motor.transform.position.y>1f,"El peldaño rescata al gato por la escala seca");
+                yield return Use(ladder);if(blocked)yield break;
+                yield return Wait(.7f);
+                if(!Check(Motor.transform.position.y>1f && Flat(Motor.transform.position-P(7.16f,-4.69f)).magnitude<.35f,
+                    "La escala devuelve al gato desde el fondo hasta el rellano seco"))yield break;
                 yield return PierToGate(true);if(blocked)yield break;
                 yield return PierToRefuge(false);if(blocked)yield break;
-                var pump=Spot("sumergida.bomba");yield return Use(pump);if(blocked)yield break;
-                yield return HoldState(new GamepadState().WithButton(GamepadButton.South),1.1f);
-                Check(Q.H(Q.Pump),"Mantener repara la bomba");
+                yield return PumpGarden(false);if(blocked)yield break;
                 yield return Route("Escalones del huerto",P(-10.7f,7.2f),P(-10.7f,7.6f),P(-10.7f,9.8f),P(-10.7f,10.2f));
-                yield return Use(Spot("sumergida.habitante"));yield return Lines();
-                yield return Read(Q.Register);yield return Reload("Refugio con pieza y registro");
-                Check(Q.H(Q.Pump)&&Q.H(Q.Refuge)&&Q.H(Q.Part)&&Q.H(Q.Register),"Bomba, ancla y documento sobreviven al guardado");yield break;
+                yield return Use(Spot("sumergida.habitante"));if(blocked)yield break;
+                yield return Lines();
+                yield return RefugeRegister();
+                yield break;
             }
             if(route=="barquero")
             {
-                yield return Use(Spot("sumergida.salida_terraza"));yield return Wait(.9f);
-                yield return Route("Deshacer la pasarela alta",P(7.9f,6.8f),P(7.3f,5.3f),P(7.1f,4.8f),P(6.4f,4.3f),
-                    P(5.2f,3.8f),P(3.8f,4.2f),P(2.1f,3.5f),P(.4f,2.2f),P(-.4f,1.3f),P(-1.4f,-.5f),
-                    P(-.5f,-1.7f),P(.6f,-3.2f),P(-.7f,-5.1f),P(-.9f,-6.5f),P(-.5f,-8.2f),P(-.2f,-11.6f),P(-.3f,-12.6f),P(.3f,-14.1f),P(.9f,-13.9f));
-                yield return Use(Spot("sumergida.encuentro_barquero"));if(blocked)yield break;
-                yield return WaitFor(()=>FindAnyObjectByType<SaveSystem>().LastLabel.Contains("Antes del Barquero"),4);
-                Check(Q.H(Q.BeforeBoat) && !Q.H(Q.Freed),"Checkpoint antes de tocar un solo nudo");
-                var q=FindAnyObjectByType<Q>();
-                var health=Motor.GetComponent<Health>();
-                bool previousReduced=Vfx.Vfx.ReducedMotion;
-                try
+                if(!Q.H(Q.Proof)){Stop("Falta el testimonio del relojero para bajar al Barquero");yield break;}
+                if(!Q.H(Q.BeforeBoat))
                 {
-                    Vfx.Vfx.ReducedMotion=true;
-                    var platform=GameObject.Find("Plataforma del Barquero 1").transform;
-                    var warning=platform.Find("Cuña de aviso del tirón 1");
-                    for(int miss=0;miss<health.Max;miss++)
+                    // Una carga puede dejar a los pies de la puerta exterior de la terraza.
+                    if(director.Zone && director.Zone.ZoneId=="sumergida.casa_relojero")
                     {
-                        int before=health.Current;
-                        yield return Travel(platform.position+Vector3.forward*.36f,.18f);
-                        if(blocked)yield break;
-                        yield return WaitFor(()=>warning.gameObject.activeInHierarchy && q.AlarmTime<2.15f,8);
-                        Check(warning.gameObject.activeInHierarchy,"La marca del tirón avisa con movimiento reducido");
-                        if(miss==0)yield return Photo("aviso-tiron-movimiento-reducido");
-                        int edgeIndex=(int)GameState.GetValue("sumergida/borde_seco",0);
-                        var edge=GameObject.Find("Borde seco "+(edgeIndex+1)).transform;
-                        yield return WaitFor(()=>Flat(Motor.transform.position-edge.position).magnitude<.28f,8);
-                        Check(health.Current==Mathf.Max(1,before-1) && health.IsAlive && !Q.H(Q.Order(0)),
-                            "El tirón devuelve al último borde seco y conserva al menos una vida");
+                        yield return Use(Spot("sumergida.salida_terraza"));if(blocked)yield break;
+                        yield return WaitFor(()=>!Motor.IsLocked && director.IsCameraSafe && Motor.transform.position.x<20f,6);
+                        if(!Check(Motor.transform.position.x<20f,"Desde el taller se vuelve a la terraza del relojero"))yield break;
                     }
+                    yield return Route("Deshacer la pasarela alta",P(7.9f,6.8f),P(7.3f,5.3f),P(7.1f,4.8f),P(6.4f,4.3f),
+                        P(5.2f,3.8f),P(3.8f,4.2f),P(2.1f,3.5f),P(.4f,2.2f),P(-.4f,1.3f),P(-1.4f,-.5f),
+                        P(-.5f,-1.7f),P(.6f,-3.2f),P(-.7f,-5.1f),P(-.9f,-6.5f),P(-.5f,-8.2f),P(-.2f,-11.6f),P(-.3f,-12.6f),P(.3f,-14.1f),P(.9f,-13.9f));
+                    yield return Use(Spot("sumergida.encuentro_barquero"));if(blocked)yield break;
+                    if(talk.IsRunning)yield return Lines();
+                    yield return WaitFor(()=>FindAnyObjectByType<SaveSystem>().LastLabel?.Contains("Antes del Barquero")==true,4);
+                    Check(Q.H(Q.BeforeBoat) && !Q.H(Q.Freed),"Checkpoint antes de tocar un solo nudo");
                 }
-                finally { Vfx.Vfx.ReducedMotion=previousReduced; }
+                var q=FindAnyObjectByType<Q>();
+                if(!Q.H(Q.Order(0)))
+                {
+                    var health=Motor.GetComponent<Health>();
+                    bool previousReduced=Vfx.Vfx.ReducedMotion;
+                    try
+                    {
+                        Vfx.Vfx.ReducedMotion=true;
+                        var platform=GameObject.Find("Plataforma del Barquero 1").transform;
+                        var warning=platform.Find("Cuña de aviso del tirón 1");
+                        for(int miss=0;miss<health.Max;miss++)
+                        {
+                            int before=health.Current;
+                            yield return Travel(platform.position+Vector3.forward*.36f,.18f);
+                            if(blocked)yield break;
+                            yield return WaitFor(()=>warning.gameObject.activeInHierarchy && q.AlarmTime<2.15f,8);
+                            Check(warning.gameObject.activeInHierarchy,"La marca del tirón avisa con movimiento reducido");
+                            if(miss==0)yield return Photo("aviso-tiron-movimiento-reducido");
+                            int edgeIndex=(int)GameState.GetValue("sumergida/borde_seco",0);
+                            var edge=GameObject.Find("Borde seco "+(edgeIndex+1)).transform;
+                            yield return WaitFor(()=>Flat(Motor.transform.position-edge.position).magnitude<.28f,8);
+                            Check(health.Current==Mathf.Max(1,before-1) && health.IsAlive && !Q.H(Q.Order(0)),
+                                "El tirón devuelve al último borde seco y conserva al menos una vida");
+                        }
+                    }
+                    finally { Vfx.Vfx.ReducedMotion=previousReduced; }
+                }
                 for(int i=0;i<3;i++)
                 {
+                    if(Q.H(Q.Order(i)))continue;
+                    var pulse = Motor.GetComponent<ElBosque.Resonance.ResonancePulse>();
+                    // Si la campanilla aún no estará lista al cerrar la orden, esperar
+                    // desde el peldaño liberado antes de entrar en el siguiente tirón.
+                    if (pulse.CooldownRemaining > 5.05f - q.AlarmTime)
+                        yield return WaitFor(() => pulse.CooldownRemaining <= 0f, pulse.Cooldown);
                     var deck=GameObject.Find("Plataforma del Barquero "+(i+1)).transform;
+                    if (i == 2)
+                    {
+                        // La baranda del muelle cruza la diagonal entre los dos
+                        // peldaños. Bajar por la banda norte antes de cambiar de pontón.
+                        float crossingZ = deck.position.z + .46f;
+                        yield return Travel(P(Motor.transform.position.x, crossingZ), .085f);
+                        if (blocked) yield break;
+                        yield return Travel(P(deck.position.x, crossingZ), .085f);
+                        if (blocked) yield break;
+                    }
                     yield return Travel(deck.position+Vector3.forward*.36f,.18f);if(blocked)yield break;
                     yield return WaitFor(()=>q.AlarmTime>1.70f && q.AlarmTime<2.46f,8f);
                     yield return Photo("orden-"+(i+1));
@@ -183,44 +407,104 @@ namespace ElBosque.DevTools
                     {
                         yield return WaitFor(()=>q.AlarmTime>2.42f && q.AlarmTime<2.51f,7);
                         yield return HoldState(new GamepadState{leftStick=StickFor(Vector3.left)}.WithButton(GamepadButton.East),.07f);
-                        yield return Wait(.48f);
+                        yield return WaitFor(() => !Motor.IsLocked && q.AlarmTime >= 2.50f, .60f);
                         if(!Q.H("sumergida_esquiva_"+i))yield return Travel(deck.position+Vector3.forward*.30f,.2f);
                     }
                     if(!Check(Q.H("sumergida_esquiva_"+i),"Esquiva física del tirón "+(i+1)))yield break;
                     var step=FindObjectsByType<ContextualStep>().First(o=>o.Prompt=="Trepar al peldaño "+(i+1));
-                    yield return Use(step);yield return Wait(.67f);
-                    yield return WaitFor(()=>q.AlarmTime>2.7f && q.AlarmTime<4.4f,7);
-                    yield return Press(GamepadButton.North);yield return Wait(.72f);
+                    // Volver de frente al mismo borde antes del siguiente tirón. El tanteo
+                    // circular de Use puede terminar detrás del peldaño o en otro ciclo.
+                    bool Focused() => Same(Interactor.Current, step) && Interactor.CurrentAvailability == Availability.Ready;
+                    float started = Time.time;
+                    while (!Focused() && Time.time - started < 1.25f && q.AlarmTime < 4.40f)
+                    {
+                        var feet = Motor.transform.position;
+                        var toward = Flat(step.InteractionPoint - feet);
+                        if (toward.magnitude < .24f) break;
+                        yield return Hold(StickFor(toward), .04f, false, false);
+                        metres += Flat(Motor.transform.position - feet).magnitude;
+                    }
+                    yield return Hold(Vector2.zero, .04f);
+                    yield return WaitFor(() => Focused() && PromptText() == step.Prompt, .18f);
+                    if (!Check(Focused() && PromptText() == step.Prompt && q.AlarmTime < 4.50f,
+                        $"Acción visible · {step.Prompt} · fase {q.AlarmTime:F2} · {Describe(Interactor.Current)}")) yield break;
+                    yield return Press(GamepadButton.South);
+                    yield return WaitFor(() => !Motor.IsBusy && Motor.transform.position.y >= deck.position.y + .18f, .65f);
+                    if (!Check(!Motor.IsBusy && Motor.transform.position.y >= deck.position.y + .18f &&
+                        q.AlarmTime >= 2.55f && q.AlarmTime <= 5.05f,
+                        $"En el peldaño {i+1} a tiempo para el pulso · fase {q.AlarmTime:F2}")) yield break;
+                    yield return WaitFor(() => pulse.CooldownRemaining <= 0f, pulse.Cooldown);
+                    if (!Check(pulse.CooldownRemaining <= 0f && q.AlarmTime >= 2.55f && q.AlarmTime <= 5.05f,
+                        $"Campanilla lista para el nudo {i+1} · fase {q.AlarmTime:F2}")) yield break;
+                    yield return Press(GamepadButton.North);
                     if(!Check(Q.H(Q.Order(i)),"El pulso libera un único nudo desde lo alto"))yield break;
                     var lines=FindObjectsByType<LineRenderer>(FindObjectsInactive.Include).Where(l=>l.name.StartsWith("Cuerda de la orden ")).ToArray();
                     Check(lines.Length==3 && lines.Count(l=>l.enabled)==2-i,"Sólo se suelta la cuerda cortada");
                     yield return Photo("despues-del-nudo-"+(i+1));
                 }
-                yield return Use(Spot("sumergida.aceptar_llave"));
-                yield return Choose("refugio");yield return Lines();
-                Check(Q.H(Q.Freed)&&!Q.H(Q.Key)&&!Bag().Contains(Q.Key+"="),"Se puede volver al refugio sin aceptar la llave");
-                yield return PierToRefuge(false);if(blocked)yield break;
-                yield return Route("Escalera para regresar al refugio",P(-10.7f,7.2f),P(-10.7f,7.6f),P(-10.7f,9.8f),P(-10.7f,10.2f));
-                yield return Use(Spot("sumergida.descanso"));
-                yield return Reload("El Barquero espera al regreso del refugio");
-                yield return Route("Dejar el refugio para elegir destino",P(-10.7f,9.8f),P(-10.7f,7.6f),P(-10.8f,6.8f));
-                yield return PierToRefuge(true);if(blocked)yield break;
-                yield return Route("Volver a la proa",P(-3.4f,-13.7f),P(-1.4f,-14.1f),P(.4f,-13.95f),P(1.2f,-13.68f));
-                yield return Use(Spot("sumergida.aceptar_llave"));yield return Choose("llave");yield return Lines();
-                Check(Q.H(Q.Key)&&Q.H(Q.Freed)&&Bag().Split(',').Any(i=>i.Trim()==Q.Key+"=1"),
-                    "El Barquero entrega un único objeto al elegir el último camino");
-                yield return Reload("Llave del último camino");
-                Check(Bag().Split(',').Any(i=>i.Trim()==Q.Key+"=1") && Spot("sumergida.aceptar_llave").GetAvailability(Interactor,out _)==Availability.Hidden,
-                    "La llave persiste y el guardián no repite la entrega");
+                if(!Q.H(Q.Key))
+                {
+                    yield return Use(Spot("sumergida.aceptar_llave"));
+                    yield return Choose("refugio");yield return Lines();
+                    Check(Q.H(Q.Freed)&&!Q.H(Q.Key)&&!Bag().Contains(Q.Key+"="),"Se puede volver al refugio sin aceptar la llave");
+                    yield return PierToRefuge(false);if(blocked)yield break;
+                    yield return Route("Escalera para regresar al refugio",P(-10.7f,7.2f),P(-10.7f,7.6f),P(-10.7f,9.8f),P(-10.7f,10.2f));
+                    yield return Use(Spot("sumergida.descanso"));
+                    yield return Reload("El Barquero espera al regreso del refugio");
+                    yield return Route("Dejar el refugio para elegir destino",P(-10.7f,9.8f),P(-10.7f,7.6f),P(-10.8f,6.8f));
+                    yield return PierToRefuge(true);if(blocked)yield break;
+                    yield return Route("Volver a la proa",P(-3.4f,-13.7f),P(-1.4f,-14.1f),P(.4f,-13.95f),P(1.2f,-13.68f));
+                    yield return Use(Spot("sumergida.aceptar_llave"));yield return Choose("llave");yield return Lines();
+                    Check(Q.H(Q.Key)&&Q.H(Q.Freed)&&Bag().Split(',').Any(i=>i.Trim()==Q.Key+"=1"),
+                        "El Barquero entrega un único objeto al elegir el último camino");
+                    yield return Reload("Llave del último camino");
+                    Check(Bag().Split(',').Any(i=>i.Trim()==Q.Key+"=1") && Spot("sumergida.aceptar_llave").GetAvailability(Interactor,out _)==Availability.Hidden,
+                        "La llave persiste y el guardián no repite la entrega");
+                }
                 var grip=Spot("sumergida.agarre");
-                yield return Use(grip);yield return Wait(.65f);
-                Check(!Q.H(Q.Ascended)&&Motor.transform.position.y<1.25f,"Soltar el primer agarre devuelve al borde bajo");
-                yield return Use(grip);yield return HoldState(new GamepadState().WithButton(GamepadButton.South),1.85f);
-                if(!Check(Q.H(Q.Ascended),"Mantener completa el primer ascenso"))yield break;
-                yield return Read(Q.Plaque);yield return Photo("placa-del-camino");
+                // Desde la proa, seguir el muelle y encarar la escala desde el norte.
+                // Las ocho posiciones de Use prueban el espacio a la altura de partida.
+                yield return Travel(P(.08f,-13.95f),.09f);
+                yield return Travel(P(.08f,-14.25f),.07f,grip,false);
+                yield return Use(grip);if(blocked)yield break;
+                yield return Wait(.65f);
+                var lowEdge=GameObject.Find("Borde seco 3").transform;
+                if(!Check(!Q.H(Q.Ascended) && !Interactor.IsActing && !Motor.IsLocked &&
+                    Vector3.Distance(Motor.transform.position,lowEdge.position)<.30f,
+                    "Soltar el primer agarre devuelve al borde bajo"))yield break;
+                // El toque anterior soltó el asidero. Vuelve a pie y no pulses
+                // hasta que el agarre vuelva a estar enfocado y visible en el HUD.
+                yield return Travel(grip.InteractionPoint,.18f,grip,false);
+                yield return WaitFor(()=>Same(Interactor.Current,grip) &&
+                    Interactor.CurrentAvailability==Availability.Ready && PromptText()==grip.Prompt,1.5f);
+                if(!Check(Same(Interactor.Current,grip) && Interactor.CurrentAvailability==Availability.Ready &&
+                    PromptText()==grip.Prompt && Flat(Motor.transform.position-grip.InteractionPoint).magnitude<=1.35f,
+                    "El mando recupera el agarre a pie con el aviso visible"))yield break;
+                yield return HoldState(new GamepadState().WithButton(GamepadButton.South),1.85f);
+                if(!Check(Q.H(Q.Ascended) && Motor.transform.position.y>1.90f,
+                    "Mantener completa el primer ascenso"))yield break;
+                if (!Check(grip.GetAvailability(Interactor,out _)==Availability.Hidden,
+                    "El agarre inferior deja libre la placa en el rellano")) yield break;
+                yield return Read(Q.Plaque);if(blocked)yield break;
+                yield return Photo("placa-del-camino");
+                yield return ReloadCheckpoint(Q.PlaqueCheckpoint);if(blocked)yield break;
+                if (!Check(Q.H(Q.Ascended) && Q.H(Q.Plaque) && Q.H(Q.Key) && Motor.transform.position.y>1.90f,
+                    "La carga conserva el ascenso y la placa sobre el embarcadero")) yield break;
                 yield return PierToRefuge(false);if(blocked)yield break;
                 yield return Route("Terraza de la carta",P(-10.7f,7.2f),P(-10.7f,7.6f),P(-10.7f,9.8f),P(-10.7f,10.2f));
-                yield return Read(Q.Letter);yield return Use(Spot("sumergida.cotejo_ruta"));yield return Reload("Placa y carta de Nara cotejadas");
+                if(blocked)yield break;
+                var compareRoute=Spot("sumergida.cotejo_ruta");
+                if(!Check(compareRoute && compareRoute.GetAvailability(Interactor,out _)==Availability.Hidden,
+                    "La carpeta deja leer la carta antes de ofrecer el cotejo"))yield break;
+                yield return Read(Q.Letter);if(blocked)yield break;
+                yield return ReloadCheckpoint(Q.LetterCheckpoint);if(blocked)yield break;
+                compareRoute=Spot("sumergida.cotejo_ruta");
+                if (!Check(Q.H(Q.Letter) && Q.H(Q.Plaque) && !Q.H(Q.ToMountains) && compareRoute &&
+                    compareRoute.GetAvailability(Interactor,out _)==Availability.Ready,
+                    "La carta y la placa permiten cotejar tras volver al refugio")) yield break;
+                yield return Use(compareRoute);if(blocked)yield break;
+                if(!Check(Q.H(Q.ToMountains),"La placa y la carta cotejadas abren el camino"))yield break;
+                yield return ReloadCheckpoint(Q.RouteCheckpoint);if(blocked)yield break;
                 Check(Q.H(Q.ToMountains)&&Notebook.Entries.Count(e=>e.Evidence.Id==Q.ToMountains)==1,"El camino de las Cumbres se prepara con una sola prueba");
                 yield break;
             }
@@ -238,44 +522,100 @@ namespace ElBosque.DevTools
                 yield return Photo("salida-durante-la-partida");
                 yield return Journey(Q.ToSummit,"CumbresEco");if(blocked)yield break;
                 Check(Q.H("cumbres_llegada"),"La llegada de campaña desembarca al pie de la Torre");
-                yield return Reload("Primera llegada a las Cumbres del Eco");
+                yield return Reload("Primera llegada a las Cumbres del Eco");if(blocked)yield break;
+                Check(SceneManager.GetActiveScene().name=="CumbresEco" && Q.H("cumbres_llegada") &&
+                    Q.H(Q.ToMountains) && Bag().Split(',').Count(i=>i.Trim()==Q.Key+"=1")==1,
+                    "La carga en Cumbres conserva la llave y la ruta cotejada");
                 yield break;
             }
-            if(route=="reloj")
+            if(route=="reloj" || route=="reloj-taller")
             {
+                if(route=="reloj")
+                {
                 yield return Route("Bajar la terraza",P(-10.7f,9.8f),P(-10.7f,7.6f),P(-10.8f,6.8f));
                 yield return PierToRefuge(true);if(blocked)yield break;
                 yield return PierToGate(false);if(blocked)yield break;
                 yield return Route("Subir a casa del relojero",P(7.1f,-3),P(7.2f,-.7f),P(7.6f,1),P(7.7f,3.3f),P(7.7f,4.6f),P(7.3f,5.3f),P(7.9f,6.8f));
-                yield return Use(Spot("sumergida.puerta_frontal"));yield return Wait(1);
-                Check(director.Zone && director.Zone.ZoneId=="sumergida.casa_relojero","La entrada frontal conduce al taller TER");
-                yield return Use(Spot("sumergida.salida_costado"));yield return Wait(1);yield return Use(Spot("sumergida.puerta_costado"));yield return Wait(1);
-                Check(Q.H(Q.Front)&&Q.H(Q.Side),"Ambos accesos quedan abiertos desde sus propias plataformas");
-                var stairs=GameObject.Find("Interior de la casa del relojero").transform;
-                foreach(float z in new[]{-.70f,-.46f,-.19f,.08f,.35f,.80f})yield return Travel(stairs.TransformPoint(new Vector3(-1.53f,.05f,z)),.14f);
+                if(blocked)yield break;
+                yield return Use(Spot("sumergida.puerta_frontal"));if(blocked)yield break;
+                yield return WaitFor(()=>!Motor.IsLocked && director.IsCameraSafe && Q.H(Q.Front),6);
+                if (!Check(director.Zone && director.Zone.ZoneId=="sumergida.casa_relojero" && director.Target==CameraDirector.Mode.Ter,
+                    "La entrada frontal conduce al taller TER"))yield break;
+                yield return Use(Spot("sumergida.salida_costado"));if(blocked)yield break;
+                yield return WaitFor(()=>!Motor.IsLocked && director.IsCameraSafe && Motor.transform.position.x<20f,6);
+                if(!Check(Motor.transform.position.x<20f,"El costado desemboca en la pasarela exterior"))yield break;
+                yield return Use(Spot("sumergida.puerta_costado"));if(blocked)yield break;
+                yield return WaitFor(()=>!Motor.IsLocked && director.IsCameraSafe && Q.H(Q.Side),6);
+                if (!Check(Q.H(Q.Front) && Q.H(Q.Side) && director.Zone && director.Zone.ZoneId=="sumergida.casa_relojero",
+                    "Ambos accesos quedan abiertos desde sus propias plataformas"))yield break;
+                }
+                if(!Check(Q.H(Q.Front) && Q.H(Q.Side),"La familia dejó abiertos ambos accesos"))yield break;
+                var room=GameObject.Find("Interior de la casa del relojero").transform;
+                for(int i=0;i<2;i++)
+                {
+                    yield return Use(Spot(Q.Trace(i)));if(blocked)yield break;
+                    if(!Check(Q.Known(i) && room.InverseTransformPoint(Motor.transform.position).y<.32f,
+                        "Vestigio reconocido desde la planta baja · "+Q.TraceNames[i]))yield break;
+                }
+                foreach(float z in new[]{-.70f,-.46f,-.19f,.08f,.35f,.80f})
+                {
+                    yield return Travel(room.TransformPoint(new Vector3(-1.53f,.05f,z)),.14f);
+                    if (blocked) yield break;
+                }
+                if (!Check(room.InverseTransformPoint(Motor.transform.position).y>.50f,
+                    "La escalera a pie lleva al nivel de lectura"))yield break;
                 var lake=FindAnyObjectByType<Q>();
+                yield return Use(Spot(Q.Trace(2)));if(blocked)yield break;
+                if(!Check(Q.Known(2) && room.InverseTransformPoint(Motor.transform.position).y>.50f,
+                    "El sello roto se reconoce desde el rellano"))yield break;
                 var compare=Spot("sumergida.cotejo_reloj");
                 Check(compare.GetAvailability(Interactor,out _)==Availability.Blocked,"Antes de leer tres fechas el cotejo explica qué falta");
-                yield return Use(Spot("sumergida.selector"));yield return Wait(.45f);
+                yield return AimDate(1);if(blocked)yield break;
                 yield return Reload("Segundo registro seleccionado sin leer");
                 lake=FindAnyObjectByType<Q>();
                 Check(lake.DateIndex==1 && !Q.H(Q.Date(1)),"Tras cargar, el selector conserva la fecha sin marcarla como leída");
-                yield return Use(Spot("sumergida.selector"));yield return Wait(.42f);
-                yield return Use(Spot("sumergida.selector"));yield return Wait(.42f);
-                for(int i=0;i<3;i++)
+                yield return AimDate(0);if(blocked)yield break;
+                for (int i = 0; i < 3; i++)
                 {
-                    yield return Photo("escritorio-TER-"+(i+1));
-                    yield return Read(Q.Date(i));if(blocked)yield break;
-                    if (i!=2)
+                    if (i > 0) yield return AimDate(i);
+                    if (blocked) yield break;
+                    string id = Q.Date(i);
+                    yield return WaitFor(() => Spot(id), 2);
+                    var page = Spot(id);
+                    if (!Check(page && lake.DateIndex == i, "El selector presenta " + Q.Dates[i])) yield break;
+                    // TurnRecord activa el pliego al mínimo de luz. Esperar a que retire el tinte
+                    // de cada material antes de documentar la placa y sus muescas.
+                    var surfaces = page.GetComponentsInChildren<Renderer>();
+                    var tint = new MaterialPropertyBlock();
+                    bool Visible()
                     {
-                        yield return Use(Spot("sumergida.selector"));
-                        int siguiente=i+1;
-                        yield return WaitFor(()=>Spot(Q.Date(siguiente)),2);
+                        if (surfaces.Length == 0) return false;
+                        foreach (var surface in surfaces)
+                        {
+                            if (!surface || !surface.enabled || !surface.gameObject.activeInHierarchy) return false;
+                            int count = surface.sharedMaterials.Length;
+                            for (int slot = 0; slot < count; slot++)
+                            {
+                                surface.GetPropertyBlock(tint, slot);
+                                if (tint.HasColor("_BaseColor")) return false;
+                            }
+                        }
+                        return true;
                     }
+                    yield return WaitFor(Visible, 2);
+                    if (!Check(Visible(), "Pliego sin fundido en TER · " + Q.Dates[i])) yield break;
+                    yield return Photo("escritorio-TER-" + (i + 1));
+                    yield return Read(id);
+                    if (blocked) yield break;
                 }
-                yield return Use(Spot("sumergida.cotejo_reloj"));yield return Lines();
-                yield return Reload("Tres fechas cotejadas");
-                Check(Q.H(Q.Proof) && Notebook.Entries.Count(e=>e.Evidence.Id==Q.Proof)==1,"Prueba única de retención al cargar");
+                yield return Use(Spot("sumergida.cotejo_reloj"));if(blocked)yield break;
+                yield return Lines();if(blocked)yield break;
+                if (!Check(!talk.IsRunning && spoken.Any(line=>line.Contains("mis hijos",System.StringComparison.OrdinalIgnoreCase)),
+                    "Se escucha el testimonio del relojero antes de guardar"))yield break;
+                yield return ReloadCheckpoint(Q.ClockCheckpoint);
+                if (!blocked) Check(Q.H(Q.Front) && Q.H(Q.Side) && Q.H(Q.Register) &&
+                    Enumerable.Range(0,3).All(i=>Q.H(Q.Date(i))) && Q.H(Q.Proof) &&
+                    Notebook.Entries.Count(e=>e.Evidence.Id==Q.Proof)==1,"Prueba única de retención al cargar");
             }
         }
     }

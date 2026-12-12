@@ -1,9 +1,135 @@
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace ElBosque.UI
 {
+    internal static class DialoguePortraits
+    {
+        internal static string Key(string name)
+        {
+            switch (name)
+            {
+                case "Tú": case "Gato": case "Protagonista": return "gato";
+                case "Mora": return "mora";
+                case "Pip": return "pip";
+                case "Elio": return "elio";
+                case "Brumo": return "brumo";
+                case "Lira": return "lira";
+                default: return null;
+            }
+        }
+
+        internal static Texture2D Load(string name, bool mini = false)
+        {
+            string key = Key(name);
+            return key == null ? null : Resources.Load<Texture2D>("DialogPortraits/" + key + (mini ? "_mini" : ""));
+        }
+
+        internal static VisualElement Header(Label label, float size)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.alignItems = Align.Center;
+            var parent = label.parent;
+            int index = parent.IndexOf(label);
+            label.RemoveFromHierarchy();
+            parent.Insert(index, row);
+            var portrait = new VisualElement { name = "speakerPortrait", pickingMode = PickingMode.Ignore };
+            portrait.style.width = portrait.style.height = size;
+            portrait.style.marginRight = 10;
+            portrait.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            row.Add(portrait);
+            row.Add(label);
+            return row;
+        }
+
+        internal static void SetHeader(VisualElement header, Label label, string name, string portraitName = null)
+        {
+            label.text = name ?? "";
+            var portrait = header.Q("speakerPortrait");
+            var image = Load(portraitName ?? name);
+            portrait.style.display = image != null ? DisplayStyle.Flex : DisplayStyle.None;
+            portrait.style.backgroundImage = image != null ? new StyleBackground(image) : StyleKeyword.None;
+            header.style.display = string.IsNullOrEmpty(name) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        // Solo los marcadores explícitos se interpretan; los demás corchetes son texto normal.
+        internal static void SetText(Label label, VisualElement flow, string text, bool centered)
+        {
+            text = text ?? "";
+            flow.Clear();
+            bool hasMentions = text.Contains("[Elio]") || text.Contains("[Pip]");
+            label.text = hasMentions ? "" : text;
+            label.style.display = hasMentions || text.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+            flow.style.display = hasMentions ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!hasMentions) return;
+            foreach (Match match in Regex.Matches(text, @"\[(?:Elio|Pip)\][.,;:!?…]*|[^\s\[]+|\[(?!Elio\]|Pip\])|\s+"))
+            {
+                string part = match.Value;
+                bool mention = part.StartsWith("[Elio]") || part.StartsWith("[Pip]");
+                if (mention)
+                {
+                    int end = part.IndexOf(']');
+                    string name = part.Substring(1, end - 1);
+                    var chip = new VisualElement { pickingMode = PickingMode.Ignore };
+                    chip.style.flexDirection = FlexDirection.Row;
+                    chip.style.alignItems = Align.Center;
+                    var icon = Load(name, true);
+                    if (icon != null && !ElBosque.Vfx.Vfx.ReducedMotion)
+                    {
+                        var image = new VisualElement { pickingMode = PickingMode.Ignore };
+                        image.style.width = image.style.height = centered ? 50f : 44f;
+                        image.style.marginRight = 3f;
+                        image.style.backgroundImage = new StyleBackground(icon);
+                        image.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+                        chip.Add(image);
+                    }
+                    chip.Add(TextPart(label, name + part.Substring(end + 1), centered));
+                    flow.Add(chip);
+                }
+                else if (part.Contains("\n"))
+                {
+                    var breakLine = new VisualElement { pickingMode = PickingMode.Ignore };
+                    breakLine.style.width = Length.Percent(100);
+                    flow.Add(breakLine);
+                }
+                else flow.Add(TextPart(label, part.Replace(' ', '\u00a0'), centered));
+            }
+        }
+
+        internal static VisualElement TextFlow(Label label, bool centered)
+        {
+            var flow = new VisualElement { pickingMode = PickingMode.Ignore };
+            flow.style.flexDirection = FlexDirection.Row;
+            flow.style.flexWrap = Wrap.Wrap;
+            flow.style.justifyContent = centered ? Justify.Center : Justify.FlexStart;
+            flow.style.width = Length.Percent(100);
+            label.parent.Insert(label.parent.IndexOf(label) + 1, flow);
+            return flow;
+        }
+
+        static Label TextPart(Label source, string text, bool centered)
+        {
+            var part = new Label(text) { pickingMode = PickingMode.Ignore };
+            foreach (string cls in source.GetClasses()) part.AddToClassList(cls);
+            if (centered)
+            {
+                part.style.unityFontDefinition = source.style.unityFontDefinition;
+                part.style.fontSize = source.style.fontSize;
+                part.style.color = source.style.color;
+                part.style.letterSpacing = source.style.letterSpacing;
+                part.style.textShadow = source.style.textShadow;
+                part.style.unityTextOutlineWidth = source.style.unityTextOutlineWidth;
+                part.style.unityTextOutlineColor = source.style.unityTextOutlineColor;
+            }
+            part.style.whiteSpace = WhiteSpace.NoWrap;
+            part.style.marginLeft = part.style.marginRight = part.style.marginTop = part.style.marginBottom = 0;
+            part.style.paddingLeft = part.style.paddingRight = part.style.paddingTop = part.style.paddingBottom = 0;
+            return part;
+        }
+    }
     /// <summary>
     /// Barras negras y subtítulos de los cortos (<see cref="Mission.Cutscene"/>), con las fuentes y el aspecto de los
     /// rótulos de la bienvenida (VillageFlyover): nombre en versalitas doradas y texto en cursiva crema sobre un halo
@@ -30,7 +156,9 @@ namespace ElBosque.UI
         readonly VisualElement lineBlock;
         readonly VisualElement shade;
         readonly Label nameLabel;
+        readonly VisualElement nameHeader;
         readonly Label textLabel;
+        readonly VisualElement textFlow;
         bool lineShown;
         float lineOpacity;
 
@@ -78,9 +206,11 @@ namespace ElBosque.UI
 
             nameLabel = Text(nameFont, 32, Gold, 4f, 0.6f);
             lineBlock.Add(nameLabel);
+            nameHeader = DialoguePortraits.Header(nameLabel, 48f);
             textLabel = Text(textFont, 44, Cream, 0.8f, 1.2f);
             textLabel.style.whiteSpace = WhiteSpace.Normal;
             lineBlock.Add(textLabel);
+            textFlow = DialoguePortraits.TextFlow(textLabel, true);
 
             shade = new VisualElement { pickingMode = PickingMode.Ignore };
             shade.style.position = Position.Absolute;
@@ -118,9 +248,8 @@ namespace ElBosque.UI
 
         public void ShowLine(string speaker, string text)
         {
-            nameLabel.text = speaker ?? "";
-            nameLabel.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
-            textLabel.text = text ?? "";
+            DialoguePortraits.SetHeader(nameHeader, nameLabel, speaker);
+            DialoguePortraits.SetText(textLabel, textFlow, text, true);
             // Cada línea entra con su fundido, también si llega pegada a la anterior.
             lineOpacity = 0f;
             lineShown = true;

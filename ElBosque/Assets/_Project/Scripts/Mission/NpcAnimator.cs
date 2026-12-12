@@ -33,7 +33,7 @@ namespace ElBosque.Mission
         const string ArmsLayer = "Brazos";
         static readonly int EsPersonaje = Shader.PropertyToID("_EsPersonaje");
         static readonly int StepRate = Animator.StringToHash("Paso");
-        static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz", "Elio_Ramo" };
+        static readonly string[] KnownParts = { "Carrete", "Cinta_Violeta", "Brumo_Mazo", "Brumo_Lapiz", "Elio_Ramo", "Farol de mano" };
 
         [SerializeField] Animator animator;
         [Tooltip("Opcional: con él habla solo mientras su línea está en pantalla.")]

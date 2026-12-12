@@ -6,6 +6,7 @@ using ElBosque.Interaction;
 using ElBosque.Mission;
 using ElBosque.Player;
 using ElBosque.Resonance;
+using ElBosque.Regions.Archive;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -44,7 +45,9 @@ namespace ElBosque.UI
         Label toast;
         VisualElement dialogueBox;
         Label speaker;
+        VisualElement speakerHeader;
         Label lineText;
+        VisualElement lineFlow;
         VisualElement choices;
         Label confirmKey;
         Label confirmHint;
@@ -66,17 +69,30 @@ namespace ElBosque.UI
         Label resonanceKey;
         InspectionPoint shownInspection;
         float toastUntil;
-        float promptVisibleAfter;
         ObjectiveNotice objective;
+        SenderoCoach senderoCoach;
         EncounterController defensaNocturna, defensaDelCanal, defensaDelMojon;
         Health raizDePractica;
         MuescasDeSujecion[] muescas;
+        GardenGuardian guardian;
+        VisualElement gardenBar;
 
         public VisualElement Root { get; private set; }
 
         void OnEnable()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
+            // La fuente del tema de UI Toolkit no viaja al build si no se incluye su atlas.
+            // PauseMenuAssets ya referencia las Alegreya del proyecto y queda en Resources.
+            var menuAssets = PauseMenuAssets.Load();
+            if (menuAssets != null && menuAssets.textFont != null)
+            {
+                var font = FontDefinition.FromFont(menuAssets.textFont);
+                Root.style.unityFontDefinition = font;
+                Root.Query<Label>().ForEach(label => label.style.unityFontDefinition = font);
+            }
+            if (gameObject.scene.name == "Valdara")
+                senderoCoach = new SenderoCoach(Root, interactor.transform, input, GetComponent<NotebookView>());
             foreach (var encuentro in FindObjectsByType<EncounterController>(FindObjectsInactive.Include))
             {
                 if (encuentro.gameObject.scene != gameObject.scene) continue;
@@ -89,8 +105,32 @@ namespace ElBosque.UI
                     if (raiz) raizDePractica = raiz.GetComponent<Health>();
                 }
             }
-            if (gameObject.scene.name == "Valdara" || gameObject.scene.name == GardenPassage.Garden || gameObject.scene.name == "PantanoOlvido" || gameObject.scene.name == "AldeaSumergida")
+            if (gameObject.scene.name == "Valdara" || gameObject.scene.name == GardenPassage.Garden || gameObject.scene.name == "PantanoOlvido" || gameObject.scene.name == "AldeaSumergida" ||
+                gameObject.scene.name == "CorazonBlanco")
                 objective = new ObjectiveNotice(Root.Q("hud"), interactor.transform, worldCamera);
+            if (gameObject.scene.name == GardenPassage.Garden)
+            {
+                guardian = FindAnyObjectByType<GardenGuardian>();
+                gardenBar = new VisualElement { name = "sujeciones-jardin", pickingMode = PickingMode.Ignore };
+                gardenBar.AddToClassList("sujecion");
+                gardenBar.AddToClassList(Hidden);
+                gardenBar.style.left = 125;
+                gardenBar.style.top = 102;
+                var title = new Label("Sujeciones") { pickingMode = PickingMode.Ignore };
+                title.style.fontSize = 20;
+                title.style.color = (Color)new Color32(243,234,215,255);
+                title.style.marginRight = 8;
+                gardenBar.Add(title);
+                for (int i=0; i<3; i++)
+                {
+                    var mark = new VisualElement { pickingMode = PickingMode.Ignore };
+                    mark.AddToClassList("sujecion__muesca");
+                    mark.style.width = mark.style.height = 12;
+                    mark.style.marginRight = mark.style.marginLeft = 5;
+                    gardenBar.Add(mark);
+                }
+                Root.Q("hud").Insert(0,gardenBar);
+            }
             prompt = Root.Q("prompt");
             promptHold = Root.Q("promptHold");
             promptHoldFill = Root.Q("promptHoldFill");
@@ -100,7 +140,10 @@ namespace ElBosque.UI
             toast = Root.Q<Label>("toast");
             dialogueBox = Root.Q("dialogue");
             speaker = Root.Q<Label>("dialogueSpeaker");
+            speakerHeader = DialoguePortraits.Header(speaker, 48f);
             lineText = Root.Q<Label>("dialogueText");
+            lineFlow = DialoguePortraits.TextFlow(lineText, false);
+            lineFlow.name = "dialogueTextFlow";
             choices = Root.Q("dialogueChoices");
             confirmKey = Root.Q<Label>("dialogueConfirmKey");
             confirmHint = Root.Q<Label>("dialogueConfirmHint");
@@ -137,6 +180,8 @@ namespace ElBosque.UI
 
         void OnDisable()
         {
+            gardenBar?.RemoveFromHierarchy();
+            gardenBar = null;
             if (muescas != null)
             {
                 foreach (var marca in muescas) marca.RemoveFromHierarchy();
@@ -144,6 +189,7 @@ namespace ElBosque.UI
             }
             objective?.RemoveFromHierarchy();
             objective = null;
+            senderoCoach = null;
             dialogue.Changed -= RefreshDialogue;
             input.DeviceChanged -= OnDeviceChanged;
             Inventory.Changed -= ShowInventoryChange;
@@ -152,12 +198,17 @@ namespace ElBosque.UI
 
         void LateUpdate()
         {
-            objective?.Tick(input.IsGameplay && !Cinematics.Playing, director);
+            bool exploring = input.IsGameplay && !Cinematics.Playing;
+            bool coaching = senderoCoach?.Tick(exploring && !director.CombatActive
+                && !dialogue.IsRunning && !Cutscene.AnyPlaying && !director.CinematicActive
+                && !director.Reading && director.ActiveInspection == null, director.Target == CameraDirector.Mode.Ter) ?? false;
+            objective?.Tick(exploring, dialogue.IsRunning, director, coaching);
             UpdatePrompt();
             UpdateInspection();
             UpdateHealth();
             UpdateSujeciones();
-            UpdateHint();
+            if (coaching) hint.AddToClassList(Hidden);
+            else UpdateHint();
             UpdateResonance();
             fade.style.opacity = director.FadeAlpha;
             if (toastUntil > 0f && Time.time >= toastUntil)
@@ -170,9 +221,8 @@ namespace ElBosque.UI
         void UpdatePrompt()
         {
             IInteractable target = interactor.Current;
-            // Al salir de una charla otro plano puede tomar la cámara tras una breve transición.
-            if (Cutscene.AnyPlaying) promptVisibleAfter = Time.unscaledTime + .25f;
-            bool visible = target != null && input.IsGameplay && !dialogue.IsRunning && Time.unscaledTime >= promptVisibleAfter;
+            // La cámara puede seguir volviendo de una conversación cuando el gato ya puede actuar.
+            bool visible = target != null && input.IsGameplay && !dialogue.IsRunning && !Cinematics.Playing;
             prompt.EnableInClassList(Hidden, !visible);
             if (!visible) return;
 
@@ -188,6 +238,8 @@ namespace ElBosque.UI
 
             // Posición dinámica: el indicador flota sobre el objeto, no sobre el gato.
             Vector3 world = target.InteractionPoint + Vector3.up * promptHeight;
+            if (target is ArchiveStation archive && archive.PersistentId == ArchiveStation.BoardId)
+                world += Vector3.up * .55f; // El alcance sigue delante de la tabla; el aviso queda sobre su borde.
             Vector2 position = RuntimePanelUtils.CameraTransformWorldToPanel(prompt.panel, world, worldCamera);
             if (target is GardenFountainLoop && director.Target == CameraDirector.Mode.Iso)
             {
@@ -201,6 +253,15 @@ namespace ElBosque.UI
 
         void UpdateSujeciones()
         {
+            if (gardenBar != null)
+            {
+                bool show = guardian && guardian.InEncounter && input.IsGameplay && director.IsCameraSafe;
+                gardenBar.EnableInClassList(Hidden,!show);
+                if (show)
+                    for (int i=1; i<gardenBar.childCount; i++)
+                        gardenBar[i].EnableInClassList("sujecion__muesca--rota",i > guardian.BindingsLeft);
+                return;
+            }
             if (!defensaNocturna || defensaNocturna.PersistentId != "valdara.encuentro_noche") return;
             bool visible = defensaNocturna.Current == EncounterController.State.Active && input.IsGameplay
                 && !director.CinematicActive && director.FadeAlpha <= .05f;
@@ -230,7 +291,7 @@ namespace ElBosque.UI
         void UpdateResonance()
         {
             // Solo en exploración o combate: en paneles, diálogos e inspecciones no se puede usar.
-            resonance.EnableInClassList(Hidden, !input.IsGameplay || director.Target != CameraDirector.Mode.Iso);
+            resonance.EnableInClassList(Hidden, !input.IsGameplay || (director.Target != CameraDirector.Mode.Iso && !director.AllowTerResonance));
             resonanceKey.text = input.ResonateGlyph;
             float ready = 1f - pulse.CooldownRemaining / pulse.Cooldown;
             resonanceFill.style.width = Length.Percent(ready * 100f);
@@ -287,7 +348,9 @@ namespace ElBosque.UI
                     return;
                 }
             }
-            TutorialHint active = dialogue.IsRunning || director.ActiveInspection != null ? null : TutorialHint.At(interactor.transform.position + Vector3.up * 0.4f);
+            bool canLearn = input.IsGameplay && !dialogue.IsRunning && !Cutscene.AnyPlaying
+                && !director.Reading && director.ActiveInspection == null;
+            TutorialHint active = canLearn ? TutorialHint.At(interactor.transform.position + Vector3.up * 0.4f) : null;
             bool practicaDelMojon = active && defensaDelMojon && active.Kind == TutorialHint.Action.Attack
                 && active.transform.parent == defensaDelMojon.transform.parent;
             if (practicaDelMojon && (defensaDelMojon.Current == EncounterController.State.Completed
@@ -300,6 +363,7 @@ namespace ElBosque.UI
                 : active.Kind == TutorialHint.Action.Resonate ? input.ResonateGlyph
                 : active.Kind == TutorialHint.Action.Run ? input.RunGlyph
                 : active.Kind == TutorialHint.Action.Notebook ? input.NotebookGlyph
+                : active.Kind == TutorialHint.Action.Move ? (input.LastDevice == InputDeviceKind.Gamepad ? "Stick izq." : "WASD")
                 : input.InteractGlyph;
         }
 
@@ -323,7 +387,13 @@ namespace ElBosque.UI
                 return true;
             }
             hint.RemoveFromClassList(Hidden);
-            if (corteza.Current == Corteza.State.Windup || corteza.Current == Corteza.State.Strike)
+            bool reintento = defensaDelMojon.Retries > 0;
+            if (reintento && corteza.Current == Corteza.State.Windup && pulse && pulse.CanReachNow(corteza))
+            {
+                hintKey.text = input.ResonateGlyph;
+                hintText.text = "Interrumpe con la campanilla";
+            }
+            else if (corteza.Current == Corteza.State.Windup || corteza.Current == Corteza.State.Strike)
             {
                 hintKey.text = input.DodgeGlyph;
                 hintText.text = "Esquiva las raíces del suelo";
@@ -336,7 +406,7 @@ namespace ElBosque.UI
             else if (corteza.AlAlcanceDelZarpazo(interactor.transform.position))
             {
                 hintKey.text = input.AttackGlyph;
-                hintText.text = "Golpea a la Corteza";
+                hintText.text = reintento && corteza.SelloExpuesto ? "Golpea el sello con la zarpa" : "Golpea a la Corteza";
             }
             else
             {
@@ -351,9 +421,12 @@ namespace ElBosque.UI
             InspectionPoint active = director.ActiveInspection;
             BookReading book = director.Reading;
             var witness = active as WitnessInspection;
-            bool onObject = book || witness;
+            bool map = active && active.PersistentId == MoraMapReading.Id;
+            bool onObject = book || witness || map;
             bookControls.EnableInClassList(Hidden, !onObject || input.IsPaused);
-            if (onObject && !input.IsPaused) bookControls.text = witness ? witness.Controls(input) : book.Controls(input);
+            if (onObject && !input.IsPaused)
+                bookControls.text = map ? "Mapa de Mora   ·   " + input.CancelGlyph + " Cerrar"
+                                  : witness ? witness.Controls(input) : book.Controls(input);
             if (active == shownInspection) return;
             shownInspection = active;
             toast.style.visibility = onObject ? new StyleEnum<Visibility>(Visibility.Hidden) : StyleKeyword.Null;
@@ -368,17 +441,24 @@ namespace ElBosque.UI
         {
             bool running = dialogue.IsRunning;
             dialogueBox.EnableInClassList(Hidden, !running);
-            if (!running) return;
-
             choices.Clear();
+            // Los temas pueden ser la primera pantalla al volver a hablar. Limpiar también
+            // el estilo directo de la línea, que tiene prioridad sobre la clase hidden.
+            DialoguePortraits.SetText(lineText, lineFlow,
+                running && !dialogue.ShowingChoices ? dialogue.CurrentLine?.text : null, false);
+            if (!running)
+            {
+                DialoguePortraits.SetHeader(speakerHeader, speaker, null);
+                return;
+            }
+
             confirmKey.text = input.ConfirmGlyph;
             cancelKey.text = input.CancelGlyph;
             cancelGroup.EnableInClassList(Hidden, !dialogue.CanLeave);
 
             if (dialogue.ShowingChoices)
             {
-                speaker.AddToClassList(Hidden);
-                lineText.AddToClassList(Hidden);
+                DialoguePortraits.SetHeader(speakerHeader, speaker, DialoguePortraits.Key(dialogue.DefaultSpeaker) != null ? "Conversación con " + dialogue.DefaultSpeaker : null, dialogue.DefaultSpeaker);
                 confirmHint.text = "Elegir";
                 for (int i = 0; i < dialogue.Choices.Count; i++)
                 {
@@ -392,10 +472,7 @@ namespace ElBosque.UI
             }
             else
             {
-                speaker.RemoveFromClassList(Hidden);
-                lineText.RemoveFromClassList(Hidden);
-                speaker.text = dialogue.Speaker;
-                lineText.text = dialogue.CurrentLine.text;
+                DialoguePortraits.SetHeader(speakerHeader, speaker, dialogue.Speaker);
                 confirmHint.text = "Continuar";
             }
         }
@@ -407,6 +484,13 @@ namespace ElBosque.UI
             ShowToast(delta > 0
                 ? $"+{item.Describe(delta)}  ·  tienes {Inventory.Count(item)}"
                 : $"−{item.Describe(-delta)}");
+        }
+
+        internal void DismissToast(string message)
+        {
+            if (toast == null || toast.text != message) return;
+            toast.AddToClassList(Hidden);
+            toastUntil = 0f;
         }
 
         void ShowToast(string message)

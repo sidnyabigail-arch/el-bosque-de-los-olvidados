@@ -72,8 +72,7 @@ namespace ElBosque.EditorTools
                     "Venía dentro del sobre. Alma, muy joven, junto a Nara delante de una torre de campanas.",
                     Provenance.Exterior));
             SetString(seed, "objective", objective);
-            Set(seed, "placeNames", p => { p.arraySize = 1; p.GetArrayElementAtIndex(0).stringValue = "Valdara"; });
-            Set(seed, "placeNotes", p => { p.arraySize = 1; p.GetArrayElementAtIndex(0).stringValue = "La aldea del bosque. Aquí nadie parece recordar a Nara."; });
+            SeedPlaces(seed);
             return choice;
         }
 

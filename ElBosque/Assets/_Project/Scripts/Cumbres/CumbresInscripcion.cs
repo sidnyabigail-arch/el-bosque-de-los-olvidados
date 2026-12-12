@@ -13,7 +13,7 @@ namespace ElBosque.Regiones.Cumbres
         static readonly Color tinta=new Color(.97f,.9f,.71f);
         static readonly Color acento=new Color(1f,.77f,.34f);
         readonly VisualElement raiz, fila;
-        readonly Label titulo;
+        readonly Label titulo, indicacion;
         VisualElement[] casillas;
         public CumbresInscripcion(UIDocument documento)
         {
@@ -24,6 +24,8 @@ namespace ElBosque.Regiones.Cumbres
             titulo=new Label {pickingMode=PickingMode.Ignore}; titulo.style.color=tinta; titulo.style.fontSize=18;
             fila=new VisualElement {pickingMode=PickingMode.Ignore}; fila.style.flexDirection=FlexDirection.Row;
             raiz.Add(titulo); raiz.Add(fila);
+            indicacion=new Label {pickingMode=PickingMode.Ignore}; indicacion.style.color=tinta;
+            indicacion.style.unityTextAlign=TextAnchor.MiddleCenter; raiz.Add(indicacion);
             documento.rootVisualElement.Add(raiz); Ocultar();
         }
         public static string Nombre(SignoCumbres s)
@@ -42,7 +44,7 @@ namespace ElBosque.Regiones.Cumbres
         public static string Texto(SignoCumbres[] signos) => string.Join(" · ",signos.Select(Nombre));
         public void Abrir(string texto, SignoCumbres[] signos)
         {
-            fila.Clear(); titulo.text=texto; casillas=new VisualElement[signos.Length];
+            Indicar(""); fila.Clear(); titulo.text=texto; casillas=new VisualElement[signos.Length];
             for(int i=0;i<signos.Length;i++)
             {
                 SignoCumbres signo=signos[i];
@@ -56,6 +58,7 @@ namespace ElBosque.Regiones.Cumbres
             }
             raiz.style.display=DisplayStyle.Flex; Marcar(-1);
         }
+        public void Indicar(string texto) { indicacion.text=texto; indicacion.style.display=texto.Length>0?DisplayStyle.Flex:DisplayStyle.None; }
         public void Marcar(int activo)
         {
             for (int i=0;i<casillas.Length;i++)

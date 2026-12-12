@@ -247,17 +247,12 @@ namespace ElBosque.EditorTools
             {
                 var t=At(n,x,y,z);
                 string model=n switch {
-                    "Plano anterior a la inundación" or "Casas de la calle anegada" => "Plano_Dos_Calles",
-                    "Plano de las pasarelas actuales" or "Tabla con el puntal de hoy" => "Plano_Puntales",
                     "Bomba junto al huerto de hongos" => "Bomba_Con_Embolo",
                     "Pieza de ancla al fondo" => "Pieza_De_Ancla",
                     _ => ""
                 };
                 if(model.Length!=0)
-                {
-                    var carving=Carve(t,model);
-                    if(model.StartsWith("Plano_",StringComparison.Ordinal)) carving.transform.localScale=Vector3.one*1.24f;
-                }
+                    Carve(t,model);
                 else
                 {
                     Timber(t,"Tabla a la vista",Vector3.up*.28f,new Vector3(.42f,.52f,.08f),Quaternion.identity);
@@ -285,10 +280,10 @@ namespace ElBosque.EditorTools
             var landing=At("Regreso a la biblioteca desde el embarcadero",-1.6f,.78f,-14.85f);
             PutRegionPassage(landing,Quest.FromValdara,"Regresar a la biblioteca de Lira","Valdara",Quest.DockInValdara,
                 Quest.Entered,"","",Quest.Entered,new Vector3(-2.2f,.82f,-14.22f));
-            Read(Marker("Plano anterior a la inundación",-3.3f,.78f,-15.34f),Quest.MapOld,"Dos hileras de casas","Plano anterior. Dibuja dos hileras de tejados atravesadas por una calle sin puntales. Hoy la calle queda sumergida.","");
-            Read(Marker("Plano de las pasarelas actuales",-4.55f,.78f,-14.9f,2),Quest.MapNow,"Pasarela con puntales","Plano actual. Los pilotes y la escalera de mano sostienen una pasarela de madera sobre las casas antiguas.","");
-            Use(Marker("Casas de la calle anegada",-3.3f,.78f,-13.33f),Act.OldMap,"sumergida.marca_calle","Marcar las casas del primer plano",Quest.MapOld,Quest.MapNow,"Lee ambos planos.",Quest.MapMatched);
-            Use(Marker("Tabla con el puntal de hoy",-5.2f,.78f,-13.40f,2),Act.ActualMap,"sumergida.marca_pasarela","Marcar la pasarela con puntales",Quest.MapOld,Quest.MapNow,"Lee ambos planos.",Quest.MapMatched);
+            Read(At("Plano anterior a la inundación",-3.3f,.78f,-15.34f),Quest.MapOld,"Dos hileras de casas","Plano anterior. Dibuja dos hileras de tejados atravesadas por una calle sin puntales. Hoy la calle queda sumergida.","");
+            Read(At("Plano de las pasarelas actuales",-4.55f,.78f,-14.9f),Quest.MapNow,"Pasarela con puntales","Plano actual. Los pilotes y la escalera de mano sostienen una pasarela de madera sobre las casas antiguas.","");
+            Use(At("Casas de la calle anegada",-3.3f,.78f,-13.33f),Act.OldMap,"sumergida.marca_calle","Marcar las casas del primer plano",Quest.MapOld,Quest.MapNow,"Lee ambos planos.",Quest.MapMatched);
+            Use(At("Tabla con el puntal de hoy",-5.2f,.78f,-13.40f),Act.ActualMap,"sumergida.marca_pasarela","Marcar la pasarela con puntales",Quest.MapOld,Quest.MapNow,"Lee ambos planos.",Quest.MapMatched);
 
             Use(At("Centro de los dos planos del embarcadero",-4.25f,.78f,-13.38f),Act.MapTable,Quest.MapTable,"");
             var wheel=At("Rueda de la esclusa local",8.0f,1.05f,-4.6f);
@@ -424,12 +419,13 @@ namespace ElBosque.EditorTools
                 var dry=edge.gameObject.AddComponent<FloodedDryEdge>();SetRef(dry,"village",q);SetInt(dry,"index",i);
             }
             SetRefs(q,"platforms",decks);SetRefs(q,"bonds",ties);SetRefs(q,"warningShapes",cues);SetRefs(q,"safeEdges",edges);
-            var grip=Marker("Primer agarre junto a la barca",.08f,.78f,-14.95f,3);
+            var grip=At("Primer agarre junto a la barca",.08f,.78f,-14.95f);
             Deck("Piso del primer ascenso",g,new Vector3(.50f,1.94f,-15.80f),new Vector3(1.26f,.14f,1.09f));
             var summit=At("Pies al terminar el agarre",.45f,2.06f,-15.72f);
             var climb=Use(grip,Act.Climb,"sumergida.agarre","Mantener el agarre para ascender",Quest.Key,"","Escucha primero el destino que ofrece el Barquero.");
             SetRef(climb,"landing",summit);SetRef(climb,"landingReturn",edges[2]);
-            Read(Marker("Placa sobre el embarcadero",.64f,2.03f,-16.04f,2),Quest.Plaque,"Placa de la llave","El dibujo del risco lleva a las Cumbres del Eco. El último tramo hacia el exterior aún exige la firma de Despedida.",Quest.Ascended);
+            Read(At("Placa sobre el embarcadero",.64f,2.03f,-16.04f),Quest.Plaque,"Placa de la llave","El dibujo del risco lleva a las Cumbres del Eco. El último tramo hacia el exterior aún exige la firma de Despedida.",Quest.Ascended);
+            FurnishFloodedPier(g);
             var trail=At("Última señal antes de las Cumbres",15.89f,8.57f,7.92f);
             PutRegionPassage(trail,Quest.ToSummit,"Seguir el camino de las Cumbres","CumbresEco",Quest.FromVillage,Quest.ToMountains,
                 "","",Quest.Entered,new Vector3(15.38f,8.30f,7.45f));

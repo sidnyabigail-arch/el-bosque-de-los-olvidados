@@ -16,8 +16,7 @@ MonoBehaviour:
   - id: inicio
     lines:
     - speaker: 
-      text: "La caba\xF1a de Brumo es la del oeste, pasada la plaza. Yo sujeto el
-        farol y t\xFA lo cuelgas."
+      text: "¡Por aquí! Pasamos el puesto de rayas y ya casi estamos."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}

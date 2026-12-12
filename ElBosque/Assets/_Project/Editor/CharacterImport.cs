@@ -37,15 +37,8 @@ namespace ElBosque.EditorTools
         const string TexturedShader = "ElBosque/DibujoPersonaje";
         const float WalkThreshold = 2.2f;
         const float RunThreshold = 3.8f;
-        /// <summary>Marcha lenta (stick a medias): el mismo ciclo, más despacio, para que no resbale.</summary>
+        /// <summary>Marcha lenta (stick a medias): el mismo ciclo a velocidad proporcional al avance.</summary>
         const float SlowWalkThreshold = 1.0f;
-        /// <summary>
-        /// Tope de la aceleración de un ciclo para que no resbale: más deprisa, las piernas del chibi se emborronan. Con los
-        /// ciclos de gato_chibi.py (2026-11-26) la marcha necesitaría ×2,9 y se queda en este tope: sigue resbalando algo
-        /// hasta que lleguen los clips con la zancada del contrato (CatMoves.Clips).
-        /// </summary>
-        const float MaxStrideScale = 1.6f;
-
         static readonly (string bone, string human)[] Map =
         {
             ("Hips", "Hips"), ("Spine", "Spine"), ("Spine1", "Chest"), ("Neck", "Neck"), ("Head", "Head"),
@@ -61,7 +54,7 @@ namespace ElBosque.EditorTools
         /// </summary>
         static readonly string[] Loops =
         {
-            "Reposo", "Caminar", "Correr", "Alcanzar", "Empujar", "Dormir",
+            "Reposo", "CaminarLento", "Caminar", "Correr", "Alcanzar", "Empujar", "Dormir",
             // Personajes de la aldea (NpcImport): Pip corre con el carrete y lo recoge en bucle; Tropezar y Oreja, una vez.
             "Hablar", "Martillar", "Llevar", "CorrerCarrete", "Recoger",
             // La Corteza: Latente; Emerger, Cargar, Golpe, Recuperar, Aturdida y Desarmada, una vez.
@@ -361,8 +354,7 @@ namespace ElBosque.EditorTools
 
         /// <summary>
         /// Locomoción por velocidad, continua: reposo, marcha lenta (1 m/s), marcha (2,2 m/s) y carrera (3,8 m/s); cada ciclo
-        /// con la escala de tiempo que hace que sus pies no resbalen a esa velocidad (se mide en el clip: lo que recorre cada pie
-        /// respecto a la raíz). Empujar y alcanzar mientras duran; las acciones de un disparo de siempre, desde cualquier estado,
+        /// a la cadencia definida en CatMoves, incluso cuando se importa un ciclo de otra duración. Empujar y alcanzar mientras duran; las acciones de un disparo de siempre, desde cualquier estado,
         /// con su disparador (las usan también los cortos); y los estados de la tabla de clips de <see cref="CatMoves"/> (golpe,
         /// revés, remate, esquiva atrás, derrota, giro, frenada, arranque), que CatAnimation pone por su nombre. Cada estado
         /// usa su clip definitivo si el FBX lo trae con los dibujos que pide la tabla; si no, el sustituto a su velocidad (y en
@@ -392,21 +384,22 @@ namespace ElBosque.EditorTools
             tree.useAutomaticThresholds = false;
             AnimationClip walk = Definitive(Clip("Caminar"), CatMoves.ClipFor("Caminar")) ?? Clip("Caminar");
             AnimationClip run = Definitive(Clip("Correr"), CatMoves.ClipFor("Correr")) ?? Clip("Correr");
-            float walkNatural = NaturalSpeed(walk);
-            float runNatural = NaturalSpeed(run);
-            float walkScale = StrideScale(WalkThreshold, walkNatural);
-            float runScale = StrideScale(RunThreshold, runNatural);
+            AnimationClip slowWalk = Clip("CaminarLento");
             tree.AddChild(Clip("Reposo"), 0f);
-            tree.AddChild(walk, SlowWalkThreshold);
+            tree.AddChild(slowWalk != null ? slowWalk : walk, SlowWalkThreshold);
             tree.AddChild(walk, WalkThreshold);
             tree.AddChild(run, RunThreshold);
             ChildMotion[] children = tree.children;
-            children[1].timeScale = walkScale * SlowWalkThreshold / WalkThreshold;
+            float walkScale = walk != null ? walk.length / CatMoves.F(CatMoves.Locomotion.WalkCycleFrames) : 1f;
+            float runScale = run != null ? run.length / CatMoves.F(CatMoves.Locomotion.RunCycleFrames) : 1f;
+            children[1].timeScale = slowWalk != null
+                ? slowWalk.length / CatMoves.F(CatMoves.Locomotion.WalkCycleFrames)
+                : walkScale * SlowWalkThreshold / WalkThreshold;
             children[2].timeScale = walkScale;
             children[3].timeScale = runScale;
             tree.children = children;
             machine.defaultState = locomotion;
-            summary.AppendLine($"Locomoción: Caminar no resbala a {walkNatural:0.00} m/s a 1× → ×{walkScale:0.00} a {WalkThreshold} m/s (resbala {Slip(WalkThreshold, walkNatural * walkScale)}); Correr a {runNatural:0.00} m/s → ×{runScale:0.00} a {RunThreshold} m/s (resbala {Slip(RunThreshold, runNatural * runScale)})");
+            summary.AppendLine($"Locomoción: marcha y carrera a su cadencia de autor. Marcha lenta ×{children[1].timeScale:0.00}.");
 
             AddHeld(machine, locomotion, "Empujar", Clip("Empujar"), "Empujando");
             AddHeld(machine, locomotion, "Alcanzar", Clip("Alcanzar"), "Sosteniendo");
@@ -501,10 +494,6 @@ namespace ElBosque.EditorTools
             return $"{spec.State}: falta {spec.Clip} de {spec.Frames} f → {spec.Substitute}{(substitute == null ? " (¡NO ESTÁ!)" : "")} ×{spec.SubstituteSpeed:0.00}{(spec.SubstituteMirror ? " en espejo" : "")}";
         }
 
-        static string Slip(float speed, float covered) => covered > 0.05f ? $"{Mathf.Max(0f, speed - covered) / speed:P0}" : "?";
-
-        /// <summary>Escala de tiempo para que un ciclo que no resbala a <paramref name="natural"/> m/s no resbale a <paramref name="speed"/>.</summary>
-        static float StrideScale(float speed, float natural) => natural > 0.2f ? Mathf.Clamp(speed / natural, 0.6f, MaxStrideScale) : 1f;
 
         /// <summary>
         /// Metros por segundo a los que un ciclo de marcha o carrera no resbala: lo que recorre cada pie adelante y atrás

@@ -87,6 +87,8 @@ namespace ElBosque.Mission
         public float fieldOfView = 40f;
         [Tooltip("Se desliza hasta otro sitio durante sus segundos.")]
         public bool moves;
+        [Tooltip("Con movimiento reducido el plano se queda quieto: en su encuadre final, sin deslizarse, sin seguir al objetivo y sin mezcla.")]
+        public bool stillWhenReduced;
         public Vector3 to;
         public Vector3 lookTo;
         public float fieldOfViewTo = 40f;

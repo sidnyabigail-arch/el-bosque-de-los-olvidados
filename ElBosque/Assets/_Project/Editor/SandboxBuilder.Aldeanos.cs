@@ -102,7 +102,7 @@ namespace ElBosque.EditorTools
         static string ReminderFor(string dialogue) => dialogue switch
         {
             "Pip_Plaza" => "¿Has visto mi carrete por el camino?",
-            "Pip_Camino" => "La cabaña está al oeste. ¡Te sujeto el farol!",
+            "Pip_Camino" => "¡Sígueme! Es la cabaña del otro lado de la plaza.",
             "Pip_Casa" => "¡Hasta mañana!",
             "Pip_Puerta" => "Papá sigue dentro…",
             "Elio_Puerta" => "Pip debe de seguir en la plaza.",

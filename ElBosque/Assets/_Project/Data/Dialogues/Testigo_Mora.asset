@@ -17,11 +17,13 @@ MonoBehaviour:
     lines:
     - speaker: 
       text: "Cuando sal\xED con el primer carro, vi un farol encendido al este. All\xED
-        pas\xE9 los sacos de sal al carro del refugio. Recuerdo las ruedas hundidas
-        en el barro."
+        pas\xE9 los sacos al carro del refugio. El barro de las ruedas sigue en mi
+        mapa. La casa, no."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: objeto
@@ -36,6 +38,8 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -50,6 +54,8 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -59,11 +65,13 @@ MonoBehaviour:
   - id: gracias
     lines:
     - speaker: 
-      text: "Esa marca ya est\xE1 en tu cuaderno. Cuando est\xE9n las tres, volvamos
-        a la mesa de la cinta."
+      text: "Mi trazo llega hasta el relevo; lo dem\xE1s lo cuenta el recibo. Cuando
+        est\xE9n las tres marcas, volvamos a la mesa de la cinta."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -73,11 +81,12 @@ MonoBehaviour:
   - id: despues
     lines:
     - speaker: 
-      text: "Puedo recordar la casa y tambi\xE9n olvidar una parte. Por eso guardamos
-        el mapa, el cierre y el recibo. La marca sigue aqu\xED."
+      text: Mi mapa dice hoy lo mismo que ayer. Con eso me basta.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -87,11 +96,12 @@ MonoBehaviour:
   - id: despedida
     lines:
     - speaker: 
-      text: "La casa dej\xF3 ver su forma. La pr\xF3xima cita con Lira y Brumo es
-        en la biblioteca."
+      text: La he visto. Esta noche la vuelvo a dibujar en mi mapa, por si acaso.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 

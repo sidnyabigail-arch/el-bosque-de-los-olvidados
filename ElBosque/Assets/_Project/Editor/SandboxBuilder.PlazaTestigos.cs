@@ -13,6 +13,46 @@ namespace ElBosque.EditorTools
 {
     public static partial class SandboxBuilder
     {
+        // C04.03: cada testigo cuenta su parte frente al objeto que conoce (Mora, el encargo en su mapa; Brumo, la lima del
+        // cierre; Lira, el paquete que anotó). Solo Mora pide extender la cinta y volver a la mesa; solo Lira cita en la
+        // biblioteca; la frase ritual del oficio («El recuerdo de alguien puede fallar…», C02.02) la dice solo Brumo.
+        // Por testigo: inicio, objeto (también recordatorio del Talker en la escena), espera, gracias, despues, despedida.
+        static readonly string[][] TestimoniosDelSolar = {
+            new[]{
+                "Cuando salí con el primer carro, vi un farol encendido al este. Allí pasé los sacos al carro del refugio. El barro de las ruedas sigue en mi mapa. La casa, no.",
+                "Yo llegué hasta el relevo. Señala en mi mapa dónde hice la entrega; el recibo cuenta adónde llegó el otro carro.",
+                "Extiende la cinta y el recibo en el paño violeta. Así podremos comparar lo que trajo cada uno.",
+                "Mi trazo llega hasta el relevo; lo demás lo cuenta el recibo. Cuando estén las tres marcas, volvamos a la mesa de la cinta.",
+                "Mi mapa dice hoy lo mismo que ayer. Con eso me basta.",
+                "La he visto. Esta noche la vuelvo a dibujar en mi mapa, por si acaso." },
+            new[]{
+                "Ajusté estas dos hojas a la ventana de esa casa. Lo saben mis manos, aunque no recuerdo para quién. Pasé la lima de una a otra por detrás: al cerrarlas, las dos rayas hacen una sola.",
+                "Te presto el herraje. Gíralo y enséñame en qué cara se juntan las dos rayas.",
+                "Mora trae su mapa y yo mi herraje. Lo que falta lo traes tú.",
+                "Dos rayas, una sola. Esa ventana la cerré yo.",
+                "El recuerdo de alguien puede fallar. Por eso guardamos también una prueba.",
+                "Tenía la ventana que yo recordaba en las manos. Algo es algo." },
+            new[]{
+                "Vi el cordón violeta cuando entró el paquete de víveres. Guardé el registro en mi armario; todavía se ven las dos puntadas al lado del sello.",
+                "Abre el registro y señala el asiento que coincide con el recibo de harina y sal que le enseñaste a Mora.",
+                "Prefiero no decir nada hasta ver la cinta sobre la mesa. Si hablo antes, podría equivocarme.",
+                "La puntada es la misma. El nombre, no.",
+                "Lo he anotado dos veces, en dos libros distintos. Por si uno cambia.",
+                "La casa no se abre todavía: lo que la sostiene está dentro del archivo. Reunámonos en la biblioteca del árbol, con Brumo." },
+        };
+
+        static DialogueAsset TestigoDialogue(int i)
+        {
+            string[] t = TestimoniosDelSolar[i];
+            return Dialogue(PlazaTestigos.Speakers[i],
+                Node("inicio", next: "objeto", lines: new[] { Line("", t[0]) }),
+                Node("objeto", setFlag: PlazaTestigos.Voices[i], lines: new[] { Line("", t[1]) }),
+                Node("espera", lines: new[] { Line("", t[2]) }),
+                Node("gracias", lines: new[] { Line("", t[3]) }),
+                Node("despues", lines: new[] { Line("", t[4]) }),
+                Node("despedida", lines: new[] { Line("", t[5]) }));
+        }
+
         static void PreparePlazaTestigos(Transform world)
         {
             const string name = "Testigos en el solar de Pip";
@@ -70,11 +110,6 @@ namespace ElBosque.EditorTools
 
             var owners=new[]{"Mora","Brumo","Lira"};
             var titles=new[]{"Mapa del encargo","Cierre de dos hojas","Registro de paquetes"};
-            var clues=new[]{
-                new[]{"Cuando salí con el primer carro, vi un farol encendido al este. Allí pasé los sacos de sal al carro del refugio. Recuerdo las ruedas hundidas en el barro.","Yo llegué hasta el relevo. Señala en mi mapa dónde hice la entrega; el recibo cuenta adónde llegó el otro carro."},
-                new[]{"Ajusté estas dos hojas a la ventana de Pip. Pasé mi lima de una a otra por detrás. Al cerrarlas, las dos rayas hacen una sola.","Te presto el herraje. Gíralo y enséñame en qué cara se juntan las dos rayas."},
-                new[]{"Vi el cordón violeta cuando entró el paquete de víveres. Guardé el registro en mi armario; todavía se ven las dos puntadas al lado del sello.","Abre el registro y señala el asiento que coincide con el recibo de harina y sal que le enseñaste a Mora."}
-            };
             var positions = new[]{new Vector3(24.75f,0,.60f),new Vector3(25.15f,0,-2.65f),new Vector3(30.55f,0,-1.65f)};
             var actors = new[]{new Vector3(23.52f,0,.68f),new Vector3(23.93f,0,-2.60f),new Vector3(31.84f,0,-1.69f)};
             var mapMat=TestimonyPage("PliegoTestigoMapa");
@@ -84,17 +119,11 @@ namespace ElBosque.EditorTools
                 var actor=Group(owners[i]+" del solar",i==0?root:visitors);
                 actor.SetPositionAndRotation(actors[i],Quaternion.Euler(0,i==2?-100:102,0));
                 NpcModel(actor,owners[i]);
-                var conversation=Dialogue(PlazaTestigos.Speakers[i],
-                    Node("inicio",next:"objeto",lines:new[]{Line("",clues[i][0])}),
-                    Node("objeto",setFlag:PlazaTestigos.Voices[i],lines:new[]{Line("",clues[i][1])}),
-                    Node("espera",lines:new[]{Line("", "Extiende la cinta y el recibo en el paño violeta. Así podremos comparar lo que trajo cada uno.")}),
-                    Node("gracias",lines:new[]{Line("", "Esa marca ya está en tu cuaderno. Cuando estén las tres, volvamos a la mesa de la cinta.")}),
-                    Node("despues",lines:new[]{Line("", "Puedo recordar la casa y también olvidar una parte. Por eso guardamos el mapa, el cierre y el recibo. La marca sigue aquí.")}),
-                    Node("despedida",lines:new[]{Line("",i==0?"La casa dejó ver su forma. La próxima cita con Lira y Brumo es en la biblioteca.":"Sigamos en la biblioteca del árbol. La conexión principal está dentro del archivo.")}));
+                var conversation=TestigoDialogue(i);
                 AddTalker(actor,owners[i],conversation,runner);AnimateNpc(actor,owners[i],runner);
                 var talk=actor.GetComponent<Talker>();
                 SetString(talk,"branchFlag",PlazaTestigos.Ribbon);SetString(talk,"branchNode","espera");
-                SetString(talk,"reminder",clues[i][1]);
+                SetString(talk,"reminder",TestimoniosDelSolar[i][1]);
                 ShippingDialogue(talk,("protagonista_registrado","despues",true),(PlazaTestigos.Complete,"despedida",true),(PlazaTestigos.Proofs[i],"gracias",true));
                 if(i==0)
                 {
@@ -168,6 +197,35 @@ namespace ElBosque.EditorTools
             // El editor muestra el estado inicial. La reunión se restituye a partir de las marcas al cargar.
             root.Find("Mora del solar").gameObject.SetActive(false);
             silhouette.gameObject.SetActive(false); furniture.gameObject.SetActive(false);visitors.gameObject.SetActive(false);
+        }
+
+        // En la plaza la placa conserva las rutas y el tejado. La leyenda manuscrita no forma parte del grabado.
+        // Hornear en edición la segunda cara, tomando la franja de papel contigua. Así ambos estados comparten
+        // el mismo encuadre y no se necesita una textura legible ni un segundo material superpuesto en partida.
+        static void PrepareMoraMapLabel()
+        {
+            const string folder = Root + "/Art/Lectura/";
+            const string path = folder + "PlanoDeMoraSinNombres.png";
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(path)) return;
+            var sheet = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!sheet.LoadImage(System.IO.File.ReadAllBytes(folder + "PlanoTempranoDeMora.png"))
+                    || sheet.width != 1000 || sheet.height != 740)
+                    throw new InvalidOperationException("Revisar la posición de la leyenda de la casa en el plano de Mora.");
+                const int x = 754, y = 211, width = 125, height = 32;
+                sheet.SetPixels(x, y, width, height, sheet.GetPixels(x, y - height, width, height));
+                System.IO.File.WriteAllBytes(path, sheet.EncodeToPNG());
+            }
+            finally { Object.DestroyImmediate(sheet); }
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var src = (TextureImporter)AssetImporter.GetAtPath(folder + "PlanoTempranoDeMora.png");
+            var dst = (TextureImporter)AssetImporter.GetAtPath(path);
+            var settings = new TextureImporterSettings();
+            src.ReadTextureSettings(settings);
+            dst.SetTextureSettings(settings);
+            dst.textureCompression = src.textureCompression;
+            dst.SaveAndReimport();
         }
 
         static Material TestimonyPage(string asset)

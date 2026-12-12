@@ -18,6 +18,7 @@ namespace ElBosque.Core
 
         const string MasterVolumeKey = "opciones/volumen_general";
         const string FullscreenKey = "opciones/pantalla_completa";
+        const string ReducedMotionKey = "opciones/movimiento_reducido";
         const string CameraShakeKey = "opciones/sacudida_camara";
         const string GraphicsQualityKey = "opciones/calidad_grafica";
         const string FocusBlurKey = "opciones/desenfoque";
@@ -38,6 +39,16 @@ namespace ElBosque.Core
         {
             ShowObjective = visible;
             PlayerPrefs.SetInt(ShowObjectiveKey, visible ? 1 : 0);
+        }
+
+        public static bool ReducedMotion
+        {
+            get => ElBosque.Vfx.Vfx.ReducedMotion;
+            set
+            {
+                ElBosque.Vfx.Vfx.ReducedMotion = value;
+                PlayerPrefs.SetInt(ReducedMotionKey, value ? 1 : 0);
+            }
         }
 
         static float cameraShake = -1f;
@@ -131,6 +142,7 @@ namespace ElBosque.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void ApplySaved()
         {
+            ElBosque.Vfx.Vfx.ReducedMotion = PlayerPrefs.GetInt(ReducedMotionKey, 0) != 0;
             ToggleResonance = PlayerPrefs.GetInt(ToggleResonanceKey, 0) != 0;
             ShowObjective = PlayerPrefs.GetInt(ShowObjectiveKey, 1) != 0;
             cameraShake = -1f;

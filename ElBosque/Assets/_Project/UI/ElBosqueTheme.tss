@@ -1,1 +1,7 @@
 @import url("unity-theme://default");
+
+/* Fuente incluida en el build. Sin esto, los Label del tema caen en LegacyRuntime,
+   que no se empaqueta y deja los paneles vacíos en Windows. */
+:root {
+    -unity-font-definition: url("Fonts/Alegreya/Alegreya-Regular.ttf");
+}

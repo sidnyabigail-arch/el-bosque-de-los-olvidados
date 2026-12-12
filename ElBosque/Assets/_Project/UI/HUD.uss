@@ -231,6 +231,43 @@
     color: var(--color-text);
 }
 
+.sendero-coach {
+    position: absolute;
+    left: 30px;
+    top: 38px;
+    width: 37%;
+    max-width: 550px;
+    padding: 16px 22px 19px;
+    background-color: #f8efd9;
+    border-radius: 6px 11px 9px 6px;
+    border-left-width: 5px;
+    border-left-color: #a35a32;
+}
+
+.sendero-coach__title {
+    color: #263b31;
+    font-size: 34px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.sendero-coach__key {
+    align-self: flex-start;
+    color: #fff1d3;
+    background-color: #384f42;
+    border-radius: 5px;
+    font-size: 27px;
+    margin: 6px 0 4px;
+    padding: 1px 8px;
+    white-space: normal;
+}
+
+.sendero-coach__body {
+    color: #322b24;
+    font-size: 27px;
+    white-space: normal;
+}
+
 /* ---------- Inspección ---------- */
 
 .book-controls {
@@ -354,6 +391,9 @@
 .folio-title { color: #263b31; white-space: normal; font-size: 50px; margin: 0; }
 .folio-rule { width: 74px; height: 3px; background-color: #975b38; margin: 9px 0 17px; flex-shrink: 0; }
 .folio-art { height: 195px; flex-shrink: 0; background-color: #e7d9bb; border-width: 1px; border-color: #b8a27d; }
+.notebook--sketch .folio-index, .notebook--sketch .folio-binding { display: none; }
+.notebook--sketch .folio-art { height: 485px; }
+.notebook--sketch .folio-page { padding-top: 14px; }
 .folio-action, .folio-zoom-back {
     align-self: flex-start; font-size: 26px; color: #315140; border-bottom-width: 1px; border-color: #738675;
     padding: 2px 4px; margin: 4px 0;

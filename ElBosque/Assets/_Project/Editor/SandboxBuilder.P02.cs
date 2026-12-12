@@ -91,7 +91,11 @@ namespace ElBosque.EditorTools
             return mora;
         }
 
-        /// <summary>Líneas de C01.02 y la pregunta por Nara; la línea del puente es solo de prueba.</summary>
+        /// <summary>
+        /// Solo del Sandbox (Mora_Puente): líneas de C01.02 y la pregunta por Nara; la línea del puente es de prueba. La
+        /// campaña usa Mora_Entrada y Mora_Plaza (SandboxBuilder.Valdara.cs). Su nodo «explanada» lleva las líneas del
+        /// guion de C02.06, las mismas que Mora_Plaza.
+        /// </summary>
         static DialogueAsset MoraDialogue()
         {
             var nodes = new[]

@@ -16,11 +16,13 @@ MonoBehaviour:
   - id: confirmar
     lines:
     - speaker: Lira
-      text: "Tu hoja y tu huella est\xE1n listas. Si haces sonar la campanilla, el
-        archivo aprender\xE1 tu firma. \xBFQuieres enlazar tu cuaderno?"
+      text: "Tu hoja y tu huella est\xE1n listas. Si haces sonar la campanilla, la
+        caja aprender\xE1 tu firma. \xBFQuieres enlazar tu cuaderno?"
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices:
     - text: "Quiero pensarlo un poco m\xE1s."
       target: registro_aplazar
@@ -49,6 +51,8 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
@@ -62,29 +66,39 @@ MonoBehaviour:
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: "T\xFA"
       text: "Un momento\u2026 \xBFD\xF3nde dej\xE9 el l\xE1piz? Acabo de tenerlo
         entre las patas."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: Lira
       text: Mira el margen. Esa letra es tuya.
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: "T\xFA"
       text: "\xABDej\xE9 el l\xE1piz junto a la campanilla, en el atril\xBB. Aqu\xED
         est\xE1."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     - speaker: Brumo
       text: "Y la hoja sigue aqu\xED. Cuando quieras probar el v\xEDnculo, toca el
-        soporte de la caja. Escucha qu\xE9 le contesta."
+        soporte de cera de la caja. Escucha qu\xE9 le contesta."
       gesture: 
       aimGesture: 0
       gestureTarget: {x: 0, y: 0, z: 0}
+      detailCameraOffset: {x: 0, y: 0, z: 0}
+      hideDetailAfter: 
     choices: []
     focusFirstChoice: 0
     next: 
