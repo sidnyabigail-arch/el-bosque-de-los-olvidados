@@ -1,8 +1,0 @@
-La plaza y la decisión de Lira OK
-OK    Al empezar, el cobertizo y su colisión existen sin pista registrada
-OK    Al amanecer en la misma escena el bloqueo desaparece sin atribuir el testimonio
-OK    Guardar y cargar · C04 · plaza después de oír a Mora, sin testimonio del cobertizo
-OK    Al cargar C04 el apoyo del mapa está libre y el cuaderno conserva la ausencia de esa pista
-OK    Acción visible · Examinar mapa del encargo
-OK    El mando abre la inspección de Mora · Mapa del encargo
-OK    El paso del farol coteja el testimonio de Mora y conserva la historia del cobertizo

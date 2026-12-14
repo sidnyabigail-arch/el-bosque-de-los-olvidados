@@ -10,6 +10,8 @@
 /[Rr]ecordings/
 
 !/[Aa]ssets/**/*.meta
+/Assets/_Recovery/
+/Assets/_Recovery.meta
 /[Aa]ssets/Plugins/Editor/JetBrains*
 
 .vs/

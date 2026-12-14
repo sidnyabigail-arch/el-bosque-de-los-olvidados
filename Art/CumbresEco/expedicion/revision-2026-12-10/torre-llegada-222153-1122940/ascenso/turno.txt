@@ -1,6 +1,0 @@
-Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
-Prueba de ascenso de C08 desde /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/barquero-foco-221620-1105140/cumbres/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/CumbresEco/expedicion/revision-2026-12-10/torre-llegada-222153-1122940/ascenso
-FALLO al completar ascenso
-Partidas restauradas y verificadas por SHA-256.
-Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
-Resultado del turno: 1

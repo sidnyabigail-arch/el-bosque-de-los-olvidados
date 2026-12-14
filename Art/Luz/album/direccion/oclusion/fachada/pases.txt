@@ -1,3 +1,0 @@
-ScreenSpaceAmbientOcclusion | Bordes | Fantasmas | Luz volumétrica | Desenfoque
-mallas precalentadas 7
-grupo Muros traseros pos=(-6.00, 0.00, 2.00) posición solicitada del gato durante la toma=(-6.00, 0.00, 2.00) · gato al restaurar=(0.00, 0.02, -8.00)

@@ -1,9 +1,0 @@
-00:00.026  color_management | Using OCIO=/home/usuario/blender/5.2/datafiles/colormanagement/config.ocio
-00:00.363  blend            | Read blend: "/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-concepto-detallado-v1.blend"
-00:00.400  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
-00:06.747  render           | Saved: '/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/gato-completo-preview.png'
-00:13.609  render           | Saved: '/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/cara-y-campanita-preview.png'
-00:19.795  render           | Saved: '/home/usuario/Projects/Game/Art/Gato/modelo-concepto-v1/espalda-y-bolso-preview.png'
-Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:12:34)
-
-Blender quit

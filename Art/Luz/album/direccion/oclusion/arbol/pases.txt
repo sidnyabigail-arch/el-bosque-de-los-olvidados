@@ -1,3 +1,0 @@
-ScreenSpaceAmbientOcclusion | Bordes | Fantasmas | Luz volumétrica | Desenfoque
-mallas precalentadas 41
-grupo Árbol pos=(13.60, 0.00, 7.20) posición solicitada del gato durante la toma=(16.70, 0.03, 9.76) · gato al restaurar=(21.60, 0.02, -141.40)

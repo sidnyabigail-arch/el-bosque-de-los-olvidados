@@ -1,8 +1,0 @@
-OK · Key 0 Ready 
-OK · Socket 0 Ready 
-OK · Socket 1 Ready 
-OK · Socket 2 Ready 
-OK · Bell 0 Ready 
-OK · Campanilla en galería · pulso 0→1 · pacto=True · modo=Ter
-OK · Carga de galería · gato=(8.75, 0.01, 0.00) frenteCam=(-0.99, -0.14, 0.00) zona=cumbres.Galería modo=Ter pacto=True
-FIN · despues · defectos=0 · consultar muestras.tsv

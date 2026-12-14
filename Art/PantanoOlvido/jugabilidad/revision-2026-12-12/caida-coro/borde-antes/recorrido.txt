@@ -1,9 +1,0 @@
-Inicio (-2.950, 0.908, 20.400) rumbo a (-2.520, 0.910, 19.860) y (-2.070, 0.910, 19.220) lado firmado=-0.687
-pos=(-2.939, 0.908, 20.386) lado=-0.669 piso=Terrasse-coro barrera=ninguna distancia=0.000 contacto=0.00
-pos=(-2.805, 0.908, 20.218) lado=-0.455 piso=Terrasse-coro barrera=ninguna distancia=0.000 contacto=0.00
-pos=(-2.640, 0.908, 20.001) lado=-0.185 piso=Terrasse-coro barrera=ninguna distancia=0.000 contacto=0.00
-pos=(-2.480, 0.908, 19.794) lado=0.076 piso=Terrasse-coro barrera=ninguna distancia=0.000 contacto=0.00
-Final (-2.480, 0.908, 19.794) extremo alcanzado=0.076 barrera= distancia mínima=999.000
-FALLO · System.Exception: El gato cruzó la línea, cayó, perdió el control o fue recolocado.
-  at Script+<Test>d__16.MoveNext () [0x00c6e] in eval.cs:118 
-  at Script+<Guard>d__17.MoveNext () [0x00038] in eval.cs:125 

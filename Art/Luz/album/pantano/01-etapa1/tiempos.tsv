@@ -1,7 +1,0 @@
-archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
-entrada_unica	entrada	unica	iso	6.78	7.21	8.01	150	0	3010	1285413	148	1920x1080	-6.07,0.02,-16.08	4.3	
-caseta_te_unica	caseta_te	unica	iso	7.40	9.44	13.90	150	2	3670	1503952	158	1920x1080	-5.94,0.02,-2.64	8.7	
-taller_unica	taller	unica	iso	7.51	9.29	25.39	150	2	4121	1477761	147	1920x1080	3.05,0.02,-8.80	13.1	
-pasarela_unica	pasarela	unica	iso	7.35	7.77	8.40	150	2	3962	1582123	153	1920x1080	2.27,0.02,2.37	17.5	
-laboratorio_unica	laboratorio	unica	iso	6.85	7.71	8.30	150	2	2763	1493794	154	1920x1080	7.10,0.81,10.62	21.8	
-coro_unica	coro	unica	iso	6.03	7.98	9.69	150	0	1918	1260812	129	1920x1080	-4.55,0.91,23.55	25.9	

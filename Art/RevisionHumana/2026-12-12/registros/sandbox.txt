@@ -1,4 +1,0 @@
-Sandbox · fotogramas 50 a 76 · (7.13, 0.02, 0.00)
-sandbox-cabana · (-4.350, 1.320, 3.550) hacia (-6.910, 0.650, 1.300) · 69°
-sandbox-casa · (-4.230, 1.340, 0.550) hacia (-6.380, 0.730, 2.420) · 67°
-FIN · Sandbox

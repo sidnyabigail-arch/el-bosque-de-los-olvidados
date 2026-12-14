@@ -1,8 +1,0 @@
-variante	tronco_luminancia_mediana_sRGB_0_255	tronco_pct_caliente(R>=238,G>=195,B<220,R-B>32)	tronco_RGB_MAE_frente_a_base	raices_pct_madera_oscura_Y<=145	copa_Y_mediana	portico_izq_Y_mediana	farol_del_pretil_Y_p90
-Luz completa	231.80	55.22	0.00	19.02	174.40	171.96	197.59
-Acentos de autor	232.16	55.30	0.24	19.73	174.42	162.34	197.38
-Sin desenfoque D	229.77	34.06	10.34	32.20	173.29	172.37	197.59
-Sin volumetría V	161.58	9.14	64.93	70.23	165.00	148.68	195.38
-Cruz al 50 %	230.13	55.40	0.98	19.79	172.65	171.96	197.59
-Cruz apagada	228.36	55.84	2.02	20.49	170.67	175.35	197.59
-Sin malla de resplandor	231.80	55.22	0.00	19.02	174.38	171.96	197.59

@@ -1,6 +1,0 @@
-08:56:59   panel: Juego en la vista existente
-Resolución de Play: 1920x1080
-08:57:29   panel: Panel original restituido
-08:57:31   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
-08:57:32   escenas: devueltas
-Estado final: LIBRE|Assets/_Project/Scenes/PantanoOlvido.unity|limpia

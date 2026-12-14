@@ -1,8 +1,0 @@
-Ensayo técnico situado en Sandbox.
-OK Nara activa con controlador
-OK Atlas importado y conectado a Nara
-OK Bastón bajo RightHand
-OK Estado Reposo
-OK Estado Senalar
-OK Estado Caminar
-OK Estado Hablar

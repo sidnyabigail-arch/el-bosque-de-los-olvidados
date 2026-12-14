@@ -1,5 +1,0 @@
-vista	modo	camara_xyz	camara_euler	ortho	fov	tamano_ortho	gato_xyz	corteza_xyz	corteza_pixel_inf_izq	grupos_atenuados	calidad_follaje	encuentro
-contacto	A-solo-gato	(-38.329, 23.413, 28.031)	(35.000, 45.000, 0.000)	True	14.000	4.750	(-15.160, 0.020, 51.200)	(-18.700, 0.020, 49.100)	(703.536, 233.292, 36.733)	0	High	Active
-contacto	B-gato-y-corteza	(-38.329, 23.413, 28.031)	(35.000, 45.000, 0.000)	True	14.000	4.750	(-15.160, 0.020, 51.200)	(-18.700, 0.020, 49.100)	(703.536, 233.292, 36.733)	1	High	Active
-entrada-este	A-solo-gato	(-35.889, 23.413, 29.641)	(35.000, 45.000, 0.000)	True	14.000	4.750	(-12.720, 0.020, 52.810)	(-18.700, 0.020, 49.100)	(647.935, 77.678, 34.387)	0	High	Active
-entrada-este	B-gato-y-corteza	(-35.889, 23.413, 29.641)	(35.000, 45.000, 0.000)	True	14.000	4.750	(-12.720, 0.020, 52.810)	(-18.700, 0.020, 49.100)	(647.935, 77.678, 34.387)	1	High	Active

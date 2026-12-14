@@ -1,6 +1,0 @@
-1.8 s · 0.0 m · (108.12, 4.00, 27.84) · taller · apoyo Apoyo de las losas · desplazamiento 0.84 m · velocidad 2.20 m/s · brazo 0.47 m · cámara (108.31, 4.69, 27.38) · zona cumbres.Vestíbulo
-1.8 s · 0.0 m · (108.12, 4.00, 27.84) · OK · taller · andando en TER sobre suelo alcanzable
-2.6 s · 0.0 m · (13.80, 0.06, -132.20) · Camino a la roca · Roca_Media_B centro (15.41, 0.24, -124.58) extensión (0.70, 0.29, 0.68) · rumbo hacia (14.29, 0.00, -124.98)
-5.2 s · 6.9 m · (14.27, 0.02, -124.45) · roca · apoyo Suelo · desplazamiento 0.76 m · velocidad 2.20 m/s · brazo 3.80 m · cámara (15.52, 2.07, -127.96) · zona valdara.sendero.bosque · distancia a la cara de la roca 0.51 m
-5.2 s · 6.9 m · (14.27, 0.02, -124.45) · OK · roca · andando en TER sobre suelo alcanzable
-En este fotograma del taller, Nara queda alineada tras la cabeza del gato. Se distinguen el perfil completo, la chalina, la mesa y el banco.

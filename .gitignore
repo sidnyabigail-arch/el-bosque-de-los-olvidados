@@ -13,6 +13,35 @@
 
 # Python
 __pycache__/
+.ruff_cache/
+
+# Copias de trabajo y comunicaciones locales
+/Backups/
+/.coord-visual/
+
+# Resultados generados por las pruebas de luz, efectos y campaña
+/Art/Luz/album/**/*
+!/Art/Luz/album/**/
+!/Art/Luz/album/**/*.wav
+/Art/Luz/volumetrica/
+/Art/Vfx/galeria/
+/Art/**/render-*.log
+/Art/Valdara/jugabilidad/revision-intuitiva/
+/Art/Valdara/jugabilidad/ritmo/**/fotos/
+/Art/Valdara/jugabilidad/pruebas/recorrido-*/
+/Art/Valdara/jugabilidad/pruebas/primera-noche-*/**/capturas/*.png
+/Art/Valdara/jugabilidad/partida-de-sol/*.mp4
+/tools/pendiente/*/prueba/capturas/
+/tools/pendiente/*/prueba/*.log
+
+# Salidas de revisión. Conservar los originales de arte y los guardados de prueba.
+/Art/**/revision-20??-??-??/**/capturas/*.png
+/Art/**/revision-20??-??-??/**/capturas/*.jpg
+/Art/**/revision-20??-??-??/**/errores.txt
+/Art/RevisionHumana/*/registros/
+/Art/RevisionHumana/*/tomas/
+/Art/RevisionHumana/*/interiores*.html
+/Art/RevisionHumana/*/interiores.pdf
 
 # Copias locales e informes de sesión
 /docs/

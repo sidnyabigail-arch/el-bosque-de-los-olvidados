@@ -1,9 +1,0 @@
-Entrada natural · gato=(28.50, 0.02, 1.30) · encuentro=Active
-Combate activo · gato=(28.50, 0.02, 1.30)
-Defensa 1 · Windup · muescas 5 · gato=(27.80, 0.02, 0.34)
-Defensa 2 · Windup · muescas 5 · gato=(29.08, 0.02, -0.60)
-Defensa 1 · Windup · muescas 3 · gato=(28.08, 0.02, -1.00)
-Defensa 2 · Windup · muescas 1 · gato=(29.13, 0.02, -1.16)
-FALLO · System.InvalidOperationException: Se interrumpió el intento continuo · estado=Retrying · recolocaciones=0
-  at Script+<Sequence>d__15.MoveNext () [0x005da] in eval.cs:103 
-  at Script+<Guard>d__16.MoveNext () [0x00055] in eval.cs:149 

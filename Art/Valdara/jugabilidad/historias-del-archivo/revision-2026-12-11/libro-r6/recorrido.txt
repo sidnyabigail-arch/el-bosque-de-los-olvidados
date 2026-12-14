@@ -1,9 +1,0 @@
-3.7 s · 0.0 m · (2.70, 0.02, -4.90) · Partida auténtica tras el rescate. Aproximación situada, foco y acciones por mando; transferencia de escena conservando estado.
-4.1 s · 0.0 m · (-37.35, -23.99, 39.05) · OK · Las dos mesas y sus estaciones dejan libres las interacciones de la biblioteca antes del rescate
-4.5 s · 0.0 m · (-10.21, 0.02, -18.83) · OK · El objeto del archivo usa la encuadernación y el pergamino impreso en el material expuesto
-4.9 s · 0.0 m · (4.68, 2.42, -9.16) · OK · Foco real · Leer el nuevo final en los márgenes
-5.8 s · 0.0 m · (4.68, 2.42, -9.16) · Los dos finales · En el texto antiguo: «Cerré la puerta. Guardé la llave. Aquí acaba mi historia.» En el margen: «Hoy abrí la puerta. He oído pasos al otro lado. Quiero saber quién viene.» ¿Guardarías ambos antes de volver la hoja?
-7.4 s · 0.0 m · (4.68, 2.42, -9.16) · Elección · Te ayudo
-8.6 s · 0.0 m · (4.68, 2.42, -9.16) · Tú · Sí. Vamos a hacerlo.
-17.2 s · 0.0 m · (4.40, 2.08, -9.90) · OK · Foco real · Prensar ambos finales con la huella de tu pata
-20.4 s · 0.0 m · (4.40, 2.08, -9.90) · OK · La prensa conserva en el cuaderno el texto de ambos finales

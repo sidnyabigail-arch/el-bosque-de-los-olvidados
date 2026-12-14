@@ -1,3 +1,0 @@
-ScreenSpaceAmbientOcclusion | Bordes | Fantasmas | Luz volumétrica | Desenfoque
-mallas precalentadas 41
-grupo Árbol pos=(13.60, 0.00, 7.20) gato=(16.70, 0.02, 9.76)

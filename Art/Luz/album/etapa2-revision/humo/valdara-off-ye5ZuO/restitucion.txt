@@ -1,9 +1,0 @@
-04:06:13   turno tomado; escena abierta: Assets/_Project/Scenes/Valdara.unity (limpia)
-04:06:17 Juego en el panel de SceneView
-04:06:18   ventana Game: ok|0|False|1920x1080
-04:06:24   efectos R|A|C para esta toma: Off|False|False. Antes de Play: High|True|True
-04:06:36 Panel original restituido
-04:06:37   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
-04:06:38   escenas: igual
-04:06:40   Editor al soltar: Assets/_Project/Scenes/Valdara.unity · Play False (antes: Assets/_Project/Scenes/Valdara.unity)
-04:06:40   toma de 28 s

@@ -1,9 +1,0 @@
-00:01:53 Respaldo privado en /tmp/elbosque/jardin-invernadero-8Xtheh
-00:02:10   panel: Juego en la vista existente
-00:02:22 GardenGreenhouseTest · false · límite de prueba 420 s
-El invernadero OK
-00:03:18   panel: Panel original restituido
-00:03:19   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
-00:03:19 Partidas y preferencias del juego restauradas y verificadas por SHA-256.
-00:03:22   escenas: devueltas
-00:03:25 Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia

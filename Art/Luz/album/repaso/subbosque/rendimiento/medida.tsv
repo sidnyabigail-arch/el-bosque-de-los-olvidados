@@ -1,7 +1,0 @@
-vista	fase	replica	modo	N	mediana_ms	p95_ms	juego	escena	espejo
-mercado	unica	1	ISO	240	6.806	11.134	240	0	41
-mercado	unica	2	ISO	240	7.071	11.321	240	0	42
-mosaico	unica	1	ISO	240	7.876	11.590	240	0	48
-mosaico	unica	2	ISO	240	8.041	11.953	240	0	48
-refugio	unica	1	ISO	240	8.326	10.407	240	0	47
-refugio	unica	2	ISO	240	8.189	9.824	240	0	45

@@ -1,7 +1,0 @@
-bloque	fantasmas	fotogramas	mediana_ms	p95_ms	drawcalls	CPU_detector_ms	GC_detector_B	GPU_pases_ms	muestras_GPU
-0	True	120	10.148	12.452	348	0.08545	0	NaN	0
-1	False	120	9.385	10.462	344	0.08480	0	NaN	0
-2	False	120	9.548	10.742	344	0.08543	0	NaN	0
-3	True	120	9.514	10.991	348	0.08490	0	NaN	0
-4	True	120	9.682	11.681	348	0.08553	0	NaN	0
-5	False	120	9.997	18.145	344	0.08550	0	NaN	0

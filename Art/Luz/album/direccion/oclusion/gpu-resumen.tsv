@@ -1,4 +1,0 @@
-intervalo	muestras	mediana_ms	p95_ms
-Intervalo con fantasmas	324	0.234496	0.240640
-Mismo intervalo sin fantasmas	324	0.150528	0.155648
-Diferencia de medianas	648	0.083968	

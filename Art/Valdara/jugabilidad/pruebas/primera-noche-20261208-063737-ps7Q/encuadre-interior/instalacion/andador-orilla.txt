@@ -1,1 +1,0 @@
-Vista 1era boya: Tablero (colisión)

@@ -1,3 +1,0 @@
-Follaje del emisor Pétalos que caen 2; semilla 3368497868; posición (3.158, 1.657, 1.590)
-Fin del seguimiento del follaje: (4.555, -0.927, 2.819)
-fin 1

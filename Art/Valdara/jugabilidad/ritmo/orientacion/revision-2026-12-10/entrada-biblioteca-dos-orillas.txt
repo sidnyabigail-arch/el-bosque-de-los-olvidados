@@ -1,4 +1,0 @@
-Orientación en Valdara · entrada a la biblioteca OK
-OK    orilla de la plaza (este): en (-41.8, 0.97, 38.2), rumbo 44°, foco «Entrar en la biblioteca», cámara Ter, segura True, vista a la puerta: libre
-OK    orilla del árbol (oeste), boca del puente: en (-41.8, 0.98, 38.2), rumbo 44°, foco «Entrar en la biblioteca», cámara Ter, segura True, vista a la puerta: libre
-OK    orilla del árbol (oeste), corro de losas: en (-41.8, 0.98, 38.2), rumbo 44°, foco «Entrar en la biblioteca», cámara Ter, segura True, vista a la puerta: libre

@@ -1,6 +1,0 @@
-estado	fase	sector_afectado	noche_shader	farol_shader	casa_shader	densidad_shader	alas_shader	velocidad_reloj	mariposas_habilitadas	luciernagas_habilitadas	polillas_pip_habilitadas	humo_pip_habilitado	hojas_previas_ocultas	luciernagas_previas_ocultas	error_posicion_gato_m
-tarde	Evening	False	0.0000	0.0000	1.0000	1.0000	1.0000	1.0000	48	0	0	8	0	10	0.0000
-noche	Night	False	1.0000	1.0000	1.0000	1.0000	1.0000	0.9999	0	196	5	8	0	0	0.0000
-reducida	Night	False	1.0000	1.0000	1.0000	0.4500	0.3300	0.2601	0	84	2	4	137	10	0.0000
-perdida	Night	True	1.0000	0.0000	0.0000	1.0000	1.0000	0.9999	0	196	0	0	0	0	0.0000
-recuperada	Night	False	1.0000	1.0000	1.0000	1.0000	1.0000	1.0001	0	196	5	8	0	0	0.0000

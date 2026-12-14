@@ -1,7 +1,0 @@
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (5.35, 0.00, 9.72) apoyo=Terrasse-laboratorio y=0.78 oculto=Baranda
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (5.35, 0.00, 10.00) apoyo=Cinta-rellano-oeste-laboratorio y=0.78 oculto=Baranda
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (5.35, 0.00, 10.30) apoyo=Cinta-rellano-oeste-laboratorio y=0.78 oculto=Baranda
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (4.90, 0.00, 9.65) apoyo=sin suelo y=0.00 oculto=Baranda
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (4.40, 0.00, 10.00) apoyo=sin suelo y=0.00 oculto=Baranda
-2.9 s · 3.0 m · (6.23, 0.89, 9.98) · Sonda 1 · (4.90, 0.00, 10.80) apoyo=sin suelo y=0.00 oculto=Baranda
-19.9 s · 30.5 m · (5.20, 0.80, 10.42) · FALLO · No pude enfocar Contacto 1 ((4.87, 1.17, 10.24)), se ofrece «Alinear el contacto 2». 

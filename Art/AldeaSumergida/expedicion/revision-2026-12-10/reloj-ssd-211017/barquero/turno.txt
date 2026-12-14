@@ -1,7 +1,0 @@
-Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
-Prueba de barquero de C07 desde /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/reloj-ssd-211017/reloj/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/reloj-ssd-211017/barquero
-FALLO al completar barquero
-Partidas restauradas y verificadas por SHA-256.
-Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
-FALLO de continuidad barquero → cumbres. /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/reloj-ssd-211017/barquero/ultima-partida.json · Faltan hitos del recorrido: sumergida.carta_de_nara, sumergida.placa_de_ruta, sumergida_ascenso_felino, sumergida_barquero_libre, sumergida_llave_del_camino, sumergida_orden_cortada_0, sumergida_orden_cortada_1, sumergida_orden_cortada_2, sumergida_ruta_cotejada
-Resultado del turno: 1

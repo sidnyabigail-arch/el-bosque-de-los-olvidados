@@ -1,2 +1,0 @@
-ScreenSpaceAmbientOcclusion | Bordes | Fantasmas | Luz volumétrica | Desenfoque
-mallas precalentadas 7

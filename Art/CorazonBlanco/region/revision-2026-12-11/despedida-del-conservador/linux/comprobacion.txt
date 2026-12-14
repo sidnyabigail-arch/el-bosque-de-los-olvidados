@@ -1,8 +1,0 @@
-Continuar desde Guardado manual; tres permisos presentes, pacto todavía pendiente.
-2.2 s tras pulsar R: Guardado manual · pacto en archivo: False
-5.2 s tras pulsar R: Guardado manual · pacto en archivo: False
-6.9 s tras pulsar R: Guardado manual · pacto en archivo: False
-8.3 s tras pulsar R: Guardado manual · pacto en archivo: False
-10.9 s tras pulsar R: El pacto restaurado · pacto en archivo: True
-El autoguardado conserva pacto_restaurado, el corto visto y el objetivo de volver por el sur.
-Tras recuperar el control, S desplazó al gato 1.12 m y Pausa → Guardar funcionó.

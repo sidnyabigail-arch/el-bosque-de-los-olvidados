@@ -1,5 +1,0 @@
-Foco · Volver al pórtico · gato=(0.000, 0.015, -2.576)
-Contraplano dirigido · cámara local=(0.30, 1.53, 0.99) · orientación=(-0.07, -0.01, -1.00)
-OK · Carpintería z≈−3 · 9600/9600 muestras cubiertas (paso 5 cm)
-Salida · mundo=(23.091, 4.000, 29.676) destino=(23.091, 4.035, 29.676) modo=Iso
-FIN · foco, carpintería y salida · defectos=0

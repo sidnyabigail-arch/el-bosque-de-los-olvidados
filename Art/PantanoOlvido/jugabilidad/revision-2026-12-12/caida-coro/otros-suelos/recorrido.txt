@@ -1,8 +1,0 @@
-OK · entrada inicial (-6.072, 0.020, -16.083) sobre suelo; voces=False grabación=False corazones=2
-OK · entrada guardado en (-6.072, 0.020, -16.083); muelle inicial
-OK · entrada recargado (-6.072, 0.020, -16.083) sobre suelo; voces=False grabación=False corazones=2
-OK · lector inicial (6.394, 0.797, 10.658) sobre suelo; voces=True grabación=True corazones=2
-OK · lector guardado en (-2.053, 0.020, 17.140); Tablas secas del refugio
-OK · lector recargado (-2.053, 0.020, 17.140) sobre suelo; voces=True grabación=True corazones=2
-OK · interior cargado en (79.635, 8.020, 1.083) con suelo, control, tres tubos descargados y bobina maestra.
-FIN · Muelle inicial, tablas tras las voces e interior del laboratorio comprobados

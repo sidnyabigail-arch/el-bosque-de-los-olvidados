@@ -1,6 +1,0 @@
-archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
-molino_palanca_tarde	molino_palanca	tarde	ter	9.96	12.44	17.04	150	2	5027	2497474	103	1920x1080	-7.10,0.06,46.00	4.9	
-molino_vestibulo_tarde	molino_vestibulo	tarde	ter	10.65	13.09	17.65	150	0	5149	2863942	172	1920x1080	-10.50,0.06,47.00	9.7	
-molino_umbral_dentro_tarde	molino_umbral_dentro	tarde	ter	17.54	36.39	64.08	150	0	5052	2854950	173	1920x1080	-11.10,0.06,47.00	16.0	
-molino_umbral_fuera_tarde	molino_umbral_fuera	tarde	iso	12.22	21.84	34.62	150	2	1447	813666	69	1920x1080	-14.00,0.02,47.00	21.4	
-molino_cuarto_tarde	molino_cuarto	tarde	ter	7.99	9.47	12.36	150	2	2526	1126768	99	1920x1080	-3.90,0.06,47.50	26.0	

@@ -1,5 +1,0 @@
-OK · ForkFoot
-OK · ReturnFoot
-OK · GlassFoot
-Subtítulos leídos · vidrio=1.79 s, Timo=2.65 s
-FIN · Vidrio y Timo con subtítulos separados; voz presencial disponible después.

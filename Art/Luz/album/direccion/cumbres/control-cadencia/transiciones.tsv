@@ -1,8 +1,0 @@
-acción	fotograma	periferia_capturada	x_ultima_captura	x_camara	delta_angulo_grados	edad_juego_s	cota
-prepara	1221	True	0.3000	0.3000	0.000	0.231	-8.032
-fuerza	1619	True	0.3000	0.3000	0.000	0.000	-8.032
-despacio	2025	True	0.3000	0.3230	0.000	0.000	-8.032
-marcha24	2279	True	0.3230	0.3230	0.000	0.000	-8.032
-amplia	2538	False	0.7030	0.7030	0.000	0.000	-8.032
-centro	2808	False	4.7030	4.7030	0.000	0.000	-8.032
-giro	3182	False	4.7030	4.7030	0.000	0.000	-8.032

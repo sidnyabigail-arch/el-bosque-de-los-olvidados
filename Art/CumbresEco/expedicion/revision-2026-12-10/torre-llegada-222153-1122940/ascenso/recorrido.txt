@@ -1,2 +1,0 @@
-6.7 s · 0.0 m · (1.22, 0.02, -11.79) · OK · Campaña de la Aldea con la llave y una sola prueba cotejada
-6.7 s · 0.0 m · (1.22, 0.02, -11.79) · FALLO · Llegada al pie de la escalera con regreso disponible

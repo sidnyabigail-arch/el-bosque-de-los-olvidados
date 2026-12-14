@@ -1,7 +1,0 @@
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Posición de lectura: (24.75, 0.00, -0.34), punto de interacción: (24.75, 0.50, 0.28)
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Apoyo (24.75, 0.00, -0.34) · Cobertizo (bloqueo)
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Apoyo (24.55, 0.00, -0.34) · Cobertizo (bloqueo)
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Apoyo (24.95, 0.00, -0.34) · Cobertizo (bloqueo)
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Apoyo (24.75, 0.00, -0.59) · Cobertizo (bloqueo)
-1.0 s · 0.0 m · (24.33, 0.02, 0.10) · Apoyo (24.75, 0.00, -0.84) · Cobertizo (bloqueo)
-1.5 s · 0.0 m · (24.33, 0.02, 0.10) · FALLO · No pude enfocar Mapa del encargo ((24.75, 0.50, 0.28)), se ofrece «Hablar con Mora». 

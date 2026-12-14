@@ -1,9 +1,0 @@
-tramo	familia	voces_observadas	identificadas_en_la_salida_de_Unity_r_superior_0.23	correlacion_mediana	desfase_mediano_ms
-inicio	paso_madera	21	21	0.999	62.2
-pasarela	paso_madera	30	0	0.045	
-pasarela	paso_mojado	30	30	0.692	60.1
-charco-laboratorio	paso_mojado	14	14	0.761	54.0
-charco-refugio	paso_mojado	18	18	0.815	59.8
-charco-refugio	paso_madera	4	0	0.058	
-charco-meandro-oeste	paso_mojado	18	18	0.793	62.5
-charco-meandro-oeste	paso_madera	4	0	0.041	

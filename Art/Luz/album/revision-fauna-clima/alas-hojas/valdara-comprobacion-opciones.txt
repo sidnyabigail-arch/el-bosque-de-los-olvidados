@@ -1,4 +1,0 @@
-Valdara | 64500 vértices | 96696 triángulos | 141 individuos
-Farol de Pip (29.900, 1.050, 1.750); centro en el porche (29.900, 1.050, 1.350); dos especies 8 y 9.
-Vuelo de la polilla luna durante 2,33 s: 0.893 m desde el inicio
-fin con 0 discrepancias

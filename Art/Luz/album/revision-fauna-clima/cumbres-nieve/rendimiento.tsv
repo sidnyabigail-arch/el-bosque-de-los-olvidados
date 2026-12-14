@@ -1,7 +1,0 @@
-fin 576
-NVIDIA GeForce GTX 1080 Ti/PCIe/SSE2 / OpenGLCore, 1920x1080
-(0.44, 23.41, -47.02), malla 289520 triángulos, R8G8_UNorm 1536x1536; copos True
-
-estado	n	frame_mediana_ms	frame_p95_ms	gpu_mediana_ms	draw_calls	setpass	triangulos
-sin manto	216	35.816	40.153	no disponible	8127.0	142.0	1854795.0
-con manto	223	36.183	39.51	no disponible	8129.0	144.0	2433835.0

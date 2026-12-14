@@ -1,6 +1,0 @@
-Estado inicial: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia
-Prueba de cumbres de C07 desde /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/barquero-foco-221620-1105140/barquero/ultima-partida.json → /home/usuario/Projects-SSD/Game/Art/AldeaSumergida/expedicion/revision-2026-12-10/barquero-foco-221620-1105140/cumbres
-Resultado de cumbres: 0. cumbres salida · Primera llegada a las Cumbres del Eco · CumbresEco · (0.30, 0.02, -14.41)
-Partidas restauradas y verificadas por SHA-256.
-Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia (antes LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia)
-Resultado del turno: 0

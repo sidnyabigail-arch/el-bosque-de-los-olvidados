@@ -1,6 +1,0 @@
-Valdara · fotogramas 53 a 75 · (-32.45, 0.62, 15.38)
-valdara-refugio · (-30.830, 1.140, 14.400) hacia (-30.550, 0.780, 16.240) · 76°
-valdara-refugio-exterior · (-28.760, 1.580, 11.110) hacia (-30.980, 0.890, 15.320) · 43°
-valdara-refugio-exterior-izq · (-33.550, 1.670, 11.840) hacia (-30.960, 0.830, 15.480) · 47°
-valdara-refugio-exterior-frente · (-30.480, 1.610, 11.220) hacia (-30.800, 0.880, 15.430) · 44°
-FIN · Valdara

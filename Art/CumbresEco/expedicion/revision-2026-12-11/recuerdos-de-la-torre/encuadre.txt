@@ -1,7 +1,0 @@
-TER real cumbres.Vestíbulo; cámara (108.66, 4.68, 27.78); gato (106.95, 3.99, 28.77); FOV 55; yaw -59.9999; pitch -8.999974; acción Comparar las dos fotografías de Alma
-La torre de la carta → ElBosque/DibujoPersonaje / p3_6 UV (0.30, 0.34),(0.84, 0.41),(0.25, 0.74),(0.79, 0.81); normal a cámara 0.910356; píxel (550.18, 371.15, 2.60)
-Alma ante la jamba → ElBosque/DibujoPersonaje / AlmaEnLaJamba UV (0.00, 0.00),(1.00, 0.00),(0.00, 1.00),(1.00, 1.00); normal a cámara 0.7803215; píxel (730.96, 372.42, 3.03)
-Mesa y pared comparten ilustración; la mesa conserva la UV completa: True
-
-TER real cumbres.Vestíbulo; cámara (111.23, 5.03, 28.95); gato (111.23, 3.99, 30.95); FOV 55; yaw -4.148458E-11; pitch 0.999997; acción Leer el plano de los apoyos de Valdara
-Lectura del plano registrada en el cuaderno: True

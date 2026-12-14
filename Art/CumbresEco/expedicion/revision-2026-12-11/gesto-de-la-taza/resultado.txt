@@ -1,8 +1,0 @@
-Cumbres del Eco · La mesa de Nara · Unity Play, 11 de diciembre de 2026
-
-Se cargó la copia de la partida de la mesa, después del saludo y antes de presentar las pruebas. Con la acción «Poner la campanilla y la foto en la mesa», Nara reconoce la letra de Alma. Al terminar el diálogo, acerca una taza a la otra con la mano izquierda.
-
-agarre.png — 0,860 s del gesto. La mano coincide con el asa y la base de la taza está 3,8 cm por encima del tablero.
-apoyo.png — 1,194 s. La base de la taza está sobre el tablero (y = 4,792 m). La mano se retira 5,3 mm del asa.
-El marco a la izquierda y la campanilla a la derecha se distinguen durante la acción. Ambas imágenes salen de la cámara de juego. gesto.txt conserva las medidas.
-El recorrido posterior pasó 51 comprobaciones, avanzó 44,4 m y terminó al volver a cargar junto al umbral con Despedida. Detalle en recorrido.txt e informe.txt.

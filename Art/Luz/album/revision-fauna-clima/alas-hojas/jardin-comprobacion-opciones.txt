@@ -1,2 +1,0 @@
-JardinUltimo | 42152 vértices | 65516 triángulos | 88 individuos
-fin con 0 discrepancias

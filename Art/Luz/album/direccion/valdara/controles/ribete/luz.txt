@@ -1,2 +1,0 @@
-camara=(4.76, 2.07, -50.06) cabeza=(3.60, 0.57, -46.60) centro_px=(960.00, 425.65, 3.92) resolucion=1920x1080
-vista=(0.29, 0.38, -0.88) haciaLuna=(0.60, 0.62, -0.51) producto=0.85549 haciaLuna_en_camara=(0.41, 0.41, -0.82) luna=RGBA(0.570, 0.720, 0.750, 1.000) intensidad=0.38

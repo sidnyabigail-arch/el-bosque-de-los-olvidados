@@ -1,9 +1,0 @@
-version	salida	encuadre	distancia_capa_m_0_sin_limite_propio	piezas_en_encuadre	piezas_visibles
-anterior	antes de hablar	parterre	0	80	80
-anterior	despedida	junto a Mora	0	78	78
-anterior	despedida, con límite previo de 20.8 m	junto a Mora	20.8	78	0
-anterior	despedida, con límite previo de 20.8 m	parterre	20.8	80	0
-actual	antes de hablar	parterre	0	80	80
-actual	Esc	junto a Mora	0	78	78
-actual	despedida, con límite previo de 20.8 m	junto a Mora	0	78	78
-actual	despedida, con límite previo de 20.8 m	parterre	0	80	80

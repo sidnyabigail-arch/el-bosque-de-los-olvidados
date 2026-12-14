@@ -1,8 +1,0 @@
-00-desde-la-entrada · cámara local=(0.261, 0.934, -2.864) · frente local=(0.000, -0.276, 0.961) · giro mundo=(16.00, 0.00, 0.00) · cabeza=Head local=(0.003, 0.519, -2.388) · cabeza viewport=(0.308, 0.147, 0.572) · distancia=0.682
-Foco · Volver al pórtico · gato=(0.000, 0.015, -2.598)
-01-foco-juego · cámara local=(0.271, 0.889, -2.937) · frente local=(0.000, -0.276, 0.961) · giro mundo=(16.00, 0.00, 0.00) · cabeza=Head local=(0.016, 0.479, -2.633) · cabeza viewport=(0.232, -0.079, 0.405) · distancia=0.571
-01-foco-estable · cámara local=(0.280, 0.873, -2.904) · frente local=(0.000, -0.276, 0.961) · giro mundo=(16.00, 0.00, 0.00) · cabeza=Head local=(0.004, 0.525, -2.601) · cabeza viewport=(0.197, 0.011, 0.387) · distancia=0.537
-Contraplano dirigido · cámara local=(0.30, 1.53, 0.99) · orientación=(-0.07, -0.01, -1.00)
-OK · Carpintería z≈−3 · 9600/9600 muestras cubiertas (paso 5 cm)
-Salida · mundo=(23.091, 4.000, 29.676) destino=(23.091, 4.035, 29.676) modo=Iso
-FIN · foco, carpintería y salida · defectos=0

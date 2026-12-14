@@ -1,6 +1,0 @@
-Encuentro real del canal en el patio. La prueba coloca al gato junto al sello.
-OK Durante el combate se oculta la ayuda sobre la puerta.
-OK Cuando empieza el ataque aparece la instrucción de interrumpir el sello · Interrumpe el sello
-OK El pulso del mando abre el sello de la defensa · Golpea el sello expuesto
-OK Al vencer sin haber revelado la raíz se enciende la pista del umbral.
-OK La pista se retira tras descubrir la conexión aunque la puerta siga cerrada.

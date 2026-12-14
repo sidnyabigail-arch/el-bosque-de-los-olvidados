@@ -1,7 +1,0 @@
-Unity no está disponible: Error:    Failed to execute command 'script': the Editor closed the connection before the command finished; it may not have run (/mnt/omarchy-hdd-home/usuario/Projects/Game/ElBosque).
-10:29:59   panel: Juego en la vista existente
-Resolución de Play: 1920x1080
-10:32:54   panel: Panel original restituido
-10:32:56   partidas restauradas (2 json); nuevas fuera: opciones/mostrar_objetivo; claves devueltas: ninguna
-10:32:57   escenas: igual
-Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

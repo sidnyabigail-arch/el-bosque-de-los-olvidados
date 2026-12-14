@@ -1,9 +1,0 @@
-prueba	alcance	recorrido_m	muestras	mediana_ms	p95_ms	plano_lejano_desde_camara_m	recorte_default_desde_camara_m	recorte_decorado_desde_camara_m
-Caminar hacia el puente	antes-1	6.02	258	10.225	12.434	42.8	0.0	20.8
-Caminar hacia el puente	actual-1	6.02	196	14.181	15.157	220.0	68.8	35.8
-Caminar hacia el puente	actual-2	6.01	190	14.435	16.470	220.0	68.8	35.8
-Caminar hacia el puente	antes-2	6.00	266	10.238	11.273	42.8	0.0	20.8
-Vista fija · sendero	antes	0	360	10.334	15.301	42.8	0.0	20.8
-Vista fija · sendero	actual	0	360	13.731	15.112	220.0	68.8	35.8
-Vista fija · puente	antes	0	360	11.457	16.306	42.8	0.0	20.8
-Vista fija · puente	actual	0	360	13.854	16.433	220.0	68.8	35.8

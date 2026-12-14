@@ -1,7 +1,0 @@
-archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
-muelle_unica	muelle	unica	iso	6.67	9.84	16.39	150	2	1622	353797	94	1920x1080	-3.64,0.80,-14.40	4.4	
-embarcadero_unica	embarcadero	unica	iso	6.36	9.41	20.51	150	2	1408	385167	89	1920x1080	2.09,0.62,-13.43	8.7	
-pasarela_baja_unica	pasarela_baja	unica	iso	6.70	9.60	18.34	150	2	2343	565918	81	1920x1080	-0.51,0.77,-1.73	13.0	
-pasarela_alta_unica	pasarela_alta	unica	iso	6.70	7.63	8.61	150	2	2172	672775	99	1920x1080	2.15,1.37,3.48	17.3	
-relojero_unica	relojero	unica	iso	6.63	8.32	10.15	150	2	1976	694078	110	1920x1080	8.15,2.02,7.36	21.6	
-huerto_refugio_unica	huerto_refugio	unica	iso	6.53	8.42	14.96	150	2	1520	831300	108	1920x1080	-8.51,1.77,9.35	25.9	

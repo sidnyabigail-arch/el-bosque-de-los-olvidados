@@ -1,4 +1,0 @@
-08:53:52   cerrojo de Unity ocupado: espero (60 s)
-08:54:52   cerrojo de Unity ocupado: espero (120 s)
-08:55:52   cerrojo de Unity ocupado: espero (180 s)
-cuatro personajes con cuatro clips y cuatro estados

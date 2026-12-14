@@ -1,5 +1,0 @@
-Mariposa 60, variante 1, origen (1.868, 1.512, -1.431)
-Distancia máxima desde su posición inicial: 2.500 m; fotogramas: 46
-Follaje del emisor Hojas que caen; semilla 3522630655; posición (5.483, 1.767, -14.167)
-Fin del seguimiento del follaje: (6.579, 0.686, -16.074)
-fin 1

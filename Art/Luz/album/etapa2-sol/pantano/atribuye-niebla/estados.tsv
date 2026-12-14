@@ -1,4 +1,0 @@
-estado	modo	camara	direccion	fog	modo_fog	densidad	color_fog	V_intensidad	D_intensidad	mojado	nubes	sombra_sol	volumenes_activos
-alta	Ter	(2.270, 1.512, 0.857)	(0.000, -0.309, 0.951)	True	ExponentialSquared	0.00432	RGBA(0.300, 0.340, 0.360, 1.000)	0.000	0.000	0.820	(0.120, 0.360, 0.320, 0.010)	0.360	1
-apagada	Ter	(2.270, 1.512, 0.857)	(0.000, -0.309, 0.951)	True	ExponentialSquared	0.00432	RGBA(0.300, 0.340, 0.360, 1.000)	0.000	0.000	0.820	(0.000, 0.000, 0.000, 0.000)	0.620	1
-alta-repetida	Ter	(2.270, 1.512, 0.857)	(0.000, -0.309, 0.951)	True	ExponentialSquared	0.00432	RGBA(0.300, 0.340, 0.360, 1.000)	0.000	0.000	0.820	(0.120, 0.360, 0.320, 0.010)	0.360	1

@@ -1,6 +1,0 @@
-La casa de Brumo y las dos residencias de Vela OK
-OK    Las dos mesas y sus estaciones dejan libres las interacciones de la biblioteca antes del rescate
-OK    El objeto del archivo usa la encuadernación y el pergamino impreso en el material expuesto
-OK    Foco real · Leer el nuevo final en los márgenes
-OK    Foco real · Prensar ambos finales con la huella de tu pata
-OK    La prensa conserva en el cuaderno el texto de ambos finales

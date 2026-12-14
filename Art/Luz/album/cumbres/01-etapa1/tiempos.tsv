@@ -1,7 +1,0 @@
-archivo	punto	fase	modo	mediana_ms	p95_ms	max_ms	validos	descartados	llamadas	triangulos	setpass	resolucion	gato	t_s	nota
-inicio_unica	inicio	unica	iso	8.70	9.37	9.67	150	2	8100	2444393	141	1920x1080	0.30,0.02,-14.41	4.6	
-atril1_unica	atril1	unica	iso	9.31	9.92	10.18	150	2	6991	2541062	204	1920x1080	-0.97,1.12,-0.45	9.2	
-nudo_raices_unica	nudo_raices	unica	iso	7.96	8.53	10.17	150	2	5093	1704186	128	1920x1080	2.92,1.77,8.02	13.7	
-atril2_unica	atril2	unica	iso	7.41	11.57	14.84	150	0	3803	1631087	155	1920x1080	1.12,3.12,16.59	18.1	
-puente_alto_unica	puente_alto	unica	iso	8.64	12.04	14.02	150	0	5300	1887811	155	1920x1080	5.59,3.82,37.29	22.7	
-puerta_nara_unica	puerta_nara	unica	iso	7.14	8.14	9.63	150	0	3086	1551450	156	1920x1080	23.89,4.00,29.26	26.9	

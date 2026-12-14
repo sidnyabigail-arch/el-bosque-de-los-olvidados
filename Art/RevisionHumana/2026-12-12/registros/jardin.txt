@@ -1,4 +1,0 @@
-JardinUltimo · fotogramas 29 a 56 · (-1.60, 0.02, -14.50)
-jardin-invernadero · (93.360, 1.450, -3.940) hacia (94.180, 1.550, 0.920) · 64°
-OK · Galería de los espejos · 15856 vértices, sin colisión nueva
-FIN · JardinUltimo

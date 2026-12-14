@@ -1,9 +1,0 @@
-00:03:37 Respaldo privado en /tmp/elbosque/jardin-regreso-GZCEZe
-00:03:57   panel: Juego en la vista existente
-00:04:11 GardenGuardianTest · false, true · límite de prueba 420 s
-Las sujeciones y el testimonio de Cambio OK
-00:05:52   panel: Panel original restituido
-00:05:54   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
-00:05:54 Partidas y preferencias del juego restauradas y verificadas por SHA-256.
-00:05:56   escenas: devueltas
-00:05:58 Estado final: LIBRE|Assets/_Project/Scenes/AldeaSumergida.unity|limpia

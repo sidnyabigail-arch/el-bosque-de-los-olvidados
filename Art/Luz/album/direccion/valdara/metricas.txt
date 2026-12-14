@@ -1,7 +1,0 @@
-grupo                              p5   p50  p95  oscuro luz   bloques centro/borde sat  templuz tempsombra
-tarde · antes                      0.15 0.32 0.63    3%   13%  0.28    1.32      0.45  +0.20   +0.08   n=7
-tarde · final                      0.07 0.30 0.76   19%   17%  0.46    1.95      0.55  +0.32   +0.04   n=7
-noche · antes                      0.05 0.13 0.33   52%    1%  0.44    1.33      0.38  -0.09   -0.03   n=7
-noche · final                      0.02 0.14 0.50   48%    5%  0.63    2.29      0.54  +0.20   +0.01   n=7
-amanecer · antes                   0.11 0.24 0.50    8%    5%  0.28    1.23      0.42  +0.15   +0.06   n=7
-amanecer · final                   0.09 0.27 0.69   16%   15%  0.42    1.67      0.50  +0.25   +0.04   n=7

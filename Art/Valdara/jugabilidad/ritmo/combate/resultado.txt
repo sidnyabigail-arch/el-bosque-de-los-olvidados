@@ -1,1 +1,0 @@
-OK caída=True negro=True avisoDerrotaYObjetivo=True recobro=True ISOContinuo=True avisos=3 ataques=1 solapes=0 huecoMin=2.094 distanciaMin=3.597 pulso=True ayudaPulso=True ayudaGolpe=True

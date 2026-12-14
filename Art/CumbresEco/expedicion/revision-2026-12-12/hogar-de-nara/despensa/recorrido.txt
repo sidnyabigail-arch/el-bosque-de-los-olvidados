@@ -1,5 +1,0 @@
-OK · Pantry · Examinar la despensa y el huerto · (107.320, 3.995, 29.570)
-OK · FamilyPhoto · Comparar las dos fotografías de Alma · (106.960, 3.995, 28.500)
-OK · Table · Sentarse con Nara · (109.630, 3.995, 30.160)
-Saludo · Nara · Alma, te he dicho que no vuelvas con las patas llenas de barro.
-FIN · Despensa, retrato y saludo de Nara desde el guardado del vestíbulo

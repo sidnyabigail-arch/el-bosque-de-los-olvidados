@@ -1,2 +1,0 @@
-Unity no está disponible: Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed. (Error: No Pipeline instance found for project: /home/usuario/Projects/Game/ElBosque. Make sure Unity Editor is running with the Pipeline package installed.).
-cuatro personajes con cuatro clips y cuatro estados

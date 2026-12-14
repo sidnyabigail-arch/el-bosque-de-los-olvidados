@@ -1,5 +1,0 @@
-vista	muestras	mediana_frame_ms	p95_frame_ms	mediana_reloj_ms	mediana_hilo_render_ms	mediana_hilo_principal_ms	mediana_cpu_frame_ms	mediana_playerloop_ms	renders_Game	renders_SceneView	renders_otros
-flotante1	180	27.102	30.828	38.541	13.692	9.684	27.081	9.709	180	180	0
-acoplamiento_solicitado_siguio_flotante	180	26.645	29.027	27.050	12.712	9.416	26.658	9.425	180	180	0
-flotante2	180	26.689	28.864	26.581	14.844	9.365	26.634	9.365	180	180	0
-panel_principal_una_camara	180	12.332	14.185	12.320	10.293	10.110	12.299	10.139	180	0	0

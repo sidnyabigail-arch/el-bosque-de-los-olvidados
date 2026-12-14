@@ -1,7 +1,0 @@
-OK · Solicitud · izquierda · foco=sumergida.fecha_0 · pies (65.800, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-OK · Solicitud · derecha · foco=sumergida.fecha_0 · pies (66.720, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-OK · Mandato · izquierda · foco=sumergida.fecha_1 · pies (65.800, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-OK · Mandato · derecha · foco=sumergida.fecha_1 · pies (66.720, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-OK · Reclamo · izquierda · foco=sumergida.fecha_2 · pies (65.800, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-OK · Reclamo · derecha · foco=sumergida.fecha_2 · pies (66.720, 8.650, 3.950) → (66.260, 8.650, 3.730) · paso=0.510 error=0.000 · x=0.116..0.465 y=0.192..0.801 zmin=0.503 · 1920x1080
-FIN · seis lecturas con foco y alineado, documentos completos fuera de la cartela.

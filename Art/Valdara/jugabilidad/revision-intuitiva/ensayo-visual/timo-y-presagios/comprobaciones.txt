@@ -1,7 +1,0 @@
-Ensayo situado en Play después del recorrido cronometrado de depósito.
-Mismo lugar de la visita S03 original. Gato (15.48, 0.02, 24.09); cámara jugable Iso; resolución 1400 × 788
-Timo (18.46, 0.00, 24.89); giro 206.000; activo=True; renderer=True
-Apoyo Suelo Y=0.000; pie animado Y=0.003; diferencia=0.003 m; altura del cuerpo=0.826 m.
-Las dos primeras tomas conservan el director ISO de la escena; la tercera usa un plano situado de contexto.
-valdara.ancla_deposito a 7.086 s: tres raíces, cinco horquillas, sin colisionadores; escala (1.00, 1.00, 1.00).
-valdara.ancla_atajo a 7.083 s: tres raíces, cinco horquillas, sin colisionadores; escala (1.00, 1.00, 1.00).

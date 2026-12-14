@@ -1,9 +1,0 @@
-15:29:31 Respaldo privado en /tmp/elbosque/jardin-guardiana-HEnavj
-15:31:40   panel: Juego en la vista existente
-15:32:01 GardenGuardianTest · false · límite de prueba 260 s
-Las sujeciones y el testimonio de Cambio OK
-15:33:11   panel: Panel original restituido
-15:33:12   partidas restauradas (2 json); nuevas fuera: ninguna; claves devueltas: ninguna
-15:33:13 Partidas y preferencias del juego restauradas y verificadas por SHA-256.
-15:34:26   escenas: devueltas
-15:34:34 Estado final: LIBRE|Assets/_Project/Scenes/Valdara.unity|limpia

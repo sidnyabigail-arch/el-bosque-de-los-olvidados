@@ -1,2 +1,0 @@
-CorazonBlanco | 2460 vértices | 3480 triángulos | 60 individuos
-fin con 0 discrepancias

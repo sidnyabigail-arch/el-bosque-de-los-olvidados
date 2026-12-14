@@ -1,5 +1,0 @@
-Escena CorazonBlanco
-Malla de ambiente modelada: 2460 vértices, 3480 triángulos
-Shader ElBosque/Ambiente/Alas del jardín compatible: sí
-Pétalos que caen 1 | 2 mallas | PigmentoFollaje
-Pétalos que caen 2 | 2 mallas | PigmentoFollaje

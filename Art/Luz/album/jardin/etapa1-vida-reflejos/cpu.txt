@@ -1,3 +1,0 @@
-Alta: 120 muestras del marcador, mediana 0.003918 ms, p95 0.005278 ms
-Apagada: 120 muestras del marcador, mediana 0.000667 ms, p95 0.000968 ms
-Reloj inmóvil tras cinco fotogramas en pausa: True
